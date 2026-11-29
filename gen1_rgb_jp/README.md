@@ -1,0 +1,262 @@
+# Gen 1 - Pocket Monsters Aka / Midori / Ao (Japan): Pikachu Surf and Fly, the truck, New York moves
+**UNTESTED BETA (build 2, 2026-11-29; no person has played a patched game yet).**
+
+**There is no Japanese-text Aka (Red) patch in this folder.** No clean dump of the Japanese Aka was available, so
+none could be built or tested. Japanese-text patches exist for Midori and Ao only. Every file here whose name starts
+with `Aka_` is for the English translation of Red, not for the Japanese Aka cartridge.
+
+Status: **not yet played by a person**. The same three Gen 1 Un-Nerf features as `gen1_rb`, for the Japanese games, in two
+forms: (A) on the Japanese game with the Japanese text kept, and (B) on the English translation of the Japanese games
+(pocketrgb-en v1.0.1, commit 5ca72647). An automated tester played every delivered game in an emulator (PyBoy 2.7.0) by
+key presses; what it did and did not do is listed at the end. Keep a backup of your save, and please report what
+misbehaves.
+
+**Not delivered: Aka (Japanese Red) in form A, and any patch whose input is the Japanese Aka dump.** There is no clean
+Aka dump on the build machine and no disassembly that builds the Japanese Red/Green/Blue byte for byte, so nothing
+could be made or checked for it. The English Red translation with Un-Nerf is delivered (its input is the plain
+translated ROM or the USA Red dump). With an Aka dump, `tools/build_jp.py aka <dump> <folder>` finds every site in it
+and builds the patched ROM in one step; that path has only ever run on Midori and Ao.
+
+The Japanese-text patches keep the ROM at 512 KB and keep the MBC1 cartridge type: nothing in the header changes
+except the global checksum.
+
+- **Pikachu and Raichu can learn Surf and Fly** from HM03 and HM02 (two bits in each one's TM/HM compatibility data).
+  A surfing Pikachu uses the normal surfing sprite.
+- **The truck**: after the S.S. Anne has left, the sailor in Vermilion City still says so but lets you through, so
+  you can return to the dock. The ship is gone: there is open water where it was, and the way onto it is closed.
+  Surf to the walkway on the right, use STRENGTH (かいりき) from the party menu, then face the truck and press A: a
+  **level 5 Mew** jumps out as a wild battle. If it faints or you run, it is there again the next time; once caught it
+  is gone for good. Without STRENGTH the truck only shows a hint. The truck does not move.
+- **Pokemon Center New York moves**: wild and gift Pokemon of the listed species have a 1 in 2 chance of knowing a
+  move that was only ever given out at the Pokemon Center New York (same 33 pairs and the same rule as `gen1_rb`; the
+  table is in `gen1_rb/README.md`). **Known limit:** a gift Pokemon that goes to the PC box because your party is
+  full never gets the move. Take gifts with a free party slot. A wild Pokemon caught with a full party keeps its
+  move. See "Known limits" below.
+
+New Japanese text (form A), in the game's own kana:
+
+| When | Text |
+|---|---|
+| Truck, without STRENGTH | ふるい　トラックが　ある / かいりきで　おせば / うしろを　しらべられそうだ |
+| Truck, with STRENGTH | トラックの　うしろから / なにかが　とびだしてきた！ |
+| Truck, after Mew was caught | ただの　ふるい　トラックだ |
+
+The sailor's own line (ふねは　しゅっこうしました) is unchanged. Form B uses the English lines of `gen1_rb`.
+
+## Files
+
+| File | Input | Output | What |
+|---|---|---|---|
+| `Midori_UnNerf.ips` | Japanese Midori | Midori + Un-Nerf, Japanese text | IPS, 582 bytes, 17 records |
+| `bps/Midori_UnNerf.bps` | Japanese Midori | the same | BPS, 583 bytes (checks the input CRC32) |
+| `Ao_UnNerf.ips` | Japanese Ao | Ao + Un-Nerf, Japanese text | IPS, 583 bytes, 17 records |
+| `bps/Ao_UnNerf.bps` | Japanese Ao | the same | BPS, 584 bytes |
+| `bps/Midori_UnNerf_English.bps` | Japanese Midori | Green translation + Un-Nerf | BPS, 250,416 bytes (see the note below) |
+| `bps/Ao_UnNerf_English.bps` | Japanese Ao | Blue translation + Un-Nerf | BPS, 237,011 bytes (see the note below) |
+| `Aka_UnNerf_English_from_translation.ips`, `bps/...bps` | Red translation | Red translation + Un-Nerf | IPS 778 bytes, 13 records; BPS 650 bytes |
+| `Midori_UnNerf_English_from_translation.ips`, `bps/...bps` | Green translation | Green translation + Un-Nerf | IPS 778 bytes, 13 records; BPS 650 bytes |
+| `Ao_UnNerf_English_from_translation.ips`, `bps/...bps` | Blue translation | Blue translation + Un-Nerf | IPS 778 bytes, 13 records; BPS 653 bytes |
+| `bps/Aka_UnNerf_English_from_USA_Red.bps` | USA Red | Red translation + Un-Nerf | BPS, 156,156 bytes |
+| `bps/Midori_UnNerf_English_from_USA_Blue.bps` | USA Blue | Green translation + Un-Nerf | BPS, 161,140 bytes |
+| `bps/Ao_UnNerf_English_from_USA_Blue.bps` | USA Blue | Blue translation + Un-Nerf | BPS, 83,405 bytes |
+| `source/` | | | form A source (`unnerf_jp.asm`, its character map, the move table, the addresses found in each ROM) and the form B source change (`pocketrgb-en-unnerf.diff`) |
+| `tools/` | | | the build: `build_jp.py` (form A from a clean dump), `discover.py` (finds the sites and the free space), `package.py` (makes the patches), `freespace.py`, `flagscan.py` |
+| `tests/` | | | the emulator tests and their results |
+
+Not made: `Aka_UnNerf.ips/.bps` and `Aka_UnNerf_English.bps` (no Aka dump, see above). No IPS is given for the
+Japanese-dump-to-English patches: almost every byte differs and the size doubles, so an IPS would simply be the whole
+ROM.
+
+Note on the patches that start from a Japanese dump and end in English: the translation is not built on the Japanese
+ROM. pocketrgb-en is the English pret/pokered source with the Japanese content restored, and its own patches take
+the **USA Red and Blue** dumps as input (USA Red for Red, USA Blue for Green and Blue). A patch from the Japanese dump
+therefore has to carry everything the two do not share: 231,294 literal bytes for Midori and 218,642 for Ao. The
+`from_USA` patches are the same idea as the translation's own patches and the `from_translation` patches are tiny;
+whether the large Japanese-input ones belong in a public repository is for the owner to decide.
+
+## Input (exact), how to apply, output
+
+| Input | File name (No-Intro or as built) | Size | SHA-1 | CRC32 |
+|---|---|---|---|---|
+| Japanese Midori | `Pocket Monsters - Midori (Japan) (SGB Enhanced).gb` (Rev 0) | 524,288 | `82c0eef40a5e2423699d9fd8ba15dfaa8b51d196` | `baeacd2b` |
+| Japanese Ao | `Pocket Monsters - Ao (Japan) (SGB Enhanced).gb` | 524,288 | `0da501e3e5c51ab8fef55b092dcdd7e6b050e424` | `e4468d14` |
+| Red translation | pocketrgb-en v1.0.1 `Pocket Monsters - Red Version (Canada, Japan) (SGB Enhanced)` | 1,048,576 | `782b586fc05efd6554c57d16b78e8cd84b4eba4e` | `6397684a` |
+| Green translation | pocketrgb-en v1.0.1 `Pocket Monsters - Green Version (Canada, Japan) (SGB Enhanced)` | 1,048,576 | `3fb21280ae49d2be2dbf5db2cc246158e3742c20` | `7c46332a` |
+| Blue translation | pocketrgb-en v1.0.1 `Pocket Monsters - Blue Version (Canada, Japan) (SGB Enhanced)` | 1,048,576 | `1552d5038d850b83b7643030f1920eeb21d5deeb` | `ee2650b3` |
+| USA Red | `Pokemon - Red Version (USA, Europe) (SGB Enhanced).gb` | 1,048,576 | `ea9bcae617fdf159b045185467ae58b2e4a48b9a` | `9f7fdd53` |
+| USA Blue | `Pokemon - Blue Version (USA, Europe) (SGB Enhanced).gb` | 1,048,576 | `d7037c83e1ae5b39bde3c30787637ba1d4c48ce2` | `d6da8a1a` |
+
+| Output | Size | SHA-1 | CRC32 |
+|---|---|---|---|
+| Midori + Un-Nerf (Japanese text) | 524,288 | `e31d4a01bb34d62140e01ae5590aaea41ef3a0ef` | `ecabab78` |
+| Ao + Un-Nerf (Japanese text) | 524,288 | `6d95075a3891040ca018c962362c40b413e45b86` | `71c7bc41` |
+| Red translation + Un-Nerf | 1,048,576 | `265db1c747340f6c3ed432cce796e1ac08813685` | `37174bda` |
+| Green translation + Un-Nerf | 1,048,576 | `4e0cf5c4cadd968cd930e4c59aed505a31f9e9bf` | `77ced836` |
+| Blue translation + Un-Nerf | 1,048,576 | `79b891b3b1497b52d6a493fb34f12d17f4d16c29` | `1af0ae2d` |
+
+The three translation CRC32s are the target CRC32s written in the translation's own BPS patches, so "the plain
+translated ROM" is exactly what those patches produce. Other revisions of the Japanese games are not supported.
+Check your dump's SHA-1 first. The IPS files do not check the input; the BPS files refuse a wrong input. Apply with
+Floating IPS, Rom Patcher JS or any IPS/BPS tool. The result must have the output SHA-1 above. The header checksums
+are already correct in the output.
+
+**Where the new code went in the Japanese games.** The Japanese ROMs are 512 KB and stay 512 KB, MBC1, as before.
+They have no zero padding, but the space the original build left unused at the end of most banks, and between the
+interrupt vectors and the header, is filled with leftover noise instead of zeros. The patch puts its 453 bytes of new
+code and text into seven of those leftover areas (table below). They were identified like this: the last game content
+before each area is the same routine, text or table in Midori and in Ao, while the area itself is different noise in
+the two ROMs (bank `$07` area: 0 of 66 bytes agree; bank `$12` area: 0 of 85; home-bank area: 22 of 159, 7 of them
+the zeros at its start; `tools/freespace.py` prints all seven). As a run check, a copy of each clean ROM with every
+byte of all seven areas replaced gave exactly the same results as the clean ROM in six test programs (see the tests).
+A read of those bytes that none of those runs reached is not ruled out.
+
+Saves are compatible both ways with the clean game of the same language: nothing in the save file or in RAM was added
+or moved. The truck Mew uses three event flags of which no use was found in the clean game (the same three flag
+numbers as in `gen1_rb`; in the Japanese games they are bits 6 and 7 of `$D782` and bit 0 of `$D783`; the clean game
+itself uses bits 0 to 5 of `$D782`, see the flag check below). A save made inside the dock
+loads in the clean game too. The clean game then shows the ship again, but it cannot be boarded, and because the
+save still lists the two truck signs, pressing A on the truck there opens an empty text box (no battle; press A or
+B and walk on).
+
+## What each change does
+
+### Form A: Japanese Midori and Ao (ROM offsets)
+
+Found by matching the code of each routine against pret/pokered; nothing existing was moved. ROM size, cartridge type
+and header checksum are unchanged.
+
+| Feature | Midori | Ao | Size | What |
+|---|---|---|---|---|
+| Surf and Fly | `0x382BA`, `0x382D6` | `0x38698`, `0x386B4` | 1 byte each | TM/HM bits of Pikachu and Raichu in the base stats |
+| Sailor | `0x1A37C` | `0x1A374` | 2 bytes | Vermilion City script: `jr nz` (ship departed) becomes `ret nz` |
+| Sailor | `0x1A4BE`, `0x1A4F2` | `0x1A4B6`, `0x1A4EA` | 1 and 16 bytes | the sailor's text script: the "ship set sail" branch also lets you pass, like the ticket branch |
+| Dock | `0x1E528` | `0x1E528` | 2 bytes | the first `call` of the dock's map script goes to the new script (which makes the original call itself) |
+| Dock | `0x1E694` | `0x1E694` | 2 bytes | the dock's one text entry (an empty unused text) now points at the truck text |
+| New York moves | `0xF74D` | `0xF76B` | 5 bytes | party Pokemon creation: the move fill goes through the new routine |
+| New York moves | `0x3EEB5` | `0x3EEB9` | 5 bytes | wild Pokemon creation: the move fill goes through the new routine |
+| Header | `0x14E` | the same | 2 bytes | global checksum |
+
+New code and text, all in space the original build left unused:
+
+| Where | Midori | Ao | Used / free (Midori, Ao) | What |
+|---|---|---|---|---|
+| Home bank, before the header | `0x0061` to `0x00FB` | the same | 155 / 159, 155 / 159 | both New York move routines and the 33-pair table |
+| End of bank `$07` (the dock's bank) | `0x1FFBD` to `0x1FFF6` | `0x1FFBE` to `0x1FFF7` | 58 / 67, 58 / 66 | dock script (writes the two truck signs, then goes on to the two routines below) and the start of the truck text script |
+| End of bank `$1D` | `0x77FC2` to `0x77FE9` | `0x77FC8` to `0x77FEF` | 40 / 62, 40 / 56 | removes the ship from the map once it has left |
+| End of bank `$09` | `0x27FCE` to `0x27FF3` | `0x27F45` to `0x27F6A` | 38 / 50, 38 / 187 | catch check after the Mew battle |
+| End of bank `$12` | `0x4BFAB` to `0x4BFFF` | `0x4BFA7` to `0x4BFFB` | 85 / 85, 85 / 89 | truck text script and the "just an old truck" text |
+| End of bank `$17` | `0x5FFCF` to `0x5FFFA` | the same | 44 / 49, 44 / 49 | the hint text and its print routine |
+| End of bank `$11` | `0x47FD0` to `0x47FF0` | the same | 33 / 48, 33 / 48 | the "something jumped out" text and its print routine |
+
+The pieces in different banks reach each other through the game's own `Bankswitch` routine. The Japanese text engine
+has no far-text command, so each text sits in the same bank as the three-instruction routine that prints it. The move
+routines sit in the home bank and are called directly from banks `$03` and `$0F`. The restart and interrupt vectors
+are not touched. A byte-for-byte comparison of clean and patched ROM shows 487 changed bytes in Midori and 489 in Ao
+(a few new bytes happen to equal the noise they replace).
+
+The dock keeps its own object data: the two truck signs at (20,0) and (21,0) are written into the sign table in RAM by
+the dock script each time it runs.
+
+### Form B: the translation (ROM offsets)
+
+Made in the pocketrgb-en source exactly like `gen1_rb`; the unmodified source builds the three translated ROMs byte
+for byte, and the patch is the difference between the two builds. New code sits in free space at the end of a bank.
+
+| Feature | Red | Green | Blue | Size |
+|---|---|---|---|---|
+| Surf and Fly | `0x38698`, `0x386B4` | the same | the same | 1 byte each |
+| Sailor script | `0x19804` | the same | the same | 2 bytes |
+| Sailor text | `0x198B8`, `0x198EC` | the same | the same | 1 and 16 bytes |
+| Dock header and script | `0x1DB53` | the same | the same | 5 bytes |
+| Dock text entry | `0x1DCC2` | the same | the same | 2 bytes |
+| Dock: new script, text, object data | `0x1ECC6` | the same | the same | 346 bytes, end of bank 7 |
+| New York moves, party | `0xF475` | `0xF489` | `0xF45F` | 5 bytes |
+| New York moves, party routine | `0xFCBE` | `0xFCD2` | `0xFCA8` | 157 bytes, end of bank 3 |
+| New York moves, wild | `0x3EC24` | the same | the same | 5 bytes |
+| New York moves, wild routine | `0x3FC3F` | the same | the same | 162 bytes, end of bank `$0F` |
+| Header | `0x14E` | the same | the same | 2 bytes, global checksum |
+
+## What was tested, and how
+
+All of it in PyBoy 2.7.0 on the five delivered ROMs, each next to its clean game as a control (the clean game had to
+show the old behaviour). The patched files that were played are the ones the delivered BPS patches produce from the
+clean inputs. Every run starts a new game by key presses. To get to the places that are hours into the game the
+tester then used the game's own scripted-warp flag to change map, and wrote the party, the bag and event flags into
+RAM; everything after that is key presses. 87 runs (15 per game, plus 6 more each for Midori and Ao on the
+changed-free-space copy), all passed.
+
+| Check | How | Result on Midori, Ao, Red, Green, Blue (patched) |
+|---|---|---|
+| Pikachu and Raichu learn Fly and Surf | HM02 and HM03 used from the bag by key presses | learned on all five; the clean games refuse; a Rattata is refused Fly everywhere |
+| Sailor | flags for "ship has left" set in RAM, then walked onto the sailor's tile | lets you pass on all five; the clean games push you back |
+| The real departure | arrived in the dock from the ship with HM01 obtained (two RAM values), then no more RAM writes: the ship sails, the game walks you out, walked back past the sailor into the dock | ship gone, one warp left, you can walk in the dock; the three new flags are still clear |
+| Ship still there | dock entered before the ship has left | ship drawn, boarding works |
+| Truck without STRENGTH | placed on the walkway, A on the truck | hint text, no battle |
+| Truck with STRENGTH | STRENGTH used from the party menu by key presses (one run per game), or its flag set in RAM | wild Mew, level 5 |
+| Run, faint, catch | by key presses in battle (Master Ball written into the bag) | after running and after fainting it the truck gives Mew again; after catching it the truck only says it is a truck |
+| Catch with a full party | six Pokemon in the party | Mew goes to the box, the truck is still switched off afterwards |
+| New York moves, wild | 200 battles each against Nidoran (male), Psyduck, Dratini and Rattata, started by writing the species and level the way the game's own scripts do | in all 3,000 listed-species battles the move is there exactly when the Special DV is odd; that was 97 to 103 of 200 per run, except Psyduck on Red (77) and on Green (123); Psyduck's two moves split by the Speed DV; Dratini's goes over its fourth move; Rattata never gets one (1,000 battles); the clean games never show one |
+| New York moves, gift | the Eevee ball in Celadon Mansion picked up 200 times by key presses, with a free party slot | Growth on 86 to 107 of 200 per game, in all 1,000 exactly when the Special DV is odd |
+| New York moves, gift with a full party (re-check) | the gift Lapras taken 60 times per game with six Pokemon in the party, so it goes to the box | **fails**: 300 Lapras in the box, 139 with an odd Special DV (30, 28, 27, 28, 26), Bite on 0 of them |
+| New York moves, wild catch with a full party (re-check) | a wild Pokemon with an odd Special DV and one with an even one caught per game with six Pokemon in the party | the boxed Pokemon has the same moves as in battle: the odd one keeps its New York move (1 of 1 per game), the even one has none |
+| Trainer battles | 20 battles each against the second Youngster (Spearow) and the second Lass (Rattata, Nidoran male), started by writing the trainer class and number | 40 party Pokemon of a listed species per game (20 Spearow, 20 Nidoran), none with a New York move; all have the fixed DVs `98 88` (even Special); identical on the clean games |
+| Saves | saved from the menu by key presses on one game, continued on the other, both directions, once in the bedroom and once inside the dock | party, bag, flags and position identical after loading, the player can walk; Japanese patched with Japanese clean, each translation with its plain translation |
+| Dock save on the clean game | the dock save of the patched game continued on the clean game, A on the truck | an empty text box, no battle, the player can walk afterwards (all five) |
+| Free space (Midori, Ao) | a copy of the clean ROM with every byte of the seven areas replaced (520 bytes in Midori, 654 in Ao), run through the six clean-game test programs (HMs, sailor and dock, truck, 800 wild battles and 200 gifts, departure, trainers) | every result line identical to the clean ROM's, including each DV and move set |
+
+The 200 samples of a run all start from one saved moment and differ only in how many frames pass first, so they
+are not independent draws; the count of odd DVs is whatever the game's own random numbers gave.
+
+The three event flags: `tools/flagscan.py` lists every place the address bytes of `$D782` and `$D783` occur in the two
+Japanese ROMs, as an instruction operand or as plain data (trainer flag pointers are plain data). `$D782` occurs 9
+times in each ROM; `$D783` does not occur at all (`tests/results/flagscan.txt`). The clean game uses **bits 0 to 5**
+of `$D782`. Bit 5 is used by the dock's own script in both clean ROMs: `bit 5,[hl]` at `0x1E562` (bytes `CB 6E`) and
+`set 5,[hl]` at `0x1E56D` (bytes `CB EE`), with HL still holding `$D782`; in the pret source this flag is
+`EVENT_WALKED_OUT_OF_DOCK`. `flagscan.txt` does not show these two: the tool reads straight on and does not follow
+the jump that leads there, so its listing stops at bit 4. An earlier version of this text said "bits 0 to 4 only";
+that was wrong. A second scan that follows the jumps, run on clean Midori and clean Ao, found bit operations on bits
+0, 1, 2, 3, 4 and 5 of `$D782` and none on bits 6 and 7. The patch uses bits 6 and 7 of `$D782` and bit 0 of
+`$D783`; no use of these three was found. In the pret source the same three flag numbers are a skipped gap right
+after `EVENT_WALKED_OUT_OF_DOCK`. This is a search of the ROM bytes, not a proof: a flag reached through an address
+computed at run time would not be found, and no run can show that nothing ever reads them.
+
+## Known limits
+
+- **A gift Pokemon sent to the PC box never gets a New York move.** When the party is full, a gift goes to the box,
+  and the patch does not act on that path. Seen in the re-check on all five patched games: the gift Lapras taken 60
+  times per game with a full party, 300 in total, 139 of them with an odd Special DV (the case that should carry
+  Bite), Bite on 0. Why: the patch changes the move fill in two places, party Pokemon creation and the enemy Pokemon
+  data used for battles. A boxed gift is built through the second one, but there the new routine only acts during a
+  wild battle, so trainer Pokemon stay as they were; a gift is handed over outside battle and is skipped too. Until
+  this is fixed, take gifts with a free slot in the party.
+- A wild Pokemon caught with a full party is not affected: its moves are copied from the battle, New York move
+  included (re-check: 1 odd-DV and 1 even-DV catch per game, five games, box moves equal to the battle moves each
+  time). That is a small sample.
+- **The English `gen1_rb` patch (USA Red and Blue) has the same gap.** Run on the patched USA Red and Blue: gift
+  Lapras with a full party, 100 per game, all boxed, 90 with an odd Special DV, 0 with Bite; with a free slot, Bite
+  on 55 of 55 odd-DV Lapras. In the source of the English Un-Nerf build tree: `GivePokemon` sends a gift with a full party through `LoadEnemyMonData` and
+  `SendNewMonToBox`; the hook in `LoadEnemyMonData` (`UnNerfBattleMoves`) returns without adding a move unless
+  `wIsInBattle` is 1 (wild battle); `SendNewMonToBox` is not changed. That is the same logic as here. `gen1_yellow` was not looked at.
+- The scripts and logs behind the numbers in this section are not in this folder.
+
+Not tested: real cartridges and flash cartridges (the Japanese-text ROMs are now plain 512 KB MBC1 like the
+originals, but none was put on hardware); any emulator other than PyBoy; Super Game Boy borders and palettes; link
+play and trades; Pokemon Stadium; a playthrough from the start to Vermilion City; Surfing to the truck (the tester was
+placed on the walkway); using Surf or Fly in the field with Pikachu (only the learning was run); losing the Mew
+battle; the gift Pokemon other than Eevee (and, with a full party, Lapras); in-game trades and Game Corner prizes; a Japanese save loaded in a translation or the other way round (the two
+have different RAM layouts and are different games); Aka in any form. For trainers, the run shows that none got a
+move; a trainer Pokemon with an odd Special DV does not exist in the game, so the second guard in the code (wild
+battles only) was never the one that decided.
+
+## Notes
+
+- Found while testing, in the **unmodified** translation: with nothing but HMs or TMs on the visible page of the bag,
+  choosing one right after a Pokemon has learned a move reads a garbage item name; in Blue the game runs off into
+  garbage, in Red and Green it happened to survive. The original Japanese games do not do this. It is the
+  translation's own change to the name lookup, it is not caused by these patches, and it was left alone. It matters
+  here because teaching HM02 and HM03 is exactly where a player can meet it: keep an ordinary item on the same bag
+  page.
+- A legality checker will flag a Pikachu or Raichu that knows Fly, a truck Mew with your own trainer name, and most
+  Pokemon carrying a New York move.
+- The Japanese outputs keep the `.gb` name and the original header flags apart from the two bytes above; the
+  translation outputs keep the translation's `.gbc` name.
