@@ -319,13 +319,22 @@ files are zip+zstd archives and are refused with a clear message rather than mis
 
 PKHaX opens **emulator save states** for the 1997 Space World Gold/Silver prototype. Drop one on
 `PKHaX.exe` and a SpaceWorld party editor opens: species, level (up to 255), DVs, stat experience,
-moves with PP Ups, nickname and OT in the prototype's Japanese character map, **disguises**, and the
-**battle types**. It also opens the demo's own 32 KB battery file.
+moves with PP Ups, nickname and OT, **disguises**, and the **battle types**. It also opens the demo's own
+32 KB battery file.
 
-This is RAM editing rather than save editing, and the prototype is the reason it has to be. Its save
-routine works and writes a valid battery file, but the main menu computes the save-file check into `A`
-and immediately overwrites it, so `Continue` is unreachable dead code and the game can never load what
-it wrote. A save state is the only place a hacked party survives.
+Names are read and written in the file's own character map: the prototype's Japanese one, or the Latin
+one of the English translation. PKHaX works the language out once when the file is opened (from where the
+Pokedex flags sit and from the name bytes) and shows it in the **Names** box (desktop) or the **Name
+language** row (mobile). If the guess is wrong, pick Japanese or English there; the choice is remembered
+for that file. A file with an empty Pokedex whose names are made only of bytes both maps share cannot be
+told apart and is the case where you may have to. A name you did not change is left byte for byte as it
+was, and a name that cannot be written in the file's map is refused and the old one kept.
+
+On the unpatched prototype this is RAM editing rather than save editing. Its save routine works and
+writes a valid battery file, but the main menu computes the save-file check into `A` and immediately
+overwrites it, so `Continue` is unreachable and the game can never load what it wrote; there a save
+state is the only place a hacked party survives. A build with a working Save and Continue patch reads
+the battery file back, edited party included.
 
 Two SpaceWorld-specific notes:
 

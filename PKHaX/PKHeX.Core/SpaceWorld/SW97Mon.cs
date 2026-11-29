@@ -20,7 +20,11 @@ public sealed class SW97Mon(byte[] data, int offset, int otOffset, int nicknameO
     public const int OffsetMaxHP = 0x24;
     public const int OffsetStats = 0x26;
 
-    public bool English { get; init; }
+    /// The save this entry belongs to; when set, <see cref="English"/> follows its language, also after a switch.
+    public SW97Save? Owner { get; init; } // PKHaX
+
+    private readonly bool english; // PKHaX
+    public bool English { get => Owner?.IsEnglish ?? english; init => english = value; }
 
     private Span<byte> Raw => data.AsSpan(offset, SW97Save.MonSize);
     public Span<byte> OTNameRaw => data.AsSpan(otOffset, SW97Save.NameLength);
@@ -80,6 +84,12 @@ public sealed class SW97Mon(byte[] data, int offset, int otOffset, int nicknameO
         get => SW97Data.DecodeName(NicknameRaw, English);
         set => SW97Data.TryEncodeName(value, NicknameRaw, English);
     }
+
+    /// Stores the text only when it differs from what the bytes already read as; a failed encode keeps the old bytes.
+    public SW97NameWrite SetNickname(string text) => SW97Data.WriteName(text, NicknameRaw, English); // PKHaX
+
+    /// <inheritdoc cref="SetNickname"/>
+    public SW97NameWrite SetOTName(string text) => SW97Data.WriteName(text, OTNameRaw, English); // PKHaX
 
     public string OTName
     {

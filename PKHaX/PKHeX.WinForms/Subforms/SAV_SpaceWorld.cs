@@ -29,10 +29,13 @@ public sealed class SAV_SpaceWorld : Form
     private readonly ComboBox CB_Type2 = new();
     private readonly ComboBox CB_EnemyType1 = new();
     private readonly ComboBox CB_EnemyType2 = new();
+    private readonly ComboBox CB_Language = new(); // PKHaX: name language, detected at load and switchable
+    private readonly SW97LanguageMemory LanguageMemory = new(System.IO.Path.Combine(Program.WorkingDirectory, "sw97-languages.txt")); // PKHaX
 
     public SAV_SpaceWorld(SW97Save save)
     {
         Save = save;
+        LanguageMemory.Apply(Save); // PKHaX: a language chosen by hand for this file is kept
         BuildLayout();
         PopulateSources();
         RefreshPartyList();
@@ -66,6 +69,14 @@ public sealed class SAV_SpaceWorld : Form
         recalc.SetBounds(98, 232, 84, 26);
         recalc.Click += (_, _) => RecalculateStats();
         Controls.Add(recalc);
+
+        Controls.Add(MakeLabel("Names", 12, 270)); // PKHaX
+        CB_Language.SetBounds(60, 266, 122, 22);
+        CB_Language.DropDownStyle = ComboBoxStyle.DropDownList;
+        CB_Language.Items.AddRange([$"Auto: {Save.DetectedLanguage}", "Japanese", "English"]);
+        CB_Language.SelectedIndex = (int)Save.Language;
+        CB_Language.SelectedIndexChanged += (_, _) => LanguageChanged();
+        Controls.Add(CB_Language);
 
         int x = 200, y = 12;
         Controls.Add(MakeLabel("Species", x, y + 4));
@@ -215,7 +226,7 @@ public sealed class SAV_SpaceWorld : Form
             LB_Party.SelectedIndex = selected;
 
         L_Info.Text = Save.IsBattery
-            ? $"Battery file\nParty at 0x{Save.PartyOffset:X}\nChecksums rewritten on save.\nThe stock ROM never reads\nthis back — Continue is dead code."
+            ? $"Battery file\nParty at 0x{Save.PartyOffset:X}\nChecksums rewritten on save.\nThe unpatched ROM cannot\nContinue; a save patch can." // PKHaX
             : $"Save state\nParty at 0x{Save.PartyOffset:X}\nWRAM $C000 at 0x{Save.WramBase:X}\nPlayer: {Save.PlayerName}";
     }
 
@@ -237,6 +248,30 @@ public sealed class SAV_SpaceWorld : Form
             CB_Moves[i].SelectedValue = mon.GetMove(i);
         Loading = false;
         ShowStats(mon);
+    }
+
+    private void LanguageChanged() // PKHaX
+    {
+        if (CB_Language.SelectedIndex < 0 || (SW97Language)CB_Language.SelectedIndex == Save.Language)
+            return;
+        StoreCurrentSlot();
+        Save.Language = (SW97Language)CB_Language.SelectedIndex;
+        LanguageMemory.Remember(Save);
+        if (CurrentSlot >= 0 && CurrentSlot < Save.PartyCount)
+        {
+            var mon = Save.GetMon(CurrentSlot);
+            TB_Nickname.Text = mon.Nickname;
+            TB_OT.Text = mon.OTName;
+        }
+        RefreshPartyList();
+    }
+
+    private static void ReportName(string field, string text, SW97NameWrite result) // PKHaX
+    {
+        if (result == SW97NameWrite.Failed)
+            WinFormsUtil.Alert($"{field} has characters this save's charset does not contain: {text}", "The stored name was kept. Check the Names language.");
+        else if (result == SW97NameWrite.TooLong)
+            WinFormsUtil.Alert($"{field} is longer than {SW97Save.NameLength - 1} characters: {text}", "The stored name was kept.");
     }
 
     private void ShowStats(SW97Mon mon)
@@ -279,10 +314,20 @@ public sealed class SAV_SpaceWorld : Form
         int ppUps = (int)NUD_PPUps.Value;
         for (int i = 0; i < CB_Moves.Length; i++)
             mon.SetMove(i, (int)(CB_Moves[i].SelectedValue ?? 0), ppUps);
-        if (TB_Nickname.Text.Length != 0 && !SW97Data.TryEncodeName(TB_Nickname.Text, mon.NicknameRaw))
-            WinFormsUtil.Alert($"Nickname has characters the SpaceWorld charmap does not contain: {TB_Nickname.Text}");
-        if (TB_OT.Text.Length != 0 && !SW97Data.TryEncodeName(TB_OT.Text, mon.OTNameRaw))
-            WinFormsUtil.Alert($"OT name has characters the SpaceWorld charmap does not contain: {TB_OT.Text}");
+        if (TB_Nickname.Text.Length != 0) // PKHaX: the save's language, untouched when unchanged, kept when it cannot be stored
+        {
+            var result = mon.SetNickname(TB_Nickname.Text);
+            ReportName("Nickname", TB_Nickname.Text, result);
+            if (result is SW97NameWrite.Failed or SW97NameWrite.TooLong)
+                TB_Nickname.Text = mon.Nickname;
+        }
+        if (TB_OT.Text.Length != 0) // PKHaX
+        {
+            var result = mon.SetOTName(TB_OT.Text);
+            ReportName("OT name", TB_OT.Text, result);
+            if (result is SW97NameWrite.Failed or SW97NameWrite.TooLong)
+                TB_OT.Text = mon.OTName;
+        }
     }
 
     private void RecalculateStats()
