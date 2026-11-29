@@ -20,6 +20,7 @@ public static class PartyStats
     public const string NoTable = "the hack's species table was not read from its ROM, so a party Pokemon's species, EXP and level stay locked";
     public const string NoParty = "this save has no party Pokemon to check the stat formula against, so level and species stay locked";
     public const string NoIvs = "this record holds no IVs or nature to compute its stats from, so its species, EXP and level stay locked";
+    public const string GbNotComputed = "a Game Boy party Pokemon's stats are not recomputed by this editor yet, so its species, EXP and level stay locked";
     public const int BoostedLimit = 595;
     public const int LoweredLimit = 728;
     public const string NatureRange = "this stat is past the range where the game's nature arithmetic is known, so the level and species edit is not written";
@@ -153,6 +154,8 @@ public static class PartyStats
         {
             if (party[i] is not { } mon)
                 continue;
+            if (mon.Codec.Id is RecordCodecId.Pk1 or RecordCodecId.Pk2)
+                return new PartyStatsVerdict(false, GbNotComputed, checkedRows);
             if (Row(data, mon.Species, out var why) is not { } row)
                 return new PartyStatsVerdict(false, why, checkedRows);
             if (Mismatch(mon, row) is { } mismatch)
@@ -172,7 +175,7 @@ public static class MovePp
 
     public static string UnreadNote(int slot, int move) => $"Move {slot + 1}: the ROM's PP for move #{move} was not read, so its PP is set to {Unread}";
 
-    public static byte For(HackData? data, int move, int ppUps, out bool read)
+    public static byte For(HackData? data, int move, int ppUps, out bool read, bool gb = false)
     {
         read = true;
         if (move == 0)
@@ -186,6 +189,6 @@ public static class MovePp
             return Unread;
         }
         var basePp = rows[0].Pp;
-        return (byte)Math.Min(255, basePp + (basePp * 20 * ups / 100));
+        return gb ? (byte)Math.Min(255, basePp + (Math.Min(basePp / 5, 7) * ups)) : (byte)Math.Min(255, basePp + (basePp * 20 * ups / 100));
     }
 }

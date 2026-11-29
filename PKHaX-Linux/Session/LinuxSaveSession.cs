@@ -74,6 +74,8 @@ public sealed class LinuxSaveSession : IDisposable
 
 	internal static bool ProofApplyIgnored;
 
+	internal static bool ProofSpeciesOnly;
+
 	private readonly byte[] opened;
 	private byte[] expected;
 	private readonly List<string> backups = [];
@@ -273,6 +275,8 @@ public sealed class LinuxSaveSession : IDisposable
 		ArgumentNullException.ThrowIfNull(sav);
 		ArgumentNullException.ThrowIfNull(pk);
 		ArgumentNullException.ThrowIfNull(edit);
+		if (edit.Species is { } changed && changed != pk.Species && pk.IsEgg)
+			return "Species: an egg's species is not changed here";
 		if (edit.Species is { } species && (species == 0 || species > sav.MaxSpeciesID))
 			return string.Create(CultureInfo.InvariantCulture, $"Species: #{species} is outside 1-{sav.MaxSpeciesID}");
 		if (edit.Level is { } level && level is < 1 or > 100)
@@ -310,8 +314,30 @@ public sealed class LinuxSaveSession : IDisposable
 	{
 		ArgumentNullException.ThrowIfNull(pk);
 		ArgumentNullException.ThrowIfNull(edit);
-		if (edit.Species is { } species)
-			pk.Species = species;
+		if (edit.Species is { } species && species != pk.Species)
+		{
+			if (ProofSpeciesOnly)
+			{
+				pk.Species = species;
+			}
+			else
+			{
+				var kept = pk.CurrentLevel;
+				var named = pk.IsNicknamed;
+				pk.Species = species;
+				if (pk.Form >= pk.PersonalInfo.FormCount)
+					pk.Form = 0;
+				pk.CurrentLevel = kept;
+				if (!named && edit.Nickname is null)
+					pk.ClearNickname();
+				pk.Gender = pk.GetSaneGender();
+				if (pk.Format >= 3)
+				{
+					var n = pk.AbilityNumber >> 1;
+					pk.RefreshAbility(n < pk.PersonalInfo.AbilityCount ? n : 0);
+				}
+			}
+		}
 		if (edit.Level is { } level)
 			pk.CurrentLevel = level;
 		if (edit.Nickname is { } nick)

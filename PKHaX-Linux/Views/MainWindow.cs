@@ -17,7 +17,7 @@ namespace PKHaX.Linux.Views;
 
 public sealed class MainWindow : Window
 {
-	public const string GapLine = "PKHaX for Linux edits the party, boxes and money of a save, and hack-native saves through the hack editor. It has no event flags, mystery gifts, batch editor or legality panel; for those use isleep2late-Files --editor <save>, or the Windows PKHaX under Wine.";
+	public const string GapLine = "PKHaX for Linux edits the party, boxes and money of a save, and hack-native saves through the hack editor. It has no event flags, mystery gifts, batch editor or legality panel; for those use isleep2late-Files --editor <save>.";
 
 	private static readonly IBrush Page = new SolidColorBrush(Color.Parse("#0F1626"));
 
@@ -32,6 +32,8 @@ public sealed class MainWindow : Window
 	private readonly ContentControl host = new();
 	private readonly Button save;
 	private LinuxSaveSession? session;
+	private bool discardConfirmed;
+	private bool closeConfirmed;
 
 	public MainWindow(string? start)
 	{
@@ -86,6 +88,17 @@ public sealed class MainWindow : Window
 		AddHandler(DragDrop.DragOverEvent, OnDragOver);
 		AddHandler(DragDrop.DragLeaveEvent, (_, _) => drop.SetHighlight(false));
 		AddHandler(DragDrop.DropEvent, OnDrop);
+		Closing += (_, e) =>
+		{
+			if (closeConfirmed || session is not { Dirty: true } unsaved)
+				return;
+			e.Cancel = true;
+			AskToLose($"{unsaved.FileName} has changes that were not written. Close PKHaX and lose them?", "Close and lose the changes", () =>
+			{
+				closeConfirmed = true;
+				Close();
+			});
+		};
 		Closed += (_, _) =>
 		{
 			session?.Dispose();
@@ -140,6 +153,23 @@ public sealed class MainWindow : Window
 
 	public Task OpenSaveAsync(string path, OpenHint? hint)
 	{
+		if (session is { Dirty: true } unsaved && !discardConfirmed)
+		{
+			AskToLose($"{unsaved.FileName} has changes that were not written. Open {Path.GetFileName(path)} and lose them?", "Lose the changes", () =>
+			{
+				discardConfirmed = true;
+				try
+				{
+					_ = OpenSaveAsync(path, hint);
+				}
+				catch (Exception ex)
+				{
+					status.Text = $"No save was opened: {ex.Message}";
+				}
+			});
+			return Task.CompletedTask;
+		}
+		discardConfirmed = false;
 		session?.Dispose();
 		session = null;
 		host.Content = null;
@@ -176,6 +206,39 @@ public sealed class MainWindow : Window
 			OpenKind.Ask => r.Sentence ?? IntakeText.Question,
 			_ => r.Sentence ?? IntakeText.NotASave,
 		};
+		Question(s);
+		host.Content = r.Kind switch
+		{
+			OpenKind.Stock => new StockSaveView(s, Changed),
+			OpenKind.Native when r.Native is { } model => new HackEditorView(model, null, s.CanWrite ? ApplyHack : null),
+			_ => null,
+		};
+		notes.Text = r.Notes.Count == 0 ? "" : "Notes: " + string.Join("; ", r.Notes);
+		Changed();
+	}
+
+	private void AskToLose(string asked, string loseLabel, Action lose)
+	{
+		question.Children.Clear();
+		question.Children.Add(new TextBlock { Text = asked, Foreground = DropPanel.Lit, TextWrapping = TextWrapping.Wrap });
+		var yes = DropPanel.MakeButton(loseLabel, DropPanel.Blue);
+		yes.Click += (_, _) => lose();
+		var keep = DropPanel.MakeButton("Keep editing", DropPanel.Blue);
+		keep.Click += (_, _) =>
+		{
+			if (session is { } kept)
+				Question(kept);
+			else
+				question.Children.Clear();
+		};
+		question.Children.Add(yes);
+		question.Children.Add(keep);
+	}
+
+	private void Question(LinuxSaveSession s)
+	{
+		question.Children.Clear();
+		var r = s.Result;
 		if (r.Banner is { } banner)
 			question.Children.Add(new TextBlock { Text = banner, Foreground = DropPanel.Lit, TextWrapping = TextWrapping.Wrap });
 		if (r.AsksUnmodified && r.UnmodifiedQuestion is { } asked)
@@ -202,14 +265,6 @@ public sealed class MainWindow : Window
 			none.Click += async (_, _) => await OpenSaveAsync(s.SavePath, new OpenHint { NoKit = true });
 			question.Children.Add(none);
 		}
-		host.Content = r.Kind switch
-		{
-			OpenKind.Stock => new StockSaveView(s, Changed),
-			OpenKind.Native when r.Native is { } model => new HackEditorView(model, null, s.CanWrite ? ApplyHack : null),
-			_ => null,
-		};
-		notes.Text = r.Notes.Count == 0 ? "" : "Notes: " + string.Join("; ", r.Notes);
-		Changed();
 	}
 
 	private string? ApplyHack(PKHaX.Hacks.Editing.HackMonEditModel edit)

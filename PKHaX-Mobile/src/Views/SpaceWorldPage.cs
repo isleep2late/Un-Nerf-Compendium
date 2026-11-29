@@ -38,8 +38,19 @@ public sealed class SpaceWorldPage : ContentPage
 
 		root.Add(Ui.SectionHeader("Space World '97"));
 		root.Add(Ui.Caption(sav.IsBattery
-			? "Battery file. The prototype writes this but can never read it back, so edits here are for reference and for flashing."
+			? "Battery file. The unpatched prototype writes this but cannot Continue from it; a build with a save patch loads it." // PKHaX
 			: $"Save state · player {sav.PlayerName} · party block 0x{sav.PartyOffset:X}"));
+
+		var (languageRow, languageButton) = Ui.PickerRow("Name language", LanguageText(sav, sav.Language)); // PKHaX: detected at load, switchable
+		languageButton.Clicked += async (_, _) =>
+		{
+			var picked = await PickerPage.ShowAsync("Name language", LanguageList(sav), (int)sav.Language);
+			if (picked is null) return;
+			sav.Language = (SW97Language)picked.Value.Value;
+			saves.RememberSpaceWorldLanguage();
+			Build();
+		};
+		root.Add(languageRow);
 
 		for (int i = 0; i < sav.PartyCount; i++)
 		{
@@ -70,6 +81,17 @@ public sealed class SpaceWorldPage : ContentPage
 		root.Add(BattleTypesCard(sav));
 		root.Add(Ui.Caption("Use \"Save changes to file\" on the main screen to write the state back."));
 	}
+
+	private static string LanguageText(SW97Save sav, SW97Language language) => language == SW97Language.Auto // PKHaX
+		? $"Auto: {sav.DetectedLanguage}"
+		: language.ToString();
+
+	private static IReadOnlyList<NamedValue> LanguageList(SW97Save sav) => // PKHaX
+	[
+		new((int)SW97Language.Auto, LanguageText(sav, SW97Language.Auto)),
+		new((int)SW97Language.Japanese, LanguageText(sav, SW97Language.Japanese)),
+		new((int)SW97Language.English, LanguageText(sav, SW97Language.English)),
+	];
 
 	private View SlotCard(SW97Save sav, int slot)
 	{

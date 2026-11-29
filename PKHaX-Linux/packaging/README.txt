@@ -52,6 +52,15 @@ Saves
     goes beside that file; the link stays as it is.
   * After a hack's own save format is written, open the save again before
     the next edit; the window says so and disables the save button.
+  * Changes stay in memory until "Save Changes Back". Opening another save,
+    or closing the window, asks first when there are changes that were not
+    written.
+  * A hack's own save format is written only for the three hack builds whose
+    edited saves were shown to load in the game: Pokemon Unbound 2.1.1.1,
+    Pokemon Radical Red 4.1 and Pokemon Emerald Seaglass 3.0. Saves of other
+    hacks that keep their own save format open read-only here, and the window
+    says why. For some of them isleep2late Files offers "Check this hack's
+    saves"; once that check passes, the save can be edited there.
   * Some saves open read-only, and the window says why: a hack's own save
     format whose writes have not been shown to work in the game, a hack with
     species, moves or items the stock editor cannot hold, a save PKHeX
@@ -66,8 +75,10 @@ Showdown text) and money. It has no event flags, mystery gifts, batch
 editor, box layout tools or legality panel. For those:
 
   * isleep2late Files: isleep2late-Files --editor <save>
-  * the Windows PKHaX.exe under Wine (needs the Windows .NET 10 Desktop
-    Runtime inside the Wine prefix; not tested by the PKHaX authors)
+  * not the Windows PKHaX.exe under Wine: under Wine 9.0 the zip's exe
+    needs the Windows .NET 10 Desktop Runtime inside the Wine prefix, and
+    a self-contained build draws its window but stops when any menu is
+    opened
 
 Licence
 -------

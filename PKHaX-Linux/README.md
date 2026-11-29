@@ -63,5 +63,7 @@ writes until the save is opened again.
 
 No event flags, mystery gifts, batch editor, box layout tools or legality
 panel; no 3DS images (export a profile from isleep2late Files instead). For
-the full editor: `isleep2late-Files --editor <save>`, or the Windows
-`PKHaX.exe` under Wine, which is a fallback nobody has tested.
+the full editor: `isleep2late-Files --editor <save>`. The Windows
+`PKHaX.exe` does not work under Wine 9.0 as tested: the zip's exe needs a
+.NET 10 Desktop Runtime in the Wine prefix, and a self-contained build draws
+its window but stops when any menu is opened. On Linux, use this build.

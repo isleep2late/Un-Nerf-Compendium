@@ -120,6 +120,14 @@ public sealed class SaveManager
 	/// 1997 prototype, so it is carried separately and edited through its own page.</summary>
 	public SW97Save? SpaceWorld { get; private set; }
 
+	private readonly SW97LanguageMemory spaceWorldLanguages = new(Path.Combine(FileSystem.AppDataDirectory, "sw97-languages.txt")); // PKHaX
+
+	public void RememberSpaceWorldLanguage() // PKHaX
+	{
+		if (SpaceWorld is not null)
+			spaceWorldLanguages.Remember(SpaceWorld);
+	}
+
 	/// <summary>When the open "save" actually lives inside an emulator save state, the session that
 	/// syncs edits back into the state container on write.</summary>
 	public SaveStateSession? StateSession { get; private set; }
@@ -214,6 +222,7 @@ public sealed class SaveManager
 			Save = null;
 			StateSession = null;
 			SpaceWorld = sw97;
+			spaceWorldLanguages.Apply(sw97); // PKHaX: a name language chosen by hand for this file is kept
 			Handle = handle;
 			originalBytes = asOpened;
 			return null;

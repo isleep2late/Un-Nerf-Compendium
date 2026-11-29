@@ -2,6 +2,15 @@ using System;
 
 namespace PKHeX.Core;
 
+/// PKHaX: what a name store did; Failed and TooLong leave the stored bytes as they were.
+public enum SW97NameWrite
+{
+    Unchanged,
+    Written,
+    Failed,
+    TooLong,
+}
+
 /// PKHaX: Space World '97 demo data, generated from the pret pokegold-spaceworld disassembly.
 public static class SW97Data
 {
@@ -454,6 +463,17 @@ public static class SW97Data
         return letters != 0;
     }
 
+    /// True when every byte is a character of the English patches' charset.
+    public static bool IsLatinText(ReadOnlySpan<byte> raw) // PKHaX
+    {
+        foreach (var b in raw)
+        {
+            if (b != 0xE6 && DecodeLatin(b) == '?')
+                return false;
+        }
+        return true;
+    }
+
     private static char DecodeLatin(byte b) => b switch
     {
         >= 0x80 and <= 0x99 => (char)('A' + b - 0x80),
@@ -508,12 +528,67 @@ public static class SW97Data
                 break;
             sb.Append(ch.Length == 0 ? '?' : ch);
         }
-        return sb.ToString();
+        return english ? sb.ToString() : UnfoldKana(sb.ToString()); // PKHaX
     }
 
     public static bool TryEncodeName(string text, Span<byte> dest) => TryEncodeName(text, dest, false);
 
+    /// Encodes into <paramref name="dest"/>; when a character has no code the destination is left untouched.
     public static bool TryEncodeName(string text, Span<byte> dest, bool english)
+    {
+        Span<byte> encoded = stackalloc byte[dest.Length]; // PKHaX: a failed encode no longer blanks the name
+        if (!TryEncodeNameCore(text, encoded, english))
+            return false;
+        encoded.CopyTo(dest);
+        return true;
+    }
+
+    /// PKHaX: leaves the bytes alone when the text is what they already decode to, when it cannot be encoded, or when it is too long.
+    public static SW97NameWrite WriteName(string text, Span<byte> dest, bool english)
+    {
+        if (text == DecodeName(dest, english))
+            return SW97NameWrite.Unchanged;
+        int runes = 0;
+        foreach (var _ in text.EnumerateRunes())
+            runes++;
+        if (runes > dest.Length - 1)
+            return SW97NameWrite.TooLong;
+        Span<byte> encoded = stackalloc byte[dest.Length];
+        if (!TryEncodeNameCore(text, encoded, english))
+            return SW97NameWrite.Failed;
+        if (encoded.SequenceEqual(dest))
+            return SW97NameWrite.Unchanged;
+        encoded.CopyTo(dest);
+        return SW97NameWrite.Written;
+    }
+
+    private static string UnfoldKana(string name) // PKHaX: shown as katakana when the rest of the name is katakana
+    {
+        bool katakana = false, folded = false;
+        foreach (var c in name)
+        {
+            if (c is 'り' or 'へ' or 'べ' or 'ぺ')
+                folded = true;
+            else if (c is >= 'ァ' and <= 'ヺ')
+                katakana = true;
+            else if (c is >= 'ぁ' and <= 'ゖ')
+                return name;
+        }
+        if (!katakana || !folded)
+            return name;
+        return name.Replace('り', 'リ').Replace('へ', 'ヘ').Replace('べ', 'ベ').Replace('ぺ', 'ペ');
+    }
+
+    private static string FoldKana(string s) => s switch // PKHaX
+    {
+        "リ" => "り",
+        "ヘ" => "へ",
+        "ベ" => "べ",
+        "ペ" => "ぺ",
+        _ => s,
+    };
+
+    private static bool TryEncodeNameCore(string text, Span<byte> dest, bool english) // PKHaX
     {
         dest.Fill(0x50);
         int i = 0;
@@ -531,6 +606,7 @@ public static class SW97Data
             }
             else
             {
+                s = FoldKana(s); // PKHaX: the demo font has one glyph for these pairs
                 for (int c = 0; c < 256; c++)
                 {
                     if (Charmap[c] == s)

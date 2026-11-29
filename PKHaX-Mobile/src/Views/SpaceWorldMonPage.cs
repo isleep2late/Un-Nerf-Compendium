@@ -61,11 +61,11 @@ public sealed class SpaceWorldMonPage : ContentPage
 		dvField = dv;
 		root.Add(dvRow);
 
-		var (nickRow, nick) = Ui.EntryRow("Nickname", mon.Nickname, maxLength: 5);
+		var (nickRow, nick) = Ui.EntryRow("Nickname", mon.Nickname, maxLength: Math.Max(SW97Save.NameLength - 1, mon.Nickname.Length)); // PKHaX: a stored 6-letter name loads whole, a new name stays at 5
 		nicknameField = nick;
 		root.Add(nickRow);
 
-		var (otRow, ot) = Ui.EntryRow("OT", mon.OTName, maxLength: 5);
+		var (otRow, ot) = Ui.EntryRow("OT", mon.OTName, maxLength: Math.Max(SW97Save.NameLength - 1, mon.OTName.Length)); // PKHaX
 		otField = ot;
 		root.Add(otRow);
 
@@ -87,6 +87,7 @@ public sealed class SpaceWorldMonPage : ContentPage
 		maxButton.Clicked += (_, _) =>
 		{
 			Commit();
+			_ = ShowNameNoticeAsync(); // PKHaX
 			var m = Mon;
 			m.DVs = 0xFFFF;
 			for (int i = 0; i < 5; i++)
@@ -101,6 +102,7 @@ public sealed class SpaceWorldMonPage : ContentPage
 		recalcButton.Clicked += (_, _) =>
 		{
 			Commit();
+			_ = ShowNameNoticeAsync(); // PKHaX
 			Mon.ApplyCalculatedStats();
 			ShowStats();
 		};
@@ -111,6 +113,7 @@ public sealed class SpaceWorldMonPage : ContentPage
 		{
 			Commit();
 			saves.SpaceWorld!.SyncSpeciesList();
+			await ShowNameNoticeAsync(); // PKHaX: shown before the page closes
 			await Shell.Current.Navigation.PopAsync();
 		};
 		root.Add(applyButton);
@@ -128,6 +131,7 @@ public sealed class SpaceWorldMonPage : ContentPage
 		if (picked is null) return;
 
 		Commit();
+		await ShowNameNoticeAsync(); // PKHaX
 		var mon = Mon;
 		if (disguiseToggle.IsToggled)
 		{
@@ -150,6 +154,7 @@ public sealed class SpaceWorldMonPage : ContentPage
 		if (picked is null) return;
 
 		Commit();
+		await ShowNameNoticeAsync(); // PKHaX
 		var mon = Mon;
 		mon.SetMove(index, picked.Value.Value, mon.GetPPUps(index));
 		moveButtons[index].Text = MoveText(mon, index);
@@ -171,9 +176,42 @@ public sealed class SpaceWorldMonPage : ContentPage
 		mon.Level = Ui.ParseInt(levelField.Text, mon.Level, 1, 255);
 		if (int.TryParse(dvField.Text, System.Globalization.NumberStyles.HexNumber, null, out int dv))
 			mon.DVs = dv;
-		if (!string.IsNullOrEmpty(nicknameField.Text))
-			SW97Data.TryEncodeName(nicknameField.Text, mon.NicknameRaw);
-		if (!string.IsNullOrEmpty(otField.Text))
-			SW97Data.TryEncodeName(otField.Text, mon.OTNameRaw);
+		if (!string.IsNullOrEmpty(nicknameField.Text)) // PKHaX: the save's language, untouched when unchanged, kept when it cannot be stored
+		{
+			var result = mon.SetNickname(nicknameField.Text);
+			ReportName("Nickname", nicknameField.Text, result);
+			if (result is SW97NameWrite.Failed or SW97NameWrite.TooLong)
+				nicknameField.Text = mon.Nickname;
+		}
+		if (!string.IsNullOrEmpty(otField.Text)) // PKHaX
+		{
+			var result = mon.SetOTName(otField.Text);
+			ReportName("OT", otField.Text, result);
+			if (result is SW97NameWrite.Failed or SW97NameWrite.TooLong)
+				otField.Text = mon.OTName;
+		}
+	}
+
+	private string nameNotice = string.Empty; // PKHaX
+
+	private void ReportName(string field, string text, SW97NameWrite result) // PKHaX
+	{
+		string line;
+		if (result == SW97NameWrite.Failed)
+			line = $"{field} has characters this save's charset does not contain: {text}. The stored name was kept. Check the name language on the party page.";
+		else if (result == SW97NameWrite.TooLong)
+			line = $"{field} is longer than {SW97Save.NameLength - 1} characters: {text}. The stored name was kept.";
+		else
+			return;
+		nameNotice = nameNotice.Length == 0 ? line : nameNotice + "\n" + line;
+	}
+
+	private async Task ShowNameNoticeAsync() // PKHaX
+	{
+		if (nameNotice.Length == 0)
+			return;
+		var text = nameNotice;
+		nameNotice = string.Empty;
+		await DisplayAlertAsync("Name kept", text, "OK");
 	}
 }

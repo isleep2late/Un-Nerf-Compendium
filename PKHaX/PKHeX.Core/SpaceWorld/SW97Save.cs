@@ -3,6 +3,14 @@ using System.IO;
 
 namespace PKHeX.Core;
 
+/// PKHaX: which charset and Pokedex position a Space World '97 file uses; Auto follows the detection made at load.
+public enum SW97Language
+{
+    Auto,
+    Japanese,
+    English,
+}
+
 /// PKHaX: Space World '97 demo party editing, for emulator save states and the 32 KB battery file.
 public sealed class SW97Save
 {
@@ -13,6 +21,7 @@ public sealed class SW97Save
     private const int WramStart = 0xC000;
     private const int AddressPartyCount = 0xD6AA;
     private const int AddressPlayerName = 0xCE67;
+    private const int AddressRivalName = 0xD258; // PKHaX
     private const int AddressBattleMon = 0xCA02;
     private const int AddressEnemyMon = 0xCDD9;
 
@@ -24,6 +33,23 @@ public sealed class SW97Save
     private const int BatteryGameData2 = BatteryGameData + BatteryGameDataLength;
     private const int BatteryGameData2Length = 0x71;
     private const int BatteryChecksum = 0x7FFD;
+    private const int BatteryRivalName = BatteryGameData + (AddressRivalName - AddressPlayerName); // PKHaX
+
+    /// PKHaX: the cartridge is MBC3 with a timer, so emulators append clock data to the 32 KB of RAM (mGBA writes 48 bytes; 16 and 44 are the other common sizes).
+    private static ReadOnlySpan<int> ClockFooterLengths => [16, 44, 48];
+
+    public static bool IsBatteryLength(int length) => length == BatterySize || ClockFooterLengths.Contains(length - BatterySize); // PKHaX
+
+    /// PKHaX: bytes after the 32 KB of a battery file; they are kept as they were on every write.
+    public int ClockFooterLength => IsBattery ? Data.Length - BatterySize : 0;
+
+    private const int OffsetOTNames = 8 + (PartyLength * MonSize); // PKHaX
+    private const int OffsetNicknames = OffsetOTNames + (PartyLength * NameLength);
+    private const int OffsetDexJapanese = OffsetNicknames + (PartyLength * NameLength);
+    private const int OffsetDexEnglish = OffsetNicknames + (PartyLength * 11);
+    private const int DexLength = 32;
+    private const int UnownLength = 26;
+    private const int LanguageSpan = OffsetDexEnglish + (DexLength * 2) + UnownLength;
 
     public const int BattleSpecies = 0x00;
     public const int BattleLevel = 0x0D;
@@ -36,12 +62,27 @@ public sealed class SW97Save
     public string FilePath { get; set; } = string.Empty;
     public SaveStateFile? Container { get; }
 
+    /// The language worked out once when the file was loaded; never Auto and never changed by an edit.
+    public SW97Language DetectedLanguage { get; } // PKHaX
+    public int LanguageScoreJapanese { get; }
+    public int LanguageScoreEnglish { get; }
+
+    /// Auto follows <see cref="DetectedLanguage"/>; Japanese or English overrides it for every name read and write.
+    public SW97Language Language { get; set; } = SW97Language.Auto; // PKHaX
+
+    public SW97Language EffectiveLanguage => Language == SW97Language.Auto ? DetectedLanguage : Language; // PKHaX
+
     private SW97Save(byte[] data, int partyOffset, bool battery, SaveStateFile? container = null)
     {
         Data = data;
         PartyOffset = partyOffset;
         IsBattery = battery;
         Container = container;
+        int player = battery ? BatteryGameData : GetWramOffset(AddressPlayerName); // PKHaX
+        int rival = battery ? BatteryRivalName : GetWramOffset(AddressRivalName);
+        DetectedLanguage = DetectLanguage(data, partyOffset, player, rival, out int japanese, out int english);
+        LanguageScoreJapanese = japanese;
+        LanguageScoreEnglish = english;
     }
 
     public static bool TryLoad(ReadOnlySpan<byte> input, string path, out SW97Save? result)
@@ -50,7 +91,7 @@ public sealed class SW97Save
         if (input.Length < BatteryParty + BatteryPartyLength)
             return false;
 
-        if (input.Length == BatterySize && IsBatteryValid(input))
+        if (IsBatteryLength(input.Length) && IsBatteryValid(input[..BatterySize])) // PKHaX: a clock footer stays in Data, untouched
         {
             result = new SW97Save(input.ToArray(), BatteryParty, true) { FilePath = path };
             return true;
@@ -150,29 +191,180 @@ public sealed class SW97Save
     }
 
     /// True when the loaded game is an English translation patch (retail Latin charset instead of the demo's Japanese one).
-    public bool IsEnglish
+    public bool IsEnglish => EffectiveLanguage == SW97Language.English; // PKHaX
+
+    /// PKHaX: scores independent signs of the Japanese and the English layout and charset; the higher score wins.
+    public static SW97Language DetectLanguage(ReadOnlySpan<byte> data, int party, int playerName, int rivalName, out int japanese, out int english)
     {
-        get
+        japanese = 0;
+        english = 0;
+        if (party < 0 || party + OffsetDexJapanese > data.Length)
+            return SW97Language.Japanese;
+        int count = Math.Min((int)data[party], PartyLength);
+
+        if (party + LanguageSpan <= data.Length)
         {
-            int offset = IsBattery ? -1 : GetWramOffset(AddressPlayerName);
-            if (offset >= 0 && SW97Data.IsLatinName(Data.AsSpan(offset, NameLength)))
-                return true;
-            if (PartyCount > 0)
+            var ownedJ = data.Slice(party + OffsetDexJapanese, DexLength);
+            var seenJ = data.Slice(party + OffsetDexJapanese + DexLength, DexLength);
+            var ownedE = data.Slice(party + OffsetDexEnglish, DexLength);
+            var seenE = data.Slice(party + OffsetDexEnglish + DexLength, DexLength);
+
+            int partyJ = 0, partyE = 0;
+            for (int i = 0; i < count; i++)
             {
-                int ot = PartyOffset + 8 + (PartyLength * MonSize);
-                return SW97Data.IsLatinName(Data.AsSpan(ot, NameLength));
+                int species = data[party + 1 + i];
+                if (species is 0 or > SW97Data.MaxSpeciesID)
+                    continue;
+                bool j = GetFlag(ownedJ, species - 1);
+                bool e = GetFlag(ownedE, species - 1);
+                if (j && !e)
+                    partyJ++;
+                if (e && !j)
+                    partyE++;
             }
-            return false;
+            japanese += Math.Min(partyJ, 3) * 2;
+            english += Math.Min(partyE, 3) * 2;
+
+            bool subsetJ = IsSubset(ownedJ, seenJ);
+            bool subsetE = IsSubset(ownedE, seenE);
+            if (subsetJ != subsetE)
+            {
+                if (subsetJ)
+                    japanese += 4;
+                else
+                    english += 4;
+            }
+
+            bool tailJ = ((ownedJ[DexLength - 1] | seenJ[DexLength - 1]) & 0xF8) == 0;
+            bool tailE = ((ownedE[DexLength - 1] | seenE[DexLength - 1]) & 0xF8) == 0;
+            if (tailJ != tailE)
+            {
+                if (tailJ)
+                    japanese += 4;
+                else
+                    english += 4;
+            }
+
+            if (data.Slice(party + OffsetDexJapanese, OffsetDexEnglish - OffsetDexJapanese).ContainsAnyExcept((byte)0))
+                japanese += 3;
+            else
+                english += 1;
+
+            bool listJ = IsUnownList(data.Slice(party + OffsetDexJapanese + (DexLength * 2), UnownLength));
+            bool listE = IsUnownList(data.Slice(party + OffsetDexEnglish + (DexLength * 2), UnownLength));
+            if (listJ != listE)
+            {
+                if (listJ)
+                    japanese += 2;
+                else
+                    english += 2;
+            }
         }
+
+        Span<int> offsets = stackalloc int[2 + (PartyLength * 2)];
+        Span<int> owners = stackalloc int[2 + (PartyLength * 2)];
+        owners.Clear();
+        int names = 0;
+        if (playerName >= 0 && playerName + NameLength <= data.Length)
+            offsets[names++] = playerName;
+        if (rivalName >= 0 && rivalName + NameLength <= data.Length)
+            offsets[names++] = rivalName;
+        for (int i = 0; i < count; i++)
+        {
+            offsets[names++] = party + OffsetOTNames + (i * NameLength);
+            owners[names] = data[party + 1 + i];
+            offsets[names++] = party + OffsetNicknames + (i * NameLength);
+        }
+
+        int nameJ = 0, nameE = 0, read = 0;
+        Span<byte> stored = stackalloc byte[NameLength];
+        bool allLatin = true;
+        for (int n = 0; n < names; n++)
+        {
+            var raw = data.Slice(offsets[n], NameLength);
+            int length = raw.IndexOf((byte)0x50);
+            if (length < 0)
+                length = NameLength;
+            if (length == 0 || raw[0] == 0)
+                continue;
+            bool repeat = false;
+            for (int k = 0; k < n && !repeat; k++)
+                repeat = owners[k] == owners[n] && raw.SequenceEqual(data.Slice(offsets[k], NameLength));
+            if (repeat)
+                continue;
+            read++;
+            bool latin = SW97Data.IsLatinText(raw[..length]);
+            if (!latin)
+            {
+                allLatin = false;
+                nameJ += 3;
+            }
+            else
+            {
+                if (Array.IndexOf(DefaultNamesJapanese, SW97Data.DecodeName(raw, false)) >= 0)
+                    nameJ += 2;
+                else if (Array.IndexOf(DefaultNamesEnglish, SW97Data.DecodeName(raw, true)) >= 0)
+                    nameE += 2;
+                if (length == NameLength)
+                    nameE += 1;
+            }
+            int species = owners[n];
+            if (species is 0 or > SW97Data.MaxSpeciesID)
+                continue;
+            if (SW97Data.TryEncodeName(SW97Data.SpeciesNamesJapanese[species], stored, false) && stored[..length].SequenceEqual(raw[..length]) && (length == NameLength || stored[length] == 0x50))
+            {
+                nameJ += 3;
+            }
+            else if (latin)
+            {
+                var text = SW97Data.DecodeName(raw, true);
+                if (text.Length >= 3 && SW97Data.SpeciesNames[species].StartsWith(text, StringComparison.Ordinal))
+                    nameE += 3;
+            }
+        }
+        japanese += Math.Min(nameJ, 8);
+        english += Math.Min(nameE, 8);
+
+        if (english != japanese)
+            return english > japanese ? SW97Language.English : SW97Language.Japanese;
+        return read != 0 && allLatin ? SW97Language.English : SW97Language.Japanese;
+    }
+
+    private static readonly string[] DefaultNamesJapanese = ["サトシ", "シゲル"]; // PKHaX
+    private static readonly string[] DefaultNamesEnglish = ["ASH", "KEN", "KOJI", "RED", "GOLD", "JACK"];
+
+    private static bool GetFlag(ReadOnlySpan<byte> flags, int index) => (flags[index >> 3] & (1 << (index & 7))) != 0; // PKHaX
+
+    private static bool IsSubset(ReadOnlySpan<byte> owned, ReadOnlySpan<byte> seen)
+    {
+        for (int i = 0; i < owned.Length; i++)
+        {
+            if ((owned[i] & ~seen[i]) != 0)
+                return false;
+        }
+        return true;
+    }
+
+    private static bool IsUnownList(ReadOnlySpan<byte> list)
+    {
+        bool ended = false;
+        foreach (var b in list)
+        {
+            if (b == 0)
+                ended = true;
+            else if (ended || b > UnownLength)
+                return false;
+        }
+        return true;
     }
 
     public SW97Mon GetMon(int slot)
     {
         ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual((uint)slot, (uint)PartyLength);
         int mon = PartyOffset + 8 + (slot * MonSize);
-        int ot = PartyOffset + 8 + (PartyLength * MonSize) + (slot * NameLength);
-        int nick = ot + (PartyLength * NameLength);
-        return new SW97Mon(Data, mon, ot, nick) { English = IsEnglish };
+        int ot = PartyOffset + OffsetOTNames + (slot * NameLength); // PKHaX
+        int nick = PartyOffset + OffsetNicknames + (slot * NameLength);
+        return new SW97Mon(Data, mon, ot, nick) { Owner = this }; // PKHaX: follows a later language switch
     }
 
     public void SyncSpeciesList()
@@ -187,7 +379,8 @@ public sealed class SW97Save
     {
         var mon = GetMon(slot);
         mon.Clear();
-        mon.Species = 1;
+        mon.NicknameRaw.Fill(0x50); // PKHaX: the species name is written in the save's language
+        mon.ApplyDisguise(1, true);
         mon.Level = 5;
         mon.Happiness = 70;
         if (slot != 0)
@@ -199,7 +392,6 @@ public sealed class SW97Save
         {
             mon.OTNameRaw.Fill(0x50);
         }
-        mon.NicknameRaw.Fill(0x50);
     }
 
     public int WramBase => PartyOffset - (AddressPartyCount - WramStart);

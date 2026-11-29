@@ -1,0 +1,194 @@
+{
+  "schema": "pkhax-profile/1",
+  "platform": "gb",
+  "base": "red-en",
+  "headerFamily": "gb:POKEMON RED",
+  "engine": {
+    "family": "gb1-pret",
+    "version": "red",
+    "ramLayout": "base",
+    "romLayout": "base"
+  },
+  "ram": {
+    "wChannelSoundIDs": {
+      "fixed": "0xC026",
+      "size": 8,
+      "type": "bytes",
+      "evidence": "Inherited",
+      "note": "pret symbol (red base of sig/pret-wram-gen1.json); the fast-forward song key reads it"
+    },
+    "wAudioROMBank": {
+      "fixed": "0xC0EF",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited",
+      "note": "201 bytes after wChannelSoundIDs in the pret audio RAM; the bank half of the fast-forward song key"
+    },
+    "wIsInBattle": {
+      "fixed": "0xD057",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited"
+    },
+    "wCurOpponent": {
+      "fixed": "0xD059",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited"
+    },
+    "wBattleResult": {
+      "fixed": "0xCF0B",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited"
+    },
+    "wCapturedMonSpecies": {
+      "fixed": "0xD11C",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited"
+    },
+    "wEnemyMonDVs": {
+      "fixed": "0xCFF1",
+      "size": 2,
+      "type": "bytes",
+      "evidence": "Inherited"
+    },
+    "wPartyMon1DVs": {
+      "fixed": "0xD186",
+      "size": 2,
+      "type": "bytes",
+      "evidence": "Inherited"
+    },
+    "wPartyCount": {
+      "fixed": "0xD163",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited"
+    },
+    "wPokeBallAnimData": {
+      "fixed": "0xD11E",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited"
+    },
+    "wEnemyMonSpecies2": {
+      "fixed": "0xCFD8",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited"
+    },
+    "wBattleType": {
+      "fixed": "0xD05A",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited"
+    },
+    "wEnemyMonSpecies": {
+      "fixed": "0xCFE5",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited"
+    },
+    "wEnemyMonLevel": {
+      "fixed": "0xCFF3",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited"
+    },
+    "wCurMap": {
+      "fixed": "0xD35E",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited"
+    },
+    "wWalkBikeSurfState": {
+      "fixed": "0xD700",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited"
+    },
+    "wNumSafariBalls": {
+      "fixed": "0xDA47",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited"
+    },
+    "wBoxCount": {
+      "fixed": "0xDA80",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited"
+    }
+  },
+  "party": {
+    "codec": "pk1",
+    "count": "@ram:wPartyCount"
+  },
+  "id": "red-en+unnerf-red",
+  "displayName": "Pokemon Red (Un-Nerf)",
+  "kind": "unnerf",
+  "inherits": "red-en",
+  "parent": "red-en",
+  "match": [
+    {
+      "sha1": "4719f60ec6fe1f0785dce0477d378ac14a41a182",
+      "crc32": "052cb98d",
+      "label": "plain"
+    }
+  ],
+  "save": {
+    "variant": "vanilla:SAV1"
+  },
+  "cheats": {
+    "sets": [
+      "curated:Red/Blue"
+    ]
+  },
+  "autoplay": {
+    "table": "RedBlue"
+  },
+  "magic": {
+    "catalog": "Red/Blue",
+    "fields": {
+      "InBattleFlag": "@ram:wIsInBattle",
+      "Gen1CurOpponent": "@ram:wCurOpponent",
+      "BattleEndedFlag": "@ram:wBattleResult",
+      "Gen1CapturedSpecies": "@ram:wCapturedMonSpecies",
+      "EnemyDvs": "@ram:wEnemyMonDVs",
+      "PartyDvs": "@ram:wPartyMon1DVs",
+      "Gen1PartyCount": "@ram:wPartyCount",
+      "Gen1BallVerdict": "@ram:wPokeBallAnimData",
+      "Gen1EnemySpecies2": "@ram:wEnemyMonSpecies2",
+      "Gen1BattleType": "@ram:wBattleType",
+      "Gen1EnemySpecies": "@ram:wEnemyMonSpecies",
+      "Gen1EnemyLevel": "@ram:wEnemyMonLevel",
+      "Gen1CurMap": "@ram:wCurMap",
+      "Gen1WalkBikeSurfState": "@ram:wWalkBikeSurfState",
+      "Gen1SafariBalls": "@ram:wNumSafariBalls",
+      "Gen1BoxCount": "@ram:wBoxCount"
+    },
+    "inBattleCatch": {
+      "mode": "verdictByte",
+      "site": "@ram:wPokeBallAnimData"
+    },
+    "encounters": "catalog:Red/Blue",
+    "trainerFly": "catalog:Gen1MapScripts",
+    "manip": "red"
+  },
+  "unNerf": {
+    "alreadyApplied": true,
+    "set": "compendium:red"
+  },
+  "refusals": {
+    "UnNerfToggle": "Un-Nerf is already applied to this image, so it is not offered a second time.",
+    "AutoGlitched": "Glitch Mode runs on the unpatched game; this copy has the Un-Nerf patch."
+  },
+  "sources": [
+    {
+      "kind": "measurement",
+      "path": "tools/ProfileGen/VanillaRows.cs",
+      "note": "result SHA-1 and CRC-32 of the Un-Nerf Compendium's gen1_rb/bps/Red_UnNerf.bps (build 4, compendium pull request 60) on the clean base, each patch re-applied and compared byte for byte; RAM symbols and save format are those of the base game"
+    }
+  ]
+}

@@ -4,13 +4,14 @@ using System.Linq;
 using PKHaX.Hacks.Analysis;
 using PKHaX.Hacks.Saves.Cfru;
 using PKHaX.Hacks.Saves.Expansion;
+using PKHaX.Hacks.Saves.Gb;
 using PKHaX.Hacks.Saves.Gen3;
 
 namespace PKHaX.Hacks.Saves;
 
 public static class HackSaves
 {
-    public static IReadOnlyList<string> Variants { get; } = [.. CfruVariant.All.Select(v => v.Id), ExpansionSave.VariantId, RetailGen3Save.VariantId];
+    public static IReadOnlyList<string> Variants { get; } = [.. CfruVariant.All.Select(v => v.Id), ExpansionSave.VariantId, RetailGen3Save.VariantId, GbHackSave.Gen1VariantId, GbHackSave.Gen2VariantId];
 
     public static bool Handles(string? variant) => variant is not null && Variants.Contains(variant, StringComparer.Ordinal);
 
@@ -25,6 +26,8 @@ public static class HackSaves
         }
         if (variant == RetailGen3Save.VariantId)
             return RetailGen3Save.TryOpen(data, evidence, out why);
+        if (GbHackSave.Handles(variant))
+            return GbHackSave.TryOpen(data, variant, evidence, out why);
         why = $"no hack-native save codec handles '{variant}' yet ({string.Join(", ", Variants)})";
         return null;
     }

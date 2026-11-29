@@ -36,6 +36,8 @@ public static class HackEditorText
 
 	public static string? EditNotes(HackMonEditModel edit)
 	{
+		if (edit.Changed.Count == 0 && edit.AppliedNotes is { } applied)
+			return applied;
 		var notes = new List<string>(edit.Notes);
 		if (edit.Original.Party is null && edit.Changed.Contains("Species") && edit.LevelFromExp is { } level)
 			notes.Add($"Level {level} by EXP.");
