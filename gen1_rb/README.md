@@ -98,7 +98,7 @@ When it is decided: when the Pokemon itself is created. A wild Pokemon gets its 
 battle starts, and the special move follows from them: an odd Special DV means it has the move (1 in 2), and for
 Psyduck, Poliwag and Snorlax the Speed DV picks which of the two. The move goes into the first empty move slot, or over
 the fourth move when all four are taken. A caught Pokemon keeps the same DVs, so it has the same move the wild one
-showed in battle. Gift Pokemon (Eevee, Lapras, the fossils, the Magikarp) are decided when they are handed over. Nothing
+showed in battle. Gift Pokemon (Eevee, Lapras, the fossils, the Magikarp) are decided when they are handed over. Known limit, found by a run on 2026-11-29: a gift that goes to the PC box because the party is full never gets the move (Lapras, 100 per game on Red and Blue: 0 of 90 odd-DV Lapras had Bite; with a free slot 55 of 55 did), so take gifts with a free slot in the party. Nothing
 is decided when the save file is created: save in front of Snorlax and each attempt is a fresh roll. Trainers'
 Pokemon are never affected.
 

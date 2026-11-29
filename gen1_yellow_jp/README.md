@@ -1,0 +1,211 @@
+# Gen 1 - Pocket Monsters Pikachu (Japanese Yellow): Pikachu Surf and Fly, the starter evolves and still follows, the truck, New York moves
+**UNTESTED BETA (build 1, 2026-11-29; no person has played a patched game yet).**
+
+Status: **not yet played by a person**. This is the Japanese counterpart of `gen1_yellow`: the same changes, made in the
+Japanese game, with the game's text left in Japanese (the three new truck messages are written in kana). The patches
+were built from the disassembly of the Japanese game (Narishma-gb/pokeyellow-jp, commit f282e72a): the unmodified build
+reproduces all four revisions byte for byte, the changes were made in the source, and each patch is the difference
+between the two builds of one revision. What was checked: every patch re-applies to its stated input and gives the
+stated output byte for byte; no existing code or data moved; the RAM and save layout are identical to the clean game.
+An automated tester then played all four revisions in an emulator (PyBoy) by key presses: Surf and Fly taught to Pikachu
+and Raichu from HM03 and HM02, surfing on Pikachu, the starter Raichu and its follower, the sailor, the dock without the
+ship, the truck Mew (running away, fainting it and catching it), the Pikachu's Beach minigame, the New York moves in
+wild battles and on the gift Eevee, and saves moved between the patched and the clean game, including a save made
+inside the dock. Not played: link play and trades, real hardware. Keep a backup of your save before you try them, and
+please report what misbehaves.
+
+**There is no English form of this patch.** No English translation of Japanese Yellow was available to build on, and
+none was written for this. The English translation projects used for Red, Green and Blue do not cover Yellow.
+
+- **Pikachu and Raichu can learn Surf and Fly** from HM03 and HM02 (two bits in each one's TM/HM compatibility data).
+  The clean game already shows the surfing Pikachu sprite for any Pikachu that knows Surf and already opens the
+  Pikachu's Beach minigame for it; with HM03 this no longer needs a Pikachu from the Nintendo 64 games.
+- **The starter Pikachu can evolve**: the Thunder Stone is no longer refused. A Raichu with your trainer ID and name
+  counts as the starter: it keeps walking behind you (drawn as Pikachu, as the game has no other follower picture) and
+  keeps its friendship, mood, voice and face screens. The surfing sprite and the beach minigame stay Pikachu-only.
+- **The truck**: after the S.S. Anne has left, the sailor in Vermilion City still says so but lets you through, so
+  you can return to the dock. The ship is gone: there is open water where it was, and the way onto it is closed.
+  Surf to the walkway on the right, use Strength (かいりき) from the party menu, then face the truck and press A: a
+  **level 5 Mew** jumps out as a wild battle. If it faints or you run, it is there again the next time; once caught it
+  is gone for good. Without Strength the truck only shows a hint. The truck does not move.
+- **Pokemon Center New York moves**: wild and gift Pokemon of the listed species have a 1 in 2 chance of knowing a
+  move that was only ever given out at the Pokemon Center New York (table below).
+
+The three new messages on the truck:
+
+| When | Text |
+|---|---|
+| Strength not in use | ふるい　トラックだ / かいりきを　つかえば / うらを　しらべられそうだ |
+| Strength in use | トラックの　うらから / なにかが　とびだしてきた！ |
+| Mew already caught | ふるい　トラックが / あるだけだ |
+
+## Files
+
+| File | For | What |
+|---|---|---|
+| `Pikachu_UnNerf.ips` | Rev 0 | everything above, IPS (798 bytes, 18 records) |
+| `bps/Pikachu_UnNerf.bps` | Rev 0 | the same change as a BPS (790 bytes, checks the input CRC32) |
+| `Pikachu11_UnNerf.ips` | Rev 1 | everything above, IPS (798 bytes, 18 records) |
+| `bps/Pikachu11_UnNerf.bps` | Rev 1 | the same change as a BPS (805 bytes, checks the input CRC32) |
+| `Pikachu12_UnNerf.ips` | Rev 2 | everything above, IPS (798 bytes, 18 records) |
+| `bps/Pikachu12_UnNerf.bps` | Rev 2 | the same change as a BPS (804 bytes, checks the input CRC32) |
+| `Pikachu13_UnNerf.ips` | Rev 3 | everything above, IPS (798 bytes, 18 records) |
+| `bps/Pikachu13_UnNerf.bps` | Rev 3 | the same change as a BPS (792 bytes, checks the input CRC32) |
+
+One patch per revision; a patch for one revision does not fit another.
+
+## Input (exact), how to apply, output
+
+| Game | Input SHA-1 | Input CRC32 | Output SHA-1 | Output CRC32 |
+|---|---|---|---|---|
+| Rev 0 | `1fb6c264e950d97ce3fd99b347e485b2150df4ff` | `4ec85504` | `2a59f6154451191721c394a3153d69a7c45dd584` | `0035e98b` |
+| Rev 1 | `28e4b8531ea4ea1de5a396fccb0cfba51b06b149` | `a2545d33` | `7bb051de5db10ff03ff62d68de3445851315faa7` | `2e359cb6` |
+| Rev 2 | `91864ecdf26d1c593bde4d9ed615520eb57d5e41` | `fd3da7ff` | `f72922e273d0aad715951253816a79f2121ff818` | `41406caf` |
+| Rev 3 | `a40298a8123613ee60cd7aab204d788b8425976e` | `e9e6483a` | `786b795504a318c3d8eefe08dcc6ac65191ff332` | `5ddef8bb` |
+
+The inputs are the four revisions of ポケットモンスター ピカチュウ (Japan, Game Boy, SGB enhanced, 1,048,576 bytes),
+listed in the disassembly as "Pocket Monsters - Yellow (J) (V1.0)" to "(V1.3)". The header version byte at `0x14C` is
+`00`, `01`, `02` or `03`. Check your dump's SHA-1 first; other games and regions are not supported. The IPS files do
+not check the input; the BPS files refuse a wrong input. Apply with Floating IPS, Lunar IPS, Rom Patcher JS or any
+IPS/BPS tool. The result must have the output SHA-1 above. The ROM size is unchanged; the header checksums are already
+correct in the output.
+
+Saves are compatible both ways with the clean game: nothing in the save file or in RAM was added or moved. The truck
+Mew uses three event flags the clean game never reads. A save made inside the dock loads in the clean game too; the
+clean game then draws the ship again, while the dock's warp count and sign list stay as they were saved until the map
+is entered afresh. In the clean game a starter Raichu is an ordinary Raichu and does not follow.
+
+## What each change does (ROM offsets)
+
+Offsets are the same in all four revisions unless two are given (Rev 0 / Rev 1 to 3).
+
+| Feature | Offset | Size | Where (pokeyellow-jp) |
+|---|---|---|---|
+| Surf and Fly | `0x38698`, `0x386B4` | 1 byte each | TM/HM bits of Pikachu and Raichu in `BaseStats` |
+| Starter evolves | `0xD8BF` / `0xD8B6` | 1 byte | `ItemUseEvoStone`: the refusal branch is never taken |
+| Starter Raichu | `0xFCDC5`, `0xFCE27`, `0xFD0DF` | 16 bytes | `IsStarterPikachuAliveInOurParty`, `IsThisMonStarterPikachu`, `IsPlayerPikachuAsleepInParty`: the species test accepts Pikachu or Raichu |
+| Sailor | `0x1A18D` | 2 bytes | `VermilionCityDefaultScript`: `jr nz, .ship_departed` becomes `ret nz` |
+| Sailor | `0x1A2D2`, `0x1A306` | 1 and 16 bytes | `VermilionCitySailor1Text`: the "ship set sail" branch also lets you pass, like the ticket branch |
+| Dock | `0x1E5D5` | 3 bytes | the first instruction of `VermilionDock_Script` becomes a jump to the new code (the script and text addresses the game stores in the save stay the clean ones) |
+| Dock | `0x1E73F` | 2 bytes | the dock's one text entry (an unused empty text) now points at the truck text |
+| Dock | `0x1FFEB` | 15 bytes, new | end of bank 7: two short entry points that call the new code in bank `$3F` |
+| New York moves | `0xF5A1` / `0xF598` | 5 bytes | `_AddPartyMon`: the move fill goes through the new routine |
+| New York moves | `0xFE30` / `0xFE27` | 157 bytes, new | end of bank 3: routine and table for gift Pokemon |
+| New York moves | `0x3F048` | 5 bytes | `LoadEnemyMonData`: the wild move fill goes through the new routine |
+| New York moves | `0x3FFE3` | 18 bytes, new | end of bank `$0F`: entry point that calls the new code in bank `$3F` for wild battles |
+| All of the above | `0xFF262` | 455 bytes, new | end of bank `$3F`: the shared starter species test (12 bytes), the wild-battle routine and table, the dock script (sets the two truck signs at (20,0) and (21,0), removes the ship and its entrance once it has left, checks whether Mew was caught), the truck script and its three texts |
+| Header | `0x14E` | 2 bytes | global checksum |
+
+Where the new code sits: banks 7 and `$0F` of this game are full to within 21 and 29 bytes, so the dock script and the
+wild-battle routine could not go at the end of those banks as in the English patch. They sit in bank `$3F` and are
+reached through short entry points.
+
+The space the new code uses is not blank in any revision. The ends of these banks hold leftover bytes, which the
+disassembly keeps as `garbage` files, and the new code replaces the first bytes of those leftovers; every leftover
+byte after it is unchanged. Only the bank 3 block in Revision 3 is fully blank. Clean bytes that are neither `00` nor
+`FF` under each new block (counted by a script):
+
+| Block | Size | Rev 0 | Rev 1 | Rev 2 | Rev 3 |
+|---|---|---|---|---|---|
+| end of bank 3, `0xFE30` / `0xFE27` | 157 | 139 | 106 | 104 | 0 |
+| end of bank 7, `0x1FFEB` | 15 | 14 | 14 | 14 | 4 |
+| end of bank `$0F`, `0x3FFE3` | 18 | 18 | 17 | 17 | 18 |
+| end of bank `$3F`, `0xFF262` | 455 | 434 | 259 | 251 | 434 |
+| Total | 645 | 605 | 396 | 386 | 456 |
+
+That these bytes are unused rests on the disassembly, not on their being blank: the unmodified tree rebuilds all four
+ROMs byte for byte with these bytes as unnamed data, the clean build has no label inside any of the four blocks, and
+no test run reached them. It was not proved by tracing every possible access.
+
+The dock's map header and object data are not changed: the two truck signs are written to RAM by the dock's map
+script, in the same RAM fields the game fills from the object data.
+
+## Pokemon Center New York moves in this patch
+
+The New York machines (2001 to 2003) only served Gold, Silver and Crystal. These are the 33 species and move pairs from
+that list where both the species and the move exist in Generation I, so the real ones could be traded back through the
+Time Capsule. None of them can be obtained in the clean games.
+
+| Species | Special move |
+|---|---|
+| Spearow | SonicBoom |
+| Nidoran (female) | Lovely Kiss |
+| Nidoran (male) | Lovely Kiss |
+| Oddish | Leech Seed |
+| Psyduck | Petal Dance, Tri Attack |
+| Poliwag | Growth, Lovely Kiss |
+| Machop | Thrash |
+| Bellsprout | Lovely Kiss |
+| Tentacool | Confuse Ray |
+| Ponyta | Low Kick |
+| Doduo | Low Kick |
+| Magnemite | Agility |
+| Voltorb | Agility |
+| Onix | Sharpen |
+| Drowzee | Amnesia |
+| Cubone | Fury Attack |
+| Lickitung | DoubleSlap |
+| Horsea | Haze |
+| Goldeen | Swords Dance |
+| Scyther | SonicBoom |
+| Pinsir | Rock Throw |
+| Tauros | Quick Attack |
+| Magikarp | Bubble |
+| Lapras | Bite |
+| Eevee | Growth |
+| Omanyte | Rock Throw |
+| Kabuto | Rock Throw |
+| Aerodactyl | Rock Throw |
+| Snorlax | Lovely Kiss, Splash |
+| Dratini | Hydro Pump |
+
+When it is decided: when the Pokemon itself is created. A wild Pokemon gets its hidden stats (DVs) at the moment the
+battle starts, and the special move follows from them: an odd Special DV means it has the move (1 in 2), and for
+Psyduck, Poliwag and Snorlax the Speed DV picks which of the two. The move goes into the first empty move slot, or over
+the fourth move when all four are taken. A caught Pokemon keeps the same DVs, so it has the same move the wild one
+showed in battle. Gift Pokemon (Eevee, Lapras, the fossils, the Magikarp) are decided when they are handed over. Nothing
+is decided when the save file is created: save in front of Snorlax and each attempt is a fresh roll. Trainers'
+Pokemon are never affected.
+
+Source: Bulbapedia, "List of PCNY event Pokemon distributions in Generation II".
+
+## Notes
+
+- A legality checker will flag a Pikachu or Raichu that knows Fly, a truck Mew with your own trainer name, and most Pokemon carrying a New York move. Surf on
+  Pikachu is accepted only where the checker allows Pokemon Stadium moves.
+- Link trades with a clean game should work; the clean game treats these Pokemon as ordinary data. This was not run.
+- The new Japanese text has not been proofread by a native speaker.
+- Not checked: real cartridges, Super Game Boy, link cable play, the Nintendo 64 games, the Game Boy Printer.
+
+## What was tested, and how
+
+All of this was run on all four revisions with PyBoy (headless, DMG mode). 79 checks per revision, 316 in total, 0
+failed. A new game was started by key presses; the party, bag, badges and event flags were then written to RAM, and the
+player was sent to the test place by changing the destination of the bedroom stairs warp in RAM and walking onto it.
+Everything after that was key presses unless it says otherwise. The same key presses were run on the clean ROM as a
+control.
+
+| What | How | Result |
+|---|---|---|
+| Patches | IPS and BPS applied to the clean ROM with two separately written appliers | stated output, byte for byte; BPS refuses a wrong input |
+| Surf and Fly | HM03 and HM02 used from the bag on Pikachu and on Raichu | all four learned; on the clean ROM none |
+| Surfing | Surf chosen from the party menu on the pier | surfing; the player sprite in video RAM is the surfing Pikachu picture |
+| Pikachu's Beach | talked to the man in the Summer Beach House | minigame starts for a Pikachu taught Surf by HM03; not for a Raichu with Surf; not on the clean ROM |
+| Starter | Thunder Stone used from the bag | starter Pikachu becomes Raichu, the stone is used up; on the clean ROM it is refused |
+| Starter Raichu | walked, turned to it, pressed A | it follows and answers; a Raichu of another trainer does not; on the clean ROM a Raichu with your ID does not |
+| Sailor, ship in port | walked onto the sailor's tile | no ticket: pushed back; with ticket: dock entered, ship there, boarding works |
+| Ship leaves | left the ship with the HM01 flag set | the departure plays and the player is walked out, as on the clean ROM; going back in shows the dock without the ship |
+| Sailor, ship gone | walked onto the sailor's tile | patched: let through into the dock; clean: pushed back |
+| Dock | looked at map RAM, walked down the pier | ship blocks replaced by walkway and water, one warp left, the old entrance cannot be walked onto |
+| Truck | A without Strength; Strength from the party menu, then A | hint text only; then a wild level 5 Mew |
+| Mew | ran; fought until it fainted; threw a Master Ball | there again after running and after fainting; caught: in the party at level 5; afterwards the truck shows text only |
+| New York moves, wild | battle started by writing the species to RAM (the way the game starts its fixed encounters); 32 species, levels 5 and 40, 60 each | every moveset is the clean moveset plus the special move exactly when the Special DV is odd; 1782 of 3600 (Rev 0) and 1804 of 3600 (Rev 1, 2, 3) had the move; both moves seen for Psyduck, Poliwag and Snorlax; the two unlisted species never had one |
+| New York moves, gift | the Eevee in Celadon taken by key presses 300 times with random press timing | Growth exactly when the Special DV is odd; 127, 155, 141 and 143 of 300 on Rev 0 to 3; never on the clean ROM |
+| Saves | saved by key presses, loaded in the other ROM | dock save with the caught Mew loads on the clean ROM and back; a clean save loads on the patched ROM, Surf is taught there, and that save loads on the clean ROM again |
+| Layout | compared the symbol files of both builds | all RAM and save labels at the same address (3420 in Rev 0, 3422 in Rev 1 to 3); of the ROM labels (17408 in Rev 0, 17410 in Rev 1 to 3) only one moved, a label inside the 16 rewritten bytes of the sailor's text |
+| Space used | counted the clean bytes under the four new blocks | see the table under the offsets: 605, 396, 386 and 456 of the 645 replaced bytes are not `00`/`FF` in Rev 0 to 3; the clean build has no label inside the blocks |
+
+Not tested: a person playing; real hardware; link play and trades; using Fly in the field; the starter Raichu at a
+Pokemon Center and in the PC box; gift Pokemon other than Eevee; wild battles started by walking in grass; trainer
+battles (their Pokemon have fixed DVs with an even Special DV, and the routine returns before the table for them, but no
+trainer battle was run).

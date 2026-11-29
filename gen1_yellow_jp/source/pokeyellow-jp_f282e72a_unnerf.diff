@@ -1,0 +1,665 @@
+diff --git a/constants/event_constants.asm b/constants/event_constants.asm
+index dfb913f3..4e50ba1d 100644
+--- a/constants/event_constants.asm
++++ b/constants/event_constants.asm
+@@ -573,7 +573,10 @@
+ 	const EVENT_WALKED_PAST_GUARD_AFTER_SS_ANNE_LEFT
+ 	const EVENT_STARTED_WALKING_OUT_OF_DOCK
+ 	const EVENT_WALKED_OUT_OF_DOCK
+-	const_skip 11
++	const EVENT_UNNERF_TRUCK_MEW_PENDING
++	const EVENT_UNNERF_CAUGHT_TRUCK_MEW
++	const EVENT_UNNERF_TRUCK_MEW_PARITY
++	const_skip 8
+ 	const EVENT_BEAT_SS_ANNE_8_TRAINER_0
+ 	const EVENT_BEAT_SS_ANNE_8_TRAINER_1
+ 	const EVENT_BEAT_SS_ANNE_8_TRAINER_2
+diff --git a/constants/unnerf_constants.asm b/constants/unnerf_constants.asm
+new file mode 100644
+index 00000000..80820b85
+--- /dev/null
++++ b/constants/unnerf_constants.asm
+@@ -0,0 +1,4 @@
++DEF UNNERF_BANK07_SIZE EQU 15
++DEF UNNERF_BANK0F_SIZE EQU 18
++DEF UNNERF_BANK3F_SIZE EQU 455
++DEF UNNERF_BANK03_SIZE EQU 157
+diff --git a/data/pokemon/base_stats/pikachu.asm b/data/pokemon/base_stats/pikachu.asm
+index 4a7f5e80..355990c0 100644
+--- a/data/pokemon/base_stats/pikachu.asm
++++ b/data/pokemon/base_stats/pikachu.asm
+@@ -18,7 +18,7 @@
+ 	     DOUBLE_EDGE,  PAY_DAY,      SUBMISSION,   SEISMIC_TOSS, RAGE,         \
+ 	     THUNDERBOLT,  THUNDER,      MIMIC,        DOUBLE_TEAM,  REFLECT,      \
+ 	     BIDE,         SWIFT,        SKULL_BASH,   REST,         THUNDER_WAVE, \
+-	     SUBSTITUTE,   FLASH
++	     SUBSTITUTE,   FLASH,        FLY,          SURF
+ 	; end
+ 
+ 	db 0 ; padding
+diff --git a/data/pokemon/base_stats/raichu.asm b/data/pokemon/base_stats/raichu.asm
+index a5c5acea..8f10b7d2 100644
+--- a/data/pokemon/base_stats/raichu.asm
++++ b/data/pokemon/base_stats/raichu.asm
+@@ -18,7 +18,7 @@
+ 	     DOUBLE_EDGE,  HYPER_BEAM,   PAY_DAY,      SUBMISSION,   SEISMIC_TOSS, \
+ 	     RAGE,         THUNDERBOLT,  THUNDER,      MIMIC,        DOUBLE_TEAM,  \
+ 	     REFLECT,      BIDE,         SWIFT,        SKULL_BASH,   REST,         \
+-	     THUNDER_WAVE, SUBSTITUTE,   FLASH
++	     THUNDER_WAVE, SUBSTITUTE,   FLASH,        FLY,          SURF
+ 	; end
+ 
+ 	db 0 ; padding
+diff --git a/engine/battle/core.asm b/engine/battle/core.asm
+index 970d1f3a..9e48d403 100644
+--- a/engine/battle/core.asm
++++ b/engine/battle/core.asm
+@@ -6277,7 +6277,9 @@ LoadEnemyMonData:
+ 	dec de
+ 	xor a
+ 	ld [wLearningMovesFromDayCare], a
+-	predef WriteMonMoves ; get moves based on current level
++	call UnNerfBattleMoves
++	nop
++	nop
+ .loadMovePPs
+ 	ld hl, wEnemyMonMoves
+ 	ld de, wEnemyMonPP - 1
+diff --git a/engine/battle/unnerf_battle_moves.asm b/engine/battle/unnerf_battle_moves.asm
+new file mode 100644
+index 00000000..93f276da
+--- /dev/null
++++ b/engine/battle/unnerf_battle_moves.asm
+@@ -0,0 +1,6 @@
++UnNerfBattleMoves:
++	predef WriteMonMoves
++	ld a, [wIsInBattle]
++	dec a
++	ret nz
++	farjp UnNerfBattleMovesBody
+diff --git a/engine/items/item_effects.asm b/engine/items/item_effects.asm
+index bb2dffbb..cbdbd2cb 100644
+--- a/engine/items/item_effects.asm
++++ b/engine/items/item_effects.asm
+@@ -832,7 +832,7 @@ ItemUseEvoStone:
+ 	call Func_d85d
+ 	jr nc, .noEffect
+ 	callfar IsThisPartyMonStarterPikachu
+-	jr nc, .notPlayerPikachu
++	jr .notPlayerPikachu
+ 	ldpikacry e, PikachuCry28
+ 	callfar PlayPikachuSoundClip
+ 	ld a, [wWhichPokemon]
+diff --git a/engine/overworld/update_map.asm b/engine/overworld/update_map.asm
+index d98a0941..d62aef72 100644
+--- a/engine/overworld/update_map.asm
++++ b/engine/overworld/update_map.asm
+@@ -46,7 +46,7 @@ ReplaceTileBlock:
+ 	call CompareHLWithBC
+ 	ret c ; return if the replaced tile block is above the map view in memory
+ 
+-RedrawMapView:
++RedrawMapView::
+ 	ld a, [wIsInBattle]
+ 	inc a
+ 	ret z
+diff --git a/engine/pikachu/pikachu_emotions.asm b/engine/pikachu/pikachu_emotions.asm
+index f178b827..1aca1143 100644
+--- a/engine/pikachu/pikachu_emotions.asm
++++ b/engine/pikachu/pikachu_emotions.asm
+@@ -324,10 +324,10 @@ IsPlayerPikachuAsleepInParty:
+ 	ld hl, wPartySpecies
+ 	add hl, bc
+ 	ld a, [hl]
+-	cp $ff
+-	jr z, .done
+-	cp STARTER_PIKACHU
++	call UnNerfIsStarterSpecies
++	jr c, .done
+ 	jr nz, .curMonNotStarterPikachu
++	nop
+ 	callfar IsThisPartyMonStarterPikachu
+ 	jr nc, .curMonNotStarterPikachu
+ 	ld a, [wWhichPokemon]
+diff --git a/engine/pikachu/pikachu_status.asm b/engine/pikachu/pikachu_status.asm
+index 53c50e50..637909d6 100644
+--- a/engine/pikachu/pikachu_status.asm
++++ b/engine/pikachu/pikachu_status.asm
+@@ -7,9 +7,8 @@ IsStarterPikachuAliveInOurParty::
+ 	pop hl
+ 	ld a, [hli]
+ 	push hl
+-	inc a
+-	jr z, .noPlayerPikachu
+-	cp STARTER_PIKACHU + 1
++	call UnNerfIsStarterSpecies
++	jr c, .noPlayerPikachu
+ 	jr nz, .curMonNotPlayerPikachu
+ 	ld h, d
+ 	ld l, e
+@@ -79,8 +78,7 @@ IsThisPartyMonStarterPikachu::
+ IsThisMonStarterPikachu:
+ 	ld a, [wWhichPokemon]
+ 	call AddNTimes
+-	ld a, [hl]
+-	cp STARTER_PIKACHU
++	call UnNerfIsStarterSpeciesAtHL
+ 	jr nz, .notPlayerPikachu
+ 	ld bc, wPartyMon1OTID - wPartyMon1
+ 	add hl, bc
+diff --git a/engine/pokemon/add_mon.asm b/engine/pokemon/add_mon.asm
+index 427047e7..1ee7c89a 100644
+--- a/engine/pokemon/add_mon.asm
++++ b/engine/pokemon/add_mon.asm
+@@ -196,7 +196,9 @@ _AddPartyMon::
+ 	dec de
+ 	xor a
+ 	ld [wLearningMovesFromDayCare], a
+-	predef WriteMonMoves
++	call UnNerfAddMonMoves
++	nop
++	nop
+ 	pop de
+ 	ld a, [wPlayerID]  ; set trainer ID to player ID
+ 	inc de
+diff --git a/engine/pokemon/unnerf_add_mon_moves.asm b/engine/pokemon/unnerf_add_mon_moves.asm
+new file mode 100644
+index 00000000..bf5e6168
+--- /dev/null
++++ b/engine/pokemon/unnerf_add_mon_moves.asm
+@@ -0,0 +1,8 @@
++UnNerfAddMonMoves:
++	push de
++	predef WriteMonMoves
++	pop de
++	ld hl, MON_DVS + 1 - MON_MOVES
++	add hl, de
++	ld c, [hl]
++	unnerf_special_move
+diff --git a/engine/unnerf_bank3f.asm b/engine/unnerf_bank3f.asm
+new file mode 100644
+index 00000000..e5c4a6b6
+--- /dev/null
++++ b/engine/unnerf_bank3f.asm
+@@ -0,0 +1,138 @@
++UnNerfIsStarterSpeciesAtHL::
++	ld a, [hl]
++UnNerfIsStarterSpecies::
++	cp $ff
++	jr nz, .check
++	scf
++	ret
++.check
++	sub STARTER_PIKACHU
++	and $fe
++	ret
++
++UnNerfBattleMovesBody::
++	ld de, wEnemyMonMoves
++	ld a, [wEnemyMonDVs + 1]
++	ld c, a
++	unnerf_special_move
++
++UnNerfDockBody::
++	call EnableAutoTextBoxDrawing
++	ld a, 2
++	ld [wNumSigns], a
++	ld hl, wSignCoords
++	xor a
++	ld [hli], a
++	ld a, 20
++	ld [hli], a
++	xor a
++	ld [hli], a
++	ld [hl], 21
++	ld hl, wSignTextIDs
++	ld a, TEXT_VERMILIONDOCK_TRUCK
++	ld [hli], a
++	ld [hl], a
++	ld hl, wCurrentMapScriptFlags
++	bit BIT_CUR_MAP_LOADED_1, [hl]
++	res BIT_CUR_MAP_LOADED_1, [hl]
++	call nz, UnNerfDockRemoveShip
++	CheckEvent EVENT_UNNERF_TRUCK_MEW_PENDING
++	jr z, .done
++	ld a, [wBattleResult]
++	cp $ff
++	jr z, .done
++	push af
++	ResetEvent EVENT_UNNERF_TRUCK_MEW_PENDING
++	pop af
++	cp $2
++	jr nz, .done
++	ld a, [wEnemyMonSpecies2]
++	cp MEW
++	jr nz, .done
++	call UnNerfDockCountParity
++	ld b, a
++	CheckEvent EVENT_UNNERF_TRUCK_MEW_PARITY
++	ld a, 0
++	jr z, .gotOld
++	inc a
++.gotOld
++	cp b
++	jr z, .done
++	SetEvent EVENT_UNNERF_CAUGHT_TRUCK_MEW
++.done
++	ld hl, VermilionDock_Script.resume
++	ret
++
++UnNerfDockCountParity:
++	ld a, [wPartyCount]
++	ld b, a
++	ld a, [wBoxCount]
++	add b
++	and 1
++	ret
++
++UnNerfDockRemoveShip:
++	CheckEvent EVENT_SS_ANNE_LEFT
++	ret z
++	ld a, 1
++	ld [wNumberOfWarps], a
++	hlowcoord 5, 1, VERMILION_DOCK_WIDTH
++	ld a, $1
++	call .row
++	hlowcoord 5, 2, VERMILION_DOCK_WIDTH
++	ld a, $d
++	call .row
++	farjp RedrawMapView
++
++.row
++	ld [hli], a
++	ld [hli], a
++	ld [hli], a
++	ld [hl], a
++	ret
++
++UnNerfTruckBody::
++	CheckEvent EVENT_UNNERF_CAUGHT_TRUCK_MEW
++	ld hl, .JustATruckText
++	jr nz, .print
++	ld a, [wStatusFlags1]
++	bit BIT_STRENGTH_ACTIVE, a
++	ld hl, .CouldMoveText
++	jr z, .print
++	SetEvent EVENT_UNNERF_TRUCK_MEW_PENDING
++	call UnNerfDockCountParity
++	jr z, .even
++	SetEvent EVENT_UNNERF_TRUCK_MEW_PARITY
++	jr .parityDone
++.even
++	ResetEvent EVENT_UNNERF_TRUCK_MEW_PARITY
++.parityDone
++	ld a, $ff
++	ld [wBattleResult], a
++	ld a, MEW
++	ld [wCurOpponent], a
++	ld a, 5
++	ld [wCurEnemyLevel], a
++	ld hl, .MovedText
++.print
++	call PrintText
++	ld hl, TextScriptEnd
++	ret
++
++.JustATruckText:
++	text "ふるい　トラックが"
++	line "あるだけだ"
++	done
++
++.CouldMoveText:
++	text "ふるい　トラックだ"
++
++	para "かいりきを　つかえば"
++	line "うらを　しらべられそうだ"
++	done
++
++.MovedText:
++	text "トラックの　うらから"
++	line "なにかが　とびだしてきた！"
++	done
++UnNerfBank3FEnd:
+diff --git a/garbage.asm b/garbage.asm
+index 6934bbf9..e090e04e 100644
+--- a/garbage.asm
++++ b/garbage.asm
+@@ -48,11 +48,11 @@ IF DEF(_REV0) || DEF(_REV1) || DEF(_REV2)
+ 
+ 	SECTION "Garbage 3", ROMX, BANK[3]
+ 	IF DEF(_REV0)
+-		INCBIN "garbage/rev_0/garbage_3.bin"
++		INCBIN "garbage/rev_0/garbage_3.bin", UNNERF_BANK03_SIZE
+ 	ELIF DEF(_REV1)
+-		INCBIN "garbage/rev_1/garbage_3.bin"
++		INCBIN "garbage/rev_1/garbage_3.bin", UNNERF_BANK03_SIZE
+ 	ELIF DEF(_REV2)
+-		INCBIN "garbage/rev_2/garbage_3.bin"
++		INCBIN "garbage/rev_2/garbage_3.bin", UNNERF_BANK03_SIZE
+ 	ENDC
+ 
+ 
+@@ -92,13 +92,11 @@ ENDC
+ 
+ SECTION "Garbage 7", ROMX
+ IF DEF(_REV0)
+-	INCBIN "garbage/rev_0/garbage_7.bin"
++	INCBIN "garbage/rev_0/garbage_7.bin", UNNERF_BANK07_SIZE
+ ELIF DEF(_REV1)
+-	INCBIN "garbage/rev_1/garbage_7.bin"
++	INCBIN "garbage/rev_1/garbage_7.bin", UNNERF_BANK07_SIZE
+ ELIF DEF(_REV2)
+-	INCBIN "garbage/rev_2/garbage_7.bin"
+-ELIF DEF(_REV3)
+-	db $56, $7F, $56, $57
++	INCBIN "garbage/rev_2/garbage_7.bin", UNNERF_BANK07_SIZE
+ ENDC
+ 
+ 
+@@ -178,13 +176,13 @@ ENDC
+ 
+ SECTION "Garbage 15", ROMX
+ IF DEF(_REV0)
+-	INCBIN "garbage/rev_0/garbage_15.bin"
++	INCBIN "garbage/rev_0/garbage_15.bin", UNNERF_BANK0F_SIZE
+ ELIF DEF(_REV1)
+-	INCBIN "garbage/rev_1/garbage_15.bin"
++	INCBIN "garbage/rev_1/garbage_15.bin", UNNERF_BANK0F_SIZE
+ ELIF DEF(_REV2)
+-	INCBIN "garbage/rev_2/garbage_15.bin"
++	INCBIN "garbage/rev_2/garbage_15.bin", UNNERF_BANK0F_SIZE
+ ELIF DEF(_REV3)
+-	INCBIN "garbage/rev_3/garbage_15.bin"
++	INCBIN "garbage/rev_3/garbage_15.bin", UNNERF_BANK0F_SIZE
+ ENDC
+ 
+ 
+@@ -648,11 +646,11 @@ ENDC
+ 
+ SECTION "Garbage 63", ROMX
+ IF DEF(_REV0)
+-	INCBIN "garbage/rev_0/garbage_63.bin"
++	INCBIN "garbage/rev_0/garbage_63.bin", UNNERF_BANK3F_SIZE
+ ELIF DEF(_REV1)
+-	INCBIN "garbage/rev_1/garbage_63.bin"
++	INCBIN "garbage/rev_1/garbage_63.bin", UNNERF_BANK3F_SIZE
+ ELIF DEF(_REV2)
+-	INCBIN "garbage/rev_2/garbage_63.bin"
++	INCBIN "garbage/rev_2/garbage_63.bin", UNNERF_BANK3F_SIZE
+ ELIF DEF(_REV3)
+-	INCBIN "garbage/rev_3/garbage_63.bin"
++	INCBIN "garbage/rev_3/garbage_63.bin", UNNERF_BANK3F_SIZE
+ ENDC
+diff --git a/includes.asm b/includes.asm
+index 69f1214a..86a725bd 100644
+--- a/includes.asm
++++ b/includes.asm
+@@ -57,3 +57,6 @@ INCLUDE "constants/pikachu_emotion_constants.asm"
+ IF DEF(_YELLOW_VC)
+ 	INCLUDE "vc/vc_constants.asm"
+ ENDC
++
++INCLUDE "constants/unnerf_constants.asm"
++INCLUDE "macros/unnerf.asm"
+diff --git a/layout.link b/layout.link
+index 3773c23f..d2838498 100644
+--- a/layout.link
++++ b/layout.link
+@@ -46,6 +46,7 @@ ROMX $2
+ 	; Rev.0 - Rev.2: "Garbage 2"
+ ROMX $3
+ 	"bank3"
++	"Un-Nerf Add Mon Moves"
+ 	; Rev.0 - Rev.2: "Garbage 3"
+ ROMX $4
+  	"bank4"
+@@ -67,6 +68,7 @@ ROMX $7
+ 	"Clear Save"
+ 	"Maps 4"
+ 	"Hidden Events 1"
++	"Un-Nerf Vermilion Dock"
+ 	"Garbage 7"
+ ROMX $8
+ 	"Sound Effect Headers 2"
+@@ -101,6 +103,7 @@ ROMX $e
+ 	; Rev.0 - Rev.2: "Garbage 14"
+ ROMX $f
+ 	"Battle Core"
++	"Un-Nerf Battle Moves"
+ 	"Garbage 15"
+ ROMX $10
+ 	"bank10"
+@@ -278,6 +281,7 @@ ROMX $3e
+ ROMX $3f
+ 	"Overworld Pikachu"
+ 	"NPC Sprites 3"
++	"Un-Nerf Bank 3F"
+ 	"Garbage 63"
+ WRAM0
+ 	"Audio RAM"
+diff --git a/macros/unnerf.asm b/macros/unnerf.asm
+new file mode 100644
+index 00000000..4ca9b6a5
+--- /dev/null
++++ b/macros/unnerf.asm
+@@ -0,0 +1,103 @@
++MACRO unnerf_special_move
++	bit 0, c
++	ret z
++	ld a, [wCurPartySpecies]
++	ld b, a
++	ld a, c
++	swap a
++	and 3
++	ld c, a
++	push de
++	ld hl, .Table
++	ld d, 0
++.count
++	ld a, [hli]
++	cp -1
++	jr z, .counted
++	cp b
++	jr nz, .skip
++	inc d
++.skip
++	inc hl
++	jr .count
++.counted
++	ld a, d
++	and a
++	jr z, .none
++	ld a, c
++.mod
++	cp d
++	jr c, .picked
++	sub d
++	jr .mod
++.picked
++	ld c, a
++	ld hl, .Table
++.find
++	ld a, [hli]
++	cp b
++	jr nz, .next
++	ld a, c
++	and a
++	jr z, .found
++	dec c
++.next
++	inc hl
++	jr .find
++.found
++	ld c, [hl]
++	pop hl
++	ld b, NUM_MOVES
++.slot
++	ld a, [hl]
++	cp c
++	ret z
++	and a
++	jr z, .write
++	dec b
++	jr z, .write
++	inc hl
++	jr .slot
++.write
++	ld [hl], c
++	ret
++.none
++	pop de
++	ret
++
++.Table:
++	db SPEAROW, SONICBOOM
++	db NIDORAN_F, LOVELY_KISS
++	db NIDORAN_M, LOVELY_KISS
++	db ODDISH, LEECH_SEED
++	db PSYDUCK, PETAL_DANCE
++	db PSYDUCK, TRI_ATTACK
++	db POLIWAG, GROWTH
++	db POLIWAG, LOVELY_KISS
++	db MACHOP, THRASH
++	db BELLSPROUT, LOVELY_KISS
++	db TENTACOOL, CONFUSE_RAY
++	db PONYTA, LOW_KICK
++	db DODUO, LOW_KICK
++	db MAGNEMITE, AGILITY
++	db VOLTORB, AGILITY
++	db ONIX, SHARPEN
++	db DROWZEE, AMNESIA
++	db CUBONE, FURY_ATTACK
++	db LICKITUNG, DOUBLESLAP
++	db HORSEA, HAZE
++	db GOLDEEN, SWORDS_DANCE
++	db SCYTHER, SONICBOOM
++	db PINSIR, ROCK_THROW
++	db TAUROS, QUICK_ATTACK
++	db MAGIKARP, BUBBLE
++	db LAPRAS, BITE
++	db EEVEE, GROWTH
++	db OMANYTE, ROCK_THROW
++	db KABUTO, ROCK_THROW
++	db AERODACTYL, ROCK_THROW
++	db SNORLAX, LOVELY_KISS
++	db SNORLAX, SPLASH
++	db DRATINI, HYDRO_PUMP
++	db -1
++ENDM
+diff --git a/main.asm b/main.asm
+index 88c0029f..df9230f7 100644
+--- a/main.asm
++++ b/main.asm
+@@ -411,3 +411,17 @@ INCLUDE "engine/pikachu/pikachu_emotions.asm"
+ INCLUDE "engine/pikachu/pikachu_movement.asm"
+ INCLUDE "engine/pikachu/pikachu_pic_animation.asm"
+ INCLUDE "engine/debug/debug_menu.asm"
++
++
++SECTION "Un-Nerf Battle Moves", ROMX
++
++INCLUDE "engine/battle/unnerf_battle_moves.asm"
++	DEF UNNERF_BANK0F_ACTUAL = @ - UnNerfBattleMoves
++	ASSERT UNNERF_BANK0F_ACTUAL == UNNERF_BANK0F_SIZE, "size {d:UNNERF_BANK0F_ACTUAL}"
++
++
++SECTION "Un-Nerf Add Mon Moves", ROMX
++
++INCLUDE "engine/pokemon/unnerf_add_mon_moves.asm"
++	DEF UNNERF_BANK03_ACTUAL = @ - UnNerfAddMonMoves
++	ASSERT UNNERF_BANK03_ACTUAL == UNNERF_BANK03_SIZE, "size {d:UNNERF_BANK03_ACTUAL}"
+diff --git a/maps.asm b/maps.asm
+index 7195ebdb..0215cd20 100644
+--- a/maps.asm
++++ b/maps.asm
+@@ -1263,3 +1263,17 @@ INCLUDE "scripts/BillsHouse_2.asm"
+ INCLUDE "scripts/ViridianForest_2.asm"
+ INCLUDE "scripts/SSAnne2FRooms_2.asm"
+ INCLUDE "scripts/SilphCo11F_2.asm"
++
++
++SECTION "Un-Nerf Vermilion Dock", ROMX
++
++INCLUDE "scripts/VermilionDockUnNerf.asm"
++	DEF UNNERF_BANK07_ACTUAL = @ - UnNerfDock_Script
++	ASSERT UNNERF_BANK07_ACTUAL == UNNERF_BANK07_SIZE, "size {d:UNNERF_BANK07_ACTUAL}"
++
++
++SECTION "Un-Nerf Bank 3F", ROMX
++
++INCLUDE "engine/unnerf_bank3f.asm"
++	DEF UNNERF_BANK3F_ACTUAL = @ - UnNerfIsStarterSpeciesAtHL
++	ASSERT UNNERF_BANK3F_ACTUAL == UNNERF_BANK3F_SIZE, "size {d:UNNERF_BANK3F_ACTUAL}"
+diff --git a/scripts/VermilionCity.asm b/scripts/VermilionCity.asm
+index 73c48b3a..d5a6c106 100644
+--- a/scripts/VermilionCity.asm
++++ b/scripts/VermilionCity.asm
+@@ -67,7 +67,8 @@ VermilionCityDefaultScript:
+ 	ldh [hTextID], a
+ 	call DisplayTextID
+ 	CheckEvent EVENT_SS_ANNE_LEFT
+-	jr nz, .ship_departed
++	ret nz
++	nop
+ 	ld b, S_S_TICKET
+ 	predef GetQuantityOfItemInBag
+ 	ld a, b
+@@ -211,13 +212,16 @@ VermilionCitySailor1Text:
+ 	jr .end
+ .player_has_ticket
+ 	ld hl, .FlashedTicketText
+-	call PrintText
+-	ld a, SCRIPT_VERMILIONCITY_PLAYER_ALLOWED_TO_PASS
+-	ld [wVermilionCityCurScript], a
+-	jr .end
++	jr .print_and_allow
+ .ship_departed
+ 	ld hl, .ShipSetSailText
++.print_and_allow
+ 	call PrintText
++	ld a, SCRIPT_VERMILIONCITY_PLAYER_ALLOWED_TO_PASS
++	ld [wVermilionCityCurScript], a
++	nop
++	nop
++	nop
+ .end
+ 	jp TextScriptEnd
+ 
+diff --git a/scripts/VermilionDock.asm b/scripts/VermilionDock.asm
+index bcbb48e4..8475a4c1 100644
+--- a/scripts/VermilionDock.asm
++++ b/scripts/VermilionDock.asm
+@@ -1,5 +1,6 @@
+ VermilionDock_Script:
+-	call EnableAutoTextBoxDrawing
++	jp UnNerfDock_Script
++.resume
+ 	CheckEventHL EVENT_STARTED_WALKING_OUT_OF_DOCK
+ 	jr nz, .walking_out_of_dock
+ 	CheckEventReuseHL EVENT_GOT_HM01
+@@ -209,7 +210,7 @@ VermilionDock_EraseSSAnne:
+ 
+ VermilionDock_TextPointers:
+ 	def_text_pointers
+-	dw_const VermilionDockUnusedText, TEXT_VERMILIONDOCK_UNUSED
++	dw_const VermilionDockTruckText, TEXT_VERMILIONDOCK_TRUCK
+ 
+ VermilionDockUnusedText:
+ 	text_start
+diff --git a/scripts/VermilionDockUnNerf.asm b/scripts/VermilionDockUnNerf.asm
+new file mode 100644
+index 00000000..2412cc7c
+--- /dev/null
++++ b/scripts/VermilionDockUnNerf.asm
+@@ -0,0 +1,11 @@
++UnNerfDock_Script:
++	ld hl, UnNerfDockBody
++	jr UnNerfDockFar
++
++VermilionDockTruckText:
++	text_asm
++	ld hl, UnNerfTruckBody
++UnNerfDockFar:
++	ld b, BANK(UnNerfDockBody)
++	call Bankswitch
++	jp hl

@@ -1,0 +1,449 @@
+diff --git a/constants/event_constants.asm b/constants/event_constants.asm
+index 4f169880..91d615c1 100644
+--- a/constants/event_constants.asm
++++ b/constants/event_constants.asm
+@@ -561,7 +561,10 @@
+ 	const EVENT_WALKED_PAST_GUARD_AFTER_SS_ANNE_LEFT
+ 	const EVENT_STARTED_WALKING_OUT_OF_DOCK
+ 	const EVENT_WALKED_OUT_OF_DOCK
+-	const_skip 11
++	const EVENT_UNNERF_TRUCK_MEW_PENDING
++	const EVENT_UNNERF_CAUGHT_TRUCK_MEW
++	const EVENT_UNNERF_TRUCK_MEW_PARITY
++	const_skip 8
+ 	const EVENT_BEAT_SS_ANNE_8_TRAINER_0
+ 	const EVENT_BEAT_SS_ANNE_8_TRAINER_1
+ 	const EVENT_BEAT_SS_ANNE_8_TRAINER_2
+diff --git a/data/maps/objects/VermilionDock.asm b/data/maps/objects/VermilionDock.asm
+index f8143aaa..79a169a1 100644
+--- a/data/maps/objects/VermilionDock.asm
++++ b/data/maps/objects/VermilionDock.asm
+@@ -1,4 +1,4 @@
+-VermilionDock_Object:
++VermilionDockOld_Object:
+ 	db $f ; border block
+ 
+ 	def_warps
+diff --git a/data/pokemon/base_stats/pikachu.asm b/data/pokemon/base_stats/pikachu.asm
+index 4a7f5e80..355990c0 100644
+--- a/data/pokemon/base_stats/pikachu.asm
++++ b/data/pokemon/base_stats/pikachu.asm
+@@ -18,7 +18,7 @@
+ 	     DOUBLE_EDGE,  PAY_DAY,      SUBMISSION,   SEISMIC_TOSS, RAGE,         \
+ 	     THUNDERBOLT,  THUNDER,      MIMIC,        DOUBLE_TEAM,  REFLECT,      \
+ 	     BIDE,         SWIFT,        SKULL_BASH,   REST,         THUNDER_WAVE, \
+-	     SUBSTITUTE,   FLASH
++	     SUBSTITUTE,   FLASH,        FLY,          SURF
+ 	; end
+ 
+ 	db 0 ; padding
+diff --git a/data/pokemon/base_stats/raichu.asm b/data/pokemon/base_stats/raichu.asm
+index a5c5acea..8f10b7d2 100644
+--- a/data/pokemon/base_stats/raichu.asm
++++ b/data/pokemon/base_stats/raichu.asm
+@@ -18,7 +18,7 @@
+ 	     DOUBLE_EDGE,  HYPER_BEAM,   PAY_DAY,      SUBMISSION,   SEISMIC_TOSS, \
+ 	     RAGE,         THUNDERBOLT,  THUNDER,      MIMIC,        DOUBLE_TEAM,  \
+ 	     REFLECT,      BIDE,         SWIFT,        SKULL_BASH,   REST,         \
+-	     THUNDER_WAVE, SUBSTITUTE,   FLASH
++	     THUNDER_WAVE, SUBSTITUTE,   FLASH,        FLY,          SURF
+ 	; end
+ 
+ 	db 0 ; padding
+diff --git a/engine/battle/core.asm b/engine/battle/core.asm
+index 6753d706..ee60cb36 100644
+--- a/engine/battle/core.asm
++++ b/engine/battle/core.asm
+@@ -6261,7 +6261,9 @@ LoadEnemyMonData:
+ 	dec de
+ 	xor a
+ 	ld [wLearningMovesFromDayCare], a
+-	predef WriteMonMoves ; get moves based on current level
++	call UnNerfBattleMoves
++	nop
++	nop
+ .loadMovePPs
+ 	ld hl, wEnemyMonMoves
+ 	ld de, wEnemyMonPP - 1
+diff --git a/engine/battle/unnerf_battle_moves.asm b/engine/battle/unnerf_battle_moves.asm
+new file mode 100644
+index 00000000..aa7db1ca
+--- /dev/null
++++ b/engine/battle/unnerf_battle_moves.asm
+@@ -0,0 +1,9 @@
++UnNerfBattleMoves:
++	predef WriteMonMoves
++	ld a, [wIsInBattle]
++	dec a
++	ret nz
++	ld de, wEnemyMonMoves
++	ld a, [wEnemyMonDVs + 1]
++	ld c, a
++	unnerf_special_move
+diff --git a/engine/overworld/update_map.asm b/engine/overworld/update_map.asm
+index 53a5592d..83774c0e 100644
+--- a/engine/overworld/update_map.asm
++++ b/engine/overworld/update_map.asm
+@@ -46,7 +46,7 @@ ReplaceTileBlock:
+ 	call CompareHLWithBC
+ 	ret c ; return if the replaced tile block is above the map view in memory
+ 
+-RedrawMapView:
++RedrawMapView::
+ 	ld a, [wIsInBattle]
+ 	inc a
+ 	ret z
+diff --git a/engine/pokemon/add_mon.asm b/engine/pokemon/add_mon.asm
+index 96ba8528..568c4494 100644
+--- a/engine/pokemon/add_mon.asm
++++ b/engine/pokemon/add_mon.asm
+@@ -190,7 +190,9 @@ _AddPartyMon::
+ 	dec de
+ 	xor a
+ 	ld [wLearningMovesFromDayCare], a
+-	predef WriteMonMoves
++	call UnNerfAddMonMoves
++	nop
++	nop
+ 	pop de
+ 	ld a, [wPlayerID]  ; set trainer ID to player ID
+ 	inc de
+diff --git a/engine/pokemon/unnerf_add_mon_moves.asm b/engine/pokemon/unnerf_add_mon_moves.asm
+new file mode 100644
+index 00000000..f0fa2e62
+--- /dev/null
++++ b/engine/pokemon/unnerf_add_mon_moves.asm
+@@ -0,0 +1,8 @@
++UnNerfAddMonMoves:
++	push de
++	predef WriteMonMoves
++	pop de
++	ld hl, (wPartyMon1DVs + 1) - wPartyMon1Moves
++	add hl, de
++	ld c, [hl]
++	unnerf_special_move
+diff --git a/macros/unnerf.asm b/macros/unnerf.asm
+new file mode 100644
+index 00000000..fc7676e3
+--- /dev/null
++++ b/macros/unnerf.asm
+@@ -0,0 +1,103 @@
++MACRO unnerf_special_move
++	bit 0, c
++	ret z
++	ld a, [wcf91]
++	ld b, a
++	ld a, c
++	swap a
++	and 3
++	ld c, a
++	push de
++	ld hl, .Table
++	ld d, 0
++.count
++	ld a, [hli]
++	cp -1
++	jr z, .counted
++	cp b
++	jr nz, .skip
++	inc d
++.skip
++	inc hl
++	jr .count
++.counted
++	ld a, d
++	and a
++	jr z, .none
++	ld a, c
++.mod
++	cp d
++	jr c, .picked
++	sub d
++	jr .mod
++.picked
++	ld c, a
++	ld hl, .Table
++.find
++	ld a, [hli]
++	cp b
++	jr nz, .next
++	ld a, c
++	and a
++	jr z, .found
++	dec c
++.next
++	inc hl
++	jr .find
++.found
++	ld c, [hl]
++	pop hl
++	ld b, NUM_MOVES
++.slot
++	ld a, [hl]
++	cp c
++	ret z
++	and a
++	jr z, .write
++	dec b
++	jr z, .write
++	inc hl
++	jr .slot
++.write
++	ld [hl], c
++	ret
++.none
++	pop de
++	ret
++
++.Table:
++	db SPEAROW, SONICBOOM
++	db NIDORAN_F, LOVELY_KISS
++	db NIDORAN_M, LOVELY_KISS
++	db ODDISH, LEECH_SEED
++	db PSYDUCK, PETAL_DANCE
++	db PSYDUCK, TRI_ATTACK
++	db POLIWAG, GROWTH
++	db POLIWAG, LOVELY_KISS
++	db MACHOP, THRASH
++	db BELLSPROUT, LOVELY_KISS
++	db TENTACOOL, CONFUSE_RAY
++	db PONYTA, LOW_KICK
++	db DODUO, LOW_KICK
++	db MAGNEMITE, AGILITY
++	db VOLTORB, AGILITY
++	db ONIX, SHARPEN
++	db DROWZEE, AMNESIA
++	db CUBONE, FURY_ATTACK
++	db LICKITUNG, DOUBLESLAP
++	db HORSEA, HAZE
++	db GOLDEEN, SWORDS_DANCE
++	db SCYTHER, SONICBOOM
++	db PINSIR, ROCK_THROW
++	db TAUROS, QUICK_ATTACK
++	db MAGIKARP, BUBBLE
++	db LAPRAS, BITE
++	db EEVEE, GROWTH
++	db OMANYTE, ROCK_THROW
++	db KABUTO, ROCK_THROW
++	db AERODACTYL, ROCK_THROW
++	db SNORLAX, LOVELY_KISS
++	db SNORLAX, SPLASH
++	db DRATINI, HYDRO_PUMP
++	db -1
++ENDM
+diff --git a/main.asm b/main.asm
+index 1e30ce5c..16aa8606 100644
+--- a/main.asm
++++ b/main.asm
+@@ -363,3 +363,15 @@ INCLUDE "engine/items/tm_prices.asm"
+ SECTION "bank2D", ROMX
+ 
+ INCLUDE "engine/battle/stats_functions.asm"	
++
++
++INCLUDE "macros/unnerf.asm"
++
++SECTION "Un-Nerf Battle Moves", ROMX, BANK[$0f]
++
++INCLUDE "engine/battle/unnerf_battle_moves.asm"
++
++
++SECTION "Un-Nerf Add Mon Moves", ROMX, BANK[$03]
++
++INCLUDE "engine/pokemon/unnerf_add_mon_moves.asm"
+diff --git a/maps.asm b/maps.asm
+index f4cb40ee..892e7894 100644
+--- a/maps.asm
++++ b/maps.asm
+@@ -1237,3 +1237,8 @@ INCLUDE "data/maps/headers/AgathasRoom.asm"
+ INCLUDE "scripts/AgathasRoom.asm"
+ INCLUDE "data/maps/objects/AgathasRoom.asm"
+ AgathasRoom_Blocks: INCBIN "maps/AgathasRoom.blk"
++
++
++SECTION "Un-Nerf Vermilion Dock", ROMX, BANK[$07]
++
++INCLUDE "scripts/VermilionDockUnNerf.asm"
+diff --git a/scripts/VermilionCity.asm b/scripts/VermilionCity.asm
+index 629bb0c8..60571faf 100644
+--- a/scripts/VermilionCity.asm
++++ b/scripts/VermilionCity.asm
+@@ -51,7 +51,8 @@ VermilionCityScript0:
+ 	ldh [hSpriteIndexOrTextID], a
+ 	call DisplayTextID
+ 	CheckEvent EVENT_SS_ANNE_LEFT
+-	jr nz, .shipHasDeparted
++	ret nz
++	nop
+ 	ld b, S_S_TICKET
+ 	predef GetQuantityOfItemInBag
+ 	ld a, b
+@@ -180,13 +181,16 @@ VermilionCityText3:
+ 	jr .end
+ .playerHasTicket
+ 	ld hl, SSAnneFlashedTicketText
+-	call PrintText
+-	ld a, $4
+-	ld [wVermilionCityCurScript], a
+-	jr .end
++	jr .printAndAllow
+ .shipHasDeparted
+ 	ld hl, SSAnneNotHereText
++.printAndAllow
+ 	call PrintText
++	ld a, $4
++	ld [wVermilionCityCurScript], a
++	nop
++	nop
++	nop
+ .end
+ 	jp TextScriptEnd
+ 
+diff --git a/scripts/VermilionDock.asm b/scripts/VermilionDock.asm
+index 728675eb..57c651c5 100644
+--- a/scripts/VermilionDock.asm
++++ b/scripts/VermilionDock.asm
+@@ -1,5 +1,6 @@
+ VermilionDock_Script:
+-	call EnableAutoTextBoxDrawing
++	jp UnNerfDock_Script
++VermilionDock_ScriptResume:
+ 	CheckEventHL EVENT_STARTED_WALKING_OUT_OF_DOCK
+ 	jr nz, .asm_1db8d
+ 	CheckEventReuseHL EVENT_GOT_HM01
+@@ -209,7 +210,7 @@ VermilionDock_EraseSSAnne:
+ 	ret
+ 
+ VermilionDock_TextPointers:
+-	dw VermilionDockText1
++	dw VermilionDockTruckText
+ 
+ VermilionDockText1:
+ 	text_far _VermilionDockText1
+diff --git a/scripts/VermilionDockUnNerf.asm b/scripts/VermilionDockUnNerf.asm
+new file mode 100644
+index 00000000..2740c80e
+--- /dev/null
++++ b/scripts/VermilionDockUnNerf.asm
+@@ -0,0 +1,121 @@
++UnNerfDock_Script:
++	call EnableAutoTextBoxDrawing
++	ld hl, wCurrentMapScriptFlags
++	bit 5, [hl]
++	res 5, [hl]
++	call nz, UnNerfDockRemoveShip
++	CheckEvent EVENT_UNNERF_TRUCK_MEW_PENDING
++	jr z, .done
++	ld a, [wBattleResult]
++	cp $ff
++	jr z, .done
++	push af
++	ResetEvent EVENT_UNNERF_TRUCK_MEW_PENDING
++	pop af
++	cp $2
++	jr nz, .done
++	ld a, [wEnemyMonSpecies2]
++	cp MEW
++	jr nz, .done
++	call UnNerfDockCountParity
++	ld b, a
++	CheckEvent EVENT_UNNERF_TRUCK_MEW_PARITY
++	ld a, 0
++	jr z, .gotOld
++	inc a
++.gotOld
++	cp b
++	jr z, .done
++	SetEvent EVENT_UNNERF_CAUGHT_TRUCK_MEW
++.done
++	jp VermilionDock_ScriptResume
++
++UnNerfDockCountParity:
++	ld a, [wPartyCount]
++	ld b, a
++	ld a, [wNumInBox]
++	add b
++	and 1
++	ret
++
++UnNerfDockRemoveShip:
++	CheckEvent EVENT_SS_ANNE_LEFT
++	ret z
++	ld a, 1
++	ld [wNumberOfWarps], a
++	hlowcoord 5, 1, VERMILION_DOCK_WIDTH
++	ld a, $1
++	call .row
++	hlowcoord 5, 2, VERMILION_DOCK_WIDTH
++	ld a, $d
++	call .row
++	farjp RedrawMapView
++
++.row
++	ld [hli], a
++	ld [hli], a
++	ld [hli], a
++	ld [hl], a
++	ret
++
++VermilionDockTruckText:
++	text_asm
++	CheckEvent EVENT_UNNERF_CAUGHT_TRUCK_MEW
++	ld hl, .JustATruckText
++	jr nz, .print
++	ld a, [wd728]
++	bit 0, a
++	ld hl, .CouldMoveText
++	jr z, .print
++	SetEvent EVENT_UNNERF_TRUCK_MEW_PENDING
++	call UnNerfDockCountParity
++	jr z, .even
++	SetEvent EVENT_UNNERF_TRUCK_MEW_PARITY
++	jr .parityDone
++.even
++	ResetEvent EVENT_UNNERF_TRUCK_MEW_PARITY
++.parityDone
++	ld a, $ff
++	ld [wBattleResult], a
++	ld a, MEW
++	ld [wCurOpponent], a
++	ld a, 5
++	ld [wCurEnemyLVL], a
++	ld hl, .MovedText
++.print
++	call PrintText
++	jp TextScriptEnd
++
++.JustATruckText:
++	text "It's just an old"
++	line "truck."
++	done
++
++.CouldMoveText:
++	text "An old truck."
++
++	para "It might take"
++	line "some STRENGTH to"
++	cont "check behind it."
++	done
++
++.MovedText:
++	text "Something jumped"
++	line "out from behind"
++	cont "the truck!"
++	done
++
++VermilionDock_Object:
++	db $f
++
++	def_warps
++	warp 14,  0, 5, LAST_MAP
++	warp 14,  2, 1, SS_ANNE_1F
++
++	def_signs
++	sign 20,  0, 1
++	sign 21,  0, 1
++
++	def_objects
++
++	def_warps_to VERMILION_DOCK
