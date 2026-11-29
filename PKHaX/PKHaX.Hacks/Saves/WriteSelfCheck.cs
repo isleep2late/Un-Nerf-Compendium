@@ -6,6 +6,7 @@ using PKHaX.Hacks.Editing;
 using PKHaX.Hacks.Records;
 using PKHaX.Hacks.Saves.Cfru;
 using PKHaX.Hacks.Saves.Expansion;
+using PKHaX.Hacks.Saves.Gb;
 using PKHaX.Hacks.Saves.Gen3;
 
 namespace PKHaX.Hacks.Saves;
@@ -28,6 +29,8 @@ public static class WriteSelfCheck
 {
     public const int HallOfFameSector = 28;
     public const int HallOfFameSectors = 2;
+
+    internal static bool ProofGbUnrouted { get; set; }
 
     public static byte[] Output(HackSave save, WriteResult plan)
     {
@@ -63,6 +66,8 @@ public static class WriteSelfCheck
         var core = WriteGate.Core(save);
         if (shape is not null && (core is CfruSave { FromShape: true } || core is ExpansionSave { FromShape: true } || core is RetailGen3Save { FromShape: true }))
             return HackSaves.TryOpen(bytes, shape, WriteEvidence.Unproven, out why);
+        if (!ProofGbUnrouted && core is GbHackSave g)
+            return GbHackSave.TryOpen(bytes, g.Variant, WriteEvidence.Unproven, out why);
         var file = GbaSectorContainer.TrimFooter(bytes);
         switch (core)
         {
@@ -83,6 +88,8 @@ public static class WriteSelfCheck
         ArgumentNullException.ThrowIfNull(save);
         ArgumentNullException.ThrowIfNull(plan);
         ArgumentNullException.ThrowIfNull(edits);
+        if (!ProofGbUnrouted && WriteGate.Core(save) is GbHackSave gb)
+            return BeforeGb(save, gb, fileNow, plan, toWrite, edits, money);
         var failures = new List<string>();
         CheckLayout(save, fileNow, plan, toWrite, failures);
         if (failures.Count > 0 && toWrite.Length < GbaSectorContainer.FileSize)
@@ -102,6 +109,49 @@ public static class WriteSelfCheck
         else if (!again.Layout.Slots.SequenceEqual(container.Layout.Slots) || !again.Policy.Windows.SequenceEqual(container.Policy.Windows))
             failures.Add($"2: the planned bytes open under another layout ({again.Layout.Name}, {again.Policy.Name}), the file was {container.Layout.Name}, {container.Policy.Name}");
         var baseline = Reopen(save, shape, save.Original, out var baseWhy);
+        if (baseline is null)
+        {
+            failures.Add($"3: the file's own bytes do not open again ({baseWhy})");
+            return new WriteCheckResult(failures);
+        }
+        CheckRecords(baseline, reopened, edits, failures);
+        CheckGate(save, edits, money, failures);
+        if (reopened.Trainer != baseline.Trainer)
+            failures.Add("3: the trainer would change");
+        if (reopened.Party.Count(p => p is not null) != baseline.Party.Count(p => p is not null))
+            failures.Add("3: the party count would change");
+        if (money is { } chosen ? reopened.Money != chosen : reopened.Money != baseline.Money)
+            failures.Add(money is { } m ? $"3: money reads {reopened.Money?.ToString() ?? "nothing"}, the edit chose {m}" : $"3: money would change from {baseline.Money} to {reopened.Money}");
+        return new WriteCheckResult(failures);
+    }
+
+    private static WriteCheckResult BeforeGb(HackSave save, GbHackSave gb, ReadOnlyMemory<byte> fileNow, WriteResult plan, ReadOnlyMemory<byte> toWrite, IReadOnlyList<SelfCheckEdit> edits, uint? money)
+    {
+        var failures = new List<string>();
+        var sameLength = toWrite.Length == fileNow.Length;
+        if (!sameLength)
+            failures.Add($"1: the bytes to write are {toWrite.Length} long, the file is {fileNow.Length}");
+        if (!fileNow.Span.SequenceEqual(gb.Original.Span))
+            failures.Add("1: the file changed since it was opened");
+        if (!plan.Confined)
+            failures.Add($"1: the plan is not confined (outside: {string.Join(", ", plan.Outside)})");
+        if (sameLength)
+        {
+            var actual = new WriteResult(toWrite.ToArray(), [], FaithfulWriter.Diff(fileNow.Span, toWrite.Span), plan.Allowed);
+            if (!actual.Confined)
+                failures.Add($"1: {actual.Outside.Count} byte range(s) would change outside the edited party and its checksum ({string.Join(", ", actual.Outside.Take(4))})");
+        }
+        if (failures.Count > 0)
+            return new WriteCheckResult(failures);
+        var reopened = GbHackSave.TryOpen(toWrite, gb.Variant, WriteEvidence.Unproven, out var why);
+        if (reopened is null)
+        {
+            failures.Add($"2: the planned bytes do not open again ({why})");
+            return new WriteCheckResult(failures);
+        }
+        if (reopened.Place != gb.Place || reopened.Rule != gb.Rule || reopened.StructureProblem is not null || reopened.Mirrored != gb.Mirrored)
+            failures.Add($"2: the planned bytes open with the party at 0x{reopened.Place.Offset:X4} ({reopened.Place.Count} Pokemon), checksum {reopened.Rule?.Name ?? "not found"}, backup copy {(reopened.Mirrored ? "kept" : "not kept")}; the file was 0x{gb.Place.Offset:X4} ({gb.Place.Count} Pokemon), {gb.Rule?.Name ?? "not found"}, {(gb.Mirrored ? "kept" : "not kept")}");
+        var baseline = GbHackSave.TryOpen(gb.Original, gb.Variant, WriteEvidence.Unproven, out var baseWhy);
         if (baseline is null)
         {
             failures.Add($"3: the file's own bytes do not open again ({baseWhy})");
@@ -250,6 +300,14 @@ public static class WriteSelfCheck
         catch (Exception e)
         {
             problem = $"the write failed ({e.Message})";
+            try
+            {
+                if (readBack().AsSpan().SequenceEqual(fileNow.Span))
+                    return new WriteCheckResult([$"{problem}; the file still holds what it held before the write"]);
+            }
+            catch (Exception)
+            {
+            }
         }
         try
         {

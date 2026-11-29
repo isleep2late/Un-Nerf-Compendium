@@ -29,7 +29,7 @@ public static class Gen1SaveCorrupter // PKHaX: Gen 1 save corrupter (Any% 2-swa
 
     /// <summary>
     /// Applies the corruption to a raw Gen 1 save image: party count 0xFF, terminator 0xFF, checksum recomputed.
-    /// Every other byte is left untouched. Byte-identical to the standalone corrupt-save-gen1.py on the INT layout.
+    /// Every other byte is left untouched.
     /// </summary>
     /// <exception cref="ArgumentException">If <paramref name="raw"/> is not exactly 0x8000 bytes.</exception>
     public static void ApplyInPlace(Span<byte> raw, SAV1Offsets offsets)

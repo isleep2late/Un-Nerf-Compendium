@@ -22,6 +22,8 @@ public static class EditableFields
         RecordCodecId.Pk3x => Pk3xEncoder.Fields,
         RecordCodecId.Pk3SoulGold96 => Pk3SoulGold96Encoder.Fields,
         RecordCodecId.Pk3 => Pk3Encoder.Fields,
+        RecordCodecId.Pk1 => Pk1Encoder.Fields,
+        RecordCodecId.Pk2 => Pk2Encoder.Fields,
         _ => [],
     };
 
@@ -123,8 +125,11 @@ public sealed class HackMonEditModel
         Load(original);
     }
 
+    public string? AppliedNotes { get; private set; }
+
     internal void Rebase(HackMon now)
     {
+        AppliedNotes = HackEditorText.EditNotes(this);
         Original = now;
         changed.Clear();
         ppNotes.Clear();
@@ -159,7 +164,17 @@ public sealed class HackMonEditModel
 
     public IReadOnlyList<string> Changed => changed;
 
-    public IReadOnlyList<string> Notes => [.. ppNotes.OrderBy(n => n.Key).Select(n => n.Value)];
+    public const string GbStatsLater = "The game works out this Pokemon's stats again when it next levels up, or when it is put in a box and taken out again.";
+
+    private bool IsGb => Original.Codec.Id is RecordCodecId.Pk1 or RecordCodecId.Pk2;
+
+    public IReadOnlyList<string> Notes => [.. ppNotes.OrderBy(n => n.Key).Select(n => n.Value), .. GbNotes()];
+
+    private IEnumerable<string> GbNotes()
+    {
+        if (IsGb && Original.Party is not null && (changed.Contains("Ivs") || changed.Contains("Evs")))
+            yield return GbStatsLater;
+    }
 
     public bool CanEdit(string field) => editable.Contains(field);
 
@@ -167,6 +182,8 @@ public sealed class HackMonEditModel
     {
         if (Original.Party is null)
             return null;
+        if (IsGb)
+            return PartyStats.GbNotComputed;
         if (context.Party is not { } verdict)
             return EditFieldSpecs.PartyLocked;
         if (!verdict.Agree)
@@ -326,7 +343,7 @@ public sealed class HackMonEditModel
             else
             {
                 var ups = Original.PpUps is { Count: 4 } u ? u[index] : 0;
-                pp[index] = MovePp.For(context.Data, move, ups, out var read);
+                pp[index] = MovePp.For(context.Data, move, ups, out var read, IsGb);
                 if (!read)
                     ppNotes[index] = MovePp.UnreadNote(index, move);
             }

@@ -116,6 +116,16 @@ public class WriteGateTests
         Assert.Equal(0, writes);
         Assert.Equal(WriteSelfCheck.BackupUnusable, Assert.Single(empty.Failures));
         Assert.Equal(WriteSelfCheck.BackupUnusable, Assert.Single(fromStale.Failures));
+        var refused = 0;
+        var untouched = WriteSelfCheck.Commit(bytes!, file, file, _ =>
+        {
+            refused++;
+            throw new System.IO.IOException("No space left on device");
+        }, () => (byte[])file.Clone());
+        Assert.False(untouched.Passed);
+        Assert.False(untouched.Undone);
+        Assert.False(untouched.StateUnknown);
+        Assert.Equal(1, refused);
     }
 
     [Fact]

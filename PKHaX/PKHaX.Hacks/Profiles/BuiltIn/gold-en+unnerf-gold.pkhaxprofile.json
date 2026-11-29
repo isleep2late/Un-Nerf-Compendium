@@ -1,0 +1,316 @@
+{
+  "schema": "pkhax-profile/1",
+  "platform": "gbc",
+  "base": "gold-en",
+  "headerFamily": "gb:POKEMON_GLDAAUE:80",
+  "engine": {
+    "family": "gb2-pret",
+    "version": "gold",
+    "ramLayout": "base",
+    "romLayout": "base"
+  },
+  "ram": {
+    "wMusicID": {
+      "fixed": "0xC19D",
+      "size": 2,
+      "type": "u16",
+      "evidence": "Inherited",
+      "note": "pret symbol (gold base of sig/pret-wram-gen2.json); the fast-forward song key reads it"
+    },
+    "wMusicBank": {
+      "fixed": "0xC19F",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited",
+      "note": "2 bytes after wMusicID in the pret audio RAM; the bank half of the fast-forward song key"
+    },
+    "wBattleMode": {
+      "fixed": "0xD116",
+      "size": 1,
+      "type": "u8",
+      "bank": 1,
+      "evidence": "Inherited"
+    },
+    "wBattleScriptFlags": {
+      "fixed": "0xD180",
+      "size": 1,
+      "type": "u8",
+      "bank": 1,
+      "evidence": "Inherited"
+    },
+    "wBattleEnded": {
+      "fixed": "0xCC12",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited"
+    },
+    "wWildMon": {
+      "fixed": "0xD14F",
+      "size": 1,
+      "type": "u8",
+      "bank": 1,
+      "evidence": "Inherited"
+    },
+    "wEnemyMonDVs": {
+      "fixed": "0xD0F5",
+      "size": 2,
+      "type": "bytes",
+      "bank": 1,
+      "evidence": "Inherited"
+    },
+    "wPartyMon1DVs": {
+      "fixed": "0xDA3F",
+      "size": 2,
+      "type": "bytes",
+      "bank": 1,
+      "evidence": "Inherited"
+    },
+    "wScriptMode": {
+      "fixed": "0xD15E",
+      "size": 1,
+      "type": "u8",
+      "bank": 1,
+      "evidence": "Inherited"
+    },
+    "wEnemyMonSpecies": {
+      "fixed": "0xD0EF",
+      "size": 1,
+      "type": "u8",
+      "bank": 1,
+      "evidence": "Inherited"
+    },
+    "wBattleType": {
+      "fixed": "0xD119",
+      "size": 1,
+      "type": "u8",
+      "bank": 1,
+      "evidence": "Inherited"
+    },
+    "wFXAnimID": {
+      "fixed": "0xCF3E",
+      "size": 2,
+      "type": "bytes",
+      "evidence": "Inherited"
+    },
+    "wThrownBallWobbleCount": {
+      "fixed": "0xD0D4",
+      "size": 1,
+      "type": "u8",
+      "bank": 1,
+      "evidence": "Inherited"
+    },
+    "wPartyCount": {
+      "fixed": "0xDA22",
+      "size": 1,
+      "type": "u8",
+      "bank": 1,
+      "evidence": "Inherited"
+    },
+    "wRoamMon1": {
+      "fixed": "0xDD1A",
+      "size": 1,
+      "type": "u8",
+      "bank": 1,
+      "evidence": "Inherited"
+    },
+    "wMapGroup": {
+      "fixed": "0xDA00",
+      "size": 1,
+      "type": "u8",
+      "bank": 1,
+      "evidence": "Inherited"
+    },
+    "wMapNumber": {
+      "fixed": "0xDA01",
+      "size": 1,
+      "type": "u8",
+      "bank": 1,
+      "evidence": "Inherited"
+    },
+    "wTempWildMonSpecies": {
+      "fixed": "0xD117",
+      "size": 1,
+      "type": "u8",
+      "bank": 1,
+      "evidence": "Inherited"
+    },
+    "wPlayerStepFlags": {
+      "fixed": "0xCE85",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited"
+    },
+    "wWildEncounterCooldown": {
+      "fixed": "0xD179",
+      "size": 1,
+      "type": "u8",
+      "bank": 1,
+      "evidence": "Inherited"
+    },
+    "wEventFlags": {
+      "fixed": "0xD7B7",
+      "size": 1,
+      "type": "bytes",
+      "bank": 1,
+      "evidence": "Inherited"
+    },
+    "wPlayerState": {
+      "fixed": "0xD682",
+      "size": 1,
+      "type": "u8",
+      "bank": 1,
+      "evidence": "Inherited"
+    },
+    "wEnemyMonLevel": {
+      "fixed": "0xD0FC",
+      "size": 1,
+      "type": "u8",
+      "bank": 1,
+      "evidence": "Inherited"
+    },
+    "wTimeOfDay": {
+      "fixed": "0xD157",
+      "size": 1,
+      "type": "u8",
+      "bank": 1,
+      "evidence": "Inherited"
+    },
+    "wPlayerID": {
+      "fixed": "0xD1A1",
+      "size": 2,
+      "type": "bytes",
+      "bank": 1,
+      "evidence": "Inherited"
+    },
+    "wPlayerDirection": {
+      "fixed": "0xD205",
+      "size": 1,
+      "type": "u8",
+      "bank": 1,
+      "evidence": "Inherited"
+    },
+    "wXCoord": {
+      "fixed": "0xDA03",
+      "size": 1,
+      "type": "u8",
+      "bank": 1,
+      "evidence": "Inherited"
+    },
+    "wYCoord": {
+      "fixed": "0xDA02",
+      "size": 1,
+      "type": "u8",
+      "bank": 1,
+      "evidence": "Inherited"
+    },
+    "wFishingSwarmFlag": {
+      "fixed": "0xDD19",
+      "size": 1,
+      "type": "u8",
+      "bank": 1,
+      "evidence": "Inherited"
+    },
+    "wParkBallsRemaining": {
+      "fixed": "0xD9C3",
+      "size": 1,
+      "type": "u8",
+      "bank": 1,
+      "evidence": "Inherited"
+    },
+    "wContestMon": {
+      "fixed": "0xDCE7",
+      "size": 1,
+      "type": "u8",
+      "bank": 1,
+      "evidence": "Inherited"
+    }
+  },
+  "party": {
+    "codec": "pk2",
+    "count": "@ram:wPartyCount"
+  },
+  "id": "gold-en+unnerf-gold",
+  "displayName": "Pokemon Gold (Un-Nerf)",
+  "kind": "unnerf",
+  "inherits": "gold-en",
+  "parent": "gold-en",
+  "match": [
+    {
+      "sha1": "6adc662f080968d65ff758cae22289a77b2439e3",
+      "crc32": "8a79edb1",
+      "label": "plain"
+    }
+  ],
+  "save": {
+    "variant": "vanilla:SAV2"
+  },
+  "cheats": {
+    "sets": [
+      "curated:Gold/Silver"
+    ]
+  },
+  "autoplay": {
+    "table": "GoldSilver"
+  },
+  "magic": {
+    "catalog": "Gold/Silver",
+    "fields": {
+      "InBattleFlag": "@ram:wBattleMode",
+      "Gen2BattleScriptFlags": "@ram:wBattleScriptFlags",
+      "BattleEndedFlag": "@ram:wBattleEnded",
+      "Gen2WildMon": "@ram:wWildMon",
+      "EnemyDvs": "@ram:wEnemyMonDVs",
+      "PartyDvs": "@ram:wPartyMon1DVs",
+      "Gen2ScriptMode": "@ram:wScriptMode",
+      "Gen2EnemySpecies": "@ram:wEnemyMonSpecies",
+      "Gen2BattleType": "@ram:wBattleType",
+      "Gen2BallAnimId": "@ram:wFXAnimID",
+      "Gen2BallWobble": "@ram:wThrownBallWobbleCount",
+      "Gen2PartyCount": "@ram:wPartyCount",
+      "Gen2RoamMon1": "@ram:wRoamMon1",
+      "Gen2MapGroup": "@ram:wMapGroup",
+      "Gen2MapNumber": "@ram:wMapNumber",
+      "Gen2TempWildMonSpecies": "@ram:wTempWildMonSpecies",
+      "Gen2PlayerStepFlags": "@ram:wPlayerStepFlags",
+      "Gen2WildEncounterCooldown": "@ram:wWildEncounterCooldown",
+      "Gen2EventFlags": "@ram:wEventFlags",
+      "Gen2PlayerState": "@ram:wPlayerState",
+      "Gen2EnemyLevel": "@ram:wEnemyMonLevel",
+      "Gen2TimeOfDay": "@ram:wTimeOfDay",
+      "Gen2PlayerId": "@ram:wPlayerID",
+      "Gen2PlayerDirection": "@ram:wPlayerDirection",
+      "Gen2XCoord": "@ram:wXCoord",
+      "Gen2YCoord": "@ram:wYCoord",
+      "Gen2FishingSwarmFlag": "@ram:wFishingSwarmFlag",
+      "Gen2ParkBalls": "@ram:wParkBallsRemaining",
+      "Gen2ContestMon": "@ram:wContestMon"
+    },
+    "params": {
+      "Gen2RoamSlots": 3
+    },
+    "inBattleCatch": {
+      "mode": "verdictByte",
+      "site": "@ram:wThrownBallWobbleCount",
+      "armWhile": [
+        "@ram:wFXAnimID"
+      ]
+    },
+    "encounters": "catalog:Gold/Silver",
+    "manip": "gold"
+  },
+  "unNerf": {
+    "alreadyApplied": true,
+    "set": "compendium:gold"
+  },
+  "refusals": {
+    "UnNerfToggle": "Un-Nerf is already applied to this image, so it is not offered a second time.",
+    "AutoGlitched": "Glitch Mode runs on the unpatched game; this copy has the Un-Nerf patch."
+  },
+  "sources": [
+    {
+      "kind": "measurement",
+      "path": "tools/ProfileGen/VanillaRows.cs",
+      "note": "result SHA-1 and CRC-32 of the Un-Nerf Compendium's gen2_gs/bps/Gold_UnNerf.bps (build 4, compendium pull request 60) on the clean base, each patch re-applied and compared byte for byte; RAM symbols and save format are those of the base game"
+    }
+  ]
+}

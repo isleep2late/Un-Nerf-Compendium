@@ -6,6 +6,7 @@ using PKHaX.Hacks.Editing;
 using PKHaX.Hacks.Records;
 using PKHaX.Hacks.Saves.Cfru;
 using PKHaX.Hacks.Saves.Expansion;
+using PKHaX.Hacks.Saves.Gb;
 using PKHaX.Hacks.Saves.Gen3;
 
 namespace PKHaX.Hacks.Saves;
@@ -18,6 +19,7 @@ public sealed record WriteGateInput
     public bool MatchAllowsWrite { get; init; }
     public bool FromFile { get; init; }
     public bool OnDeviceCheck { get; init; }
+    public string? ImageSha1 { get; init; }
     public bool PartyStatsAgree { get; init; }
     public string? PartyStatsSentence { get; init; }
 }
@@ -89,7 +91,7 @@ public sealed class WriteGateVerdict
 public static class WriteGate
 {
     public const string FieldNotAccepted = "the game has not been shown to keep this field yet";
-    public const string ConfinedSentence = "This hack's engine family is accepted. Run 'Check this hack's saves' once to edit.";
+    public const string ConfinedSentence = "This hack's engine family is accepted, but this ROM has not been shown to keep edits. Open the save in isleep2late Files and run its 'Check this hack's saves'; after it passes, the save can be edited there.";
     public const string LiveSentence = "Close the game, then open its save file to edit it.";
     public const string MatchSentence = "this save's match to the hack does not allow writing: only a match by signature, sibling ROM, profile file or your own answer does";
     public const string ListedMapSentence = "this save was read through a listed layout, not one derived from the hack's ROM; open or import the hack's ROM once so the editor can read its save layout";
@@ -130,7 +132,7 @@ public static class WriteGate
             : row is null ? $"no game has been shown to load an edited save of this engine family yet ({key}); the save stays read-only until an acceptance run for it is recorded"
             : null;
         items.Add(new GateItem("1a", "engine family accepted", familyWhy is null, familyWhy));
-        var image = input.Shape?.RomSha1.ToLowerInvariant();
+        var image = (input.Shape?.RomSha1 is { Length: > 0 } shapeImage ? shapeImage : input.ImageSha1)?.ToLowerInvariant();
         var imageOk = row is not null && ((image is not null && row.Images.Contains(image, StringComparer.Ordinal)) || input.OnDeviceCheck);
         items.Add(new GateItem("1b", "this image", imageOk, imageOk ? null : row is null ? familyWhy : ConfinedSentence));
         var (partyRefusal, boxRefusals) = Identity(core);
@@ -154,6 +156,7 @@ public static class WriteGate
         CfruSave c => c.StructureProblem,
         ExpansionSave e => e.StructureProblem,
         RetailGen3Save r => r.StructureProblem,
+        GbHackSave g => g.StructureProblem,
         _ => null,
     };
 
@@ -186,6 +189,8 @@ public static class WriteGate
             case RetailGen3Save r:
                 return new AcceptanceKey(SaveShape.Retail, rules, $"0x{stride ?? SectionLayout.VanillaStride:X}", RecordCodecId.Pk3.Name(), RecordCodecId.Pk3.Name(),
                     r.Boxes.Count == 0 ? EngineAcceptance.NoAreas : CfruBoxArea.Storage.ToString());
+            case GbHackSave g:
+                return new AcceptanceKey(g.Family, g.Rule?.Name ?? "none", GbHackSave.NoStride, g.CodecId.Name(), g.CodecId.Name(), EngineAcceptance.NoAreas);
             default:
                 return null;
         }
@@ -198,11 +203,15 @@ public static class WriteGate
         RecordCodecId.Pk3x => Pk3xEncoder.Encode(mon),
         RecordCodecId.Pk3SoulGold96 => Pk3SoulGold96Encoder.Encode(mon),
         RecordCodecId.Pk3 => Pk3Encoder.Encode(mon),
+        RecordCodecId.Pk1 => Pk1Encoder.Encode(mon),
+        RecordCodecId.Pk2 => Pk2Encoder.Encode(mon),
         _ => throw new RecordEncodeException($"no hack record encoder writes {mon.Codec} records"),
     };
 
     private static string? ShapeProblem(HackSave core, WriteGateInput input)
     {
+        if (core is GbHackSave gb)
+            return gb.StructureProblem;
         if (input.Shape is not { } shape)
             return ListedMapSentence;
         if (!shape.Known)

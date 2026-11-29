@@ -133,7 +133,7 @@ public sealed class CfruBridgeTests
     [Fact]
     public void TheFactoryNamesTheVariantsItHandles()
     {
-        Assert.Equal(new[] { "gen3-cfru-unbound/1", "gen3-cfru-rr/1", "gen3-expansion/1", "gen3-legacy/1" }, HackSaves.Variants.ToArray());
+        Assert.Equal(new[] { "gen3-cfru-unbound/1", "gen3-cfru-rr/1", "gen3-expansion/1", "gen3-legacy/1", "gb1-hack/1", "gb2-hack/1" }, HackSaves.Variants.ToArray());
         Assert.Null(HackSaves.TryOpen(new byte[0x20000], "gen3-legacy/1", WriteEvidence.Unproven, out var why));
         Assert.Contains("no retail Gen 3 section layout", why);
         Assert.Null(HackSaves.TryOpen(new byte[0x20000], "gen3-unknown/1", WriteEvidence.Unproven, out why));
