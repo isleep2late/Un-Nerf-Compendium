@@ -35,6 +35,14 @@ public sealed class SW97Save
     private const int BatteryChecksum = 0x7FFD;
     private const int BatteryRivalName = BatteryGameData + (AddressRivalName - AddressPlayerName); // PKHaX
 
+    /// PKHaX: the cartridge is MBC3 with a timer, so emulators append clock data to the 32 KB of RAM (mGBA writes 48 bytes; 16 and 44 are the other common sizes).
+    private static ReadOnlySpan<int> ClockFooterLengths => [16, 44, 48];
+
+    public static bool IsBatteryLength(int length) => length == BatterySize || ClockFooterLengths.Contains(length - BatterySize); // PKHaX
+
+    /// PKHaX: bytes after the 32 KB of a battery file; they are kept as they were on every write.
+    public int ClockFooterLength => IsBattery ? Data.Length - BatterySize : 0;
+
     private const int OffsetOTNames = 8 + (PartyLength * MonSize); // PKHaX
     private const int OffsetNicknames = OffsetOTNames + (PartyLength * NameLength);
     private const int OffsetDexJapanese = OffsetNicknames + (PartyLength * NameLength);
@@ -83,7 +91,7 @@ public sealed class SW97Save
         if (input.Length < BatteryParty + BatteryPartyLength)
             return false;
 
-        if (input.Length == BatterySize && IsBatteryValid(input))
+        if (IsBatteryLength(input.Length) && IsBatteryValid(input[..BatterySize])) // PKHaX: a clock footer stays in Data, untouched
         {
             result = new SW97Save(input.ToArray(), BatteryParty, true) { FilePath = path };
             return true;
