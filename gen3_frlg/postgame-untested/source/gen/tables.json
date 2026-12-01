@@ -1,0 +1,707 @@
+{
+ "soldTMs": [
+  "ITEM_TM05",
+  "ITEM_TM13",
+  "ITEM_TM15",
+  "ITEM_TM23",
+  "ITEM_TM24",
+  "ITEM_TM28",
+  "ITEM_TM30",
+  "ITEM_TM31",
+  "ITEM_TM35",
+  "ITEM_TM43",
+  "ITEM_TM45"
+ ],
+ "items": [
+  {
+   "map": "CeruleanCity",
+   "kind": "hidden",
+   "item": "ITEM_RARE_CANDY",
+   "flag": "FLAG_HIDDEN_ITEM_CERULEAN_CITY_RARE_CANDY",
+   "value": 1049
+  },
+  {
+   "map": "FiveIsland_LostCave_Room14",
+   "kind": "ball",
+   "item": "ITEM_RARE_CANDY",
+   "flag": "FLAG_HIDE_FIVE_ISLAND_LOST_CAVE_ROOM14_RARE_CANDY",
+   "value": 508
+  },
+  {
+   "map": "FiveIsland_RocketWarehouse",
+   "kind": "ball",
+   "item": "ITEM_TM36",
+   "flag": "FLAG_HIDE_FIVE_ISLAND_ROCKET_WAREHOUSE_TM36",
+   "value": 501
+  },
+  {
+   "map": "FuchsiaCity_WardensHouse",
+   "kind": "ball",
+   "item": "ITEM_RARE_CANDY",
+   "flag": "FLAG_HIDE_FUCHSIA_CITY_WARDENS_HOUSE_RARE_CANDY",
+   "value": 441
+  },
+  {
+   "map": "MtMoon_1F",
+   "kind": "ball",
+   "item": "ITEM_TM09",
+   "flag": "FLAG_HIDE_MT_MOON_1F_TM09",
+   "value": 346
+  },
+  {
+   "map": "MtMoon_1F",
+   "kind": "ball",
+   "item": "ITEM_RARE_CANDY",
+   "flag": "FLAG_HIDE_MT_MOON_1F_RARE_CANDY",
+   "value": 348
+  },
+  {
+   "map": "MtMoon_B2F",
+   "kind": "ball",
+   "item": "ITEM_TM46",
+   "flag": "FLAG_HIDE_MT_MOON_B2F_TM46",
+   "value": 352
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "kind": "ball",
+   "item": "ITEM_CARBOS",
+   "flag": "FLAG_HIDE_ONE_ISLAND_KINDLE_ROAD_CARBOS",
+   "value": 477
+  },
+  {
+   "map": "PokemonMansion_1F",
+   "kind": "ball",
+   "item": "ITEM_CARBOS",
+   "flag": "FLAG_HIDE_POKEMON_MANSION_1F_CARBOS",
+   "value": 415
+  },
+  {
+   "map": "PokemonMansion_1F",
+   "kind": "ball",
+   "item": "ITEM_PROTEIN",
+   "flag": "FLAG_HIDE_POKEMON_MANSION_1F_PROTEIN",
+   "value": 458
+  },
+  {
+   "map": "PokemonMansion_2F",
+   "kind": "ball",
+   "item": "ITEM_CALCIUM",
+   "flag": "FLAG_HIDE_POKEMON_MANSION_2F_CALCIUM",
+   "value": 417
+  },
+  {
+   "map": "PokemonMansion_2F",
+   "kind": "ball",
+   "item": "ITEM_ZINC",
+   "flag": "FLAG_HIDE_POKEMON_MANSION_2F_ZINC",
+   "value": 459
+  },
+  {
+   "map": "PokemonMansion_2F",
+   "kind": "ball",
+   "item": "ITEM_HP_UP",
+   "flag": "FLAG_HIDE_POKEMON_MANSION_2F_HP_UP",
+   "value": 460
+  },
+  {
+   "map": "PokemonMansion_3F",
+   "kind": "ball",
+   "item": "ITEM_IRON",
+   "flag": "FLAG_HIDE_POKEMON_MANSION_3F_IRON",
+   "value": 419
+  },
+  {
+   "map": "PokemonMansion_3F",
+   "kind": "hidden",
+   "item": "ITEM_RARE_CANDY",
+   "flag": "FLAG_HIDDEN_ITEM_POKEMON_MANSION_3F_RARE_CANDY",
+   "value": 1032
+  },
+  {
+   "map": "PokemonMansion_B1F",
+   "kind": "ball",
+   "item": "ITEM_TM22",
+   "flag": "FLAG_HIDE_POKEMON_MANSION_B1F_TM22",
+   "value": 423
+  },
+  {
+   "map": "PokemonMansion_B1F",
+   "kind": "ball",
+   "item": "ITEM_TM14",
+   "flag": "FLAG_HIDE_POKEMON_MANSION_B1F_TM14",
+   "value": 420
+  },
+  {
+   "map": "PokemonTower_6F",
+   "kind": "ball",
+   "item": "ITEM_RARE_CANDY",
+   "flag": "FLAG_HIDE_POKEMON_TOWER_6F_RARE_CANDY",
+   "value": 380
+  },
+  {
+   "map": "PowerPlant",
+   "kind": "ball",
+   "item": "ITEM_TM17",
+   "flag": "FLAG_HIDE_POWER_PLANT_TM17",
+   "value": 411
+  },
+  {
+   "map": "PowerPlant",
+   "kind": "ball",
+   "item": "ITEM_TM25",
+   "flag": "FLAG_HIDE_POWER_PLANT_TM25",
+   "value": 412
+  },
+  {
+   "map": "RocketHideout_B2F",
+   "kind": "ball",
+   "item": "ITEM_TM12",
+   "flag": "FLAG_HIDE_ROCKET_HIDEOUT_B2F_TM12",
+   "value": 368
+  },
+  {
+   "map": "RocketHideout_B3F",
+   "kind": "ball",
+   "item": "ITEM_RARE_CANDY",
+   "flag": "FLAG_HIDE_ROCKET_HIDEOUT_B3F_RARE_CANDY",
+   "value": 370
+  },
+  {
+   "map": "RocketHideout_B3F",
+   "kind": "ball",
+   "item": "ITEM_TM21",
+   "flag": "FLAG_HIDE_ROCKET_HIDEOUT_B3F_TM21",
+   "value": 371
+  },
+  {
+   "map": "RocketHideout_B4F",
+   "kind": "ball",
+   "item": "ITEM_TM49",
+   "flag": "FLAG_HIDE_ROCKET_HIDEOUT_B4F_TM49",
+   "value": 372
+  },
+  {
+   "map": "RocketHideout_B4F",
+   "kind": "ball",
+   "item": "ITEM_CALCIUM",
+   "flag": "FLAG_HIDE_ROCKET_HIDEOUT_B4F_CALCIUM",
+   "value": 374
+  },
+  {
+   "map": "Route12",
+   "kind": "ball",
+   "item": "ITEM_TM48",
+   "flag": "FLAG_HIDE_ROUTE12_TM48",
+   "value": 382
+  },
+  {
+   "map": "Route12",
+   "kind": "ball",
+   "item": "ITEM_IRON",
+   "flag": "FLAG_HIDE_ROUTE12_IRON",
+   "value": 383
+  },
+  {
+   "map": "Route12",
+   "kind": "hidden",
+   "item": "ITEM_RARE_CANDY",
+   "flag": "FLAG_HIDDEN_ITEM_ROUTE12_RARE_CANDY",
+   "value": 1130
+  },
+  {
+   "map": "Route14",
+   "kind": "hidden",
+   "item": "ITEM_ZINC",
+   "flag": "FLAG_HIDDEN_ITEM_ROUTE14_ZINC",
+   "value": 1149
+  },
+  {
+   "map": "Route15",
+   "kind": "ball",
+   "item": "ITEM_TM18",
+   "flag": "FLAG_HIDE_ROUTE15_TM18",
+   "value": 384
+  },
+  {
+   "map": "Route17",
+   "kind": "hidden",
+   "item": "ITEM_RARE_CANDY",
+   "flag": "FLAG_HIDDEN_ITEM_ROUTE17_RARE_CANDY",
+   "value": 1017
+  },
+  {
+   "map": "Route6",
+   "kind": "hidden",
+   "item": "ITEM_RARE_CANDY",
+   "flag": "FLAG_HIDDEN_ITEM_ROUTE6_RARE_CANDY",
+   "value": 1119
+  },
+  {
+   "map": "Route9",
+   "kind": "ball",
+   "item": "ITEM_TM40",
+   "flag": "FLAG_HIDE_ROUTE9_TM40",
+   "value": 363
+  },
+  {
+   "map": "Route9",
+   "kind": "hidden",
+   "item": "ITEM_RARE_CANDY",
+   "flag": "FLAG_HIDDEN_ITEM_ROUTE9_RARE_CANDY",
+   "value": 1123
+  },
+  {
+   "map": "SSAnne_B1F_Room2",
+   "kind": "ball",
+   "item": "ITEM_TM44",
+   "flag": "FLAG_HIDE_SSANNE_B1F_ROOM2_TM44",
+   "value": 359
+  },
+  {
+   "map": "SafariZone_East",
+   "kind": "ball",
+   "item": "ITEM_TM11",
+   "flag": "FLAG_HIDE_SAFARI_ZONE_EAST_TM11",
+   "value": 388
+  },
+  {
+   "map": "SafariZone_North",
+   "kind": "ball",
+   "item": "ITEM_PROTEIN",
+   "flag": "FLAG_HIDE_SAFARI_ZONE_NORTH_PROTEIN",
+   "value": 390
+  },
+  {
+   "map": "SafariZone_North",
+   "kind": "ball",
+   "item": "ITEM_TM47",
+   "flag": "FLAG_HIDE_SAFARI_ZONE_NORTH_TM47",
+   "value": 391
+  },
+  {
+   "map": "SafariZone_West",
+   "kind": "ball",
+   "item": "ITEM_TM32",
+   "flag": "FLAG_HIDE_SAFARI_ZONE_WEST_TM32",
+   "value": 392
+  },
+  {
+   "map": "SilphCo_10F",
+   "kind": "ball",
+   "item": "ITEM_CARBOS",
+   "flag": "FLAG_HIDE_SILPH_CO_10F_CARBOS",
+   "value": 407
+  },
+  {
+   "map": "SilphCo_10F",
+   "kind": "ball",
+   "item": "ITEM_RARE_CANDY",
+   "flag": "FLAG_HIDE_SILPH_CO_10F_RARE_CANDY",
+   "value": 409
+  },
+  {
+   "map": "SilphCo_10F",
+   "kind": "hidden",
+   "item": "ITEM_HP_UP",
+   "flag": "FLAG_HIDDEN_ITEM_SILPH_CO_10F_HP_UP",
+   "value": 1143
+  },
+  {
+   "map": "SilphCo_11F",
+   "kind": "ball",
+   "item": "ITEM_ZINC",
+   "flag": "FLAG_HIDE_SILPH_CO_11F_ZINC",
+   "value": 457
+  },
+  {
+   "map": "SilphCo_3F",
+   "kind": "hidden",
+   "item": "ITEM_PROTEIN",
+   "flag": "FLAG_HIDDEN_ITEM_SILPH_CO_3F_PROTEIN",
+   "value": 1136
+  },
+  {
+   "map": "SilphCo_4F",
+   "kind": "ball",
+   "item": "ITEM_TM41",
+   "flag": "FLAG_HIDE_SILPH_CO_4F_TM41",
+   "value": 510
+  },
+  {
+   "map": "SilphCo_4F",
+   "kind": "hidden",
+   "item": "ITEM_IRON",
+   "flag": "FLAG_HIDDEN_ITEM_SILPH_CO_4F_IRON",
+   "value": 1137
+  },
+  {
+   "map": "SilphCo_5F",
+   "kind": "ball",
+   "item": "ITEM_PROTEIN",
+   "flag": "FLAG_HIDE_SILPH_CO_5F_PROTEIN",
+   "value": 400
+  },
+  {
+   "map": "SilphCo_5F",
+   "kind": "ball",
+   "item": "ITEM_TM01",
+   "flag": "FLAG_HIDE_SILPH_CO_5F_TM01",
+   "value": 401
+  },
+  {
+   "map": "SilphCo_6F",
+   "kind": "ball",
+   "item": "ITEM_HP_UP",
+   "flag": "FLAG_HIDE_SILPH_CO_6F_HP_UP",
+   "value": 403
+  },
+  {
+   "map": "SilphCo_6F",
+   "kind": "hidden",
+   "item": "ITEM_CARBOS",
+   "flag": "FLAG_HIDDEN_ITEM_SILPH_CO_6F_CARBOS",
+   "value": 1139
+  },
+  {
+   "map": "SilphCo_7F",
+   "kind": "ball",
+   "item": "ITEM_CALCIUM",
+   "flag": "FLAG_HIDE_SILPH_CO_7F_CALCIUM",
+   "value": 405
+  },
+  {
+   "map": "SilphCo_7F",
+   "kind": "ball",
+   "item": "ITEM_TM08",
+   "flag": "FLAG_HIDE_SILPH_CO_7F_TM08",
+   "value": 406
+  },
+  {
+   "map": "SilphCo_7F",
+   "kind": "hidden",
+   "item": "ITEM_ZINC",
+   "flag": "FLAG_HIDDEN_ITEM_SILPH_CO_7F_ZINC",
+   "value": 1140
+  },
+  {
+   "map": "SilphCo_8F",
+   "kind": "ball",
+   "item": "ITEM_IRON",
+   "flag": "FLAG_HIDE_SILPH_CO_8F_IRON",
+   "value": 456
+  },
+  {
+   "map": "SilphCo_9F",
+   "kind": "hidden",
+   "item": "ITEM_CALCIUM",
+   "flag": "FLAG_HIDDEN_ITEM_SILPH_CO_9F_CALCIUM",
+   "value": 1142
+  },
+  {
+   "map": "SixIsland_RuinValley",
+   "kind": "ball",
+   "item": "ITEM_HP_UP",
+   "flag": "FLAG_HIDE_SIX_ISLAND_RUIN_VALLEY_HP_UP",
+   "value": 485
+  },
+  {
+   "map": "ThreeIsland",
+   "kind": "ball",
+   "item": "ITEM_ZINC",
+   "flag": "FLAG_HIDE_THREE_ISLAND_ZINC",
+   "value": 443
+  },
+  {
+   "map": "TwoIsland_CapeBrink",
+   "kind": "hidden",
+   "item": "ITEM_RARE_CANDY",
+   "flag": "FLAG_HIDDEN_ITEM_TWO_ISLAND_CAPE_BRINK_RARE_CANDY",
+   "value": 1111
+  },
+  {
+   "map": "VictoryRoad_1F",
+   "kind": "ball",
+   "item": "ITEM_RARE_CANDY",
+   "flag": "FLAG_HIDE_VICTORY_ROAD_1F_RARE_CANDY",
+   "value": 425
+  },
+  {
+   "map": "VictoryRoad_1F",
+   "kind": "ball",
+   "item": "ITEM_TM02",
+   "flag": "FLAG_HIDE_VICTORY_ROAD_1F_TM02",
+   "value": 426
+  },
+  {
+   "map": "VictoryRoad_2F",
+   "kind": "ball",
+   "item": "ITEM_TM07",
+   "flag": "FLAG_HIDE_VICTORY_ROAD_2F_TM07",
+   "value": 428
+  },
+  {
+   "map": "VictoryRoad_2F",
+   "kind": "ball",
+   "item": "ITEM_TM37",
+   "flag": "FLAG_HIDE_VICTORY_ROAD_2F_TM37",
+   "value": 430
+  },
+  {
+   "map": "VictoryRoad_3F",
+   "kind": "ball",
+   "item": "ITEM_TM50",
+   "flag": "FLAG_HIDE_VICTORY_ROAD_3F_TM50",
+   "value": 432
+  },
+  {
+   "map": "PewterCity_Gym",
+   "kind": "gift",
+   "item": "ITEM_TM39",
+   "flag": "FLAG_GOT_TM39_FROM_BROCK",
+   "value": 596
+  },
+  {
+   "map": "CeruleanCity_Gym",
+   "kind": "gift",
+   "item": "ITEM_TM03",
+   "flag": "FLAG_GOT_TM03_FROM_MISTY",
+   "value": 663
+  },
+  {
+   "map": "VermilionCity_Gym",
+   "kind": "gift",
+   "item": "ITEM_TM34",
+   "flag": "FLAG_GOT_TM34_FROM_SURGE",
+   "value": 561
+  },
+  {
+   "map": "CeladonCity_Gym",
+   "kind": "gift",
+   "item": "ITEM_TM19",
+   "flag": "FLAG_GOT_TM19_FROM_ERIKA",
+   "value": 659
+  },
+  {
+   "map": "FuchsiaCity_Gym",
+   "kind": "gift",
+   "item": "ITEM_TM06",
+   "flag": "FLAG_GOT_TM06_FROM_KOGA",
+   "value": 601
+  },
+  {
+   "map": "SaffronCity_Gym",
+   "kind": "gift",
+   "item": "ITEM_TM04",
+   "flag": "FLAG_GOT_TM04_FROM_SABRINA",
+   "value": 666
+  },
+  {
+   "map": "CinnabarIsland_Gym",
+   "kind": "gift",
+   "item": "ITEM_TM38",
+   "flag": "FLAG_GOT_TM38_FROM_BLAINE",
+   "value": 590
+  },
+  {
+   "map": "ViridianCity_Gym",
+   "kind": "gift",
+   "item": "ITEM_TM26",
+   "flag": "FLAG_GOT_TM26_FROM_GIOVANNI",
+   "value": 664
+  },
+  {
+   "map": "ViridianCity_Gym",
+   "kind": "gift",
+   "item": "Giovanni himself",
+   "flag": "FLAG_HIDE_VIRIDIAN_GIOVANNI",
+   "value": 85
+  },
+  {
+   "map": "SaffronCity_MrPsychicsHouse",
+   "kind": "gift",
+   "item": "ITEM_TM29",
+   "flag": "FLAG_GOT_TM29_FROM_MR_PSYCHIC",
+   "value": 581
+  },
+  {
+   "map": "Route12_NorthEntrance_2F",
+   "kind": "gift",
+   "item": "ITEM_TM27",
+   "flag": "FLAG_GOT_TM27",
+   "value": 603
+  },
+  {
+   "map": "CeladonCity_DepartmentStore_Roof",
+   "kind": "gift",
+   "item": "ITEM_TM16",
+   "flag": "FLAG_GOT_TM16_FROM_THIRSTY_GIRL",
+   "value": 662
+  },
+  {
+   "map": "CeladonCity_DepartmentStore_Roof",
+   "kind": "gift",
+   "item": "ITEM_TM20",
+   "flag": "FLAG_GOT_TM20_FROM_THIRSTY_GIRL",
+   "value": 661
+  },
+  {
+   "map": "CeladonCity_DepartmentStore_Roof",
+   "kind": "gift",
+   "item": "ITEM_TM33",
+   "flag": "FLAG_GOT_TM33_FROM_THIRSTY_GIRL",
+   "value": 660
+  },
+  {
+   "map": "FiveIsland_MemorialPillar",
+   "kind": "gift",
+   "item": "ITEM_TM42",
+   "flag": "FLAG_GOT_TM42_AT_MEMORIAL_PILLAR",
+   "value": 566
+  },
+  {
+   "map": "SilphCo_11F",
+   "kind": "gift",
+   "item": "ITEM_MASTER_BALL",
+   "flag": "FLAG_GOT_MASTER_BALL_FROM_SILPH",
+   "value": 592
+  }
+ ],
+ "legendaries": [
+  {
+   "map": "CeruleanCave_B1F",
+   "species": "SPECIES_MEWTWO",
+   "flags": [
+    {
+     "flag": "FLAG_FOUGHT_MEWTWO",
+     "value": 700
+    }
+   ]
+  },
+  {
+   "map": "SeafoamIslands_B4F",
+   "species": "SPECIES_ARTICUNO",
+   "flags": [
+    {
+     "flag": "FLAG_FOUGHT_ARTICUNO",
+     "value": 702
+    }
+   ]
+  },
+  {
+   "map": "PowerPlant",
+   "species": "SPECIES_ZAPDOS",
+   "flags": [
+    {
+     "flag": "FLAG_FOUGHT_ZAPDOS",
+     "value": 703
+    }
+   ]
+  },
+  {
+   "map": "MtEmber_Summit",
+   "species": "SPECIES_MOLTRES",
+   "flags": [
+    {
+     "flag": "FLAG_FOUGHT_MOLTRES",
+     "value": 701
+    }
+   ]
+  },
+  {
+   "map": "NavelRock_Base",
+   "species": "SPECIES_LUGIA",
+   "flags": [
+    {
+     "flag": "FLAG_FOUGHT_LUGIA",
+     "value": 754
+    },
+    {
+     "flag": "FLAG_LUGIA_FLEW_AWAY",
+     "value": 757
+    }
+   ]
+  },
+  {
+   "map": "NavelRock_Summit",
+   "species": "SPECIES_HO_OH",
+   "flags": [
+    {
+     "flag": "FLAG_FOUGHT_HO_OH",
+     "value": 755
+    },
+    {
+     "flag": "FLAG_HO_OH_FLEW_AWAY",
+     "value": 758
+    }
+   ]
+  },
+  {
+   "map": "BirthIsland_Exterior",
+   "species": "SPECIES_DEOXYS",
+   "flags": [
+    {
+     "flag": "FLAG_FOUGHT_DEOXYS",
+     "value": 740
+    },
+    {
+     "flag": "FLAG_DEOXYS_FLEW_AWAY",
+     "value": 759
+    }
+   ]
+  }
+ ],
+ "statics": [
+  {
+   "map": "Route12",
+   "species": "SPECIES_SNORLAX",
+   "flags": [
+    {
+     "flag": "FLAG_HIDE_ROUTE_12_SNORLAX",
+     "value": 84
+    },
+    {
+     "flag": "FLAG_WOKE_UP_ROUTE_12_SNORLAX",
+     "value": 595
+    }
+   ]
+  },
+  {
+   "map": "Route16",
+   "species": "SPECIES_SNORLAX",
+   "flags": [
+    {
+     "flag": "FLAG_HIDE_ROUTE_16_SNORLAX",
+     "value": 128
+    }
+   ]
+  },
+  {
+   "map": "PowerPlant",
+   "species": "SPECIES_ELECTRODE",
+   "flags": [
+    {
+     "flag": "FLAG_FOUGHT_POWER_PLANT_ELECTRODE_1",
+     "value": 720
+    }
+   ]
+  },
+  {
+   "map": "PowerPlant",
+   "species": "SPECIES_ELECTRODE",
+   "flags": [
+    {
+     "flag": "FLAG_FOUGHT_POWER_PLANT_ELECTRODE_2",
+     "value": 721
+    }
+   ]
+  }
+ ],
+ "constants": {
+  "FLAG_SYS_GAME_CLEAR": 2092,
+  "FLAG_RECEIVED_AURORA_TICKET": 679,
+  "FLAG_RECEIVED_MYSTIC_TICKET": 680,
+  "FLAG_MYSTERY_GIFT_DONE": 984,
+  "FLAG_HIDE_MG_DELIVERYMEN": 112
+ }
+}

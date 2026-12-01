@@ -88,3 +88,7 @@ Ability box and save. Picking one of the species' own two abilities clears the o
 - **A separate "live" IPS** (only the two-byte Tower and Soul Dew edits, for applying while the game runs): not made
   for this beta; the IPS above contains those edits plus the any-ability code.
 - **Rev 1 / rev 2 and non-USA dumps**: not supported.
+
+## Untested post-game draft (2026-12-01)
+
+`postgame-untested/` holds an **UNTESTED DRAFT**, written and built but never played. Post-game for Ruby and Sapphire rev 0, from the clean dump (on the in-place pipeline's Un-Nerf build, not on the patches above): regeneration, the Eon Ticket at the Hall of Fame, the roaming Lati, Steven, the Cave of Origin legendary, Mirage Island. Nothing above in this README changes. Read `postgame-untested/README.md` first and keep a backup of your save.

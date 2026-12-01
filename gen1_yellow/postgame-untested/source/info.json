@@ -1,0 +1,53 @@
+{
+ "Red": {
+  "dir": "gen1_rb",
+  "base_sha1": "ea9bcae617fdf159b045185467ae58b2e4a48b9a",
+  "base_crc": "9f7fdd53",
+  "out_sha1": "f736ef2df03e1b5cfe45c25c83a21b25b4e20bf3",
+  "out_crc": "3b906d21",
+  "ips": 4728,
+  "bps": 4299,
+  "recs": 145,
+  "changed": 3995,
+  "size": 1048576,
+  "ips256": "f0339534a9e7c908b55cc4141dd4677e98bfad651cd52360a91ffdf981a1d12c",
+  "bps256": "b23d52d49f15202eca31fad555a9cec72f8f0391da3953bb1bd954a1b924ae0a",
+  "rom": "Pokemon - Red Version (USA, Europe) (SGB Enhanced) [Un-Nerf].gb",
+  "ips_sha1": "a415a00f1df57f17f4f699f092ce900281af4a12",
+  "bps_sha1": "23eb84b695c8eed540127a83705e06548df28ea5"
+ },
+ "Blue": {
+  "dir": "gen1_rb",
+  "base_sha1": "d7037c83e1ae5b39bde3c30787637ba1d4c48ce2",
+  "base_crc": "d6da8a1a",
+  "out_sha1": "a14e262e1de398822cdf29470ceb0222e16f663b",
+  "out_crc": "69282810",
+  "ips": 4726,
+  "bps": 4297,
+  "recs": 145,
+  "changed": 3993,
+  "size": 1048576,
+  "ips256": "76a848e82f9f0a2dd994d7ed8ce835075798414c642523d8a66a9803fbef6533",
+  "bps256": "d579087f554dada7dd897f497bfc26304b6d31948bfc6ba0ca28176ae7ca8707",
+  "rom": "Pokemon - Blue Version (USA, Europe) (SGB Enhanced) [Un-Nerf].gb",
+  "ips_sha1": "b4e9bf47a5aeae948259460c98191c713c75c8b9",
+  "bps_sha1": "b23e8700037af161c0cf8232f610d52dd48adcc6"
+ },
+ "Yellow": {
+  "dir": "gen1_yellow",
+  "base_sha1": "cc7d03262ebfaf2f06772c1a480c7d9d5f4a38e1",
+  "base_crc": "7d527d62",
+  "out_sha1": "648ee2ce57e0e56dbd1c7b1fb40dffd8b52db0f1",
+  "out_crc": "4629c60c",
+  "ips": 6032,
+  "bps": 5323,
+  "recs": 249,
+  "changed": 4779,
+  "size": 1048576,
+  "ips256": "fcb8289d5e6e61dbe06b003784256ac98cf568aed490cfdeb706eac2a289c768",
+  "bps256": "0c19b457707e7870c99ee3cca984589edfc64c14c75a2f8b3d1e27c42bcfb133",
+  "rom": "Pokemon - Yellow Version - Special Pikachu Edition (USA, Europe) (CGB+SGB Enhanced) [Un-Nerf].gb",
+  "ips_sha1": "d1ccf43be58de3dd475d3f5adfcdeb1bedb53b87",
+  "bps_sha1": "db6cb2d1ef2011ac602c9a49459bbb79e9629755"
+ }
+}

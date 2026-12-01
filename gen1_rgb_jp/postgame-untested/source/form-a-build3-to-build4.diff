@@ -1,0 +1,1395 @@
+diff --git a/source/side_grass_consts.inc b/source/side_grass_consts.inc
+--- /dev/null
++++ b/source/side_grass_consts.inc
+@@ -0,0 +1,135 @@
++DEF RHYDON EQU $01
++DEF EARTHQUAKE EQU $59
++DEF ROCK_SLIDE EQU $9d
++DEF BODY_SLAM EQU $22
++DEF SUBSTITUTE EQU $a4
++DEF NIDOKING EQU $07
++DEF BLIZZARD EQU $3b
++DEF THUNDERBOLT EQU $55
++DEF SLOWBRO EQU $08
++DEF AMNESIA EQU $85
++DEF SURF EQU $39
++DEF THUNDER_WAVE EQU $56
++DEF REST EQU $9c
++DEF EXEGGUTOR EQU $0a
++DEF SLEEP_POWDER EQU $4f
++DEF PSYCHIC_M EQU $5e
++DEF STUN_SPORE EQU $4e
++DEF EXPLOSION EQU $99
++DEF GENGAR EQU $0e
++DEF HYPNOSIS EQU $5f
++DEF NIGHT_SHADE EQU $65
++DEF NIDOQUEEN EQU $10
++DEF ARCANINE EQU $14
++DEF FIRE_BLAST EQU $7e
++DEF HYPER_BEAM EQU $3f
++DEF AGILITY EQU $61
++DEF GYARADOS EQU $16
++DEF BLASTOISE EQU $1c
++DEF FEAROW EQU $23
++DEF DRILL_PECK EQU $41
++DEF DOUBLE_EDGE EQU $26
++DEF ARBOK EQU $2d
++DEF GLARE EQU $89
++DEF PARASECT EQU $2e
++DEF SPORE EQU $93
++DEF SLASH EQU $a3
++DEF SWORDS_DANCE EQU $0e
++DEF GOLEM EQU $31
++DEF MAGNETON EQU $36
++DEF DRAGONITE EQU $42
++DEF WRAP EQU $23
++DEF NINETALES EQU $53
++DEF CONFUSE_RAY EQU $6d
++DEF RAICHU EQU $55
++DEF SEISMIC_TOSS EQU $45
++DEF KABUTOPS EQU $5b
++DEF SEADRA EQU $5d
++DEF SANDSLASH EQU $61
++DEF OMASTAR EQU $63
++DEF WIGGLYTUFF EQU $65
++DEF SING EQU $2f
++DEF FLAREON EQU $67
++DEF QUICK_ATTACK EQU $62
++DEF JOLTEON EQU $68
++DEF DOUBLE_KICK EQU $18
++DEF PIN_MISSILE EQU $2a
++DEF VAPOREON EQU $69
++DEF ACID_ARMOR EQU $97
++DEF POLIWRATH EQU $6f
++DEF BEEDRILL EQU $72
++DEF TWINEEDLE EQU $29
++DEF DODRIO EQU $74
++DEF PRIMEAPE EQU $75
++DEF SUBMISSION EQU $42
++DEF DUGTRIO EQU $76
++DEF VENOMOTH EQU $77
++DEF MEGA_DRAIN EQU $48
++DEF DEWGONG EQU $78
++DEF BUTTERFREE EQU $7d
++DEF MACHAMP EQU $7e
++DEF GOLDUCK EQU $80
++DEF HYPNO EQU $81
++DEF GOLBAT EQU $82
++DEF MUK EQU $88
++DEF SLUDGE EQU $7c
++DEF KINGLER EQU $8a
++DEF CRABHAMMER EQU $98
++DEF CLOYSTER EQU $8b
++DEF CLAMP EQU $80
++DEF ELECTRODE EQU $8d
++DEF SCREECH EQU $67
++DEF CLEFABLE EQU $8e
++DEF WEEZING EQU $8f
++DEF PERSIAN EQU $90
++DEF BUBBLEBEAM EQU $3d
++DEF MAROWAK EQU $91
++DEF ALAKAZAM EQU $95
++DEF RECOVER EQU $69
++DEF PIDGEOT EQU $97
++DEF SKY_ATTACK EQU $8f
++DEF STARMIE EQU $98
++DEF VENUSAUR EQU $9a
++DEF RAZOR_LEAF EQU $4b
++DEF TENTACRUEL EQU $9b
++DEF SEAKING EQU $9e
++DEF RAPIDASH EQU $a4
++DEF RATICATE EQU $a6
++DEF SUPER_FANG EQU $a2
++DEF CHARIZARD EQU $b4
++DEF VILEPLUME EQU $bb
++DEF VICTREEBEL EQU $be
++DEF KANGASKHAN EQU $02
++DEF LICKITUNG EQU $0b
++DEF LAPRAS EQU $13
++DEF SCYTHER EQU $1a
++DEF PINSIR EQU $1d
++DEF TANGELA EQU $1e
++DEF ONIX EQU $22
++DEF CHANSEY EQU $28
++DEF ICE_BEAM EQU $3a
++DEF SOFTBOILED EQU $87
++DEF MR_MIME EQU $2a
++DEF HITMONLEE EQU $2b
++DEF HI_JUMP_KICK EQU $88
++DEF MEDITATE EQU $60
++DEF HITMONCHAN EQU $2c
++DEF MAGMAR EQU $33
++DEF ELECTABUZZ EQU $35
++DEF TAUROS EQU $3c
++DEF FARFETCHD EQU $40
++DEF JYNX EQU $48
++DEF LOVELY_KISS EQU $8e
++DEF DITTO EQU $4c
++DEF TRANSFORM EQU $90
++DEF NO_MOVE EQU $00
++DEF SNORLAX EQU $84
++DEF SELFDESTRUCT EQU $78
++DEF PORYGON EQU $aa
++DEF AERODACTYL EQU $ab
++DEF MEW EQU $15
++DEF MOLTRES EQU $49
++DEF FIRE_SPIN EQU $53
++DEF ARTICUNO EQU $4a
++DEF ZAPDOS EQU $4b
++DEF MEWTWO EQU $83
+diff --git a/source/side_grass_table.inc b/source/side_grass_table.inc
+--- /dev/null
++++ b/source/side_grass_table.inc
+@@ -0,0 +1,82 @@
++	db RHYDON, EARTHQUAKE, ROCK_SLIDE, BODY_SLAM, SUBSTITUTE
++	db NIDOKING, EARTHQUAKE, BLIZZARD, THUNDERBOLT, BODY_SLAM
++	db SLOWBRO, AMNESIA, SURF, THUNDER_WAVE, REST
++	db EXEGGUTOR, SLEEP_POWDER, PSYCHIC_M, STUN_SPORE, EXPLOSION
++	db GENGAR, HYPNOSIS, THUNDERBOLT, NIGHT_SHADE, EXPLOSION
++	db NIDOQUEEN, EARTHQUAKE, BLIZZARD, THUNDERBOLT, BODY_SLAM
++	db ARCANINE, FIRE_BLAST, BODY_SLAM, HYPER_BEAM, AGILITY
++	db GYARADOS, BLIZZARD, THUNDERBOLT, BODY_SLAM, HYPER_BEAM
++	db BLASTOISE, SURF, BLIZZARD, BODY_SLAM, REST
++	db FEAROW, DRILL_PECK, DOUBLE_EDGE, HYPER_BEAM, AGILITY
++	db ARBOK, GLARE, EARTHQUAKE, BODY_SLAM, HYPER_BEAM
++	db PARASECT, SPORE, SLASH, SWORDS_DANCE, HYPER_BEAM
++	db GOLEM, EARTHQUAKE, ROCK_SLIDE, BODY_SLAM, EXPLOSION
++	db MAGNETON, THUNDERBOLT, THUNDER_WAVE, HYPER_BEAM, REST
++	db DRAGONITE, AGILITY, WRAP, BLIZZARD, HYPER_BEAM
++	db NINETALES, FIRE_BLAST, BODY_SLAM, CONFUSE_RAY, HYPER_BEAM
++	db RAICHU, THUNDERBOLT, THUNDER_WAVE, BODY_SLAM, SEISMIC_TOSS
++	db KABUTOPS, SWORDS_DANCE, SLASH, SURF, HYPER_BEAM
++	db SEADRA, SURF, BLIZZARD, AGILITY, HYPER_BEAM
++	db SANDSLASH, SWORDS_DANCE, EARTHQUAKE, ROCK_SLIDE, BODY_SLAM
++	db OMASTAR, SURF, BLIZZARD, SEISMIC_TOSS, REST
++	db WIGGLYTUFF, SING, BODY_SLAM, BLIZZARD, THUNDER_WAVE
++	db FLAREON, FIRE_BLAST, BODY_SLAM, QUICK_ATTACK, HYPER_BEAM
++	db JOLTEON, THUNDERBOLT, THUNDER_WAVE, DOUBLE_KICK, PIN_MISSILE
++	db VAPOREON, SURF, BLIZZARD, ACID_ARMOR, REST
++	db POLIWRATH, AMNESIA, HYPNOSIS, SURF, PSYCHIC_M
++	db BEEDRILL, SWORDS_DANCE, TWINEEDLE, AGILITY, HYPER_BEAM
++	db DODRIO, DRILL_PECK, BODY_SLAM, AGILITY, HYPER_BEAM
++	db PRIMEAPE, SUBMISSION, ROCK_SLIDE, BODY_SLAM, HYPER_BEAM
++	db DUGTRIO, EARTHQUAKE, SLASH, ROCK_SLIDE, SUBSTITUTE
++	db VENOMOTH, PSYCHIC_M, SLEEP_POWDER, STUN_SPORE, MEGA_DRAIN
++	db DEWGONG, SURF, BLIZZARD, BODY_SLAM, REST
++	db BUTTERFREE, PSYCHIC_M, SLEEP_POWDER, STUN_SPORE, MEGA_DRAIN
++	db MACHAMP, SUBMISSION, EARTHQUAKE, ROCK_SLIDE, BODY_SLAM
++	db GOLDUCK, SURF, BLIZZARD, SEISMIC_TOSS, REST
++	db HYPNO, PSYCHIC_M, HYPNOSIS, THUNDER_WAVE, REST
++	db GOLBAT, CONFUSE_RAY, DOUBLE_EDGE, MEGA_DRAIN, HYPER_BEAM
++	db MUK, SLUDGE, BODY_SLAM, THUNDERBOLT, EXPLOSION
++	db KINGLER, CRABHAMMER, SWORDS_DANCE, BODY_SLAM, HYPER_BEAM
++	db CLOYSTER, CLAMP, BLIZZARD, EXPLOSION, HYPER_BEAM
++	db ELECTRODE, THUNDERBOLT, THUNDER_WAVE, SCREECH, EXPLOSION
++	db CLEFABLE, BLIZZARD, THUNDERBOLT, BODY_SLAM, THUNDER_WAVE
++	db WEEZING, SLUDGE, THUNDERBOLT, FIRE_BLAST, EXPLOSION
++	db PERSIAN, SLASH, BUBBLEBEAM, THUNDERBOLT, HYPER_BEAM
++	db MAROWAK, EARTHQUAKE, BLIZZARD, BODY_SLAM, SEISMIC_TOSS
++	db ALAKAZAM, PSYCHIC_M, SEISMIC_TOSS, THUNDER_WAVE, RECOVER
++	db PIDGEOT, DOUBLE_EDGE, HYPER_BEAM, AGILITY, SKY_ATTACK
++	db STARMIE, PSYCHIC_M, BLIZZARD, THUNDER_WAVE, RECOVER
++	db VENUSAUR, RAZOR_LEAF, SLEEP_POWDER, BODY_SLAM, SWORDS_DANCE
++	db TENTACRUEL, WRAP, SWORDS_DANCE, BLIZZARD, HYPER_BEAM
++	db SEAKING, SURF, BLIZZARD, AGILITY, DOUBLE_EDGE
++	db RAPIDASH, FIRE_BLAST, BODY_SLAM, AGILITY, HYPER_BEAM
++	db RATICATE, SUPER_FANG, BODY_SLAM, BLIZZARD, HYPER_BEAM
++	db CHARIZARD, FIRE_BLAST, EARTHQUAKE, SWORDS_DANCE, HYPER_BEAM
++	db VILEPLUME, SLEEP_POWDER, STUN_SPORE, MEGA_DRAIN, SWORDS_DANCE
++	db VICTREEBEL, RAZOR_LEAF, WRAP, SLEEP_POWDER, HYPER_BEAM
++	db KANGASKHAN, BODY_SLAM, HYPER_BEAM, EARTHQUAKE, ROCK_SLIDE
++	db LICKITUNG, SWORDS_DANCE, BODY_SLAM, HYPER_BEAM, EARTHQUAKE
++	db LAPRAS, BLIZZARD, THUNDERBOLT, BODY_SLAM, CONFUSE_RAY
++	db SCYTHER, SWORDS_DANCE, SLASH, AGILITY, HYPER_BEAM
++	db PINSIR, SWORDS_DANCE, BODY_SLAM, HYPER_BEAM, SEISMIC_TOSS
++	db TANGELA, SLEEP_POWDER, SWORDS_DANCE, BODY_SLAM, HYPER_BEAM
++	db ONIX, EARTHQUAKE, ROCK_SLIDE, EXPLOSION, BODY_SLAM
++	db CHANSEY, ICE_BEAM, THUNDERBOLT, THUNDER_WAVE, SOFTBOILED
++	db MR_MIME, PSYCHIC_M, THUNDERBOLT, THUNDER_WAVE, SEISMIC_TOSS
++	db HITMONLEE, HI_JUMP_KICK, BODY_SLAM, SEISMIC_TOSS, MEDITATE
++	db HITMONCHAN, SUBMISSION, BODY_SLAM, SEISMIC_TOSS, AGILITY
++	db MAGMAR, FIRE_BLAST, PSYCHIC_M, CONFUSE_RAY, HYPER_BEAM
++	db ELECTABUZZ, THUNDERBOLT, PSYCHIC_M, THUNDER_WAVE, SEISMIC_TOSS
++	db TAUROS, BODY_SLAM, HYPER_BEAM, BLIZZARD, EARTHQUAKE
++	db FARFETCHD, SWORDS_DANCE, SLASH, AGILITY, BODY_SLAM
++	db JYNX, LOVELY_KISS, BLIZZARD, PSYCHIC_M, REST
++	db DITTO, TRANSFORM, NO_MOVE, NO_MOVE, NO_MOVE
++	db SNORLAX, BODY_SLAM, HYPER_BEAM, EARTHQUAKE, SELFDESTRUCT
++	db PORYGON, PSYCHIC_M, ICE_BEAM, THUNDER_WAVE, RECOVER
++	db AERODACTYL, DOUBLE_EDGE, FIRE_BLAST, AGILITY, HYPER_BEAM
++	db MEW, PSYCHIC_M, BLIZZARD, THUNDER_WAVE, SOFTBOILED
++	db MOLTRES, FIRE_BLAST, FIRE_SPIN, AGILITY, HYPER_BEAM
++	db ARTICUNO, BLIZZARD, AGILITY, REST, HYPER_BEAM
++	db ZAPDOS, THUNDERBOLT, DRILL_PECK, THUNDER_WAVE, AGILITY
++	db MEWTWO, PSYCHIC_M, AMNESIA, RECOVER, BLIZZARD
++	db -1
+diff --git a/source/unnerf_jp.asm b/source/unnerf_jp.asm
+--- a/source/unnerf_jp.asm
++++ b/source/unnerf_jp.asm
+@@ -1,8 +1,8 @@
+ INCLUDE "charmap_jp.asm"
+ INCLUDE "addrs.inc"
++INCLUDE "side_grass_consts.inc"
+ 
+ DEF NUM_MOVES EQU 4
+-DEF MEW EQU $15
+ DEF TRUCK_LEVEL EQU 5
+ DEF EV_SS_ANNE_LEFT_BIT EQU 2
+ DEF EV_PENDING_BIT EQU 6
+@@ -10,25 +10,419 @@
+ DEF EV_PARITY_BIT EQU 0
+ DEF OPP_PROF_OAK EQU $E2
+ DEF CHARMANDER EQU $B0
++DEF NUM_STATS EQU 5
++DEF TRANSFORMED EQU 3
++DEF ROUTE_1 EQU $0c
++DEF PROF_OAK EQU OPP_PROF_OAK - $c8
++DEF SIDE_GRASS_MAX_X EQU 3
++DEF SIDE_GRASS_LEVEL EQU 100
++DEF MAX_STAT_EXP_BONUS EQU 255 / 4 * SIDE_GRASS_LEVEL / 100
++DEF NUM_SIDE_GRASS_SETS EQU 81
++DEF UNNERF_OAK_TEXT_ID EQU $20
++DEF hSpriteIndexOrTextID EQU $ff8c
++DEF hRandomSub EQU $ffd4
++DEF BLOCK_GRASS EQU $0b
++DEF BLOCK_TREES_A EQU $0f
++DEF BLOCK_TREES_B EQU $13
++DEF ROUTE1_STRIDE EQU 10 + 6
++DEF ROUTE1_BAY_TOP EQU (6 + 3) * ROUTE1_STRIDE + 1 + 3
++DEF ROUTE1_BAY_LEFT1 EQU (7 + 3) * ROUTE1_STRIDE + 0 + 3
++DEF ROUTE1_BAY_GRASS1 EQU (7 + 3) * ROUTE1_STRIDE + 1 + 3
++DEF ROUTE1_BAY_LEFT2 EQU (8 + 3) * ROUTE1_STRIDE + 0 + 3
++DEF ROUTE1_BAY_GRASS2 EQU (8 + 3) * ROUTE1_STRIDE + 1 + 3
++DEF ROUTE1_BAY_BOTTOM EQU (9 + 3) * ROUTE1_STRIDE + 1 + 3
+ 
+ SECTION "Un-Nerf Home", ROM0[FREE_HOME]
+ 
+ UnNerfBattleMoves:
++	ld b, BANK(UnNerfBattleMovesFar)
++	ld hl, UnNerfBattleMovesFar
++	jp Bankswitch
++
++UnNerfAddMonMoves:
++	ld b, BANK(UnNerfAddMonMovesFar)
++	ld hl, UnNerfAddMonMovesFar
++	jp Bankswitch
++
++UnNerfLoadTileBlockMap:
++	call LoadTileBlockMap
++	ld b, BANK(UnNerfRoute1Open)
++	ld hl, UnNerfRoute1Open
++	jp Bankswitch
++
++UnNerfOakLabScript:
++	ld b, BANK(UnNerfOakLabScriptFar)
++	ld hl, UnNerfOakLabScriptFar
++	jp Bankswitch
++
++UnNerfPrintTextDE:
++	ld h, d
++	ld l, e
++	jp PrintText
++
++UnNerfOakLabTextPointers:
++	dw UnNerfOakLabText
++
++UnNerfOakLabText:
++	db $08
++	ld b, CHAMPION_OAK_TEXT_BANK
++	ld hl, CHAMPION_OAK_TEXT + 1
++	call Bankswitch
++	jp TextScriptEnd
++
++UnNerfPromptEnd:
++	db $06, $50
++UnNerfHomeEnd:
++	ASSERT UnNerfHomeEnd <= FREE_HOME_END
++
++SECTION "Un-Nerf Pikachu", ROMX[PIKACHU_TMHM_ADDR + 6], BANK[PIKACHU_TMHM_BANK]
++	db PIKACHU_TMHM6 | $18
++
++SECTION "Un-Nerf Raichu", ROMX[RAICHU_TMHM_ADDR + 6], BANK[RAICHU_TMHM_BANK]
++	db RAICHU_TMHM6 | $18
++
++SECTION "Un-Nerf City Script", ROMX[CITY_JR_ADDR], BANK[CITY_BANK]
++	ret nz
++	nop
++
++SECTION "Un-Nerf Sailor Branch", ROMX[SAILOR_JR_ADDR], BANK[CITY_BANK]
++	jr nz, SailorShipDeparted
++
++SECTION "Un-Nerf Sailor", ROMX[SAILOR_TICKET_ADDR], BANK[CITY_BANK]
++	ld hl, FlashedText
++	jr SailorPrintAndAllow
++SailorShipDeparted:
++	ld hl, NotHereText
++SailorPrintAndAllow:
++	call PrintText
++	ld a, $4
++	ld [wVermilionCityCurScript], a
++	nop
++	nop
++	nop
++SailorEnd:
++	ASSERT SailorEnd == SAILOR_END_ADDR
++
++SECTION "Un-Nerf Add Site", ROMX[ADD_SITE_ADDR], BANK[ADD_SITE_BANK]
++	call UnNerfAddMonMoves
++	nop
++	nop
++
++SECTION "Un-Nerf Battle Site", ROMX[BAT_SITE_ADDR], BANK[BAT_SITE_BANK]
++	call UnNerfBattleMoves
++	nop
++	nop
++
++SECTION "Un-Nerf Dock Script Call", ROMX[DOCK_SCRIPT_ADDR], BANK[DOCK_BANK]
++	call UnNerfDock_Script
++
++SECTION "Un-Nerf Dock Text Pointer", ROMX[DOCK_TEXTPTRS_ADDR], BANK[DOCK_BANK]
++	dw VermilionDockTruckText
++
++SECTION "Un-Nerf Dock", ROMX[FREE_DOCK], BANK[DOCK_BANK]
++
++UnNerfDock_Script:
++	call EnableAutoTextBoxDrawing
++	ld hl, wNumSigns
++	ld a, 2
++	ld [hli], a
++	xor a
++	ld [hli], a
++	ld [hl], 20
++	inc hl
++	ld [hli], a
++	ld [hl], 21
++	ld hl, wSignTextIDs
++	inc a
++	ld [hli], a
++	ld [hl], a
++	ld hl, wCurrentMapScriptFlags
++	bit 5, [hl]
++	res 5, [hl]
++	call nz, .removeShip
++	ld b, BANK(UnNerfDockCheckCatch)
++	ld hl, UnNerfDockCheckCatch
++	jp Bankswitch
++.removeShip
++	ld b, BANK(UnNerfDockRemoveShip)
++	ld hl, UnNerfDockRemoveShip
++	jp Bankswitch
++
++VermilionDockTruckText:
++	db $08
++	ld b, BANK(VermilionDockTruckTextAsm)
++	ld hl, VermilionDockTruckTextAsm
++	jp Bankswitch
++
++UnNerfOakBank7:
++	ld b, BANK(UnNerfOakMain)
++	ld hl, UnNerfOakMain
++	jp Bankswitch
++UnNerfDockEnd:
++	ASSERT UnNerfDockEnd <= $8000
++
++SECTION "Un-Nerf Dock Catch Check", ROMX[FREE_CATCH], BANK[FREE_CATCH_BANK]
++
++UnNerfDockCheckCatch:
++	ld hl, wUnNerfEventByte
++	bit EV_PENDING_BIT, [hl]
++	ret z
++	ld a, [wBattleResult]
++	inc a
++	ret z
++	res EV_PENDING_BIT, [hl]
++	cp $2 + 1
++	ret nz
++	ld a, [wEnemyMonSpecies2]
++	cp MEW
++	ret nz
++	ld a, [wPartyCount]
++	ld b, a
++	ld a, [wNumInBox]
++	add b
++	inc hl
++	xor [hl]
++	rra
++	ret nc
++	dec hl
++	set EV_CAUGHT_BIT, [hl]
++	ret
++
++SECTION "Un-Nerf Dock Ship", ROMX[FREE_SHIP], BANK[FREE_SHIP_BANK]
++
++UnNerfDockRemoveShip:
++	ld a, [wUnNerfEventByte]
++	bit EV_SS_ANNE_LEFT_BIT, a
++	ret z
++	ld a, 1
++	ld [wNumberOfWarps], a
++	ld hl, OW_5_2 - (DOCK_WIDTH + 6)
++	ld a, $1
++	call .row
++	ld hl, OW_5_2
++	ld a, $d
++	call .row
++	ld b, REDRAW_BANK
++	ld hl, RedrawMapView
++	jp Bankswitch
++
++.row
++	ld [hli], a
++	ld [hli], a
++	ld [hli], a
++	ld [hl], a
++	ret
++
++SECTION "Un-Nerf Truck", ROMX[FREE_TRUCK], BANK[FREE_TRUCK_BANK]
++
++VermilionDockTruckTextAsm:
++	ld hl, wUnNerfEventByte
++	bit EV_CAUGHT_BIT, [hl]
++	jr z, .notCaught
++	ld hl, .JustATruckText
++	call PrintText
++	jr .done
++.notCaught
++	ld a, [wd728]
++	rra
++	ld b, BANK(UnNerfPrintCouldMove)
++	ld de, UnNerfPrintCouldMove
++	jr nc, .far
++	set EV_PENDING_BIT, [hl]
++	inc hl
++	ld a, [wPartyCount]
++	ld b, a
++	ld a, [wNumInBox]
++	add b
++	xor [hl]
++	and 1 << EV_PARITY_BIT
++	xor [hl]
++	ld [hl], a
++	ld a, $ff
++	ld [wBattleResult], a
++	ld a, MEW
++	ld [wCurOpponent], a
++	ld a, TRUCK_LEVEL
++	ld [wCurEnemyLVL], a
++	ld b, BANK(UnNerfPrintMoved)
++	ld de, UnNerfPrintMoved
++.far
++	ld h, d
++	ld l, e
++	call Bankswitch
++.done
++	jp TextScriptEnd
++
++.JustATruckText:
++	db $00, "ただの　ふるい　トラックだ", $57
++
++SECTION "Un-Nerf Truck Hint", ROMX[FREE_HINT], BANK[FREE_HINT_BANK]
++
++UnNerfPrintCouldMove:
++	ld hl, .CouldMoveText
++	jp PrintText
++
++.CouldMoveText:
++	db $00, "ふるい　トラックが　ある"
++	db $51, "かいりきで　おせば"
++	db $4f, "うしろを　しらべられそうだ", $57
++
++SECTION "Un-Nerf Truck Mew Text", ROMX[FREE_TEXTS], BANK[FREE_TEXTS_BANK]
++
++UnNerfPrintMoved:
++	ld hl, .MovedText
++	jp PrintText
++
++.MovedText:
++	db $00, "トラックの　うしろから"
++	db $4f, "なにかが　とびだしてきた！", $57
++
++SECTION "Un-Nerf Oak Stub", ROMX[OAK_STUB_ADDR + 6], BANK[OAK_STUB_BANK]
++	dw UnNerfOakBank7
++
++SECTION "Un-Nerf Lab Faint Site", ROM0[LAB_FAINT_SITE]
++	jp z, UnNerfOakLabFaintCheck
++
++SECTION "Un-Nerf Oak Home", ROM0[FREE_HOME2]
++
++UnNerfOakLabFaintCheck:
++	ld a, [wNumHoFTeams]
++	and a
++	jp z, LAB_NO_FAINT
++	jp LAB_FAINT_CHECK
++
++UnNerfOakAsk:
++	call PrintText
++	ld b, OAK_STUB_BANK
++	ld hl, YesNoChoice
++	jp Bankswitch
++UnNerfOakHomeEnd:
++	ASSERT UnNerfOakHomeEnd <= $4000
++
++SECTION "Un-Nerf Oak Main", ROMX[FREE_OAKMAIN], BANK[FREE_OAKMAIN_BANK]
++
++UnNerfOakMain:
++	ld a, [wNumHoFTeams]
++	and a
++	jr z, .done
++	ld hl, .AskText
++	call UnNerfOakAsk
++	ld a, [wCurrentMenuItem]
++	and a
++	jr nz, .done
++	ld b, BANK(UnNerfOakStart)
++	ld hl, UnNerfOakStart
++	call Bankswitch
++.done
++	jp TextScriptEnd
++
++.AskText:
++	db $00, "わしと　しょうぶ　するかね？", $57
++UnNerfOakMainEnd:
++	ASSERT UnNerfOakMainEnd <= $8000
++
++SECTION "Un-Nerf Oak Start", ROMX[FREE_OAKSTART], BANK[FREE_OAKSTART_BANK]
++
++UnNerfOakStart:
++	ld a, OPP_PROF_OAK
++	ld [wCurOpponent], a
++	ld a, [wPlayerStarter]
++	sub CHARMANDER
++	cp 2
++	jr c, .party
++	ld a, -1
++.party
++	add 2
++	ld [wTrainerNo], a
++	ld b, BANK(UnNerfOakWin)
++	ld hl, UnNerfOakWin
++	jp Bankswitch
++UnNerfOakStartEnd:
++	ASSERT UnNerfOakStartEnd <= $8000
++
++SECTION "Un-Nerf Oak Win", ROMX[FREE_OAKWIN], BANK[FREE_OAKWIN_BANK]
++
++UnNerfOakWin:
++	ld hl, wd72d
++	set 6, [hl]
++	set 7, [hl]
++	ld hl, .DefeatText
++	ld d, h
++	ld e, l
++	jp SaveEndBattleTextPointers
++
++.DefeatText:
++	db $08
++	ld b, BANK(UnNerfOakDefeatTextFar)
++	ld hl, UnNerfOakDefeatTextFar
++	jp Bankswitch
++UnNerfOakWinEnd:
++	ASSERT UnNerfOakWinEnd <= $8000
++
++SECTION "Un-Nerf Wild Site", ROMX[REPEL_SITE_ADDR], BANK[REPEL_SITE_BANK]
++	ld b, BANK(UnNerfWildHook)
++	ld hl, UnNerfWildHook
++	call Bankswitch
++	jr c, WILD_CANT
++	jr WILD_WILL
++	nop
++	nop
++	nop
++	nop
++	nop
++	nop
++
++SECTION "Un-Nerf Party Stat Exp Site", ROMX[PARTY_STATEXP_ADDR], BANK[PARTY_STATEXP_BANK]
++	ld b, BANK(UnNerfPartyStatExp)
++	ld hl, UnNerfPartyStatExp
++	call Bankswitch
++
++SECTION "Un-Nerf Box Stat Exp Site", ROMX[BOX_STATEXP_ADDR], BANK[BOX_STATEXP_BANK]
++	ld b, BANK(UnNerfBoxStatExp)
++	ld hl, UnNerfBoxStatExp
++	call Bankswitch
++
++SECTION "Un-Nerf Map Load Site 1", ROM0[LTBM_CALL1 + 1]
++	dw UnNerfLoadTileBlockMap
++
++SECTION "Un-Nerf Map Load Site 2", ROM0[LTBM_CALL2 + 1]
++	dw UnNerfLoadTileBlockMap
++
++SECTION "Un-Nerf Oaks Lab Script Pointer", ROMX[OAKS_LAB_NOOP_ENTRY_ADDR], BANK[OAKS_LAB_NOOP_ENTRY_BANK]
++	dw UnNerfOakLabScript
++
++SECTION "Un-Nerf Bank 20", ROMX[$4000], BANK[$20]
++
++UnNerfBattleMovesFar:
+ 	ld a, PREDEF_WRITE_MON_MOVES
+ 	call Predef
+ 	ld a, [wIsInBattle]
+ 	cp 2
+ 	ret nc
++	cp 1
++	jr nz, .newYork
++	call UnNerfInSideGrass
++	jr nz, .newYork
++	ld a, [wEnemyMonSpecies2]
++	call UnNerfFindSideGrassSet
++	jp nc, UnNerfSideGrassBattle
++.newYork
+ 	ld de, wEnemyMonMoves
+ 	ld a, [wEnemyMonDVs + 1]
+ 	ld c, a
+ 	jr UnNerfSpecialMove
+ 
+-UnNerfAddMonMoves:
++UnNerfAddMonMovesFar:
+ 	push de
+ 	ld a, PREDEF_WRITE_MON_MOVES
+ 	call Predef
+ 	pop de
++	call UnNerfSideGrassCatch
++	jr nz, .newYork
++	ld a, [wcf91]
++	call UnNerfFindSideGrassSet
++	jp nc, UnNerfCopyMoves
++.newYork
+ 	ld hl, 20
+ 	add hl, de
+ 	ld c, [hl]
+@@ -82,286 +476,232 @@
+ 
+ .Table:
+ INCLUDE "table.inc"
+-UnNerfHomeEnd:
+-	ASSERT UnNerfHomeEnd <= FREE_HOME_END
+-
+-SECTION "Un-Nerf Pikachu", ROMX[PIKACHU_TMHM_ADDR + 6], BANK[PIKACHU_TMHM_BANK]
+-	db PIKACHU_TMHM6 | $18
+-
+-SECTION "Un-Nerf Raichu", ROMX[RAICHU_TMHM_ADDR + 6], BANK[RAICHU_TMHM_BANK]
+-	db RAICHU_TMHM6 | $18
+-
+-SECTION "Un-Nerf City Script", ROMX[CITY_JR_ADDR], BANK[CITY_BANK]
+-	ret nz
+-	nop
+-
+-SECTION "Un-Nerf Sailor Branch", ROMX[SAILOR_JR_ADDR], BANK[CITY_BANK]
+-	jr nz, SailorShipDeparted
+-
+-SECTION "Un-Nerf Sailor", ROMX[SAILOR_TICKET_ADDR], BANK[CITY_BANK]
+-	ld hl, FlashedText
+-	jr SailorPrintAndAllow
+-SailorShipDeparted:
+-	ld hl, NotHereText
+-SailorPrintAndAllow:
+-	call PrintText
+-	ld a, $4
+-	ld [wVermilionCityCurScript], a
+-	nop
+-	nop
+-	nop
+-SailorEnd:
+-	ASSERT SailorEnd == SAILOR_END_ADDR
+-
+-SECTION "Un-Nerf Add Site", ROMX[ADD_SITE_ADDR], BANK[ADD_SITE_BANK]
+-	call UnNerfAddMonMoves
+-	nop
+-	nop
+-
+-SECTION "Un-Nerf Battle Site", ROMX[BAT_SITE_ADDR], BANK[BAT_SITE_BANK]
+-	call UnNerfBattleMoves
+-	nop
+-	nop
+-
+-SECTION "Un-Nerf Dock Script Call", ROMX[DOCK_SCRIPT_ADDR], BANK[DOCK_BANK]
+-	call UnNerfDock_Script
+-
+-SECTION "Un-Nerf Dock Text Pointer", ROMX[DOCK_TEXTPTRS_ADDR], BANK[DOCK_BANK]
+-	dw VermilionDockTruckText
+-
+-SECTION "Un-Nerf Dock", ROMX[FREE_DOCK], BANK[DOCK_BANK]
+-
+-UnNerfDock_Script:
+-	call EnableAutoTextBoxDrawing
+-	ld hl, wNumSigns
+-	ld a, 2
+-	ld [hli], a
+-	xor a
+-	ld [hli], a
+-	ld [hl], 20
+-	inc hl
+-	ld [hli], a
+-	ld [hl], 21
+-	ld hl, wSignTextIDs
+-	inc a
+-	ld [hli], a
+-	ld [hl], a
+-	ld hl, wCurrentMapScriptFlags
+-	bit 5, [hl]
+-	res 5, [hl]
+-	call nz, .removeShip
+-	ld b, BANK(UnNerfDockCheckCatch)
+-	ld hl, UnNerfDockCheckCatch
+-	jp Bankswitch
+-.removeShip
+-	ld b, BANK(UnNerfDockRemoveShip)
+-	ld hl, UnNerfDockRemoveShip
+-	jp Bankswitch
+-
+-VermilionDockTruckText:
+-	db $08
+-	ld b, BANK(VermilionDockTruckTextAsm)
+-	ld hl, VermilionDockTruckTextAsm
+-	jp Bankswitch
+-
+-UnNerfOakBank7:
+-	ld b, BANK(UnNerfOakMain)
+-	ld hl, UnNerfOakMain
+-	jp Bankswitch
+-UnNerfDockEnd:
+-	ASSERT UnNerfDockEnd <= $8000
+-
+-SECTION "Un-Nerf Dock Catch Check", ROMX[FREE_CATCH], BANK[FREE_CATCH_BANK]
+-
+-UnNerfDockCheckCatch:
+-	ld hl, wUnNerfEventByte
+-	bit EV_PENDING_BIT, [hl]
+-	ret z
+-	ld a, [wBattleResult]
+-	inc a
+-	ret z
+-	res EV_PENDING_BIT, [hl]
+-	cp $2 + 1
+-	ret nz
+-	ld a, [wEnemyMonSpecies2]
+-	cp MEW
+-	ret nz
+-	ld a, [wPartyCount]
++
++UnNerfSideGrassBattle:
++	ld de, wEnemyMonMoves
++	call UnNerfCopyMoves
++	ld a, [wEnemyBattleStatus3]
++	bit TRANSFORMED, a
++	jr nz, .gotDVs
++	ld a, [wEnemyMonDVs]
++	rra
++	ld hl, UnNerfMaxDVs
++	jr nc, .setDVs
++	ld hl, UnNerfShinyDVs
++.setDVs
++	ld a, [hli]
++	ld [wEnemyMonDVs], a
++	ld a, [hl]
++	ld [wEnemyMonDVs + 1], a
++.gotDVs
++	ld hl, wEnemyMonHP
++	ld de, wEnemyMonMaxHP
++	ld b, 0
++	call CalcStats
++	ld hl, wEnemyMonMaxHP + 1
++	ld b, NUM_STATS
++.addStatExpBonus
++	ld a, [hl]
++	add MAX_STAT_EXP_BONUS
++	ld [hld], a
++	jr nc, .noCarry
++	inc [hl]
++.noCarry
++	inc hl
++	inc hl
++	inc hl
++	dec b
++	jr nz, .addStatExpBonus
++	ld a, [wEnemyBattleStatus3]
++	bit TRANSFORMED, a
++	ret nz
++	ld a, [wEnemyMonMaxHP]
++	ld [wEnemyMonHP], a
++	ld a, [wEnemyMonMaxHP + 1]
++	ld [wEnemyMonHP + 1], a
++	ret
++
++UnNerfCopyMoves:
++	ld b, NUM_MOVES
++.loop
++	ld a, [hli]
++	ld [de], a
++	inc de
++	dec b
++	jr nz, .loop
++	ret
++
++UnNerfFindSideGrassSet:
+ 	ld b, a
+-	ld a, [wNumInBox]
+-	add b
+-	inc hl
+-	xor [hl]
+-	rra
+-	ret nc
+-	dec hl
+-	set EV_CAUGHT_BIT, [hl]
+-	ret
+-
+-SECTION "Un-Nerf Dock Ship", ROMX[FREE_SHIP], BANK[FREE_SHIP_BANK]
+-
+-UnNerfDockRemoveShip:
+-	ld a, [wUnNerfEventByte]
+-	bit EV_SS_ANNE_LEFT_BIT, a
+-	ret z
+-	ld a, 1
+-	ld [wNumberOfWarps], a
+-	ld hl, OW_5_2 - (DOCK_WIDTH + 6)
+-	ld a, $1
+-	call .row
+-	ld hl, OW_5_2
+-	ld a, $d
+-	call .row
+-	ld b, REDRAW_BANK
+-	ld hl, RedrawMapView
+-	jp Bankswitch
+-
+-.row
+-	ld [hli], a
+-	ld [hli], a
+-	ld [hli], a
+-	ld [hl], a
+-	ret
+-
+-SECTION "Un-Nerf Truck", ROMX[FREE_TRUCK], BANK[FREE_TRUCK_BANK]
+-
+-VermilionDockTruckTextAsm:
+-	ld hl, wUnNerfEventByte
+-	bit EV_CAUGHT_BIT, [hl]
+-	jr z, .notCaught
+-	ld hl, .JustATruckText
+-	call PrintText
+-	jr .done
+-.notCaught
+-	ld a, [wd728]
+-	rra
+-	ld b, BANK(UnNerfPrintCouldMove)
+-	ld de, UnNerfPrintCouldMove
+-	jr nc, .far
+-	set EV_PENDING_BIT, [hl]
+-	inc hl
+-	ld a, [wPartyCount]
+-	ld b, a
+-	ld a, [wNumInBox]
+-	add b
+-	xor [hl]
+-	and 1 << EV_PARITY_BIT
+-	xor [hl]
+-	ld [hl], a
+-	ld a, $ff
+-	ld [wBattleResult], a
+-	ld a, MEW
+-	ld [wCurOpponent], a
+-	ld a, TRUCK_LEVEL
+-	ld [wCurEnemyLVL], a
+-	ld b, BANK(UnNerfPrintMoved)
+-	ld de, UnNerfPrintMoved
+-.far
+-	ld h, d
+-	ld l, e
+-	call Bankswitch
+-.done
+-	jp TextScriptEnd
+-
+-.JustATruckText:
+-	db $00, "ただの　ふるい　トラックだ", $57
+-
+-SECTION "Un-Nerf Truck Hint", ROMX[FREE_HINT], BANK[FREE_HINT_BANK]
+-
+-UnNerfPrintCouldMove:
+-	ld hl, .CouldMoveText
+-	jp PrintText
+-
+-.CouldMoveText:
+-	db $00, "ふるい　トラックが　ある"
+-	db $51, "かいりきで　おせば"
+-	db $4f, "うしろを　しらべられそうだ", $57
+-
+-SECTION "Un-Nerf Truck Mew Text", ROMX[FREE_TEXTS], BANK[FREE_TEXTS_BANK]
+-
+-UnNerfPrintMoved:
+-	ld hl, .MovedText
+-	jp PrintText
+-
+-.MovedText:
+-	db $00, "トラックの　うしろから"
+-	db $4f, "なにかが　とびだしてきた！", $57
+-
+-SECTION "Un-Nerf Oak Stub", ROMX[OAK_STUB_ADDR + 6], BANK[OAK_STUB_BANK]
+-	dw UnNerfOakBank7
+-
+-SECTION "Un-Nerf Lab Faint Site", ROM0[LAB_FAINT_SITE]
+-	jp z, UnNerfOakLabFaintCheck
+-
+-SECTION "Un-Nerf Oak Home", ROM0[FREE_HOME2]
+-
+-UnNerfOakLabFaintCheck:
++	ld hl, UnNerfSideGrassSets
++.loop
++	ld a, [hli]
++	cp -1
++	scf
++	ret z
++	cp b
++	ret z
++	inc hl
++	inc hl
++	inc hl
++	inc hl
++	jr .loop
++
++UnNerfSideGrassCatch:
++	ld a, [wIsInBattle]
++	dec a
++	ret nz
++UnNerfInSideGrass:
++	ld a, [wCurMap]
++	cp ROUTE_1
++	ret nz
+ 	ld a, [wNumHoFTeams]
+ 	and a
+-	jp z, LAB_NO_FAINT
+-	jp LAB_FAINT_CHECK
+-
+-UnNerfOakAsk:
+-	call PrintText
+-	ld b, OAK_STUB_BANK
+-	ld hl, YesNoChoice
+-	jp Bankswitch
+-UnNerfOakHomeEnd:
+-	ASSERT UnNerfOakHomeEnd <= $4000
+-
+-SECTION "Un-Nerf Oak Main", ROMX[FREE_OAKMAIN], BANK[FREE_OAKMAIN_BANK]
+-
+-UnNerfOakMain:
++	jr z, .no
++	ld a, [wXCoord]
++	cp SIDE_GRASS_MAX_X + 1
++	jr nc, .no
++	xor a
++	ret
++.no
++	or 1
++	ret
++
++UnNerfWildHook:
++	call UnNerfInSideGrass
++	jr nz, .repel
++	call Random
++	ld l, a
++	ld h, 0
++	ld d, h
++	ld e, l
++	add hl, hl
++	add hl, de
++	add hl, hl
++	add hl, hl
++	add hl, de
++	ldh a, [hRandomSub]
++	ld e, a
++	add hl, de
++	ld de, -NUM_SIDE_GRASS_SETS
++.mod
++	ld b, h
++	ld c, l
++	add hl, de
++	jr c, .mod
++	ld l, c
++	ld h, b
++	add hl, hl
++	add hl, hl
++	add hl, bc
++	ld bc, UnNerfSideGrassSets
++	add hl, bc
++	ld a, [hl]
++	ld [wcf91], a
++	ld [wEnemyMonSpecies2], a
++	ld a, SIDE_GRASS_LEVEL
++	ld [wCurEnemyLVL], a
++.repel
++	ld a, [wRepelRemainingSteps]
++	and a
++	ret z
++	ld a, [wPartyMon1Level]
++	ld b, a
++	ld a, [wCurEnemyLVL]
++	cp b
++	ret
++
++UnNerfPartyStatExp:
++	call UnNerfStatExpValue
++	ld b, NUM_STATS * 2
++.loop
++	inc de
++	ld [de], a
++	dec b
++	jr nz, .loop
++	ret
++
++UnNerfBoxStatExp:
++	call UnNerfStatExpValue
++	ld b, NUM_STATS * 2
++.loop
++	ld [de], a
++	inc de
++	dec b
++	jr nz, .loop
++	ret
++
++UnNerfStatExpValue:
++	call UnNerfSideGrassCatch
++	ld a, 0
++	ret nz
++	dec a
++	ret
++
++UnNerfRoute1Open:
++	ld a, [wCurMap]
++	cp ROUTE_1
++	ret nz
+ 	ld a, [wNumHoFTeams]
+ 	and a
+-	jr z, .done
+-	ld hl, .AskText
+-	call UnNerfOakAsk
+-	ld a, [wCurrentMenuItem]
+-	and a
+-	jr nz, .done
+-	ld b, BANK(UnNerfOakStart)
+-	ld hl, UnNerfOakStart
++	ret z
++	ld a, BLOCK_TREES_A
++	ld [wOverworldMap + ROUTE1_BAY_TOP], a
++	ld a, BLOCK_TREES_B
++	ld [wOverworldMap + ROUTE1_BAY_LEFT1], a
++	ld [wOverworldMap + ROUTE1_BAY_LEFT2], a
++	ld [wOverworldMap + ROUTE1_BAY_BOTTOM], a
++	ld a, BLOCK_GRASS
++	ld [wOverworldMap + ROUTE1_BAY_GRASS1], a
++	ld [wOverworldMap + ROUTE1_BAY_GRASS2], a
++	ret
++
++UnNerfOakLabScriptFar:
++	ld hl, wTrainerClass
++	ld a, [wIsInBattle]
++	inc a
++	jr nz, .notLost
++	ld [hl], a
++	ret
++.notLost
++	ld a, [hl]
++	cp PROF_OAK
++	ret nz
++	xor a
++	ld [hl], a
++	ld hl, wCurMapTextPtr
++	ld a, [hli]
++	ld h, [hl]
++	ld l, a
++	push hl
++	ld hl, UnNerfOakLabTextPointers - 2 * (UNNERF_OAK_TEXT_ID - 1)
++	call .setTextPtr
++	ld a, UNNERF_OAK_TEXT_ID
++	ldh [hSpriteIndexOrTextID], a
++	call DisplayTextID
++	pop hl
++.setTextPtr
++	ld a, l
++	ld [wCurMapTextPtr], a
++	ld a, h
++	ld [wCurMapTextPtr + 1], a
++	ret
++
++UnNerfOakDefeatTextFar:
++	ld b, RATING_BANK
++	ld de, RATING_140_149
++	ld hl, UnNerfPrintTextDE
+ 	call Bankswitch
+-.done
+-	jp TextScriptEnd
+-
+-.AskText:
+-	db $00, "わしと　しょうぶ　するかね？", $57
+-UnNerfOakMainEnd:
+-	ASSERT UnNerfOakMainEnd <= $8000
+-
+-SECTION "Un-Nerf Oak Start", ROMX[FREE_OAKSTART], BANK[FREE_OAKSTART_BANK]
+-
+-UnNerfOakStart:
+-	ld a, OPP_PROF_OAK
+-	ld [wCurOpponent], a
+-	ld a, [wPlayerStarter]
+-	sub CHARMANDER
+-	cp 2
+-	jr c, .party
+-	ld a, -1
+-.party
+-	add 2
+-	ld [wTrainerNo], a
+-	ld b, BANK(UnNerfOakWin)
+-	ld hl, UnNerfOakWin
+-	jp Bankswitch
+-UnNerfOakStartEnd:
+-	ASSERT UnNerfOakStartEnd <= $8000
+-
+-SECTION "Un-Nerf Oak Win", ROMX[FREE_OAKWIN], BANK[FREE_OAKWIN_BANK]
+-
+-UnNerfOakWin:
+-	ld hl, wd72d
+-	set 6, [hl]
+-	set 7, [hl]
+-	ld hl, .WinText
+-	ld d, h
+-	ld e, l
+-	jp SaveEndBattleTextPointers
+-
+-.WinText:
+-	db $00, "みごとじゃ！", $58
+-UnNerfOakWinEnd:
+-	ASSERT UnNerfOakWinEnd <= $8000
++	ld hl, UnNerfPromptEnd
++	ret
++
++UnNerfMaxDVs:
++	db $ff, $ff
++
++UnNerfShinyDVs:
++	db $fa, $aa
++
++UnNerfSideGrassSets:
++INCLUDE "side_grass_table.inc"
++UnNerfSideGrassSetsEnd:
++	ASSERT UnNerfSideGrassSetsEnd - UnNerfSideGrassSets == NUM_SIDE_GRASS_SETS * 5 + 1
+diff --git a/tools/build_jp.py b/tools/build_jp.py
+--- a/tools/build_jp.py
++++ b/tools/build_jp.py
+@@ -48,6 +48,20 @@
+     L.append("DEF OAK_STUB_BANK EQU %d" % b)
+     L.append("DEF OAK_STUB_ADDR EQU $%04x" % a)
+     L.append("DEF wd72d EQU $%04x" % A["h"]["wd72d"])
++    for k in ("LoadTileBlockMap", "Random", "CalcStats", "DisplayTextID"):
++        L.append("DEF %s EQU $%04x" % (k, A[k]))
++    L.append("DEF CHAMPION_OAK_TEXT EQU $%04x" % A["champion_oak_text"])
++    L.append("DEF CHAMPION_OAK_TEXT_BANK EQU $%02x" % A["champion_oak_text_bank"])
++    L.append("DEF RATING_140_149 EQU $%04x" % A["rating_140_149"])
++    L.append("DEF RATING_BANK EQU $%02x" % A["rating_bank"])
++    for nm, k in (("REPEL_SITE", "repel_site"), ("PARTY_STATEXP", "party_statexp_site"), ("BOX_STATEXP", "box_statexp_site"), ("OAKS_LAB_NOOP_ENTRY", "oaks_lab_noop_entry")):
++        b2, a2 = split(A[k])
++        L.append("DEF %s_BANK EQU %d" % (nm, b2))
++        L.append("DEF %s_ADDR EQU $%04x" % (nm, a2))
++    L.append("DEF WILD_CANT EQU $%04x" % A["wild_cant"])
++    L.append("DEF WILD_WILL EQU $%04x" % A["wild_will"])
++    L.append("DEF LTBM_CALL1 EQU $%04x" % A["ltbm_calls"][0])
++    L.append("DEF LTBM_CALL2 EQU $%04x" % A["ltbm_calls"][1])
+     for k in ("lab_faint_site", "lab_no_faint", "lab_faint_check"):
+         L.append("DEF %s EQU $%04x" % (k.upper(), A[k]))
+     F = A["free"]
+@@ -62,10 +76,20 @@
+     obj = os.path.join(outdir, "unnerf.o")
+     out_gb = os.path.join(outdir, "out.gb")
+     subprocess.check_call(["rgbasm", "-I", outdir + os.sep, "-I", SRC + os.sep, "-o", obj, os.path.join(SRC, "unnerf_jp.asm")])
+-    subprocess.check_call(["rgblink", "-O", rompath, "-o", out_gb, "-n", os.path.join(outdir, "unnerf.sym"), "-m", os.path.join(outdir, "unnerf.map"), obj])
++    big = os.path.join(outdir, "expanded-input.gb")
++    open(big, "wb").write(clean + b"\xff" * 0x80000)
++    subprocess.check_call(["rgblink", "-p", "0xff", "-O", big, "-o", out_gb, "-n", os.path.join(outdir, "unnerf.sym"), "-m", os.path.join(outdir, "unnerf.map"), obj])
+     out = bytearray(open(out_gb, "rb").read())
+-    assert len(out) == len(clean) == 0x80000
+-    assert out[0x147] == 0x03 and out[0x148] == 0x04 and out[0x134:0x14E] == clean[0x134:0x14E]
++    os.remove(big)
++    os.remove(out_gb)
++    assert len(clean) == 0x80000 and len(out) == 0x100000
++    assert out[0x134:0x14E] == clean[0x134:0x14E] and clean[0x147] == 0x03 and clean[0x148] == 0x04
++    out[0x147] = 0x13
++    out[0x148] = 0x05
++    x = 0
++    for i in range(0x134, 0x14D):
++        x = (x - out[i] - 1) & 0xFF
++    out[0x14D] = x
+     out[0x14E] = out[0x14F] = 0
+     g = sum(out) & 0xFFFF
+     out[0x14E] = g >> 8
+@@ -73,16 +97,16 @@
+     runs = []
+     i = 0
+     while i < len(out):
+-        if out[i] != clean[i]:
++        if i >= len(clean) or out[i] != clean[i]:
+             j = i
+-            while j < len(out) and out[j] != clean[j]:
++            while j < len(out) and (j >= len(clean) or out[j] != clean[j]):
+                 j += 1
+             runs.append((i, j - i))
+             i = j
+         else:
+             i += 1
+-    sites = [(A["pikachu_tmhm"] + 6, 1), (A["raichu_tmhm"] + 6, 1), (A["city_jr"], 2), (A["sailor_jr"], 2), (A["sailor_ticket"], A["sailor_end"] - A["sailor_ticket"]), (A["dock_script"], 3), (A["dock_textptrs"], 2), (A["add_site"], 5), (A["bat_site"], 5), (0x14E, 2), (A["oak_stub"] + 6, 2), (A["lab_faint_site"] + 1, 2)]
+-    allowed = set()
++    sites = [(A["pikachu_tmhm"] + 6, 1), (A["raichu_tmhm"] + 6, 1), (A["city_jr"], 2), (A["sailor_jr"], 2), (A["sailor_ticket"], A["sailor_end"] - A["sailor_ticket"]), (A["dock_script"], 3), (A["dock_textptrs"], 2), (A["add_site"], 5), (A["bat_site"], 5), (0x14E, 2), (A["oak_stub"] + 6, 2), (A["lab_faint_site"] + 1, 2), (0x147, 2), (0x14D, 1), (A["repel_site"], 18), (A["party_statexp_site"], 8), (A["box_statexp_site"], 8), (A["ltbm_calls"][0] + 1, 2), (A["ltbm_calls"][1] + 1, 2), (A["oaks_lab_noop_entry"], 2)]
++    allowed = set(range(0x80000, 0x100000))
+     for o, n in sites:
+         allowed.update(range(o, o + n))
+     used = {}
+@@ -96,13 +120,18 @@
+             assert o + k in allowed, hex(o + k)
+     assert clean[A["dock_text1"]:A["dock_text1"] + 2] == bytes([0x00, 0x57])
+     assert clean[0x61:0x68] == bytes(7)
++    assert out[0x84000:] == b"\xff" * 0x7C000
++    b20 = out[0x80000:0x84000]
++    used["bank20"] = len(b20.rstrip(b"\xff"))
++    blk = A["route1_blocks"]
++    assert [clean[blk + 6 * 10 + 1], clean[blk + 7 * 10], clean[blk + 7 * 10 + 1], clean[blk + 8 * 10], clean[blk + 8 * 10 + 1], clean[blk + 9 * 10 + 1]] == [0x6E, 0x0A, 0x4D, 0x0A, 0x4D, 0x4D]
+     name = NAMES[key]
+     open(os.path.join(outdir, name), "wb").write(out)
+-    info = {"in_sha1": hashlib.sha1(clean).hexdigest(), "in_crc": "%08x" % zlib.crc32(clean), "out_sha1": hashlib.sha1(out).hexdigest(), "out_crc": "%08x" % zlib.crc32(out), "runs": [[o, n] for o, n in runs], "changed_bytes": sum(n for o, n in runs), "in_size": len(clean), "out_size": len(out), "free": F, "free_used": used, "addrs": {k: v for k, v in A.items() if k not in ("h", "free")}}
++    info = {"in_sha1": hashlib.sha1(clean).hexdigest(), "in_crc": "%08x" % zlib.crc32(clean), "out_sha1": hashlib.sha1(out).hexdigest(), "out_crc": "%08x" % zlib.crc32(out), "runs": [[o, n] for o, n in runs], "changed_bytes": sum(n for o, n in runs), "in_size": len(clean), "out_size": len(out), "free": dict(F, bank20={"bank": 0x20, "offset": 0x80000, "address": 0x4000, "size": 0x4000}), "free_used": used, "addrs": {k: v for k, v in A.items() if k not in ("h", "free")}}
+     json.dump(info, open(os.path.join(outdir, "info.json"), "w"), indent=1)
+     json.dump(A, open(os.path.join(outdir, "addresses.json"), "w"), indent=1)
+     print(key, info["out_sha1"], info["out_crc"], [(hex(o), n) for o, n in runs])
+-    print(key, "free space used", {k: "%d of %d" % (used[k], F[k]["size"]) for k in F})
++    print(key, "free space used", {k: "%d of %d" % (used[k], F[k]["size"] if k in F else 0x4000) for k in used})
+     return info
+ 
+ if __name__ == "__main__":
+diff --git a/tools/discover.py b/tools/discover.py
+--- a/tools/discover.py
++++ b/tools/discover.py
+@@ -120,6 +120,93 @@
+     A["wLastBlackoutMap"] = g[1]
+     o, g = one_rx(rom, "21 W fa W c3 W", 0x1C000 + 0x0500, 0x1C000 + 0x0600)
+     A["wOaksLabCurScript"] = g[1]
++
++ROUTE1_BLOCKS_SHA1 = "cfec3fb2f7ff8a7bd0effea99c9928576a705631"
++RATING_140_149 = bytes.fromhex("00dcbce07fd3b37fb2b3bac4ca7fc5b2e74fb7d0267f54cab6be7f2ce0e757")
++
++def discover_b4(rom, A):
++    H = A["h"]
++    o, g = one_rx(rom, "ea W ea W fa W a7 28 1d fa W 47 fa W b8 38 0f 18 11", 0x10000, 0x14000)
++    assert g[0] == A["wcf91"] and g[1] == A["wEnemyMonSpecies2"] and g[4] == A["wCurEnemyLVL"]
++    site = o + 6
++    A["repel_site"] = site
++    A["wRepelRemainingSteps"] = g[2]
++    A["wPartyMon1Level"] = g[3]
++    assert A["wPartyMon1Level"] == H["wPartyCount"] + 8 + 33
++    A["wild_cant"] = 0x4000 + (site + 0x1F) % 0x4000
++    A["wild_will"] = 0x4000 + (site + 0x23) % 0x4000
++    assert rom[site + 0x1F:site + 0x23] == bytes([0x3E, 0x01, 0xA7, 0xC9]) and rom[site + 0x23:site + 0x25] == bytes([0xAF, 0xC9])
++    o, g = one_rx(rom, "f0 98 12 af 06 0a 13 12 05 20 fb 13 13 e1", 0xC000, 0x10000)
++    A["party_statexp_site"] = o + 3
++    o, g = one_rx(rom, "f0 98 12 13 af 06 0a 12 13 05 20 fb 21 W", 0xC000, 0x10000)
++    assert g[0] == A["wEnemyMonDVs"]
++    A["box_statexp_site"] = o + 4
++    o, g = one_rx(rom, "21 W fa W 57 01 14 05 7a 22 0b 79 b0 20 f9", 0, 0x4000)
++    assert g[0] == A["wOverworldMap"]
++    A["LoadTileBlockMap"] = o
++    call = bytes([0xCD, o & 255, o >> 8])
++    sites = [m.start() for m in re.finditer(re.escape(call), rom[:0x4000])]
++    assert len(sites) == 2, sites
++    bs = bytes([0xCD, A["Bankswitch"] & 255, A["Bankswitch"] >> 8])
++    for s0 in sites:
++        assert rom[s0 - 3:s0] == bs
++    A["ltbm_calls"] = sites
++    o, g = one_rx(rom, "e5 d5 c5 06 B 21 W cd W f0 d3 c1 d1 e1 c9", 0, 0x4000)
++    assert g[2] == A["Bankswitch"]
++    A["Random"] = o
++    o, g = one_rx(rom, "fa W cb 5f 21 W 2a 46 20 12 fa W fe 02 3e B 06 B 28 07 cd W 47 cd W 21 W 22 70 11 W fa W 12 13 06 00 21 W e5 cd W e1", 0x3C000, 0x40000)
++    assert g[2] == A["wIsInBattle"] and g[7] == A["wEnemyMonDVs"] and g[9] == A["wCurEnemyLVL"]
++    A["wEnemyBattleStatus3"] = g[0]
++    A["wTransformedEnemyMonOriginalDVs"] = g[1]
++    A["wEnemyMonLevel"] = g[8]
++    A["wEnemyMonHP"] = g[10]
++    A["CalcStats"] = g[11]
++    assert A["wEnemyMonLevel"] == A["wEnemyMonDVs"] + 2 and A["wEnemyMonMoves"] == A["wEnemyMonDVs"] - 4
++    A["wEnemyMonMaxHP"] = A["wEnemyMonLevel"] + 1
++    o, g = one_rx(rom, "ea W 3e d2 e0 8c cd W cd W", 0x10000, 0x14000)
++    assert g[0] == A["wRepelRemainingSteps"] and g[1] == A["EnableAutoTextBoxDrawing"]
++    A["DisplayTextID"] = g[2]
++    o, g = one_rx(rom, "21 W 2a 66 6f 16 00 f0 8c", A["DisplayTextID"], A["DisplayTextID"] + 0x40)
++    A["wCurMapTextPtr"] = g[0]
++    o, g = one_rx(rom, "08 fa W ea W cd W 21 W cd W c3 W", 0x74000, 0x78000)
++    assert g[0] == A["wPlayerStarter"] and g[4] == A["PrintText"] and g[5] == A["TextScriptEnd"]
++    A["champion_oak_text"] = 0x4000 + o % 0x4000
++    A["champion_oak_text_bank"] = o // 0x4000
++    o, g = one_rx(rom, "0a W 14 W 1e W 28 W 32 W 3c W 46 W 50 W 5a W 64 W 6e W 78 W 82 W 8c W 96 W 98 W", 0x44000, 0x48000)
++    t = 0x44000 + g[14] - 0x4000
++    assert rom[t:t + len(RATING_140_149)] == RATING_140_149
++    A["rating_140_149"] = g[14]
++    A["rating_bank"] = 0x11
++    o, g = one_rx(rom, "21 W fa W c3 W", 0x1C000 + 0x0500, 0x1C000 + 0x0600)
++    assert g[1] == A["wOaksLabCurScript"]
++    noop = 0x1C000 + g[0] - 0x4000 + 2 * 0x12
++    tgt = rom[noop] | rom[noop + 1] << 8
++    assert rom[0x1C000 + tgt - 0x4000] == 0xC9
++    A["oaks_lab_noop_entry"] = noop
++    A["oaks_lab_noop"] = tgt
++    o, g = one_rx(rom, "fa W d6 c8 da W ea W", 0x3C000, 0x40000)
++    assert g[0] == A["wEnemyMonSpecies2"]
++    A["wTrainerClass"] = g[2]
++    A["wCurMap"] = H["wCurMap"]
++    A["wXCoord"] = H["wXCoord"]
++    hits = [m.start() for m in re.finditer(re.escape(bytes.fromhex("0a4d52524f315052524e0a4d0a0a0a310a0a744e")), rom)]
++    hits = [h for h in hits if hashlib.sha1(rom[h:h + 180]).hexdigest() == ROUTE1_BLOCKS_SHA1]
++    assert len(hits) == 1
++    A["route1_blocks"] = hits[0]
++    o, g = one_rx(rom, "fa W 47 f0 d3 b8 30 ? f0 d4", 0x10000, 0x14000)
++    A["wGrassRate"] = g[0]
++    o, g = one_rx(rom, "21 W 11 W 06 05 2a 12 13 05 20 fa 21 W 2a 12 13 7e 12 fa", 0x3C000, 0x40000)
++    A["wMonHBaseStats"] = g[0]
++    A["wEnemyMonBaseStats"] = g[1]
++    o, g = one_rx(rom, "21 W 11 W 01 0b 00 cd W 3e 07 06 08 21 W 22 05 20 fc c9", 0x3C000, 0x40000)
++    assert g[0] == A["wEnemyMonLevel"]
++    A["wEnemyMonStatMods"] = g[3]
++    o, g = one_rx(rom, "01 00 28 00 ff 23 02")
++    A["moves_table"] = o
++    A["wChampionsRoomCurScript"] = A["wHallOfFameCurScript"] + 1
++    c = A["wChampionsRoomCurScript"]
++    o, g = one_rx(rom, "cd W 21 W fa %02x %02x c3 W" % (c & 255, c >> 8), 0x74000, 0x78000)
++    assert g[0] == A["EnableAutoTextBoxDrawing"] and A["champion_oak_text"] > 0x4000 + o % 0x4000
+ 
+ def discover(path):
+     rom = open(path, "rb").read()
+@@ -229,6 +316,7 @@
+     A["h"] = H
+     discover_oak(rom, A)
+     discover_test_ram(rom, A)
++    discover_b4(rom, A)
+     A["free"] = free_space(rom)
+     A["rom_sha1"] = hashlib.sha1(rom).hexdigest()
+     return A
+diff --git a/tools/make_en_diff.py b/tools/make_en_diff.py
+--- /dev/null
++++ b/tools/make_en_diff.py
+@@ -0,0 +1,27 @@
++import difflib, os, subprocess, sys
++
++NEW_FILES = ["engine/battle/unnerf_battle_moves.asm", "engine/pokemon/unnerf_add_mon_moves.asm", "engine/unnerf_side_grass.asm", "engine/unnerf_side_grass_sets.asm", "home/unnerf_oak.asm", "macros/unnerf.asm", "scripts/OaksLabUnNerf.asm", "scripts/VermilionDockUnNerf.asm"]
++
++def make(base, tree):
++    files = subprocess.check_output(["git", "-C", base, "ls-files"], text=True).split("\n")
++    files = sorted(set(f for f in files if f) | set(NEW_FILES))
++    out = []
++    for f in files:
++        a = os.path.join(base, f)
++        b = os.path.join(tree, f)
++        if f.endswith((".png", ".blk", ".bst", ".2bpp", ".1bpp", ".pic", ".bin", ".rle", ".gbcpal", ".tilemap", ".attrmap", ".lz", ".pal", ".tilecoll", ".wav")):
++            if os.path.exists(a) and os.path.exists(b):
++                assert open(a, "rb").read() == open(b, "rb").read(), f
++            continue
++        x = open(a, encoding="utf-8", errors="surrogateescape").read().splitlines(True) if os.path.exists(a) else []
++        y = open(b, encoding="utf-8", errors="surrogateescape").read().splitlines(True) if os.path.exists(b) else []
++        if x == y:
++            continue
++        d = list(difflib.unified_diff(x, y, "/dev/null" if not x else "a/" + f, "b/" + f, n=3))
++        out.append("diff --git a/%s b/%s\n" % (f, f))
++        for line in d:
++            out.append(line if line.endswith("\n") else line + "\n\\ No newline at end of file\n")
++    return "".join(out)
++
++if __name__ == "__main__":
++    sys.stdout.write(make(sys.argv[1], sys.argv[2]))

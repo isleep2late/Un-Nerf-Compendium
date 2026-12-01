@@ -1,0 +1,42 @@
+{
+ "Crystal": {
+  "base_sha1": "f4cd194bdee0d04ca4eac29e09b8e4e9d818c133",
+  "out_sha1": "ceb15261bafe3c340b2488c9b01ef281eac4c452",
+  "out_crc": "b6366eda",
+  "ips": 68307,
+  "bps": 59477,
+  "changed": 56489,
+  "ips_sha1": "fb0049d177da1faaf54c52f4e4d33ca6bd3dc010",
+  "bps_sha1": "c238ef164c7c85af59b2959fc7e786a3adfddf86"
+ },
+ "Crystal11": {
+  "base_sha1": "f2f52230b536214ef7c9924f483392993e226cfb",
+  "out_sha1": "81d09f4b469f8348620c771008715f279923e1bd",
+  "out_crc": "e81d6f5c",
+  "ips": 68306,
+  "bps": 59476,
+  "changed": 56488,
+  "ips_sha1": "d3e8d27bef5ab1b985a17502e755e13d9ff99b96",
+  "bps_sha1": "80834dccda0b789e77033a10e1f21a0401cdd9d8"
+ },
+ "Gold": {
+  "base_sha1": "d8b8a3600a465308c9953dfa04f0081c05bdcb94",
+  "out_sha1": "bbc4e9bd225441d730785e0ab06c1f7ce0bfc5b3",
+  "out_crc": "cf2f6c60",
+  "ips": 33426,
+  "bps": 29070,
+  "changed": 27498,
+  "ips_sha1": "5545434484133b2404313115d236b9b3fbc378c9",
+  "bps_sha1": "ea8183dc6947c41d692b1b02f11fc3a45e195b65"
+ },
+ "Silver": {
+  "base_sha1": "49b163f7e57702bc939d642a18f591de55d92dae",
+  "out_sha1": "5c8c125554a5696a00d317bf7d08ee481e3accc8",
+  "out_crc": "51b4c24c",
+  "ips": 33425,
+  "bps": 29069,
+  "changed": 27497,
+  "ips_sha1": "b5ec52797974202915df65f1b444cc9cc1d150c3",
+  "bps_sha1": "edb0d7d93f47249436e5ca15c8c23e43e425aed3"
+ }
+}

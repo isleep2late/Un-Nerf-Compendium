@@ -1,0 +1,5043 @@
+{
+ "schema": "is2l-gen67-reset-table/1",
+ "status": "DRAFT, untested. Written 2026-12-01 under the draft-first rule; every row needs an emulator test before it ships.",
+ "owner_rules": [
+  "Resets apply only after the game's own Champion flag is set.",
+  "Every one-time legendary and static comes back (recurring, not offer-until-caught).",
+  "All event content is a yes after the Champion, and recurring.",
+  "Any button that gives an item ADDS it; if the pocket is full, refuse with a message and change nothing."
+ ],
+ "semantics": {
+  "flag": "notMet is the bit value to write (0 = clear).",
+  "work": "notMet is the u16 value to write; resetWhenValueIs lists the values that mean done.",
+  "defaultOn": "false rows are offered but unticked (trades, story scenes, risky rows).",
+  "inGamePatch": "true when the LayeredFS code patch in unc-gbjp/work/postgame/gen67 already makes this row recur by itself after the Champion; the save reset is then a fallback for unpatched games and for pre-Champion captures on an unpatched game.",
+  "versions": "XY/ORAS/SM/USUM = both versions; X, Y, OR, AS, S, M, US, UM = that version only."
+ },
+ "events": {
+  "route": "Mystery Gift album through isleep2late-Files Gen67CardWriter (deliveryman hands the gift over).",
+  "championGate": "Add the per-game Champion flag check to Gen67CardWriter before placing a card.",
+  "recurring": "Gen67CardWriter sets the card's received bit itself (SetReceived in Place) and refuses a received single-take card. For recurring events clear that bit first (SetMysteryGiftReceivedFlag(id, false)); ids >= 2048 have no bit (the Eon Ticket 2048 can always be placed).",
+  "distinctCards": {
+   "gen6": 286,
+   "gen7": 214,
+   "records": {
+    "gen6": 838,
+    "gen7": 937
+   },
+   "source": "PKHeX.Core/Resources/legality/mgdb wc6.pkl, wc6full.pkl, wc7.pkl, wc7full.pkl"
+  },
+  "eonTicket": {
+   "games": [
+    "OR",
+    "AS"
+   ],
+   "card": {
+    "cardId": 2048,
+    "itemId": 726
+   },
+   "sango": {
+    "block": 55,
+    "blockOffset": "0x2B600",
+    "receivedMagicOffset": "0x63B8",
+    "sendMagicOffset": "0x63DE",
+    "magic": "0x225D73C2"
+   },
+   "flags": [
+    3010,
+    3011
+   ],
+   "source": "PKHeX.Core/Saves/Substructures/Gen6/SangoInfoBlock.cs, MysteryBlock6.cs SetMysteryGift, MysteryGifts/WC6.cs EonTicketConst"
+  },
+  "inGameScenes": [
+   {
+    "game": "ORAS",
+    "what": "Diancite scene",
+    "needs": "event Diancie in party",
+    "reset": "flag 0298"
+   },
+   {
+    "game": "ORAS",
+    "what": "Prison Bottle scene",
+    "needs": "event Hoopa in party",
+    "reset": "flag 0308"
+   },
+   {
+    "game": "SM",
+    "what": "Magearna at the Hau'oli Antique Shop",
+    "needs": "flag 3100 + QR constant",
+    "reset": "flag 3487 + QR row"
+   },
+   {
+    "game": "USUM",
+    "what": "Magearna / Partner Cap Pikachu",
+    "needs": "flags 4060/4562 + QR constants",
+    "reset": "flags 4447/4563 + QR rows (overlap caution)"
+   }
+  ],
+  "cardOnly": [
+   "Volcanion",
+   "Diancie",
+   "Hoopa",
+   "Marshadow",
+   "Zeraora",
+   "Mew",
+   "Celebi",
+   "Jirachi",
+   "Darkrai",
+   "Shaymin",
+   "Arceus",
+   "Manaphy",
+   "Victini",
+   "Keldeo",
+   "Meloetta",
+   "Genesect"
+  ],
+  "directItems": {
+   "items": [
+    "Marshadium Z (no WC7 card holds it)",
+    "Diancite in Gen 7",
+    "Latiosite in Gen 7"
+   ],
+   "rule": "Add to the count, check pocket room and the cap, refuse with a message without changing anything when full. Do not copy EventUnlocker8b's SetItemQuantity."
+  }
+ },
+ "games": [
+  {
+   "key": "X",
+   "game": "Pokemon X",
+   "titleId": "0004000000055D00",
+   "codeVersion": "1.0 (cartridge, NCCH version 2)",
+   "champion": {
+    "kind": "flag",
+    "id": 2640,
+    "name": "Entered Hall of Fame/Zygarde Chamber Accessible",
+    "gateRule": "apply a reset only when this flag is set",
+    "source": "flags_xy_en.txt 2640"
+   },
+   "save": {
+    "pkhexSave": "SAV6XY",
+    "eventWorkBlock": {
+     "index": 19,
+     "offset": "0x14A00",
+     "size": "0x504"
+    },
+    "works": {
+     "count": 376,
+     "offset": 0
+    },
+    "flags": {
+     "count": 3328,
+     "offset": "0x2F0"
+    },
+    "mysteryGiftBlock": {
+     "index": 41,
+     "offset": "0x1BC00",
+     "size": "0x1A90"
+    },
+    "source": "PKHeX.Core/Saves/Access/SaveBlockAccessor6XY.cs; Saves/Substructures/Gen6/EventWork6.cs"
+   },
+   "runtime": {
+    "flagBaseInEventWork": "0x2F4",
+    "savedFlagLimit": "0xD00",
+    "setEventFlag": "0x3E3250",
+    "checkEventFlag": "0x140170",
+    "setEventWork": null,
+    "note": "Addresses in the clean 1.0 code.bin (load base 0x100000); runtime struct = 4-byte header + the save block."
+   },
+   "resets": [
+    {
+     "kind": "flag",
+     "id": 210,
+     "name": "Zygarde Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "XY",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_xy_en.txt 0210"
+    },
+    {
+     "kind": "flag",
+     "id": 886,
+     "name": "Zygarde Defeated",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "XY",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_xy_en.txt 0886"
+    },
+    {
+     "kind": "flag",
+     "id": 211,
+     "name": "Mewtwo Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "XY",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_xy_en.txt 0211"
+    },
+    {
+     "kind": "flag",
+     "id": 1059,
+     "name": "Mewtwo Defeated",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "XY",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_xy_en.txt 1059"
+    },
+    {
+     "kind": "flag",
+     "id": 321,
+     "name": "Snorlax Captured",
+     "notMet": 0,
+     "category": "static",
+     "versions": "XY",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_xy_en.txt 0321"
+    },
+    {
+     "kind": "flag",
+     "id": 631,
+     "name": "Snorlax Disappeared",
+     "notMet": 0,
+     "category": "static",
+     "versions": "XY",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_xy_en.txt 0631"
+    },
+    {
+     "kind": "flag",
+     "id": 949,
+     "name": "Received Lucario Gift",
+     "notMet": 0,
+     "category": "gift",
+     "versions": "XY",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_xy_en.txt 0949"
+    },
+    {
+     "kind": "roamer",
+     "name": "Legendary bird (Articuno/Zapdos/Moltres by starter), roams then Sea Spirit's Den",
+     "target": "Encount6 block 31 (0x17E00) + 0x1C, Roamer6: status byte +7 high nibble",
+     "notMet": 1,
+     "notMetMeaning": "Roamer6State.Roaming (1); Stationary is 2; Captured is 4",
+     "category": "legendary",
+     "versions": "XY",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": false,
+     "source": "PKHeX.Core/Saves/Substructures/Gen6/Encount6.cs Roamer6, Roamer6State; WinForms SAV_Roamer6.cs",
+     "note": "Species is set by the game after the League; leave Species as is. Also reset TimesEncountered (+0x24, u32) to 0. The other two birds: write their species (144/145/146) into Species; PKHaX legality accepts all three at Sea Spirit's Den (Encounters6XY.cs). Emulator test needed."
+    },
+    {
+     "kind": "work",
+     "id": 204,
+     "name": "Route 12 Breeder (Lapras gift)",
+     "notMet": 1,
+     "notMetMeaning": "Has Lapras Gift",
+     "category": "gift",
+     "versions": "XY",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": false,
+     "source": "const_xy_en.txt 0204"
+    },
+    {
+     "kind": "flag",
+     "id": 319,
+     "name": "Claimed Kanto Starter from Sycamore",
+     "notMet": 0,
+     "category": "gift",
+     "versions": "XY",
+     "risk": "medium",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "flags_xy_en.txt 0319",
+     "note": "Pair with work 0059 = 0 (Not Chosen). Test whether Sycamore's choice scene replays."
+    },
+    {
+     "kind": "work",
+     "id": 59,
+     "name": "Kanto Starter choice",
+     "notMet": 0,
+     "notMetMeaning": "Not Chosen",
+     "category": "gift",
+     "versions": "XY",
+     "risk": "medium",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "const_xy_en.txt 0059"
+    },
+    {
+     "kind": "flag",
+     "id": 185,
+     "name": "Traded for Bisharp in Snowbelle City",
+     "notMet": 0,
+     "category": "trade",
+     "versions": "XY",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "flags_xy_en.txt"
+    },
+    {
+     "kind": "flag",
+     "id": 190,
+     "name": "Traded with Shauna",
+     "notMet": 0,
+     "category": "trade",
+     "versions": "XY",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "flags_xy_en.txt"
+    },
+    {
+     "kind": "flag",
+     "id": 191,
+     "name": "Traded for Steelix in Cyllage City",
+     "notMet": 0,
+     "category": "trade",
+     "versions": "XY",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "flags_xy_en.txt"
+    },
+    {
+     "kind": "flag",
+     "id": 320,
+     "name": "Traded with Diantha",
+     "notMet": 0,
+     "category": "trade",
+     "versions": "XY",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "flags_xy_en.txt"
+    },
+    {
+     "kind": "flag",
+     "id": 426,
+     "name": "Traded for Farfetch'd in Santalune City",
+     "notMet": 0,
+     "category": "trade",
+     "versions": "XY",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "flags_xy_en.txt"
+    },
+    {
+     "kind": "work",
+     "id": 174,
+     "name": "Hiker (Kalos Hotels) Magikarp trade",
+     "notMet": 3,
+     "notMetMeaning": "Asks to Trade",
+     "category": "trade",
+     "versions": "XY",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "const_xy_en.txt 0174"
+    },
+    {
+     "kind": "work",
+     "id": 177,
+     "name": "Maid (Kalos Hotels) Eevee trade",
+     "notMet": 3,
+     "notMetMeaning": "Asks to Trade",
+     "category": "trade",
+     "versions": "XY",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "const_xy_en.txt 0177"
+    }
+   ],
+   "excluded": [
+    {
+     "name": "Xerneas (X) / Yveltal (Y), Team Flare Secret HQ",
+     "reason": "Story battle; captured flag unknown (no PKHaX label). Second sources: USUM Ultra Wormhole, WC6 cards."
+    },
+    {
+     "name": "Lucario gift at Tower of Mastery (pre-Champion story scene)",
+     "reason": "Flag 0949 is in the game patch list, but Korrina's scene is story; the save reset does not touch it."
+    },
+    {
+     "name": "Glittering Cave fossil choice",
+     "reason": "Flag unknown; needs a test-save diff."
+    },
+    {
+     "name": "Lost Hotel and Pokemon Village trash cans",
+     "reason": "Already daily (flags 3152-3161)."
+    }
+   ]
+  },
+  {
+   "key": "Y",
+   "game": "Pokemon Y",
+   "titleId": "0004000000055E00",
+   "codeVersion": "1.0 (cartridge, NCCH version 2)",
+   "champion": {
+    "kind": "flag",
+    "id": 2640,
+    "name": "Entered Hall of Fame/Zygarde Chamber Accessible",
+    "gateRule": "apply a reset only when this flag is set",
+    "source": "flags_xy_en.txt 2640"
+   },
+   "save": {
+    "pkhexSave": "SAV6XY",
+    "eventWorkBlock": {
+     "index": 19,
+     "offset": "0x14A00",
+     "size": "0x504"
+    },
+    "works": {
+     "count": 376,
+     "offset": 0
+    },
+    "flags": {
+     "count": 3328,
+     "offset": "0x2F0"
+    },
+    "mysteryGiftBlock": {
+     "index": 41,
+     "offset": "0x1BC00",
+     "size": "0x1A90"
+    },
+    "source": "PKHeX.Core/Saves/Access/SaveBlockAccessor6XY.cs; Saves/Substructures/Gen6/EventWork6.cs"
+   },
+   "runtime": {
+    "flagBaseInEventWork": "0x2F4",
+    "savedFlagLimit": "0xD00",
+    "setEventFlag": "0x3E3250",
+    "checkEventFlag": "0x140170",
+    "setEventWork": null,
+    "note": "Addresses in the clean 1.0 code.bin (load base 0x100000); runtime struct = 4-byte header + the save block."
+   },
+   "resets": [
+    {
+     "kind": "flag",
+     "id": 210,
+     "name": "Zygarde Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "XY",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_xy_en.txt 0210"
+    },
+    {
+     "kind": "flag",
+     "id": 886,
+     "name": "Zygarde Defeated",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "XY",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_xy_en.txt 0886"
+    },
+    {
+     "kind": "flag",
+     "id": 211,
+     "name": "Mewtwo Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "XY",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_xy_en.txt 0211"
+    },
+    {
+     "kind": "flag",
+     "id": 1059,
+     "name": "Mewtwo Defeated",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "XY",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_xy_en.txt 1059"
+    },
+    {
+     "kind": "flag",
+     "id": 321,
+     "name": "Snorlax Captured",
+     "notMet": 0,
+     "category": "static",
+     "versions": "XY",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_xy_en.txt 0321"
+    },
+    {
+     "kind": "flag",
+     "id": 631,
+     "name": "Snorlax Disappeared",
+     "notMet": 0,
+     "category": "static",
+     "versions": "XY",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_xy_en.txt 0631"
+    },
+    {
+     "kind": "flag",
+     "id": 949,
+     "name": "Received Lucario Gift",
+     "notMet": 0,
+     "category": "gift",
+     "versions": "XY",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_xy_en.txt 0949"
+    },
+    {
+     "kind": "roamer",
+     "name": "Legendary bird (Articuno/Zapdos/Moltres by starter), roams then Sea Spirit's Den",
+     "target": "Encount6 block 31 (0x17E00) + 0x1C, Roamer6: status byte +7 high nibble",
+     "notMet": 1,
+     "notMetMeaning": "Roamer6State.Roaming (1); Stationary is 2; Captured is 4",
+     "category": "legendary",
+     "versions": "XY",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": false,
+     "source": "PKHeX.Core/Saves/Substructures/Gen6/Encount6.cs Roamer6, Roamer6State; WinForms SAV_Roamer6.cs",
+     "note": "Species is set by the game after the League; leave Species as is. Also reset TimesEncountered (+0x24, u32) to 0. The other two birds: write their species (144/145/146) into Species; PKHaX legality accepts all three at Sea Spirit's Den (Encounters6XY.cs). Emulator test needed."
+    },
+    {
+     "kind": "work",
+     "id": 204,
+     "name": "Route 12 Breeder (Lapras gift)",
+     "notMet": 1,
+     "notMetMeaning": "Has Lapras Gift",
+     "category": "gift",
+     "versions": "XY",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": false,
+     "source": "const_xy_en.txt 0204"
+    },
+    {
+     "kind": "flag",
+     "id": 319,
+     "name": "Claimed Kanto Starter from Sycamore",
+     "notMet": 0,
+     "category": "gift",
+     "versions": "XY",
+     "risk": "medium",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "flags_xy_en.txt 0319",
+     "note": "Pair with work 0059 = 0 (Not Chosen). Test whether Sycamore's choice scene replays."
+    },
+    {
+     "kind": "work",
+     "id": 59,
+     "name": "Kanto Starter choice",
+     "notMet": 0,
+     "notMetMeaning": "Not Chosen",
+     "category": "gift",
+     "versions": "XY",
+     "risk": "medium",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "const_xy_en.txt 0059"
+    },
+    {
+     "kind": "flag",
+     "id": 185,
+     "name": "Traded for Bisharp in Snowbelle City",
+     "notMet": 0,
+     "category": "trade",
+     "versions": "XY",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "flags_xy_en.txt"
+    },
+    {
+     "kind": "flag",
+     "id": 190,
+     "name": "Traded with Shauna",
+     "notMet": 0,
+     "category": "trade",
+     "versions": "XY",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "flags_xy_en.txt"
+    },
+    {
+     "kind": "flag",
+     "id": 191,
+     "name": "Traded for Steelix in Cyllage City",
+     "notMet": 0,
+     "category": "trade",
+     "versions": "XY",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "flags_xy_en.txt"
+    },
+    {
+     "kind": "flag",
+     "id": 320,
+     "name": "Traded with Diantha",
+     "notMet": 0,
+     "category": "trade",
+     "versions": "XY",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "flags_xy_en.txt"
+    },
+    {
+     "kind": "flag",
+     "id": 426,
+     "name": "Traded for Farfetch'd in Santalune City",
+     "notMet": 0,
+     "category": "trade",
+     "versions": "XY",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "flags_xy_en.txt"
+    },
+    {
+     "kind": "work",
+     "id": 174,
+     "name": "Hiker (Kalos Hotels) Magikarp trade",
+     "notMet": 3,
+     "notMetMeaning": "Asks to Trade",
+     "category": "trade",
+     "versions": "XY",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "const_xy_en.txt 0174"
+    },
+    {
+     "kind": "work",
+     "id": 177,
+     "name": "Maid (Kalos Hotels) Eevee trade",
+     "notMet": 3,
+     "notMetMeaning": "Asks to Trade",
+     "category": "trade",
+     "versions": "XY",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "const_xy_en.txt 0177"
+    }
+   ],
+   "excluded": [
+    {
+     "name": "Xerneas (X) / Yveltal (Y), Team Flare Secret HQ",
+     "reason": "Story battle; captured flag unknown (no PKHaX label). Second sources: USUM Ultra Wormhole, WC6 cards."
+    },
+    {
+     "name": "Lucario gift at Tower of Mastery (pre-Champion story scene)",
+     "reason": "Flag 0949 is in the game patch list, but Korrina's scene is story; the save reset does not touch it."
+    },
+    {
+     "name": "Glittering Cave fossil choice",
+     "reason": "Flag unknown; needs a test-save diff."
+    },
+    {
+     "name": "Lost Hotel and Pokemon Village trash cans",
+     "reason": "Already daily (flags 3152-3161)."
+    }
+   ]
+  },
+  {
+   "key": "OR",
+   "game": "Pokemon Omega Ruby",
+   "titleId": "000400000011C400",
+   "codeVersion": "1.0 (cartridge, NCCH version 2)",
+   "champion": {
+    "kind": "flag",
+    "id": 2720,
+    "name": "Entered Hall of Fame",
+    "gateRule": "apply a reset only when this flag is set",
+    "source": "flags_oras_en.txt 2720"
+   },
+   "save": {
+    "pkhexSave": "SAV6AO",
+    "eventWorkBlock": {
+     "index": 19,
+     "offset": "0x14A00",
+     "size": "0x504"
+    },
+    "works": {
+     "count": 376,
+     "offset": 0
+    },
+    "flags": {
+     "count": 3328,
+     "offset": "0x2F0"
+    },
+    "mysteryGiftBlock": {
+     "index": 41,
+     "offset": "0x1CC00",
+     "size": "0x1A90"
+    },
+    "source": "PKHeX.Core/Saves/Access/SaveBlockAccessor6AO.cs; Saves/Substructures/Gen6/EventWork6.cs"
+   },
+   "runtime": {
+    "flagBaseInEventWork": "0x2F4",
+    "savedFlagLimit": "0xD00",
+    "setEventFlag": "0x406B30",
+    "checkEventFlag": "0x12FD48",
+    "setEventWork": null,
+    "note": "Addresses in the clean 1.0 code.bin (load base 0x100000); runtime struct = 4-byte header + the save block."
+   },
+   "resets": [
+    {
+     "kind": "flag",
+     "id": 744,
+     "name": "Groudon Defeated",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "OR",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0744"
+    },
+    {
+     "kind": "flag",
+     "id": 2935,
+     "name": "Groudon Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "OR",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2935"
+    },
+    {
+     "kind": "flag",
+     "id": 304,
+     "name": "Ho-Oh Defeated",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "OR",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0304"
+    },
+    {
+     "kind": "flag",
+     "id": 2911,
+     "name": "Ho-Oh Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "OR",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2911"
+    },
+    {
+     "kind": "flag",
+     "id": 2916,
+     "name": "Palkia Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "OR",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2916"
+    },
+    {
+     "kind": "flag",
+     "id": 2924,
+     "name": "Tornadus Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "OR",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2924"
+    },
+    {
+     "kind": "flag",
+     "id": 2928,
+     "name": "Landorus Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2928"
+    },
+    {
+     "kind": "flag",
+     "id": 278,
+     "name": "Reshiram Defeated",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "OR",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0278"
+    },
+    {
+     "kind": "flag",
+     "id": 2926,
+     "name": "Reshiram Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "OR",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2926"
+    },
+    {
+     "kind": "flag",
+     "id": 515,
+     "name": "Latias Disappeared (Southern Island, Eon Ticket)",
+     "notMet": 0,
+     "category": "event",
+     "versions": "OR",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0515"
+    },
+    {
+     "kind": "flag",
+     "id": 2930,
+     "name": "Latias Captured",
+     "notMet": 0,
+     "category": "event",
+     "versions": "OR",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2930"
+    },
+    {
+     "kind": "flag",
+     "id": 1041,
+     "name": "Deoxys Disappeared @ Sky Pillar",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 1041"
+    },
+    {
+     "kind": "flag",
+     "id": 2938,
+     "name": "Deoxys Captured @ Sky Pillar",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2938"
+    },
+    {
+     "kind": "flag",
+     "id": 269,
+     "name": "Raikou Defeated",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0269"
+    },
+    {
+     "kind": "flag",
+     "id": 2907,
+     "name": "Raikou Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2907"
+    },
+    {
+     "kind": "flag",
+     "id": 270,
+     "name": "Entei Defeated",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0270"
+    },
+    {
+     "kind": "flag",
+     "id": 2908,
+     "name": "Entei Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2908"
+    },
+    {
+     "kind": "flag",
+     "id": 271,
+     "name": "Suicune Defeated",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0271"
+    },
+    {
+     "kind": "flag",
+     "id": 2909,
+     "name": "Suicune Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2909"
+    },
+    {
+     "kind": "flag",
+     "id": 272,
+     "name": "Cobalion Defeated",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0272"
+    },
+    {
+     "kind": "flag",
+     "id": 2921,
+     "name": "Cobalion Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2921"
+    },
+    {
+     "kind": "flag",
+     "id": 273,
+     "name": "Terrakion Defeated",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0273"
+    },
+    {
+     "kind": "flag",
+     "id": 2922,
+     "name": "Terrakion Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2922"
+    },
+    {
+     "kind": "flag",
+     "id": 274,
+     "name": "Virizion Defeated",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0274"
+    },
+    {
+     "kind": "flag",
+     "id": 2923,
+     "name": "Virizion Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2923"
+    },
+    {
+     "kind": "flag",
+     "id": 280,
+     "name": "Kyurem Defeated",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0280"
+    },
+    {
+     "kind": "flag",
+     "id": 2929,
+     "name": "Kyurem Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2929"
+    },
+    {
+     "kind": "flag",
+     "id": 275,
+     "name": "Uxie Defeated",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0275"
+    },
+    {
+     "kind": "flag",
+     "id": 2912,
+     "name": "Uxie Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2912"
+    },
+    {
+     "kind": "flag",
+     "id": 276,
+     "name": "Mesprit Defeated",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0276"
+    },
+    {
+     "kind": "flag",
+     "id": 2913,
+     "name": "Mesprit Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2913"
+    },
+    {
+     "kind": "flag",
+     "id": 277,
+     "name": "Azelf Defeated",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0277"
+    },
+    {
+     "kind": "flag",
+     "id": 2914,
+     "name": "Azelf Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2914"
+    },
+    {
+     "kind": "flag",
+     "id": 268,
+     "name": "Cresselia Defeated",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0268"
+    },
+    {
+     "kind": "flag",
+     "id": 2920,
+     "name": "Cresselia Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2920"
+    },
+    {
+     "kind": "flag",
+     "id": 2919,
+     "name": "Giratina Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2919"
+    },
+    {
+     "kind": "flag",
+     "id": 356,
+     "name": "Heatran Defeated",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0356"
+    },
+    {
+     "kind": "flag",
+     "id": 2917,
+     "name": "Heatran Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2917"
+    },
+    {
+     "kind": "flag",
+     "id": 1052,
+     "name": "Regirock Defeated",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 1052"
+    },
+    {
+     "kind": "flag",
+     "id": 2932,
+     "name": "Regirock Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2932"
+    },
+    {
+     "kind": "flag",
+     "id": 1053,
+     "name": "Regice Defeated",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 1053"
+    },
+    {
+     "kind": "flag",
+     "id": 2933,
+     "name": "Regice Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2933"
+    },
+    {
+     "kind": "flag",
+     "id": 1054,
+     "name": "Registeel Defeated",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 1054"
+    },
+    {
+     "kind": "flag",
+     "id": 2934,
+     "name": "Registeel Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2934"
+    },
+    {
+     "kind": "flag",
+     "id": 348,
+     "name": "Regigigas Defeated",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0348"
+    },
+    {
+     "kind": "flag",
+     "id": 2918,
+     "name": "Regigigas Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2918"
+    },
+    {
+     "kind": "flag",
+     "id": 927,
+     "name": "Voltorb (1) Disappeared from New Mauville",
+     "notMet": 0,
+     "category": "static",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0927"
+    },
+    {
+     "kind": "flag",
+     "id": 928,
+     "name": "Voltorb (2) Disappeared from New Mauville",
+     "notMet": 0,
+     "category": "static",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0928"
+    },
+    {
+     "kind": "flag",
+     "id": 929,
+     "name": "Voltorb (3) Disappeared from New Mauville",
+     "notMet": 0,
+     "category": "static",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0929"
+    },
+    {
+     "kind": "flag",
+     "id": 930,
+     "name": "Voltorb (4) Disappeared from New Mauville",
+     "notMet": 0,
+     "category": "static",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0930"
+    },
+    {
+     "kind": "flag",
+     "id": 1044,
+     "name": "Electrode (1) Disappeared from Team Magma Hideout",
+     "notMet": 0,
+     "category": "static",
+     "versions": "OR",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 1044"
+    },
+    {
+     "kind": "flag",
+     "id": 1045,
+     "name": "Electrode (2) Disappeared from Team Magma Hideout",
+     "notMet": 0,
+     "category": "static",
+     "versions": "OR",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 1045"
+    },
+    {
+     "kind": "flag",
+     "id": 504,
+     "name": "Invisible Kecleon Disappeared (Route 119, Above the Waterfall)",
+     "notMet": 0,
+     "category": "static",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0504"
+    },
+    {
+     "kind": "flag",
+     "id": 506,
+     "name": "Invisible Kecleon Disappeared (Route 120, Stairs)",
+     "notMet": 0,
+     "category": "static",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0506"
+    },
+    {
+     "kind": "flag",
+     "id": 508,
+     "name": "Invisible Kecleon Disappeared (Route 120, Left of Long Grass Maze)",
+     "notMet": 0,
+     "category": "static",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0508"
+    },
+    {
+     "kind": "flag",
+     "id": 510,
+     "name": "Invisible Kecleon Disappeared (Lavaridge Town)",
+     "notMet": 0,
+     "category": "static",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0510"
+    },
+    {
+     "kind": "flag",
+     "id": 512,
+     "name": "Invisible Kecleon Disappeared (Mossdeep Space Center)",
+     "notMet": 0,
+     "category": "static",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0512"
+    },
+    {
+     "kind": "flag",
+     "id": 302,
+     "name": "Spiritomb Defeated",
+     "notMet": 0,
+     "category": "static",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0302"
+    },
+    {
+     "kind": "flag",
+     "id": 303,
+     "name": "Spiritomb Captured",
+     "notMet": 0,
+     "category": "static",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0303"
+    },
+    {
+     "kind": "flag",
+     "id": 119,
+     "name": "Received Castform Gift (Weather Institute)",
+     "notMet": 0,
+     "category": "gift",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0119"
+    },
+    {
+     "kind": "flag",
+     "id": 249,
+     "name": "Received Beldum Gift (Mossdeep City Steven's House)",
+     "notMet": 0,
+     "category": "gift",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0249"
+    },
+    {
+     "kind": "flag",
+     "id": 147,
+     "name": "Received Wynaut Egg Gift (Lavaridge Town Hot-Springs)",
+     "notMet": 0,
+     "category": "gift",
+     "versions": "ORAS",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0147"
+    },
+    {
+     "kind": "flag",
+     "id": 187,
+     "name": "Received Togepi Egg Gift (Lavaridge Town Hot-Springs)",
+     "notMet": 0,
+     "category": "gift",
+     "versions": "ORAS",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0187"
+    },
+    {
+     "kind": "flag",
+     "id": 264,
+     "name": "Received Camerupt Gift (Battle Resort)",
+     "notMet": 0,
+     "category": "gift",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0264"
+    },
+    {
+     "kind": "flag",
+     "id": 265,
+     "name": "Received Sharpedo Gift (Battle Resort)",
+     "notMet": 0,
+     "category": "gift",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0265"
+    },
+    {
+     "kind": "work",
+     "id": 247,
+     "name": "Regional Starters (Birch)",
+     "notMet": 0,
+     "notMetMeaning": "Johto Starter Pending",
+     "category": "gift",
+     "versions": "ORAS",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": false,
+     "source": "const_oras_en.txt 0247",
+     "note": "Clear flags 0310/0349/0311 and works 0074-0076 with it."
+    },
+    {
+     "kind": "flag",
+     "id": 310,
+     "name": "Received Johto Starter",
+     "notMet": 0,
+     "category": "gift",
+     "versions": "ORAS",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": false,
+     "source": "flags_oras_en.txt"
+    },
+    {
+     "kind": "flag",
+     "id": 349,
+     "name": "Received Sinnoh Starter",
+     "notMet": 0,
+     "category": "gift",
+     "versions": "ORAS",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": false,
+     "source": "flags_oras_en.txt"
+    },
+    {
+     "kind": "flag",
+     "id": 311,
+     "name": "Received Unova Starter",
+     "notMet": 0,
+     "category": "gift",
+     "versions": "ORAS",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": false,
+     "source": "flags_oras_en.txt"
+    },
+    {
+     "kind": "work",
+     "id": 74,
+     "name": "Johto Starter choice",
+     "notMet": 0,
+     "notMetMeaning": "Not Chosen",
+     "category": "gift",
+     "versions": "ORAS",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": false,
+     "source": "const_oras_en.txt"
+    },
+    {
+     "kind": "work",
+     "id": 75,
+     "name": "Sinnoh Starter choice",
+     "notMet": 0,
+     "notMetMeaning": "Not Chosen",
+     "category": "gift",
+     "versions": "ORAS",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": false,
+     "source": "const_oras_en.txt"
+    },
+    {
+     "kind": "work",
+     "id": 76,
+     "name": "Unova Starter choice",
+     "notMet": 0,
+     "notMetMeaning": "Not Chosen",
+     "category": "gift",
+     "versions": "ORAS",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": false,
+     "source": "const_oras_en.txt"
+    },
+    {
+     "kind": "work",
+     "id": 217,
+     "name": "Cosplay Pikachu Status",
+     "notMet": 1,
+     "notMetMeaning": "Gift Pending",
+     "category": "gift",
+     "versions": "ORAS",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": false,
+     "source": "const_oras_en.txt 0217",
+     "note": "Value 1 makes the Contest Hall gift pending again; 0 would need another contest entry."
+    },
+    {
+     "kind": "flag",
+     "id": 298,
+     "name": "Received Diancite (Diancie Event)",
+     "notMet": 0,
+     "category": "event",
+     "versions": "ORAS",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": false,
+     "source": "flags_oras_en.txt 0298",
+     "note": "The scene fires with an event Diancie in the party (deliver it by WC6 card). Diancite is a key-like item: the game adds it; check the bag does not already hold one."
+    },
+    {
+     "kind": "flag",
+     "id": 308,
+     "name": "Received Prison Bottle (Hoopa Event)",
+     "notMet": 0,
+     "category": "event",
+     "versions": "ORAS",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": false,
+     "source": "flags_oras_en.txt 0308",
+     "note": "The scene fires with an event Hoopa in the party (deliver it by WC6 card)."
+    },
+    {
+     "kind": "flag",
+     "id": 3010,
+     "name": "Received Eon Ticket",
+     "notMet": 0,
+     "category": "event",
+     "versions": "ORAS",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 3010",
+     "note": "Clear so the Eon Ticket event can run again. The ticket itself comes from WC6 card 2048 (item 726) through Gen67CardWriter, which must also write the Sango magic (see the events section). The game patch reads 3010 as set after the Champion (variant 'all' only)."
+    },
+    {
+     "kind": "flag",
+     "id": 3011,
+     "name": "Eon Ticket Event Completed",
+     "notMet": 0,
+     "category": "event",
+     "versions": "ORAS",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": false,
+     "source": "flags_oras_en.txt 3011"
+    },
+    {
+     "kind": "flag",
+     "id": 166,
+     "name": "In-Game Trade Slakoth for Makuhita (Rustboro City)",
+     "notMet": 0,
+     "category": "trade",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "flags_oras_en.txt"
+    },
+    {
+     "kind": "flag",
+     "id": 167,
+     "name": "In-Game Trade Spinda for Skitty (Fortree City)",
+     "notMet": 0,
+     "category": "trade",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "flags_oras_en.txt"
+    },
+    {
+     "kind": "flag",
+     "id": 168,
+     "name": "In-Game Trade Bellossom for Corsola (Pacifidlog Town)",
+     "notMet": 0,
+     "category": "trade",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "flags_oras_en.txt"
+    }
+   ],
+   "excluded": [
+    {
+     "name": "Rayquaza, Sky Pillar (Delta Episode)",
+     "reason": "Story, must be caught; captured flag unknown. Second sources: USUM wormhole, WC6 card."
+    },
+    {
+     "name": "Story Latios (OR) / Latias (AS), Eon Flute",
+     "reason": "Story scene (const 0167/0168)."
+    },
+    {
+     "name": "Ho-Oh/Lugia, Reshiram/Zekrom, Dialga/Palkia, Tornadus/Thundurus of the other version",
+     "reason": "Version-locked."
+    },
+    {
+     "name": "Invisible Kecleon blocking Fortree Gym (0697)",
+     "reason": "Puts the gym blocker back; excluded."
+    },
+    {
+     "name": "Invisible Kecleon on the Route 120 bridge (0702)",
+     "reason": "Gates a story scene (const 0163); excluded."
+    },
+    {
+     "name": "Primal and Delta story battles, Zinnia scenes",
+     "reason": "Story."
+    }
+   ]
+  },
+  {
+   "key": "AS",
+   "game": "Pokemon Alpha Sapphire",
+   "titleId": "000400000011C500",
+   "codeVersion": "1.0 (cartridge, NCCH version 2)",
+   "champion": {
+    "kind": "flag",
+    "id": 2720,
+    "name": "Entered Hall of Fame",
+    "gateRule": "apply a reset only when this flag is set",
+    "source": "flags_oras_en.txt 2720"
+   },
+   "save": {
+    "pkhexSave": "SAV6AO",
+    "eventWorkBlock": {
+     "index": 19,
+     "offset": "0x14A00",
+     "size": "0x504"
+    },
+    "works": {
+     "count": 376,
+     "offset": 0
+    },
+    "flags": {
+     "count": 3328,
+     "offset": "0x2F0"
+    },
+    "mysteryGiftBlock": {
+     "index": 41,
+     "offset": "0x1CC00",
+     "size": "0x1A90"
+    },
+    "source": "PKHeX.Core/Saves/Access/SaveBlockAccessor6AO.cs; Saves/Substructures/Gen6/EventWork6.cs"
+   },
+   "runtime": {
+    "flagBaseInEventWork": "0x2F4",
+    "savedFlagLimit": "0xD00",
+    "setEventFlag": "0x406B28",
+    "checkEventFlag": "0x12FD48",
+    "setEventWork": null,
+    "note": "Addresses in the clean 1.0 code.bin (load base 0x100000); runtime struct = 4-byte header + the save block."
+   },
+   "resets": [
+    {
+     "kind": "flag",
+     "id": 743,
+     "name": "Kyogre Defeated",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "AS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0743"
+    },
+    {
+     "kind": "flag",
+     "id": 2936,
+     "name": "Kyogre Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "AS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2936"
+    },
+    {
+     "kind": "flag",
+     "id": 305,
+     "name": "Lugia Defeated",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "AS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0305"
+    },
+    {
+     "kind": "flag",
+     "id": 2910,
+     "name": "Lugia Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "AS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2910"
+    },
+    {
+     "kind": "flag",
+     "id": 2915,
+     "name": "Dialga Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "AS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2915"
+    },
+    {
+     "kind": "flag",
+     "id": 2925,
+     "name": "Thundurus Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "AS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2925"
+    },
+    {
+     "kind": "flag",
+     "id": 2928,
+     "name": "Landorus Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2928"
+    },
+    {
+     "kind": "flag",
+     "id": 279,
+     "name": "Zekrom Defeated",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "AS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0279"
+    },
+    {
+     "kind": "flag",
+     "id": 2927,
+     "name": "Zekrom Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "AS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2927"
+    },
+    {
+     "kind": "flag",
+     "id": 516,
+     "name": "Latios Disappeared (Southern Island, Eon Ticket)",
+     "notMet": 0,
+     "category": "event",
+     "versions": "AS",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0516"
+    },
+    {
+     "kind": "flag",
+     "id": 2931,
+     "name": "Latios Captured",
+     "notMet": 0,
+     "category": "event",
+     "versions": "AS",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2931"
+    },
+    {
+     "kind": "flag",
+     "id": 1041,
+     "name": "Deoxys Disappeared @ Sky Pillar",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 1041"
+    },
+    {
+     "kind": "flag",
+     "id": 2938,
+     "name": "Deoxys Captured @ Sky Pillar",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2938"
+    },
+    {
+     "kind": "flag",
+     "id": 269,
+     "name": "Raikou Defeated",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0269"
+    },
+    {
+     "kind": "flag",
+     "id": 2907,
+     "name": "Raikou Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2907"
+    },
+    {
+     "kind": "flag",
+     "id": 270,
+     "name": "Entei Defeated",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0270"
+    },
+    {
+     "kind": "flag",
+     "id": 2908,
+     "name": "Entei Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2908"
+    },
+    {
+     "kind": "flag",
+     "id": 271,
+     "name": "Suicune Defeated",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0271"
+    },
+    {
+     "kind": "flag",
+     "id": 2909,
+     "name": "Suicune Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2909"
+    },
+    {
+     "kind": "flag",
+     "id": 272,
+     "name": "Cobalion Defeated",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0272"
+    },
+    {
+     "kind": "flag",
+     "id": 2921,
+     "name": "Cobalion Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2921"
+    },
+    {
+     "kind": "flag",
+     "id": 273,
+     "name": "Terrakion Defeated",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0273"
+    },
+    {
+     "kind": "flag",
+     "id": 2922,
+     "name": "Terrakion Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2922"
+    },
+    {
+     "kind": "flag",
+     "id": 274,
+     "name": "Virizion Defeated",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0274"
+    },
+    {
+     "kind": "flag",
+     "id": 2923,
+     "name": "Virizion Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2923"
+    },
+    {
+     "kind": "flag",
+     "id": 280,
+     "name": "Kyurem Defeated",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0280"
+    },
+    {
+     "kind": "flag",
+     "id": 2929,
+     "name": "Kyurem Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2929"
+    },
+    {
+     "kind": "flag",
+     "id": 275,
+     "name": "Uxie Defeated",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0275"
+    },
+    {
+     "kind": "flag",
+     "id": 2912,
+     "name": "Uxie Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2912"
+    },
+    {
+     "kind": "flag",
+     "id": 276,
+     "name": "Mesprit Defeated",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0276"
+    },
+    {
+     "kind": "flag",
+     "id": 2913,
+     "name": "Mesprit Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2913"
+    },
+    {
+     "kind": "flag",
+     "id": 277,
+     "name": "Azelf Defeated",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0277"
+    },
+    {
+     "kind": "flag",
+     "id": 2914,
+     "name": "Azelf Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2914"
+    },
+    {
+     "kind": "flag",
+     "id": 268,
+     "name": "Cresselia Defeated",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0268"
+    },
+    {
+     "kind": "flag",
+     "id": 2920,
+     "name": "Cresselia Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2920"
+    },
+    {
+     "kind": "flag",
+     "id": 2919,
+     "name": "Giratina Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2919"
+    },
+    {
+     "kind": "flag",
+     "id": 356,
+     "name": "Heatran Defeated",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0356"
+    },
+    {
+     "kind": "flag",
+     "id": 2917,
+     "name": "Heatran Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2917"
+    },
+    {
+     "kind": "flag",
+     "id": 1052,
+     "name": "Regirock Defeated",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 1052"
+    },
+    {
+     "kind": "flag",
+     "id": 2932,
+     "name": "Regirock Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2932"
+    },
+    {
+     "kind": "flag",
+     "id": 1053,
+     "name": "Regice Defeated",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 1053"
+    },
+    {
+     "kind": "flag",
+     "id": 2933,
+     "name": "Regice Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2933"
+    },
+    {
+     "kind": "flag",
+     "id": 1054,
+     "name": "Registeel Defeated",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 1054"
+    },
+    {
+     "kind": "flag",
+     "id": 2934,
+     "name": "Registeel Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2934"
+    },
+    {
+     "kind": "flag",
+     "id": 348,
+     "name": "Regigigas Defeated",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0348"
+    },
+    {
+     "kind": "flag",
+     "id": 2918,
+     "name": "Regigigas Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 2918"
+    },
+    {
+     "kind": "flag",
+     "id": 927,
+     "name": "Voltorb (1) Disappeared from New Mauville",
+     "notMet": 0,
+     "category": "static",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0927"
+    },
+    {
+     "kind": "flag",
+     "id": 928,
+     "name": "Voltorb (2) Disappeared from New Mauville",
+     "notMet": 0,
+     "category": "static",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0928"
+    },
+    {
+     "kind": "flag",
+     "id": 929,
+     "name": "Voltorb (3) Disappeared from New Mauville",
+     "notMet": 0,
+     "category": "static",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0929"
+    },
+    {
+     "kind": "flag",
+     "id": 930,
+     "name": "Voltorb (4) Disappeared from New Mauville",
+     "notMet": 0,
+     "category": "static",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0930"
+    },
+    {
+     "kind": "flag",
+     "id": 1042,
+     "name": "Electrode (1) Disappeared from Team Aqua Hideout",
+     "notMet": 0,
+     "category": "static",
+     "versions": "AS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 1042"
+    },
+    {
+     "kind": "flag",
+     "id": 1043,
+     "name": "Electrode (2) Disappeared from Team Aqua Hideout",
+     "notMet": 0,
+     "category": "static",
+     "versions": "AS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 1043"
+    },
+    {
+     "kind": "flag",
+     "id": 504,
+     "name": "Invisible Kecleon Disappeared (Route 119, Above the Waterfall)",
+     "notMet": 0,
+     "category": "static",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0504"
+    },
+    {
+     "kind": "flag",
+     "id": 506,
+     "name": "Invisible Kecleon Disappeared (Route 120, Stairs)",
+     "notMet": 0,
+     "category": "static",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0506"
+    },
+    {
+     "kind": "flag",
+     "id": 508,
+     "name": "Invisible Kecleon Disappeared (Route 120, Left of Long Grass Maze)",
+     "notMet": 0,
+     "category": "static",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0508"
+    },
+    {
+     "kind": "flag",
+     "id": 510,
+     "name": "Invisible Kecleon Disappeared (Lavaridge Town)",
+     "notMet": 0,
+     "category": "static",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0510"
+    },
+    {
+     "kind": "flag",
+     "id": 512,
+     "name": "Invisible Kecleon Disappeared (Mossdeep Space Center)",
+     "notMet": 0,
+     "category": "static",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0512"
+    },
+    {
+     "kind": "flag",
+     "id": 302,
+     "name": "Spiritomb Defeated",
+     "notMet": 0,
+     "category": "static",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0302"
+    },
+    {
+     "kind": "flag",
+     "id": 303,
+     "name": "Spiritomb Captured",
+     "notMet": 0,
+     "category": "static",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0303"
+    },
+    {
+     "kind": "flag",
+     "id": 119,
+     "name": "Received Castform Gift (Weather Institute)",
+     "notMet": 0,
+     "category": "gift",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0119"
+    },
+    {
+     "kind": "flag",
+     "id": 249,
+     "name": "Received Beldum Gift (Mossdeep City Steven's House)",
+     "notMet": 0,
+     "category": "gift",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0249"
+    },
+    {
+     "kind": "flag",
+     "id": 147,
+     "name": "Received Wynaut Egg Gift (Lavaridge Town Hot-Springs)",
+     "notMet": 0,
+     "category": "gift",
+     "versions": "ORAS",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0147"
+    },
+    {
+     "kind": "flag",
+     "id": 187,
+     "name": "Received Togepi Egg Gift (Lavaridge Town Hot-Springs)",
+     "notMet": 0,
+     "category": "gift",
+     "versions": "ORAS",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0187"
+    },
+    {
+     "kind": "flag",
+     "id": 264,
+     "name": "Received Camerupt Gift (Battle Resort)",
+     "notMet": 0,
+     "category": "gift",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0264"
+    },
+    {
+     "kind": "flag",
+     "id": 265,
+     "name": "Received Sharpedo Gift (Battle Resort)",
+     "notMet": 0,
+     "category": "gift",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 0265"
+    },
+    {
+     "kind": "work",
+     "id": 247,
+     "name": "Regional Starters (Birch)",
+     "notMet": 0,
+     "notMetMeaning": "Johto Starter Pending",
+     "category": "gift",
+     "versions": "ORAS",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": false,
+     "source": "const_oras_en.txt 0247",
+     "note": "Clear flags 0310/0349/0311 and works 0074-0076 with it."
+    },
+    {
+     "kind": "flag",
+     "id": 310,
+     "name": "Received Johto Starter",
+     "notMet": 0,
+     "category": "gift",
+     "versions": "ORAS",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": false,
+     "source": "flags_oras_en.txt"
+    },
+    {
+     "kind": "flag",
+     "id": 349,
+     "name": "Received Sinnoh Starter",
+     "notMet": 0,
+     "category": "gift",
+     "versions": "ORAS",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": false,
+     "source": "flags_oras_en.txt"
+    },
+    {
+     "kind": "flag",
+     "id": 311,
+     "name": "Received Unova Starter",
+     "notMet": 0,
+     "category": "gift",
+     "versions": "ORAS",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": false,
+     "source": "flags_oras_en.txt"
+    },
+    {
+     "kind": "work",
+     "id": 74,
+     "name": "Johto Starter choice",
+     "notMet": 0,
+     "notMetMeaning": "Not Chosen",
+     "category": "gift",
+     "versions": "ORAS",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": false,
+     "source": "const_oras_en.txt"
+    },
+    {
+     "kind": "work",
+     "id": 75,
+     "name": "Sinnoh Starter choice",
+     "notMet": 0,
+     "notMetMeaning": "Not Chosen",
+     "category": "gift",
+     "versions": "ORAS",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": false,
+     "source": "const_oras_en.txt"
+    },
+    {
+     "kind": "work",
+     "id": 76,
+     "name": "Unova Starter choice",
+     "notMet": 0,
+     "notMetMeaning": "Not Chosen",
+     "category": "gift",
+     "versions": "ORAS",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": false,
+     "source": "const_oras_en.txt"
+    },
+    {
+     "kind": "work",
+     "id": 217,
+     "name": "Cosplay Pikachu Status",
+     "notMet": 1,
+     "notMetMeaning": "Gift Pending",
+     "category": "gift",
+     "versions": "ORAS",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": false,
+     "source": "const_oras_en.txt 0217",
+     "note": "Value 1 makes the Contest Hall gift pending again; 0 would need another contest entry."
+    },
+    {
+     "kind": "flag",
+     "id": 298,
+     "name": "Received Diancite (Diancie Event)",
+     "notMet": 0,
+     "category": "event",
+     "versions": "ORAS",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": false,
+     "source": "flags_oras_en.txt 0298",
+     "note": "The scene fires with an event Diancie in the party (deliver it by WC6 card). Diancite is a key-like item: the game adds it; check the bag does not already hold one."
+    },
+    {
+     "kind": "flag",
+     "id": 308,
+     "name": "Received Prison Bottle (Hoopa Event)",
+     "notMet": 0,
+     "category": "event",
+     "versions": "ORAS",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": false,
+     "source": "flags_oras_en.txt 0308",
+     "note": "The scene fires with an event Hoopa in the party (deliver it by WC6 card)."
+    },
+    {
+     "kind": "flag",
+     "id": 3010,
+     "name": "Received Eon Ticket",
+     "notMet": 0,
+     "category": "event",
+     "versions": "ORAS",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_oras_en.txt 3010",
+     "note": "Clear so the Eon Ticket event can run again. The ticket itself comes from WC6 card 2048 (item 726) through Gen67CardWriter, which must also write the Sango magic (see the events section). The game patch reads 3010 as set after the Champion (variant 'all' only)."
+    },
+    {
+     "kind": "flag",
+     "id": 3011,
+     "name": "Eon Ticket Event Completed",
+     "notMet": 0,
+     "category": "event",
+     "versions": "ORAS",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": false,
+     "source": "flags_oras_en.txt 3011"
+    },
+    {
+     "kind": "flag",
+     "id": 166,
+     "name": "In-Game Trade Slakoth for Makuhita (Rustboro City)",
+     "notMet": 0,
+     "category": "trade",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "flags_oras_en.txt"
+    },
+    {
+     "kind": "flag",
+     "id": 167,
+     "name": "In-Game Trade Spinda for Skitty (Fortree City)",
+     "notMet": 0,
+     "category": "trade",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "flags_oras_en.txt"
+    },
+    {
+     "kind": "flag",
+     "id": 168,
+     "name": "In-Game Trade Bellossom for Corsola (Pacifidlog Town)",
+     "notMet": 0,
+     "category": "trade",
+     "versions": "ORAS",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "flags_oras_en.txt"
+    }
+   ],
+   "excluded": [
+    {
+     "name": "Rayquaza, Sky Pillar (Delta Episode)",
+     "reason": "Story, must be caught; captured flag unknown. Second sources: USUM wormhole, WC6 card."
+    },
+    {
+     "name": "Story Latios (OR) / Latias (AS), Eon Flute",
+     "reason": "Story scene (const 0167/0168)."
+    },
+    {
+     "name": "Ho-Oh/Lugia, Reshiram/Zekrom, Dialga/Palkia, Tornadus/Thundurus of the other version",
+     "reason": "Version-locked."
+    },
+    {
+     "name": "Invisible Kecleon blocking Fortree Gym (0697)",
+     "reason": "Puts the gym blocker back; excluded."
+    },
+    {
+     "name": "Invisible Kecleon on the Route 120 bridge (0702)",
+     "reason": "Gates a story scene (const 0163); excluded."
+    },
+    {
+     "name": "Primal and Delta story battles, Zinnia scenes",
+     "reason": "Story."
+    }
+   ]
+  },
+  {
+   "key": "S",
+   "game": "Pokemon Sun",
+   "titleId": "0004000000164800",
+   "codeVersion": "1.0 (cartridge, NCCH version 2)",
+   "champion": {
+    "kind": "flag",
+    "id": 3100,
+    "name": "Is Alolan Champion/Can Receive Gift Magearna",
+    "gateRule": "apply a reset only when this flag is set",
+    "source": "flags_sm_en.txt 3100"
+   },
+   "save": {
+    "pkhexSave": "SAV7SM",
+    "eventWorkBlock": {
+     "index": 5,
+     "offset": "0x1C00",
+     "size": "0xE00"
+    },
+    "works": {
+     "count": 1000,
+     "offset": 0
+    },
+    "flags": {
+     "count": 4000,
+     "offset": "0x7D0"
+    },
+    "mysteryGiftBlock": {
+     "index": 27,
+     "offset": "0x65C00",
+     "size": "0x3F50"
+    },
+    "source": "PKHeX.Core/Saves/Access/SaveBlockAccessor7SM.cs; Saves/Substructures/Gen7/EventWork7.cs"
+   },
+   "runtime": {
+    "flagBaseInEventWork": "0x7D4",
+    "savedFlagLimit": "0xF80",
+    "setEventFlag": "0x399FD8",
+    "checkEventFlag": "0x49F05C",
+    "setEventWork": "0x39A058",
+    "note": "Addresses in the clean 1.0 code.bin (load base 0x100000); runtime struct = 4-byte header + the save block."
+   },
+   "resets": [
+    {
+     "kind": "flag",
+     "id": 1216,
+     "name": "Received Gift Cosmog (second source of Solgaleo/Lunala)",
+     "notMet": 0,
+     "category": "gift",
+     "versions": "SM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_sm_en.txt 1216"
+    },
+    {
+     "kind": "flag",
+     "id": 499,
+     "name": "Received Gift Type: Null",
+     "notMet": 0,
+     "category": "gift",
+     "versions": "SM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_sm_en.txt 0499"
+    },
+    {
+     "kind": "flag",
+     "id": 493,
+     "name": "Received Gift Porygon",
+     "notMet": 0,
+     "category": "gift",
+     "versions": "SM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_sm_en.txt 0493"
+    },
+    {
+     "kind": "flag",
+     "id": 504,
+     "name": "Received Gift Aerodactyl",
+     "notMet": 0,
+     "category": "gift",
+     "versions": "SM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_sm_en.txt 0504"
+    },
+    {
+     "kind": "flag",
+     "id": 443,
+     "name": "Received Gift Eevee Egg",
+     "notMet": 0,
+     "category": "gift",
+     "versions": "SM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_sm_en.txt 0443"
+    },
+    {
+     "kind": "flag",
+     "id": 3487,
+     "name": "Received Gift Magearna (QR constant still needed)",
+     "notMet": 0,
+     "category": "event",
+     "versions": "SM",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_sm_en.txt 3487"
+    },
+    {
+     "kind": "work",
+     "id": 432,
+     "gameWorkId": "0x41B0",
+     "name": "Tapu Koko",
+     "notMet": 3,
+     "notMetMeaning": "Battleable",
+     "resetWhenValueIs": [
+      4,
+      5
+     ],
+     "category": "legendary",
+     "versions": "SM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "const_sm_en.txt 432"
+    },
+    {
+     "kind": "work",
+     "id": 433,
+     "gameWorkId": "0x41B1",
+     "name": "Tapu Lele",
+     "notMet": 1,
+     "notMetMeaning": "Battleable",
+     "resetWhenValueIs": [
+      2,
+      3
+     ],
+     "category": "legendary",
+     "versions": "SM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "const_sm_en.txt 433"
+    },
+    {
+     "kind": "work",
+     "id": 434,
+     "gameWorkId": "0x41B2",
+     "name": "Tapu Bulu",
+     "notMet": 1,
+     "notMetMeaning": "Battleable",
+     "resetWhenValueIs": [
+      2,
+      3
+     ],
+     "category": "legendary",
+     "versions": "SM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "const_sm_en.txt 434"
+    },
+    {
+     "kind": "work",
+     "id": 404,
+     "gameWorkId": "0x4194",
+     "name": "Tapu Fini",
+     "notMet": 3,
+     "notMetMeaning": "Battleable",
+     "resetWhenValueIs": [
+      4,
+      5
+     ],
+     "category": "legendary",
+     "versions": "SM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "const_sm_en.txt 404"
+    },
+    {
+     "kind": "qr",
+     "name": "Magearna QR constant",
+     "target": "QRReaderSaveData block 35 (0x6B800) + 0x168, u64",
+     "notMet": "0xCBE05F18356504AC",
+     "notMetMeaning": "value written when flag 3100 is set; 0 otherwise",
+     "category": "event",
+     "versions": "SM",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": false,
+     "source": "PKHeX.Core/Saves/SAV7SM.cs UpdateQrConstants, MagearnaConst",
+     "note": "Write after clearing 3487 so the Hau'oli Antique Shop gives Magearna again. Or deliver Magearna by WC7 card."
+    },
+    {
+     "kind": "zygardeCells",
+     "name": "Zygarde cells (95 in SM)",
+     "target": "EventWork7 cell works from index 198, counters 161/169",
+     "notMet": "cell work values per PKHaX EventWork7.SetZygardeCell",
+     "category": "legendary",
+     "versions": "SM",
+     "risk": "medium",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "PKHeX.Core/Saves/Substructures/Gen7/EventWork7.cs ZygardeCellCount, SetZygardeCell",
+     "note": "Re-arm collected cells so another Zygarde can be assembled; the cells are 95 map objects. Off by default."
+    },
+    {
+     "kind": "flag",
+     "id": 168,
+     "name": "Traded for Machop on Route 2",
+     "notMet": 0,
+     "category": "trade",
+     "versions": "SM",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "flags_sm_en.txt"
+    },
+    {
+     "kind": "flag",
+     "id": 169,
+     "name": "Traded for Bounsweet on Route 5",
+     "notMet": 0,
+     "category": "trade",
+     "versions": "SM",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "flags_sm_en.txt"
+    },
+    {
+     "kind": "flag",
+     "id": 170,
+     "name": "Traded for Poliwhirl in Konikoni City",
+     "notMet": 0,
+     "category": "trade",
+     "versions": "SM",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "flags_sm_en.txt"
+    },
+    {
+     "kind": "flag",
+     "id": 171,
+     "name": "Traded for Happiny in Malie City",
+     "notMet": 0,
+     "category": "trade",
+     "versions": "SM",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "flags_sm_en.txt"
+    },
+    {
+     "kind": "flag",
+     "id": 172,
+     "name": "Traded for Graveler in Tapu Village",
+     "notMet": 0,
+     "category": "trade",
+     "versions": "SM",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "flags_sm_en.txt"
+    },
+    {
+     "kind": "flag",
+     "id": 173,
+     "name": "Traded for Steenee in Seafolk Village",
+     "notMet": 0,
+     "category": "trade",
+     "versions": "SM",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "flags_sm_en.txt"
+    },
+    {
+     "kind": "flag",
+     "id": 174,
+     "name": "Traded for Talonflame on Poni Gauntlet",
+     "notMet": 0,
+     "category": "trade",
+     "versions": "SM",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "flags_sm_en.txt"
+    }
+   ],
+   "excluded": [
+    {
+     "name": "Solgaleo (S) / Lunala (M) at the Altar",
+     "reason": "Story (0790/0791 category s). Second source: postgame Cosmog, flag 1216."
+    },
+    {
+     "name": "Necrozma, Ten Carat Hill",
+     "reason": "Captured flag unknown; needs a test-save diff."
+    },
+    {
+     "name": "Ultra Beasts (Looker quest)",
+     "reason": "Already ordinary repeat encounters after the quest."
+    },
+    {
+     "name": "Solgaleo/Lunala Interaction work 418",
+     "reason": "Story progression; not reset."
+    }
+   ]
+  },
+  {
+   "key": "M",
+   "game": "Pokemon Moon",
+   "titleId": "0004000000175E00",
+   "codeVersion": "1.0 (cartridge, NCCH version 2)",
+   "champion": {
+    "kind": "flag",
+    "id": 3100,
+    "name": "Is Alolan Champion/Can Receive Gift Magearna",
+    "gateRule": "apply a reset only when this flag is set",
+    "source": "flags_sm_en.txt 3100"
+   },
+   "save": {
+    "pkhexSave": "SAV7SM",
+    "eventWorkBlock": {
+     "index": 5,
+     "offset": "0x1C00",
+     "size": "0xE00"
+    },
+    "works": {
+     "count": 1000,
+     "offset": 0
+    },
+    "flags": {
+     "count": 4000,
+     "offset": "0x7D0"
+    },
+    "mysteryGiftBlock": {
+     "index": 27,
+     "offset": "0x65C00",
+     "size": "0x3F50"
+    },
+    "source": "PKHeX.Core/Saves/Access/SaveBlockAccessor7SM.cs; Saves/Substructures/Gen7/EventWork7.cs"
+   },
+   "runtime": {
+    "flagBaseInEventWork": "0x7D4",
+    "savedFlagLimit": "0xF80",
+    "setEventFlag": "0x399FD8",
+    "checkEventFlag": "0x49F05C",
+    "setEventWork": "0x39A058",
+    "note": "Addresses in the clean 1.0 code.bin (load base 0x100000); runtime struct = 4-byte header + the save block."
+   },
+   "resets": [
+    {
+     "kind": "flag",
+     "id": 1216,
+     "name": "Received Gift Cosmog (second source of Solgaleo/Lunala)",
+     "notMet": 0,
+     "category": "gift",
+     "versions": "SM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_sm_en.txt 1216"
+    },
+    {
+     "kind": "flag",
+     "id": 499,
+     "name": "Received Gift Type: Null",
+     "notMet": 0,
+     "category": "gift",
+     "versions": "SM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_sm_en.txt 0499"
+    },
+    {
+     "kind": "flag",
+     "id": 493,
+     "name": "Received Gift Porygon",
+     "notMet": 0,
+     "category": "gift",
+     "versions": "SM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_sm_en.txt 0493"
+    },
+    {
+     "kind": "flag",
+     "id": 504,
+     "name": "Received Gift Aerodactyl",
+     "notMet": 0,
+     "category": "gift",
+     "versions": "SM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_sm_en.txt 0504"
+    },
+    {
+     "kind": "flag",
+     "id": 443,
+     "name": "Received Gift Eevee Egg",
+     "notMet": 0,
+     "category": "gift",
+     "versions": "SM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_sm_en.txt 0443"
+    },
+    {
+     "kind": "flag",
+     "id": 3487,
+     "name": "Received Gift Magearna (QR constant still needed)",
+     "notMet": 0,
+     "category": "event",
+     "versions": "SM",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_sm_en.txt 3487"
+    },
+    {
+     "kind": "work",
+     "id": 432,
+     "gameWorkId": "0x41B0",
+     "name": "Tapu Koko",
+     "notMet": 3,
+     "notMetMeaning": "Battleable",
+     "resetWhenValueIs": [
+      4,
+      5
+     ],
+     "category": "legendary",
+     "versions": "SM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "const_sm_en.txt 432"
+    },
+    {
+     "kind": "work",
+     "id": 433,
+     "gameWorkId": "0x41B1",
+     "name": "Tapu Lele",
+     "notMet": 1,
+     "notMetMeaning": "Battleable",
+     "resetWhenValueIs": [
+      2,
+      3
+     ],
+     "category": "legendary",
+     "versions": "SM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "const_sm_en.txt 433"
+    },
+    {
+     "kind": "work",
+     "id": 434,
+     "gameWorkId": "0x41B2",
+     "name": "Tapu Bulu",
+     "notMet": 1,
+     "notMetMeaning": "Battleable",
+     "resetWhenValueIs": [
+      2,
+      3
+     ],
+     "category": "legendary",
+     "versions": "SM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "const_sm_en.txt 434"
+    },
+    {
+     "kind": "work",
+     "id": 404,
+     "gameWorkId": "0x4194",
+     "name": "Tapu Fini",
+     "notMet": 3,
+     "notMetMeaning": "Battleable",
+     "resetWhenValueIs": [
+      4,
+      5
+     ],
+     "category": "legendary",
+     "versions": "SM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "const_sm_en.txt 404"
+    },
+    {
+     "kind": "qr",
+     "name": "Magearna QR constant",
+     "target": "QRReaderSaveData block 35 (0x6B800) + 0x168, u64",
+     "notMet": "0xCBE05F18356504AC",
+     "notMetMeaning": "value written when flag 3100 is set; 0 otherwise",
+     "category": "event",
+     "versions": "SM",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": false,
+     "source": "PKHeX.Core/Saves/SAV7SM.cs UpdateQrConstants, MagearnaConst",
+     "note": "Write after clearing 3487 so the Hau'oli Antique Shop gives Magearna again. Or deliver Magearna by WC7 card."
+    },
+    {
+     "kind": "zygardeCells",
+     "name": "Zygarde cells (95 in SM)",
+     "target": "EventWork7 cell works from index 198, counters 161/169",
+     "notMet": "cell work values per PKHaX EventWork7.SetZygardeCell",
+     "category": "legendary",
+     "versions": "SM",
+     "risk": "medium",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "PKHeX.Core/Saves/Substructures/Gen7/EventWork7.cs ZygardeCellCount, SetZygardeCell",
+     "note": "Re-arm collected cells so another Zygarde can be assembled; the cells are 95 map objects. Off by default."
+    },
+    {
+     "kind": "flag",
+     "id": 168,
+     "name": "Traded for Machop on Route 2",
+     "notMet": 0,
+     "category": "trade",
+     "versions": "SM",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "flags_sm_en.txt"
+    },
+    {
+     "kind": "flag",
+     "id": 169,
+     "name": "Traded for Bounsweet on Route 5",
+     "notMet": 0,
+     "category": "trade",
+     "versions": "SM",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "flags_sm_en.txt"
+    },
+    {
+     "kind": "flag",
+     "id": 170,
+     "name": "Traded for Poliwhirl in Konikoni City",
+     "notMet": 0,
+     "category": "trade",
+     "versions": "SM",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "flags_sm_en.txt"
+    },
+    {
+     "kind": "flag",
+     "id": 171,
+     "name": "Traded for Happiny in Malie City",
+     "notMet": 0,
+     "category": "trade",
+     "versions": "SM",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "flags_sm_en.txt"
+    },
+    {
+     "kind": "flag",
+     "id": 172,
+     "name": "Traded for Graveler in Tapu Village",
+     "notMet": 0,
+     "category": "trade",
+     "versions": "SM",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "flags_sm_en.txt"
+    },
+    {
+     "kind": "flag",
+     "id": 173,
+     "name": "Traded for Steenee in Seafolk Village",
+     "notMet": 0,
+     "category": "trade",
+     "versions": "SM",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "flags_sm_en.txt"
+    },
+    {
+     "kind": "flag",
+     "id": 174,
+     "name": "Traded for Talonflame on Poni Gauntlet",
+     "notMet": 0,
+     "category": "trade",
+     "versions": "SM",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "flags_sm_en.txt"
+    }
+   ],
+   "excluded": [
+    {
+     "name": "Solgaleo (S) / Lunala (M) at the Altar",
+     "reason": "Story (0790/0791 category s). Second source: postgame Cosmog, flag 1216."
+    },
+    {
+     "name": "Necrozma, Ten Carat Hill",
+     "reason": "Captured flag unknown; needs a test-save diff."
+    },
+    {
+     "name": "Ultra Beasts (Looker quest)",
+     "reason": "Already ordinary repeat encounters after the quest."
+    },
+    {
+     "name": "Solgaleo/Lunala Interaction work 418",
+     "reason": "Story progression; not reset."
+    }
+   ]
+  },
+  {
+   "key": "US",
+   "game": "Pokemon Ultra Sun",
+   "titleId": "00040000001B5000",
+   "codeVersion": "1.0 (cartridge, NCCH version 2)",
+   "champion": {
+    "kind": "flag",
+    "id": 4060,
+    "name": "Is Alolan Champion/Can Receive Gift Magearna",
+    "gateRule": "apply a reset only when this flag is set",
+    "source": "flags_usum_en.txt 4060"
+   },
+   "save": {
+    "pkhexSave": "SAV7USUM",
+    "eventWorkBlock": {
+     "index": 5,
+     "offset": "0x1E00",
+     "size": "0xE00"
+    },
+    "works": {
+     "count": 1000,
+     "offset": 0
+    },
+    "flags": {
+     "count": 4960,
+     "offset": "0x7D0"
+    },
+    "mysteryGiftBlock": {
+     "index": 27,
+     "offset": "0x66200",
+     "size": "0x3F50"
+    },
+    "source": "PKHeX.Core/Saves/Access/SaveBlockAccessor7USUM.cs; Saves/Substructures/Gen7/EventWork7.cs"
+   },
+   "runtime": {
+    "flagBaseInEventWork": "0x7D4",
+    "savedFlagLimit": "0x1340",
+    "setEventFlag": "0x3A8A7C",
+    "checkEventFlag": "0x4BB1F0",
+    "setEventWork": "0x3A8AFC",
+    "note": "Addresses in the clean 1.0 code.bin (load base 0x100000); runtime struct = 4-byte header + the save block."
+   },
+   "resets": [
+    {
+     "kind": "flag",
+     "id": 4420,
+     "name": "Articuno Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4420"
+    },
+    {
+     "kind": "flag",
+     "id": 4421,
+     "name": "Zapdos Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4421"
+    },
+    {
+     "kind": "flag",
+     "id": 4422,
+     "name": "Moltres Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4422"
+    },
+    {
+     "kind": "flag",
+     "id": 4423,
+     "name": "Mewtwo Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4423"
+    },
+    {
+     "kind": "flag",
+     "id": 4260,
+     "name": "Raikou Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "US",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4260"
+    },
+    {
+     "kind": "flag",
+     "id": 4262,
+     "name": "Suicune Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4262"
+    },
+    {
+     "kind": "flag",
+     "id": 4264,
+     "name": "Ho-Oh Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "US",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4264"
+    },
+    {
+     "kind": "flag",
+     "id": 4285,
+     "name": "Regirock Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4285"
+    },
+    {
+     "kind": "flag",
+     "id": 4286,
+     "name": "Regice Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4286"
+    },
+    {
+     "kind": "flag",
+     "id": 4287,
+     "name": "Registeel Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4287"
+    },
+    {
+     "kind": "flag",
+     "id": 4284,
+     "name": "Latios Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "US",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4284"
+    },
+    {
+     "kind": "flag",
+     "id": 4288,
+     "name": "Groudon Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "US",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4288"
+    },
+    {
+     "kind": "flag",
+     "id": 4290,
+     "name": "Rayquaza Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4290"
+    },
+    {
+     "kind": "flag",
+     "id": 4265,
+     "name": "Uxie Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4265"
+    },
+    {
+     "kind": "flag",
+     "id": 4266,
+     "name": "Mesprit Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4266"
+    },
+    {
+     "kind": "flag",
+     "id": 4267,
+     "name": "Azelf Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4267"
+    },
+    {
+     "kind": "flag",
+     "id": 4268,
+     "name": "Dialga Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "US",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4268"
+    },
+    {
+     "kind": "flag",
+     "id": 4270,
+     "name": "Heatran Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "US",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4270"
+    },
+    {
+     "kind": "flag",
+     "id": 4272,
+     "name": "Giratina Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4272"
+    },
+    {
+     "kind": "flag",
+     "id": 4273,
+     "name": "Cresselia Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4273"
+    },
+    {
+     "kind": "flag",
+     "id": 4274,
+     "name": "Cobalion Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4274"
+    },
+    {
+     "kind": "flag",
+     "id": 4275,
+     "name": "Terrakion Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4275"
+    },
+    {
+     "kind": "flag",
+     "id": 4276,
+     "name": "Virizion Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4276"
+    },
+    {
+     "kind": "flag",
+     "id": 4277,
+     "name": "Tornadus Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "US",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4277"
+    },
+    {
+     "kind": "flag",
+     "id": 4279,
+     "name": "Reshiram Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "US",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4279"
+    },
+    {
+     "kind": "flag",
+     "id": 4281,
+     "name": "Landorus Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4281"
+    },
+    {
+     "kind": "flag",
+     "id": 4282,
+     "name": "Kyurem Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4282"
+    },
+    {
+     "kind": "flag",
+     "id": 4424,
+     "name": "Xerneas Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "US",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4424"
+    },
+    {
+     "kind": "flag",
+     "id": 1627,
+     "name": "Solgaleo/Lunala Captured (Mahalo Trail)",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "high",
+     "defaultOn": false,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 1627"
+    },
+    {
+     "kind": "flag",
+     "id": 1552,
+     "name": "Necrozma Captured (Mount Lanakila)",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 1552"
+    },
+    {
+     "kind": "flag",
+     "id": 4371,
+     "name": "Blacephalon in Poni Grove",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "US",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4371"
+    },
+    {
+     "kind": "flag",
+     "id": 503,
+     "name": "Received Gift Cosmog (second source of Solgaleo/Lunala)",
+     "notMet": 0,
+     "category": "gift",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 0503"
+    },
+    {
+     "kind": "flag",
+     "id": 654,
+     "name": "Received Gift Type: Null (1)",
+     "notMet": 0,
+     "category": "gift",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 0654"
+    },
+    {
+     "kind": "flag",
+     "id": 1101,
+     "name": "Received Gift Type: Null (2)",
+     "notMet": 0,
+     "category": "gift",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 1101"
+    },
+    {
+     "kind": "flag",
+     "id": 269,
+     "name": "Received Gift Poipole",
+     "notMet": 0,
+     "category": "gift",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 0269"
+    },
+    {
+     "kind": "flag",
+     "id": 493,
+     "name": "Received Gift Porygon",
+     "notMet": 0,
+     "category": "gift",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 0493"
+    },
+    {
+     "kind": "flag",
+     "id": 504,
+     "name": "Received Gift Aerodactyl",
+     "notMet": 0,
+     "category": "gift",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 0504"
+    },
+    {
+     "kind": "flag",
+     "id": 443,
+     "name": "Received Gift Eevee Egg",
+     "notMet": 0,
+     "category": "gift",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 0443"
+    },
+    {
+     "kind": "flag",
+     "id": 4447,
+     "name": "Received Gift Magearna (QR constant still needed)",
+     "notMet": 0,
+     "category": "event",
+     "versions": "USUM",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4447"
+    },
+    {
+     "kind": "flag",
+     "id": 4563,
+     "name": "Received Partner Cap Pikachu (QR constant still needed)",
+     "notMet": 0,
+     "category": "event",
+     "versions": "USUM",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4563"
+    },
+    {
+     "kind": "flag",
+     "id": 547,
+     "name": "Defeated Bewear in Hau'oli City Shopping District",
+     "notMet": 0,
+     "category": "static",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 0547"
+    },
+    {
+     "kind": "flag",
+     "id": 607,
+     "name": "Defeated Route 14 Frillish",
+     "notMet": 0,
+     "category": "static",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 0607"
+    },
+    {
+     "kind": "work",
+     "id": 432,
+     "gameWorkId": "0x41B0",
+     "name": "Tapu Koko",
+     "notMet": 3,
+     "notMetMeaning": "Battleable",
+     "resetWhenValueIs": [
+      4,
+      5
+     ],
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "const_usum_en.txt 432"
+    },
+    {
+     "kind": "work",
+     "id": 433,
+     "gameWorkId": "0x41B1",
+     "name": "Tapu Lele",
+     "notMet": 1,
+     "notMetMeaning": "Battleable",
+     "resetWhenValueIs": [
+      2,
+      3
+     ],
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "const_usum_en.txt 433"
+    },
+    {
+     "kind": "work",
+     "id": 434,
+     "gameWorkId": "0x41B2",
+     "name": "Tapu Bulu",
+     "notMet": 1,
+     "notMetMeaning": "Battleable",
+     "resetWhenValueIs": [
+      2,
+      3
+     ],
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "const_usum_en.txt 434"
+    },
+    {
+     "kind": "work",
+     "id": 404,
+     "gameWorkId": "0x4194",
+     "name": "Tapu Fini",
+     "notMet": 3,
+     "notMetMeaning": "Battleable",
+     "resetWhenValueIs": [
+      4,
+      5
+     ],
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "const_usum_en.txt 404"
+    },
+    {
+     "kind": "work",
+     "id": 755,
+     "gameWorkId": "0x42F3",
+     "name": "Zygarde (Resolution Cave)",
+     "notMet": 1,
+     "notMetMeaning": "Battleable",
+     "resetWhenValueIs": [
+      2,
+      5
+     ],
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "const_usum_en.txt 755"
+    },
+    {
+     "kind": "qr",
+     "name": "Magearna QR constant",
+     "target": "QRReaderSaveData block 35 (0x6BE00) + 0x168, u64",
+     "notMet": "0xCBE05F18356504AC",
+     "notMetMeaning": "value written when flag 4060 is set",
+     "category": "event",
+     "versions": "USUM",
+     "risk": "high",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "PKHeX.Core/Saves/SAV7USUM.cs UpdateQrConstants",
+     "note": "PKHaX writes Cap Pikachu's 8 bytes at 0x16C, overlapping Magearna's high half (verified-gen67.md 'Added'). Do NOT call UpdateQrConstants blindly; prefer the WC7 Magearna card until an emulator test settles the width the game reads."
+    },
+    {
+     "kind": "qr",
+     "name": "Partner Cap Pikachu QR constant",
+     "target": "QRReaderSaveData block 35 (0x6BE00) + 0x16C, u64",
+     "notMet": "0xF44E94EA7D19A8D6",
+     "notMetMeaning": "value written when flag 4562 is set",
+     "category": "event",
+     "versions": "USUM",
+     "risk": "high",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "PKHeX.Core/Saves/SAV7USUM.cs UpdateQrConstants, CapPikachuConst",
+     "note": "Same overlap caution as Magearna."
+    },
+    {
+     "kind": "work",
+     "id": 867,
+     "name": "Totem-Sized Gifts (Heahea Beach)",
+     "notMet": 0,
+     "notMetMeaning": "None Received",
+     "category": "gift",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": false,
+     "source": "const_usum_en.txt 867"
+    },
+    {
+     "kind": "zygardeCells",
+     "name": "Zygarde cells (100 in USUM)",
+     "target": "EventWork7 cell works from index 198, counters 161/169",
+     "notMet": "cell work values per PKHaX EventWork7.SetZygardeCell",
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "medium",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "PKHeX.Core/Saves/Substructures/Gen7/EventWork7.cs",
+     "note": "Off by default."
+    },
+    {
+     "kind": "work",
+     "id": 769,
+     "name": "Ditto Five Event",
+     "notMet": 0,
+     "notMetMeaning": "Disguised Officer Appeared",
+     "category": "story-scene",
+     "versions": "USUM",
+     "risk": "medium",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "const_usum_en.txt 769 (category s)"
+    },
+    {
+     "kind": "work",
+     "id": 756,
+     "name": "Hypno Event (Hau'oli Police Station)",
+     "notMet": 0,
+     "notMetMeaning": "Not Activated",
+     "category": "story-scene",
+     "versions": "USUM",
+     "risk": "medium",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "const_usum_en.txt 756 (category s)"
+    },
+    {
+     "kind": "flag",
+     "id": 168,
+     "name": "Traded for Hawlucha on Route 2",
+     "notMet": 0,
+     "category": "trade",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "flags_usum_en.txt"
+    },
+    {
+     "kind": "flag",
+     "id": 169,
+     "name": "Traded for Noibat on Route 5",
+     "notMet": 0,
+     "category": "trade",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "flags_usum_en.txt"
+    },
+    {
+     "kind": "flag",
+     "id": 170,
+     "name": "Traded for Barboach on Royal Avenue",
+     "notMet": 0,
+     "category": "trade",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "flags_usum_en.txt"
+    },
+    {
+     "kind": "flag",
+     "id": 171,
+     "name": "Traded for Arbok on Route 8",
+     "notMet": 0,
+     "category": "trade",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "flags_usum_en.txt"
+    },
+    {
+     "kind": "flag",
+     "id": 172,
+     "name": "Traded for Phantump in Tapu Village",
+     "notMet": 0,
+     "category": "trade",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "flags_usum_en.txt"
+    },
+    {
+     "kind": "flag",
+     "id": 173,
+     "name": "Traded for Shellos in Seafolk Village",
+     "notMet": 0,
+     "category": "trade",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "flags_usum_en.txt"
+    },
+    {
+     "kind": "flag",
+     "id": 174,
+     "name": "Traded for Tauros on Poni Gauntlet",
+     "notMet": 0,
+     "category": "trade",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "flags_usum_en.txt"
+    }
+   ],
+   "excluded": [
+    {
+     "name": "Ultra Necrozma",
+     "reason": "Uncatchable story battle."
+    },
+    {
+     "name": "Electrode x3, Team Rocket's Castle (1730-1732)",
+     "reason": "The castle map exists only during Episode RR (flag 0211)."
+    },
+    {
+     "name": "Ultra Space Wilds Ultra Beasts",
+     "reason": "Already repeat."
+    }
+   ]
+  },
+  {
+   "key": "UM",
+   "game": "Pokemon Ultra Moon",
+   "titleId": "00040000001B5100",
+   "codeVersion": "1.0 (cartridge, NCCH version 2)",
+   "champion": {
+    "kind": "flag",
+    "id": 4060,
+    "name": "Is Alolan Champion/Can Receive Gift Magearna",
+    "gateRule": "apply a reset only when this flag is set",
+    "source": "flags_usum_en.txt 4060"
+   },
+   "save": {
+    "pkhexSave": "SAV7USUM",
+    "eventWorkBlock": {
+     "index": 5,
+     "offset": "0x1E00",
+     "size": "0xE00"
+    },
+    "works": {
+     "count": 1000,
+     "offset": 0
+    },
+    "flags": {
+     "count": 4960,
+     "offset": "0x7D0"
+    },
+    "mysteryGiftBlock": {
+     "index": 27,
+     "offset": "0x66200",
+     "size": "0x3F50"
+    },
+    "source": "PKHeX.Core/Saves/Access/SaveBlockAccessor7USUM.cs; Saves/Substructures/Gen7/EventWork7.cs"
+   },
+   "runtime": {
+    "flagBaseInEventWork": "0x7D4",
+    "savedFlagLimit": "0x1340",
+    "setEventFlag": "0x3A8A80",
+    "checkEventFlag": "0x4BB1F8",
+    "setEventWork": "0x3A8B00",
+    "note": "Addresses in the clean 1.0 code.bin (load base 0x100000); runtime struct = 4-byte header + the save block."
+   },
+   "resets": [
+    {
+     "kind": "flag",
+     "id": 4420,
+     "name": "Articuno Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4420"
+    },
+    {
+     "kind": "flag",
+     "id": 4421,
+     "name": "Zapdos Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4421"
+    },
+    {
+     "kind": "flag",
+     "id": 4422,
+     "name": "Moltres Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4422"
+    },
+    {
+     "kind": "flag",
+     "id": 4423,
+     "name": "Mewtwo Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4423"
+    },
+    {
+     "kind": "flag",
+     "id": 4261,
+     "name": "Entei Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "UM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4261"
+    },
+    {
+     "kind": "flag",
+     "id": 4262,
+     "name": "Suicune Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4262"
+    },
+    {
+     "kind": "flag",
+     "id": 4263,
+     "name": "Lugia Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "UM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4263"
+    },
+    {
+     "kind": "flag",
+     "id": 4285,
+     "name": "Regirock Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4285"
+    },
+    {
+     "kind": "flag",
+     "id": 4286,
+     "name": "Regice Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4286"
+    },
+    {
+     "kind": "flag",
+     "id": 4287,
+     "name": "Registeel Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4287"
+    },
+    {
+     "kind": "flag",
+     "id": 4283,
+     "name": "Latias Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "UM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4283"
+    },
+    {
+     "kind": "flag",
+     "id": 4289,
+     "name": "Kyogre Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "UM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4289"
+    },
+    {
+     "kind": "flag",
+     "id": 4290,
+     "name": "Rayquaza Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4290"
+    },
+    {
+     "kind": "flag",
+     "id": 4265,
+     "name": "Uxie Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4265"
+    },
+    {
+     "kind": "flag",
+     "id": 4266,
+     "name": "Mesprit Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4266"
+    },
+    {
+     "kind": "flag",
+     "id": 4267,
+     "name": "Azelf Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4267"
+    },
+    {
+     "kind": "flag",
+     "id": 4269,
+     "name": "Palkia Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "UM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4269"
+    },
+    {
+     "kind": "flag",
+     "id": 4271,
+     "name": "Regigigas Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "UM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4271"
+    },
+    {
+     "kind": "flag",
+     "id": 4272,
+     "name": "Giratina Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4272"
+    },
+    {
+     "kind": "flag",
+     "id": 4273,
+     "name": "Cresselia Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4273"
+    },
+    {
+     "kind": "flag",
+     "id": 4274,
+     "name": "Cobalion Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4274"
+    },
+    {
+     "kind": "flag",
+     "id": 4275,
+     "name": "Terrakion Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4275"
+    },
+    {
+     "kind": "flag",
+     "id": 4276,
+     "name": "Virizion Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4276"
+    },
+    {
+     "kind": "flag",
+     "id": 4278,
+     "name": "Thundurus Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "UM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4278"
+    },
+    {
+     "kind": "flag",
+     "id": 4280,
+     "name": "Zekrom Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "UM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4280"
+    },
+    {
+     "kind": "flag",
+     "id": 4281,
+     "name": "Landorus Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4281"
+    },
+    {
+     "kind": "flag",
+     "id": 4282,
+     "name": "Kyurem Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4282"
+    },
+    {
+     "kind": "flag",
+     "id": 4425,
+     "name": "Yveltal Captured",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "UM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4425"
+    },
+    {
+     "kind": "flag",
+     "id": 1627,
+     "name": "Solgaleo/Lunala Captured (Mahalo Trail)",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "high",
+     "defaultOn": false,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 1627"
+    },
+    {
+     "kind": "flag",
+     "id": 1552,
+     "name": "Necrozma Captured (Mount Lanakila)",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 1552"
+    },
+    {
+     "kind": "flag",
+     "id": 4370,
+     "name": "Stakataka in Poni Grove",
+     "notMet": 0,
+     "category": "legendary",
+     "versions": "UM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4370"
+    },
+    {
+     "kind": "flag",
+     "id": 503,
+     "name": "Received Gift Cosmog (second source of Solgaleo/Lunala)",
+     "notMet": 0,
+     "category": "gift",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 0503"
+    },
+    {
+     "kind": "flag",
+     "id": 654,
+     "name": "Received Gift Type: Null (1)",
+     "notMet": 0,
+     "category": "gift",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 0654"
+    },
+    {
+     "kind": "flag",
+     "id": 1101,
+     "name": "Received Gift Type: Null (2)",
+     "notMet": 0,
+     "category": "gift",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 1101"
+    },
+    {
+     "kind": "flag",
+     "id": 269,
+     "name": "Received Gift Poipole",
+     "notMet": 0,
+     "category": "gift",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 0269"
+    },
+    {
+     "kind": "flag",
+     "id": 493,
+     "name": "Received Gift Porygon",
+     "notMet": 0,
+     "category": "gift",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 0493"
+    },
+    {
+     "kind": "flag",
+     "id": 504,
+     "name": "Received Gift Aerodactyl",
+     "notMet": 0,
+     "category": "gift",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 0504"
+    },
+    {
+     "kind": "flag",
+     "id": 443,
+     "name": "Received Gift Eevee Egg",
+     "notMet": 0,
+     "category": "gift",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 0443"
+    },
+    {
+     "kind": "flag",
+     "id": 4447,
+     "name": "Received Gift Magearna (QR constant still needed)",
+     "notMet": 0,
+     "category": "event",
+     "versions": "USUM",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4447"
+    },
+    {
+     "kind": "flag",
+     "id": 4563,
+     "name": "Received Partner Cap Pikachu (QR constant still needed)",
+     "notMet": 0,
+     "category": "event",
+     "versions": "USUM",
+     "risk": "medium",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 4563"
+    },
+    {
+     "kind": "flag",
+     "id": 547,
+     "name": "Defeated Bewear in Hau'oli City Shopping District",
+     "notMet": 0,
+     "category": "static",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 0547"
+    },
+    {
+     "kind": "flag",
+     "id": 607,
+     "name": "Defeated Route 14 Frillish",
+     "notMet": 0,
+     "category": "static",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 0607"
+    },
+    {
+     "kind": "flag",
+     "id": 1592,
+     "name": "Defeated Route 15 Sandygast",
+     "notMet": 0,
+     "category": "static",
+     "versions": "UM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "flags_usum_en.txt 1592"
+    },
+    {
+     "kind": "work",
+     "id": 432,
+     "gameWorkId": "0x41B0",
+     "name": "Tapu Koko",
+     "notMet": 3,
+     "notMetMeaning": "Battleable",
+     "resetWhenValueIs": [
+      4,
+      5
+     ],
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "const_usum_en.txt 432"
+    },
+    {
+     "kind": "work",
+     "id": 433,
+     "gameWorkId": "0x41B1",
+     "name": "Tapu Lele",
+     "notMet": 1,
+     "notMetMeaning": "Battleable",
+     "resetWhenValueIs": [
+      2,
+      3
+     ],
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "const_usum_en.txt 433"
+    },
+    {
+     "kind": "work",
+     "id": 434,
+     "gameWorkId": "0x41B2",
+     "name": "Tapu Bulu",
+     "notMet": 1,
+     "notMetMeaning": "Battleable",
+     "resetWhenValueIs": [
+      2,
+      3
+     ],
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "const_usum_en.txt 434"
+    },
+    {
+     "kind": "work",
+     "id": 404,
+     "gameWorkId": "0x4194",
+     "name": "Tapu Fini",
+     "notMet": 3,
+     "notMetMeaning": "Battleable",
+     "resetWhenValueIs": [
+      4,
+      5
+     ],
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "const_usum_en.txt 404"
+    },
+    {
+     "kind": "work",
+     "id": 755,
+     "gameWorkId": "0x42F3",
+     "name": "Zygarde (Resolution Cave)",
+     "notMet": 1,
+     "notMetMeaning": "Battleable",
+     "resetWhenValueIs": [
+      2,
+      5
+     ],
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": true,
+     "source": "const_usum_en.txt 755"
+    },
+    {
+     "kind": "qr",
+     "name": "Magearna QR constant",
+     "target": "QRReaderSaveData block 35 (0x6BE00) + 0x168, u64",
+     "notMet": "0xCBE05F18356504AC",
+     "notMetMeaning": "value written when flag 4060 is set",
+     "category": "event",
+     "versions": "USUM",
+     "risk": "high",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "PKHeX.Core/Saves/SAV7USUM.cs UpdateQrConstants",
+     "note": "PKHaX writes Cap Pikachu's 8 bytes at 0x16C, overlapping Magearna's high half (verified-gen67.md 'Added'). Do NOT call UpdateQrConstants blindly; prefer the WC7 Magearna card until an emulator test settles the width the game reads."
+    },
+    {
+     "kind": "qr",
+     "name": "Partner Cap Pikachu QR constant",
+     "target": "QRReaderSaveData block 35 (0x6BE00) + 0x16C, u64",
+     "notMet": "0xF44E94EA7D19A8D6",
+     "notMetMeaning": "value written when flag 4562 is set",
+     "category": "event",
+     "versions": "USUM",
+     "risk": "high",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "PKHeX.Core/Saves/SAV7USUM.cs UpdateQrConstants, CapPikachuConst",
+     "note": "Same overlap caution as Magearna."
+    },
+    {
+     "kind": "work",
+     "id": 867,
+     "name": "Totem-Sized Gifts (Heahea Beach)",
+     "notMet": 0,
+     "notMetMeaning": "None Received",
+     "category": "gift",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": true,
+     "inGamePatch": false,
+     "source": "const_usum_en.txt 867"
+    },
+    {
+     "kind": "zygardeCells",
+     "name": "Zygarde cells (100 in USUM)",
+     "target": "EventWork7 cell works from index 198, counters 161/169",
+     "notMet": "cell work values per PKHaX EventWork7.SetZygardeCell",
+     "category": "legendary",
+     "versions": "USUM",
+     "risk": "medium",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "PKHeX.Core/Saves/Substructures/Gen7/EventWork7.cs",
+     "note": "Off by default."
+    },
+    {
+     "kind": "work",
+     "id": 769,
+     "name": "Ditto Five Event",
+     "notMet": 0,
+     "notMetMeaning": "Disguised Officer Appeared",
+     "category": "story-scene",
+     "versions": "USUM",
+     "risk": "medium",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "const_usum_en.txt 769 (category s)"
+    },
+    {
+     "kind": "work",
+     "id": 756,
+     "name": "Hypno Event (Hau'oli Police Station)",
+     "notMet": 0,
+     "notMetMeaning": "Not Activated",
+     "category": "story-scene",
+     "versions": "USUM",
+     "risk": "medium",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "const_usum_en.txt 756 (category s)"
+    },
+    {
+     "kind": "flag",
+     "id": 168,
+     "name": "Traded for Hawlucha on Route 2",
+     "notMet": 0,
+     "category": "trade",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "flags_usum_en.txt"
+    },
+    {
+     "kind": "flag",
+     "id": 169,
+     "name": "Traded for Noibat on Route 5",
+     "notMet": 0,
+     "category": "trade",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "flags_usum_en.txt"
+    },
+    {
+     "kind": "flag",
+     "id": 170,
+     "name": "Traded for Barboach on Royal Avenue",
+     "notMet": 0,
+     "category": "trade",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "flags_usum_en.txt"
+    },
+    {
+     "kind": "flag",
+     "id": 171,
+     "name": "Traded for Arbok on Route 8",
+     "notMet": 0,
+     "category": "trade",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "flags_usum_en.txt"
+    },
+    {
+     "kind": "flag",
+     "id": 172,
+     "name": "Traded for Phantump in Tapu Village",
+     "notMet": 0,
+     "category": "trade",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "flags_usum_en.txt"
+    },
+    {
+     "kind": "flag",
+     "id": 173,
+     "name": "Traded for Shellos in Seafolk Village",
+     "notMet": 0,
+     "category": "trade",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "flags_usum_en.txt"
+    },
+    {
+     "kind": "flag",
+     "id": 174,
+     "name": "Traded for Tauros on Poni Gauntlet",
+     "notMet": 0,
+     "category": "trade",
+     "versions": "USUM",
+     "risk": "low",
+     "defaultOn": false,
+     "inGamePatch": false,
+     "source": "flags_usum_en.txt"
+    }
+   ],
+   "excluded": [
+    {
+     "name": "Ultra Necrozma",
+     "reason": "Uncatchable story battle."
+    },
+    {
+     "name": "Electrode x3, Team Rocket's Castle (1730-1732)",
+     "reason": "The castle map exists only during Episode RR (flag 0211)."
+    },
+    {
+     "name": "Ultra Space Wilds Ultra Beasts",
+     "reason": "Already repeat."
+    }
+   ]
+  }
+ ]
+}

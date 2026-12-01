@@ -1,0 +1,438 @@
+diff -ruN a/constants/unnerf_constants.asm b/constants/unnerf_constants.asm
+--- a/constants/unnerf_constants.asm	2026-12-01 09:49:58.266472455 -0500
++++ b/constants/unnerf_constants.asm	2026-12-01 09:49:58.267472476 -0500
+@@ -6,7 +6,8 @@
+ DEF UNNERF_ROOMS_OBJECT_OLD_SIZE EQU 165
+ DEF UNNERF_ROOMS_OBJECT_SIZE EQU 180
+ DEF UNNERF_BANK0F_SIZE EQU 19
+-DEF UNNERF_BANK3F_SIZE EQU 2437
++DEF UNNERF_BANK3F_SIZE EQU 2838
++DEF UNNERF_BANK3D_SIZE EQU 14
+ DEF UNNERF_BANK03_SIZE EQU 166
+ DEF UNNERF_BANK00_SIZE EQU 23
+ DEF UNNERF_OAK_LAB_TEXT_ID EQU $cf
+@@ -30,3 +31,9 @@
+ DEF UNNERF_TOGGLE_CABIN_BALL EQU NUM_TOGGLEABLE_OBJECTS + 1
+ ASSERT UNNERF_TOGGLE_CABIN_BALL < $100
+ DEF UNNERF_ROOM_BALL_ROW EQU 5
++DEF UNNERF_LIST_GLITCH_BIT EQU 7
++DEF UNNERF_LIST_GLITCH EQU 1 << UNNERF_LIST_GLITCH_BIT
++ASSERT (UNNERF_LIST_GLITCH & UNNERF_KIND_MASK) == 0
++DEF UNNERF_GLITCH_RATE EQU 15
++DEF UNNERF_GLITCH_CITY_WARP EQU 4
++DEF UNNERF_BILLS_PC_TEXT_ID EQU $cf
+diff -ruN a/data/events/hidden_events.asm b/data/events/hidden_events.asm
+--- a/data/events/hidden_events.asm	2026-12-01 09:49:58.273472600 -0500
++++ b/data/events/hidden_events.asm	2026-12-01 09:49:58.275472641 -0500
+@@ -264,7 +264,7 @@
+ 	db -1 ; end
+ 
+ 	hidden_events_for BILLS_HOUSE
+-	hidden_event  1,  4, BillsHousePC, SPRITE_FACING_UP
++	hidden_event  1,  4, UnNerfBillsPC, SPRITE_FACING_UP
+ 	db -1 ; end
+ 
+ 	hidden_events_for ROUTE_4
+diff -ruN a/engine/battle/init_battle.asm b/engine/battle/init_battle.asm
+--- a/engine/battle/init_battle.asm	2026-12-01 09:49:58.351474208 -0500
++++ b/engine/battle/init_battle.asm	2026-12-01 09:49:58.353474250 -0500
+@@ -30,7 +30,7 @@
+ 	push af
+ 	res BIT_TEXT_DELAY, [hl] ; no delay
+ 	call InitBattleVariables
+-	ld a, [wEnemyMonSpecies2]
++	call UnNerfInitBattleSpecies
+ 	sub OPP_ID_OFFSET
+ 	jp c, InitWildBattle
+ 	ld [wTrainerClass], a
+diff -ruN a/engine/battle/unnerf_init_battle.asm b/engine/battle/unnerf_init_battle.asm
+--- a/engine/battle/unnerf_init_battle.asm	1969-12-31 19:00:00.000000000 -0500
++++ b/engine/battle/unnerf_init_battle.asm	2026-12-01 09:49:58.366474518 -0500
+@@ -0,0 +1,8 @@
++UnNerfInitBattleSpecies:
++	ld hl, UnNerfGlitchWild
++	ld b, BANK(UnNerfGlitchWild)
++	call Bankswitch
++	ld a, [wEnemyMonSpecies2]
++	ret nc
++	xor a
++	ret
+diff -ruN a/engine/events/hidden_events/bills_house_pc.asm b/engine/events/hidden_events/bills_house_pc.asm
+--- a/engine/events/hidden_events/bills_house_pc.asm	2026-12-01 09:49:58.379474786 -0500
++++ b/engine/events/hidden_events/bills_house_pc.asm	2026-12-01 09:49:58.381474827 -0500
+@@ -1,4 +1,4 @@
+-BillsHousePC:
++BillsHousePC::
+ 	call EnableAutoTextBoxDrawing
+ 	ld a, [wSpritePlayerStateData1FacingDirection]
+ 	cp SPRITE_FACING_UP
+@@ -11,7 +11,7 @@
+ 	jr nz, .doCellSeparator
+ .displayBillsHouseMonitorText
+ 	tx_pre_jump BillsHouseMonitorText
+-.doCellSeparator
++.doCellSeparator::
+ 	ld a, $1
+ 	ld [wDoNotWaitForButtonPressAfterDisplayingText], a
+ 	tx_pre BillsHouseInitiatedText
+diff -ruN a/engine/unnerf_areas.asm b/engine/unnerf_areas.asm
+--- a/engine/unnerf_areas.asm	2026-12-01 09:49:58.439476023 -0500
++++ b/engine/unnerf_areas.asm	2026-12-01 09:49:58.440476044 -0500
+@@ -338,4 +338,6 @@
+ 	unnerf_area FUCHSIA_CITY,  5, 11, 16, 18, UNNERF_KIND_WATER
+ 	unnerf_area ROUTE_13,      4, 34, 14, 16, UNNERF_KIND_WATER
+ 	unnerf_area ROUTE_14,     16, 18, 20, 49, UNNERF_KIND_WATER
++	unnerf_glitch_area ROUTE_14, 20, 255,  0, 255
++	unnerf_glitch_area ROUTE_14,  0, 255, 54, 255
+ 	db -1
+diff -ruN a/engine/unnerf_bank3f.asm b/engine/unnerf_bank3f.asm
+--- a/engine/unnerf_bank3f.asm	2026-12-01 09:49:58.446476168 -0500
++++ b/engine/unnerf_bank3f.asm	2026-12-01 09:49:58.447476188 -0500
+@@ -247,4 +247,5 @@
+ INCLUDE "engine/unnerf_route1.asm"
+ INCLUDE "engine/unnerf_areas.asm"
+ INCLUDE "engine/unnerf_items.asm"
++INCLUDE "engine/unnerf_glitch.asm"
+ UnNerfBank3FEnd:
+diff -ruN a/engine/unnerf_glitch.asm b/engine/unnerf_glitch.asm
+--- a/engine/unnerf_glitch.asm	1969-12-31 19:00:00.000000000 -0500
++++ b/engine/unnerf_glitch.asm	2026-12-01 09:49:58.454476333 -0500
+@@ -0,0 +1,234 @@
++UnNerfBillsPC::
++	ld a, [wSpritePlayerStateData1FacingDirection]
++	cp SPRITE_FACING_UP
++	jr nz, .native
++	CheckEvent EVENT_LEFT_BILLS_HOUSE_AFTER_HELPING
++	jr z, .native
++	ld a, [wNumHoFTeams]
++	and a
++	jr z, .native
++	call UnNerfPartyKnowsFly
++	jr c, .offer
++.native
++	ld hl, BillsHousePC
++	ld b, BANK(BillsHousePC)
++	jp Bankswitch
++
++.offer
++	call EnableAutoTextBoxDrawing
++	ld hl, UnNerfBillsPCTextPointer - 2 * (UNNERF_BILLS_PC_TEXT_ID - 1)
++	call SetMapTextPointer
++	ld hl, wTextPredefFlag
++	set BIT_TEXT_PREDEF, [hl]
++	ld a, UNNERF_BILLS_PC_TEXT_ID
++	ldh [hTextID], a
++	call DisplayTextID
++	call RestoreMapTextPointer
++	ld a, [wCurrentMenuItem]
++	and a
++	jr nz, .native
++	ld hl, BillsHousePC.doCellSeparator
++	ld b, BANK(BillsHousePC)
++	call Bankswitch
++	ld a, ROUTE_14
++	ld [wLastMap], a
++	ld a, LAST_MAP
++	ldh [hWarpDestinationMap], a
++	ld a, UNNERF_GLITCH_CITY_WARP
++	ld [wDestinationWarpID], a
++	ld hl, wStatusFlags3
++	set BIT_WARP_FROM_CUR_SCRIPT, [hl]
++	ret
++
++UnNerfPartyKnowsFly:
++	ld a, [wPartyCount]
++	and a
++	ret z
++	ld c, a
++	ld hl, wPartyMon1Moves
++.mon
++	ld b, NUM_MOVES
++	push hl
++.move
++	ld a, [hli]
++	cp FLY
++	jr z, .found
++	dec b
++	jr nz, .move
++	pop hl
++	ld de, PARTYMON_STRUCT_LENGTH
++	add hl, de
++	dec c
++	jr nz, .mon
++	and a
++	ret
++.found
++	pop hl
++	scf
++	ret
++
++UnNerfBillsPCTextPointer:
++	dw UnNerfBillsPCText
++
++UnNerfBillsPCText:
++	text_asm
++	ld b, BANK(BillsHouseMonitorText)
++	ld hl, BillsHouseMonitorText
++	call FarPrintText
++	call YesNoChoice
++	jp TextScriptEnd
++
++UnNerfGlitchPick:
++	ld hl, UnNerfGlitchTable
++	ld c, 0
++.count
++	ld a, [hli]
++	inc hl
++	cp -1
++	jr z, .counted
++	call UnNerfGlitchOwned
++	jr z, .count
++	inc c
++	jr .count
++.counted
++	ld a, c
++	and a
++	jr nz, .pick
++	scf
++	ret
++.pick
++	call Random
++	ld hl, 0
++	call .scale
++	ld l, h
++	ld h, 0
++	ldh a, [hRandomSub]
++	call .scale
++	ld c, h
++	ld hl, UnNerfGlitchTable
++.find
++	ld a, [hli]
++	inc hl
++	call UnNerfGlitchOwned
++	jr z, .find
++	ld a, c
++	and a
++	jr z, .found
++	dec c
++	jr .find
++.found
++	dec hl
++	dec hl
++	ld a, [hl]
++	ld [wCurPartySpecies], a
++	ld [wEnemyMonSpecies2], a
++	ld a, UNNERF_BAY_LEVEL
++	ld [wCurEnemyLevel], a
++	jp UnNerfWildHook.repel
++
++.scale
++	ld e, a
++	ld d, 0
++	ld b, c
++.scaleLoop
++	add hl, de
++	dec b
++	jr nz, .scaleLoop
++	ret
++
++UnNerfGlitchOwned:
++	push hl
++	push bc
++	ld [wPokedexNum], a
++	predef IndexToPokedex
++	ld a, [wPokedexNum]
++	dec a
++	ld c, a
++	ld b, FLAG_TEST
++	ld hl, wPokedexOwned
++	predef FlagActionPredef
++	ld a, c
++	pop bc
++	pop hl
++	and a
++	ret
++
++UnNerfGlitchReal:
++	ld c, a
++	ld hl, UnNerfGlitchTable
++.loop
++	ld a, [hli]
++	cp -1
++	jr z, .no
++	cp c
++	ld a, [hli]
++	ret z
++	jr .loop
++.no
++	scf
++	ret
++
++UnNerfGlitchMoves:
++	ld a, [wEnemyMonSpecies]
++	call UnNerfGlitchReal
++	ret c
++	ld b, a
++	ld a, [wCurPartySpecies]
++	push af
++	ld a, b
++	ld [wCurPartySpecies], a
++	ld hl, wMonHMoves
++	ld de, wEnemyMonMoves
++	ld b, NUM_MOVES
++.copy
++	ld a, [hli]
++	ld [de], a
++	inc de
++	dec b
++	jr nz, .copy
++	ld de, wEnemyMonMoves
++	predef WriteMonMoves
++	pop af
++	ld [wCurPartySpecies], a
++	and a
++	ret
++
++UnNerfGlitchCatchMoves:
++	ld a, [wCurPartySpecies]
++	call UnNerfGlitchReal
++	ret c
++	ld hl, wEnemyMonMoves
++	ld b, NUM_MOVES
++.copy
++	ld a, [hli]
++	ld [de], a
++	inc de
++	dec b
++	jr nz, .copy
++	and a
++	ret
++
++UnNerfGlitchWild::
++	ld a, [wCurOpponent]
++	and a
++	ret nz
++	ld a, [wCurEnemyLevel]
++	cp UNNERF_BAY_LEVEL
++	jr nz, .no
++	call UnNerfAreaLookupPos
++	ret nc
++	ld de, UNNERF_AREA_KIND
++	add hl, de
++	bit UNNERF_LIST_GLITCH_BIT, [hl]
++	jr z, .no
++	scf
++	ret
++.no
++	and a
++	ret
++
++UnNerfGlitchTable:
++	unnerf_glitch_mon $e9, NIDORINO
++	unnerf_glitch_mon $ec, PIDGEOTTO
++	unnerf_glitch_mon $f4, PIDGEOTTO
++	db -1
+diff -ruN a/engine/unnerf_route1.asm b/engine/unnerf_route1.asm
+--- a/engine/unnerf_route1.asm	2026-12-01 09:49:58.466476580 -0500
++++ b/engine/unnerf_route1.asm	2026-12-01 09:49:58.467476601 -0500
+@@ -1,6 +1,10 @@
+ UnNerfWildHook::
+ 	call UnNerfAreaLookupTile
+ 	jr nc, .repel
++	ld de, UNNERF_AREA_KIND
++	add hl, de
++	bit UNNERF_LIST_GLITCH_BIT, [hl]
++	jp nz, UnNerfGlitchPick
+ .pick
+ 	call Random
+ 	ld hl, 0
+@@ -80,6 +84,7 @@
+ 	ld a, [wEnemyMonSpecies]
+ 	ld de, wEnemyMonMoves
+ 	call UnNerfBayMoves
++	call c, UnNerfGlitchMoves
+ 	jp c, UnNerfBattleMovesBody
+ 	ld a, [wEnemyBattleStatus3]
+ 	bit TRANSFORMED, a
+@@ -151,6 +156,7 @@
+ 	push de
+ 	call UnNerfBayMoves
+ 	pop de
++	call c, UnNerfGlitchCatchMoves
+ 	ccf
+ 	ret
+ .no
+diff -ruN a/garbage.asm b/garbage.asm
+--- a/garbage.asm	2026-12-01 09:49:58.473476725 -0500
++++ b/garbage.asm	2026-12-01 09:49:58.475476766 -0500
+@@ -608,11 +608,11 @@
+ 
+ 	SECTION "Garbage 61", ROMX, BANK[61]
+ 	IF DEF(_REV0)
+-		INCBIN "garbage/rev_0/garbage_61.bin"
++		INCBIN "garbage/rev_0/garbage_61.bin", UNNERF_BANK3D_SIZE
+ 	ELIF DEF(_REV1)
+-		INCBIN "garbage/rev_1/garbage_61.bin"
++		INCBIN "garbage/rev_1/garbage_61.bin", UNNERF_BANK3D_SIZE
+ 	ELIF DEF(_REV2)
+-		INCBIN "garbage/rev_2/garbage_61.bin"
++		INCBIN "garbage/rev_2/garbage_61.bin", UNNERF_BANK3D_SIZE
+ 	ENDC
+ 
+ 
+diff -ruN a/layout.link b/layout.link
+--- a/layout.link	2026-12-01 09:49:58.510477488 -0500
++++ b/layout.link	2026-12-01 09:49:58.511477509 -0500
+@@ -276,6 +276,7 @@
+ 	"Battle Engine 8"
+ 	"Pics 7"
+ 	"Battle Engine 9"
++	"Un-Nerf Bank 3D"
+ 	; Rev.0 - Rev.2: "Garbage 61"
+ ROMX $3e
+ 	"Surfing Minigame"
+diff -ruN a/macros/unnerf.asm b/macros/unnerf.asm
+--- a/macros/unnerf.asm	2026-12-01 09:49:58.517477632 -0500
++++ b/macros/unnerf.asm	2026-12-01 09:49:58.518477653 -0500
+@@ -134,9 +134,23 @@
+ ENDM
+ 
+ MACRO unnerf_area
++	ASSERT ((\6) & ~UNNERF_KIND_MASK) == 0
+ 	db \1, \2, \3, \4, \5, \6, UNNERF_AREA_RATE_DEFAULT
+ ENDM
+ 
++MACRO unnerf_glitch_area
++	ASSERT (\1) == ROUTE_14
++	ASSERT (\2) >= ROUTE_14_WIDTH * 2 || (\4) >= ROUTE_14_HEIGHT * 2
++	ASSERT (\2) <= (\3) && (\4) <= (\5)
++	db \1, \2, \3, \4, \5, UNNERF_KIND_ANY | UNNERF_LIST_GLITCH, UNNERF_GLITCH_RATE
++ENDM
++
++MACRO unnerf_glitch_mon
++	ASSERT (\1) > NUM_POKEMON_INDEXES && (\1) < $ff
++	ASSERT (\2) >= 1 && (\2) <= NUM_POKEMON_INDEXES
++	db \1, \2
++ENDM
++
+ MACRO unnerf_stat_spread
+ 	DEF _ATK = ((\1) >> 12) & $f
+ 	DEF _DEF = ((\1) >> 8) & $f
+diff -ruN a/main.asm b/main.asm
+--- a/main.asm	2026-12-01 09:49:58.524477776 -0500
++++ b/main.asm	2026-12-01 09:49:58.525477797 -0500
+@@ -420,6 +420,14 @@
+ 	ASSERT UNNERF_BANK0F_ACTUAL == UNNERF_BANK0F_SIZE, "size {d:UNNERF_BANK0F_ACTUAL}"
+ 
+ 
++SECTION "Un-Nerf Bank 3D", ROMX
++
++INCLUDE "engine/battle/unnerf_init_battle.asm"
++	DEF UNNERF_BANK3D_ACTUAL = @ - UnNerfInitBattleSpecies
++	ASSERT UNNERF_BANK3D_ACTUAL == UNNERF_BANK3D_SIZE, "size {d:UNNERF_BANK3D_ACTUAL}"
++	ASSERT BANK(UnNerfInitBattleSpecies) == BANK(InitBattleCommon)
++
++
+ SECTION "Un-Nerf Add Mon Moves", ROMX
+ 
+ INCLUDE "engine/pokemon/unnerf_add_mon_moves.asm"

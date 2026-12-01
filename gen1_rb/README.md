@@ -110,3 +110,7 @@ Source: Bulbapedia, "List of PCNY event Pokemon distributions in Generation II".
   Pikachu is accepted only where the checker allows Pokemon Stadium moves.
 - Link trades with a clean game work; the clean game treats these Pokemon as ordinary data.
 - Not checked: real cartridges, link cable play, Pokemon Stadium.
+
+## Untested post-game draft (2026-12-01)
+
+`postgame-untested/` holds an **UNTESTED DRAFT**, written and built but never played. Un-Nerf build 11 for Red and Blue from the clean dump: Professor Oak battle, post-game areas with level 100 encounters, regenerating TMs and items, the Master Ball again, legendaries and both Snorlax again, Glitch City through Bill's capsules with a safe MissingNo. An automated emulator suite passed; no person has played it. Nothing above in this README changes. Read `postgame-untested/README.md` first and keep a backup of your save.

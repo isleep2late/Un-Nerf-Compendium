@@ -1,0 +1,394 @@
+diff -ruN a/constants/unnerf_constants.asm b/constants/unnerf_constants.asm
+--- a/constants/unnerf_constants.asm	2026-12-01 08:23:34.694916240 -0500
++++ b/constants/unnerf_constants.asm	2026-12-01 08:23:34.689916141 -0500
+@@ -1,12 +1,12 @@
+ DEF UNNERF_BANK07_SIZE EQU 20
+ DEF UNNERF_BANK06_SIZE EQU 30
+ DEF UNNERF_BANK18_SIZE EQU 92
+-DEF UNNERF_BANK16_SIZE EQU 13
++DEF UNNERF_BANK16_SIZE EQU 60
+ DEF UNNERF_UPNS_SIZE EQU 36
+ DEF UNNERF_ROOMS_OBJECT_OLD_SIZE EQU 165
+-DEF UNNERF_ROOMS_OBJECT_SIZE EQU 173
++DEF UNNERF_ROOMS_OBJECT_SIZE EQU 180
+ DEF UNNERF_BANK0F_SIZE EQU 19
+-DEF UNNERF_BANK3F_SIZE EQU 2082
++DEF UNNERF_BANK3F_SIZE EQU 2437
+ DEF UNNERF_BANK03_SIZE EQU 166
+ DEF UNNERF_BANK00_SIZE EQU 23
+ DEF UNNERF_OAK_LAB_TEXT_ID EQU $cf
+@@ -25,3 +25,8 @@
+ DEF UNNERF_KIND_WATER EQU 2
+ DEF UNNERF_KIND_MASK EQU 3
+ DEF UNNERF_WATER_TILE EQU $14
++DEF UNNERF_BANK12_SIZE EQU 13
++DEF UNNERF_TOGGLE_LANCE_BALL EQU NUM_TOGGLEABLE_OBJECTS
++DEF UNNERF_TOGGLE_CABIN_BALL EQU NUM_TOGGLEABLE_OBJECTS + 1
++ASSERT UNNERF_TOGGLE_CABIN_BALL < $100
++DEF UNNERF_ROOM_BALL_ROW EQU 5
+diff -ruN a/data/maps/headers/LancesRoom.asm b/data/maps/headers/LancesRoom.asm
+--- a/data/maps/headers/LancesRoom.asm	2026-12-01 08:23:47.999180691 -0500
++++ b/data/maps/headers/LancesRoom.asm	2026-12-01 08:23:34.717916697 -0500
+@@ -1,2 +1,8 @@
+-	map_header LancesRoom, LANCES_ROOM, DOJO, 0
+-	end_map_header
++LancesRoom_h::
++	db DOJO
++	db LANCES_ROOM_HEIGHT, LANCES_ROOM_WIDTH
++	dw LancesRoom_Blocks
++	dw UnNerfLancesRoom_TextPointers
++	dw LancesRoom_Script
++	db 0
++	dw UnNerfLancesRoom_Object
+diff -ruN a/data/maps/objects/LancesRoomUnNerf.asm b/data/maps/objects/LancesRoomUnNerf.asm
+--- a/data/maps/objects/LancesRoomUnNerf.asm	1969-12-31 19:00:00.000000000 -0500
++++ b/data/maps/objects/LancesRoomUnNerf.asm	2026-12-01 08:23:34.732916995 -0500
+@@ -0,0 +1,19 @@
++UnNerfLancesRoom_TextPointers:
++	dw LancesRoomLanceText
++	dw PickUpItemText
++
++UnNerfLancesRoom_Object:
++	db $3
++
++	def_warp_events
++	warp_event 24, 16, AGATHAS_ROOM, 3
++	warp_event  5,  0, CHAMPIONS_ROOM, 1
++	warp_event  6,  0, CHAMPIONS_ROOM, 1
++
++	def_bg_events
++
++	def_object_events
++	object_event  6,  1, SPRITE_LANCE, STAY, DOWN, TEXT_LANCESROOM_LANCE, OPP_LANCE, 1
++	object_event 19,  1, SPRITE_POKE_BALL, STAY, NONE, TEXT_LANCESROOM_LANCE + 1, RARE_CANDY
++
++	def_warps_to LANCES_ROOM
+diff -ruN a/data/maps/objects/SSAnneB1FRooms.asm b/data/maps/objects/SSAnneB1FRooms.asm
+--- a/data/maps/objects/SSAnneB1FRooms.asm	2026-12-01 08:23:34.742917194 -0500
++++ b/data/maps/objects/SSAnneB1FRooms.asm	2026-12-01 08:23:34.737917095 -0500
+@@ -10,6 +10,7 @@
+ 	const_export SSANNEB1FROOMS_ETHER
+ 	const_export SSANNEB1FROOMS_TM_REST
+ 	const_export SSANNEB1FROOMS_MAX_POTION
++	const_export SSANNEB1FROOMS_PP_UP
+ 
+ SSAnneB1FRooms_Object:
+ 	db $c ; border block
+@@ -40,6 +41,7 @@
+ 	object_event 20,  2, SPRITE_POKE_BALL, STAY, NONE, TEXT_SSANNEB1FROOMS_ETHER, ETHER
+ 	object_event 10,  2, SPRITE_POKE_BALL, STAY, NONE, TEXT_SSANNEB1FROOMS_TM_REST, TM_REST
+ 	object_event 12, 11, SPRITE_POKE_BALL, STAY, NONE, TEXT_SSANNEB1FROOMS_MAX_POTION, MAX_POTION
++	object_event 22, 11, SPRITE_POKE_BALL, STAY, NONE, TEXT_SSANNEB1FROOMS_ETHER, PP_UP
+ 
+ 	def_warps_to SS_ANNE_B1F_ROOMS
+ 	warp_to 22, 15, SS_ANNE_B1F_ROOMS_WIDTH
+diff -ruN a/engine/unnerf_bank3f.asm b/engine/unnerf_bank3f.asm
+--- a/engine/unnerf_bank3f.asm	2026-12-01 08:23:34.880919938 -0500
++++ b/engine/unnerf_bank3f.asm	2026-12-01 08:23:34.875919838 -0500
+@@ -246,4 +246,5 @@
+ 
+ INCLUDE "engine/unnerf_route1.asm"
+ INCLUDE "engine/unnerf_areas.asm"
++INCLUDE "engine/unnerf_items.asm"
+ UnNerfBank3FEnd:
+diff -ruN a/engine/unnerf_items.asm b/engine/unnerf_items.asm
+--- a/engine/unnerf_items.asm	1969-12-31 19:00:00.000000000 -0500
++++ b/engine/unnerf_items.asm	2026-12-01 08:23:34.884920017 -0500
+@@ -0,0 +1,171 @@
++UnNerfMapEntry::
++	callfar MarkTownVisitedAndLoadToggleableObjects
++	ld a, [wCurMap]
++	ld c, a
++	ld hl, UnNerfRoomBalls
++.room
++	ld a, [hli]
++	cp -1
++	jr z, .gate
++	cp c
++	jr z, .append
++	ld de, UNNERF_ROOM_BALL_ROW - 1
++	add hl, de
++	jr .room
++.append
++	ld de, wToggleableObjectList
++.listEnd
++	ld a, [de]
++	cp -1
++	jr z, .write
++	inc de
++	inc de
++	jr .listEnd
++.write
++	ld a, [hli]
++	ld [de], a
++	inc de
++	ld a, [hli]
++	ld [de], a
++	inc de
++	ld a, -1
++	ld [de], a
++	ld a, [hli]
++	ld e, a
++	ld d, 0
++	ld a, [wNumHoFTeams]
++	and a
++	jr nz, .shown
++	push hl
++	ld hl, wToggleableObjectFlags
++	add hl, de
++	pop de
++	ld a, [de]
++	or [hl]
++	ld [hl], a
++	ld h, d
++	ld l, e
++.shown
++	inc hl
++	jr .room
++.gate
++	ld a, [wNumHoFTeams]
++	and a
++	ret z
++	ld a, [wStatusFlags4]
++	bit BIT_BATTLE_OVER_OR_BLACKOUT, a
++	ret nz
++	ld hl, UnNerfRegenToggles
++	ld de, wToggleableObjectFlags
++	call .apply
++	ld hl, UnNerfRegenEvents
++	ld de, wEventFlags
++	call .apply
++	ld a, c
++	cp ROUTE_22
++	ret nz
++	ld hl, wToggleableObjectFlags + TOGGLE_ROUTE_22_RIVAL_2 / 8
++	set TOGGLE_ROUTE_22_RIVAL_2 % 8, [hl]
++	ret
++.apply
++	ld a, [hli]
++	cp -1
++	ret z
++	cp c
++	jr nz, .skip
++	push de
++	ld a, [hli]
++	add e
++	ld e, a
++	adc d
++	sub e
++	ld d, a
++	ld a, [de]
++	and [hl]
++	ld [de], a
++	pop de
++	inc hl
++	jr .apply
++.skip
++	inc hl
++	inc hl
++	jr .apply
++
++UnNerfRoomBalls:
++	unnerf_room_ball LANCES_ROOM, LANCESROOM_LANCE + 1, UNNERF_TOGGLE_LANCE_BALL
++	unnerf_room_ball SS_ANNE_B1F_ROOMS, SSANNEB1FROOMS_PP_UP, UNNERF_TOGGLE_CABIN_BALL
++	db -1
++
++UnNerfRegenToggles:
++	unnerf_regen_ball ROUTE_4, TOGGLE_ROUTE_4_ITEM, TM_WHIRLWIND
++	unnerf_regen_ball ROUTE_9, TOGGLE_ROUTE_9_ITEM, TM_TELEPORT
++	unnerf_regen_ball ROUTE_12, TOGGLE_ROUTE_12_ITEM_1, TM_PAY_DAY
++	unnerf_regen_ball ROUTE_15, TOGGLE_ROUTE_15_ITEM, TM_RAGE
++	unnerf_regen_ball ROUTE_24, TOGGLE_ROUTE_24_ITEM, TM_THUNDER_WAVE
++	unnerf_regen_ball ROUTE_25, TOGGLE_ROUTE_25_ITEM, TM_SEISMIC_TOSS
++	unnerf_regen_ball POWER_PLANT, TOGGLE_POWER_PLANT_ITEM_4, TM_THUNDER
++	unnerf_regen_ball MT_MOON_1F, TOGGLE_MT_MOON_1F_ITEM_6, TM_WATER_GUN
++	unnerf_regen_ball SS_ANNE_1F_ROOMS, TOGGLE_SS_ANNE_1F_ROOMS_ITEM, TM_BODY_SLAM
++	unnerf_regen_ball SS_ANNE_B1F_ROOMS, TOGGLE_SS_ANNE_B1F_ROOMS_ITEM_2, TM_REST
++	unnerf_regen_ball VICTORY_ROAD_3F, TOGGLE_VICTORY_ROAD_3F_ITEM_2, TM_EXPLOSION
++	unnerf_regen_ball ROCKET_HIDEOUT_B3F, TOGGLE_ROCKET_HIDEOUT_B3F_ITEM_1, TM_DOUBLE_EDGE
++	unnerf_regen_ball SILPH_CO_7F, TOGGLE_SILPH_CO_7F_ITEM_2, TM_SWORDS_DANCE
++	unnerf_regen_ball SILPH_CO_10F, TOGGLE_SILPH_CO_10F_ITEM_1, TM_EARTHQUAKE
++	unnerf_regen_ball POKEMON_MANSION_B1F, TOGGLE_POKEMON_MANSION_B1F_ITEM_3, TM_BLIZZARD
++	unnerf_regen_ball POKEMON_MANSION_B1F, TOGGLE_POKEMON_MANSION_B1F_ITEM_4, TM_SOLARBEAM
++	unnerf_regen_ball SAFARI_ZONE_NORTH, TOGGLE_SAFARI_ZONE_NORTH_ITEM_2, TM_SKULL_BASH
++	unnerf_regen_ball VICTORY_ROAD_1F, TOGGLE_VICTORY_ROAD_1F_ITEM_1, TM_SKY_ATTACK
++	unnerf_regen_ball CERULEAN_CAVE_1F, TOGGLE_CERULEAN_CAVE_1F_ITEM_1, RARE_CANDY
++	unnerf_regen_ball POKEMON_TOWER_6F, TOGGLE_POKEMON_TOWER_6F_ITEM_1, RARE_CANDY
++	unnerf_regen_ball WARDENS_HOUSE, TOGGLE_WARDENS_HOUSE_ITEM, RARE_CANDY
++	unnerf_regen_ball POWER_PLANT, TOGGLE_POWER_PLANT_ITEM_3, RARE_CANDY
++	unnerf_regen_ball MT_MOON_1F, TOGGLE_MT_MOON_1F_ITEM_3, RARE_CANDY
++	unnerf_regen_ball SS_ANNE_2F_ROOMS, TOGGLE_SS_ANNE_2F_ROOMS_ITEM_2, RARE_CANDY
++	unnerf_regen_ball ROCKET_HIDEOUT_B3F, TOGGLE_ROCKET_HIDEOUT_B3F_ITEM_2, RARE_CANDY
++	unnerf_regen_ball SILPH_CO_10F, TOGGLE_SILPH_CO_10F_ITEM_2, RARE_CANDY
++	unnerf_regen_ball POKEMON_MANSION_B1F, TOGGLE_POKEMON_MANSION_B1F_ITEM_1, RARE_CANDY
++	unnerf_regen_ball CERULEAN_CAVE_2F, TOGGLE_CERULEAN_CAVE_2F_ITEM_1, RARE_CANDY
++	unnerf_regen_ball VICTORY_ROAD_1F, TOGGLE_VICTORY_ROAD_1F_ITEM_2, RARE_CANDY
++	unnerf_regen_ball ROUTE_2, TOGGLE_ROUTE_2_ITEM_2, HP_UP
++	unnerf_regen_ball POKEMON_TOWER_4F, TOGGLE_POKEMON_TOWER_4F_ITEM_3, HP_UP
++	unnerf_regen_ball POWER_PLANT, TOGGLE_POWER_PLANT_ITEM_2, HP_UP
++	unnerf_regen_ball MT_MOON_B2F, TOGGLE_MT_MOON_B2F_ITEM_1, HP_UP
++	unnerf_regen_ball ROCKET_HIDEOUT_B4F, TOGGLE_ROCKET_HIDEOUT_B4F_ITEM_1, HP_UP
++	unnerf_regen_ball SILPH_CO_6F, TOGGLE_SILPH_CO_6F_ITEM_1, HP_UP
++	unnerf_regen_ball SILPH_CO_5F, TOGGLE_SILPH_CO_5F_ITEM_2, PROTEIN
++	unnerf_regen_ball SAFARI_ZONE_NORTH, TOGGLE_SAFARI_ZONE_NORTH_ITEM_1, PROTEIN
++	unnerf_regen_ball ROUTE_12, TOGGLE_ROUTE_12_ITEM_2, IRON
++	unnerf_regen_ball ROCKET_HIDEOUT_B4F, TOGGLE_ROCKET_HIDEOUT_B4F_ITEM_3, IRON
++	unnerf_regen_ball POKEMON_MANSION_3F, TOGGLE_POKEMON_MANSION_3F_ITEM_2, IRON
++	unnerf_regen_ball POKEMON_MANSION_1F, TOGGLE_POKEMON_MANSION_1F_ITEM_2, CARBOS
++	unnerf_regen_ball POWER_PLANT, TOGGLE_POWER_PLANT_ITEM_1, CARBOS
++	unnerf_regen_ball SILPH_CO_10F, TOGGLE_SILPH_CO_10F_ITEM_3, CARBOS
++	unnerf_regen_ball SAFARI_ZONE_EAST, TOGGLE_SAFARI_ZONE_EAST_ITEM_3, CARBOS
++	unnerf_regen_ball SILPH_CO_7F, TOGGLE_SILPH_CO_7F_ITEM_1, CALCIUM
++	unnerf_regen_ball POKEMON_MANSION_2F, TOGGLE_POKEMON_MANSION_2F_ITEM, CALCIUM
++	unnerf_regen_toggle VIRIDIAN_GYM, TOGGLE_VIRIDIAN_GYM_GIOVANNI
++	unnerf_regen_toggle CERULEAN_CITY, TOGGLE_CERULEAN_ROCKET
++	unnerf_regen_toggle INDIGO_PLATEAU_LOBBY, UNNERF_TOGGLE_LANCE_BALL
++	unnerf_regen_toggle SS_ANNE_B1F_ROOMS, UNNERF_TOGGLE_CABIN_BALL
++	db -1
++
++UnNerfRegenEvents:
++	unnerf_regen_event PEWTER_GYM, EVENT_GOT_TM34
++	unnerf_regen_event CERULEAN_GYM, EVENT_GOT_TM11
++	unnerf_regen_event VERMILION_GYM, EVENT_GOT_TM24
++	unnerf_regen_event CELADON_GYM, EVENT_GOT_TM21
++	unnerf_regen_event FUCHSIA_GYM, EVENT_GOT_TM06
++	unnerf_regen_event SAFFRON_GYM, EVENT_GOT_TM46
++	unnerf_regen_event CINNABAR_GYM, EVENT_GOT_TM38
++	unnerf_regen_event VIRIDIAN_GYM, EVENT_GOT_TM27
++	unnerf_regen_event VIRIDIAN_CITY, EVENT_GOT_TM42
++	unnerf_regen_event CELADON_CITY, EVENT_GOT_TM41
++	unnerf_regen_event CELADON_MART_3F, EVENT_GOT_TM18
++	unnerf_regen_event CELADON_MART_ROOF, EVENT_GOT_TM13, EVENT_GOT_TM48, EVENT_GOT_TM49
++	unnerf_regen_event COPYCATS_HOUSE_2F, EVENT_GOT_TM31
++	unnerf_regen_event MR_PSYCHICS_HOUSE, EVENT_GOT_TM29
++	unnerf_regen_event ROUTE_12_GATE_2F, EVENT_GOT_TM39
++	unnerf_regen_event CINNABAR_LAB_METRONOME_ROOM, EVENT_GOT_TM35
++	unnerf_regen_event SILPH_CO_2F, EVENT_GOT_TM36
++	unnerf_regen_event ROUTE_22, EVENT_ROUTE22_RIVAL_WANTS_BATTLE, EVENT_2ND_ROUTE22_RIVAL_BATTLE
++	db -1
+diff -ruN a/garbage.asm b/garbage.asm
+--- a/garbage.asm	2026-12-01 08:23:34.903920395 -0500
++++ b/garbage.asm	2026-12-01 08:23:34.898920295 -0500
+@@ -200,13 +200,13 @@
+ 
+ SECTION "Garbage 18", ROMX
+ IF DEF(_REV0)
+-	INCBIN "garbage/rev_0/garbage_18.bin"
++	INCBIN "garbage/rev_0/garbage_18.bin", UNNERF_BANK12_SIZE
+ ELIF DEF(_REV1)
+-	INCBIN "garbage/rev_1/garbage_18.bin"
++	INCBIN "garbage/rev_1/garbage_18.bin", UNNERF_BANK12_SIZE
+ ELIF DEF(_REV2)
+-	INCBIN "garbage/rev_2/garbage_18.bin"
++	INCBIN "garbage/rev_2/garbage_18.bin", UNNERF_BANK12_SIZE
+ ELIF DEF(_REV3)
+-	INCBIN "garbage/rev_3/garbage_18.bin"
++	INCBIN "garbage/rev_3/garbage_18.bin", UNNERF_BANK12_SIZE
+ ENDC
+ 
+ 
+diff -ruN a/home/overworld.asm b/home/overworld.asm
+--- a/home/overworld.asm	2026-12-01 08:23:34.920920733 -0500
++++ b/home/overworld.asm	2026-12-01 08:23:34.916920653 -0500
+@@ -1789,7 +1789,7 @@
+ 
+ ; function to load data from the map header
+ LoadMapHeader::
+-	farcall MarkTownVisitedAndLoadToggleableObjects
++	farcall UnNerfMapEntry
+ 	jr asm_0dbd
+ 
+ Func_0db5:: ; unreferenced
+diff -ruN a/layout.link b/layout.link
+--- a/layout.link	2026-12-01 08:23:34.947921270 -0500
++++ b/layout.link	2026-12-01 08:23:34.943921190 -0500
+@@ -118,6 +118,7 @@
+ ROMX $12
+ 	"Maps 7"
+ 	"Maps 8"
++	"Un-Nerf Bank 12"
+ 	"Garbage 18"
+ ROMX $13
+ 	"Trainer Pics"
+diff -ruN a/macros/unnerf.asm b/macros/unnerf.asm
+--- a/macros/unnerf.asm	2026-12-01 08:23:34.957921468 -0500
++++ b/macros/unnerf.asm	2026-12-01 08:23:34.952921369 -0500
+@@ -150,3 +150,34 @@
+ 	db _SPC, UNNERF_STAT_EXP_BONUS + 5
+ 	PURGE _ATK, _DEF, _SPD, _SPC, _HP
+ ENDM
++
++MACRO unnerf_regen_ball
++	ASSERT (\2) < NUM_TOGGLEABLE_OBJECTS
++	ASSERT (\3) == RARE_CANDY || ((\3) >= HP_UP && (\3) <= CALCIUM) || (\3) >= TM_MEGA_PUNCH
++	unnerf_regen_toggle \1, \2
++ENDM
++
++MACRO unnerf_regen_toggle
++	ASSERT (\2) < $100
++	db \1, (\2) / 8, ~(1 << ((\2) % 8)) & $ff
++ENDM
++
++MACRO unnerf_regen_event
++	DEF _MAP = \1
++	DEF _BYTE = (\2) / 8
++	DEF _MASK = $ff
++	SHIFT
++	REPT _NARG
++		ASSERT (\1) / 8 == _BYTE
++		DEF _MASK &= ~(1 << ((\1) % 8))
++		SHIFT
++	ENDR
++	ASSERT _BYTE < $100
++	db _MAP, _BYTE, _MASK
++	PURGE _MAP, _BYTE, _MASK
++ENDM
++
++MACRO unnerf_room_ball
++	ASSERT (\3) < $100
++	db \1, \2, \3, (\3) / 8, 1 << ((\3) % 8)
++ENDM
+diff -ruN a/maps.asm b/maps.asm
+--- a/maps.asm	2026-12-01 08:23:34.976921846 -0500
++++ b/maps.asm	2026-12-01 08:23:34.971921747 -0500
+@@ -1301,6 +1301,16 @@
+ SECTION "Un-Nerf Bank 16", ROMX
+ 
+ INCLUDE "scripts/LancesRoomUnNerf.asm"
++INCLUDE "data/maps/objects/LancesRoomUnNerf.asm"
+ 	DEF UNNERF_BANK16_ACTUAL = @ - UnNerfWalkToLance
+ 	ASSERT UNNERF_BANK16_ACTUAL == UNNERF_BANK16_SIZE, "size {d:UNNERF_BANK16_ACTUAL}"
+ 	ASSERT BANK(UnNerfWalkToLance) == BANK(LancesRoom_Script)
++	ASSERT BANK(UnNerfLancesRoom_Object) == BANK(LancesRoom_h)
++
++
++SECTION "Un-Nerf Bank 12", ROMX
++
++INCLUDE "scripts/CeladonMartRoofUnNerf.asm"
++	DEF UNNERF_BANK12_ACTUAL = @ - UnNerfRoofRefund
++	ASSERT UNNERF_BANK12_ACTUAL == UNNERF_BANK12_SIZE, "size {d:UNNERF_BANK12_ACTUAL}"
++	ASSERT BANK(UnNerfRoofRefund) == BANK(CeladonMartRoof_Script)
+diff -ruN a/scripts/CeladonMartRoof.asm b/scripts/CeladonMartRoof.asm
+--- a/scripts/CeladonMartRoof.asm	2026-12-01 08:23:47.981180333 -0500
++++ b/scripts/CeladonMartRoof.asm	2026-12-01 08:23:34.980921925 -0500
+@@ -127,7 +127,7 @@
+ 	ret
+ .bagFull
+ 	ld hl, CeladonMartRoofLittleGirlNoRoomText
+-	call PrintText
++	call UnNerfRoofRefund
+ 	ret
+ .alreadyGaveDrink
+ 	ld hl, CeladonMartRoofLittleGirlImNotThirstyText
+diff -ruN a/scripts/CeladonMartRoofUnNerf.asm b/scripts/CeladonMartRoofUnNerf.asm
+--- a/scripts/CeladonMartRoofUnNerf.asm	1969-12-31 19:00:00.000000000 -0500
++++ b/scripts/CeladonMartRoofUnNerf.asm	2026-12-01 08:23:34.985922025 -0500
+@@ -0,0 +1,8 @@
++UnNerfRoofRefund:
++	push hl
++	ldh a, [hItemToRemoveID]
++	ld b, a
++	ld c, 1
++	call GiveItem
++	pop hl
++	jp PrintText

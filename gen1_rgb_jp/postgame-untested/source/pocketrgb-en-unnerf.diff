@@ -1,0 +1,2386 @@
+diff --git a/constants/event_constants.asm b/constants/event_constants.asm
+--- a/constants/event_constants.asm
++++ b/constants/event_constants.asm
+@@ -561,7 +561,10 @@
+ 	const EVENT_WALKED_PAST_GUARD_AFTER_SS_ANNE_LEFT
+ 	const EVENT_STARTED_WALKING_OUT_OF_DOCK
+ 	const EVENT_WALKED_OUT_OF_DOCK
+-	const_skip 11
++	const EVENT_UNNERF_TRUCK_MEW_PENDING
++	const EVENT_UNNERF_CAUGHT_TRUCK_MEW
++	const EVENT_UNNERF_TRUCK_MEW_PARITY
++	const_skip 8
+ 	const EVENT_BEAT_SS_ANNE_8_TRAINER_0
+ 	const EVENT_BEAT_SS_ANNE_8_TRAINER_1
+ 	const EVENT_BEAT_SS_ANNE_8_TRAINER_2
+diff --git a/data/events/hidden_item_coords.asm b/data/events/hidden_item_coords.asm
+--- a/data/events/hidden_item_coords.asm
++++ b/data/events/hidden_item_coords.asm
+@@ -38,7 +38,7 @@
+ 	hidden_item ROUTE_23,                       8,  90
+ 	hidden_item VICTORY_ROAD_2F,                5,   2
+ 	hidden_item VICTORY_ROAD_2F,               26,   7
+-	hidden_item UNUSED_MAP_6F,                 14,  11
++	hidden_item LANCES_ROOM,                   22,   1
+ 	hidden_item VIRIDIAN_CITY,                 14,   4
+ 	hidden_item ROUTE_11,                      48,   5
+ 	hidden_item ROUTE_12,                       2,  63
+diff --git a/data/events/hidden_objects.asm b/data/events/hidden_objects.asm
+--- a/data/events/hidden_objects.asm
++++ b/data/events/hidden_objects.asm
+@@ -57,7 +57,7 @@
+ 	db POKEMON_MANSION_3F
+ 	db ROUTE_23
+ 	db VICTORY_ROAD_2F
+-	db UNUSED_MAP_6F
++	db LANCES_ROOM
+ 	db BILLS_HOUSE
+ 	db VIRIDIAN_CITY
+ 	db SAFARI_ZONE_WEST_REST_HOUSE
+@@ -147,7 +147,7 @@
+ 	dw Route23HiddenObjects
+ 	dw VictoryRoad2HiddenObjects
+ 	dw Unused6FHiddenObjects
+-	dw BillsHouseHiddenObjects
++	dw UnNerfBillsHouseHiddenObjects
+ 	dw ViridianCityHiddenObjects
+ 	dw SafariZoneRestHouse2HiddenObjects
+ 	dw SafariZoneRestHouse3HiddenObjects
+@@ -549,7 +549,7 @@
+ 	db -1 ; end
+ 
+ Unused6FHiddenObjects:
+-	hidden_object 14, 11, MAX_ELIXER, HiddenItems
++	hidden_object 22,  1, MAX_ELIXER, HiddenItems
+ 	db -1 ; end
+ 
+ BillsHouseHiddenObjects:
+diff --git a/data/events/unnerf_bills_hidden_objects.asm b/data/events/unnerf_bills_hidden_objects.asm
+--- /dev/null
++++ b/data/events/unnerf_bills_hidden_objects.asm
+@@ -0,0 +1,5 @@
++UnNerfBillsHouseHiddenObjects:
++	hidden_object  1,  4, SPRITE_FACING_UP, BillsHousePC
++	hidden_object  1,  2, SPRITE_FACING_UP, UnNerfBillsCapsule
++	hidden_object  6,  2, SPRITE_FACING_UP, UnNerfBillsCapsule
++	db -1
+diff --git a/data/maps/objects/SSAnneB1F.asm b/data/maps/objects/SSAnneB1F.asm
+--- a/data/maps/objects/SSAnneB1F.asm
++++ b/data/maps/objects/SSAnneB1F.asm
+@@ -1,4 +1,4 @@
+-SSAnneB1F_Object:
++SSAnneB1FOld_Object:
+ 	db $c ; border block
+ 
+ 	def_warps
+diff --git a/data/maps/objects/SSAnneB1FRooms.asm b/data/maps/objects/SSAnneB1FRooms.asm
+--- a/data/maps/objects/SSAnneB1FRooms.asm
++++ b/data/maps/objects/SSAnneB1FRooms.asm
+@@ -1,4 +1,4 @@
+-SSAnneB1FRooms_Object:
++SSAnneB1FRoomsOld_Object:
+ 	db $c ; border block
+ 
+ 	def_warps
+diff --git a/data/maps/objects/SSAnneUnNerf.asm b/data/maps/objects/SSAnneUnNerf.asm
+--- /dev/null
++++ b/data/maps/objects/SSAnneUnNerf.asm
+@@ -0,0 +1,50 @@
++SSAnneB1F_Object:
++	db $c
++
++	def_warps
++	warp 23,  3, 8, SS_ANNE_B1F_ROOMS
++	warp 19,  3, 6, SS_ANNE_B1F_ROOMS
++	warp 15,  3, 4, SS_ANNE_B1F_ROOMS
++	warp 11,  3, 2, SS_ANNE_B1F_ROOMS
++	warp  7,  3, 0, SS_ANNE_B1F_ROOMS
++	warp 27,  5, 9, SS_ANNE_1F
++	warp 27,  3, 10, SS_ANNE_B1F_ROOMS
++
++	def_signs
++
++	def_objects
++
++	def_warps_to SS_ANNE_B1F
++SSAnneB1FRooms_Object:
++	db $c
++
++	def_warps
++	warp  2,  5, 4, SS_ANNE_B1F
++	warp  3,  5, 4, SS_ANNE_B1F
++	warp 12,  5, 3, SS_ANNE_B1F
++	warp 13,  5, 3, SS_ANNE_B1F
++	warp 22,  5, 2, SS_ANNE_B1F
++	warp 23,  5, 2, SS_ANNE_B1F
++	warp  2, 15, 1, SS_ANNE_B1F
++	warp  3, 15, 1, SS_ANNE_B1F
++	warp 12, 15, 0, SS_ANNE_B1F
++	warp 13, 15, 0, SS_ANNE_B1F
++	warp 22, 15, 6, SS_ANNE_B1F
++	warp 23, 15, 6, SS_ANNE_B1F
++
++	def_signs
++
++	def_objects
++	object SPRITE_SAILOR, 0, 13, STAY, DOWN, 1, OPP_SAILOR, 3
++	object SPRITE_SAILOR, 2, 11, STAY, DOWN, 2, OPP_SAILOR, 4
++	object SPRITE_SAILOR, 12, 3, STAY, LEFT, 3, OPP_SAILOR, 5
++	object SPRITE_SAILOR, 22, 2, STAY, DOWN, 4, OPP_SAILOR, 6
++	object SPRITE_SAILOR, 0, 2, STAY, RIGHT, 5, OPP_SAILOR, 7
++	object SPRITE_FISHER, 0, 4, STAY, RIGHT, 6, OPP_FISHER, 2
++	object SPRITE_SUPER_NERD, 10, 13, STAY, RIGHT, 7
++	object SPRITE_MONSTER, 11, 12, STAY, NONE, 8
++	object SPRITE_POKE_BALL, 20, 2, STAY, NONE, 9, ETHER
++	object SPRITE_POKE_BALL, 10, 2, STAY, NONE, 10, TM_REST
++	object SPRITE_POKE_BALL, 12, 11, STAY, NONE, 11, MAX_POTION
++
++	def_warps_to SS_ANNE_B1F_ROOMS
+diff --git a/data/maps/objects/VermilionDock.asm b/data/maps/objects/VermilionDock.asm
+--- a/data/maps/objects/VermilionDock.asm
++++ b/data/maps/objects/VermilionDock.asm
+@@ -1,4 +1,4 @@
+-VermilionDock_Object:
++VermilionDockOld_Object:
+ 	db $f ; border block
+ 
+ 	def_warps
+diff --git a/data/pokemon/base_stats/pikachu.asm b/data/pokemon/base_stats/pikachu.asm
+--- a/data/pokemon/base_stats/pikachu.asm
++++ b/data/pokemon/base_stats/pikachu.asm
+@@ -18,7 +18,7 @@
+ 	     DOUBLE_EDGE,  PAY_DAY,      SUBMISSION,   SEISMIC_TOSS, RAGE,         \
+ 	     THUNDERBOLT,  THUNDER,      MIMIC,        DOUBLE_TEAM,  REFLECT,      \
+ 	     BIDE,         SWIFT,        SKULL_BASH,   REST,         THUNDER_WAVE, \
+-	     SUBSTITUTE,   FLASH
++	     SUBSTITUTE,   FLASH,        FLY,          SURF
+ 	; end
+ 
+ 	db 0 ; padding
+diff --git a/data/pokemon/base_stats/raichu.asm b/data/pokemon/base_stats/raichu.asm
+--- a/data/pokemon/base_stats/raichu.asm
++++ b/data/pokemon/base_stats/raichu.asm
+@@ -18,7 +18,7 @@
+ 	     DOUBLE_EDGE,  HYPER_BEAM,   PAY_DAY,      SUBMISSION,   SEISMIC_TOSS, \
+ 	     RAGE,         THUNDERBOLT,  THUNDER,      MIMIC,        DOUBLE_TEAM,  \
+ 	     REFLECT,      BIDE,         SWIFT,        SKULL_BASH,   REST,         \
+-	     THUNDER_WAVE, SUBSTITUTE,   FLASH
++	     THUNDER_WAVE, SUBSTITUTE,   FLASH,        FLY,          SURF
+ 	; end
+ 
+ 	db 0 ; padding
+diff --git a/data/trainers/name_pointers.asm b/data/trainers/name_pointers.asm
+--- a/data/trainers/name_pointers.asm
++++ b/data/trainers/name_pointers.asm
+@@ -63,7 +63,7 @@
+ .RockerName:        db "ROCKER@"
+ .JugglerName:       db "JUGGLER@"
+ .BlackbeltName:     db "BLACKBELT@"
+-.ProfOakName:       db "PROF.OAK@"
++.ProfOakName:       db "OHKIDO@@@"
+ .ChiefName:         db "CHIEF@"
+ .ScientistName:     db "SCIENTIST@"
+ .RocketName:        db "ROCKET@"
+diff --git a/engine/battle/core.asm b/engine/battle/core.asm
+--- a/engine/battle/core.asm
++++ b/engine/battle/core.asm
+@@ -6261,7 +6261,9 @@
+ 	dec de
+ 	xor a
+ 	ld [wLearningMovesFromDayCare], a
+-	predef WriteMonMoves ; get moves based on current level
++	call UnNerfBattleMoves
++	nop
++	nop
+ .loadMovePPs
+ 	ld hl, wEnemyMonMoves
+ 	ld de, wEnemyMonPP - 1
+@@ -6824,7 +6826,7 @@
+ 	push af
+ 	res 1, [hl]
+ 	callfar InitBattleVariables
+-	ld a, [wEnemyMonSpecies2]
++	call UnNerfInitBattleSpecies
+ 	sub OPP_ID_OFFSET
+ 	jp c, InitWildBattle
+ 	ld [wTrainerClass], a
+diff --git a/engine/battle/unnerf_battle_moves.asm b/engine/battle/unnerf_battle_moves.asm
+--- /dev/null
++++ b/engine/battle/unnerf_battle_moves.asm
+@@ -0,0 +1,21 @@
++UnNerfBattleMoves:
++	predef WriteMonMoves
++	ld a, [wIsInBattle]
++	cp 2
++	ret nc
++	cp 1
++	jr nz, .newYork
++	callfar UnNerfSideGrassBattle
++	ret c
++.newYork
++	ld de, wEnemyMonMoves
++	ld a, [wEnemyMonDVs + 1]
++	ld c, a
++	unnerf_special_move
++
++UnNerfInitBattleSpecies:
++	callfar UnNerfGlitchWild
++	ld a, [wEnemyMonSpecies2]
++	ret nc
++	xor a
++	ret
+diff --git a/engine/battle/wild_encounters.asm b/engine/battle/wild_encounters.asm
+--- a/engine/battle/wild_encounters.asm
++++ b/engine/battle/wild_encounters.asm
+@@ -25,16 +25,19 @@
+ .next
+ ; determine if wild pokemon can appear in the half-block we're standing in
+ ; is the bottom right tile (9,9) of the half-block we're standing in a grass/water tile?
+-	hlcoord 8, 9
+-	ld c, [hl]
+-	ld a, [wGrassTile]
+-	cp c
+-	ld a, [wGrassRate]
+-	jr z, .CanEncounter
+-	ld a, $14 ; in all tilesets with a water tile, this is its id
+-	cp c
+-	ld a, [wWaterRate]
+-	jr z, .CanEncounter
++	callfar UnNerfEncounterRate
++	ld a, l
++	jr c, .CanEncounter
++	jr .indoorCheck
++	nop
++	nop
++	nop
++	nop
++	nop
++	nop
++	nop
++	nop
++.indoorCheck
+ ; even if not in grass/water, standing anywhere we can encounter pokemon
+ ; so long as the map is "indoor" and has wild pokemon defined.
+ ; ...as long as it's not Viridian Forest or Safari Zone.
+@@ -78,14 +81,8 @@
+ 	ld a, [hl]
+ 	ld [wcf91], a
+ 	ld [wEnemyMonSpecies2], a
+-	ld a, [wRepelRemainingSteps]
+-	and a
+-	jr z, .willEncounter
+-	ld a, [wPartyMon1Level]
+-	ld b, a
+-	ld a, [wCurEnemyLVL]
+-	cp b
+-	jr c, .CantEncounter2 ; repel prevents encounters if the leading party mon's level is higher than the wild mon
++	callfar UnNerfWildHook
++	jr c, .CantEncounter2
+ 	jr .willEncounter
+ .lastRepelStep
+ 	ld [wRepelRemainingSteps], a
+diff --git a/engine/flag_action.asm b/engine/flag_action.asm
+--- a/engine/flag_action.asm
++++ b/engine/flag_action.asm
+@@ -9,9 +9,8 @@
+ ;  2: read
+ ; Return the result in c.
+ 
+-	push hl
+-	push de
+-	push bc
++	jp UnNerfFlagGuard
++.unNerfAfterPush
+ 
+ 	; bit
+ 	ld a, c
+diff --git a/engine/items/item_effects.asm b/engine/items/item_effects.asm
+--- a/engine/items/item_effects.asm
++++ b/engine/items/item_effects.asm
+@@ -2780,13 +2780,7 @@
+ 	ldh a, [hExperience + 2]
+ 	ld [de], a
+ 	inc de
+-	xor a
+-	ld b, NUM_STATS * 2
+-.asm_e89f
+-	ld [de], a
+-	inc de
+-	dec b
+-	jr nz, .asm_e89f
++	callfar UnNerfBoxStatExp
+ 	ld hl, wEnemyMonDVs
+ 	ld a, [hli]
+ 	ld [de], a
+diff --git a/engine/overworld/update_map.asm b/engine/overworld/update_map.asm
+--- a/engine/overworld/update_map.asm
++++ b/engine/overworld/update_map.asm
+@@ -46,7 +46,7 @@
+ 	call CompareHLWithBC
+ 	ret c ; return if the replaced tile block is above the map view in memory
+ 
+-RedrawMapView:
++RedrawMapView::
+ 	ld a, [wIsInBattle]
+ 	inc a
+ 	ret z
+diff --git a/engine/pokemon/add_mon.asm b/engine/pokemon/add_mon.asm
+--- a/engine/pokemon/add_mon.asm
++++ b/engine/pokemon/add_mon.asm
+@@ -190,7 +190,9 @@
+ 	dec de
+ 	xor a
+ 	ld [wLearningMovesFromDayCare], a
+-	predef WriteMonMoves
++	call UnNerfAddMonMoves
++	nop
++	nop
+ 	pop de
+ 	ld a, [wPlayerID]  ; set trainer ID to player ID
+ 	inc de
+@@ -212,13 +214,7 @@
+ 	inc de
+ 	ldh a, [hExperience + 2]
+ 	ld [de], a
+-	xor a
+-	ld b, NUM_STATS * 2
+-.writeEVsLoop              ; set all EVs to 0
+-	inc de
+-	ld [de], a
+-	dec b
+-	jr nz, .writeEVsLoop
++	callfar UnNerfPartyStatExp
+ 	inc de
+ 	inc de
+ 	pop hl
+diff --git a/engine/pokemon/unnerf_add_mon_moves.asm b/engine/pokemon/unnerf_add_mon_moves.asm
+--- /dev/null
++++ b/engine/pokemon/unnerf_add_mon_moves.asm
+@@ -0,0 +1,12 @@
++UnNerfAddMonMoves:
++	push de
++	predef WriteMonMoves
++	pop de
++	push de
++	callfar UnNerfSideGrassCatchMoves
++	pop de
++	ret c
++	ld hl, (wPartyMon1DVs + 1) - wPartyMon1Moves
++	add hl, de
++	ld c, [hl]
++	unnerf_special_move
+diff --git a/engine/unnerf_flag_guard.asm b/engine/unnerf_flag_guard.asm
+--- /dev/null
++++ b/engine/unnerf_flag_guard.asm
+@@ -0,0 +1,14 @@
++UnNerfFlagGuard:
++	ld a, c
++	inc a
++	jr nz, .native
++	ld a, [wNumHoFTeams]
++	and a
++	jr z, .native
++	ld c, 1
++	ret
++.native
++	push hl
++	push de
++	push bc
++	jp FlagAction.unNerfAfterPush
+diff --git a/engine/unnerf_glitch.asm b/engine/unnerf_glitch.asm
+--- /dev/null
++++ b/engine/unnerf_glitch.asm
+@@ -0,0 +1,230 @@
++INCLUDE "engine/unnerf_glitch_consts.asm"
++INCLUDE "engine/unnerf_missingno_consts.asm"
++
++DEF GLITCH_ROW_SIZE EQU 4
++DEF GLITCH_CITY_WARP EQU 4
++DEF UNNERF_BILLS_TEXT_ID EQU $20
++
++UnNerfFindGlitch:
++	ld b, a
++	ld hl, UnNerfGlitchMons
++.loop
++	ld a, [hl]
++	cp $ff
++	scf
++	ret z
++	cp b
++	ret z
++	inc hl
++	inc hl
++	inc hl
++	inc hl
++	jr .loop
++
++UnNerfGlitchOwned:
++	push hl
++	inc hl
++	inc hl
++	ld a, [hli]
++	ld c, [hl]
++	inc c
++	dec c
++	jr z, .always
++	ld hl, wPokedexOwned
++	add l
++	ld l, a
++	jr nc, .noCarry
++	inc h
++.noCarry
++	ld a, [hl]
++	and c
++	pop hl
++	ret
++.always
++	pop hl
++	or 1
++	ret
++
++UnNerfGlitchPick:
++	ld hl, UnNerfGlitchMons
++	ld d, 0
++.count
++	ld a, [hl]
++	cp $ff
++	jr z, .counted
++	call UnNerfGlitchOwned
++	jr z, .notOwned
++	inc d
++.notOwned
++	ld bc, GLITCH_ROW_SIZE
++	add hl, bc
++	jr .count
++.counted
++	ld a, d
++	and a
++	jr z, .none
++.roll
++	push de
++	call Random
++	pop de
++	and GLITCH_PICK_MASK
++	cp d
++	jr nc, .roll
++	ld e, a
++	ld hl, UnNerfGlitchMons
++.find
++	call UnNerfGlitchOwned
++	jr z, .next
++	ld a, e
++	and a
++	jr z, .found
++	dec e
++.next
++	ld bc, GLITCH_ROW_SIZE
++	add hl, bc
++	jr .find
++.found
++	ld a, [hl]
++	ld [wcf91], a
++	ld [wEnemyMonSpecies2], a
++	ld a, SIDE_GRASS_LEVEL
++	ld [wCurEnemyLVL], a
++	and a
++	ret
++.none
++	scf
++	ret
++
++UnNerfGlitchMoves:
++	push de
++	push af
++	ld hl, wMonHMoves
++	call UnNerfCopyMoves
++	pop af
++	pop de
++	ld c, a
++	ld a, [wcf91]
++	push af
++	ld a, c
++	ld [wcf91], a
++	predef WriteMonMoves
++	pop af
++	ld [wcf91], a
++	ret
++
++UnNerfGlitchWild::
++	ld a, [wCurOpponent]
++	and a
++	ret nz
++	ld a, [wCurEnemyLVL]
++	cp SIDE_GRASS_LEVEL
++	jr nz, .no
++	call UnNerfAreaLookupPos
++	ret nc
++	ld bc, AREA_KIND
++	add hl, bc
++	bit LIST_GLITCH_BIT, [hl]
++	jr z, .no
++	scf
++	ret
++.no
++	and a
++	ret
++
++UnNerfPartyKnowsFly:
++	ld a, [wPartyCount]
++	and a
++	ret z
++	ld c, a
++	ld hl, wPartyMon1Moves
++.mon
++	ld b, NUM_MOVES
++	push hl
++.move
++	ld a, [hli]
++	cp FLY
++	jr z, .yes
++	dec b
++	jr nz, .move
++	pop hl
++	ld de, wPartyMon2 - wPartyMon1
++	add hl, de
++	dec c
++	jr nz, .mon
++	and a
++	ret
++.yes
++	pop hl
++	scf
++	ret
++
++UnNerfBillsCapsule::
++	CheckEvent EVENT_LEFT_BILLS_HOUSE_AFTER_HELPING
++	ret z
++	ld a, [wNumHoFTeams]
++	and a
++	ret z
++	call UnNerfPartyKnowsFly
++	ret nc
++	call EnableAutoTextBoxDrawing
++	ld a, UNNERF_BILLS_TEXT_ID
++	ldh [hSpriteIndexOrTextID], a
++	ld hl, UnNerfBillsTextPointers - 2 * (UNNERF_BILLS_TEXT_ID - 1)
++	call SetMapTextPointer
++	ld hl, wTextPredefFlag
++	set 0, [hl]
++	call DisplayTextID
++	call RestoreMapTextPointer
++	ld a, [wCurrentMenuItem]
++	and a
++	ret nz
++	ld hl, BillsHousePC.doCellSeparator
++	ld b, BANK(BillsHousePC)
++	call Bankswitch
++	ld a, ROUTE_14
++	ld [wLastMap], a
++	ld a, LAST_MAP
++	ldh [hWarpDestinationMap], a
++	ld a, GLITCH_CITY_WARP
++	ld [wDestinationWarpID], a
++	ld hl, wd72d
++	set 3, [hl]
++	ret
++
++UnNerfBillsTextPointers:
++	dw UnNerfBillsText
++
++UnNerfBillsText:
++	text_asm
++	ld hl, UnNerfBillsMonitorText
++	call PrintText
++	call YesNoChoice
++	ld a, 1
++	ld [wDoNotWaitForButtonPressAfterDisplayingText], a
++	jp TextScriptEnd
++
++UnNerfBillsMonitorText:
++	text_far _BillsHouseMonitorText
++	text_end
++
++INCLUDE "engine/unnerf_glitch_tables.asm"
++
++UnNerfMissingNoHeaderFix::
++	ld a, [wNumHoFTeams]
++	and a
++	ret z
++	ld a, [wd0b5]
++	cp MISSINGNO_INDEX
++	ret nz
++	ld hl, UnNerfMissingNoHeader
++	ld de, wMonHeader
++	ld c, MISSINGNO_HEADER_SIZE
++.copy
++	ld a, [hli]
++	ld [de], a
++	inc de
++	dec c
++	jr nz, .copy
++	ret
++
++INCLUDE "engine/unnerf_missingno_tables.asm"
+diff --git a/engine/unnerf_glitch_consts.asm b/engine/unnerf_glitch_consts.asm
+--- /dev/null
++++ b/engine/unnerf_glitch_consts.asm
+@@ -0,0 +1,7 @@
++IF DEF(_BLUE)
++DEF NUM_GLITCH_MONS EQU 2
++DEF GLITCH_PICK_MASK EQU 1
++ELSE
++DEF NUM_GLITCH_MONS EQU 1
++DEF GLITCH_PICK_MASK EQU 0
++ENDC
+diff --git a/engine/unnerf_glitch_tables.asm b/engine/unnerf_glitch_tables.asm
+--- /dev/null
++++ b/engine/unnerf_glitch_tables.asm
+@@ -0,0 +1,10 @@
++IF DEF(_BLUE)
++UnNerfGlitchMons:
++	db $f8, $a5, 2, $04
++	db $4f, $4f, 0, $00
++	db $ff
++ELSE
++UnNerfGlitchMons:
++	db $4f, $4f, 0, $00
++	db $ff
++ENDC
+diff --git a/engine/unnerf_missingno_consts.asm b/engine/unnerf_missingno_consts.asm
+--- /dev/null
++++ b/engine/unnerf_missingno_consts.asm
+@@ -0,0 +1,7 @@
++IF DEF(_BLUE)
++DEF MISSINGNO_INDEX EQU $4f
++DEF MISSINGNO_HEADER_SIZE EQU 28
++ELSE
++DEF MISSINGNO_INDEX EQU $4f
++DEF MISSINGNO_HEADER_SIZE EQU 28
++ENDC
+diff --git a/engine/unnerf_missingno_tables.asm b/engine/unnerf_missingno_tables.asm
+--- /dev/null
++++ b/engine/unnerf_missingno_tables.asm
+@@ -0,0 +1,7 @@
++IF DEF(_BLUE)
++UnNerfMissingNoHeader:
++	db $4f, $21, $88, $00, $1d, $06, $06, $00, $1d, $8f, $66, $98, $7a, $57, $5c, $37, $37, $8f, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
++ELSE
++UnNerfMissingNoHeader:
++	db $4f, $21, $88, $00, $1d, $06, $06, $00, $1d, $8f, $66, $50, $7a, $81, $5b, $37, $37, $8f, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
++ENDC
+diff --git a/engine/unnerf_postgame_tables.asm b/engine/unnerf_postgame_tables.asm
+--- /dev/null
++++ b/engine/unnerf_postgame_tables.asm
+@@ -0,0 +1,298 @@
++UnNerfBlockEdits:
++	db $0c, 10
++	dw wOverworldMap + 53
++	db $0a
++	dw wOverworldMap + 54
++	db $0a
++	dw wOverworldMap + 58
++	db $0a
++	dw wOverworldMap + 59
++	db $0a
++	dw wOverworldMap + 148
++	db $0f
++	dw wOverworldMap + 163
++	db $13
++	dw wOverworldMap + 164
++	db $0b
++	dw wOverworldMap + 179
++	db $13
++	dw wOverworldMap + 180
++	db $0b
++	dw wOverworldMap + 196
++	db $13
++	db $71, 8
++	dw wOverworldMap + 146
++	db $4b
++	dw wOverworldMap + 147
++	db $4c
++	dw wOverworldMap + 165
++	db $4b
++	dw wOverworldMap + 166
++	db $4c
++	dw wOverworldMap + 184
++	db $4b
++	dw wOverworldMap + 185
++	db $4c
++	dw wOverworldMap + 203
++	db $5b
++	dw wOverworldMap + 204
++	db $55
++	db $24, 1
++	dw wOverworldMap + 349
++	db $0a
++	db $11, 1
++	dw wOverworldMap + 276
++	db $51
++	db $07, 1
++	dw wOverworldMap + 295
++	db $4c
++	db $17, 2
++	dw wOverworldMap + 92
++	db $19
++	dw wOverworldMap + 108
++	db $19
++	db $23, 3
++	dw wOverworldMap + 234
++	db $53
++	dw wOverworldMap + 331
++	db $6b
++	dw wOverworldMap + 332
++	db $6b
++	db $1b, 5
++	dw wOverworldMap + 270
++	db $31
++	dw wOverworldMap + 295
++	db $50
++	dw wOverworldMap + 296
++	db $6b
++	dw wOverworldMap + 297
++	db $6b
++	dw wOverworldMap + 298
++	db $6b
++	db $0d, 5
++	dw wOverworldMap + 132
++	db $40
++	dw wOverworldMap + 166
++	db $0a
++	dw wOverworldMap + 196
++	db $0a
++	dw wOverworldMap + 387
++	db $0a
++	dw wOverworldMap + 390
++	db $0a
++	db $62, 1
++	dw wOverworldMap + 100
++	db $19
++	db $18, 17
++	dw wOverworldMap + 339
++	db $08
++	dw wOverworldMap + 401
++	db $6b
++	dw wOverworldMap + 402
++	db $6b
++	dw wOverworldMap + 403
++	db $6b
++	dw wOverworldMap + 404
++	db $6b
++	dw wOverworldMap + 405
++	db $6b
++	dw wOverworldMap + 406
++	db $6b
++	dw wOverworldMap + 407
++	db $6b
++	dw wOverworldMap + 408
++	db $6b
++	dw wOverworldMap + 409
++	db $6b
++	dw wOverworldMap + 410
++	db $6b
++	dw wOverworldMap + 411
++	db $6b
++	dw wOverworldMap + 412
++	db $6b
++	dw wOverworldMap + 413
++	db $6b
++	dw wOverworldMap + 414
++	db $6b
++	dw wOverworldMap + 415
++	db $6b
++	dw wOverworldMap + 416
++	db $15
++	db $19, 17
++	dw wOverworldMap + 220
++	db $19
++	dw wOverworldMap + 236
++	db $19
++	dw wOverworldMap + 252
++	db $19
++	dw wOverworldMap + 268
++	db $19
++	dw wOverworldMap + 284
++	db $19
++	dw wOverworldMap + 299
++	db $0a
++	dw wOverworldMap + 300
++	db $19
++	dw wOverworldMap + 316
++	db $19
++	dw wOverworldMap + 332
++	db $19
++	dw wOverworldMap + 348
++	db $19
++	dw wOverworldMap + 364
++	db $19
++	dw wOverworldMap + 380
++	db $19
++	dw wOverworldMap + 396
++	db $19
++	dw wOverworldMap + 412
++	db $19
++	dw wOverworldMap + 428
++	db $19
++	dw wOverworldMap + 444
++	db $19
++	dw wOverworldMap + 460
++	db $0f
++	db $1d, 1
++	dw wOverworldMap + 303
++	db $53
++	db $22, 8
++	dw wOverworldMap + 117
++	db $2a
++	dw wOverworldMap + 167
++	db $2a
++	dw wOverworldMap + 181
++	db $2a
++	dw wOverworldMap + 1139
++	db $41
++	dw wOverworldMap + 1147
++	db $41
++	dw wOverworldMap + 1155
++	db $41
++	dw wOverworldMap + 1163
++	db $41
++	dw wOverworldMap + 1187
++	db $2c
++	db $0a, 4
++	dw wOverworldMap + 82
++	db $0a
++	dw wOverworldMap + 86
++	db $0f
++	dw wOverworldMap + 100
++	db $08
++	dw wOverworldMap + 126
++	db $4d
++	db $01, 5
++	dw wOverworldMap + 473
++	db $31
++	dw wOverworldMap + 486
++	db $31
++	dw wOverworldMap + 528
++	db $0f
++	dw wOverworldMap + 529
++	db $0f
++	dw wOverworldMap + 537
++	db $0f
++	db $02, 17
++	dw wOverworldMap + 438
++	db $4d
++	dw wOverworldMap + 462
++	db $53
++	dw wOverworldMap + 464
++	db $4d
++	dw wOverworldMap + 490
++	db $4d
++	dw wOverworldMap + 499
++	db $0a
++	dw wOverworldMap + 516
++	db $4d
++	dw wOverworldMap + 523
++	db $0f
++	dw wOverworldMap + 524
++	db $52
++	dw wOverworldMap + 525
++	db $52
++	dw wOverworldMap + 526
++	db $52
++	dw wOverworldMap + 527
++	db $52
++	dw wOverworldMap + 528
++	db $52
++	dw wOverworldMap + 538
++	db $77
++	dw wOverworldMap + 539
++	db $77
++	dw wOverworldMap + 540
++	db $77
++	dw wOverworldMap + 541
++	db $77
++	dw wOverworldMap + 542
++	db $4f
++	db $03, 10
++	dw wOverworldMap + 419
++	db $4e
++	dw wOverworldMap + 445
++	db $4e
++	dw wOverworldMap + 471
++	db $4e
++	dw wOverworldMap + 497
++	db $4e
++	dw wOverworldMap + 499
++	db $52
++	dw wOverworldMap + 523
++	db $50
++	dw wOverworldMap + 524
++	db $77
++	dw wOverworldMap + 525
++	db $77
++	dw wOverworldMap + 526
++	db $77
++	dw wOverworldMap + 527
++	db $77
++	db $05, 15
++	dw wOverworldMap + 93
++	db $51
++	dw wOverworldMap + 94
++	db $51
++	dw wOverworldMap + 95
++	db $51
++	dw wOverworldMap + 96
++	db $51
++	dw wOverworldMap + 97
++	db $51
++	dw wOverworldMap + 98
++	db $51
++	dw wOverworldMap + 99
++	db $51
++	dw wOverworldMap + 100
++	db $3a
++	dw wOverworldMap + 122
++	db $08
++	dw wOverworldMap + 126
++	db $4d
++	dw wOverworldMap + 152
++	db $4d
++	dw wOverworldMap + 178
++	db $4d
++	dw wOverworldMap + 204
++	db $4d
++	dw wOverworldMap + 230
++	db $4d
++	dw wOverworldMap + 256
++	db $4f
++	db $ff
++UnNerfAreaTable:
++	db $0c, 2, 3, 14, 17, $01, 0
++	db $0d, 0, 7, 20, 21, $01, 25
++	db $24, 56, 59, 2, 13, $02, 25
++	db $24, 36, 59, 14, 17, $02, 25
++	db $23, 16, 19, 22, 34, $02, 25
++	db $11, 0, 6, 32, 35, $02, 25
++	db $17, 16, 18, 4, 7, $02, 25
++	db $1b, 14, 23, 16, 17, $02, 25
++	db $07, 5, 11, 16, 18, $02, 25
++	db $18, 4, 34, 14, 16, $02, 25
++	db $19, 16, 18, 20, 49, $02, 25
++	db $19, 20, 255, 0, 255, $83, 15
++	db $19, 0, 255, 54, 255, $83, 15
++	db $ff
+diff --git a/engine/unnerf_regen.asm b/engine/unnerf_regen.asm
+--- /dev/null
++++ b/engine/unnerf_regen.asm
+@@ -0,0 +1,148 @@
++DEF BALL_PICTURE EQU SPRITE_POKE_BALL
++DEF BALL_MOVE1 EQU STAY
++DEF BALL_MOVE2 EQU NONE
++
++UnNerfMapEntry::
++	callfar MarkTownVisitedAndLoadMissableObjects
++	ld a, [wNumHoFTeams]
++	and a
++	ret z
++	ld a, [wCurMap]
++	ld c, a
++	ld hl, UnNerfBallList
++.list
++	ld a, [hli]
++	cp $ff
++	jr z, .regen
++	cp c
++	ld a, [hli]
++	ld b, a
++	ld a, [hli]
++	jr nz, .list
++	ld e, a
++	push hl
++	ld hl, wMissableObjectList
++.end
++	ld a, [hli]
++	inc a
++	jr z, .append
++	inc hl
++	jr .end
++.append
++	dec hl
++	ld a, b
++	ld [hli], a
++	ld a, e
++	ld [hli], a
++	ld [hl], $ff
++	pop hl
++	jr .list
++.regen
++	ld a, [wd72e]
++	bit 5, a
++	ret nz
++	ld hl, UnNerfRegenToggles
++	ld de, wMissableObjectFlags
++	call UnNerfRegenApply
++	ld hl, UnNerfRegenEvents
++	ld de, wEventFlags
++	call UnNerfRegenApply
++	ld hl, UnNerfRegenEventsHigh
++	ld de, wEventFlags + $100
++	call UnNerfRegenApply
++	ld a, c
++	cp ROUTE_22
++	ret nz
++	ld hl, wMissableObjectFlags + HS_ROUTE_22_RIVAL_2 / 8
++	set HS_ROUTE_22_RIVAL_2 % 8, [hl]
++	ret
++
++UnNerfRegenApply:
++	ld a, [hli]
++	cp $ff
++	ret z
++	cp c
++	jr nz, .skip
++	push de
++	ld a, [hli]
++	add e
++	ld e, a
++	adc d
++	sub e
++	ld d, a
++	ld a, [de]
++	and [hl]
++	ld [de], a
++	pop de
++	inc hl
++	jr UnNerfRegenApply
++.skip
++	inc hl
++	inc hl
++	jr UnNerfRegenApply
++
++UnNerfLoadWildData::
++	call UnNerfBallMapLoad
++	farjp LoadWildData
++
++UnNerfBallMapLoad:
++	ld a, [wNumHoFTeams]
++	and a
++	ret z
++	ld a, [wCurMap]
++	ld c, a
++	ld hl, UnNerfBallTexts
++	call UnNerfApplyWrites
++	ld a, [wd72e]
++	bit 5, a
++	ret nz
++	ld hl, UnNerfBallSprites
++.row
++	ld a, [hli]
++	cp $ff
++	ret z
++	cp c
++	ld a, [hli]
++	ld b, [hl]
++	inc hl
++	jr nz, .skip
++	ld e, a
++	ld a, [wNumSprites]
++	cp e
++	ret nz
++	jr UnNerfWriteList
++.skip
++	ld a, b
++	add a
++	add b
++	ld e, a
++	ld d, 0
++	add hl, de
++	jr .row
++
++UnNerfApplyWrites:
++	ld a, [hli]
++	cp $ff
++	ret z
++	ld b, [hl]
++	inc hl
++	cp c
++	jr z, UnNerfWriteList
++	ld a, b
++	add a
++	add b
++	ld e, a
++	ld d, 0
++	add hl, de
++	jr UnNerfApplyWrites
++
++UnNerfWriteList:
++	ld a, [hli]
++	ld e, a
++	ld a, [hli]
++	ld d, a
++	ld a, [hli]
++	ld [de], a
++	dec b
++	jr nz, UnNerfWriteList
++	ret
+diff --git a/engine/unnerf_regen_tables.asm b/engine/unnerf_regen_tables.asm
+--- /dev/null
++++ b/engine/unnerf_regen_tables.asm
+@@ -0,0 +1,123 @@
++UnNerfRegenToggles:
++	db $d4, $15, $fc
++	db $0f, $03, $f7
++	db $66, $0e, $fb
++	db $c9, $10, $f9
++	db $3b, $0d, $ed
++	db $d8, $18, $fc
++	db $17, $03, $1f
++	db $24, $04, $bf
++	db $1a, $04, $fe
++	db $53, $0b, $fc
++	db $ea, $16, $8f
++	db $14, $03, $ef
++	db $da, $19, $fe
++	db $6c, $1a, $cf
++	db $68, $0e, $bf
++	db $23, $04, $df
++	db $c6, $0f, $fd
++	db $d8, $17, $bf
++	db $93, $07, $bf
++	db $67, $0e, $ef
++	db $9b, $08, $7f
++	db $3d, $0d, $7f
++	db $91, $07, $ef
++	db $53, $0a, $1f
++	db $ca, $10, $af
++	db $0d, $03, $fb
++	db $d3, $14, $fd
++	db $da, $18, $7f
++	db $d2, $13, $ef
++	db $d7, $17, $df
++	db $a5, $09, $fd
++	db $d9, $18, $df
++	db $d6, $17, $f7
++	db $2d, $06, $fb
++	db $03, $00, $bf
++	db $1b, $04, $fd
++	db $c2, $0b, $f7
++	db $e3, $1a, $fd
++	db $a2, $1c, $f7
++	db $ae, $1c, $ef
++	db $68, $1c, $df
++	db $ff
++UnNerfRegenEvents:
++	db $36, $0e, $bf
++	db $41, $17, $bf
++	db $5c, $2c, $bf
++	db $86, $35, $fe
++	db $9d, $4b, $fe
++	db $b2, $6c, $fe
++	db $a6, $53, $fe
++	db $2d, $0a, $fe
++	db $01, $05, $fd
++	db $06, $30, $fe
++	db $7c, $31, $7f
++	db $7e, $31, $8f
++	db $b0, $68, $fe
++	db $b7, $76, $fe
++	db $c3, $90, $fe
++	db $a9, $5a, $7f
++	db $cf, $df, $7f
++	db $21, $a4, $7d
++	db $eb, $f1, $df
++	db $17, $91, $3f
++	db $1b, $99, $fc
++	db $53, $8d, $fd
++	db $c2, $a7, $bf
++	db $ff
++UnNerfRegenEventsHigh:
++	db $e3, $18, $fd
++	db $a2, $3b, $fb
++	db $ff
++UnNerfBallList:
++	db $71, 2, $e4
++	db $68, 12, $e5
++	db $ff
++UnNerfBallSprites:
++	db $71, 1, 9
++	dw wSpriteStateData1 + $20
++	db BALL_PICTURE
++	dw wSpriteStateData2 + $24
++	db 6
++	dw wSpriteStateData2 + $25
++	db 24
++	dw wSpriteStateData2 + $26
++	db BALL_MOVE1
++	dw wMapSpriteData + 2
++	db BALL_MOVE2
++	dw wMapSpriteData + 3
++	db 2
++	dw wMapSpriteExtraData + 2
++	db $28
++	dw wMapSpriteExtraData + 3
++	db 0
++	dw wNumSprites
++	db 2
++	db $68, 11, 9
++	dw wSpriteStateData1 + $c0
++	db BALL_PICTURE
++	dw wSpriteStateData2 + $c4
++	db 15
++	dw wSpriteStateData2 + $c5
++	db 26
++	dw wSpriteStateData2 + $c6
++	db BALL_MOVE1
++	dw wMapSpriteData + 22
++	db BALL_MOVE2
++	dw wMapSpriteData + 23
++	db 9
++	dw wMapSpriteExtraData + 22
++	db $4f
++	dw wMapSpriteExtraData + 23
++	db 0
++	dw wNumSprites
++	db 12
++	db $ff
++UnNerfBallTexts:
++	db $71, 2
++	dw wMapTextPtr
++	db LOW(UnNerfLanceTextPointers)
++	dw wMapTextPtr + 1
++	db HIGH(UnNerfLanceTextPointers)
++	db $ff
+diff --git a/engine/unnerf_side_grass.asm b/engine/unnerf_side_grass.asm
+--- /dev/null
++++ b/engine/unnerf_side_grass.asm
+@@ -0,0 +1,360 @@
++DEF KIND_MASK EQU $0f
++DEF KIND_GRASS EQU 1
++DEF KIND_WATER EQU 2
++DEF KIND_ANY EQU 3
++DEF AREA_ROW_SIZE EQU 7
++DEF AREA_KIND EQU 5
++DEF AREA_RATE EQU 6
++DEF SIDE_GRASS_LEVEL EQU 100
++DEF MAX_STAT_EXP_BONUS EQU 255 / 4 * SIDE_GRASS_LEVEL / 100
++DEF NUM_SIDE_GRASS_SETS EQU 81
++DEF LIST_GLITCH_BIT EQU 7
++
++UnNerfSideGrassBattle::
++	call UnNerfTableBattle
++	ret nz
++	ld a, [wEnemyMonSpecies2]
++	call UnNerfFindSideGrassSet
++	jr nc, .set
++	ld a, [wEnemyMonSpecies2]
++	call UnNerfFindGlitch
++	ccf
++	ret nc
++	inc hl
++	ld a, [hl]
++	ld de, wEnemyMonMoves
++	call UnNerfGlitchMoves
++	jr .dvs
++.set
++	ld de, wEnemyMonMoves
++	call UnNerfCopyMoves
++.dvs
++	ld a, [wEnemyBattleStatus3]
++	bit TRANSFORMED, a
++	jr nz, .gotDVs
++	ld a, [wEnemyMonDVs]
++	rra
++	ld hl, UnNerfMaxDVs
++	jr nc, .setDVs
++	ld hl, UnNerfShinyDVs
++.setDVs
++	ld a, [hli]
++	ld [wEnemyMonDVs], a
++	ld a, [hl]
++	ld [wEnemyMonDVs + 1], a
++.gotDVs
++	ld hl, wEnemyMonHP
++	ld de, wEnemyMonMaxHP
++	ld b, 0
++	call CalcStats
++	ld hl, wEnemyMonMaxHP + 1
++	ld b, NUM_STATS
++.addStatExpBonus
++	ld a, [hl]
++	add MAX_STAT_EXP_BONUS
++	ld [hld], a
++	jr nc, .noCarry
++	inc [hl]
++.noCarry
++	inc hl
++	inc hl
++	inc hl
++	dec b
++	jr nz, .addStatExpBonus
++	ld a, [wEnemyBattleStatus3]
++	bit TRANSFORMED, a
++	jr nz, .done
++	ld a, [wEnemyMonMaxHP]
++	ld [wEnemyMonHP], a
++	ld a, [wEnemyMonMaxHP + 1]
++	ld [wEnemyMonHP + 1], a
++.done
++	scf
++	ret
++
++UnNerfSideGrassCatchMoves::
++	call UnNerfTableBattle
++	ret nz
++	ld a, [wcf91]
++	call UnNerfFindSideGrassSet
++	jr nc, .set
++	ld a, [wcf91]
++	call UnNerfFindGlitch
++	ccf
++	ret nc
++	inc hl
++	ld a, [hl]
++	call UnNerfGlitchMoves
++	scf
++	ret
++.set
++	call UnNerfCopyMoves
++	scf
++	ret
++
++UnNerfCopyMoves:
++	ld b, NUM_MOVES
++.loop
++	ld a, [hli]
++	ld [de], a
++	inc de
++	dec b
++	jr nz, .loop
++	ret
++
++UnNerfFindSideGrassSet:
++	ld b, a
++	ld hl, UnNerfSideGrassSets
++.loop
++	ld a, [hli]
++	cp -1
++	scf
++	ret z
++	cp b
++	ret z
++	inc hl
++	inc hl
++	inc hl
++	inc hl
++	jr .loop
++
++UnNerfTableBattle:
++	ld a, [wIsInBattle]
++	dec a
++	jr nz, .no
++	ld a, [wCurEnemyLVL]
++	cp SIDE_GRASS_LEVEL
++	jr nz, .no
++	call UnNerfAreaLookupPos
++	jr nc, .no
++	xor a
++	ret
++.no
++	or 1
++	ret
++
++UnNerfAreaLookupPos:
++	ld a, [wNumHoFTeams]
++	and a
++	ret z
++	ld hl, UnNerfAreaTable
++.row
++	ld a, [hl]
++	cp $ff
++	jr z, .none
++	ld b, a
++	ld a, [wCurMap]
++	cp b
++	jr nz, .next
++	push hl
++	inc hl
++	ld a, [wXCoord]
++	cp [hl]
++	jr c, .pop
++	inc hl
++	ld c, a
++	ld a, [hl]
++	cp c
++	jr c, .pop
++	inc hl
++	ld a, [wYCoord]
++	cp [hl]
++	jr c, .pop
++	inc hl
++	ld c, a
++	ld a, [hl]
++	cp c
++	jr c, .pop
++	pop hl
++	scf
++	ret
++.pop
++	pop hl
++.next
++	ld bc, AREA_ROW_SIZE
++	add hl, bc
++	jr .row
++.none
++	and a
++	ret
++
++UnNerfAreaLookupTile:
++	call UnNerfAreaLookupPos
++	ret nc
++	push hl
++	ld bc, AREA_KIND
++	add hl, bc
++	ld a, [hl]
++	pop hl
++	and KIND_MASK
++	cp KIND_ANY
++	jr z, .yes
++	cp KIND_WATER
++	ld a, [wTileMap + 9 * SCREEN_WIDTH + 8]
++	jr z, .water
++	ld c, a
++	ld a, [wGrassTile]
++	cp c
++	jr z, .yes
++	and a
++	ret
++.water
++	cp $14
++	jr z, .yes
++	and a
++	ret
++.yes
++	scf
++	ret
++
++UnNerfEncounterRate::
++	call UnNerfAreaLookupTile
++	jr nc, .native
++	ld bc, AREA_RATE
++	add hl, bc
++	ld a, [hl]
++	and a
++	jr z, .native
++	ld l, a
++	scf
++	ret
++.native
++	hlcoord 8, 9
++	ld c, [hl]
++	ld a, [wGrassTile]
++	cp c
++	ld a, [wGrassRate]
++	jr z, .yes
++	ld a, $14
++	cp c
++	ld a, [wWaterRate]
++	jr z, .yes
++	and a
++	ret
++.yes
++	ld l, a
++	scf
++	ret
++
++UnNerfWildHook::
++	call UnNerfAreaLookupTile
++	jr nc, .repel
++	push hl
++	ld bc, AREA_KIND
++	add hl, bc
++	bit LIST_GLITCH_BIT, [hl]
++	pop hl
++	jp nz, UnNerfGlitchPick
++	call Random
++	ld l, a
++	ld h, 0
++	ld d, h
++	ld e, l
++	add hl, hl
++	add hl, de
++	add hl, hl
++	add hl, hl
++	add hl, de
++	ldh a, [hRandomSub]
++	ld e, a
++	add hl, de
++	ld de, -NUM_SIDE_GRASS_SETS
++.mod
++	ld b, h
++	ld c, l
++	add hl, de
++	jr c, .mod
++	ld l, c
++	ld h, b
++	add hl, hl
++	add hl, hl
++	add hl, bc
++	ld bc, UnNerfSideGrassSets
++	add hl, bc
++	ld a, [hl]
++	ld [wcf91], a
++	ld [wEnemyMonSpecies2], a
++	ld a, SIDE_GRASS_LEVEL
++	ld [wCurEnemyLVL], a
++.repel
++	ld a, [wRepelRemainingSteps]
++	and a
++	ret z
++	ld a, [wPartyMon1Level]
++	ld b, a
++	ld a, [wCurEnemyLVL]
++	cp b
++	ret
++
++UnNerfPartyStatExp::
++	call UnNerfStatExpValue
++	ld b, NUM_STATS * 2
++.loop
++	inc de
++	ld [de], a
++	dec b
++	jr nz, .loop
++	ret
++
++UnNerfBoxStatExp::
++	call UnNerfStatExpValue
++	ld b, NUM_STATS * 2
++.loop
++	ld [de], a
++	inc de
++	dec b
++	jr nz, .loop
++	ret
++
++UnNerfStatExpValue:
++	call UnNerfTableBattle
++	ld a, 0
++	ret nz
++	dec a
++	ret
++
++UnNerfMapBlocks::
++	ld a, [wNumHoFTeams]
++	and a
++	ret z
++	ld a, [wCurMap]
++	ld c, a
++	ld hl, UnNerfBlockEdits
++.map
++	ld a, [hli]
++	cp $ff
++	ret z
++	ld b, [hl]
++	inc hl
++	cp c
++	jr z, .apply
++	ld a, b
++	add a
++	add b
++	ld e, a
++	ld d, 0
++	add hl, de
++	jr .map
++.apply
++	ld a, [hli]
++	ld e, a
++	ld a, [hli]
++	ld d, a
++	ld a, [hli]
++	ld [de], a
++	dec b
++	jr nz, .apply
++	ret
++
++INCLUDE "engine/unnerf_postgame_tables.asm"
++
++UnNerfMaxDVs:
++	db $ff, $ff
++
++UnNerfShinyDVs:
++	db $fa, $aa
++
++UnNerfSideGrassSets:
++INCLUDE "engine/unnerf_side_grass_sets.asm"
++UnNerfSideGrassSetsEnd:
++	ASSERT UnNerfSideGrassSetsEnd - UnNerfSideGrassSets == NUM_SIDE_GRASS_SETS * 5 + 1
+diff --git a/engine/unnerf_side_grass_sets.asm b/engine/unnerf_side_grass_sets.asm
+--- /dev/null
++++ b/engine/unnerf_side_grass_sets.asm
+@@ -0,0 +1,82 @@
++	db RHYDON, EARTHQUAKE, ROCK_SLIDE, BODY_SLAM, SUBSTITUTE
++	db NIDOKING, EARTHQUAKE, BLIZZARD, THUNDERBOLT, BODY_SLAM
++	db SLOWBRO, AMNESIA, SURF, THUNDER_WAVE, REST
++	db EXEGGUTOR, SLEEP_POWDER, PSYCHIC_M, STUN_SPORE, EXPLOSION
++	db GENGAR, HYPNOSIS, THUNDERBOLT, NIGHT_SHADE, EXPLOSION
++	db NIDOQUEEN, EARTHQUAKE, BLIZZARD, THUNDERBOLT, BODY_SLAM
++	db ARCANINE, FIRE_BLAST, BODY_SLAM, HYPER_BEAM, AGILITY
++	db GYARADOS, BLIZZARD, THUNDERBOLT, BODY_SLAM, HYPER_BEAM
++	db BLASTOISE, SURF, BLIZZARD, BODY_SLAM, REST
++	db FEAROW, DRILL_PECK, DOUBLE_EDGE, HYPER_BEAM, AGILITY
++	db ARBOK, GLARE, EARTHQUAKE, BODY_SLAM, HYPER_BEAM
++	db PARASECT, SPORE, SLASH, SWORDS_DANCE, HYPER_BEAM
++	db GOLEM, EARTHQUAKE, ROCK_SLIDE, BODY_SLAM, EXPLOSION
++	db MAGNETON, THUNDERBOLT, THUNDER_WAVE, HYPER_BEAM, REST
++	db DRAGONITE, AGILITY, WRAP, BLIZZARD, HYPER_BEAM
++	db NINETALES, FIRE_BLAST, BODY_SLAM, CONFUSE_RAY, HYPER_BEAM
++	db RAICHU, THUNDERBOLT, THUNDER_WAVE, BODY_SLAM, SEISMIC_TOSS
++	db KABUTOPS, SWORDS_DANCE, SLASH, SURF, HYPER_BEAM
++	db SEADRA, SURF, BLIZZARD, AGILITY, HYPER_BEAM
++	db SANDSLASH, SWORDS_DANCE, EARTHQUAKE, ROCK_SLIDE, BODY_SLAM
++	db OMASTAR, SURF, BLIZZARD, SEISMIC_TOSS, REST
++	db WIGGLYTUFF, SING, BODY_SLAM, BLIZZARD, THUNDER_WAVE
++	db FLAREON, FIRE_BLAST, BODY_SLAM, QUICK_ATTACK, HYPER_BEAM
++	db JOLTEON, THUNDERBOLT, THUNDER_WAVE, DOUBLE_KICK, PIN_MISSILE
++	db VAPOREON, SURF, BLIZZARD, ACID_ARMOR, REST
++	db POLIWRATH, AMNESIA, HYPNOSIS, SURF, PSYCHIC_M
++	db BEEDRILL, SWORDS_DANCE, TWINEEDLE, AGILITY, HYPER_BEAM
++	db DODRIO, DRILL_PECK, BODY_SLAM, AGILITY, HYPER_BEAM
++	db PRIMEAPE, SUBMISSION, ROCK_SLIDE, BODY_SLAM, HYPER_BEAM
++	db DUGTRIO, EARTHQUAKE, SLASH, ROCK_SLIDE, SUBSTITUTE
++	db VENOMOTH, PSYCHIC_M, SLEEP_POWDER, STUN_SPORE, MEGA_DRAIN
++	db DEWGONG, SURF, BLIZZARD, BODY_SLAM, REST
++	db BUTTERFREE, PSYCHIC_M, SLEEP_POWDER, STUN_SPORE, MEGA_DRAIN
++	db MACHAMP, SUBMISSION, EARTHQUAKE, ROCK_SLIDE, BODY_SLAM
++	db GOLDUCK, SURF, BLIZZARD, SEISMIC_TOSS, REST
++	db HYPNO, PSYCHIC_M, HYPNOSIS, THUNDER_WAVE, REST
++	db GOLBAT, CONFUSE_RAY, DOUBLE_EDGE, MEGA_DRAIN, HYPER_BEAM
++	db MUK, SLUDGE, BODY_SLAM, THUNDERBOLT, EXPLOSION
++	db KINGLER, CRABHAMMER, SWORDS_DANCE, BODY_SLAM, HYPER_BEAM
++	db CLOYSTER, CLAMP, BLIZZARD, EXPLOSION, HYPER_BEAM
++	db ELECTRODE, THUNDERBOLT, THUNDER_WAVE, SCREECH, EXPLOSION
++	db CLEFABLE, BLIZZARD, THUNDERBOLT, BODY_SLAM, THUNDER_WAVE
++	db WEEZING, SLUDGE, THUNDERBOLT, FIRE_BLAST, EXPLOSION
++	db PERSIAN, SLASH, BUBBLEBEAM, THUNDERBOLT, HYPER_BEAM
++	db MAROWAK, EARTHQUAKE, BLIZZARD, BODY_SLAM, SEISMIC_TOSS
++	db ALAKAZAM, PSYCHIC_M, SEISMIC_TOSS, THUNDER_WAVE, RECOVER
++	db PIDGEOT, DOUBLE_EDGE, HYPER_BEAM, AGILITY, SKY_ATTACK
++	db STARMIE, PSYCHIC_M, BLIZZARD, THUNDER_WAVE, RECOVER
++	db VENUSAUR, RAZOR_LEAF, SLEEP_POWDER, BODY_SLAM, SWORDS_DANCE
++	db TENTACRUEL, WRAP, SWORDS_DANCE, BLIZZARD, HYPER_BEAM
++	db SEAKING, SURF, BLIZZARD, AGILITY, DOUBLE_EDGE
++	db RAPIDASH, FIRE_BLAST, BODY_SLAM, AGILITY, HYPER_BEAM
++	db RATICATE, SUPER_FANG, BODY_SLAM, BLIZZARD, HYPER_BEAM
++	db CHARIZARD, FIRE_BLAST, EARTHQUAKE, SWORDS_DANCE, HYPER_BEAM
++	db VILEPLUME, SLEEP_POWDER, STUN_SPORE, MEGA_DRAIN, SWORDS_DANCE
++	db VICTREEBEL, RAZOR_LEAF, WRAP, SLEEP_POWDER, HYPER_BEAM
++	db KANGASKHAN, BODY_SLAM, HYPER_BEAM, EARTHQUAKE, ROCK_SLIDE
++	db LICKITUNG, SWORDS_DANCE, BODY_SLAM, HYPER_BEAM, EARTHQUAKE
++	db LAPRAS, BLIZZARD, THUNDERBOLT, BODY_SLAM, CONFUSE_RAY
++	db SCYTHER, SWORDS_DANCE, SLASH, AGILITY, HYPER_BEAM
++	db PINSIR, SWORDS_DANCE, BODY_SLAM, HYPER_BEAM, SEISMIC_TOSS
++	db TANGELA, SLEEP_POWDER, SWORDS_DANCE, BODY_SLAM, HYPER_BEAM
++	db ONIX, EARTHQUAKE, ROCK_SLIDE, EXPLOSION, BODY_SLAM
++	db CHANSEY, ICE_BEAM, THUNDERBOLT, THUNDER_WAVE, SOFTBOILED
++	db MR_MIME, PSYCHIC_M, THUNDERBOLT, THUNDER_WAVE, SEISMIC_TOSS
++	db HITMONLEE, HI_JUMP_KICK, BODY_SLAM, SEISMIC_TOSS, MEDITATE
++	db HITMONCHAN, SUBMISSION, BODY_SLAM, SEISMIC_TOSS, AGILITY
++	db MAGMAR, FIRE_BLAST, PSYCHIC_M, CONFUSE_RAY, HYPER_BEAM
++	db ELECTABUZZ, THUNDERBOLT, PSYCHIC_M, THUNDER_WAVE, SEISMIC_TOSS
++	db TAUROS, BODY_SLAM, HYPER_BEAM, BLIZZARD, EARTHQUAKE
++	db FARFETCHD, SWORDS_DANCE, SLASH, AGILITY, BODY_SLAM
++	db JYNX, LOVELY_KISS, BLIZZARD, PSYCHIC_M, REST
++	db DITTO, TRANSFORM, NO_MOVE, NO_MOVE, NO_MOVE
++	db SNORLAX, BODY_SLAM, HYPER_BEAM, EARTHQUAKE, SELFDESTRUCT
++	db PORYGON, PSYCHIC_M, ICE_BEAM, THUNDER_WAVE, RECOVER
++	db AERODACTYL, DOUBLE_EDGE, FIRE_BLAST, AGILITY, HYPER_BEAM
++	db MEW, PSYCHIC_M, BLIZZARD, THUNDER_WAVE, SOFTBOILED
++	db MOLTRES, FIRE_BLAST, FIRE_SPIN, AGILITY, HYPER_BEAM
++	db ARTICUNO, BLIZZARD, AGILITY, REST, HYPER_BEAM
++	db ZAPDOS, THUNDERBOLT, DRILL_PECK, THUNDER_WAVE, AGILITY
++	db MEWTWO, PSYCHIC_M, AMNESIA, RECOVER, BLIZZARD
++	db -1
+diff --git a/home.asm b/home.asm
+--- a/home.asm
++++ b/home.asm
+@@ -85,3 +85,18 @@
+ INCLUDE "home/predef.asm"
+ INCLUDE "home/hidden_objects.asm"
+ INCLUDE "home/predef_text.asm"
++
++
++SECTION "Un-Nerf Oak Lab Faint Check", ROM0
++
++INCLUDE "home/unnerf_oak.asm"
++
++
++SECTION "Un-Nerf Regen Home", ROM0
++
++INCLUDE "home/unnerf_regen.asm"
++
++
++SECTION "Un-Nerf Mon Header Home", ROM0[$3ff0]
++
++INCLUDE "home/unnerf_missingno.asm"
+diff --git a/home/overworld.asm b/home/overworld.asm
+--- a/home/overworld.asm
++++ b/home/overworld.asm
+@@ -342,7 +342,8 @@
+ 	set 5, [hl]
+ 	ld a, [wCurMap]
+ 	cp OAKS_LAB
+-	jp z, .noFaintCheck ; no blacking out if the player lost to the rival in Oak's lab
++	jp z, UnNerfOakLabFaintCheck
++.faintCheck
+ 	callfar AnyPartyAlive
+ 	ld a, d
+ 	and a
+@@ -680,7 +681,7 @@
+ ; Since the sprite set shouldn't change, this will just update VRAM slots at
+ ; x#SPRITESTATEDATA2_IMAGEBASEOFFSET without loading any tile patterns.
+ 	farcall InitMapSprites
+-	call LoadTileBlockMap
++	call UnNerfLoadTileBlockMap
+ 	jp OverworldLoopLessDelay
+ 
+ .didNotEnterConnectedMap
+@@ -2009,7 +2010,7 @@
+ 
+ ; function to load data from the map header
+ LoadMapHeader::
+-	farcall MarkTownVisitedAndLoadMissableObjects
++	farcall UnNerfMapEntry
+ 	ld a, [wCurMapTileset]
+ 	ld [wUnusedD119], a
+ 	ld a, [wCurMap]
+@@ -2257,7 +2258,7 @@
+ 	jp nz, .loadSpriteLoop
+ .finishUp
+ 	predef LoadTilesetHeader
+-	callfar LoadWildData
++	callfar UnNerfLoadWildData
+ 	pop hl ; restore hl from before going to the warp/sign/sprite data (this value was saved for seemingly no purpose)
+ 	ld a, [wCurMapHeight] ; map height in 4x4 tile blocks
+ 	add a ; double it
+@@ -2315,7 +2316,7 @@
+ 	call LoadTextBoxTilePatterns
+ 	call LoadMapHeader
+ 	farcall InitMapSprites ; load tile pattern data for sprites
+-	call LoadTileBlockMap
++	call UnNerfLoadTileBlockMap
+ 	call LoadTilesetTilePatternData
+ 	call LoadCurrentMapView
+ ; copy current map view to VRAM
+diff --git a/home/pokemon.asm b/home/pokemon.asm
+--- a/home/pokemon.asm
++++ b/home/pokemon.asm
+@@ -432,8 +432,10 @@
+ 	ld a, BANK(MewBaseStats)
+ 	call FarCopyData
+ .done
+-	ld a, [wd0b5]
+-	ld [wMonHIndex], a
++	call UnNerfMonHeaderDone
++	nop
++	nop
++	nop
+ 	pop af
+ 	ld [wd11e], a
+ 	pop hl
+diff --git a/home/unnerf_missingno.asm b/home/unnerf_missingno.asm
+--- /dev/null
++++ b/home/unnerf_missingno.asm
+@@ -0,0 +1,6 @@
++UnNerfMonHeaderDone::
++	ld a, [wd0b5]
++	ld [wMonHIndex], a
++	ld b, BANK(UnNerfMissingNoHeaderFix)
++	ld hl, UnNerfMissingNoHeaderFix
++	jp Bankswitch
+diff --git a/home/unnerf_oak.asm b/home/unnerf_oak.asm
+--- /dev/null
++++ b/home/unnerf_oak.asm
+@@ -0,0 +1,19 @@
++UnNerfOakLabFaintCheck::
++	ld a, [wNumHoFTeams]
++	and a
++	jp z, OverworldLoopLessDelay.noFaintCheck
++	jp OverworldLoopLessDelay.faintCheck
++
++UnNerfLoadTileBlockMap::
++	call LoadTileBlockMap
++	farjp UnNerfMapBlocks
++
++UnNerfCheckSSAnneLeft::
++	ld a, [wNumHoFTeams]
++	and a
++	jr z, .native
++	xor a
++	ret
++.native
++	CheckEvent EVENT_SS_ANNE_LEFT
++	ret
+diff --git a/home/unnerf_regen.asm b/home/unnerf_regen.asm
+--- /dev/null
++++ b/home/unnerf_regen.asm
+@@ -0,0 +1,15 @@
++UnNerfLanceTextPointers::
++	dw LanceText1
++	dw PickUpItemText
++
++UnNerfRoofBagFull::
++	ld a, [wNumHoFTeams]
++	and a
++	jr z, .text
++	ldh a, [hItemToRemoveID]
++	ld b, a
++	ld c, 1
++	call GiveItem
++.text
++	ld hl, CeladonMartRoofText_48526
++	jp PrintText
+diff --git a/macros/unnerf.asm b/macros/unnerf.asm
+--- /dev/null
++++ b/macros/unnerf.asm
+@@ -0,0 +1,103 @@
++MACRO unnerf_special_move
++	bit 0, c
++	ret z
++	ld a, [wcf91]
++	ld b, a
++	ld a, c
++	swap a
++	and 3
++	ld c, a
++	push de
++	ld hl, .Table
++	ld d, 0
++.count
++	ld a, [hli]
++	cp -1
++	jr z, .counted
++	cp b
++	jr nz, .skip
++	inc d
++.skip
++	inc hl
++	jr .count
++.counted
++	ld a, d
++	and a
++	jr z, .none
++	ld a, c
++.mod
++	cp d
++	jr c, .picked
++	sub d
++	jr .mod
++.picked
++	ld c, a
++	ld hl, .Table
++.find
++	ld a, [hli]
++	cp b
++	jr nz, .next
++	ld a, c
++	and a
++	jr z, .found
++	dec c
++.next
++	inc hl
++	jr .find
++.found
++	ld c, [hl]
++	pop hl
++	ld b, NUM_MOVES
++.slot
++	ld a, [hl]
++	cp c
++	ret z
++	and a
++	jr z, .write
++	dec b
++	jr z, .write
++	inc hl
++	jr .slot
++.write
++	ld [hl], c
++	ret
++.none
++	pop de
++	ret
++
++.Table:
++	db SPEAROW, SONICBOOM
++	db NIDORAN_F, LOVELY_KISS
++	db NIDORAN_M, LOVELY_KISS
++	db ODDISH, LEECH_SEED
++	db PSYDUCK, PETAL_DANCE
++	db PSYDUCK, TRI_ATTACK
++	db POLIWAG, GROWTH
++	db POLIWAG, LOVELY_KISS
++	db MACHOP, THRASH
++	db BELLSPROUT, LOVELY_KISS
++	db TENTACOOL, CONFUSE_RAY
++	db PONYTA, LOW_KICK
++	db DODUO, LOW_KICK
++	db MAGNEMITE, AGILITY
++	db VOLTORB, AGILITY
++	db ONIX, SHARPEN
++	db DROWZEE, AMNESIA
++	db CUBONE, FURY_ATTACK
++	db LICKITUNG, DOUBLESLAP
++	db HORSEA, HAZE
++	db GOLDEEN, SWORDS_DANCE
++	db SCYTHER, SONICBOOM
++	db PINSIR, ROCK_THROW
++	db TAUROS, QUICK_ATTACK
++	db MAGIKARP, BUBBLE
++	db LAPRAS, BITE
++	db EEVEE, GROWTH
++	db OMANYTE, ROCK_THROW
++	db KABUTO, ROCK_THROW
++	db AERODACTYL, ROCK_THROW
++	db SNORLAX, LOVELY_KISS
++	db SNORLAX, SPLASH
++	db DRATINI, HYDRO_PUMP
++	db -1
++ENDM
+diff --git a/main.asm b/main.asm
+--- a/main.asm
++++ b/main.asm
+@@ -363,3 +363,37 @@
+ SECTION "bank2D", ROMX
+ 
+ INCLUDE "engine/battle/stats_functions.asm"	
++
++
++INCLUDE "macros/unnerf.asm"
++
++SECTION "Un-Nerf Battle Moves", ROMX, BANK[$0f]
++
++INCLUDE "engine/battle/unnerf_battle_moves.asm"
++
++
++SECTION "Un-Nerf Add Mon Moves", ROMX, BANK[$03]
++
++INCLUDE "engine/pokemon/unnerf_add_mon_moves.asm"
++
++
++SECTION "Un-Nerf Side Grass", ROMX[$4400], BANK[$30]
++
++INCLUDE "engine/unnerf_side_grass.asm"
++INCLUDE "engine/unnerf_glitch.asm"
++
++
++SECTION "Un-Nerf Regen", ROMX[$4000], BANK[$30]
++
++INCLUDE "engine/unnerf_regen.asm"
++INCLUDE "engine/unnerf_regen_tables.asm"
++
++
++SECTION "Un-Nerf Bills House Hidden Objects", ROMX[$7f00], BANK[$11]
++
++INCLUDE "data/events/unnerf_bills_hidden_objects.asm"
++
++
++SECTION "Un-Nerf Flag Guard", ROMX[$7f00], BANK[$03]
++
++INCLUDE "engine/unnerf_flag_guard.asm"
+diff --git a/maps.asm b/maps.asm
+--- a/maps.asm
++++ b/maps.asm
+@@ -1237,3 +1237,18 @@
+ INCLUDE "scripts/AgathasRoom.asm"
+ INCLUDE "data/maps/objects/AgathasRoom.asm"
+ AgathasRoom_Blocks: INCBIN "maps/AgathasRoom.blk"
++
++
++SECTION "Un-Nerf Vermilion Dock", ROMX, BANK[$07]
++
++INCLUDE "scripts/VermilionDockUnNerf.asm"
++
++
++SECTION "Un-Nerf Oaks Lab", ROMX, BANK[$07]
++
++INCLUDE "scripts/OaksLabUnNerf.asm"
++
++
++SECTION "Un-Nerf SS Anne Objects", ROMX, BANK[$18]
++
++INCLUDE "data/maps/objects/SSAnneUnNerf.asm"
+diff --git a/scripts/CeladonMartRoof.asm b/scripts/CeladonMartRoof.asm
+--- a/scripts/CeladonMartRoof.asm
++++ b/scripts/CeladonMartRoof.asm
+@@ -124,8 +124,10 @@
+ 	SetEvent EVENT_GOT_TM13
+ 	ret
+ .bagFull
+-	ld hl, CeladonMartRoofText_48526
+-	jp PrintText
++	jp UnNerfRoofBagFull
++	nop
++	nop
++	nop
+ .alreadyGaveDrink
+ 	ld hl, CeladonMartRoofText_4852c
+ 	jp PrintText
+@@ -173,7 +175,7 @@
+ 	text_waitbutton
+ 	text_end
+ 
+-CeladonMartRoofText_48526:
++CeladonMartRoofText_48526::
+ 	text_far _CeladonMartRoofText_48526
+ 	text_waitbutton
+ 	text_end
+diff --git a/scripts/LancesRoom.asm b/scripts/LancesRoom.asm
+--- a/scripts/LancesRoom.asm
++++ b/scripts/LancesRoom.asm
+@@ -134,7 +134,7 @@
+ 	trainer EVENT_BEAT_LANCES_ROOM_TRAINER_0, 0, LanceBeforeBattleText, LanceEndBattleText, LanceAfterBattleText
+ 	db -1 ; end
+ 
+-LanceText1:
++LanceText1::
+ 	text_asm
+ 	ld hl, LanceTrainerHeader0
+ 	call TalkToTrainer
+diff --git a/scripts/OaksLab.asm b/scripts/OaksLab.asm
+--- a/scripts/OaksLab.asm
++++ b/scripts/OaksLab.asm
+@@ -28,7 +28,7 @@
+ 	dw OaksLabScript15
+ 	dw OaksLabScript16
+ 	dw OaksLabScript17
+-	dw OaksLabScript18
++	dw UnNerfOakLabScript
+ 
+ OaksLabScript0:
+ 	CheckEvent EVENT_OAK_APPEARED_IN_PALLET
+@@ -980,7 +980,7 @@
+ 	ld a, $1
+ 	ld [wDoNotWaitForButtonPressAfterDisplayingText], a
+ 	predef DisplayDexRating
+-	jp .asm_1d2ed
++	jp UnNerfOakRating
+ .asm_1d279
+ 	ld b, POKE_BALL
+ 	call IsItemInBag
+diff --git a/scripts/OaksLabUnNerf.asm b/scripts/OaksLabUnNerf.asm
+--- /dev/null
++++ b/scripts/OaksLabUnNerf.asm
+@@ -0,0 +1,98 @@
++UnNerfOakRating:
++	ld a, [wNumHoFTeams]
++	and a
++	jr z, .done
++	ld hl, .AskText
++	call PrintText
++	call YesNoChoice
++	ld a, [wCurrentMenuItem]
++	and a
++	jr nz, .done
++	ld hl, wd72d
++	set 6, [hl]
++	set 7, [hl]
++	ld a, OPP_PROF_OAK
++	ld [wCurOpponent], a
++	call UnNerfOakParty
++	ld [wTrainerNo], a
++	ld hl, UnNerfOakDefeatText
++	ld de, UnNerfOakDefeatText
++	call SaveEndBattleTextPointers
++.done
++	jp TextScriptEnd
++
++.AskText:
++	text "How about a battle"
++	line "with me, <PLAYER>?"
++	done
++
++UnNerfOakParty:
++	ld a, [wPlayerStarter]
++	ld b, 2
++	cp STARTER1
++	jr z, .done
++	inc b
++	cp STARTER2
++	jr z, .done
++	ld b, 1
++.done
++	ld a, b
++	ret
++
++UnNerfOakDefeatText:
++	text_asm
++	ld hl, .NativeText
++	call PrintText
++	ld hl, .WaitText
++	ret
++
++.NativeText:
++	text_far _OaksLabText_44247
++	text_end
++
++.WaitText:
++	text_promptbutton
++	text_end
++
++DEF UNNERF_OAK_TEXT_ID EQU $20
++
++UnNerfOakLabScript:
++	ld hl, wTrainerClass
++	ld a, [wIsInBattle]
++	inc a
++	jr nz, .notLost
++	ld [hl], a
++	ret
++.notLost
++	ld a, [hl]
++	cp PROF_OAK
++	ret nz
++	xor a
++	ld [hl], a
++	ld hl, wMapTextPtr
++	ld a, [hli]
++	ld h, [hl]
++	ld l, a
++	push hl
++	ld hl, UnNerfOakLabTextPointers - 2 * (UNNERF_OAK_TEXT_ID - 1)
++	call .setTextPtr
++	ld a, UNNERF_OAK_TEXT_ID
++	ldh [hSpriteIndexOrTextID], a
++	call DisplayTextID
++	pop hl
++.setTextPtr
++	ld a, l
++	ld [wMapTextPtr], a
++	ld a, h
++	ld [wMapTextPtr + 1], a
++	ret
++
++UnNerfOakLabTextPointers:
++	dw UnNerfOakLabText
++
++UnNerfOakLabText:
++	text_asm
++	ld b, BANK(GaryText3)
++	ld hl, GaryText3 + 1
++	call Bankswitch
++	jp TextScriptEnd
+diff --git a/scripts/VermilionCity.asm b/scripts/VermilionCity.asm
+--- a/scripts/VermilionCity.asm
++++ b/scripts/VermilionCity.asm
+@@ -50,8 +50,11 @@
+ 	ld a, $3
+ 	ldh [hSpriteIndexOrTextID], a
+ 	call DisplayTextID
+-	CheckEvent EVENT_SS_ANNE_LEFT
+-	jr nz, .shipHasDeparted
++	call UnNerfCheckSSAnneLeft
++	nop
++	nop
++	ret nz
++	nop
+ 	ld b, S_S_TICKET
+ 	predef GetQuantityOfItemInBag
+ 	ld a, b
+@@ -134,7 +137,9 @@
+ 
+ VermilionCityText2:
+ 	text_asm
+-	CheckEvent EVENT_SS_ANNE_LEFT
++	call UnNerfCheckSSAnneLeft
++	nop
++	nop
+ 	jr nz, .shipHasDeparted
+ 	ld hl, VermilionCityTextDidYouSee
+ 	call PrintText
+@@ -155,7 +160,9 @@
+ 
+ VermilionCityText3:
+ 	text_asm
+-	CheckEvent EVENT_SS_ANNE_LEFT
++	call UnNerfCheckSSAnneLeft
++	nop
++	nop
+ 	jr nz, .shipHasDeparted
+ 	ld a, [wSpritePlayerStateData1FacingDirection]
+ 	cp SPRITE_FACING_RIGHT
+@@ -180,13 +187,16 @@
+ 	jr .end
+ .playerHasTicket
+ 	ld hl, SSAnneFlashedTicketText
+-	call PrintText
+-	ld a, $4
+-	ld [wVermilionCityCurScript], a
+-	jr .end
++	jr .printAndAllow
+ .shipHasDeparted
+ 	ld hl, SSAnneNotHereText
+-	call PrintText
++.printAndAllow
++	call PrintText
++	ld a, $4
++	ld [wVermilionCityCurScript], a
++	nop
++	nop
++	nop
+ .end
+ 	jp TextScriptEnd
+ 
+diff --git a/scripts/VermilionDock.asm b/scripts/VermilionDock.asm
+--- a/scripts/VermilionDock.asm
++++ b/scripts/VermilionDock.asm
+@@ -1,5 +1,6 @@
+ VermilionDock_Script:
+-	call EnableAutoTextBoxDrawing
++	jp UnNerfDock_Script
++VermilionDock_ScriptResume:
+ 	CheckEventHL EVENT_STARTED_WALKING_OUT_OF_DOCK
+ 	jr nz, .asm_1db8d
+ 	CheckEventReuseHL EVENT_GOT_HM01
+@@ -209,7 +210,7 @@
+ 	ret
+ 
+ VermilionDock_TextPointers:
+-	dw VermilionDockText1
++	dw VermilionDockTruckText
+ 
+ VermilionDockText1:
+ 	text_far _VermilionDockText1
+diff --git a/scripts/VermilionDockUnNerf.asm b/scripts/VermilionDockUnNerf.asm
+--- /dev/null
++++ b/scripts/VermilionDockUnNerf.asm
+@@ -0,0 +1,131 @@
++UnNerfDock_Script:
++	call EnableAutoTextBoxDrawing
++	ld hl, wCurrentMapScriptFlags
++	bit 5, [hl]
++	res 5, [hl]
++	call nz, UnNerfDockRemoveShip
++	CheckEvent EVENT_UNNERF_TRUCK_MEW_PENDING
++	jr z, .done
++	ld a, [wBattleResult]
++	cp $ff
++	jr z, .done
++	push af
++	ResetEvent EVENT_UNNERF_TRUCK_MEW_PENDING
++	pop af
++	cp $2
++	jr nz, .done
++	ld a, [wEnemyMonSpecies2]
++	cp MEW
++	jr nz, .done
++	call UnNerfDockCountParity
++	ld b, a
++	CheckEvent EVENT_UNNERF_TRUCK_MEW_PARITY
++	ld a, 0
++	jr z, .gotOld
++	inc a
++.gotOld
++	cp b
++	jr z, .done
++	SetEvent EVENT_UNNERF_CAUGHT_TRUCK_MEW
++.done
++	jp VermilionDock_ScriptResume
++
++UnNerfDockCountParity:
++	ld a, [wPartyCount]
++	ld b, a
++	ld a, [wNumInBox]
++	add b
++	and 1
++	ret
++
++UnNerfDockRemoveShip:
++	ld a, [wNumHoFTeams]
++	and a
++	jr z, .native
++	CheckEvent EVENT_SS_ANNE_LEFT
++	ret nz
++	SetEvent EVENT_SS_ANNE_LEFT
++	SetEvent EVENT_STARTED_WALKING_OUT_OF_DOCK
++	SetEvent EVENT_WALKED_OUT_OF_DOCK
++	ret
++.native
++	CheckEvent EVENT_SS_ANNE_LEFT
++	ret z
++	ld a, 1
++	ld [wNumberOfWarps], a
++	hlowcoord 5, 1, VERMILION_DOCK_WIDTH
++	ld a, $1
++	call .row
++	hlowcoord 5, 2, VERMILION_DOCK_WIDTH
++	ld a, $d
++	call .row
++	farjp RedrawMapView
++
++.row
++	ld [hli], a
++	ld [hli], a
++	ld [hli], a
++	ld [hl], a
++	ret
++
++VermilionDockTruckText:
++	text_asm
++	CheckEvent EVENT_UNNERF_CAUGHT_TRUCK_MEW
++	ld hl, .JustATruckText
++	jr nz, .print
++	ld a, [wd728]
++	bit 0, a
++	ld hl, .CouldMoveText
++	jr z, .print
++	SetEvent EVENT_UNNERF_TRUCK_MEW_PENDING
++	call UnNerfDockCountParity
++	jr z, .even
++	SetEvent EVENT_UNNERF_TRUCK_MEW_PARITY
++	jr .parityDone
++.even
++	ResetEvent EVENT_UNNERF_TRUCK_MEW_PARITY
++.parityDone
++	ld a, $ff
++	ld [wBattleResult], a
++	ld a, MEW
++	ld [wCurOpponent], a
++	ld a, 5
++	ld [wCurEnemyLVL], a
++	ld hl, .MovedText
++.print
++	call PrintText
++	jp TextScriptEnd
++
++.JustATruckText:
++	text "It's just an old"
++	line "truck."
++	done
++
++.CouldMoveText:
++	text "An old truck."
++
++	para "It might take"
++	line "some STRENGTH to"
++	cont "check behind it."
++	done
++
++.MovedText:
++	text "Something jumped"
++	line "out from behind"
++	cont "the truck!"
++	done
++
++VermilionDock_Object:
++	db $f
++
++	def_warps
++	warp 14,  0, 5, LAST_MAP
++	warp 14,  2, 1, SS_ANNE_1F
++
++	def_signs
++	sign 20,  0, 1
++	sign 21,  0, 1
++
++	def_objects
++
++	def_warps_to VERMILION_DOCK

@@ -1,0 +1,1619 @@
+diff -ruN a/source/unnerf_jp.asm b/source/unnerf_jp.asm
+--- a/source/unnerf_jp.asm	2026-12-01 07:04:16.903912411 -0500
++++ b/source/unnerf_jp.asm	2026-12-01 07:04:16.926912785 -0500
+@@ -21,16 +21,19 @@
+ DEF UNNERF_OAK_TEXT_ID EQU $20
+ DEF hSpriteIndexOrTextID EQU $ff8c
+ DEF hRandomSub EQU $ffd4
+-DEF BLOCK_GRASS EQU $0b
+-DEF BLOCK_TREES_A EQU $0f
+-DEF BLOCK_TREES_B EQU $13
+-DEF ROUTE1_STRIDE EQU 10 + 6
+-DEF ROUTE1_BAY_TOP EQU (6 + 3) * ROUTE1_STRIDE + 1 + 3
+-DEF ROUTE1_BAY_LEFT1 EQU (7 + 3) * ROUTE1_STRIDE + 0 + 3
+-DEF ROUTE1_BAY_GRASS1 EQU (7 + 3) * ROUTE1_STRIDE + 1 + 3
+-DEF ROUTE1_BAY_LEFT2 EQU (8 + 3) * ROUTE1_STRIDE + 0 + 3
+-DEF ROUTE1_BAY_GRASS2 EQU (8 + 3) * ROUTE1_STRIDE + 1 + 3
+-DEF ROUTE1_BAY_BOTTOM EQU (9 + 3) * ROUTE1_STRIDE + 1 + 3
++DEF EV_STARTED_WALKING_BIT EQU 4
++DEF EV_WALKED_OUT_BIT EQU 5
++DEF KIND_MASK EQU $0f
++DEF KIND_GRASS EQU 1
++DEF KIND_WATER EQU 2
++DEF KIND_ANY EQU 3
++DEF WATER_TILE EQU $14
++DEF AREA_ROW_SIZE EQU 7
++DEF AREA_KIND EQU 5
++DEF AREA_RATE EQU 6
++DEF LANCES_ROOM EQU $71
++DEF HIDDEN_ELIXER_X EQU 22
++DEF HIDDEN_ELIXER_Y EQU 1
+ 
+ SECTION "Un-Nerf Home", ROM0[FREE_HOME]
+ 
+@@ -46,8 +49,8 @@
+ 
+ UnNerfLoadTileBlockMap:
+ 	call LoadTileBlockMap
+-	ld b, BANK(UnNerfRoute1Open)
+-	ld hl, UnNerfRoute1Open
++	ld b, BANK(UnNerfMapBlocks)
++	ld hl, UnNerfMapBlocks
+ 	jp Bankswitch
+ 
+ UnNerfOakLabScript:
+@@ -72,6 +75,28 @@
+ 
+ UnNerfPromptEnd:
+ 	db $06, $50
++
++UnNerfSSAnneLeft:
++	ld a, [wNumHoFTeams]
++	and a
++	jr z, .native
++	xor a
++	ret
++.native
++	ld a, [wUnNerfEventByte]
++	bit EV_SS_ANNE_LEFT_BIT, a
++	ret
++
++UnNerfLoadDestWarp:
++	push hl
++	ld e, a
++	ld b, BANK(UnNerfCabinLanding)
++	ld hl, UnNerfCabinLanding
++	call Bankswitch
++	pop hl
++	ld a, e
++	ret c
++	jp LoadDestinationWarpPosition
+ UnNerfHomeEnd:
+ 	ASSERT UnNerfHomeEnd <= FREE_HOME_END
+ 
+@@ -144,8 +169,8 @@
+ 	ld hl, UnNerfDockCheckCatch
+ 	jp Bankswitch
+ .removeShip
+-	ld b, BANK(UnNerfDockRemoveShip)
+-	ld hl, UnNerfDockRemoveShip
++	ld b, BANK(UnNerfDockShip)
++	ld hl, UnNerfDockShip
+ 	jp Bankswitch
+ 
+ VermilionDockTruckText:
+@@ -388,6 +413,51 @@
+ SECTION "Un-Nerf Map Load Site 2", ROM0[LTBM_CALL2 + 1]
+ 	dw UnNerfLoadTileBlockMap
+ 
++SECTION "Un-Nerf Rate Site", ROMX[RATE_SITE_ADDR], BANK[RATE_SITE_BANK]
++	ld b, BANK(UnNerfEncounterRate)
++	ld hl, UnNerfEncounterRate
++	call Bankswitch
++	ld a, l
++	jr c, RATE_CAN
++	jr RATE_INDOOR
++	nop
++	nop
++	nop
++	nop
++	nop
++	nop
++	nop
++	nop
++UnNerfRateSiteEnd:
++	ASSERT UnNerfRateSiteEnd == RATE_INDOOR
++
++SECTION "Un-Nerf Warp Landing Site", ROMX[LDWP_CALL_ADDR + 1], BANK[LDWP_CALL_BANK]
++	dw UnNerfLoadDestWarp
++
++SECTION "Un-Nerf SS Anne Check City", ROMX[SSANNE_CHECK_CITY_ADDR], BANK[SSANNE_CHECK_CITY_BANK]
++	call UnNerfSSAnneLeft
++	nop
++	nop
++
++SECTION "Un-Nerf SS Anne Check Sailor", ROMX[SSANNE_CHECK_SAILOR_ADDR], BANK[SSANNE_CHECK_SAILOR_BANK]
++	call UnNerfSSAnneLeft
++	nop
++	nop
++
++SECTION "Un-Nerf SS Anne Check Gambler", ROMX[SSANNE_CHECK_GAMBLER_ADDR], BANK[SSANNE_CHECK_GAMBLER_BANK]
++	call UnNerfSSAnneLeft
++	nop
++	nop
++
++SECTION "Un-Nerf Hidden Map", ROMX[HIDDEN_MAP_6F_ADDR], BANK[HIDDEN_MAP_6F_BANK]
++	db LANCES_ROOM
++
++SECTION "Un-Nerf Hidden Object", ROMX[HIDDEN_OBJ_6F_ADDR], BANK[HIDDEN_OBJ_6F_BANK]
++	db HIDDEN_ELIXER_Y, HIDDEN_ELIXER_X
++
++SECTION "Un-Nerf Hidden Coord", ROMX[HIDDEN_COORD_6F_ADDR], BANK[HIDDEN_COORD_6F_BANK]
++	db LANCES_ROOM, HIDDEN_ELIXER_Y, HIDDEN_ELIXER_X
++
+ SECTION "Un-Nerf Oaks Lab Script Pointer", ROMX[OAKS_LAB_NOOP_ENTRY_ADDR], BANK[OAKS_LAB_NOOP_ENTRY_BANK]
+ 	dw UnNerfOakLabScript
+ 
+@@ -401,7 +471,7 @@
+ 	ret nc
+ 	cp 1
+ 	jr nz, .newYork
+-	call UnNerfInSideGrass
++	call UnNerfTableBattle
+ 	jr nz, .newYork
+ 	ld a, [wEnemyMonSpecies2]
+ 	call UnNerfFindSideGrassSet
+@@ -417,7 +487,7 @@
+ 	ld a, PREDEF_WRITE_MON_MOVES
+ 	call Predef
+ 	pop de
+-	call UnNerfSideGrassCatch
++	call UnNerfTableBattle
+ 	jr nz, .newYork
+ 	ld a, [wcf91]
+ 	call UnNerfFindSideGrassSet
+@@ -547,19 +617,14 @@
+ 	inc hl
+ 	jr .loop
+ 
+-UnNerfSideGrassCatch:
++UnNerfTableBattle:
+ 	ld a, [wIsInBattle]
+ 	dec a
+-	ret nz
+-UnNerfInSideGrass:
+-	ld a, [wCurMap]
+-	cp ROUTE_1
+-	ret nz
+-	ld a, [wNumHoFTeams]
+-	and a
+-	jr z, .no
+-	ld a, [wXCoord]
+-	cp SIDE_GRASS_MAX_X + 1
++	jr nz, .no
++	ld a, [wCurEnemyLVL]
++	cp SIDE_GRASS_LEVEL
++	jr nz, .no
++	call UnNerfAreaLookupPos
+ 	jr nc, .no
+ 	xor a
+ 	ret
+@@ -567,9 +632,112 @@
+ 	or 1
+ 	ret
+ 
++UnNerfAreaLookupPos:
++	ld a, [wNumHoFTeams]
++	and a
++	ret z
++	ld hl, UnNerfAreaTable
++.row
++	ld a, [hl]
++	cp $ff
++	jr z, .none
++	ld b, a
++	ld a, [wCurMap]
++	cp b
++	jr nz, .next
++	push hl
++	inc hl
++	ld a, [wXCoord]
++	cp [hl]
++	jr c, .pop
++	inc hl
++	ld c, a
++	ld a, [hl]
++	cp c
++	jr c, .pop
++	inc hl
++	ld a, [wYCoord]
++	cp [hl]
++	jr c, .pop
++	inc hl
++	ld c, a
++	ld a, [hl]
++	cp c
++	jr c, .pop
++	pop hl
++	scf
++	ret
++.pop
++	pop hl
++.next
++	ld bc, AREA_ROW_SIZE
++	add hl, bc
++	jr .row
++.none
++	and a
++	ret
++
++UnNerfAreaLookupTile:
++	call UnNerfAreaLookupPos
++	ret nc
++	push hl
++	ld bc, AREA_KIND
++	add hl, bc
++	ld a, [hl]
++	pop hl
++	and KIND_MASK
++	cp KIND_ANY
++	jr z, .yes
++	cp KIND_WATER
++	ld a, [RATE_TILE]
++	jr z, .water
++	ld c, a
++	ld a, [wGrassTile]
++	cp c
++	jr z, .yes
++	and a
++	ret
++.water
++	cp WATER_TILE
++	jr z, .yes
++	and a
++	ret
++.yes
++	scf
++	ret
++
++UnNerfEncounterRate:
++	call UnNerfAreaLookupTile
++	jr nc, .native
++	ld bc, AREA_RATE
++	add hl, bc
++	ld a, [hl]
++	and a
++	jr z, .native
++	ld l, a
++	scf
++	ret
++.native
++	ld hl, RATE_TILE
++	ld c, [hl]
++	ld a, [wGrassTile]
++	cp c
++	ld a, [wGrassRate]
++	jr z, .yes
++	ld a, WATER_TILE
++	cp c
++	ld a, [wWaterRate]
++	jr z, .yes
++	and a
++	ret
++.yes
++	ld l, a
++	scf
++	ret
++
+ UnNerfWildHook:
+-	call UnNerfInSideGrass
+-	jr nz, .repel
++	call UnNerfAreaLookupTile
++	jr nc, .repel
+ 	call Random
+ 	ld l, a
+ 	ld h, 0
+@@ -632,28 +800,151 @@
+ 	ret
+ 
+ UnNerfStatExpValue:
+-	call UnNerfSideGrassCatch
++	call UnNerfTableBattle
+ 	ld a, 0
+ 	ret nz
+ 	dec a
+ 	ret
+ 
+-UnNerfRoute1Open:
++UnNerfMapBlocks:
++	ld a, [wNumHoFTeams]
++	and a
++	ret z
+ 	ld a, [wCurMap]
+-	cp ROUTE_1
++	ld c, a
++	ld hl, UnNerfBlockEdits
++.map
++	ld a, [hli]
++	cp $ff
++	jr z, .warps
++	ld b, [hl]
++	inc hl
++	cp c
++	jr z, .apply
++	ld a, b
++	add a
++	add b
++	ld e, a
++	ld d, 0
++	add hl, de
++	jr .map
++.apply
++	ld a, [hli]
++	ld e, a
++	ld a, [hli]
++	ld d, a
++	ld a, [hli]
++	ld [de], a
++	dec b
++	jr nz, .apply
++.warps
++	ld hl, UnNerfRamWarps
++.wmap
++	ld a, [hli]
++	cp $ff
++	ret z
++	cp c
++	ld a, [hli]
++	ld b, a
++	ld a, [hli]
++	ld e, a
++	jr z, .wfound
++	add a
++	add a
++	ld e, a
++	ld d, 0
++	add hl, de
++	jr .wmap
++.wfound
++	ld a, [wNumberOfWarps]
++	cp b
++	jr z, .wwrite
++	sub e
++	cp b
++	ret nz
++.wwrite
++	ld a, b
++	add e
++	ld [wNumberOfWarps], a
++	ld a, b
++	add a
++	add a
++	push hl
++	ld hl, wWarpEntries
++	add l
++	ld l, a
++	ld a, 0
++	adc h
++	ld h, a
++	ld d, h
++	ld a, l
++	pop hl
++	ld c, e
++	ld e, a
++	ld a, c
++	add a
++	add a
++	ld b, a
++.wcopy
++	ld a, [hli]
++	ld [de], a
++	inc de
++	dec b
++	jr nz, .wcopy
++	ret
++
++UnNerfDockShip:
++	ld a, [wNumHoFTeams]
++	and a
++	jr z, .native
++	ld hl, wUnNerfEventByte
++	bit EV_SS_ANNE_LEFT_BIT, [hl]
+ 	ret nz
++	ld a, [hl]
++	or (1 << EV_SS_ANNE_LEFT_BIT) | (1 << EV_STARTED_WALKING_BIT) | (1 << EV_WALKED_OUT_BIT)
++	ld [hl], a
++	ret
++.native
++	ld b, BANK(UnNerfDockRemoveShip)
++	ld hl, UnNerfDockRemoveShip
++	jp Bankswitch
++
++UnNerfCabinLanding:
+ 	ld a, [wNumHoFTeams]
+ 	and a
+ 	ret z
+-	ld a, BLOCK_TREES_A
+-	ld [wOverworldMap + ROUTE1_BAY_TOP], a
+-	ld a, BLOCK_TREES_B
+-	ld [wOverworldMap + ROUTE1_BAY_LEFT1], a
+-	ld [wOverworldMap + ROUTE1_BAY_LEFT2], a
+-	ld [wOverworldMap + ROUTE1_BAY_BOTTOM], a
+-	ld a, BLOCK_GRASS
+-	ld [wOverworldMap + ROUTE1_BAY_GRASS1], a
+-	ld [wOverworldMap + ROUTE1_BAY_GRASS2], a
++	ld a, [wCurMap]
++	ld b, a
++	ld hl, UnNerfRamWarpLandings
++.loop
++	ld a, [hli]
++	cp $ff
++	jr z, .no
++	cp b
++	ld a, [hli]
++	jr nz, .skip
++	cp e
++	jr nz, .skip
++	push de
++	ld de, wCurrentTileBlockMapViewPointer
++	ld c, 4
++.copy
++	ld a, [hli]
++	ld [de], a
++	inc de
++	dec c
++	jr nz, .copy
++	pop de
++	scf
++	ret
++.skip
++	inc hl
++	inc hl
++	inc hl
++	inc hl
++	jr .loop
++.no
++	and a
+ 	ret
+ 
+ UnNerfOakLabScriptFar:
+@@ -701,6 +992,8 @@
+ UnNerfShinyDVs:
+ 	db $fa, $aa
+ 
++INCLUDE "postgame_tables.inc"
++
+ UnNerfSideGrassSets:
+ INCLUDE "side_grass_table.inc"
+ UnNerfSideGrassSetsEnd:
+diff -ruN a/tools/build_jp.py b/tools/build_jp.py
+--- a/tools/build_jp.py	2026-12-01 07:04:16.904912427 -0500
++++ b/tools/build_jp.py	2026-12-01 07:04:16.928912818 -0500
+@@ -2,6 +2,7 @@
+ HERE = os.path.dirname(os.path.abspath(__file__))
+ sys.path.insert(0, HERE)
+ import discover as D
++import postgame_data as PG
+ 
+ SRC = os.path.join(HERE, "..", "source")
+ NAMES = {"aka": "Pocket Monsters - Aka (Japan) (SGB Enhanced) [Un-Nerf].gb", "midori": "Pocket Monsters - Midori (Japan) (SGB Enhanced) [Un-Nerf].gb", "ao": "Pocket Monsters - Ao (Japan) (SGB Enhanced) [Un-Nerf].gb"}
+@@ -72,7 +73,26 @@
+     for nm in ("dock", "truck", "ship", "catch", "hint", "texts", "oakmain", "oakstart", "oakwin"):
+         L.append("DEF FREE_%s EQU $%04x" % (nm.upper(), F[nm]["address"]))
+         L.append("DEF FREE_%s_BANK EQU %d" % (nm.upper(), F[nm]["bank"]))
++    for nm, k in (("RATE_SITE", "rate_site"), ("LDWP_CALL", "ldwp_call"), ("SSANNE_CHECK_CITY", "city_jr"), ("SSANNE_CHECK_SAILOR", "sailor_text"), ("SSANNE_CHECK_GAMBLER", "gambler_check"), ("HIDDEN_MAP_6F", "hidden_map_6f"), ("HIDDEN_OBJ_6F", "hidden_obj_6f"), ("HIDDEN_COORD_6F", "hidden_coord_6f")):
++        o = A[k] - 5 if k == "city_jr" else A[k] + 1 if k == "sailor_text" else A[k]
++        b2, a2 = split(o)
++        L.append("DEF %s_BANK EQU %d" % (nm, b2))
++        L.append("DEF %s_ADDR EQU $%04x" % (nm, a2))
++    L.append("DEF RATE_INDOOR EQU $%04x" % A["rate_indoor"])
++    L.append("DEF RATE_CAN EQU $%04x" % A["rate_can"])
++    L.append("DEF RATE_TILE EQU $%04x" % A["rate_tile"])
++    L.append("DEF LoadDestinationWarpPosition EQU $%04x" % A["LoadDestinationWarpPosition"])
++    for nm, k in (("SS_ANNE_B1F", "62"), ("SS_ANNE_B1F_ROOMS", "68")):
++        L.append("DEF %s_NATIVE_WARPS EQU %d" % (nm, PG.CABIN_WARPS[nm][0]))
+     open(os.path.join(outdir, "addrs.inc"), "w").write("\n".join(L) + "\n")
++    for nm, (mid, w, h) in PG.MAPS.items():
++        mi = A["maps"]["%02x" % mid]
++        assert (mi["width"], mi["height"]) == (w, h), nm
++    PG.check_old_blocks(lambda m: clean[A["maps"]["%02x" % PG.MAPS[m][0]]["blocks"]:A["maps"]["%02x" % PG.MAPS[m][0]]["blocks"] + PG.MAPS[m][1] * PG.MAPS[m][2]])
++    for nm, (native, ws) in PG.CABIN_WARPS.items():
++        mi = A["maps"]["%02x" % PG.MAPS[nm][0]]
++        assert mi["bank"] == 0x18
++    PG.write_inc(os.path.join(outdir, "postgame_tables.inc"), True)
+     obj = os.path.join(outdir, "unnerf.o")
+     out_gb = os.path.join(outdir, "out.gb")
+     subprocess.check_call(["rgbasm", "-I", outdir + os.sep, "-I", SRC + os.sep, "-o", obj, os.path.join(SRC, "unnerf_jp.asm")])
+@@ -105,7 +125,7 @@
+             i = j
+         else:
+             i += 1
+-    sites = [(A["pikachu_tmhm"] + 6, 1), (A["raichu_tmhm"] + 6, 1), (A["city_jr"], 2), (A["sailor_jr"], 2), (A["sailor_ticket"], A["sailor_end"] - A["sailor_ticket"]), (A["dock_script"], 3), (A["dock_textptrs"], 2), (A["add_site"], 5), (A["bat_site"], 5), (0x14E, 2), (A["oak_stub"] + 6, 2), (A["lab_faint_site"] + 1, 2), (0x147, 2), (0x14D, 1), (A["repel_site"], 18), (A["party_statexp_site"], 8), (A["box_statexp_site"], 8), (A["ltbm_calls"][0] + 1, 2), (A["ltbm_calls"][1] + 1, 2), (A["oaks_lab_noop_entry"], 2)]
++    sites = [(A["pikachu_tmhm"] + 6, 1), (A["raichu_tmhm"] + 6, 1), (A["city_jr"], 2), (A["sailor_jr"], 2), (A["sailor_ticket"], A["sailor_end"] - A["sailor_ticket"]), (A["dock_script"], 3), (A["dock_textptrs"], 2), (A["add_site"], 5), (A["bat_site"], 5), (0x14E, 2), (A["oak_stub"] + 6, 2), (A["lab_faint_site"] + 1, 2), (0x147, 2), (0x14D, 1), (A["repel_site"], 18), (A["party_statexp_site"], 8), (A["box_statexp_site"], 8), (A["ltbm_calls"][0] + 1, 2), (A["ltbm_calls"][1] + 1, 2), (A["oaks_lab_noop_entry"], 2), (A["rate_site"], 21), (A["ldwp_call"] + 1, 2), (A["city_jr"] - 5, 5), (A["sailor_text"] + 1, 5), (A["gambler_check"], 5), (A["hidden_map_6f"], 1), (A["hidden_obj_6f"], 2), (A["hidden_coord_6f"], 3)]
+     allowed = set(range(0x80000, 0x100000))
+     for o, n in sites:
+         allowed.update(range(o, o + n))
+diff -ruN a/tools/discover.py b/tools/discover.py
+--- a/tools/discover.py	2026-12-01 07:04:16.906912459 -0500
++++ b/tools/discover.py	2026-12-01 07:04:16.930912850 -0500
+@@ -208,6 +208,83 @@
+     o, g = one_rx(rom, "cd W 21 W fa %02x %02x c3 W" % (c & 255, c >> 8), 0x74000, 0x78000)
+     assert g[0] == A["EnableAutoTextBoxDrawing"] and A["champion_oak_text"] > 0x4000 + o % 0x4000
+ 
++HIDDEN_MAPS_HEAD = bytes.fromhex("262728292a2b2d34363a8a40414300")[:9]
++
++def map_tables(rom):
++    ms = list(rxb("e5 c5 4f 06 00 3e B cd ? ? 21 W 09 7e").finditer(rom, 0, 0x4000))
++    assert len(ms) == 1
++    b = ms[0].group(1)[0]
++    a = ms[0].group(2)[0] | ms[0].group(2)[1] << 8
++    banks = b * 0x4000 + a - 0x4000
++    return banks
++
++def map_info(rom, banks, ptrs, mid):
++    b = rom[banks + mid]
++    ha = rom[ptrs + 2 * mid] | rom[ptrs + 2 * mid + 1] << 8
++    h = b * 0x4000 + ha - 0x4000
++    w = lambda i: rom[h + i] | rom[h + i + 1] << 8
++    return {"bank": b, "header": h, "height": rom[h + 1], "width": rom[h + 2], "blocks": b * 0x4000 + w(3) - 0x4000}
++
++def discover_b5(rom, A):
++    H = A["h"]
++    o, g = one_rx(rom, "21 5c c4 4e fa W b9 fa W 28 19 3e 14 b9 fa W 28 11 fa W fe 25 38 ? fa W fe 03 28 ? fa W 47 f0 d3", 0x10000, 0x14000)
++    assert g[1] == A["wGrassRate"] and g[3] == H["wCurMap"] and g[5] == A["wGrassRate"]
++    A["rate_site"] = o
++    A["wGrassTile"] = g[0]
++    A["wWaterRate"] = g[2]
++    A["wCurMapTileset"] = g[4]
++    A["rate_tile"] = 0xC45C
++    A["rate_indoor"] = 0x4000 + (o + 21) % 0x4000
++    A["rate_can"] = 0x4000 + (o + 38) % 0x4000
++    o, g = one_rx(rom, "fa W fe ff 28 ? cd W fa W e6 01 ea W fa W e6 01 ea W", 0xC000, 0x10000)
++    assert g[0] == H["wDestinationWarpID"] and g[2] == H["wYCoord"] and g[4] == H["wXCoord"]
++    A["ldwp_call"] = o + 7
++    assert rom[o + 7] == 0xCD
++    A["LoadDestinationWarpPosition"] = g[1]
++    l = g[1]
++    assert rom[l:l + 12] == bytes.fromhex("47f0b8f5fa0dcfe0b8ea0020")
++    assert rom[l + 22] == 0x11
++    A["wCurrentTileBlockMapViewPointer"] = rom[l + 23] | rom[l + 24] << 8
++    assert A["wCurrentTileBlockMapViewPointer"] == H["wYCoord"] - 2
++    A["wWarpEntries"] = A["wNumberOfWarps"] + 1
++    A["wYCoord"] = H["wYCoord"]
++    ev = A["ev_byte"]
++    sites = [m.start() for m in re.finditer(re.escape(bytes([0xFA, ev & 255, ev >> 8, 0xCB, 0x57])), rom)]
++    assert len(sites) == 3, sites
++    assert A["city_jr"] - 5 in sites and A["sailor_text"] + 1 in sites
++    gam = [s for s in sites if s not in (A["city_jr"] - 5, A["sailor_text"] + 1)][0]
++    assert rom[gam - 1] == 0x08 and rom[gam + 5] == 0x20 and rom[gam + 7] == 0x21 and gam // 0x4000 == A["city_jr"] // 0x4000
++    A["ssanne_checks"] = sorted(sites)
++    A["gambler_check"] = gam
++    hm = rom.find(bytes.fromhex("262728292a2b2d3436383a4041438d595c81"))
++    assert hm > 0 and rom.count(bytes.fromhex("262728292a2b2d3436383a4041438d595c81")) == 1
++    end = rom.index(b"\xff", hm)
++    lst = rom[hm:end]
++    assert lst.count(0x6F) == 1 and 0x71 not in lst
++    A["hidden_maps"] = hm
++    A["hidden_map_6f"] = hm + lst.index(0x6F)
++    ms = [m.start() for m in re.finditer(rb"\xff\x0b\x0e\x53\x1d..\xff", rom, re.S)]
++    assert len(ms) == 1
++    A["hidden_obj_6f"] = ms[0] + 1
++    ms = [m.start() for m in re.finditer(rb"\x6f\x0b\x0e", rom)]
++    assert len(ms) == 1
++    A["hidden_coord_6f"] = ms[0]
++    banks = map_tables(rom)
++    r1 = bytes.fromhex("0a4d52524f315052524e0a4d0a0a0a310a0a744e")
++    ro = A["route1_blocks"]
++    ra = 0x4000 + ro % 0x4000
++    hs = [m.start() for m in re.finditer(re.escape(bytes([0, 18, 10, ra & 255, ra >> 8])), rom)]
++    assert len(hs) == 1
++    ha = 0x4000 + hs[0] % 0x4000
++    ptrs = [t for t in range(0x4000 - 0x200) if (rom[t + 24] | rom[t + 25] << 8) == ha and all(0x4000 <= (rom[t + 2 * i] | rom[t + 2 * i + 1] << 8) < 0x8000 for i in range(37))]
++    assert len(ptrs) == 1
++    A["MapHeaderBanks"] = banks
++    A["MapHeaderPointers"] = ptrs[0]
++    A["maps"] = {}
++    for mid in (0x01, 0x02, 0x03, 0x05, 0x07, 0x0A, 0x0C, 0x0D, 0x11, 0x17, 0x18, 0x19, 0x1B, 0x1D, 0x22, 0x23, 0x24, 0x62, 0x68, 0x71):
++        A["maps"]["%02x" % mid] = map_info(rom, banks, ptrs[0], mid)
++    assert A["maps"]["0c"]["blocks"] == ro
++
+ def discover(path):
+     rom = open(path, "rb").read()
+     assert len(rom) == 0x80000 and rom[0x147] == 0x03 and rom[0x148] == 0x04
+@@ -317,6 +394,7 @@
+     discover_oak(rom, A)
+     discover_test_ram(rom, A)
+     discover_b4(rom, A)
++    discover_b5(rom, A)
+     A["free"] = free_space(rom)
+     A["rom_sha1"] = hashlib.sha1(rom).hexdigest()
+     return A
+diff -ruN a/tools/make_en_diff.py b/tools/make_en_diff.py
+--- a/tools/make_en_diff.py	2026-12-01 07:04:16.910912525 -0500
++++ b/tools/make_en_diff.py	2026-12-01 07:04:16.934912916 -0500
+@@ -1,9 +1,9 @@
+ import difflib, os, subprocess, sys
+ 
+-NEW_FILES = ["engine/battle/unnerf_battle_moves.asm", "engine/pokemon/unnerf_add_mon_moves.asm", "engine/unnerf_side_grass.asm", "engine/unnerf_side_grass_sets.asm", "home/unnerf_oak.asm", "macros/unnerf.asm", "scripts/OaksLabUnNerf.asm", "scripts/VermilionDockUnNerf.asm"]
++NEW_FILES = ["engine/battle/unnerf_battle_moves.asm", "engine/pokemon/unnerf_add_mon_moves.asm", "engine/unnerf_side_grass.asm", "engine/unnerf_side_grass_sets.asm", "engine/unnerf_postgame_tables.asm", "data/maps/objects/SSAnneUnNerf.asm", "home/unnerf_oak.asm", "macros/unnerf.asm", "scripts/OaksLabUnNerf.asm", "scripts/VermilionDockUnNerf.asm"]
+ 
+-def make(base, tree):
+-    files = subprocess.check_output(["git", "-C", base, "ls-files"], text=True).split("\n")
++def make(base, tree, listing=None):
++    files = subprocess.check_output(["git", "-C", listing or base, "ls-files"], text=True).split("\n")
+     files = sorted(set(f for f in files if f) | set(NEW_FILES))
+     out = []
+     for f in files:
+@@ -24,4 +24,4 @@
+     return "".join(out)
+ 
+ if __name__ == "__main__":
+-    sys.stdout.write(make(sys.argv[1], sys.argv[2]))
++    sys.stdout.write(make(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else None))
+diff -ruN a/tools/postgame_data.py b/tools/postgame_data.py
+--- a/tools/postgame_data.py	1969-12-31 19:00:00.000000000 -0500
++++ b/tools/postgame_data.py	2026-12-01 07:04:16.941913030 -0500
+@@ -0,0 +1,182 @@
++import os, re
++
++MAPS = {
++    "VIRIDIAN_CITY": (0x01, 20, 18),
++    "PEWTER_CITY": (0x02, 20, 18),
++    "CERULEAN_CITY": (0x03, 20, 18),
++    "VERMILION_CITY": (0x05, 20, 18),
++    "FUCHSIA_CITY": (0x07, 20, 18),
++    "SAFFRON_CITY": (0x0A, 20, 18),
++    "ROUTE_1": (0x0C, 10, 18),
++    "ROUTE_2": (0x0D, 10, 36),
++    "ROUTE_6": (0x11, 10, 18),
++    "ROUTE_12": (0x17, 10, 54),
++    "ROUTE_13": (0x18, 30, 9),
++    "ROUTE_14": (0x19, 10, 27),
++    "ROUTE_16": (0x1B, 20, 9),
++    "ROUTE_18": (0x1D, 25, 9),
++    "ROUTE_23": (0x22, 10, 72),
++    "ROUTE_24": (0x23, 10, 18),
++    "ROUTE_25": (0x24, 30, 9),
++    "SS_ANNE_B1F": (0x62, 15, 4),
++    "SS_ANNE_B1F_ROOMS": (0x68, 12, 8),
++    "LANCES_ROOM": (0x71, 13, 13),
++}
++
++def _cells(xs, ys, old, new):
++    return [((x, y), old, new) for y in ys for x in xs]
++
++RECIPES = [
++    ("R1-bay", "ROUTE_1", [((1, 6), 0x6E, 0x0F), ((0, 7), 0x0A, 0x13), ((0, 8), 0x0A, 0x13), ((1, 7), 0x4D, 0x0B), ((1, 8), 0x4D, 0x0B), ((1, 9), 0x4D, 0x13)]),
++    ("R1-top-strips", "ROUTE_1", _cells([2, 3, 7, 8], [0], 0x52, 0x0A)),
++    ("Lance-side-room", "LANCES_ROOM", _cells([10], [4, 5, 6], 0x03, 0x4B) + _cells([11], [4, 5, 6], 0x03, 0x4C) + [((10, 7), 0x01, 0x5B), ((11, 7), 0x01, 0x55)]),
++    ("R25-lake", "ROUTE_25", [((22, 6), 0x52, 0x0A)]),
++    ("R6-pond", "ROUTE_6", [((1, 14), 0x63, 0x51)]),
++    ("Fuchsia-pond", "FUCHSIA_CITY", [((6, 8), 0x6D, 0x4C)]),
++    ("R12-pond", "ROUTE_12", [((9, 2), 0x43, 0x19), ((9, 3), 0x6B, 0x19)]),
++    ("R24-pond", "ROUTE_24", [((7, 11), 0x4D, 0x53), ((8, 17), 0x43, 0x6B), ((9, 17), 0x43, 0x6B)]),
++    ("R16-pond", "ROUTE_16", [((7, 7), 0x51, 0x31), ((6, 8), 0x4E, 0x50), ((7, 8), 0x1D, 0x6B), ((8, 8), 0x1F, 0x6B), ((9, 8), 0x1F, 0x6B)]),
++    ("R2-grass", "ROUTE_2", [((3, 7), 0x52, 0x0A), ((1, 9), 0x1A, 0x0A)]),
++    ("R2-north", "ROUTE_2", [((1, 5), 0x6D, 0x40)]),
++    ("R2-south", "ROUTE_2", [((3, 21), 0x52, 0x0A), ((0, 21), 0x52, 0x0A)]),
++    ("SSAnne-cabin6", "SS_ANNE_B1F", [((13, 1), 0x05, 0x19)]),
++    ("R13-channel", "ROUTE_13", _cells(range(2, 9), [8], 0x1F, 0x6B) + _cells(range(9, 17), [8], 0x43, 0x6B) + [((17, 8), 0x19, 0x15), ((12, 6), 0x77, 0x08)]),
++    ("R14-east-water", "ROUTE_14", _cells([9], range(10, 25), None, 0x19) + [((9, 25), 0x43, 0x0F), ((8, 15), 0x4D, 0x0A)]),
++    ("R18-field", "ROUTE_18", [((21, 6), 0x4D, 0x53)]),
++    ("R23-a", "ROUTE_23", [((2, 4), 0x42, 0x2A)]),
++    ("R23-b", "ROUTE_23", [((4, 7), 0x42, 0x2A)]),
++    ("R23-c", "ROUTE_23", [((2, 8), 0x42, 0x2A)]),
++    ("R23-e", "ROUTE_23", [((8, 68), 0x1A, 0x41), ((8, 69), 0x28, 0x41)]),
++    ("Saffron-top-left", "SAFFRON_CITY", [((1, 0), 0x52, 0x0A), ((5, 0), 0x4F, 0x0F)]),
++    ("Saffron-top-right", "SAFFRON_CITY", [((19, 0), 0x39, 0x08), ((19, 1), 0x00, 0x4D)]),
++    ("Viridian-SW", "VIRIDIAN_CITY", [((2, 15), 0x77, 0x31), ((5, 17), 0x0A, 0x0F), ((6, 17), 0x4D, 0x0F)]),
++    ("Viridian-SE", "VIRIDIAN_CITY", [((15, 15), 0x77, 0x31), ((14, 17), 0x4E, 0x0F)]),
++    ("Pewter-SE", "PEWTER_CITY", _cells(range(15, 19), [17], 0x0A, 0x77) + [((17, 14), 0x4D, 0x53)] + _cells([19], range(13, 17), 0x0A, 0x4D) + [((19, 17), 0x0A, 0x4F)]),
++    ("Pewter-SW", "PEWTER_CITY", [((2, 16), 0x51, 0x0A), ((0, 17), 0x0A, 0x0F)] + _cells(range(1, 6), [17], 0x0A, 0x52)),
++    ("Cerulean-SW", "CERULEAN_CITY", _cells([0], range(13, 17), 0x74, 0x4E) + [((0, 17), 0x74, 0x50)] + _cells(range(1, 5), [17], 0x74, 0x77) + [((2, 16), 0x50, 0x52)]),
++    ("Vermilion-NE", "VERMILION_CITY", _cells(range(15, 19), [0], 0x31, 0x51) + [((19, 0), 0x31, 0x3A)] + _cells([19], range(1, 4), 0x31, 0x4D) + [((15, 1), 0x77, 0x08)]),
++]
++
++KIND_GRASS, KIND_WATER, KIND_ANY = 1, 2, 3
++LIST_SETS = 0x00
++AREAS = [
++    ("ROUTE_1", 2, 3, 14, 17, KIND_GRASS, 0),
++    ("ROUTE_2", 0, 7, 20, 21, KIND_GRASS, 25),
++    ("ROUTE_25", 56, 59, 2, 13, KIND_WATER, 25),
++    ("ROUTE_25", 36, 59, 14, 17, KIND_WATER, 25),
++    ("ROUTE_24", 16, 19, 22, 34, KIND_WATER, 25),
++    ("ROUTE_6", 0, 6, 32, 35, KIND_WATER, 25),
++    ("ROUTE_12", 16, 18, 4, 7, KIND_WATER, 25),
++    ("ROUTE_16", 14, 23, 16, 17, KIND_WATER, 25),
++    ("FUCHSIA_CITY", 5, 11, 16, 18, KIND_WATER, 25),
++    ("ROUTE_13", 4, 34, 14, 16, KIND_WATER, 25),
++    ("ROUTE_14", 16, 18, 20, 49, KIND_WATER, 25),
++]
++
++CABIN_WARPS = {
++    "SS_ANNE_B1F": (6, [(27, 3, 10, "SS_ANNE_B1F_ROOMS")]),
++    "SS_ANNE_B1F_ROOMS": (10, [(22, 15, 6, "SS_ANNE_B1F"), (23, 15, 6, "SS_ANNE_B1F")]),
++}
++
++HIDDEN_MAX_ELIXER = {"old": ("UNUSED_MAP_6F", 0x6F, 14, 11), "new": ("LANCES_ROOM", 0x71, 22, 1), "item": 0x53}
++
++OVERWORLD_MAP = 0xC6E8
++CUT_SOURCE_BLOCKS = {0x32, 0x33, 0x34, 0x35, 0x60, 0x0B, 0x3C, 0x3F, 0x3D}
++CUT_ALLOWED = {("ROUTE_1", 0x0B)}
++
++def ow_offset(name, bx, by):
++    mid, w, h = MAPS[name]
++    assert 0 <= bx < w and 0 <= by < h, (name, bx, by)
++    return (by + 3) * (w + 6) + bx + 3
++
++def warp_landing(name, x, y):
++    mid, w, h = MAPS[name]
++    return OVERWORLD_MAP + 7 + w + (w + 6) * (y >> 1) + (x >> 1), y, x
++
++def merged():
++    per = {}
++    order = []
++    for rname, mname, rows in RECIPES:
++        if mname not in per:
++            per[mname] = {}
++            order.append(mname)
++        for (bx, by), old, new in rows:
++            assert (bx, by) not in per[mname] or per[mname][(bx, by)][1] == new, (rname, bx, by)
++            per[mname][(bx, by)] = (old, new, rname)
++    return order, per
++
++def check_old_blocks(blocks_of):
++    order, per = merged()
++    for m in order:
++        data = blocks_of(m)
++        mid, w, h = MAPS[m]
++        assert len(data) >= w * h, m
++        for (bx, by), (old, new, rn) in per[m].items():
++            cur = data[by * w + bx]
++            assert old is None or cur == old, (m, bx, by, hex(cur), hex(old))
++            assert cur != new, (m, bx, by)
++            assert new not in CUT_SOURCE_BLOCKS or (m, new) in CUT_ALLOWED, (m, bx, by, hex(new))
++    return True
++
++def block_table_lines():
++    order, per = merged()
++    L = ["UnNerfBlockEdits:"]
++    n = 0
++    for m in order:
++        mid, w, h = MAPS[m]
++        rows = sorted(per[m].items(), key=lambda kv: (kv[0][1], kv[0][0]))
++        L.append("\tdb $%02x, %d" % (mid, len(rows)))
++        for (bx, by), (old, new, rn) in rows:
++            L.append("\tdw wOverworldMap + %d" % ow_offset(m, bx, by))
++            L.append("\tdb $%02x" % new)
++            n += 1
++    L.append("\tdb $ff")
++    return L, n, len(order)
++
++def area_table_lines():
++    L = ["UnNerfAreaTable:"]
++    for m, x0, x1, y0, y1, kind, rate in AREAS:
++        L.append("\tdb $%02x, %d, %d, %d, %d, $%02x, %d" % (MAPS[m][0], x0, x1, y0, y1, kind | LIST_SETS, rate))
++    L.append("\tdb $ff")
++    return L
++
++def ram_warp_lines():
++    L = ["UnNerfRamWarps:"]
++    for m in ("SS_ANNE_B1F", "SS_ANNE_B1F_ROOMS"):
++        native, ws = CABIN_WARPS[m]
++        L.append("\tdb $%02x, %d, %d" % (MAPS[m][0], native, len(ws)))
++        for x, y, di, dm in ws:
++            L.append("\tdb %d, %d, %d, $%02x" % (y, x, di, MAPS[dm][0]))
++    L.append("\tdb $ff")
++    L.append("UnNerfRamWarpLandings:")
++    for m in ("SS_ANNE_B1F", "SS_ANNE_B1F_ROOMS"):
++        native, ws = CABIN_WARPS[m]
++        for k, (x, y, di, dm) in enumerate(ws):
++            vp, yy, xx = warp_landing(m, x, y)
++            L.append("\tdb $%02x, %d" % (MAPS[m][0], native + k))
++            L.append("\tdw $%04x" % vp)
++            L.append("\tdb %d, %d" % (yy, xx))
++    L.append("\tdb $ff")
++    return L
++
++def write_inc(path, ram_warps):
++    L, n, nm = block_table_lines()
++    L += area_table_lines()
++    if ram_warps:
++        L += ram_warp_lines()
++    open(path, "w").write("\n".join(L) + "\n")
++    return n, nm
++
++def blocks_from_tree(tree):
++    files = {}
++    pending = []
++    for line in open(os.path.join(tree, "maps.asm")):
++        for m in re.finditer(r"(\w+)_Blocks:", line):
++            pending.append(m.group(1))
++        m = re.search(r'INCBIN\s+"(maps/[^"]+)"', line)
++        if m:
++            for p in pending:
++                files[p] = m.group(1)
++            pending = []
++    names = {"VIRIDIAN_CITY": "ViridianCity", "PEWTER_CITY": "PewterCity", "CERULEAN_CITY": "CeruleanCity", "VERMILION_CITY": "VermilionCity", "FUCHSIA_CITY": "FuchsiaCity", "SAFFRON_CITY": "SaffronCity", "ROUTE_1": "Route1", "ROUTE_2": "Route2", "ROUTE_6": "Route6", "ROUTE_12": "Route12", "ROUTE_13": "Route13", "ROUTE_14": "Route14", "ROUTE_16": "Route16", "ROUTE_18": "Route18", "ROUTE_23": "Route23", "ROUTE_24": "Route24", "ROUTE_25": "Route25", "SS_ANNE_B1F": "SSAnneB1F", "SS_ANNE_B1F_ROOMS": "SSAnneB1FRooms", "LANCES_ROOM": "LancesRoom"}
++    return lambda m: open(os.path.join(tree, files[names[m]]), "rb").read()
+diff -ruN a/tools/postgame_static.py b/tools/postgame_static.py
+--- a/tools/postgame_static.py	1969-12-31 19:00:00.000000000 -0500
++++ b/tools/postgame_static.py	2026-12-01 07:04:16.942913046 -0500
+@@ -0,0 +1,187 @@
++import json, os, re, sys
++from collections import defaultdict
++HERE = os.path.dirname(os.path.abspath(__file__))
++sys.path.insert(0, HERE)
++import postgame_data as P
++import reachcheck as C
++
++DIRS = {"UP": (0, -1), "DOWN": (0, 1), "LEFT": (-1, 0), "RIGHT": (1, 0)}
++
++def union_blocks():
++    order, per = P.merged()
++    return {m: {p: v[1] for p, v in per[m].items()} for m in order}
++
++def union_warps():
++    out = {}
++    for m, (native, ws) in P.CABIN_WARPS.items():
++        out[m] = [(x, y, dm, di + 1) for x, y, di, dm in ws]
++    return out
++
++def corner_tiles(H, mm, x, y):
++    return H.tiles_at(mm, x, y, "ll", base_only=True) | H.tiles_at(mm, x, y, "lr", base_only=True)
++
++def run(repo, compare_trees=()):
++    R = {"repo": repo}
++    H0, r0, c0, g0 = C.base(repo)
++    blocks = union_blocks()
++    for tree in compare_trees:
++        f = P.blocks_from_tree(tree)
++        for m in blocks:
++            mm = H0.maps[m]
++            assert list(f(m)[:mm.w * mm.h]) == mm.blocks, (tree, m)
++    rep, H1, r1 = C.evaluate(repo, "union", blocks=blocks, warps_add=union_warps(), quiet=True)
++    c1 = H1.cells(r1)
++    new = {m: sorted(c1[m] - c0.get(m, set())) for m in c1 if c1[m] - c0.get(m, set())}
++    R["new_cells"] = {m: len(v) for m, v in new.items()}
++    R["native_cells"] = {m: sorted(list(p) for p in c0.get(m, set())) for m in new}
++    R["union_cells"] = {m: sorted(list(p) for p in c1.get(m, set())) for m in new}
++    gw = {}
++    for m in {a[0] for a in P.AREAS}:
++        mm0 = H0.maps[m]
++        gw[m] = {"G": sorted(list(p) for p in c0.get(m, set()) if H0.kind(mm0, *p) == "G"), "w": sorted(list(p) for p in c0.get(m, set()) if H0.kind(mm0, *p) == "w")}
++    R["native_gw"] = gw
++    kinds = {}
++    for m, v in new.items():
++        mm1 = H1.maps[m]
++        kinds[m] = {"%d,%d" % p: H1.kind(mm1, *p) for p in v}
++    R["new_cell_kind"] = kinds
++    R["water_tileset"] = {m: H1.maps[m].ts in H1.WATER_TS for m in new}
++    att = set()
++    for m, v in new.items():
++        mm = H1.maps[m]
++        for (x, y) in v:
++            for dx, dy in DIRS.values():
++                tm, tx, ty, ft = H1.front(mm, x, y, dx, dy)
++                if tm is not None and (tx, ty) in c0.get(tm.const, set()):
++                    att.add((tm.const, tx, ty))
++    R["attach_cells"] = sorted(list(a) for a in att)
++    R["attach_kind"] = {"%s,%d,%d" % a: H0.kind(H0.maps[a[0]], a[1], a[2]) for a in att}
++    R["union_all"] = {m: sorted(list(p) for p in v) for m, v in c1.items() if v}
++    R["map_widths"] = {m: [mm.w, mm.h] for m, mm in H1.maps.items()}
++    R["map_ids_order"] = sorted(H1.maps)
++    R["objects"] = {m: [[x, y, s, mv] for x, y, s, mv in H1.maps[m].objs] for m in new}
++    R["new_cell_list"] = {m: [list(p) for p in v] for m, v in new.items()}
++    R["components"] = rep["new_cells"]
++    R["traps"] = rep["traps"]
++    R["lost"] = rep["lost"]
++    R["retiled"] = rep["retiled_base_cells"]
++    R["new_edges"] = rep["new_edges"]
++    R["gate_break"] = rep["gate_break"]
++    R["attachments"] = rep["attachments"]
++    allowed_maps = set(blocks) | {"ROUTE_4", "ROUTE_11", "ROUTE_6", "SS_ANNE_B1F_ROOMS"}
++    R["unexpected_maps"] = sorted(set(new) - allowed_maps)
++    strip = []
++    for m, d in blocks.items():
++        mm0 = H0.maps[m]
++        mm1 = H1.maps[m]
++        for (bx, by) in sorted(d):
++            for cd, tn, tc, off in mm0.conns:
++                dist = {"north": by, "south": mm0.h - 1 - by, "west": bx, "east": mm0.w - 1 - bx}[cd]
++                if dist != 0 or tc not in H0.maps:
++                    continue
++                nm = H0.maps[tc]
++                if cd in ("north", "south"):
++                    yy = 2 * by if cd == "north" else 2 * by + 1
++                    cells = [(2 * bx, yy), (2 * bx + 1, yy)]
++                    fac = [(x - 2 * off, nm.h * 2 - 1 if cd == "north" else 0) for x, _ in cells]
++                else:
++                    xx = 2 * bx if cd == "west" else 2 * bx + 1
++                    cells = [(xx, 2 * by), (xx, 2 * by + 1)]
++                    fac = [(nm.w * 2 - 1 if cd == "west" else 0, y - 2 * off) for _, y in cells]
++                for (x, y), (fx, fy) in zip(cells, fac):
++                    if not (0 <= fx < nm.w * 2 and 0 <= fy < nm.h * 2):
++                        continue
++                    t0 = H0.tiles_at(mm0, x, y, base_only=True)
++                    t1 = H1.tiles_at(mm1, x, y, base_only=True)
++                    a = (bool(t0 & mm0.coll), mm0.ts in H0.WATER_TS and bool(t0 & {0x14, 0x32, 0x48}))
++                    b = (bool(t1 & mm1.coll), mm1.ts in H1.WATER_TS and bool(t1 & {0x14, 0x32, 0x48}))
++                    if a == b:
++                        continue
++                    reach = (fx, fy) in c1.get(tc, set())
++                    strip.append({"map": m, "block": [bx, by], "cell": [x, y], "edge": cd, "rom": a, "new": b, "neighbour": tc, "facing": [fx, fy], "facing_reachable": reach})
++    R["strip_changes"] = strip
++    R["strip_problems"] = [s for s in strip if s["facing_reachable"]]
++    rects = []
++    covered = defaultdict(set)
++    for m, x0, x1, y0, y1, kind, rate in P.AREAS:
++        mm0 = H0.maps[m]
++        mm1 = H1.maps[m]
++        g = H0.ts_grass[mm0.ts]
++        bad = []
++        for (x, y) in c0.get(m, set()):
++            if x0 <= x <= x1 and y0 <= y <= y1:
++                t = corner_tiles(H0, mm0, x, y)
++                if 0x14 in t or (g is not None and g in t):
++                    bad.append((x, y))
++        hits = []
++        for (x, y) in new.get(m, []):
++            if x0 <= x <= x1 and y0 <= y <= y1:
++                k = H1.kind(mm1, x, y)
++                if (kind == P.KIND_GRASS and k == "G") or (kind == P.KIND_WATER and k == "w"):
++                    hits.append((x, y))
++                    covered[m].add((x, y))
++        rects.append({"map": m, "box": [x0, x1, y0, y1], "kind": kind, "native_grass_or_water_inside": sorted(bad), "new_cells_of_kind": len(hits)})
++    R["rects"] = rects
++    uncovered = {}
++    for m, v in new.items():
++        mm1 = H1.maps[m]
++        if m not in {a[0] for a in P.AREAS}:
++            continue
++        u = [p for p in v if H1.kind(mm1, *p) in ("G", "w") and p not in covered[m]]
++        if u:
++            uncovered[m] = u
++    R["new_grass_water_outside_rects"] = uncovered
++    sight = []
++    for m, v in new.items():
++        mm = H0.maps[m]
++        p = os.path.join(repo, "data/maps/objects", mm.name + ".asm")
++        t = open(p).read()
++        vs = set(v)
++        for mo in re.finditer(r"object_event\s+(\d+),\s*(\d+),\s*(\w+),\s*(\w+),\s*(\w+),\s*(\w+),\s*(OPP_\w+),\s*(\d+)", t):
++            x, y, d = int(mo.group(1)), int(mo.group(2)), mo.group(5)
++            dirs = [DIRS[d]] if d in DIRS else list(DIRS.values())
++            for dx, dy in dirs:
++                hit = [(x + dx * k, y + dy * k) for k in range(1, 6) if (x + dx * k, y + dy * k) in vs]
++                if hit:
++                    sight.append({"map": m, "trainer": [x, y], "opp": mo.group(7), "facing": d, "sees_new_cells": hit, "dist": abs(hit[0][0] - x) + abs(hit[0][1] - y)})
++    R["sight"] = sight
++    walkers = []
++    for m, v in new.items():
++        mm = H0.maps[m]
++        for x, y, s, mv in mm.objs:
++            if mv == "WALK":
++                d = min(abs(x - a) + abs(y - b) for a, b in v)
++                if d <= 5:
++                    walkers.append({"map": m, "obj": [x, y], "sprite": s, "dist": d})
++    R["walkers"] = walkers
++    cutadj = []
++    for m, v in new.items():
++        mm = H1.maps[m]
++        vs = set(v)
++        for (x, y) in v:
++            for dx, dy in DIRS.values():
++                nx, ny = x + dx, y + dy
++                if not (0 <= nx < mm.w * 2 and 0 <= ny < mm.h * 2) or (nx, ny) in vs:
++                    continue
++                b = mm.blocks[(ny // 2) * mm.w + nx // 2]
++                if b in P.CUT_SOURCE_BLOCKS and (nx, ny) not in c0.get(m, set()) and (m, b) not in P.CUT_ALLOWED:
++                    cutadj.append((m, x, y, nx, ny, b))
++    R["cut_adjacent"] = cutadj
++    lance = H1.maps["LANCES_ROOM"]
++    hx, hy = P.HIDDEN_MAX_ELIXER["new"][2], P.HIDDEN_MAX_ELIXER["new"][3]
++    R["hidden_item_face_cell_new"] = (hx, hy + 1) in set(map(tuple, new.get("LANCES_ROOM", [])))
++    R["hidden_item_cell_native_reachable"] = (hx, hy + 1) in c0.get("LANCES_ROOM", set())
++    R["ok"] = (not R["traps"] and not R["lost"] and not R["retiled"] and not R["new_edges"] and not R["gate_break"] and not R["unexpected_maps"]
++               and not R["strip_problems"] and all(not r["native_grass_or_water_inside"] and r["new_cells_of_kind"] > 0 for r in rects)
++               and not uncovered and all(s["dist"] > 2 for s in sight) and R["hidden_item_face_cell_new"] and not R["hidden_item_cell_native_reachable"])
++    return R
++
++if __name__ == "__main__":
++    repo = sys.argv[1]
++    trees = sys.argv[3:] if len(sys.argv) > 3 else []
++    R = run(repo, trees)
++    json.dump(R, open(sys.argv[2], "w"), indent=1, default=list)
++    for k in ("new_cells", "components", "traps", "lost", "retiled", "new_edges", "gate_break", "attachments", "unexpected_maps", "strip_changes", "strip_problems", "new_grass_water_outside_rects", "sight", "walkers", "cut_adjacent", "hidden_item_face_cell_new", "hidden_item_cell_native_reachable", "ok"):
++        print(k, R[k])
++    for r in R["rects"]:
++        print("rect", r)
+diff -ruN a/tools/reachcheck.py b/tools/reachcheck.py
+--- a/tools/reachcheck.py	1969-12-31 19:00:00.000000000 -0500
++++ b/tools/reachcheck.py	2026-12-01 07:04:16.944913079 -0500
+@@ -0,0 +1,157 @@
++import sys, os
++from collections import defaultdict, deque
++sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
++import reachmodel as hz
++
++GATES = [(False, False), (True, False), (False, True), (True, True)]
++_cache = {}
++
++
++def base(repo):
++    if repo not in _cache:
++        H = hz.Model(repo)
++        r = H.flood()
++        g = {cfg: H.cells(H.flood(cut=cfg[0], surf=cfg[1], seeds=[H.newgame])) for cfg in GATES}
++        _cache[repo] = (H, r, H.cells(r), g)
++    return _cache[repo]
++
++
++def comps_of(cells):
++    cells = set(cells); out = []
++    while cells:
++        s = cells.pop(); comp = [s]; st = [s]
++        while st:
++            p = st.pop()
++            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
++                q = (p[0] + dx, p[1] + dy)
++                if q in cells:
++                    cells.remove(q); comp.append(q); st.append(q)
++        out.append(comp)
++    return out
++
++
++def bbox(cs):
++    xs = [p[0] for p in cs]; ys = [p[1] for p in cs]
++    return 'x%d-%d y%d-%d' % (min(xs), max(xs), min(ys), max(ys))
++
++
++def strict_component(H, c, start, allowed):
++    mm = H.maps[c]
++    solid = {(x, y) for x, y, s, mv in mm.objs if mv == 'STAY'}
++    seen = {start}; q = deque([start])
++    while q:
++        x, y = q.popleft()
++        here = H.tiles_at(mm, x, y, base_only=True)
++        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
++            nx, ny = x + dx, y + dy
++            if (nx, ny) in seen or (nx, ny) not in allowed or (nx, ny) in solid:
++                continue
++            if not (0 <= nx < mm.w * 2 and 0 <= ny < mm.h * 2):
++                continue
++            ft = H.tiles_at(mm, nx, ny, base_only=True)
++            ok = any(a in mm.coll and (mm.ts, a, b) not in H.PAIR_LAND and (mm.ts, b, a) not in H.PAIR_LAND for a in ft for b in here)
++            if not ok and mm.ts in H.WATER_TS:
++                ok = any(a in (0x14, 0x32, 0x48) and (mm.ts, a, b) not in H.PAIR_WATER and (mm.ts, b, a) not in H.PAIR_WATER for a in ft for b in here)
++            if ok:
++                seen.add((nx, ny)); q.append((nx, ny))
++    return seen
++
++
++def evaluate(repo, name, blocks=None, warps_add=None, warps_set=None, target=None, quiet=False, extra_seeds=(), gates=True):
++    H0, r0, c0, g0 = base(repo)
++    H1 = H0.patch(blocks=blocks, warps_add=warps_add, warps_set=warps_set)
++    r1 = H1.flood(extra_seeds=extra_seeds)
++    c1 = H1.cells(r1)
++    rep = {'name': name}
++    tgt_ok = None
++    if target:
++        tc, cells = target
++        got = c1.get(tc, set()) & cells
++        tgt_ok = (len(got), len(cells))
++    rep['target'] = tgt_ok
++    lost = {c: c0[c] - c1.get(c, set()) for c in c0 if c0[c] - c1.get(c, set())}
++    rep['lost'] = {c: len(v) for c, v in lost.items()}
++    retiled = []
++    for c, d in (blocks or {}).items():
++        mm0 = H0.maps[c]; mm1 = H1.maps[c]
++        for (bx, by) in d:
++            for x in (2 * bx, 2 * bx + 1):
++                for y in (2 * by, 2 * by + 1):
++                    if (x, y) in c0.get(c, set()) and H0.cell_tiles4(mm0, x, y) != H1.cell_tiles4(mm1, x, y):
++                        retiled.append((c, x, y))
++    rep['retiled_base_cells'] = retiled
++    e0 = {(e[0], e[1], e[2], e[3]) for e in r0['edges']}
++    e1 = {(e[0], e[1], e[2], e[3]) for e in r1['edges']}
++    rep['new_edges'] = sorted(e1 - e0)
++    new = {c: c1[c] - c0.get(c, set()) for c in c1 if c1[c] - c0.get(c, set())}
++    rep['new_cells'] = {c: [(len(k), bbox(k), kinds(H1, c, k)) for k in comps_of(v)] for c, v in new.items()}
++    gate_break = {}
++    for cfg in (GATES if gates else []):
++        g1 = H1.cells(H1.flood(cut=cfg[0], surf=cfg[1], seeds=[H1.newgame], extra_seeds=extra_seeds))
++        extra = {}
++        for c, v in g1.items():
++            d = (v & c0.get(c, set())) - g0[cfg].get(c, set())
++            if d:
++                extra[c] = len(d)
++        if extra:
++            gate_break['cut=%s surf=%s' % cfg] = extra
++    rep['gate_break'] = gate_break
++    att = defaultdict(set)
++    for c, v in new.items():
++        mm = H1.maps[c]
++        for (x, y) in v:
++            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
++                tm, tx, ty, ft = H1.front(mm, x, y, dx, dy)
++                if tm is None:
++                    continue
++                if (tx, ty) in c0.get(tm.const, set()):
++                    att[tm.const].add((tx, ty))
++        for wx, wy, dm, di in mm.warps:
++            pass
++    groups = []
++    for c, pts in att.items():
++        pts = set(pts)
++        while pts:
++            p = pts.pop()
++            comp = strict_component(H0, c, p, c0[c])
++            mem = {p} | (pts & comp)
++            pts -= comp
++            groups.append((c, len(mem), bbox(list(mem))))
++    rep['attachments'] = groups
++    traps = []
++    for c, v in new.items():
++        cango = set()
++        for (sx, sy) in sorted(v):
++            if (sx, sy) in cango:
++                continue
++            rr = H1.flood(seeds=[(c, sx, sy)], stop=c0)
++            if rr['hit']:
++                cango |= {p for p in H1.cells(rr).get(c, set()) if p in v}
++                cango.add((sx, sy))
++            else:
++                traps.append((c, sx, sy))
++    rep['traps'] = traps
++    rep['ok'] = (not traps and not rep['lost'] and not retiled and not rep['new_edges'] and not gate_break and len(groups) <= 1
++                 and (tgt_ok is None or tgt_ok[0] == tgt_ok[1]))
++    if not quiet:
++        print(fmt(rep))
++    return rep, H1, r1
++
++
++def kinds(H, c, cells):
++    mm = H.maps[c]; k = defaultdict(int)
++    for x, y in cells:
++        k[H.kind(mm, x, y) or '?'] += 1
++    return dict(k)
++
++
++def fmt(rep):
++    s = ['== %s : %s' % (rep['name'], 'PASS' if rep['ok'] else 'CHECK')]
++    s.append('  target reached: %s' % (rep['target'],))
++    s.append('  new cells: ' + '; '.join('%s %s' % (c, v) for c, v in rep['new_cells'].items()))
++    s.append('  lost: %s  retiled base cells: %s' % (rep['lost'], rep['retiled_base_cells'][:6]))
++    s.append('  new edges: %s' % (rep['new_edges'][:8],))
++    s.append('  gate breaks: %s' % (rep['gate_break'],))
++    s.append('  traps (no way back): %s' % (rep.get('traps'),))
++    s.append('  attachments (strict components): %s' % (rep['attachments'],))
++    return '\n'.join(s)
+diff -ruN a/tools/reachmodel.py b/tools/reachmodel.py
+--- a/tools/reachmodel.py	1969-12-31 19:00:00.000000000 -0500
++++ b/tools/reachmodel.py	2026-12-01 07:04:16.946913111 -0500
+@@ -0,0 +1,445 @@
++import re, os, glob, copy
++from collections import deque, defaultdict
++
++
++def _rd(R, p):
++    with open(os.path.join(R, p), encoding='utf-8', errors='replace') as f:
++        return f.read()
++
++
++def _num(s):
++    s = s.strip()
++    return int(s[1:], 16) if s.startswith('$') else int(s)
++
++
++def _strip_debug(t):
++    out, skip = [], 0
++    for line in t.splitlines():
++        if re.match(r'\s*IF DEF\(_DEBUG\)', line):
++            skip += 1; continue
++        if skip and re.match(r'\s*ENDC', line):
++            skip -= 1; continue
++        if skip and re.match(r'\s*ELSE', line):
++            continue
++        if not skip:
++            out.append(line)
++    return '\n'.join(out)
++
++
++class MapD:
++    pass
++
++
++class Model:
++    def __init__(self, R):
++        self.R = R
++        rd = lambda p: _rd(R, p)
++        consts = []
++        for m in re.finditer(r'^\s*map_const\s+(\w+),\s*(\d+),\s*(\d+)', rd('constants/map_constants.asm'), re.M):
++            consts.append((m.group(1), int(m.group(2)), int(m.group(3))))
++        self.csize = {c[0]: (c[1], c[2]) for c in consts}
++        ts_names = re.findall(r'^\s*const\s+(\w+)', rd('constants/tileset_constants.asm'), re.M)
++        hdr = {}
++        for p in sorted(glob.glob(os.path.join(R, 'data/maps/headers/*.asm'))):
++            t = open(p).read()
++            m = re.search(r'map_header\s+(\w+),\s*(\w+),\s*(\w+)', t)
++            if not m:
++                continue
++            name, const, ts = m.groups()
++            conns = [(d, tn, tc, _num(off)) for d, tn, tc, off in
++                     re.findall(r'connection\s+(\w+),\s*(\w+),\s*(\w+),\s*(-?\$?\w+)', t)]
++            if const in hdr and 'Copy' in name:
++                continue
++            if const in hdr and 'Copy' not in hdr[const]['name']:
++                continue
++            hdr[const] = dict(name=name, ts=ts, conns=conns)
++        self.hdr = hdr
++        blkfile, pending = {}, []
++        for line in rd('maps.asm').splitlines():
++            for m in re.finditer(r'(\w+)_Blocks:', line):
++                pending.append(m.group(1))
++            m = re.search(r'INCBIN\s+"(maps/[^"]+)"', line)
++            if m:
++                for n in pending:
++                    blkfile[n] = m.group(1)
++                pending = []
++        self.blkfile = blkfile
++        bst, pend = {}, []
++        for line in rd('gfx/tilesets.asm').splitlines():
++            for m in re.finditer(r'(\w+)_Block::', line):
++                pend.append(m.group(1))
++            m = re.search(r'INCBIN\s+"(gfx/blocksets/[^"]+)"', line)
++            if m:
++                data = open(os.path.join(R, m.group(1)), 'rb').read()
++                for n in pend:
++                    bst[n] = data
++                pend = []
++        coll, pend = {}, []
++        for line in rd('data/tilesets/collision_tile_ids.asm').splitlines():
++            for m in re.finditer(r'(\w+)_Coll::', line):
++                pend.append(m.group(1))
++            m = re.match(r'\s*coll_tiles\s*(.*)', line)
++            if m and pend:
++                ids = [_num(x) for x in m.group(1).split(';')[0].split(',') if x.strip()]
++                for n in pend:
++                    coll[n] = set(ids)
++                pend = []
++        th = rd('data/tilesets/tileset_headers.asm')
++        ts_label, ts_grass = {}, {}
++        for i, m in enumerate(re.finditer(r'^\s*tileset\s+(\w+),\s*([^,]+),\s*([^,]+),\s*([^,]+),\s*([^,]+),', th, re.M)):
++            ts_label[ts_names[i]] = m.group(1)
++            g = m.group(5).strip()
++            ts_grass[ts_names[i]] = None if g == '-1' else _num(g)
++        self.ts_grass = ts_grass
++
++        def pairs(sec):
++            t = rd('data/tilesets/pair_collision_tile_ids.asm')
++            t = t.split(sec + '::')[1].split('-1')[0]
++            return {(ts, _num(a), _num(b)) for ts, a, b in re.findall(r'db\s+(\w+),\s*(\$\w+),\s*(\$\w+)', t)}
++        self.PAIR_LAND = pairs('TilePairCollisionsLand')
++        self.PAIR_WATER = pairs('TilePairCollisionsWater')
++        wt = rd('data/tilesets/water_tilesets.asm').split('ShoreTiles')[0]
++        self.WATER_TS = set(re.findall(r'db\s+(\w+)', wt)) - {'-1'}
++        self.LEDGES = []
++        for d, a, b in re.findall(r'db\s+SPRITE_FACING_(\w+),\s*(\$\w+),\s*(\$\w+)', rd('data/tilesets/ledge_tiles.asm')):
++            self.LEDGES.append((d, _num(a), _num(b)))
++        self.CUT = [(_num(a), _num(b)) for a, b in re.findall(r'db\s+(\$\w+),\s*(\$\w+)', rd('data/tilesets/cut_tree_blocks.asm'))]
++        obj = {}
++        for const, h in hdr.items():
++            p = os.path.join(R, 'data/maps/objects', h['name'] + '.asm')
++            if not os.path.exists(p):
++                continue
++            t = _strip_debug(open(p).read())
++            mb = re.search(r'db\s+\$(\w+)\s*;\s*border block', t) or re.search(r'_Object:\s*\n\s*db\s+\$(\w+)', t)
++            border = int(mb.group(1), 16)
++            warps = [(int(x), int(y), dm, int(di)) for x, y, dm, di in
++                     re.findall(r'warp_event\s+(\d+),\s*(\d+),\s*(\w+),\s*(\d+)', t)]
++            objs = [(int(a), int(b), s, mv) for a, b, s, mv in re.findall(r'object_event\s+(\d+),\s*(\d+),\s*(\w+),\s*(\w+)', t)]
++            bgs = [(int(a), int(b), tx) for a, b, tx in re.findall(r'bg_event\s+(\d+),\s*(\d+),\s*(\w+)', t)]
++            obj[const] = dict(border=border, warps=warps, objs=objs, bgs=bgs)
++        swaps = defaultdict(list)
++        name2const = {h['name']: c for c, h in hdr.items()}
++        for p in glob.glob(os.path.join(R, 'scripts/*.asm')):
++            nm = os.path.basename(p)[:-4]
++            c = name2const.get(nm)
++            if not c:
++                continue
++            lines = open(p).read().splitlines()
++            for i, l in enumerate(lines):
++                if 'wNewTileBlockID' not in l:
++                    continue
++                win = lines[max(0, i - 8): i + 8]
++                vals = [int(v, 16) for w in win for v in re.findall(r'ld\s+a,\s*\$(\w+)', w)]
++                vals += [int(v, 16) for w in win for v in re.findall(r'ld\s+b,\s*\$(\w+)', w)]
++                coords = [(int(x), int(y)) for w in win for y, x in re.findall(r'lb\s+bc,\s*(\d+),\s*(\d+)', w)]
++                for v in vals:
++                    for x, y in coords:
++                        swaps[c].append((x, y, v))
++            t = '\n'.join(lines)
++            for blk in re.findall(r'GateCoordinates:(.*?)db -1', t, re.S):
++                for x, y in re.findall(r'dbmapcoord\s+(\d+),\s*(\d+)', blk):
++                    for v in (0x0e, 0x5f, 0x54):
++                        swaps[c].append((int(x), int(y), v))
++        cq = 'engine/events/hidden_events/cinnabar_gym_quiz.asm'
++        if os.path.exists(os.path.join(R, cq)):
++            for x, y, b in re.findall(r'gym_gate_coord\s+(\d+),\s*(\d+),\s*(\w+)', rd(cq)):
++                swaps['CINNABAR_GYM'].append((int(x), int(y), 0x0e))
++        self.swaps = swaps
++        ck = 'data/events/card_key_maps.asm'
++        self.SILPH = set(re.findall(r'db\s+(SILPH_CO_\w+)', rd(ck))) if os.path.exists(os.path.join(R, ck)) else set()
++        elev = {}
++        for p in glob.glob(os.path.join(R, 'scripts/*Elevator.asm')):
++            nm = os.path.basename(p)[:-4]
++            c = name2const.get(nm)
++            t = open(p).read()
++            m = re.search(r'WarpMaps:(.*?)\.End', t, re.S)
++            if c and m:
++                elev[c] = [(int(n), mp) for n, mp in re.findall(r'db\s+(\d+),\s*(\w+)', m.group(1))]
++        self.elev = elev
++        dw = rd('data/maps/special_warps.asm')
++        dcoords = re.findall(r'fly_warp\s+(\w+),\s*(\d+),\s*(\d+)', dw.split('DungeonWarpData:')[1].split('MACRO special_warp_spec')[0].split('FlyWarpDataPtr')[0])
++        HOLE_SRC = {'SEAFOAM_ISLANDS_B1F': 'SEAFOAM_ISLANDS_1F', 'SEAFOAM_ISLANDS_B2F': 'SEAFOAM_ISLANDS_B1F',
++                    'SEAFOAM_ISLANDS_B3F': 'SEAFOAM_ISLANDS_B2F', 'SEAFOAM_ISLANDS_B4F': 'SEAFOAM_ISLANDS_B3F',
++                    'VICTORY_ROAD_2F': 'VICTORY_ROAD_3F', 'POKEMON_MANSION_1F': 'POKEMON_MANSION_2F',
++                    'POKEMON_MANSION_2F': 'POKEMON_MANSION_3F'}
++        self.holes = defaultdict(list)
++        for (dm, x, y) in dcoords:
++            self.holes[HOLE_SRC.get(dm, dm)].append((dm, int(x), int(y)))
++        self.flys = [(m_, int(x), int(y)) for m_, x, y in re.findall(r'^\.\w+:\s*fly_warp\s+(\w+),\s*(\d+),\s*(\d+)', dw, re.M)]
++        m = re.search(r'NewGameWarp:\s*special_warp_spec\s+(\w+),\s*(\d+),\s*(\d+)', dw)
++        self.newgame = (m.group(1), int(m.group(2)), int(m.group(3))) if m else ('REDS_HOUSE_2F', 3, 6)
++        maps = {}
++        for const, h in hdr.items():
++            if const not in self.csize or h['name'] not in blkfile or const not in obj:
++                continue
++            w, hh = self.csize[const]
++            data = open(os.path.join(R, blkfile[h['name']]), 'rb').read()
++            if len(data) < w * hh:
++                data = data + bytes([obj[const]['border']]) * (w * hh - len(data))
++            mm = MapD()
++            mm.const = const; mm.name = h['name']; mm.w = w; mm.h = hh; mm.ts = h['ts']
++            mm.blocks = list(data[:w * hh])
++            lab = ts_label[h['ts']]
++            mm.bst = bst[lab]; mm.coll = coll[lab]
++            mm.border = obj[const]['border']
++            mm.warps = list(obj[const]['warps'])
++            mm.objs = obj[const]['objs']; mm.bgs = obj[const]['bgs']
++            mm.conns = h['conns']
++            maps[const] = mm
++        self.maps = maps
++        self._build_var()
++
++    def _build_var(self):
++        for const, mm in self.maps.items():
++            var = defaultdict(set)
++            for i, b in enumerate(mm.blocks):
++                var[i].add(b)
++                for a, nb in self.CUT:
++                    if b == a:
++                        var[i].add(nb)
++            for x, y, v in self.swaps.get(const, []):
++                if 0 <= x < mm.w and 0 <= y < mm.h:
++                    var[y * mm.w + x].add(v)
++            if const in self.SILPH:
++                for i, b in list(enumerate(mm.blocks)):
++                    tiles = mm.bst[b * 16:b * 16 + 16]
++                    if 0x18 in tiles or 0x24 in tiles or (const == 'SILPH_CO_11F' and 0x5e in tiles):
++                        var[i].add(0x03 if const == 'SILPH_CO_11F' else 0x0e)
++            for i in var:
++                var[i] = {b for b in var[i] if b * 16 + 16 <= len(mm.bst)}
++            mm.var = var
++
++    def clone(self):
++        n = copy.copy(self)
++        n.maps = {c: copy.copy(mm) for c, mm in self.maps.items()}
++        for mm in n.maps.values():
++            mm.blocks = list(mm.blocks); mm.warps = list(mm.warps)
++        return n
++
++    def patch(self, blocks=None, warps_add=None, warps_set=None):
++        n = self.clone()
++        for c, d in (blocks or {}).items():
++            mm = n.maps[c]
++            for (bx, by), v in d.items():
++                assert 0 <= bx < mm.w and 0 <= by < mm.h, (c, bx, by)
++                mm.blocks[by * mm.w + bx] = v
++        for c, ws in (warps_add or {}).items():
++            n.maps[c].warps.extend(ws)
++        for c, d in (warps_set or {}).items():
++            for i, w in d.items():
++                n.maps[c].warps[i] = w
++        n._build_var()
++        return n
++
++    def tiles_at(self, mm, x, y, corner='ll', base_only=False):
++        bx, by = x // 2, y // 2
++        if 0 <= x < mm.w * 2 and 0 <= y < mm.h * 2:
++            bl = {mm.blocks[by * mm.w + bx]} if base_only else mm.var[by * mm.w + bx]
++        else:
++            bl = {mm.border}
++        r = 2 * (y % 2) + 1
++        c = 2 * (x % 2) + (1 if corner == 'lr' else 0)
++        return {mm.bst[b * 16 + r * 4 + c] for b in bl if b * 16 + 16 <= len(mm.bst)}
++
++    def cell_tiles4(self, mm, x, y):
++        b = mm.blocks[(y // 2) * mm.w + x // 2]
++        r0 = 2 * (y % 2); c0 = 2 * (x % 2)
++        return tuple(mm.bst[b * 16 + (r0 + i) * 4 + c0 + j] for i in (0, 1) for j in (0, 1))
++
++    def front(self, mm, x, y, dx, dy, base_only=False):
++        nx, ny = x + dx, y + dy
++        if 0 <= nx < mm.w * 2 and 0 <= ny < mm.h * 2:
++            return mm, nx, ny, self.tiles_at(mm, nx, ny, base_only=base_only)
++        d = {(0, -1): 'north', (0, 1): 'south', (-1, 0): 'west', (1, 0): 'east'}[(dx, dy)]
++        for cd, tn, tc, off in mm.conns:
++            if cd != d or tc not in self.maps:
++                continue
++            nm = self.maps[tc]
++            if d in ('north', 'south'):
++                cb = nx // 2
++                L = min(mm.w + 3 - off, nm.w)
++                tgt = off + 3; src = 0
++                if tgt < 2:
++                    src = -tgt; tgt = 0
++                lo = tgt - 3; hi = lo + (L - src) - 1
++                if not (lo <= cb <= hi):
++                    return None, nx, ny, self.tiles_at(mm, nx, ny)
++                tx = nx - 2 * off
++                ty = nm.h * 2 - 1 if d == 'north' else 0
++            else:
++                cb = ny // 2
++                L = min(mm.h + 3 - off, nm.h)
++                tgt = off + 3; src = 0
++                if tgt < 2:
++                    src = -tgt; tgt = 0
++                lo = tgt - 3; hi = lo + (L - src) - 1
++                if not (lo <= cb <= hi):
++                    return None, nx, ny, self.tiles_at(mm, nx, ny)
++                ty = ny - 2 * off
++                tx = nm.w * 2 - 1 if d == 'west' else 0
++            if 0 <= tx < nm.w * 2 and 0 <= ty < nm.h * 2:
++                return nm, tx, ty, self.tiles_at(nm, tx, ty, base_only=base_only)
++            return None, nx, ny, set()
++        return None, nx, ny, self.tiles_at(mm, nx, ny)
++
++    def flood(self, cut=True, surf=True, seeds=None, npc_solid=False, base_only=False, extra_seeds=(), stop=None):
++        maps = self.maps
++        reached = defaultdict(set)
++        Q = deque()
++        edges = []
++        entrants = defaultdict(set)
++        for c, mm in maps.items():
++            for (_, _, dm, _) in mm.warps:
++                if dm != 'LAST_MAP':
++                    entrants[dm].add(c)
++        hit = []
++        solid = defaultdict(set)
++        if npc_solid:
++            for c, mm in maps.items():
++                for x, y, s, mv in mm.objs:
++                    if mv == 'STAY':
++                        solid[c].add((x, y))
++
++        def push(c, x, y, s):
++            if c not in maps:
++                return
++            if (x, y) in solid[c]:
++                return
++            if (x, y, s) in reached[c]:
++                return
++            reached[c].add((x, y, s)); Q.append((c, x, y, s))
++            if stop is not None and (x, y) in stop.get(c, ()):
++                hit.append((c, x, y))
++
++        def warp_dest(c, wi):
++            mm = maps[c]
++            x, y, dm, di = mm.warps[wi]
++            out = []
++            for t in (entrants[c] if dm == 'LAST_MAP' else [dm]):
++                if t in maps and 1 <= di <= len(maps[t].warps):
++                    tx, ty, _, _ = maps[t].warps[di - 1]
++                    out.append((t, tx, ty))
++            return out
++
++        def on_cell(c, x, y, s):
++            mm = maps[c]
++            for wi, (wx, wy, dm, di) in enumerate(mm.warps):
++                if (wx, wy) == (x, y):
++                    for t, tx, ty in warp_dest(c, wi):
++                        push(t, tx, ty, False)
++            push(c, x, y, s)
++
++        if seeds is None:
++            push(*self.newgame, False)
++            for m_, x, y in self.flys:
++                push(m_, x, y, False)
++        else:
++            for s in seeds:
++                push(*s, False)
++        for s in extra_seeds:
++            push(*s, False)
++        bo = base_only or not cut
++        DIRS = {'UP': (0, -1), 'DOWN': (0, 1), 'LEFT': (-1, 0), 'RIGHT': (1, 0)}
++
++        def run():
++            while Q:
++                if hit:
++                    return
++                c, x, y, s = Q.popleft()
++                mm = maps[c]
++                if c in self.elev:
++                    for n, mp in self.elev[c]:
++                        if mp in maps:
++                            for k in (n - 1, n):
++                                if 1 <= k <= len(maps[mp].warps):
++                                    wx, wy, _, _ = maps[mp].warps[k - 1]; push(mp, wx, wy, False)
++                if c in self.holes:
++                    for dm, hx, hy in self.holes[c]:
++                        push(dm, hx, hy, False)
++                here = self.tiles_at(mm, x, y, base_only=bo)
++                for dname, (dx, dy) in DIRS.items():
++                    tm, tx, ty, ft = self.front(mm, x, y, dx, dy, base_only=bo)
++                    if tm is None:
++                        wk = bool(ft & mm.coll)
++                        sf = mm.ts in self.WATER_TS and bool(ft & {0x14, 0x32, 0x48})
++                        if (not s and wk) or (s and (wk or sf)) or (not s and surf and sf):
++                            edges.append((c, x, y, dname, 'surf' if s or (not wk) else 'walk'))
++                        continue
++                    if not s:
++                        ok = any((a in tm.coll) and (mm.ts, a, b) not in self.PAIR_LAND and (mm.ts, b, a) not in self.PAIR_LAND
++                                 for a in ft for b in here)
++                        if ok:
++                            on_cell(tm.const, tx, ty, False)
++                        if mm.ts == 'OVERWORLD':
++                            for ld, st, lt in self.LEDGES:
++                                if ld == dname and st in here and lt in ft:
++                                    jm, jx, jy, jt = self.front(tm, tx, ty, dx, dy, base_only=bo)
++                                    if jm is not None:
++                                        on_cell(jm.const, jx, jy, False)
++                                    else:
++                                        edges.append((c, x, y, dname + '-ledge', 'walk'))
++                        if surf and mm.ts in self.WATER_TS:
++                            okw = {0x14} if mm.ts == 'SHIP_PORT' else {0x14, 0x32, 0x48}
++                            if any(a in okw and (mm.ts, a, b) not in self.PAIR_WATER and (mm.ts, b, a) not in self.PAIR_WATER
++                                   for a in ft for b in here):
++                                on_cell(tm.const, tx, ty, True)
++                    else:
++                        for a in ft:
++                            if any((mm.ts, a, b) in self.PAIR_WATER or (mm.ts, b, a) in self.PAIR_WATER for b in here):
++                                continue
++                            if a == 0x14 or a == 0x48 or (a == 0x32 and mm.ts != 'SHIP_PORT'):
++                                on_cell(tm.const, tx, ty, True)
++                            elif a in tm.coll or (a == 0x32 and mm.ts == 'SHIP_PORT'):
++                                on_cell(tm.const, tx, ty, False)
++        run()
++        if seeds is None:
++            for c, x, y in [('CHAMPIONS_ROOM', 4, 2), ('HALL_OF_FAME', 5, 7)]:
++                if c in maps:
++                    push(c, x, y, False)
++            run()
++        return dict(reached=reached, edges=edges, hit=hit)
++
++    def cells(self, r):
++        return {c: {(x, y) for x, y, s in v} for c, v in r['reached'].items()}
++
++    def kind(self, mm, x, y):
++        t = self.tiles_at(mm, x, y, base_only=True)
++        k = None
++        if t & mm.coll:
++            k = 'g'
++        if mm.ts in self.WATER_TS and t & {0x14, 0x32, 0x48}:
++            k = 'w'
++        g = self.ts_grass[mm.ts]
++        if k == 'g' and g is not None and g in self.tiles_at(mm, x, y, 'lr', base_only=True):
++            k = 'G'
++        return k
++
++
++def draw(H, r, c, x0=None, x1=None, y0=None, y1=None, mark=None, blocks=True):
++    mm = H.maps[c]
++    rc = H.cells(r).get(c, set())
++    x0 = 0 if x0 is None else x0; x1 = mm.w * 2 - 1 if x1 is None else x1
++    y0 = 0 if y0 is None else y0; y1 = mm.h * 2 - 1 if y1 is None else min(y1, mm.h * 2 - 1)
++    x1 = min(x1, mm.w * 2 - 1)
++    out = ['%s %dx%d blocks, ts %s, border $%02x' % (c, mm.w, mm.h, mm.ts, mm.border)]
++    out.append('     ' + ''.join(str((x // 2) % 10) if x % 2 == 0 else ' ' for x in range(x0, x1 + 1)) + '   (block x)')
++    out.append('     ' + ''.join(str(x % 10) for x in range(x0, x1 + 1)))
++    wp = {(w[0], w[1]) for w in mm.warps}
++    for y in range(y0, y1 + 1):
++        row = ''
++        for x in range(x0, x1 + 1):
++            k = H.kind(mm, x, y)
++            if mark and (x, y) in mark:
++                ch = '*'
++            elif (x, y) in wp:
++                ch = 'W'
++            elif (x, y) in rc:
++                ch = {'G': ',', 'w': '~'}.get(k, '.')
++            else:
++                ch = {'G': 'G', 'w': 'w', 'g': 'o'}.get(k, '#')
++            row += ch
++        bl = ''
++        if blocks and y % 2 == 0:
++            bl = '  by%2d: ' % (y // 2) + ' '.join('%02x' % mm.blocks[(y // 2) * mm.w + bx] for bx in range(x0 // 2, x1 // 2 + 1))
++        out.append('%3d  %s%s' % (y, row, bl))
++    return '\n'.join(out)

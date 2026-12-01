@@ -1,0 +1,2722 @@
+diff --git a/res/field/maps/acuity_cavern/scripts.s b/res/field/maps/acuity_cavern/scripts.s
+index a16e337c..b05b17ab 100644
+--- a/res/field/maps/acuity_cavern/scripts.s
++++ b/res/field/maps/acuity_cavern/scripts.s
+@@ -9,6 +9,7 @@
+     ScriptEntryEnd
+ 
+ AcuityCavern_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     SetFlag FLAG_FIRST_ARRIVAL_ACUITY_CAVERN
+     End
+ 
+@@ -53,3 +54,7 @@ AcuityCavern_LostBattle:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_Regen:
++    ClearFlag FLAG_HIDE_ACUITY_CAVERN_UXIE
++    Return
+diff --git a/res/field/maps/amity_square/scripts.s b/res/field/maps/amity_square/scripts.s
+index 8b117bba..33883c5f 100644
+--- a/res/field/maps/amity_square/scripts.s
++++ b/res/field/maps/amity_square/scripts.s
+@@ -59,6 +59,7 @@
+     ScriptEntryEnd
+ 
+ AmitySquare_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     SetFlag FLAG_FIRST_ARRIVAL_AMITY_SQUARE
+     SetFlag FLAG_HIDE_AMITY_SQUARE_FOLLOWER_MON
+     CalcAmitySquareBerryAndAccessoryManOptionID VAR_AMITY_SQUARE_GIFT_ID
+@@ -1508,3 +1509,7 @@ AmitySquare_Movement_PlayerGoToDestinationWarp27:
+     WalkFasterWest 15
+     WalkFasterNorth 27
+     EndMovement
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_AMITY_SQUARE_TM43
++    Return
+diff --git a/res/field/maps/canalave_city/scripts.s b/res/field/maps/canalave_city/scripts.s
+index 0c244741..c7a4758b 100644
+--- a/res/field/maps/canalave_city/scripts.s
++++ b/res/field/maps/canalave_city/scripts.s
+@@ -91,8 +91,10 @@ CanalaveCity_HideProfRowanAndCounterpart:
+ CanalaveCity_CheckDoDarkraiEvent:
+     GoToIfSet FLAG_CAUGHT_DARKRAI, CanalaveCity_SetMapLocalFalse
+     GoToIfUnset FLAG_GAME_COMPLETED, CanalaveCity_SetMapLocalFalse
++#ifdef UNC_KEEP_NATDEX_GATE
+     GetNationalDexEnabled VAR_MAP_LOCAL_0x00
+     GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, CanalaveCity_SetMapLocalFalse
++#endif
+     CheckItem ITEM_MEMBER_CARD, 1, VAR_MAP_LOCAL_0x00
+     GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, CanalaveCity_SetMapLocalFalse
+     CheckDistributionEvent DISTRIBUTION_EVENT_DARKRAI, VAR_MAP_LOCAL_0x00
+diff --git a/res/field/maps/canalave_city_gym/scripts.s b/res/field/maps/canalave_city_gym/scripts.s
+index 1c3e55de..4baa0ef9 100644
+--- a/res/field/maps/canalave_city_gym/scripts.s
++++ b/res/field/maps/canalave_city_gym/scripts.s
+@@ -9,6 +9,7 @@
+     ScriptEntryEnd
+ 
+ CanalaveGym_Init:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     InitPersistedMapFeaturesForCanalaveGym
+     End
+ 
+@@ -122,3 +123,7 @@ CanalaveGym_GymStatueAfterBadge:
+     CloseMessage
+     ReleaseAll
+     End
++
++UncPostgame_Regen:
++    ClearFlag FLAG_RECEIVED_BYRON_TM91
++    Return
+diff --git a/res/field/maps/canalave_city_harbor_inn/scripts.s b/res/field/maps/canalave_city_harbor_inn/scripts.s
+index 5cf5e536..25e3c112 100644
+--- a/res/field/maps/canalave_city_harbor_inn/scripts.s
++++ b/res/field/maps/canalave_city_harbor_inn/scripts.s
+@@ -14,7 +14,11 @@ CanalaveCityHarborInn_OnTransition:
+     End
+ 
+ CanalaveCityHarborInn_CheckGameCompleted:
++#ifdef UNC_KEEP_NATDEX_GATE
+     GoToIfSet FLAG_GAME_COMPLETED, CanalaveCityHarborInn_CheckNationalDexEnabled
++#else
++    GoToIfSet FLAG_GAME_COMPLETED, CanalaveCityHarborInn_CheckMemberCard
++#endif
+     End
+ 
+ CanalaveCityHarborInn_CheckNationalDexEnabled:
+diff --git a/res/field/maps/canalave_city_southeast_house/init.s b/res/field/maps/canalave_city_southeast_house/init.s
+index 3fa0bcd8..4aa98a06 100644
+--- a/res/field/maps/canalave_city_southeast_house/init.s
++++ b/res/field/maps/canalave_city_southeast_house/init.s
+@@ -1,4 +1,5 @@
+ #include "macros/scrcmd.inc"
++    InitScriptEntry_OnTransition 3
+ 
+ 
+     InitScriptEntryEnd
+diff --git a/res/field/maps/canalave_city_southeast_house/scripts.s b/res/field/maps/canalave_city_southeast_house/scripts.s
+index ff3e663e..4846dadb 100644
+--- a/res/field/maps/canalave_city_southeast_house/scripts.s
++++ b/res/field/maps/canalave_city_southeast_house/scripts.s
+@@ -4,6 +4,7 @@
+ 
+     ScriptEntry CanalaveCitySoutheastHouse_AceTrainerF
+     ScriptEntry CanalaveCitySoutheastHouse_Lass
++    ScriptEntry UncPostgame_OnTransition
+     ScriptEntryEnd
+ 
+ CanalaveCitySoutheastHouse_AceTrainerF:
+@@ -38,3 +39,11 @@ CanalaveCitySoutheastHouse_Lass:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
++    End
++
++UncPostgame_Regen:
++    ClearFlag FLAG_RECEIVED_CANALAVE_CITY_SOUTHEAST_HOUSE_TM48
++    Return
+diff --git a/res/field/maps/eterna_city/scripts.s b/res/field/maps/eterna_city/scripts.s
+index ccdbe468..cffe7467 100644
+--- a/res/field/maps/eterna_city/scripts.s
++++ b/res/field/maps/eterna_city/scripts.s
+@@ -35,6 +35,7 @@
+     ScriptEntryEnd
+ 
+ EternaCity_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     CallIfEq VAR_ETERNA_CITY_STATE, 4, EternaCity_SetCynthiaPositionForGiveEgg
+     CheckItem ITEM_BICYCLE, 1, VAR_MAP_LOCAL_0x00
+     GoToIfEq VAR_MAP_LOCAL_0x00, TRUE, EternaCity_CheckShouldBlockExits
+@@ -1296,3 +1297,7 @@ EternaCity_Movement_PlayerWatchCynthiaLeaveEast:
+     Delay4
+     WalkOnSpotNormalWest
+     EndMovement
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_ETERNA_CITY_TM46
++    Return
+diff --git a/res/field/maps/eterna_city_condominiums_2f/init.s b/res/field/maps/eterna_city_condominiums_2f/init.s
+index 3fa0bcd8..3f73a230 100644
+--- a/res/field/maps/eterna_city_condominiums_2f/init.s
++++ b/res/field/maps/eterna_city_condominiums_2f/init.s
+@@ -1,4 +1,5 @@
+ #include "macros/scrcmd.inc"
++    InitScriptEntry_OnTransition 4
+ 
+ 
+     InitScriptEntryEnd
+diff --git a/res/field/maps/eterna_city_condominiums_2f/scripts.s b/res/field/maps/eterna_city_condominiums_2f/scripts.s
+index c2b8fbde..c45f3423 100644
+--- a/res/field/maps/eterna_city_condominiums_2f/scripts.s
++++ b/res/field/maps/eterna_city_condominiums_2f/scripts.s
+@@ -5,6 +5,7 @@
+     ScriptEntry EternaCityCondominiums2F_ExpertF
+     ScriptEntry EternaCityCondominiums2F_Twin
+     ScriptEntry EternaCityCondominiums2F_ExpertM
++    ScriptEntry UncPostgame_OnTransition
+     ScriptEntryEnd
+ 
+ EternaCityCondominiums2F_ExpertF:
+@@ -44,3 +45,11 @@ EternaCityCondominiums2F_ExpertM:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
++    End
++
++UncPostgame_Regen:
++    ClearFlag FLAG_RECEIVED_ETERNA_CITY_CONDOMINIUMS_2F_TM67
++    Return
+diff --git a/res/field/maps/eterna_city_gym/scripts.s b/res/field/maps/eterna_city_gym/scripts.s
+index 5e98ebfc..1676d02e 100644
+--- a/res/field/maps/eterna_city_gym/scripts.s
++++ b/res/field/maps/eterna_city_gym/scripts.s
+@@ -13,6 +13,7 @@
+     ScriptEntryEnd
+ 
+ EternaGym_InitFeatures:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     InitPersistedMapFeaturesForEternaGym
+     End
+ 
+@@ -249,3 +250,7 @@ EternaGym_FaceWest:
+     SetObjectEventMovementType VAR_0x8007, MOVEMENT_TYPE_LOOK_WEST
+     SetObjectEventDir VAR_0x8007, DIR_WEST
+     Return
++
++UncPostgame_Regen:
++    ClearFlag FLAG_RECEIVED_GARDENIA_TM86
++    Return
+diff --git a/res/field/maps/eterna_city_south_house/scripts.s b/res/field/maps/eterna_city_south_house/scripts.s
+index 0dfefa1d..1e8ce4bc 100644
+--- a/res/field/maps/eterna_city_south_house/scripts.s
++++ b/res/field/maps/eterna_city_south_house/scripts.s
+@@ -11,7 +11,7 @@ EternaCitySouthHouse_ProfOak:
+     PlaySE SE_CONFIRM_sseq_3
+     LockAll
+     FacePlayer
+-    GoToIfSet FLAG_CAUGHT_ROAMING_LEGENDARY_BIRDS, EternaCitySouthHouse_PokedexRatingsCheckOak2
++    GoToIfSet FLAG_CAUGHT_ROAMING_LEGENDARY_BIRDS, UncPostgame_TryRearmBirds
+     Call EternaCitySouthHouse_CheckCaughtAllRoamingLegendaryBirds
+     GoToIfEq VAR_RESULT, TRUE, EternaCitySouthHouse_CaughtAllRoamingLegendaryBirds
+     GoToIfSet FLAG_ACTIVATED_ROAMING_LEGENDARY_BIRDS, EternaCitySouthHouse_TryReactivateRoamingLegendaryBirds
+@@ -104,3 +104,32 @@ EternaCitySouthHouse_ProfOakEnd:
+ EternaCitySouthHouse_Movement_EmoteExclamationMark:
+     EmoteExclamationMark
+     EndMovement
++
++UncPostgame_TryRearmBirds:
++    GoToIfUnset FLAG_GAME_COMPLETED, EternaCitySouthHouse_PokedexRatingsCheckOak2
++    Call UncPostgame_ResetCaughtBird
++    GoToIfEq VAR_ROAMING_MOLTRES_STATE, ROAMER_STATE_RESET, EternaCitySouthHouse_TryReactivateRoamingLegendaryBirds
++    GoToIfEq VAR_ROAMING_ZAPDOS_STATE, ROAMER_STATE_RESET, EternaCitySouthHouse_TryReactivateRoamingLegendaryBirds
++    GoToIfEq VAR_ROAMING_ARTICUNO_STATE, ROAMER_STATE_RESET, EternaCitySouthHouse_TryReactivateRoamingLegendaryBirds
++    GoTo EternaCitySouthHouse_PokedexRatingsCheckOak2
++
++UncPostgame_ResetCaughtBird:
++    CallIfEq VAR_ROAMING_MOLTRES_STATE, ROAMER_STATE_CAPTURED, UncPostgame_ResetMoltres
++    CallIfEq VAR_ROAMING_MOLTRES_STATE, ROAMER_STATE_DEFEATED, UncPostgame_ResetMoltres
++    CallIfEq VAR_ROAMING_ZAPDOS_STATE, ROAMER_STATE_CAPTURED, UncPostgame_ResetZapdos
++    CallIfEq VAR_ROAMING_ZAPDOS_STATE, ROAMER_STATE_DEFEATED, UncPostgame_ResetZapdos
++    CallIfEq VAR_ROAMING_ARTICUNO_STATE, ROAMER_STATE_CAPTURED, UncPostgame_ResetArticuno
++    CallIfEq VAR_ROAMING_ARTICUNO_STATE, ROAMER_STATE_DEFEATED, UncPostgame_ResetArticuno
++    Return
++
++UncPostgame_ResetMoltres:
++    SetVar VAR_ROAMING_MOLTRES_STATE, ROAMER_STATE_RESET
++    Return
++
++UncPostgame_ResetZapdos:
++    SetVar VAR_ROAMING_ZAPDOS_STATE, ROAMER_STATE_RESET
++    Return
++
++UncPostgame_ResetArticuno:
++    SetVar VAR_ROAMING_ARTICUNO_STATE, ROAMER_STATE_RESET
++    Return
+diff --git a/res/field/maps/eterna_forest_outside/scripts.s b/res/field/maps/eterna_forest_outside/scripts.s
+index 4137edbc..d3569122 100644
+--- a/res/field/maps/eterna_forest_outside/scripts.s
++++ b/res/field/maps/eterna_forest_outside/scripts.s
+@@ -9,6 +9,7 @@
+     ScriptEntryEnd
+ 
+ EternaForestOutside_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     SetFlag FLAG_FIRST_ARRIVAL_ETERNA_FOREST
+     End
+ 
+@@ -41,3 +42,7 @@ EternaForestOutside_Dummy2:
+ EternaForestOutside_Dummy3:
+     ShowScrollingSign EternaForestOutside_Text_Dummy3
+     End
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_ETERNA_FOREST_OUTSIDE_TM82
++    Return
+diff --git a/res/field/maps/floaroma_meadow/scripts.s b/res/field/maps/floaroma_meadow/scripts.s
+index 1668c502..09d5f84d 100644
+--- a/res/field/maps/floaroma_meadow/scripts.s
++++ b/res/field/maps/floaroma_meadow/scripts.s
+@@ -13,6 +13,7 @@
+     ScriptEntryEnd
+ 
+ FloaromaMeadow_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     SetFlag FLAG_FIRST_ARRIVAL_FLOAROMA_MEADOW
+     End
+ 
+@@ -245,3 +246,7 @@ FloaromaMeadow_ItemWorksKey:
+     RemoveObject LOCALID_ITEM_WORKS_KEY
+     ReleaseAll
+     End
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_FLOAROMA_MEADOW_RARE_CANDY
++    Return
+diff --git a/res/field/maps/floaroma_town_middle_house/init.s b/res/field/maps/floaroma_town_middle_house/init.s
+index 3fa0bcd8..3f73a230 100644
+--- a/res/field/maps/floaroma_town_middle_house/init.s
++++ b/res/field/maps/floaroma_town_middle_house/init.s
+@@ -1,4 +1,5 @@
+ #include "macros/scrcmd.inc"
++    InitScriptEntry_OnTransition 4
+ 
+ 
+     InitScriptEntryEnd
+diff --git a/res/field/maps/floaroma_town_middle_house/scripts.s b/res/field/maps/floaroma_town_middle_house/scripts.s
+index 0f1470a3..0fb53b17 100644
+--- a/res/field/maps/floaroma_town_middle_house/scripts.s
++++ b/res/field/maps/floaroma_town_middle_house/scripts.s
+@@ -5,6 +5,7 @@
+     ScriptEntry FloaromaTownMiddleHouse_PokemonBreederF
+     ScriptEntry FloaromaTownMiddleHouse_Twin
+     ScriptEntry FloaromaTownMiddleHouse_Clefairy
++    ScriptEntry UncPostgame_OnTransition
+     ScriptEntryEnd
+ 
+ FloaromaTownMiddleHouse_PokemonBreederF:
+@@ -56,3 +57,11 @@ FloaromaTownMiddleHouse_BagIsFull:
+ FloaromaTownMiddleHouse_Clefairy:
+     PokemonCryAndMessage SPECIES_CLEFAIRY, FloaromaTownMiddleHouse_Text_ClefairyCry
+     End
++
++UncPostgame_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
++    End
++
++UncPostgame_Regen:
++    ClearFlag FLAG_RECEIVED_FLOAROMA_TOWN_MIDDLE_HOUSE_TM88
++    Return
+diff --git a/res/field/maps/flower_paradise/scripts.s b/res/field/maps/flower_paradise/scripts.s
+index 61ce2a22..23600ac2 100644
+--- a/res/field/maps/flower_paradise/scripts.s
++++ b/res/field/maps/flower_paradise/scripts.s
+@@ -11,13 +11,14 @@
+ 
+ FlowerParadise_OnTransition:
+     SetFlag FLAG_FIRST_ARRIVAL_FLOWER_PARADISE
++#ifdef UNC_KEEP_NATDEX_GATE
+     GetNationalDexEnabled VAR_MAP_LOCAL_0x00
+     GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, FlowerParadise_HideShaymin
++#endif
+     CheckItem ITEM_OAKS_LETTER, 1, VAR_MAP_LOCAL_0x00
+     GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, FlowerParadise_HideShaymin
+     CheckDistributionEvent DISTRIBUTION_EVENT_SHAYMIN, VAR_MAP_LOCAL_0x00
+     GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, FlowerParadise_HideShaymin
+-    GoToIfSet FLAG_CAUGHT_SHAYMIN, FlowerParadise_HideShaymin
+     ClearFlag FLAG_HIDE_FLOWER_PARADISE_SHAYMIN
+     End
+ 
+diff --git a/res/field/maps/fuego_ironworks_building/scripts.s b/res/field/maps/fuego_ironworks_building/scripts.s
+index 1ad1a3f3..2c35066c 100644
+--- a/res/field/maps/fuego_ironworks_building/scripts.s
++++ b/res/field/maps/fuego_ironworks_building/scripts.s
+@@ -8,6 +8,7 @@
+     ScriptEntryEnd
+ 
+ FuegoIronworksBuilding_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     SetFlag FLAG_FIRST_ARRIVAL_FUEGO_IRONWORKS
+     End
+ 
+@@ -124,3 +125,7 @@ FuegoIronworksBuilding_BagIsFull:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_FUEGO_IRONWORKS_BUILDING_CALCIUM
++    Return
+diff --git a/res/field/maps/fullmoon_island_forest/init.s b/res/field/maps/fullmoon_island_forest/init.s
+index 3fa0bcd8..4aa98a06 100644
+--- a/res/field/maps/fullmoon_island_forest/init.s
++++ b/res/field/maps/fullmoon_island_forest/init.s
+@@ -1,4 +1,5 @@
+ #include "macros/scrcmd.inc"
++    InitScriptEntry_OnTransition 3
+ 
+ 
+     InitScriptEntryEnd
+diff --git a/res/field/maps/fullmoon_island_forest/scripts.s b/res/field/maps/fullmoon_island_forest/scripts.s
+index 9eaee696..4cfef5a1 100644
+--- a/res/field/maps/fullmoon_island_forest/scripts.s
++++ b/res/field/maps/fullmoon_island_forest/scripts.s
+@@ -5,6 +5,7 @@
+ 
+     ScriptEntry FullmoonIslandForest_Dummy1
+     ScriptEntry FullmoonIslandForest_Cresselia
++    ScriptEntry UncPostgame_OnTransition
+     ScriptEntryEnd
+ 
+ FullmoonIslandForest_Dummy1:
+@@ -53,3 +54,17 @@ FullmoonIslandForest_Movement_CresseliaMoveBackNorth:
+     WalkNormalNorth
+     UnlockDir
+     EndMovement
++
++UncPostgame_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
++    End
++
++UncPostgame_Regen:
++    GoToIfEq VAR_ROAMING_CRESSELIA_STATE, ROAMER_STATE_CAPTURED, UncPostgame_RearmRoamer
++    GoToIfEq VAR_ROAMING_CRESSELIA_STATE, ROAMER_STATE_DEFEATED, UncPostgame_RearmRoamer
++    Return
++
++UncPostgame_RearmRoamer:
++    ClearFlag FLAG_HIDE_FULLMOON_ISLAND_FOREST_CRESSELIA
++    SetVar VAR_ROAMING_CRESSELIA_STATE, ROAMER_STATE_RESET
++    Return
+diff --git a/res/field/maps/galactic_hq_1f/scripts.s b/res/field/maps/galactic_hq_1f/scripts.s
+index 506b11a1..c5fe2717 100644
+--- a/res/field/maps/galactic_hq_1f/scripts.s
++++ b/res/field/maps/galactic_hq_1f/scripts.s
+@@ -14,6 +14,7 @@
+     ScriptEntryEnd
+ 
+ GalacticHQ1F_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     SetFlag FLAG_FIRST_ARRIVAL_GALACTIC_HQ
+     End
+ 
+@@ -148,3 +149,7 @@ GalacticHQ1F_BgSign:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_GALACTIC_HQ_1F_TM49
++    Return
+diff --git a/res/field/maps/galactic_hq_3f/init.s b/res/field/maps/galactic_hq_3f/init.s
+index 3fa0bcd8..3f73a230 100644
+--- a/res/field/maps/galactic_hq_3f/init.s
++++ b/res/field/maps/galactic_hq_3f/init.s
+@@ -1,4 +1,5 @@
+ #include "macros/scrcmd.inc"
++    InitScriptEntry_OnTransition 4
+ 
+ 
+     InitScriptEntryEnd
+diff --git a/res/field/maps/galactic_hq_3f/scripts.s b/res/field/maps/galactic_hq_3f/scripts.s
+index e65dd366..0c07b989 100644
+--- a/res/field/maps/galactic_hq_3f/scripts.s
++++ b/res/field/maps/galactic_hq_3f/scripts.s
+@@ -6,6 +6,7 @@
+     ScriptEntry GalacticHQ3F_GruntM
+     ScriptEntry GalacticHQ3F_Door
+     ScriptEntry GalacticHQ3F_BgSign
++    ScriptEntry UncPostgame_OnTransition
+     ScriptEntryEnd
+ 
+ GalacticHQ3F_GruntM:
+@@ -67,3 +68,11 @@ GalacticHQ3F_BgSign:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
++    End
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_GALACTIC_HQ_3F_PROTEIN
++    Return
+diff --git a/res/field/maps/galactic_hq_4f/init.s b/res/field/maps/galactic_hq_4f/init.s
+index 3fa0bcd8..ee067328 100644
+--- a/res/field/maps/galactic_hq_4f/init.s
++++ b/res/field/maps/galactic_hq_4f/init.s
+@@ -1,4 +1,5 @@
+ #include "macros/scrcmd.inc"
++    InitScriptEntry_OnTransition 5
+ 
+ 
+     InitScriptEntryEnd
+diff --git a/res/field/maps/galactic_hq_4f/scripts.s b/res/field/maps/galactic_hq_4f/scripts.s
+index a0ff2f69..1b9a6461 100644
+--- a/res/field/maps/galactic_hq_4f/scripts.s
++++ b/res/field/maps/galactic_hq_4f/scripts.s
+@@ -8,6 +8,7 @@
+     ScriptEntry GalacticHQ4F_Door
+     ScriptEntry GalacticHQ4F_BgSignWarpPanels
+     ScriptEntry GalacticHQ4F_Report
++    ScriptEntry UncPostgame_OnTransition
+     ScriptEntryEnd
+ 
+ GalacticHQ4F_CoordEvent_Cyrus:
+@@ -198,3 +199,12 @@ GalacticHQ4F_ReportEnd:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
++    End
++
++UncPostgame_Regen:
++    ClearFlag FLAG_HIDE_GALACTIC_HQ_4F_CYRUS
++    SetVar VAR_GALACTIC_HQ_4F_STATE, 0
++    Return
+diff --git a/res/field/maps/galactic_hq_b2f/init.s b/res/field/maps/galactic_hq_b2f/init.s
+index 3fa0bcd8..3f73a230 100644
+--- a/res/field/maps/galactic_hq_b2f/init.s
++++ b/res/field/maps/galactic_hq_b2f/init.s
+@@ -1,4 +1,5 @@
+ #include "macros/scrcmd.inc"
++    InitScriptEntry_OnTransition 4
+ 
+ 
+     InitScriptEntryEnd
+diff --git a/res/field/maps/galactic_hq_b2f/scripts.s b/res/field/maps/galactic_hq_b2f/scripts.s
+index 314b94e0..674b6f3c 100644
+--- a/res/field/maps/galactic_hq_b2f/scripts.s
++++ b/res/field/maps/galactic_hq_b2f/scripts.s
+@@ -6,6 +6,7 @@
+     ScriptEntry GalacticHQB2F_GruntM
+     ScriptEntry GalacticHQB2F_ScientistM
+     ScriptEntry GalacticHQB2F_Door
++    ScriptEntry UncPostgame_OnTransition
+     ScriptEntryEnd
+ 
+ GalacticHQB2F_GruntM:
+@@ -65,3 +66,11 @@ GalacticHQB2F_Movement_DoorWestMoveWest:
+ GalacticHQB2F_Movement_DoorEastMoveEast:
+     WalkFastEast
+     EndMovement
++
++UncPostgame_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
++    End
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_GALACTIC_HQ_B2F_ZINC
++    Return
+diff --git a/res/field/maps/game_corner/init.s b/res/field/maps/game_corner/init.s
+index 3fa0bcd8..33fa0165 100644
+--- a/res/field/maps/game_corner/init.s
++++ b/res/field/maps/game_corner/init.s
+@@ -1,4 +1,5 @@
+ #include "macros/scrcmd.inc"
++    InitScriptEntry_OnTransition 23
+ 
+ 
+     InitScriptEntryEnd
+diff --git a/res/field/maps/game_corner/scripts.s b/res/field/maps/game_corner/scripts.s
+index 68d23e83..d4f6d723 100644
+--- a/res/field/maps/game_corner/scripts.s
++++ b/res/field/maps/game_corner/scripts.s
+@@ -27,6 +27,7 @@
+     ScriptEntry GameCorner_MaylenesDad
+     ScriptEntry GameCorner_BgSignBonusRounds
+     ScriptEntry GameCorner_Looker
++    ScriptEntry UncPostgame_OnTransition
+     ScriptEntryEnd
+ 
+ GameCorner_SlotMachine_0:
+@@ -344,3 +345,11 @@ GameCorner_Looker_End:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
++    End
++
++UncPostgame_Regen:
++    ClearFlag FLAG_RECEIVED_GAME_CORNER_TM64
++    Return
+diff --git a/res/field/maps/grand_lake_route_213_northwest_house/init.s b/res/field/maps/grand_lake_route_213_northwest_house/init.s
+index 3fa0bcd8..3f73a230 100644
+--- a/res/field/maps/grand_lake_route_213_northwest_house/init.s
++++ b/res/field/maps/grand_lake_route_213_northwest_house/init.s
+@@ -1,4 +1,5 @@
+ #include "macros/scrcmd.inc"
++    InitScriptEntry_OnTransition 4
+ 
+ 
+     InitScriptEntryEnd
+diff --git a/res/field/maps/grand_lake_route_213_northwest_house/scripts.s b/res/field/maps/grand_lake_route_213_northwest_house/scripts.s
+index def8afe4..fe37edf9 100644
+--- a/res/field/maps/grand_lake_route_213_northwest_house/scripts.s
++++ b/res/field/maps/grand_lake_route_213_northwest_house/scripts.s
+@@ -5,6 +5,7 @@
+     ScriptEntry GrandLakeRoute213NorthwestHouse_Clown
+     ScriptEntry GrandLakeRoute213NorthwestHouse_Psychic
+     ScriptEntry GrandLakeRoute213NorthwestHouse_Guitarist
++    ScriptEntry UncPostgame_OnTransition
+     ScriptEntryEnd
+ 
+ GrandLakeRoute213NorthwestHouse_Clown:
+@@ -86,3 +87,11 @@ GrandLakeRoute213NorthwestHouse_Guitarist:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
++    End
++
++UncPostgame_Regen:
++    ClearFlag FLAG_RECEIVED_GRAND_LAKE_ROUTE_213_NORTHWEST_HOUSE_TM92
++    Return
+diff --git a/res/field/maps/hall_of_origin/scripts.s b/res/field/maps/hall_of_origin/scripts.s
+index 37f9f516..93f28771 100644
+--- a/res/field/maps/hall_of_origin/scripts.s
++++ b/res/field/maps/hall_of_origin/scripts.s
+@@ -13,7 +13,6 @@
+ HallOfOrigin_OnTransition:
+     CheckDistributionEvent DISTRIBUTION_EVENT_ARCEUS, VAR_MAP_LOCAL_0x00
+     GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, HallOfOrigin_HideArceus
+-    GoToIfSet FLAG_CAUGHT_ARCEUS, HallOfOrigin_HideArceus
+     ClearFlag FLAG_HIDE_HALL_OF_ORIGIN_ARCEUS
+     End
+ 
+diff --git a/res/field/maps/hearthome_city_gym_leader_room/init.s b/res/field/maps/hearthome_city_gym_leader_room/init.s
+index 9831647f..25f4fe85 100644
+--- a/res/field/maps/hearthome_city_gym_leader_room/init.s
++++ b/res/field/maps/hearthome_city_gym_leader_room/init.s
+@@ -2,6 +2,7 @@
+ 
+ 
+     InitScriptEntry_OnLoad 6
++    InitScriptEntry_OnTransition 7
+     InitScriptEntryEnd
+ 
+     InitScriptEnd
+diff --git a/res/field/maps/hearthome_city_gym_leader_room/scripts.s b/res/field/maps/hearthome_city_gym_leader_room/scripts.s
+index af9dfbf9..ff7336ac 100644
+--- a/res/field/maps/hearthome_city_gym_leader_room/scripts.s
++++ b/res/field/maps/hearthome_city_gym_leader_room/scripts.s
+@@ -9,6 +9,7 @@
+     ScriptEntry HearthomeGym_FantinaAfterBadge
+     ScriptEntry HearthomeGym_LostBattle
+     ScriptEntry HearthomeGym_TryRemoveBollards
++    ScriptEntry UncPostgame_OnTransition
+     ScriptEntryEnd
+ 
+ HearthomeGym_TryRemoveBollards:
+@@ -168,3 +169,11 @@ HearthomeGym_LostBattle:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
++    End
++
++UncPostgame_Regen:
++    ClearFlag FLAG_RECEIVED_FANTINA_TM65
++    Return
+diff --git a/res/field/maps/iceberg_ruins/scripts.s b/res/field/maps/iceberg_ruins/scripts.s
+index 64b61b5f..4b9ebc50 100644
+--- a/res/field/maps/iceberg_ruins/scripts.s
++++ b/res/field/maps/iceberg_ruins/scripts.s
+@@ -28,8 +28,6 @@ IcebergRuins_Statue:
+     GoToIfEq VAR_ICEBERG_RUINS_STATE, RUINS_STATE_CAUGHT_REGI, IcebergRuins_CaughtRegiceStatueStoppedEmanatingPower
+     GoToIfEq VAR_ICEBERG_RUINS_STATE, RUINS_STATE_DID_NOT_CATCH_REGI, IcebergRuins_DidNotCatchRegiceStatueStoppedEmanatingPower
+     GoToIfUnset FLAG_GAME_COMPLETED, IcebergRuins_BecomeStrongerYouMust
+-    CheckPartyHasFatefulEncounterRegigigas VAR_RESULT
+-    GoToIfEq VAR_RESULT, 0, IcebergRuins_ItsAStatueOfAPokemon
+     GoToIfEq VAR_ICEBERG_RUINS_STATE, RUINS_STATE_ACTIVATED_STATUE, IcebergRuins_EncounterRegice
+     GoToIfLt VAR_ICEBERG_RUINS_STATE, RUINS_STATE_ACTIVATED_ALL_DOTS, IcebergRuins_ItsAStatueOfAPokemon
+     WaitSE SE_CONFIRM_sseq_3
+diff --git a/res/field/maps/iron_island_b1f_right_room/scripts.s b/res/field/maps/iron_island_b1f_right_room/scripts.s
+index f258f03e..89b5514d 100644
+--- a/res/field/maps/iron_island_b1f_right_room/scripts.s
++++ b/res/field/maps/iron_island_b1f_right_room/scripts.s
+@@ -6,6 +6,7 @@
+     ScriptEntryEnd
+ 
+ IronIslandB1FRightRoom_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     InitPersistedMapFeaturesForPlatformLift
+     End
+ 
+@@ -14,3 +15,7 @@ IronIslandB1FRightRoom_CoordEvent_PlatformLift:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_IRON_ISLAND_B2F_RIGHT_ROOM_TM23
++    Return
+diff --git a/res/field/maps/iron_island_b2f_left_room/scripts.s b/res/field/maps/iron_island_b2f_left_room/scripts.s
+index 73c82524..4a586202 100644
+--- a/res/field/maps/iron_island_b2f_left_room/scripts.s
++++ b/res/field/maps/iron_island_b2f_left_room/scripts.s
+@@ -16,6 +16,7 @@
+     ScriptEntryEnd
+ 
+ IronIslandB2FLeftRoom_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     InitPersistedMapFeaturesForPlatformLift
+     GoToIfUnset FLAG_RECEIVED_RIOLU_EGG_FROM_RILEY, IronIslandB2FLeftRoom_TrySetRileyPositionAtExit
+     End
+@@ -445,3 +446,7 @@ IronIslandB2FLeftRoom_LetsMeetAgain:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_IRON_ISLAND_B2F_LEFT_ROOM_HP_UP
++    Return
+diff --git a/res/field/maps/iron_island_b3f/scripts.s b/res/field/maps/iron_island_b3f/scripts.s
+index 4598059c..e8e24a5e 100644
+--- a/res/field/maps/iron_island_b3f/scripts.s
++++ b/res/field/maps/iron_island_b3f/scripts.s
+@@ -9,6 +9,7 @@
+     ScriptEntryEnd
+ 
+ IronIslandB3F_OnLoad:
++    GoToIfSet FLAG_GAME_COMPLETED, IronIslandB3F_RemoveWarpIronRuinsWithoutRegisteel
+     CheckPartyHasFatefulEncounterRegigigas VAR_MAP_LOCAL_0x04
+     GoToIfEq VAR_MAP_LOCAL_0x04, FALSE, IronIslandB3F_RemoveWarpIronRuinsWithRegisteel
+     GoToIfEq VAR_MAP_LOCAL_0x04, TRUE, IronIslandB3F_RemoveWarpIronRuinsWithoutRegisteel
+@@ -17,6 +18,8 @@ IronIslandB3F_OnLoad:
+ IronIslandB3F_OnTransition:
+     InitPersistedMapFeaturesForPlatformLift
+     CallIfNe VAR_IRON_RUINS_STATE, RUINS_STATE_CAUGHT_REGI, IronIslandB3F_ResetIronRuinsState
++    CallIfSet FLAG_GAME_COMPLETED, IronIslandB3F_ResetIronRuinsState
++    GoToIfSet FLAG_GAME_COMPLETED, IronIslandB3F_RemoveWarpIronRuinsWithoutRegisteel
+     CheckPartyHasFatefulEncounterRegigigas VAR_MAP_LOCAL_0x04
+     GoToIfEq VAR_MAP_LOCAL_0x04, FALSE, IronIslandB3F_RemoveWarpIronRuinsWithRegisteel
+     GoToIfEq VAR_MAP_LOCAL_0x04, TRUE, IronIslandB3F_RemoveWarpIronRuinsWithoutRegisteel
+diff --git a/res/field/maps/iron_ruins/scripts.s b/res/field/maps/iron_ruins/scripts.s
+index 68f367a9..efd8a9a2 100644
+--- a/res/field/maps/iron_ruins/scripts.s
++++ b/res/field/maps/iron_ruins/scripts.s
+@@ -28,8 +28,6 @@ IronRuins_Statue:
+     GoToIfEq VAR_IRON_RUINS_STATE, RUINS_STATE_CAUGHT_REGI, IronRuins_CaughtRegisteelStatueStoppedEmanatingPower
+     GoToIfEq VAR_IRON_RUINS_STATE, RUINS_STATE_DID_NOT_CATCH_REGI, IronRuins_DidNotCatchRegisteelStatueStoppedEmanatingPower
+     GoToIfUnset FLAG_GAME_COMPLETED, IronRuins_BecomeStrongerYouMust
+-    CheckPartyHasFatefulEncounterRegigigas VAR_RESULT
+-    GoToIfEq VAR_RESULT, 0, IronRuins_ItsAStatueOfAPokemon
+     GoToIfEq VAR_IRON_RUINS_STATE, RUINS_STATE_ACTIVATED_STATUE, IronRuins_EncounterRegisteel
+     GoToIfLt VAR_IRON_RUINS_STATE, RUINS_STATE_ACTIVATED_ALL_DOTS, IronRuins_ItsAStatueOfAPokemon
+     WaitSE SE_CONFIRM_sseq_3
+diff --git a/res/field/maps/maniac_tunnel/scripts.s b/res/field/maps/maniac_tunnel/scripts.s
+index c4fa88c3..7a84b20f 100644
+--- a/res/field/maps/maniac_tunnel/scripts.s
++++ b/res/field/maps/maniac_tunnel/scripts.s
+@@ -7,6 +7,7 @@
+     ScriptEntryEnd
+ 
+ ManiacTunnel_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     SetFlag FLAG_FIRST_ARRIVAL_RUIN_MANIAC_CAVE
+     End
+ 
+@@ -15,3 +16,7 @@ ManiacTunnel_RuinManiac:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_RUIN_MANIAC_CAVE_OR_TUNNEL_TM28
++    Return
+diff --git a/res/field/maps/mt_coronet_1f_north_room_1/init.s b/res/field/maps/mt_coronet_1f_north_room_1/init.s
+index 3fa0bcd8..4aa98a06 100644
+--- a/res/field/maps/mt_coronet_1f_north_room_1/init.s
++++ b/res/field/maps/mt_coronet_1f_north_room_1/init.s
+@@ -1,4 +1,5 @@
+ #include "macros/scrcmd.inc"
++    InitScriptEntry_OnTransition 3
+ 
+ 
+     InitScriptEntryEnd
+diff --git a/res/field/maps/mt_coronet_1f_north_room_1/scripts.s b/res/field/maps/mt_coronet_1f_north_room_1/scripts.s
+index c092dcf3..a27e57a9 100644
+--- a/res/field/maps/mt_coronet_1f_north_room_1/scripts.s
++++ b/res/field/maps/mt_coronet_1f_north_room_1/scripts.s
+@@ -5,6 +5,7 @@
+ 
+     ScriptEntry MtCoronet1FNorthRoom1_GruntF
+     ScriptEntry MtCoronet1FNorthRoom1_GruntM
++    ScriptEntry UncPostgame_OnTransition
+     ScriptEntryEnd
+ 
+ MtCoronet1FNorthRoom1_GruntF:
+@@ -41,3 +42,13 @@ MtCoronet1FNorthRoom1_Movement_GruntM2WalkOnSpotNorth:
+ MtCoronet1FNorthRoom1_Movement_GruntMWalkOnSpotWest:
+     WalkOnSpotNormalWest
+     EndMovement
++
++UncPostgame_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
++    End
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_MT_CORONET_1F_NORTH_ROOM_1_TM02
++    ClearFlag FLAG_OBTAINED_MT_CORONET_1F_NORTH_ROOM_1_TM69
++    ClearFlag FLAG_OBTAINED_MT_CORONET_1F_NORTH_ROOM_1_RARE_CANDY
++    Return
+diff --git a/res/field/maps/mt_coronet_1f_north_room_2/scripts.s b/res/field/maps/mt_coronet_1f_north_room_2/scripts.s
+index ed8117c4..63ed349d 100644
+--- a/res/field/maps/mt_coronet_1f_north_room_2/scripts.s
++++ b/res/field/maps/mt_coronet_1f_north_room_2/scripts.s
+@@ -9,6 +9,8 @@
+ 
+ MtCoronet1FNorthRoom2_OnTransition:
+     CallIfNe VAR_ICEBERG_RUINS_STATE, RUINS_STATE_CAUGHT_REGI, MtCoronet1FNorthRoom2_ResetIcebergRuinsState
++    CallIfSet FLAG_GAME_COMPLETED, MtCoronet1FNorthRoom2_ResetIcebergRuinsState
++    GoToIfSet FLAG_GAME_COMPLETED, MtCoronet1FNorthRoom2_RemoveWarpIcebergRuinsWithoutRegice
+     CheckPartyHasFatefulEncounterRegigigas VAR_MAP_LOCAL_0x01
+     GoToIfEq VAR_MAP_LOCAL_0x01, FALSE, MtCoronet1FNorthRoom2_RemoveWarpIcebergRuinsWithRegice
+     GoToIfEq VAR_MAP_LOCAL_0x01, TRUE, MtCoronet1FNorthRoom2_RemoveWarpIcebergRuinsWithoutRegice
+@@ -19,6 +21,7 @@ MtCoronet1FNorthRoom2_ResetIcebergRuinsState:
+     Return
+ 
+ MtCoronet1FNorthRoom2_OnLoad:
++    GoToIfSet FLAG_GAME_COMPLETED, MtCoronet1FNorthRoom2_RemoveWarpIcebergRuinsWithoutRegice
+     CheckPartyHasFatefulEncounterRegigigas VAR_MAP_LOCAL_0x01
+     GoToIfEq VAR_MAP_LOCAL_0x01, FALSE, MtCoronet1FNorthRoom2_RemoveWarpIcebergRuinsWithRegice
+     GoToIfEq VAR_MAP_LOCAL_0x01, TRUE, MtCoronet1FNorthRoom2_RemoveWarpIcebergRuinsWithoutRegice
+diff --git a/res/field/maps/mt_coronet_1f_south/init.s b/res/field/maps/mt_coronet_1f_south/init.s
+index 3fa0bcd8..f51a473f 100644
+--- a/res/field/maps/mt_coronet_1f_south/init.s
++++ b/res/field/maps/mt_coronet_1f_south/init.s
+@@ -1,4 +1,5 @@
+ #include "macros/scrcmd.inc"
++    InitScriptEntry_OnTransition 2
+ 
+ 
+     InitScriptEntryEnd
+diff --git a/res/field/maps/mt_coronet_1f_south/scripts.s b/res/field/maps/mt_coronet_1f_south/scripts.s
+index aab95562..2775143b 100644
+--- a/res/field/maps/mt_coronet_1f_south/scripts.s
++++ b/res/field/maps/mt_coronet_1f_south/scripts.s
+@@ -4,6 +4,7 @@
+ 
+ 
+     ScriptEntry MtCoronet1FSouth_CoordEvent_Cyrus
++    ScriptEntry UncPostgame_OnTransition
+     ScriptEntryEnd
+ 
+ MtCoronet1FSouth_CoordEvent_Cyrus:
+@@ -73,3 +74,11 @@ MtCoronet1FSouth_Movement_PlayerMoveAsideAndWatchCyrusLeave:
+     Delay8 2
+     WalkOnSpotNormalWest
+     EndMovement
++
++UncPostgame_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
++    End
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_MT_CORONET_1F_SOUTH_PROTEIN
++    Return
+diff --git a/res/field/maps/mt_coronet_2f/init.s b/res/field/maps/mt_coronet_2f/init.s
+index 3fa0bcd8..ee067328 100644
+--- a/res/field/maps/mt_coronet_2f/init.s
++++ b/res/field/maps/mt_coronet_2f/init.s
+@@ -1,4 +1,5 @@
+ #include "macros/scrcmd.inc"
++    InitScriptEntry_OnTransition 5
+ 
+ 
+     InitScriptEntryEnd
+diff --git a/res/field/maps/mt_coronet_2f/scripts.s b/res/field/maps/mt_coronet_2f/scripts.s
+index f0664804..7b610829 100644
+--- a/res/field/maps/mt_coronet_2f/scripts.s
++++ b/res/field/maps/mt_coronet_2f/scripts.s
+@@ -7,6 +7,7 @@
+     ScriptEntry MtCoronet2F_CoordEvent_Looker
+     ScriptEntry MtCoronet2F_Looker
+     ScriptEntry MtCoronet2F_CavePaintingShards
++    ScriptEntry UncPostgame_OnTransition
+     ScriptEntryEnd
+ 
+ MtCoronet2F_CavePainting:
+@@ -155,3 +156,11 @@ MtCoronet2F_BagIsFullAgain:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
++    End
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_MT_CORONET_2F_TM80
++    Return
+diff --git a/res/field/maps/mt_coronet_6f/scripts.s b/res/field/maps/mt_coronet_6f/scripts.s
+index e36698c6..552ca66d 100644
+--- a/res/field/maps/mt_coronet_6f/scripts.s
++++ b/res/field/maps/mt_coronet_6f/scripts.s
+@@ -7,6 +7,7 @@
+     ScriptEntryEnd
+ 
+ MtCoronet6F_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     GoToIfSet FLAG_SPEAR_PILLAR_IS_DISTORTED, MtCoronet6F_SetWarpSpearPillarDistorted
+     GoToIfUnset FLAG_SPEAR_PILLAR_IS_DISTORTED, MtCoronet6F_TrySetWarpSpearPillarDialgaPalkia
+     End
+@@ -32,7 +33,6 @@ MtCoronet6F_SetWarpSpearPillarNormal:
+ 
+ MtCoronet6F_TrySetWarpSpearPillarDialga:
+     GoToIfUnset FLAG_UNLOCKED_DIALGA_PALKIA_SPEAR_PILLAR, MtCoronet6F_SetWarpSpearPillarNormal
+-    GoToIfSet FLAG_CAUGHT_DIALGA, MtCoronet6F_TrySetWarpSpearPillarPalkia
+     GoToIfGe VAR_SPEAR_PILLAR_DIALGA_STATE, 1, MtCoronet6F_TrySetWarpSpearPillarPalkia
+     CheckItem ITEM_ADAMANT_ORB, 1, VAR_MAP_LOCAL_0x01
+     GoToIfEq VAR_MAP_LOCAL_0x01, TRUE, MtCoronet6F_SetWarpSpearPillarDialga
+@@ -42,7 +42,6 @@ MtCoronet6F_TrySetWarpSpearPillarDialga:
+     End
+ 
+ MtCoronet6F_TrySetWarpSpearPillarPalkia:
+-    GoToIfSet FLAG_CAUGHT_PALKIA, MtCoronet6F_SetWarpSpearPillarNormal
+     GoToIfGe VAR_SPEAR_PILLAR_PALKIA_STATE, 1, MtCoronet6F_SetWarpSpearPillarNormal
+     CheckItem ITEM_LUSTROUS_ORB, 1, VAR_MAP_LOCAL_0x01
+     GoToIfEq VAR_MAP_LOCAL_0x01, TRUE, MtCoronet6F_SetWarpSpearPillarPalkia
+@@ -67,3 +66,32 @@ MtCoronet6F_RemoveSpearPillarWarps:
+     Return
+ 
+     .balign 4, 0
++
++UncPostgame_Regen:
++    Call UncPostgame_RearmRifts
++    Return
++
++UncPostgame_RearmRifts:
++    GoToIfEq VAR_SPEAR_PILLAR_DIALGA_STATE, 0, UncPostgame_DialgaArmed
++    GoToIfEq VAR_SPEAR_PILLAR_PALKIA_STATE, 0, UncPostgame_OnlyPalkiaArmed
++    SetVar VAR_SPEAR_PILLAR_DIALGA_STATE, 0
++    SetVar VAR_SPEAR_PILLAR_PALKIA_STATE, 0
++    Return
++
++UncPostgame_OnlyPalkiaArmed:
++    CheckItem ITEM_LUSTROUS_ORB, 1, VAR_MAP_LOCAL_0x01
++    GoToIfEq VAR_MAP_LOCAL_0x01, TRUE, UncPostgame_RiftsReturn
++    CheckPartyHasHeldItem ITEM_LUSTROUS_ORB, VAR_MAP_LOCAL_0x01
++    GoToIfEq VAR_MAP_LOCAL_0x01, TRUE, UncPostgame_RiftsReturn
++    SetVar VAR_SPEAR_PILLAR_DIALGA_STATE, 0
++    Return
++
++UncPostgame_DialgaArmed:
++    GoToIfEq VAR_SPEAR_PILLAR_PALKIA_STATE, 0, UncPostgame_RiftsReturn
++    CheckItem ITEM_ADAMANT_ORB, 1, VAR_MAP_LOCAL_0x01
++    GoToIfEq VAR_MAP_LOCAL_0x01, TRUE, UncPostgame_RiftsReturn
++    CheckPartyHasHeldItem ITEM_ADAMANT_ORB, VAR_MAP_LOCAL_0x01
++    GoToIfEq VAR_MAP_LOCAL_0x01, TRUE, UncPostgame_RiftsReturn
++    SetVar VAR_SPEAR_PILLAR_PALKIA_STATE, 0
++UncPostgame_RiftsReturn:
++    Return
+diff --git a/res/field/maps/newmoon_island_forest/scripts.s b/res/field/maps/newmoon_island_forest/scripts.s
+index 5c595030..7e43d419 100644
+--- a/res/field/maps/newmoon_island_forest/scripts.s
++++ b/res/field/maps/newmoon_island_forest/scripts.s
+@@ -10,13 +10,14 @@
+     ScriptEntryEnd
+ 
+ NewmoonIslandForest_OnTransition:
++#ifdef UNC_KEEP_NATDEX_GATE
+     GetNationalDexEnabled VAR_MAP_LOCAL_0x00
+     GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, NewmoonIslandForest_HideDarkrai
++#endif
+     CheckItem ITEM_MEMBER_CARD, 1, VAR_MAP_LOCAL_0x00
+     GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, NewmoonIslandForest_HideDarkrai
+     CheckDistributionEvent DISTRIBUTION_EVENT_DARKRAI, VAR_MAP_LOCAL_0x00
+     GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, NewmoonIslandForest_HideDarkrai
+-    GoToIfSet FLAG_CAUGHT_DARKRAI, NewmoonIslandForest_HideDarkrai
+     ClearFlag FLAG_HIDE_NEWMOON_ISLAND_FOREST_DARKRAI
+     End
+ 
+diff --git a/res/field/maps/old_chateau_back_middle_west_room/init.s b/res/field/maps/old_chateau_back_middle_west_room/init.s
+index 3fa0bcd8..f51a473f 100644
+--- a/res/field/maps/old_chateau_back_middle_west_room/init.s
++++ b/res/field/maps/old_chateau_back_middle_west_room/init.s
+@@ -1,4 +1,5 @@
+ #include "macros/scrcmd.inc"
++    InitScriptEntry_OnTransition 2
+ 
+ 
+     InitScriptEntryEnd
+diff --git a/res/field/maps/old_chateau_back_middle_west_room/scripts.s b/res/field/maps/old_chateau_back_middle_west_room/scripts.s
+index 71b7bc1c..c6a80d55 100644
+--- a/res/field/maps/old_chateau_back_middle_west_room/scripts.s
++++ b/res/field/maps/old_chateau_back_middle_west_room/scripts.s
+@@ -3,6 +3,7 @@
+ 
+ 
+     ScriptEntry OldChateauBackMiddleWestRoom_TV
++    ScriptEntry UncPostgame_OnTransition
+     ScriptEntryEnd
+ 
+ OldChateauBackMiddleWestRoom_TV:
+@@ -55,3 +56,12 @@ OldChateauBackMiddleWestRoom_BlackOut:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
++    End
++
++UncPostgame_Regen:
++    ClearFlag FLAG_CAUGHT_OLD_CHATEAU_ROTOM
++    ClearFlag FLAG_DAILY_BATTLED_OLD_CHATEAU_ROTOM
++    Return
+diff --git a/res/field/maps/old_chateau_dining_area/scripts.s b/res/field/maps/old_chateau_dining_area/scripts.s
+index 8c9221a3..7c05d4fd 100644
+--- a/res/field/maps/old_chateau_dining_area/scripts.s
++++ b/res/field/maps/old_chateau_dining_area/scripts.s
+@@ -7,6 +7,7 @@
+     ScriptEntryEnd
+ 
+ OldChateauDiningArea_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     CheckShouldShowGhost 10, VAR_MAP_LOCAL_0x00
+     GoToIfEq VAR_MAP_LOCAL_0x00, 1, OldChateauDiningArea_ShowOldMan
+     SetFlag FLAG_HIDE_OLD_CHATEAU_DINING_AREA_OLD_MAN
+@@ -45,3 +46,7 @@ OldChateauDiningArea_Movement_OldManLeave:
+     ResumeAnimation
+     SetInvisible
+     EndMovement
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_OLD_CHATEAU_DINING_AREA_RARE_CANDY
++    Return
+diff --git a/res/field/maps/oreburgh_city_gym/init.s b/res/field/maps/oreburgh_city_gym/init.s
+index 3fa0bcd8..3f73a230 100644
+--- a/res/field/maps/oreburgh_city_gym/init.s
++++ b/res/field/maps/oreburgh_city_gym/init.s
+@@ -1,4 +1,5 @@
+ #include "macros/scrcmd.inc"
++    InitScriptEntry_OnTransition 4
+ 
+ 
+     InitScriptEntryEnd
+diff --git a/res/field/maps/oreburgh_city_gym/scripts.s b/res/field/maps/oreburgh_city_gym/scripts.s
+index 0a1c592b..fd4082ef 100644
+--- a/res/field/maps/oreburgh_city_gym/scripts.s
++++ b/res/field/maps/oreburgh_city_gym/scripts.s
+@@ -5,6 +5,7 @@
+     ScriptEntry OreburghGym_Roark
+     ScriptEntry OreburghGym_GymGuide
+     ScriptEntry OreburghGym_GymStatue
++    ScriptEntry UncPostgame_OnTransition
+     ScriptEntryEnd
+ 
+ OreburghGym_Roark:
+@@ -118,3 +119,11 @@ OreburghGym_GymStatueAfterBadge:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
++    End
++
++UncPostgame_Regen:
++    ClearFlag FLAG_RECEIVED_ROARK_TM76
++    Return
+diff --git a/res/field/maps/oreburgh_gate_b1f/init.s b/res/field/maps/oreburgh_gate_b1f/init.s
+index 3fa0bcd8..f51a473f 100644
+--- a/res/field/maps/oreburgh_gate_b1f/init.s
++++ b/res/field/maps/oreburgh_gate_b1f/init.s
+@@ -1,4 +1,5 @@
+ #include "macros/scrcmd.inc"
++    InitScriptEntry_OnTransition 2
+ 
+ 
+     InitScriptEntryEnd
+diff --git a/res/field/maps/oreburgh_gate_b1f/scripts.s b/res/field/maps/oreburgh_gate_b1f/scripts.s
+index 2b636851..fc444701 100644
+--- a/res/field/maps/oreburgh_gate_b1f/scripts.s
++++ b/res/field/maps/oreburgh_gate_b1f/scripts.s
+@@ -3,6 +3,7 @@
+ 
+ 
+     ScriptEntry OreburghGateB1F_CyclistF
++    ScriptEntry UncPostgame_OnTransition
+     ScriptEntryEnd
+ 
+ OreburghGateB1F_CyclistF:
+@@ -10,3 +11,11 @@ OreburghGateB1F_CyclistF:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
++    End
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_OREBURGH_GATE_B1F_TM01
++    Return
+diff --git a/res/field/maps/pastoria_city_gym/scripts.s b/res/field/maps/pastoria_city_gym/scripts.s
+index 4ebe650f..1b4038d6 100644
+--- a/res/field/maps/pastoria_city_gym/scripts.s
++++ b/res/field/maps/pastoria_city_gym/scripts.s
+@@ -12,6 +12,7 @@
+     ScriptEntryEnd
+ 
+ PastoriaGym_Init:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     SetVar VAR_MAP_LOCAL_0x01, 0
+     SetVar VAR_MAP_LOCAL_0x02, 1
+     SetVar VAR_MAP_LOCAL_0x03, 0
+@@ -146,3 +147,7 @@ PastoriaGym_GymStatueAfterBadge:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_Regen:
++    ClearFlag FLAG_RECEIVED_WAKE_TM55
++    Return
+diff --git a/res/field/maps/pokemon_league/init.s b/res/field/maps/pokemon_league/init.s
+index 3fa0bcd8..3f73a230 100644
+--- a/res/field/maps/pokemon_league/init.s
++++ b/res/field/maps/pokemon_league/init.s
+@@ -1,4 +1,5 @@
+ #include "macros/scrcmd.inc"
++    InitScriptEntry_OnTransition 4
+ 
+ 
+     InitScriptEntryEnd
+diff --git a/res/field/maps/pokemon_league/scripts.s b/res/field/maps/pokemon_league/scripts.s
+index 7d9b1b4e..c0464085 100644
+--- a/res/field/maps/pokemon_league/scripts.s
++++ b/res/field/maps/pokemon_league/scripts.s
+@@ -5,6 +5,7 @@
+     ScriptEntry PokemonLeague_ArrowSignpostPokemonleague
+     ScriptEntry PokemonLeague_SignboardVictoryRoad
+     ScriptEntry PokemonLeague_Statue
++    ScriptEntry UncPostgame_OnTransition
+     ScriptEntryEnd
+ 
+ PokemonLeague_ArrowSignpostPokemonleague:
+@@ -20,3 +21,12 @@ PokemonLeague_Statue:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
++    End
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_ROUTE_223_TM18
++    ClearFlag FLAG_OBTAINED_ROUTE_223_RARE_CANDY
++    Return
+diff --git a/res/field/maps/pokemon_mansion_office/scripts.s b/res/field/maps/pokemon_mansion_office/scripts.s
+index ba97e338..116a3a2d 100644
+--- a/res/field/maps/pokemon_mansion_office/scripts.s
++++ b/res/field/maps/pokemon_mansion_office/scripts.s
+@@ -13,6 +13,7 @@
+     ScriptEntryEnd
+ 
+ PokemonMansionOffice_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     GetHour VAR_MAP_LOCAL_0x00
+     GoToIfEq VAR_MAP_LOCAL_0x00, 0, PokemonMansionOffice_SetBlockStatue
+     GoToIfEq VAR_MAP_LOCAL_0x00, 1, PokemonMansionOffice_SetBlockStatue
+@@ -329,3 +330,7 @@ PokemonMansionOffice_BookEnd:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_POKEMON_MANSION_OFFICE_TM87
++    Return
+diff --git a/res/field/maps/ravaged_path/scripts.s b/res/field/maps/ravaged_path/scripts.s
+index 1dab8c28..564588ff 100644
+--- a/res/field/maps/ravaged_path/scripts.s
++++ b/res/field/maps/ravaged_path/scripts.s
+@@ -5,6 +5,7 @@
+     ScriptEntryEnd
+ 
+ RavagedPath_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     SetFlag FLAG_FIRST_ARRIVAL_RAVAGED_PATH
+     End
+ 
+@@ -12,3 +13,8 @@ RavagedPath_Unused:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_RAVAGED_PATH_TM03
++    ClearFlag FLAG_OBTAINED_RAVAGED_PATH_TM39
++    Return
+diff --git a/res/field/maps/rock_peak_ruins/scripts.s b/res/field/maps/rock_peak_ruins/scripts.s
+index 1bfcc7a2..77d9432f 100644
+--- a/res/field/maps/rock_peak_ruins/scripts.s
++++ b/res/field/maps/rock_peak_ruins/scripts.s
+@@ -28,8 +28,6 @@ RockPeakRuins_Statue:
+     GoToIfEq VAR_ROCK_PEAK_RUINS_STATE, RUINS_STATE_CAUGHT_REGI, RockPeakRuins_CaughtRegirockStatueStoppedEmanatingPower
+     GoToIfEq VAR_ROCK_PEAK_RUINS_STATE, RUINS_STATE_DID_NOT_CATCH_REGI, RockPeakRuins_DidNotCatchRegirockStatueStoppedEmanatingPower
+     GoToIfUnset FLAG_GAME_COMPLETED, RockPeakRuins_SeemsToExudePower
+-    CheckPartyHasFatefulEncounterRegigigas VAR_RESULT
+-    GoToIfEq VAR_RESULT, 0, RockPeakRuins_FromSomewhereSomethingSpokeOut
+     GoToIfEq VAR_ROCK_PEAK_RUINS_STATE, RUINS_STATE_ACTIVATED_STATUE, RockPeakRuins_EncounterRegirock
+     GoToIfLt VAR_ROCK_PEAK_RUINS_STATE, RUINS_STATE_ACTIVATED_ALL_DOTS, RockPeakRuins_FromSomewhereSomethingSpokeOut
+     WaitSE SE_CONFIRM_sseq_3
+diff --git a/res/field/maps/route_204_north/init.s b/res/field/maps/route_204_north/init.s
+index 3fa0bcd8..3f73a230 100644
+--- a/res/field/maps/route_204_north/init.s
++++ b/res/field/maps/route_204_north/init.s
+@@ -1,4 +1,5 @@
+ #include "macros/scrcmd.inc"
++    InitScriptEntry_OnTransition 4
+ 
+ 
+     InitScriptEntryEnd
+diff --git a/res/field/maps/route_204_north/scripts.s b/res/field/maps/route_204_north/scripts.s
+index c9d22c6f..b62bfa86 100644
+--- a/res/field/maps/route_204_north/scripts.s
++++ b/res/field/maps/route_204_north/scripts.s
+@@ -5,6 +5,7 @@
+     ScriptEntry Route204North_Youngster
+     ScriptEntry Route204North_AceTrainerF
+     ScriptEntry Route204North_ArrowSignpostFloaromaTown
++    ScriptEntry UncPostgame_OnTransition
+     ScriptEntryEnd
+ 
+ Route204North_Youngster:
+@@ -42,3 +43,12 @@ Route204North_ArrowSignpostFloaromaTown:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
++    End
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_ROUTE_204_NORTH_TM09
++    ClearFlag FLAG_RECEIVED_ROUTE_204_NORTH_TM78
++    Return
+diff --git a/res/field/maps/route_204_south/init.s b/res/field/maps/route_204_south/init.s
+index 3fa0bcd8..3f73a230 100644
+--- a/res/field/maps/route_204_south/init.s
++++ b/res/field/maps/route_204_south/init.s
+@@ -1,4 +1,5 @@
+ #include "macros/scrcmd.inc"
++    InitScriptEntry_OnTransition 4
+ 
+ 
+     InitScriptEntryEnd
+diff --git a/res/field/maps/route_204_south/scripts.s b/res/field/maps/route_204_south/scripts.s
+index 2070266a..7fbdfb81 100644
+--- a/res/field/maps/route_204_south/scripts.s
++++ b/res/field/maps/route_204_south/scripts.s
+@@ -5,6 +5,7 @@
+     ScriptEntry Route204South_Youngster
+     ScriptEntry Route204South_ArrowSignpostJubilifeCity
+     ScriptEntry Route204South_SignboardRavagedPath
++    ScriptEntry UncPostgame_OnTransition
+     ScriptEntryEnd
+ 
+ Route204South_Youngster:
+@@ -20,3 +21,11 @@ Route204South_SignboardRavagedPath:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
++    End
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_ROUTE_204_SOUTH_HP_UP
++    Return
+diff --git a/res/field/maps/route_206/scripts.s b/res/field/maps/route_206/scripts.s
+index 6a9c661e..82aa00b6 100644
+--- a/res/field/maps/route_206/scripts.s
++++ b/res/field/maps/route_206/scripts.s
+@@ -10,6 +10,7 @@
+     ScriptEntryEnd
+ 
+ Route206_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     SetFlag FLAG_FIRST_ARRIVAL_CYCLING_ROAD_UNUSED
+     End
+ 
+@@ -56,3 +57,7 @@ Route206_ArrowSignpostOreburghCity:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_ROUTE_206_PP_UP
++    Return
+diff --git a/res/field/maps/route_207/scripts.s b/res/field/maps/route_207/scripts.s
+index f6168152..e3d5da5f 100644
+--- a/res/field/maps/route_207/scripts.s
++++ b/res/field/maps/route_207/scripts.s
+@@ -14,6 +14,7 @@
+     ScriptEntryEnd
+ 
+ Route207_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     GetPlayerGender VAR_MAP_LOCAL_0x00
+     GoToIfEq VAR_MAP_LOCAL_0x00, GENDER_MALE, Route207_SetCounterpartGraphicsDawn
+     GoToIfEq VAR_MAP_LOCAL_0x00, GENDER_FEMALE, Route207_SetCounterpartGraphicsLucas
+@@ -172,3 +173,7 @@ Route207_TrainerTipsSignpost:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_ROUTE_207_IRON
++    Return
+diff --git a/res/field/maps/route_208/init.s b/res/field/maps/route_208/init.s
+index 3fa0bcd8..592fc168 100644
+--- a/res/field/maps/route_208/init.s
++++ b/res/field/maps/route_208/init.s
+@@ -1,4 +1,5 @@
+ #include "macros/scrcmd.inc"
++    InitScriptEntry_OnTransition 6
+ 
+ 
+     InitScriptEntryEnd
+diff --git a/res/field/maps/route_208/scripts.s b/res/field/maps/route_208/scripts.s
+index 99eeb0dc..d5ccb1f1 100644
+--- a/res/field/maps/route_208/scripts.s
++++ b/res/field/maps/route_208/scripts.s
+@@ -7,6 +7,7 @@
+     ScriptEntry Route208_SignboardBerryMastersHouse
+     ScriptEntry Route208_BlackBelt
+     ScriptEntry Route208_TrainerTipsSignpost
++    ScriptEntry UncPostgame_OnTransition
+     ScriptEntryEnd
+ 
+ Route208_ArrowSignpostMtCoronet:
+@@ -54,3 +55,11 @@ Route208_BagIsFull:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
++    End
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_ROUTE_208_CARBOS
++    Return
+diff --git a/res/field/maps/route_209/scripts.s b/res/field/maps/route_209/scripts.s
+index 84fd00e8..f55a57d7 100644
+--- a/res/field/maps/route_209/scripts.s
++++ b/res/field/maps/route_209/scripts.s
+@@ -14,6 +14,7 @@
+     ScriptEntryEnd
+ 
+ Route209_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     GetTimeOfDay VAR_MAP_LOCAL_0x00
+     GoToIfEq VAR_MAP_LOCAL_0x00, TIMEOFDAY_MORNING, Route209_SetJoggersBattle
+     GoToIfInRange VAR_MAP_LOCAL_0x00, TIMEOFDAY_DAY, TIMEOFDAY_LATE_NIGHT, Route209_SetJoggersNoBattle
+@@ -201,3 +202,9 @@ Route209_JoggerRaul:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_ROUTE_209_TM19
++    ClearFlag FLAG_OBTAINED_ROUTE_209_TM47
++    ClearFlag FLAG_OBTAINED_ROUTE_209_CALCIUM
++    Return
+diff --git a/res/field/maps/route_210_north/init.s b/res/field/maps/route_210_north/init.s
+index 3fa0bcd8..3f73a230 100644
+--- a/res/field/maps/route_210_north/init.s
++++ b/res/field/maps/route_210_north/init.s
+@@ -1,4 +1,5 @@
+ #include "macros/scrcmd.inc"
++    InitScriptEntry_OnTransition 4
+ 
+ 
+     InitScriptEntryEnd
+diff --git a/res/field/maps/route_210_north/scripts.s b/res/field/maps/route_210_north/scripts.s
+index 7a323191..25afee17 100644
+--- a/res/field/maps/route_210_north/scripts.s
++++ b/res/field/maps/route_210_north/scripts.s
+@@ -5,6 +5,7 @@
+     ScriptEntry Route210North_BlackBelt
+     ScriptEntry Route210North_ArrowSignpostCelesticTown
+     ScriptEntry Route210North_SignboardGrandmaWilmasHouse
++    ScriptEntry UncPostgame_OnTransition
+     ScriptEntryEnd
+ 
+ Route210North_BlackBelt:
+@@ -20,3 +21,11 @@ Route210North_SignboardGrandmaWilmasHouse:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
++    End
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_ROUTE_210_NORTH_ZINC
++    Return
+diff --git a/res/field/maps/route_210_south/scripts.s b/res/field/maps/route_210_south/scripts.s
+index a434bcb5..b34a0a3e 100644
+--- a/res/field/maps/route_210_south/scripts.s
++++ b/res/field/maps/route_210_south/scripts.s
+@@ -13,6 +13,7 @@
+     ScriptEntryEnd
+ 
+ Route210South_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     GetTimeOfDay VAR_MAP_LOCAL_0x00
+     GoToIfEq VAR_MAP_LOCAL_0x00, TIMEOFDAY_MORNING, Route210South_SetJoggerBattle
+     GoToIfInRange VAR_MAP_LOCAL_0x00, TIMEOFDAY_DAY, TIMEOFDAY_LATE_NIGHT, Route210South_SetJoggerNoBattle
+@@ -259,3 +260,7 @@ Route210South_JoggerWyatt:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_Regen:
++    ClearFlag FLAG_RECEIVED_ROUTE_210_SOUTH_TM51
++    Return
+diff --git a/res/field/maps/route_211_east/init.s b/res/field/maps/route_211_east/init.s
+index 3fa0bcd8..ee067328 100644
+--- a/res/field/maps/route_211_east/init.s
++++ b/res/field/maps/route_211_east/init.s
+@@ -1,4 +1,5 @@
+ #include "macros/scrcmd.inc"
++    InitScriptEntry_OnTransition 5
+ 
+ 
+     InitScriptEntryEnd
+diff --git a/res/field/maps/route_211_east/scripts.s b/res/field/maps/route_211_east/scripts.s
+index 2c83fdce..37a0173d 100644
+--- a/res/field/maps/route_211_east/scripts.s
++++ b/res/field/maps/route_211_east/scripts.s
+@@ -6,6 +6,7 @@
+     ScriptEntry Route211East_ArrowSignpostMtCoronet
+     ScriptEntry Route211East_TrainerTipsSignpost
+     ScriptEntry Route211East_ArrowSignpostCelesticTown
++    ScriptEntry UncPostgame_OnTransition
+     ScriptEntryEnd
+ 
+ Route211East_AceTrainerM:
+@@ -57,3 +58,12 @@ Route211East_ArrowSignpostCelesticTown:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
++    End
++
++UncPostgame_Regen:
++    ClearFlag FLAG_RECEIVED_ROUTE_211_EAST_TM77
++    ClearFlag FLAG_OBTAINED_ROUTE_211_EAST_CARBOS
++    Return
+diff --git a/res/field/maps/route_211_west/init.s b/res/field/maps/route_211_west/init.s
+index 3fa0bcd8..3f73a230 100644
+--- a/res/field/maps/route_211_west/init.s
++++ b/res/field/maps/route_211_west/init.s
+@@ -1,4 +1,5 @@
+ #include "macros/scrcmd.inc"
++    InitScriptEntry_OnTransition 4
+ 
+ 
+     InitScriptEntryEnd
+diff --git a/res/field/maps/route_211_west/scripts.s b/res/field/maps/route_211_west/scripts.s
+index d4cc610a..c129764e 100644
+--- a/res/field/maps/route_211_west/scripts.s
++++ b/res/field/maps/route_211_west/scripts.s
+@@ -5,6 +5,7 @@
+     ScriptEntry Route211West_Dummy1
+     ScriptEntry Route211West_ArrowSignpostMtCoronet
+     ScriptEntry Route211West_ArrowSignpostEternaCity
++    ScriptEntry UncPostgame_OnTransition
+     ScriptEntryEnd
+ 
+ Route211West_Dummy1:
+@@ -20,3 +21,11 @@ Route211West_ArrowSignpostEternaCity:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
++    End
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_ROUTE_211_WEST_TM12
++    Return
+diff --git a/res/field/maps/route_212_north/scripts.s b/res/field/maps/route_212_north/scripts.s
+index f1b8cfc5..d8b0d492 100644
+--- a/res/field/maps/route_212_north/scripts.s
++++ b/res/field/maps/route_212_north/scripts.s
+@@ -15,6 +15,7 @@
+     ScriptEntryEnd
+ 
+ Route212North_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     GetTimeOfDay VAR_MAP_LOCAL_0x00
+     GoToIfInRange VAR_MAP_LOCAL_0x00, TIMEOFDAY_MORNING, TIMEOFDAY_TWILIGHT, Route212North_SetPolicemenNoBattle
+     GoToIfInRange VAR_MAP_LOCAL_0x00, TIMEOFDAY_NIGHT, TIMEOFDAY_LATE_NIGHT, Route212North_SetPolicemenBattle
+@@ -79,3 +80,8 @@ Route212North_PolicemanCaleb:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_ROUTE_212_NORTH_TM11
++    ClearFlag FLAG_OBTAINED_ROUTE_212_NORTH_IRON
++    Return
+diff --git a/res/field/maps/route_212_south/scripts.s b/res/field/maps/route_212_south/scripts.s
+index c8850490..ef9d5644 100644
+--- a/res/field/maps/route_212_south/scripts.s
++++ b/res/field/maps/route_212_south/scripts.s
+@@ -13,6 +13,7 @@
+     ScriptEntryEnd
+ 
+ Route212South_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     GetTimeOfDay VAR_MAP_LOCAL_0x00
+     GoToIfInRange VAR_MAP_LOCAL_0x00, TIMEOFDAY_MORNING, TIMEOFDAY_TWILIGHT, Route212South_SetPolicemanNoBattle
+     GoToIfInRange VAR_MAP_LOCAL_0x00, TIMEOFDAY_NIGHT, TIMEOFDAY_LATE_NIGHT, Route212South_SetPolicemanBattle
+@@ -55,3 +56,9 @@ Route212South_TrainerTipsSignpost:
+ Route212South_PolicemanDanny:
+     NPCMessage Route212South_Text_ConstantPatrol
+     End
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_ROUTE_212_SOUTH_TM62
++    ClearFlag FLAG_OBTAINED_ROUTE_212_SOUTH_TM84
++    ClearFlag FLAG_OBTAINED_ROUTE_212_SOUTH_ZINC
++    Return
+diff --git a/res/field/maps/route_213/scripts.s b/res/field/maps/route_213/scripts.s
+index 05b362a5..10ec712f 100644
+--- a/res/field/maps/route_213/scripts.s
++++ b/res/field/maps/route_213/scripts.s
+@@ -14,6 +14,7 @@
+     ScriptEntryEnd
+ 
+ Route213_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     GoToIfUnset FLAG_ROUTE_213_GRUNT_M_LEFT, Route213_CheckBadge
+     End
+ 
+@@ -339,3 +340,9 @@ Route213_SignboardDrFootstepsHouse:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_ROUTE_213_TM05
++    ClearFlag FLAG_OBTAINED_ROUTE_213_PP_UP
++    ClearFlag FLAG_OBTAINED_ROUTE_213_PROTEIN
++    Return
+diff --git a/res/field/maps/route_214/scripts.s b/res/field/maps/route_214/scripts.s
+index f822ccc3..c0691afd 100644
+--- a/res/field/maps/route_214/scripts.s
++++ b/res/field/maps/route_214/scripts.s
+@@ -32,6 +32,7 @@ Route214_RemoveWarpsManiacCaveLongAndTunnel:
+     End
+ 
+ Route214_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     GetUnownFormsSeenCount VAR_MAP_LOCAL_0x00
+     GoToIfGe VAR_MAP_LOCAL_0x00, 26, Route214_RemoveWarpsManiacCaveShortAndLong
+     GoToIfGe VAR_MAP_LOCAL_0x00, 10, Route214_RemoveWarpsManiacCaveShortAndTunnel
+@@ -45,3 +46,7 @@ Route214_ArrowSignpostVeilstoneCity:
+ Route214_ArrowSignpostLakeValor:
+     ShowArrowSign Route214_Text_SignLakeValor
+     End
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_ROUTE_214_RARE_CANDY
++    Return
+diff --git a/res/field/maps/route_215/scripts.s b/res/field/maps/route_215/scripts.s
+index 99d19a08..d110f346 100644
+--- a/res/field/maps/route_215/scripts.s
++++ b/res/field/maps/route_215/scripts.s
+@@ -13,6 +13,7 @@
+     ScriptEntryEnd
+ 
+ Route215_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     GetTimeOfDay VAR_MAP_LOCAL_0x00
+     GoToIfEq VAR_MAP_LOCAL_0x00, TIMEOFDAY_MORNING, Route215_SetJoggersBattle
+     GoToIfInRange VAR_MAP_LOCAL_0x00, TIMEOFDAY_DAY, TIMEOFDAY_LATE_NIGHT, Route215_SetJoggersNoBattle
+@@ -83,3 +84,9 @@ Route215_JoggerCraig:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_ROUTE_215_TM34
++    ClearFlag FLAG_RECEIVED_ROUTE_215_TM66
++    ClearFlag FLAG_OBTAINED_ROUTE_215_HP_UP
++    Return
+diff --git a/res/field/maps/route_216/init.s b/res/field/maps/route_216/init.s
+index 3fa0bcd8..3f73a230 100644
+--- a/res/field/maps/route_216/init.s
++++ b/res/field/maps/route_216/init.s
+@@ -1,4 +1,5 @@
+ #include "macros/scrcmd.inc"
++    InitScriptEntry_OnTransition 4
+ 
+ 
+     InitScriptEntryEnd
+diff --git a/res/field/maps/route_216/scripts.s b/res/field/maps/route_216/scripts.s
+index aef294e5..217a88c3 100644
+--- a/res/field/maps/route_216/scripts.s
++++ b/res/field/maps/route_216/scripts.s
+@@ -5,6 +5,7 @@
+     ScriptEntry Route216_CantRideBike_Unused
+     ScriptEntry Route216_ArrowSignpostMtCoronet
+     ScriptEntry Route216_SignboardSnowboundLodge
++    ScriptEntry UncPostgame_OnTransition
+     ScriptEntryEnd
+ 
+ Route216_CantRideBike_Unused:
+@@ -20,3 +21,11 @@ Route216_SignboardSnowboundLodge:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
++    End
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_ROUTE_216_HP_UP
++    Return
+diff --git a/res/field/maps/route_217/init.s b/res/field/maps/route_217/init.s
+index 3fa0bcd8..ee067328 100644
+--- a/res/field/maps/route_217/init.s
++++ b/res/field/maps/route_217/init.s
+@@ -1,4 +1,5 @@
+ #include "macros/scrcmd.inc"
++    InitScriptEntry_OnTransition 5
+ 
+ 
+     InitScriptEntryEnd
+diff --git a/res/field/maps/route_217/scripts.s b/res/field/maps/route_217/scripts.s
+index 11a2c508..2683eaa1 100644
+--- a/res/field/maps/route_217/scripts.s
++++ b/res/field/maps/route_217/scripts.s
+@@ -7,6 +7,7 @@
+     ScriptEntry Route217_ArrowSignpostLakeAcuity
+     ScriptEntry Route217_SnowpointNPCF
+     ScriptEntry Route217_CoordEvent_Maylene
++    ScriptEntry UncPostgame_OnTransition
+     ScriptEntryEnd
+ 
+ Route217_IceRock:
+@@ -116,3 +117,13 @@ Route217_Movement_MayleneLeaveX303:
+     WalkNormalEast 3
+     WalkNormalNorth 9
+     EndMovement
++
++UncPostgame_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
++    End
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_ROUTE_217_TM07
++    ClearFlag FLAG_OBTAINED_ROUTE_217_IRON
++    ClearFlag FLAG_OBTAINED_ROUTE_217_RARE_CANDY
++    Return
+diff --git a/res/field/maps/route_218/init.s b/res/field/maps/route_218/init.s
+index 3fa0bcd8..9d44a8d8 100644
+--- a/res/field/maps/route_218/init.s
++++ b/res/field/maps/route_218/init.s
+@@ -1,4 +1,5 @@
+ #include "macros/scrcmd.inc"
++    InitScriptEntry_OnTransition 8
+ 
+ 
+     InitScriptEntryEnd
+diff --git a/res/field/maps/route_218/scripts.s b/res/field/maps/route_218/scripts.s
+index 832ca506..329dfcd9 100644
+--- a/res/field/maps/route_218/scripts.s
++++ b/res/field/maps/route_218/scripts.s
+@@ -9,6 +9,7 @@
+     ScriptEntry Route218_ClefairySouth
+     ScriptEntry Route218_ClefairyNorth
+     ScriptEntry Route218_Pikachu
++    ScriptEntry UncPostgame_OnTransition
+     ScriptEntryEnd
+ 
+ Route218_ArrowSignpostCanalaveCity:
+@@ -64,3 +65,11 @@ Route218_Pikachu:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
++    End
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_ROUTE_218_RARE_CANDY
++    Return
+diff --git a/res/field/maps/route_219/init.s b/res/field/maps/route_219/init.s
+index 3fa0bcd8..f51a473f 100644
+--- a/res/field/maps/route_219/init.s
++++ b/res/field/maps/route_219/init.s
+@@ -1,4 +1,5 @@
+ #include "macros/scrcmd.inc"
++    InitScriptEntry_OnTransition 2
+ 
+ 
+     InitScriptEntryEnd
+diff --git a/res/field/maps/route_219/scripts.s b/res/field/maps/route_219/scripts.s
+index f71eb2cf..d58c6b8c 100644
+--- a/res/field/maps/route_219/scripts.s
++++ b/res/field/maps/route_219/scripts.s
+@@ -3,6 +3,7 @@
+ 
+ 
+     ScriptEntry Route219_ArrowSignpostSandgemBeach
++    ScriptEntry UncPostgame_OnTransition
+     ScriptEntryEnd
+ 
+ Route219_ArrowSignpostSandgemBeach:
+@@ -10,3 +11,11 @@ Route219_ArrowSignpostSandgemBeach:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
++    End
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_ROUTE_220_CARBOS
++    Return
+diff --git a/res/field/maps/route_221/scripts.s b/res/field/maps/route_221/scripts.s
+index 634217d6..a53a0af2 100644
+--- a/res/field/maps/route_221/scripts.s
++++ b/res/field/maps/route_221/scripts.s
+@@ -9,6 +9,7 @@
+     ScriptEntryEnd
+ 
+ Route221_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     GetNationalDexEnabled VAR_MAP_LOCAL_0x00
+     GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, Route221_OnTransitionEnd
+     SetFlag FLAG_HIDE_ROUTE_221_WORKER_WEST
+@@ -29,3 +30,8 @@ Route221_SignboardPalPark:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_ROUTE_221_PROTEIN
++    ClearFlag FLAG_OBTAINED_ROUTE_220_CARBOS
++    Return
+diff --git a/res/field/maps/route_222/scripts.s b/res/field/maps/route_222/scripts.s
+index 2e81a2de..bffaf6c9 100644
+--- a/res/field/maps/route_222/scripts.s
++++ b/res/field/maps/route_222/scripts.s
+@@ -13,6 +13,7 @@
+     ScriptEntryEnd
+ 
+ Route222_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     GetTimeOfDay VAR_MAP_LOCAL_0x00
+     GoToIfInRange VAR_MAP_LOCAL_0x00, TIMEOFDAY_MORNING, TIMEOFDAY_TWILIGHT, Route222_SetPolicemanThomasNoBattle
+     GoToIfInRange VAR_MAP_LOCAL_0x00, TIMEOFDAY_NIGHT, TIMEOFDAY_LATE_NIGHT, Route222_SetPolicemanThomasBattle
+@@ -79,3 +80,9 @@ Route222_PolicemanThomas:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_Regen:
++    ClearFlag FLAG_RECEIVED_ROUTE_222_TM56
++    ClearFlag FLAG_OBTAINED_ROUTE_222_CARBOS
++    ClearFlag FLAG_OBTAINED_ROUTE_222_PP_UP
++    Return
+diff --git a/res/field/maps/route_224/scripts.s b/res/field/maps/route_224/scripts.s
+index 5fb9ca6d..679f90dd 100644
+--- a/res/field/maps/route_224/scripts.s
++++ b/res/field/maps/route_224/scripts.s
+@@ -14,12 +14,15 @@
+     ScriptEntryEnd
+ 
+ Route224_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     CallIfEq VAR_SHAYMIN_EVENT_STATE, 1, Route224_IncreaseVars
+     GoToIfSet FLAG_WROTE_ON_ROUTE_224_TABLET, Route224_DontHideProfOak
+     CheckGameCompleted VAR_MAP_LOCAL_0x00
+     GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, Route224_DontHideProfOak
++#ifdef UNC_KEEP_NATDEX_GATE
+     GetNationalDexEnabled VAR_MAP_LOCAL_0x00
+     GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, Route224_DontHideProfOak
++#endif
+     CheckItem ITEM_OAKS_LETTER, 1, VAR_MAP_LOCAL_0x00
+     GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, Route224_DontHideProfOak
+     CheckDistributionEvent DISTRIBUTION_EVENT_SHAYMIN, VAR_MAP_LOCAL_0x00
+@@ -502,3 +505,8 @@ Route224_Movement_MarleyNoticeShaymin:
+     FaceEast
+     EmoteExclamationMark
+     EndMovement
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_ROUTE_224_RARE_CANDY
++    ClearFlag FLAG_OBTAINED_ROUTE_224_PP_MAX
++    Return
+diff --git a/res/field/maps/route_225/init.s b/res/field/maps/route_225/init.s
+index 3fa0bcd8..4aa98a06 100644
+--- a/res/field/maps/route_225/init.s
++++ b/res/field/maps/route_225/init.s
+@@ -1,4 +1,5 @@
+ #include "macros/scrcmd.inc"
++    InitScriptEntry_OnTransition 3
+ 
+ 
+     InitScriptEntryEnd
+diff --git a/res/field/maps/route_225/scripts.s b/res/field/maps/route_225/scripts.s
+index a459f03e..cee1e46e 100644
+--- a/res/field/maps/route_225/scripts.s
++++ b/res/field/maps/route_225/scripts.s
+@@ -4,6 +4,7 @@
+ 
+     ScriptEntry Route225_ArrowSignpostFightArea
+     ScriptEntry Route225_ArrowSignpostSurvivalArea
++    ScriptEntry UncPostgame_OnTransition
+     ScriptEntryEnd
+ 
+ Route225_ArrowSignpostFightArea:
+@@ -13,3 +14,12 @@ Route225_ArrowSignpostFightArea:
+ Route225_ArrowSignpostSurvivalArea:
+     ShowArrowSign Route225_Text_SignSurvivalArea
+     End
++
++UncPostgame_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
++    End
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_ROUTE_225_RARE_CANDY
++    ClearFlag FLAG_OBTAINED_ROUTE_225_HP_UP
++    Return
+diff --git a/res/field/maps/route_226/init.s b/res/field/maps/route_226/init.s
+index 3fa0bcd8..4aa98a06 100644
+--- a/res/field/maps/route_226/init.s
++++ b/res/field/maps/route_226/init.s
+@@ -1,4 +1,5 @@
+ #include "macros/scrcmd.inc"
++    InitScriptEntry_OnTransition 3
+ 
+ 
+     InitScriptEntryEnd
+diff --git a/res/field/maps/route_226/scripts.s b/res/field/maps/route_226/scripts.s
+index 084cbbbf..80a20fb3 100644
+--- a/res/field/maps/route_226/scripts.s
++++ b/res/field/maps/route_226/scripts.s
+@@ -4,6 +4,7 @@
+ 
+     ScriptEntry Route226_ArrowSignpostSurvivalArea
+     ScriptEntry Route226_ArrowSignpostRt227Rt228
++    ScriptEntry UncPostgame_OnTransition
+     ScriptEntryEnd
+ 
+ Route226_ArrowSignpostSurvivalArea:
+@@ -13,3 +14,11 @@ Route226_ArrowSignpostSurvivalArea:
+ Route226_ArrowSignpostRt227Rt228:
+     ShowArrowSign Route226_Text_SignRt227Rt228
+     End
++
++UncPostgame_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
++    End
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_ROUTE_226_CARBOS
++    Return
+diff --git a/res/field/maps/route_227/init.s b/res/field/maps/route_227/init.s
+index 3fa0bcd8..ee067328 100644
+--- a/res/field/maps/route_227/init.s
++++ b/res/field/maps/route_227/init.s
+@@ -1,4 +1,5 @@
+ #include "macros/scrcmd.inc"
++    InitScriptEntry_OnTransition 5
+ 
+ 
+     InitScriptEntryEnd
+diff --git a/res/field/maps/route_227/scripts.s b/res/field/maps/route_227/scripts.s
+index 91c8e2d9..a42eb958 100644
+--- a/res/field/maps/route_227/scripts.s
++++ b/res/field/maps/route_227/scripts.s
+@@ -7,6 +7,7 @@
+     ScriptEntry Route227_ArrowSignpostStarkMountain
+     ScriptEntry Route227_CoordEvent_Buck
+     ScriptEntry Route227_Buck
++    ScriptEntry UncPostgame_OnTransition
+     ScriptEntryEnd
+ 
+ Route227_CoordEvent_WakeRival:
+@@ -237,3 +238,11 @@ Route227_Movement_BuckWalkOnSpotNorth:
+ Route227_Movement_BuckWalkOnSpotSouth:
+     WalkOnSpotNormalSouth
+     EndMovement
++
++UncPostgame_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
++    End
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_ROUTE_227_ZINC
++    Return
+diff --git a/res/field/maps/route_228/scripts.s b/res/field/maps/route_228/scripts.s
+index 9f097cb6..e82ffd92 100644
+--- a/res/field/maps/route_228/scripts.s
++++ b/res/field/maps/route_228/scripts.s
+@@ -10,7 +10,10 @@
+     ScriptEntryEnd
+ 
+ Route228_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     CallIfNe VAR_ROCK_PEAK_RUINS_STATE, RUINS_STATE_CAUGHT_REGI, Route228_ResetRockPeakRuinsState
++    CallIfSet FLAG_GAME_COMPLETED, Route228_ResetRockPeakRuinsState
++    GoToIfSet FLAG_GAME_COMPLETED, Route228_RemoveWarpRockPeakRuinsWithoutRegirock
+     CheckPartyHasFatefulEncounterRegigigas VAR_MAP_LOCAL_0x01
+     GoToIfEq VAR_MAP_LOCAL_0x01, FALSE, Route228_RemoveWarpRockPeakRuinsWithRegirock
+     GoToIfEq VAR_MAP_LOCAL_0x01, TRUE, Route228_RemoveWarpRockPeakRuinsWithoutRegirock
+@@ -21,6 +24,7 @@ Route228_ResetRockPeakRuinsState:
+     Return
+ 
+ Route228_OnLoad:
++    GoToIfSet FLAG_GAME_COMPLETED, Route228_RemoveWarpRockPeakRuinsWithoutRegirock
+     CheckPartyHasFatefulEncounterRegigigas VAR_MAP_LOCAL_0x01
+     GoToIfEq VAR_MAP_LOCAL_0x01, FALSE, Route228_RemoveWarpRockPeakRuinsWithRegirock
+     GoToIfEq VAR_MAP_LOCAL_0x01, TRUE, Route228_RemoveWarpRockPeakRuinsWithoutRegirock
+@@ -43,3 +47,8 @@ Route228_ArrowSignpostRt229:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_ROUTE_228_TM37
++    ClearFlag FLAG_OBTAINED_ROUTE_228_IRON
++    Return
+diff --git a/res/field/maps/route_229/init.s b/res/field/maps/route_229/init.s
+index 3fa0bcd8..4aa98a06 100644
+--- a/res/field/maps/route_229/init.s
++++ b/res/field/maps/route_229/init.s
+@@ -1,4 +1,5 @@
+ #include "macros/scrcmd.inc"
++    InitScriptEntry_OnTransition 3
+ 
+ 
+     InitScriptEntryEnd
+diff --git a/res/field/maps/route_229/scripts.s b/res/field/maps/route_229/scripts.s
+index a4feb282..182a2ec9 100644
+--- a/res/field/maps/route_229/scripts.s
++++ b/res/field/maps/route_229/scripts.s
+@@ -4,6 +4,7 @@
+ 
+     ScriptEntry Route229_PokefanM
+     ScriptEntry Route229_ArrowSignpostResortArea
++    ScriptEntry UncPostgame_OnTransition
+     ScriptEntryEnd
+ 
+ Route229_PokefanM:
+@@ -43,3 +44,11 @@ Route229_ArrowSignpostResortArea:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
++    End
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_ROUTE_229_PROTEIN
++    Return
+diff --git a/res/field/maps/route_230/init.s b/res/field/maps/route_230/init.s
+index 3fa0bcd8..3f73a230 100644
+--- a/res/field/maps/route_230/init.s
++++ b/res/field/maps/route_230/init.s
+@@ -1,4 +1,5 @@
+ #include "macros/scrcmd.inc"
++    InitScriptEntry_OnTransition 4
+ 
+ 
+     InitScriptEntryEnd
+diff --git a/res/field/maps/route_230/scripts.s b/res/field/maps/route_230/scripts.s
+index 98124ec8..6b980649 100644
+--- a/res/field/maps/route_230/scripts.s
++++ b/res/field/maps/route_230/scripts.s
+@@ -5,6 +5,7 @@
+     ScriptEntry Route230_ArrowSignpostFightArea
+     ScriptEntry Route230_Fisherman
+     ScriptEntry Route230_RichBoy
++    ScriptEntry UncPostgame_OnTransition
+     ScriptEntryEnd
+ 
+ Route230_ArrowSignpostFightArea:
+@@ -20,3 +21,11 @@ Route230_RichBoy:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
++    End
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_ROUTE_230_RARE_CANDY
++    Return
+diff --git a/res/field/maps/ruin_maniac_cave_long/scripts.s b/res/field/maps/ruin_maniac_cave_long/scripts.s
+index bfeb3fd5..3f344dc5 100644
+--- a/res/field/maps/ruin_maniac_cave_long/scripts.s
++++ b/res/field/maps/ruin_maniac_cave_long/scripts.s
+@@ -7,6 +7,7 @@
+     ScriptEntryEnd
+ 
+ RuinManiacCaveLong_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     SetFlag FLAG_FIRST_ARRIVAL_RUIN_MANIAC_CAVE
+     End
+ 
+@@ -30,3 +31,7 @@ RuinManiacCaveLong_ImCloseToUnown:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_RUIN_MANIAC_CAVE_OR_TUNNEL_TM28
++    Return
+diff --git a/res/field/maps/ruin_maniac_cave_short/scripts.s b/res/field/maps/ruin_maniac_cave_short/scripts.s
+index 4363b61a..44f3ef0d 100644
+--- a/res/field/maps/ruin_maniac_cave_short/scripts.s
++++ b/res/field/maps/ruin_maniac_cave_short/scripts.s
+@@ -7,6 +7,7 @@
+     ScriptEntryEnd
+ 
+ RuinManiacCaveShort_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     SetFlag FLAG_FIRST_ARRIVAL_RUIN_MANIAC_CAVE
+     End
+ 
+@@ -30,3 +31,7 @@ RuinManiacCaveShort_IWantRareUnown:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_RUIN_MANIAC_CAVE_OR_TUNNEL_TM28
++    Return
+diff --git a/res/field/maps/snowpoint_city_gym/scripts.s b/res/field/maps/snowpoint_city_gym/scripts.s
+index 7a3560b4..675e1afe 100644
+--- a/res/field/maps/snowpoint_city_gym/scripts.s
++++ b/res/field/maps/snowpoint_city_gym/scripts.s
+@@ -9,6 +9,7 @@
+     ScriptEntryEnd
+ 
+ SnowpointGym_Init:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     GoToIfSet FLAG_DUMMY_0x00EB, SnowpointCityGym_HideSnowpointCityCandice
+     End
+ 
+@@ -120,3 +121,7 @@ SnowpointGym_GymStatueAfterBadge:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_Regen:
++    ClearFlag FLAG_RECEIVED_CANDICE_TM72
++    Return
+diff --git a/res/field/maps/snowpoint_temple_1f/scripts.s b/res/field/maps/snowpoint_temple_1f/scripts.s
+index 2ea2c98c..2c10bea5 100644
+--- a/res/field/maps/snowpoint_temple_1f/scripts.s
++++ b/res/field/maps/snowpoint_temple_1f/scripts.s
+@@ -7,6 +7,7 @@
+     ScriptEntryEnd
+ 
+ SnowpointTemple1F_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     SetFlag FLAG_FIRST_ARRIVAL_SNOWPOINT_TEMPLE
+     End
+ 
+@@ -18,3 +19,7 @@ SnowpointTemple1F_Unused:
+     End
+     
+     .balign 4, 0
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_SNOWPOINT_TEMPLE_B1F_CALCIUM
++    Return
+diff --git a/res/field/maps/snowpoint_temple_b5f/init.s b/res/field/maps/snowpoint_temple_b5f/init.s
+index 1f71cc26..aff26a59 100644
+--- a/res/field/maps/snowpoint_temple_b5f/init.s
++++ b/res/field/maps/snowpoint_temple_b5f/init.s
+@@ -2,6 +2,7 @@
+ 
+ 
+     InitScriptEntry_OnLoad 1
++    InitScriptEntry_OnTransition 3
+     InitScriptEntryEnd
+ 
+     InitScriptEnd
+diff --git a/res/field/maps/snowpoint_temple_b5f/scripts.s b/res/field/maps/snowpoint_temple_b5f/scripts.s
+index 2563127f..7a815996 100644
+--- a/res/field/maps/snowpoint_temple_b5f/scripts.s
++++ b/res/field/maps/snowpoint_temple_b5f/scripts.s
+@@ -5,6 +5,7 @@
+ 
+     ScriptEntry SnowpointTempleB5F_OnLoad
+     ScriptEntry SnowpointTempleB5F_Regigigas
++    ScriptEntry UncPostgame_OnTransition
+     ScriptEntryEnd
+ 
+ SnowpointTempleB5F_OnLoad:
+@@ -71,3 +72,11 @@ SnowpointTempleB5F_BlackOut:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
++    End
++
++UncPostgame_Regen:
++    ClearFlag FLAG_HIDE_SNOWPOINT_TEMPLE_B5F_REGIGIGAS
++    Return
+diff --git a/res/field/maps/solaceon_town/scripts.s b/res/field/maps/solaceon_town/scripts.s
+index 2e1e6834..f946b82b 100644
+--- a/res/field/maps/solaceon_town/scripts.s
++++ b/res/field/maps/solaceon_town/scripts.s
+@@ -21,6 +21,7 @@ SolaceonTown_OnResume:
+     End
+ 
+ SolaceonTown_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     CheckDaycareHasEgg VAR_MAP_LOCAL_0x00
+     GoToIfNe VAR_MAP_LOCAL_0x00, FALSE, SolaceonTown_SetDayCareManDirEast
+     End
+@@ -172,3 +173,8 @@ SolaceonTown_Movement_PlayerNoticeRival:
+ SolaceonTown_Movement_PlayerFaceNorth:
+     FaceNorth
+     EndMovement
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_SOLACEON_TOWN_PP_UP
++    ClearFlag FLAG_OBTAINED_SOLACEON_TOWN_RARE_CANDY
++    Return
+diff --git a/res/field/maps/spear_pillar/scripts.s b/res/field/maps/spear_pillar/scripts.s
+index 2d5b4dd2..27ea426a 100644
+--- a/res/field/maps/spear_pillar/scripts.s
++++ b/res/field/maps/spear_pillar/scripts.s
+@@ -35,13 +35,14 @@ SpearPillar_SetCounterpartGraphicsLucas:
+ SpearPillar_TryEnableHallOfOrigin:
+     CheckGameCompleted VAR_MAP_LOCAL_0x00
+     GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, SpearPillar_TryEnableHallOfOriginEnd
++#ifdef UNC_KEEP_NATDEX_GATE
+     GetNationalDexEnabled VAR_MAP_LOCAL_0x00
+     GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, SpearPillar_TryEnableHallOfOriginEnd
++#endif
+     CheckItem ITEM_AZURE_FLUTE, 1, VAR_MAP_LOCAL_0x00
+     GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, SpearPillar_TryEnableHallOfOriginEnd
+     CheckDistributionEvent DISTRIBUTION_EVENT_ARCEUS, VAR_MAP_LOCAL_0x00
+     GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, SpearPillar_TryEnableHallOfOriginEnd
+-    GoToIfSet FLAG_CAUGHT_ARCEUS, SpearPillar_TryEnableHallOfOriginEnd
+     SetVar VAR_HALL_OF_ORIGIN_STATE, 1
+     GoTo SpearPillar_TryEnableHallOfOriginEnd
+     End
+diff --git a/res/field/maps/spear_pillar_dialga/scripts.s b/res/field/maps/spear_pillar_dialga/scripts.s
+index 335a1e6e..2da5f24b 100644
+--- a/res/field/maps/spear_pillar_dialga/scripts.s
++++ b/res/field/maps/spear_pillar_dialga/scripts.s
+@@ -14,13 +14,14 @@ SpearPillarDialga_OnTransition:
+ SpearPillarDialga_TryEnableHallOfOrigin:
+     CheckGameCompleted VAR_MAP_LOCAL_0x00
+     GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, SpearPillarDialga_TryEnableHallOfOriginEnd
++#ifdef UNC_KEEP_NATDEX_GATE
+     GetNationalDexEnabled VAR_MAP_LOCAL_0x00
+     GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, SpearPillarDialga_TryEnableHallOfOriginEnd
++#endif
+     CheckItem ITEM_AZURE_FLUTE, 1, VAR_MAP_LOCAL_0x00
+     GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, SpearPillarDialga_TryEnableHallOfOriginEnd
+     CheckDistributionEvent DISTRIBUTION_EVENT_ARCEUS, VAR_MAP_LOCAL_0x00
+     GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, SpearPillarDialga_TryEnableHallOfOriginEnd
+-    GoToIfSet FLAG_CAUGHT_ARCEUS, SpearPillarDialga_TryEnableHallOfOriginEnd
+     SetVar VAR_HALL_OF_ORIGIN_STATE, 1
+     GoTo SpearPillarDialga_TryEnableHallOfOriginEnd
+     End
+@@ -32,7 +33,6 @@ SpearPillarDialga_Rift:
+     PlaySE SE_CONFIRM_sseq_3
+     LockAll
+     GoToIfGe VAR_SPEAR_PILLAR_DIALGA_STATE, 1, SpearPillarDialga_TimeEmanatesFromRift
+-    GoToIfSet FLAG_CAUGHT_DIALGA, SpearPillarDialga_TimeEmanatesFromRift
+     Message SpearPillarDialga_Text_WillYouChallengeDialga
+     ShowYesNoMenu VAR_RESULT
+     GoToIfEq VAR_RESULT, MENU_NO, SpearPillarDialga_RiftEnd
+diff --git a/res/field/maps/spear_pillar_palkia/scripts.s b/res/field/maps/spear_pillar_palkia/scripts.s
+index ac64fa66..4ece6086 100644
+--- a/res/field/maps/spear_pillar_palkia/scripts.s
++++ b/res/field/maps/spear_pillar_palkia/scripts.s
+@@ -14,13 +14,14 @@ SpearPillarPalkia_OnTransition:
+ SpearPillarPalkia_TryEnableHallOfOrigin:
+     CheckGameCompleted VAR_MAP_LOCAL_0x00
+     GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, SpearPillarPalkia_TryEnableHallOfOriginEnd
++#ifdef UNC_KEEP_NATDEX_GATE
+     GetNationalDexEnabled VAR_MAP_LOCAL_0x00
+     GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, SpearPillarPalkia_TryEnableHallOfOriginEnd
++#endif
+     CheckItem ITEM_AZURE_FLUTE, 1, VAR_MAP_LOCAL_0x00
+     GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, SpearPillarPalkia_TryEnableHallOfOriginEnd
+     CheckDistributionEvent DISTRIBUTION_EVENT_ARCEUS, VAR_MAP_LOCAL_0x00
+     GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, SpearPillarPalkia_TryEnableHallOfOriginEnd
+-    GoToIfSet FLAG_CAUGHT_ARCEUS, SpearPillarPalkia_TryEnableHallOfOriginEnd
+     SetVar VAR_HALL_OF_ORIGIN_STATE, 1
+     GoTo SpearPillarPalkia_TryEnableHallOfOriginEnd
+     End
+@@ -32,7 +33,6 @@ SpearPillarPalkia_Rift:
+     PlaySE SE_CONFIRM_sseq_3
+     LockAll
+     GoToIfGe VAR_SPEAR_PILLAR_PALKIA_STATE, 1, SpearPillarPalkia_SpaceEmanatesFromRift
+-    GoToIfSet FLAG_CAUGHT_PALKIA, SpearPillarPalkia_SpaceEmanatesFromRift
+     Message SpearPillarPalkia_Text_WillYouChallengePalkia
+     ShowYesNoMenu VAR_RESULT
+     GoToIfEq VAR_RESULT, MENU_NO, SpearPillarPalkia_RiftEnd
+diff --git a/res/field/maps/stark_mountain_room_1/scripts.s b/res/field/maps/stark_mountain_room_1/scripts.s
+index 5cb99ab5..86517c18 100644
+--- a/res/field/maps/stark_mountain_room_1/scripts.s
++++ b/res/field/maps/stark_mountain_room_1/scripts.s
+@@ -8,6 +8,7 @@
+     ScriptEntryEnd
+ 
+ StarkMountainOutside_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     SetFlag FLAG_FIRST_ARRIVAL_STARK_MOUNTAIN_INTERIOR
+     SetFlag FLAG_HIDE_ROUTE_227_BUCK
+     End
+@@ -194,3 +195,7 @@ StarkMountainRoom1_Movement_GruntM2Leave:
+     WalkNormalWest
+     WalkNormalNorth 7
+     EndMovement
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_STARK_MOUNTAIN_ROOM_1_PP_UP
++    Return
+diff --git a/res/field/maps/stark_mountain_room_2/scripts.s b/res/field/maps/stark_mountain_room_2/scripts.s
+index 52c1fe0d..39df2945 100644
+--- a/res/field/maps/stark_mountain_room_2/scripts.s
++++ b/res/field/maps/stark_mountain_room_2/scripts.s
+@@ -12,6 +12,7 @@
+     ScriptEntryEnd
+ 
+ StarkMountainRoom2_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     GoToIfLt VAR_STARK_MOUNTAIN_ROOM_2_FOLLOWER_BUCK_STATE, 2, StarkMountainRoom2_ResetFollowerBuckState
+     End
+ 
+@@ -196,3 +197,9 @@ StarkMountainRoom2_Dummy5:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_STARK_MOUNTAIN_ROOM_2_TM50
++    ClearFlag FLAG_OBTAINED_STARK_MOUNTAIN_ROOM_2_CALCIUM
++    ClearFlag FLAG_OBTAINED_STARK_MOUNTAIN_ROOM_2_RARE_CANDY
++    Return
+diff --git a/res/field/maps/stark_mountain_room_3/scripts.s b/res/field/maps/stark_mountain_room_3/scripts.s
+index baaae513..1511913f 100644
+--- a/res/field/maps/stark_mountain_room_3/scripts.s
++++ b/res/field/maps/stark_mountain_room_3/scripts.s
+@@ -11,6 +11,7 @@
+     ScriptEntryEnd
+ 
+ StarkMountainRoom3_OnTransition:
++    CallIfEq VAR_STARK_MOUNTAIN_ROOM_3_STATE, 2, UncPostgame_RearmHeatran
+     SetVar VAR_MAP_LOCAL_0x00, VAR_STARK_MOUNTAIN_ROOM_3_STATE
+     CallIfGe VAR_STARK_MOUNTAIN_ROOM_3_STATE, 1, StarkMountainRoom3_HideBuck
+     Call StarkMountainRoom3_TryHideHeatran
+@@ -21,7 +22,6 @@ StarkMountainRoom3_HideBuck:
+     Return
+ 
+ StarkMountainRoom3_TryHideHeatran:
+-    GoToIfSet FLAG_CAUGHT_HEATRAN, StarkMountainRoom3_HideHeatran
+     CheckGameCompleted VAR_MAP_LOCAL_0x00
+     GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, StarkMountainRoom3_HideHeatran
+     GetNationalDexEnabled VAR_MAP_LOCAL_0x00
+@@ -419,3 +419,10 @@ StarkMountainRoom3_Movement_Policeman2LeaveWithCharon:
+     WalkNormalSouth 2
+     SetInvisible
+     EndMovement
++
++UncPostgame_RearmHeatran:
++    GoToIfUnset FLAG_GAME_COMPLETED, UncPostgame_RearmHeatranEnd
++    GoToIfUnset FLAG_TALKED_TO_BATTLEGROUND_BUCK, UncPostgame_RearmHeatranEnd
++    SetVar VAR_STARK_MOUNTAIN_ROOM_3_STATE, 1
++UncPostgame_RearmHeatranEnd:
++    Return
+diff --git a/res/field/maps/sunyshore_city/scripts.s b/res/field/maps/sunyshore_city/scripts.s
+index 33d0118a..72d8bcbc 100644
+--- a/res/field/maps/sunyshore_city/scripts.s
++++ b/res/field/maps/sunyshore_city/scripts.s
+@@ -25,6 +25,7 @@
+     ScriptEntryEnd
+ 
+ SunyshoreCity_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     CallIfEq VAR_SANDGEM_TOWN_LAB_STATE, 2, SunyshoreCity_HideSandgemTownLabCounterpart
+     CallIfEq VAR_SANDGEM_TOWN_LAB_STATE, 3, SunyshoreCity_HideSandgemTownLabCounterpart
+     GoToIfEq VAR_SUNYSHORE_CITY_STATE, 0, SunyshoreCity_SetFlintPositionAtGate
+@@ -689,3 +690,8 @@ SunyshoreCity_Movement_PlayerWatchFlintLeaveWest:
+     WalkOnSpotNormalSouth
+     WalkOnSpotNormalEast
+     EndMovement
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_ROUTE_223_TM18
++    ClearFlag FLAG_OBTAINED_ROUTE_223_RARE_CANDY
++    Return
+diff --git a/res/field/maps/sunyshore_city_gym_room_3/scripts.s b/res/field/maps/sunyshore_city_gym_room_3/scripts.s
+index ff6abe90..b0e98fbb 100644
+--- a/res/field/maps/sunyshore_city_gym_room_3/scripts.s
++++ b/res/field/maps/sunyshore_city_gym_room_3/scripts.s
+@@ -10,6 +10,7 @@
+     ScriptEntryEnd
+ 
+ SunyshoreGymRoom3_Init:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     SetVar VAR_MAP_LOCAL_0x00, 0
+     InitPersistedMapFeaturesForSunyshoreGym 2
+     End
+@@ -86,3 +87,7 @@ SunyshoreGymRoom3_LostBattle:
+     BlackOutFromBattle
+     ReleaseAll
+     End
++
++UncPostgame_Regen:
++    ClearFlag FLAG_RECEIVED_VOLKNER_TM57
++    Return
+diff --git a/res/field/maps/survival_area/scripts.s b/res/field/maps/survival_area/scripts.s
+index 30a36c86..04fa9487 100644
+--- a/res/field/maps/survival_area/scripts.s
++++ b/res/field/maps/survival_area/scripts.s
+@@ -16,6 +16,7 @@
+     ScriptEntryEnd
+ 
+ SurvivalArea_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     GoTo SurvivalArea_SetRivalMessageTryRemoveWarp
+     End
+ 
+@@ -220,3 +221,7 @@ SurvivalArea_LostRivalBattle:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_SURVIVAL_AREA_RARE_CANDY
++    Return
+diff --git a/res/field/maps/survival_area_south_house/init.s b/res/field/maps/survival_area_south_house/init.s
+index 3fa0bcd8..f51a473f 100644
+--- a/res/field/maps/survival_area_south_house/init.s
++++ b/res/field/maps/survival_area_south_house/init.s
+@@ -1,4 +1,5 @@
+ #include "macros/scrcmd.inc"
++    InitScriptEntry_OnTransition 2
+ 
+ 
+     InitScriptEntryEnd
+diff --git a/res/field/maps/survival_area_south_house/scripts.s b/res/field/maps/survival_area_south_house/scripts.s
+index b9795022..ed4e412b 100644
+--- a/res/field/maps/survival_area_south_house/scripts.s
++++ b/res/field/maps/survival_area_south_house/scripts.s
+@@ -3,6 +3,7 @@
+ 
+ 
+     ScriptEntry SurvivalAreaSouthHouse_BlackBelt
++    ScriptEntry UncPostgame_OnTransition
+     ScriptEntryEnd
+ 
+ SurvivalAreaSouthHouse_BlackBelt:
+@@ -30,3 +31,11 @@ SurvivalAreaSouthHouse_BagIsFull:
+     CloseMessage
+     ReleaseAll
+     End
++
++UncPostgame_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
++    End
++
++UncPostgame_Regen:
++    ClearFlag FLAG_RECEIVED_SURVIVAL_AREA_SOUTH_HOUSE_TM42
++    Return
+diff --git a/res/field/maps/turnback_cave_giratina_room/scripts.s b/res/field/maps/turnback_cave_giratina_room/scripts.s
+index 06b0d3e4..23d7f520 100644
+--- a/res/field/maps/turnback_cave_giratina_room/scripts.s
++++ b/res/field/maps/turnback_cave_giratina_room/scripts.s
+@@ -12,6 +12,7 @@
+     ScriptEntryEnd
+ 
+ TurnbackCaveGiratinaRoom_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     End
+ 
+ TurnbackCaveGiratinaRoom_OnLoad:
+@@ -121,3 +122,7 @@ TurnbackCaveGiratinaRoom_PortalEnd:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_Regen:
++    ClearFlag FLAG_HIDE_TURNBACK_CAVE_GIRATINA_ROOM_GIRATINA
++    Return
+diff --git a/res/field/maps/valor_cavern/scripts.s b/res/field/maps/valor_cavern/scripts.s
+index e2fa3339..3c701d8d 100644
+--- a/res/field/maps/valor_cavern/scripts.s
++++ b/res/field/maps/valor_cavern/scripts.s
+@@ -10,6 +10,7 @@
+     ScriptEntryEnd
+ 
+ ValorCavern_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     SetFlag FLAG_FIRST_ARRIVAL_VALOR_CAVERN
+     GoToIfUnset FLAG_GALACTIC_LEFT_LAKE_VALOR, ValorCavern_RemoveWarpLakeValorNormal
+     GoToIfSet FLAG_GALACTIC_LEFT_LAKE_VALOR, ValorCavern_RemoveWarpLakeValorDrained
+@@ -103,3 +104,7 @@ ValorCavern_LostBattleCommanderSaturn:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_Regen:
++    ClearFlag FLAG_HIDE_VALOR_CAVERN_AZELF
++    Return
+diff --git a/res/field/maps/valor_lakefront/scripts.s b/res/field/maps/valor_lakefront/scripts.s
+index 25a3095c..aa685e15 100644
+--- a/res/field/maps/valor_lakefront/scripts.s
++++ b/res/field/maps/valor_lakefront/scripts.s
+@@ -15,6 +15,7 @@
+     ScriptEntryEnd
+ 
+ ValorLakefront_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     CallIfSet FLAG_TALKED_TO_VALOR_LAKEFRONT_GRUNT_M, ValorLakefront_SetGruntMPositionNorth
+     GoToIfUnset FLAG_GALACTIC_LEFT_LAKE_VALOR, ValorLakefront_RemoveWarpsLakeValorNormal
+     GoToIfSet FLAG_GALACTIC_LEFT_LAKE_VALOR, ValorLakefront_RemoveWarpsLakeValorDrained
+@@ -615,3 +616,8 @@ ValorLakefront_Movement_PlayerGetPushedWest:
+     WalkNormalWest
+     UnlockDir
+     EndMovement
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_VALOR_LAKEFRONT_TM85
++    ClearFlag FLAG_OBTAINED_VALOR_LAKEFRONT_IRON
++    Return
+diff --git a/res/field/maps/veilstone_city/scripts.s b/res/field/maps/veilstone_city/scripts.s
+index 215b9f04..e7c864fb 100644
+--- a/res/field/maps/veilstone_city/scripts.s
++++ b/res/field/maps/veilstone_city/scripts.s
+@@ -38,6 +38,7 @@
+     ScriptEntryEnd
+ 
+ VeilstoneCity_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     CallIfSet FLAG_VEILSTONE_CITY_GRUNT_DROPPED_STORAGE_KEY, VeilstoneCity_SetLookerPositionAtGalacticBuilding
+     CallIfGe VAR_VEILSTONE_CITY_COUNTERPART_NEEDS_HELP_STATE, 2, VeilstoneCity_SetCounterpartPositionAtWarehouse
+     GetPlayerGender VAR_MAP_LOCAL_0x00
+@@ -1410,3 +1411,8 @@ VeilstoneCity_BattleGirl3:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_Regen:
++    ClearFlag FLAG_RECEIVED_VEILSTONE_CITY_TM63
++    ClearFlag FLAG_OBTAINED_VEILSTONE_CITY_RARE_CANDY
++    Return
+diff --git a/res/field/maps/veilstone_city_gym/scripts.s b/res/field/maps/veilstone_city_gym/scripts.s
+index ea63602a..58b282ee 100644
+--- a/res/field/maps/veilstone_city_gym/scripts.s
++++ b/res/field/maps/veilstone_city_gym/scripts.s
+@@ -12,6 +12,7 @@
+     ScriptEntryEnd
+ 
+ VeilstoneGym_Init:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     InitPersistedMapFeaturesForVeilstoneGym
+     End
+ 
+@@ -134,3 +135,7 @@ VeilstoneGym_MiddlePoster:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_Regen:
++    ClearFlag FLAG_RECEIVED_MAYLENE_TM60
++    Return
+diff --git a/res/field/maps/verity_cavern/scripts.s b/res/field/maps/verity_cavern/scripts.s
+index 0285f242..8049e3c0 100644
+--- a/res/field/maps/verity_cavern/scripts.s
++++ b/res/field/maps/verity_cavern/scripts.s
+@@ -8,6 +8,7 @@
+     ScriptEntryEnd
+ 
+ VerityCavern_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     SetFlag FLAG_FIRST_ARRIVAL_VERITY_CAVERN
+     End
+ 
+@@ -128,3 +129,13 @@ VerityCavern_Movement_ProfRowanLeave:
+ VerityCavern_Movement_PlayerFaceSouth:
+     FaceSouth
+     EndMovement
++
++UncPostgame_Regen:
++    GoToIfEq VAR_ROAMING_MESPRIT_STATE, ROAMER_STATE_CAPTURED, UncPostgame_RearmRoamer
++    GoToIfEq VAR_ROAMING_MESPRIT_STATE, ROAMER_STATE_DEFEATED, UncPostgame_RearmRoamer
++    Return
++
++UncPostgame_RearmRoamer:
++    ClearFlag FLAG_HIDE_VERITY_CAVERN_MESPRIT
++    SetVar VAR_ROAMING_MESPRIT_STATE, ROAMER_STATE_RESET
++    Return
+diff --git a/res/field/maps/victory_road_1f/scripts.s b/res/field/maps/victory_road_1f/scripts.s
+index 713cc33f..93a9d3c6 100644
+--- a/res/field/maps/victory_road_1f/scripts.s
++++ b/res/field/maps/victory_road_1f/scripts.s
+@@ -7,6 +7,7 @@
+     ScriptEntryEnd
+ 
+ VictoryRoad_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     SetFlag FLAG_FIRST_ARRIVAL_VICTORY_ROAD
+     GoToIfUnset FLAG_GAME_COMPLETED, VictoryRoad_DontHideCollector
+     GetNationalDexEnabled VAR_MAP_LOCAL_0x00
+@@ -36,3 +37,11 @@ VictoryRoad1F_CollectorEnd:
+     End
+ 
+     .balign 4, 0
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_VICTORY_ROAD_1F_TM41
++    ClearFlag FLAG_OBTAINED_VICTORY_ROAD_1F_RARE_CANDY
++    ClearFlag FLAG_OBTAINED_VICTORY_ROAD_1F_ZINC
++    ClearFlag FLAG_OBTAINED_VICTORY_ROAD_2F_TM79
++    ClearFlag FLAG_OBTAINED_VICTORY_ROAD_B1F_CALCIUM
++    Return
+diff --git a/res/field/maps/wayward_cave_1f/scripts.s b/res/field/maps/wayward_cave_1f/scripts.s
+index 8bf9f472..75ebc1fc 100644
+--- a/res/field/maps/wayward_cave_1f/scripts.s
++++ b/res/field/maps/wayward_cave_1f/scripts.s
+@@ -10,6 +10,7 @@
+     ScriptEntryEnd
+ 
+ WaywardCave1F_OnTransition:
++    CallIfSet FLAG_GAME_COMPLETED, UncPostgame_Regen
+     SetFlag FLAG_FIRST_ARRIVAL_WAYWARD_CAVE
+     GoToIfUnset FLAG_TRAVELED_WITH_MIRA, WaywardCave1F_ResetFollowerMiraState
+     End
+@@ -184,3 +185,7 @@ WaywardCave1F_Movement_MiraWalkSouthLeave:
+     WalkNormalSouth
+     WalkOnSpotNormalSouth
+     EndMovement
++
++UncPostgame_Regen:
++    ClearFlag FLAG_OBTAINED_WAYWARD_CAVE_B1F_RARE_CANDY
++    Return
+diff --git a/res/field/scripts/common.s b/res/field/scripts/common.s
+index 026215a9..11390961 100644
+--- a/res/field/scripts/common.s
++++ b/res/field/scripts/common.s
+@@ -1539,11 +1539,12 @@ CommonScript_AskUseAzureFlute:
+     GoToIfNe VAR_0x8005, 52, CommonScript_CantUseAzureFlute
+     CheckGameCompleted VAR_MAP_LOCAL_0x00
+     GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, CommonScript_CantUseAzureFlute
++#ifdef UNC_KEEP_NATDEX_GATE
+     GetNationalDexEnabled VAR_MAP_LOCAL_0x00
+     GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, CommonScript_CantUseAzureFlute
++#endif
+     CheckDistributionEvent DISTRIBUTION_EVENT_ARCEUS, VAR_MAP_LOCAL_0x00
+     GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, CommonScript_CantUseAzureFlute
+-    GoToIfSet FLAG_CAUGHT_ARCEUS, CommonScript_CantUseAzureFlute
+     BufferPlayerName 0
+     Message CommonStrings_Text_AskBlowIntoAzureFlute
+     ShowYesNoMenu VAR_RESULT
+diff --git a/res/field/scripts/mystery_gift_deliveryman.s b/res/field/scripts/mystery_gift_deliveryman.s
+index 51986314..7f8f7d55 100644
+--- a/res/field/scripts/mystery_gift_deliveryman.s
++++ b/res/field/scripts/mystery_gift_deliveryman.s
+@@ -9,7 +9,7 @@
+ MysteryGiftDeliveryman_OnMartTransition:
+     LoadMysteryGift
+     CheckAvailableMysteryGift VAR_AVAILABLE_MYSTERY_GIFT_EXISTS
+-    GoToIfEq VAR_AVAILABLE_MYSTERY_GIFT_EXISTS, FALSE, MysteryGiftDeliveryman_HideDeliveryman
++    GoToIfEq VAR_AVAILABLE_MYSTERY_GIFT_EXISTS, FALSE, UncPostgame_TryShowDeliveryman
+     ClearFlag FLAG_HIDE_MART_MYSTERY_GIFT_DELIVERYMAN
+     UnloadMysteryGiftNotReceived
+     End
+@@ -25,7 +25,7 @@ MysteryGiftDeliveryman_Deliveryman:
+     LockAll
+     FacePlayer
+     CheckAvailableMysteryGift VAR_RESULT
+-    GoToIfEq VAR_RESULT, FALSE, MysteryGiftDeliveryman_NoMoreGifts
++    GoToIfEq VAR_RESULT, FALSE, UncPostgame_TryGiveEventGift
+     GetTimeOfDay VAR_RESULT
+     SetVar VAR_0x8008, VAR_RESULT
+     GoToIfEq VAR_0x8008, TIMEOFDAY_MORNING, MysteryGiftDeliveryman_MorningGreeting
+@@ -82,4 +82,137 @@ MysteryGiftDeliveryman_UnloadGiftReceived:
+     UnloadMysteryGiftReceived
+     End
+ 
++UncPostgame_TryShowDeliveryman:
++    GoToIfUnset FLAG_GAME_COMPLETED, MysteryGiftDeliveryman_HideDeliveryman
++    Call UncPostgame_FindEventGift
++    GoToIfEq VAR_0x8007, 0, MysteryGiftDeliveryman_HideDeliveryman
++    ClearFlag FLAG_HIDE_MART_MYSTERY_GIFT_DELIVERYMAN
++    UnloadMysteryGiftNotReceived
++    End
++
++UncPostgame_FindEventGift:
++    SetVar VAR_0x8007, 1
++    CheckItem ITEM_MEMBER_CARD, 1, VAR_0x8006
++    GoToIfEq VAR_0x8006, FALSE, UncPostgame_FindEventGiftEnd
++    SetVar VAR_DISTRIBUTION_EVENT_DARKRAI, 0x1209
++    SetVar VAR_0x8007, 2
++    CheckItem ITEM_OAKS_LETTER, 1, VAR_0x8006
++    GoToIfEq VAR_0x8006, FALSE, UncPostgame_FindEventGiftEnd
++    SetVar VAR_DISTRIBUTION_EVENT_SHAYMIN, 0x1112
++    CallIfEq VAR_SHAYMIN_EVENT_STATE, 0, UncPostgame_SetShayminEventState
++    SetVar VAR_0x8007, 3
++    CheckItem ITEM_SECRET_KEY, 1, VAR_0x8006
++    GoToIfEq VAR_0x8006, FALSE, UncPostgame_FindEventGiftEnd
++    SetVar VAR_DISTRIBUTION_EVENT_ROTOM, 0x1103
++    SetVar VAR_0x8007, 4
++    CheckItem ITEM_AZURE_FLUTE, 1, VAR_0x8006
++    GoToIfEq VAR_0x8006, FALSE, UncPostgame_FindEventGiftEnd
++    SetVar VAR_DISTRIBUTION_EVENT_ARCEUS, 0x1123
++    SetVar VAR_0x8007, 5
++    GoToIfUnset FLAG_UNUSED_0x006D, UncPostgame_FindEventGiftEnd
++    SetVar VAR_0x8007, 0
++UncPostgame_FindEventGiftEnd:
++    Return
++
++UncPostgame_SetShayminEventState:
++    SetVar VAR_SHAYMIN_EVENT_STATE, 1
++    Return
++
++UncPostgame_TryGiveEventGift:
++    GoToIfUnset FLAG_GAME_COMPLETED, MysteryGiftDeliveryman_NoMoreGifts
++    Call UncPostgame_FindEventGift
++    GoToIfEq VAR_0x8007, 0, MysteryGiftDeliveryman_NoMoreGifts
++    GetTimeOfDay VAR_RESULT
++    SetVar VAR_0x8008, VAR_RESULT
++    BufferPlayerName 0
++    GoToIfEq VAR_0x8008, TIMEOFDAY_MORNING, UncPostgame_MorningGreeting
++    GoToIfEq VAR_0x8008, TIMEOFDAY_DAY, UncPostgame_MiddayGreeting
++    Message MysteryGiftDeliveryman_Text_EveningGreeting
++    GoTo UncPostgame_GiveEventGift
++
++UncPostgame_MorningGreeting:
++    Message MysteryGiftDeliveryman_Text_MorningGreeting
++    GoTo UncPostgame_GiveEventGift
++
++UncPostgame_MiddayGreeting:
++    Message MysteryGiftDeliveryman_Text_MiddayGreeting
++    GoTo UncPostgame_GiveEventGift
++
++UncPostgame_GiveEventGift:
++    GoToIfEq VAR_0x8007, 5, UncPostgame_GiveManaphyEgg
++    CallIfEq VAR_0x8007, 1, UncPostgame_PickMemberCard
++    CallIfEq VAR_0x8007, 2, UncPostgame_PickOaksLetter
++    CallIfEq VAR_0x8007, 3, UncPostgame_PickSecretKey
++    CallIfEq VAR_0x8007, 4, UncPostgame_PickAzureFlute
++    CanFitItem VAR_0x8004, 1, VAR_RESULT
++    GoToIfEq VAR_RESULT, FALSE, UncPostgame_CannotGiveItem
++    PlayFanfare SEQ_FANFA4_sseq
++    BufferPlayerName 0
++    CallIfEq VAR_0x8007, 1, UncPostgame_MsgMemberCard
++    CallIfEq VAR_0x8007, 2, UncPostgame_MsgOaksLetter
++    CallIfEq VAR_0x8007, 3, UncPostgame_MsgSecretKey
++    CallIfEq VAR_0x8007, 4, UncPostgame_MsgAzureFlute
++    WaitFanfare
++    Message MysteryGiftDeliveryman_Text_LookForwardNextVisit
++    WaitButton
++    AddItem VAR_0x8004, 1, VAR_RESULT
++    Call UncPostgame_FindEventGift
++    GoTo MysteryGiftDeliveryman_UnloadGiftNotReceived
++
++UncPostgame_PickMemberCard:
++    SetVar VAR_0x8004, ITEM_MEMBER_CARD
++    Return
++
++UncPostgame_PickOaksLetter:
++    SetVar VAR_0x8004, ITEM_OAKS_LETTER
++    Return
++
++UncPostgame_PickSecretKey:
++    SetVar VAR_0x8004, ITEM_SECRET_KEY
++    Return
++
++UncPostgame_PickAzureFlute:
++    SetVar VAR_0x8004, ITEM_AZURE_FLUTE
++    Return
++
++UncPostgame_MsgMemberCard:
++    Message MysteryGiftDeliveryman_Text_ReceivedMemberCard
++    Return
++
++UncPostgame_MsgOaksLetter:
++    Message MysteryGiftDeliveryman_Text_ReceivedOaksLetter
++    Return
++
++UncPostgame_MsgSecretKey:
++    Message MysteryGiftDeliveryman_Text_ReceivedSecretKey
++    Return
++
++UncPostgame_MsgAzureFlute:
++    Message MysteryGiftDeliveryman_Text_ReceivedAzureFlute
++    Return
++
++UncPostgame_CannotGiveItem:
++    BufferItemName 0, VAR_0x8004
++    Message MysteryGiftDeliveryman_Text_CannotGiveItem_HaveTooMany
++    WaitButton
++    GoTo MysteryGiftDeliveryman_UnloadGiftNotReceived
++
++UncPostgame_GiveManaphyEgg:
++    GetPartyCount VAR_RESULT
++    GoToIfGe VAR_RESULT, MAX_PARTY_SIZE, UncPostgame_CannotGivePokemon
++    PlayFanfare SEQ_FANFA4_sseq
++    BufferPlayerName 0
++    Message MysteryGiftDeliveryman_Text_ReceivedManaphyEgg
++    WaitFanfare
++    Message MysteryGiftDeliveryman_Text_LookForwardNextVisit
++    WaitButton
++    GiveEgg SPECIES_MANAPHY, 1001
++    SetFlag FLAG_UNUSED_0x006D
++    GoTo MysteryGiftDeliveryman_UnloadGiftNotReceived
++
++UncPostgame_CannotGivePokemon:
++    Message MysteryGiftDeliveryman_Text_CannotGivePokemon_PartyFull
++    WaitButton
++    GoTo MysteryGiftDeliveryman_UnloadGiftNotReceived
++
+     .balign 4, 0

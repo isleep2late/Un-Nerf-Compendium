@@ -1,0 +1,270 @@
+diff -ruN -x '*.sym' -x '*addrs.inc' -x '*.diff' build2/source/unnerf_jp.asm build3/source/unnerf_jp.asm
+--- build2/source/unnerf_jp.asm	2026-11-29 04:30:49.421809284 -0500
++++ build3/source/unnerf_jp.asm	2026-11-29 16:57:58.832018321 -0500
+@@ -8,6 +8,8 @@
+ DEF EV_PENDING_BIT EQU 6
+ DEF EV_CAUGHT_BIT EQU 7
+ DEF EV_PARITY_BIT EQU 0
++DEF OPP_PROF_OAK EQU $E2
++DEF CHARMANDER EQU $B0
+ 
+ SECTION "Un-Nerf Home", ROM0[FREE_HOME]
+ 
+@@ -15,8 +17,8 @@
+ 	ld a, PREDEF_WRITE_MON_MOVES
+ 	call Predef
+ 	ld a, [wIsInBattle]
+-	dec a
+-	ret nz
++	cp 2
++	ret nc
+ 	ld de, wEnemyMonMoves
+ 	ld a, [wEnemyMonDVs + 1]
+ 	ld c, a
+@@ -161,6 +163,11 @@
+ 	ld b, BANK(VermilionDockTruckTextAsm)
+ 	ld hl, VermilionDockTruckTextAsm
+ 	jp Bankswitch
++
++UnNerfOakBank7:
++	ld b, BANK(UnNerfOakMain)
++	ld hl, UnNerfOakMain
++	jp Bankswitch
+ UnNerfDockEnd:
+ 	ASSERT UnNerfDockEnd <= $8000
+ 
+@@ -279,3 +286,82 @@
+ .MovedText:
+ 	db $00, "トラックの　うしろから"
+ 	db $4f, "なにかが　とびだしてきた！", $57
++
++SECTION "Un-Nerf Oak Stub", ROMX[OAK_STUB_ADDR + 6], BANK[OAK_STUB_BANK]
++	dw UnNerfOakBank7
++
++SECTION "Un-Nerf Lab Faint Site", ROM0[LAB_FAINT_SITE]
++	jp z, UnNerfOakLabFaintCheck
++
++SECTION "Un-Nerf Oak Home", ROM0[FREE_HOME2]
++
++UnNerfOakLabFaintCheck:
++	ld a, [wNumHoFTeams]
++	and a
++	jp z, LAB_NO_FAINT
++	jp LAB_FAINT_CHECK
++
++UnNerfOakAsk:
++	call PrintText
++	ld b, OAK_STUB_BANK
++	ld hl, YesNoChoice
++	jp Bankswitch
++UnNerfOakHomeEnd:
++	ASSERT UnNerfOakHomeEnd <= $4000
++
++SECTION "Un-Nerf Oak Main", ROMX[FREE_OAKMAIN], BANK[FREE_OAKMAIN_BANK]
++
++UnNerfOakMain:
++	ld a, [wNumHoFTeams]
++	and a
++	jr z, .done
++	ld hl, .AskText
++	call UnNerfOakAsk
++	ld a, [wCurrentMenuItem]
++	and a
++	jr nz, .done
++	ld b, BANK(UnNerfOakStart)
++	ld hl, UnNerfOakStart
++	call Bankswitch
++.done
++	jp TextScriptEnd
++
++.AskText:
++	db $00, "わしと　しょうぶ　するかね？", $57
++UnNerfOakMainEnd:
++	ASSERT UnNerfOakMainEnd <= $8000
++
++SECTION "Un-Nerf Oak Start", ROMX[FREE_OAKSTART], BANK[FREE_OAKSTART_BANK]
++
++UnNerfOakStart:
++	ld a, OPP_PROF_OAK
++	ld [wCurOpponent], a
++	ld a, [wPlayerStarter]
++	sub CHARMANDER
++	cp 2
++	jr c, .party
++	ld a, -1
++.party
++	add 2
++	ld [wTrainerNo], a
++	ld b, BANK(UnNerfOakWin)
++	ld hl, UnNerfOakWin
++	jp Bankswitch
++UnNerfOakStartEnd:
++	ASSERT UnNerfOakStartEnd <= $8000
++
++SECTION "Un-Nerf Oak Win", ROMX[FREE_OAKWIN], BANK[FREE_OAKWIN_BANK]
++
++UnNerfOakWin:
++	ld hl, wd72d
++	set 6, [hl]
++	set 7, [hl]
++	ld hl, .WinText
++	ld d, h
++	ld e, l
++	jp SaveEndBattleTextPointers
++
++.WinText:
++	db $00, "みごとじゃ！", $58
++UnNerfOakWinEnd:
++	ASSERT UnNerfOakWinEnd <= $8000
+diff -ruN -x __pycache__ build2/tools/build_jp.py build3/tools/build_jp.py
+--- build2/tools/build_jp.py	2026-11-29 04:30:49.419809243 -0500
++++ build3/tools/build_jp.py	2026-11-29 16:32:41.490371455 -0500
+@@ -17,10 +17,10 @@
+     A = D.discover(rompath)
+     os.makedirs(outdir, exist_ok=True)
+     L = []
+-    for k in ("Predef", "PrintText", "TextScriptEnd", "Bankswitch", "EnableAutoTextBoxDrawing", "RedrawMapView", "FlashedText", "NotHereText"):
++    for k in ("Predef", "PrintText", "TextScriptEnd", "Bankswitch", "EnableAutoTextBoxDrawing", "RedrawMapView", "FlashedText", "NotHereText", "YesNoChoice", "SaveEndBattleTextPointers", "wNumHoFTeams", "wCurrentMenuItem", "wPlayerStarter", "wTrainerNo"):
+         L.append("DEF %s EQU $%04x" % (k, A[k]))
+     for k in A:
+-        if k.startswith("w"):
++        if k.startswith("w") and k not in ("wNumHoFTeams", "wCurrentMenuItem", "wPlayerStarter", "wTrainerNo"):
+             L.append("DEF %s EQU $%04x" % (k, A[k]))
+     L.append("DEF wUnNerfEventByte EQU $%04x" % A["ev_byte"])
+     L.append("DEF OW_5_2 EQU $%04x" % A["ow_5_2"])
+@@ -44,11 +44,18 @@
+     L.append("DEF DOCK_BANK EQU %d" % b)
+     L.append("DEF DOCK_SCRIPT_ADDR EQU $%04x" % a)
+     L.append("DEF DOCK_TEXTPTRS_ADDR EQU $%04x" % split(A["dock_textptrs"])[1])
++    b, a = split(A["oak_stub"])
++    L.append("DEF OAK_STUB_BANK EQU %d" % b)
++    L.append("DEF OAK_STUB_ADDR EQU $%04x" % a)
++    L.append("DEF wd72d EQU $%04x" % A["h"]["wd72d"])
++    for k in ("lab_faint_site", "lab_no_faint", "lab_faint_check"):
++        L.append("DEF %s EQU $%04x" % (k.upper(), A[k]))
+     F = A["free"]
+     assert F["dock"]["bank"] == b
+     L.append("DEF FREE_HOME EQU $%04x" % F["home"]["address"])
+     L.append("DEF FREE_HOME_END EQU $%04x" % (F["home"]["address"] + F["home"]["size"]))
+-    for nm in ("dock", "truck", "ship", "catch", "hint", "texts"):
++    L.append("DEF FREE_HOME2 EQU $%04x" % F["home2"]["address"])
++    for nm in ("dock", "truck", "ship", "catch", "hint", "texts", "oakmain", "oakstart", "oakwin"):
+         L.append("DEF FREE_%s EQU $%04x" % (nm.upper(), F[nm]["address"]))
+         L.append("DEF FREE_%s_BANK EQU %d" % (nm.upper(), F[nm]["bank"]))
+     open(os.path.join(outdir, "addrs.inc"), "w").write("\n".join(L) + "\n")
+@@ -74,7 +81,7 @@
+             i = j
+         else:
+             i += 1
+-    sites = [(A["pikachu_tmhm"] + 6, 1), (A["raichu_tmhm"] + 6, 1), (A["city_jr"], 2), (A["sailor_jr"], 2), (A["sailor_ticket"], A["sailor_end"] - A["sailor_ticket"]), (A["dock_script"], 3), (A["dock_textptrs"], 2), (A["add_site"], 5), (A["bat_site"], 5), (0x14E, 2)]
++    sites = [(A["pikachu_tmhm"] + 6, 1), (A["raichu_tmhm"] + 6, 1), (A["city_jr"], 2), (A["sailor_jr"], 2), (A["sailor_ticket"], A["sailor_end"] - A["sailor_ticket"]), (A["dock_script"], 3), (A["dock_textptrs"], 2), (A["add_site"], 5), (A["bat_site"], 5), (0x14E, 2), (A["oak_stub"] + 6, 2), (A["lab_faint_site"] + 1, 2)]
+     allowed = set()
+     for o, n in sites:
+         allowed.update(range(o, o + n))
+diff -ruN -x __pycache__ build2/tools/discover.py build3/tools/discover.py
+--- build2/tools/discover.py	2026-11-29 04:30:49.419809243 -0500
++++ build3/tools/discover.py	2026-11-29 16:27:29.008664637 -0500
+@@ -11,7 +11,11 @@
+     ("catch", 0x09, rb"\x5a\xca\x4f\xca\xd8\xb7\xdf\xc3\xb2\xd9\xe7\x58"),
+     ("hint", 0x17, rb"\xcd..\x3e\xa5\xcd..\xcd..\xc3..\x00"),
+     ("texts", 0x11, rb"\x03\x28\x03\x1d.\x7d\xff"),
++    ("oakmain", 0x18, rb"\xfa\x09\xc1\xfe\x04\xc0\xcd..\x3e\x01\xea\x07\xcf\x3e\x1f\xc3..\xf9"),
++    ("oakstart", 0x19, rb"\x2c\x2c\x09\x0a\x2c\x2c\x19\x1a"),
++    ("oakwin", 0x16, rb"\xe1\x28\xf3\x06\x05\x21..\xc3..\x3c\x3d\x3e\x00"),
+ ]
++HOME2_FREE = (0x3FEA, 0x4000)
+ HOME_FREE = (0x0061, 0x0100)
+ 
+ def find(rom, name, n, skip=0):
+@@ -41,6 +45,9 @@
+             out[name] = {"bank": 0, "offset": HOME_FREE[0], "address": HOME_FREE[0], "size": HOME_FREE[1] - HOME_FREE[0]}
+             continue
+         s = bank * 0x4000
++        if name == "oakmain":
++            assert rom[0x3FD6 - 20:0x3FD6] == rom[0x3FEA - 20:0x3FEA] or rom[0x3FEA - 20:0x3FEA] == rom[0x3FFE - 20:0x3FFE]
++            out["home2"] = {"bank": 0, "offset": HOME2_FREE[0], "address": HOME2_FREE[0], "size": HOME2_FREE[1] - HOME2_FREE[0]}
+         ms = list(re.finditer(rx, rom[s:s + 0x4000], re.S))
+         assert ms, name
+         e = ms[-1].end()
+@@ -48,6 +55,72 @@
+         out[name] = {"bank": bank, "offset": s + e, "address": 0x4000 + e, "size": 0x4000 - e}
+     return out
+ 
++def rxb(pat):
++    return re.compile(b"".join(b"(..)" if t == "W" else b"(.)" if t == "B" else b"." if t == "?" else re.escape(bytes([int(t, 16)])) for t in pat.split()), re.S)
++
++def one_rx(rom, pat, lo=0, hi=None):
++    ms = list(rxb(pat).finditer(rom, lo, hi if hi is not None else len(rom)))
++    assert len(ms) == 1, (pat, len(ms))
++    m = ms[0]
++    g = [x[0] | x[1] << 8 if len(x) == 2 else x[0] for x in m.groups()]
++    return m.start(), g
++
++def discover_oak(rom, A):
++    o, g = one_rx(rom, "06 13 cd W fa W fe 02 38 ? 21 W cd W 3e 01 ea W 3e B cd W c3 W", 0x1C000, 0x20000)
++    assert g[3] == A["PrintText"] and g[6] == A["Predef"]
++    A["oak_stub"] = o + 23
++    A["wNumSetBits"] = g[1]
++    A["wDoNotWaitForButtonPressAfterDisplayingText"] = g[4]
++    A["predef_dex_rating"] = g[5]
++    end = 0x1C000 + g[7] - 0x4000
++    assert rom[end] == 0xC3 and (rom[end + 1] | rom[end + 2] << 8) == A["TextScriptEnd"]
++    assert rom[A["oak_stub"]:A["oak_stub"] + 8] == bytes([0x3E, g[5], 0xCD, A["Predef"] & 255, A["Predef"] >> 8, 0xC3, g[7] & 255, g[7] >> 8])
++    o, g = one_rx(rom, "fa W fe 28 ca W 21 W 06 B cd W 7a a7 28 ?", 0, 0x4000)
++    assert g[0] == A["h"]["wCurMap"] and g[4] == A["Bankswitch"]
++    A["lab_faint_site"] = o + 5
++    A["lab_no_faint"] = g[1]
++    A["lab_faint_check"] = o + 8
++    assert g[1] == o + 20 and rom[g[1]:g[1] + 3] == bytes([0x0E, 0x0A, 0xCD])
++    o, g = one_rx(rom, "af e0 ba cd W fa W a7 20")
++    A["wNumHoFTeams"] = g[1]
++    o, g = one_rx(rom, "3e 01 ea W cd W fa W a7 20 ? fa W ea W", 0x1C000, 0x20000)
++    assert g[0] == A["wDoNotWaitForButtonPressAfterDisplayingText"] and g[3] == A["wcf91"]
++    A["YesNoChoice"] = g[1]
++    A["wCurrentMenuItem"] = g[2]
++    A["wPlayerStarter"] = g[4]
++    o, g = one_rx(rom, "21 W 11 W cd W 3e e1 ea W fa W fe b1 20 04 3e 07 18 0a fe 99 20 04 3e 08 18 02 3e 09 ea W")
++    assert g[3] == A["wCurOpponent"] and g[5] == A["h"]["wTrainerNo"]
++    A["SaveEndBattleTextPointers"] = g[2]
++    A["wRivalStarter"] = g[4]
++    A["wTrainerNo"] = g[5]
++    o, g = one_rx(rom, "fa W d6 c9 87 21 W 4f 06 00 09", 0x38000, 0x3C000)
++    assert g[0] == A["wCurOpponent"]
++    tbl = 0x38000 + g[1] - 0x4000
++    oak = 0x38000 + (rom[tbl + 2 * 25] | rom[tbl + 2 * 25 + 1] << 8) - 0x4000
++    parties = bytes([0xFF, 66, 0x3C, 67, 0x0A, 68, 0x14, 69, 0x1C, 70, 0x16, 0, 0xFF, 66, 0x3C, 67, 0x0A, 68, 0x14, 69, 0x9A, 70, 0x16, 0, 0xFF, 66, 0x3C, 67, 0x0A, 68, 0x14, 69, 0xB4, 70, 0x16, 0])
++    assert rom[oak:oak + len(parties)] == parties and rom.count(parties) == 1
++    A["oak_parties"] = oak
++
++def discover_test_ram(rom, A):
++    o, g = one_rx(rom, "fa W cb 77 20 ? 21 W 06 13 cd W fa W", 0x1C000, 0x20000)
++    assert g[0] == A["wEventFlags"] and g[3] == A["wNumSetBits"]
++    A["wPokedexOwned"] = g[1]
++    o, g = one_rx(rom, "21 W 06 13 cd W fa W e0 ? 21 W 06 13")
++    assert g[3] == A["wPokedexOwned"]
++    A["wPokedexSeen"] = g[0]
++    ms = set(m.group(1) for m in re.finditer(rb"\x21(..)\xfa..\x4f\x06[\x00\x01]\xcd", rom, re.S))
++    assert len(ms) == 1
++    m = ms.pop()
++    A["wMissableObjectFlags"] = m[0] | m[1] << 8
++    o, g = one_rx(rom, "fa W e0 9f fa W e0 a0 fa W e0 a1")
++    assert g[1] == g[0] + 1 and g[2] == g[0] + 2
++    A["wPlayerMoney"] = g[0]
++    o, g = one_rx(rom, "af ea W 3e 00 ea W 06 ? 21 ? ? cd")
++    A["wHallOfFameCurScript"] = g[0]
++    A["wLastBlackoutMap"] = g[1]
++    o, g = one_rx(rom, "21 W fa W c3 W", 0x1C000 + 0x0500, 0x1C000 + 0x0600)
++    A["wOaksLabCurScript"] = g[1]
++
+ def discover(path):
+     rom = open(path, "rb").read()
+     assert len(rom) == 0x80000 and rom[0x147] == 0x03 and rom[0x148] == 0x04
+@@ -154,6 +227,8 @@
+         for s in syms:
+             H[s] = m.get(en(s))
+     A["h"] = H
++    discover_oak(rom, A)
++    discover_test_ram(rom, A)
+     A["free"] = free_space(rom)
+     A["rom_sha1"] = hashlib.sha1(rom).hexdigest()
+     return A

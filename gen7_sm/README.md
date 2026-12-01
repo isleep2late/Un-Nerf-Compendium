@@ -127,3 +127,7 @@ replace the patched 1.0 ones. Run the `[Un-Nerf UNTESTED].3ds` without the updat
   (six common variants compared) and is left as is, as the US/UM patch leaves its own.
 * Three US/UM forme-revert sites have no Sun/Moon counterpart (see `formepersist`), so there is nothing to patch
   there.
+
+## Untested post-game draft (2026-12-01)
+
+`postgame-untested/` holds an **UNTESTED DRAFT**, written and built but never played. Azahar mod folders (Un-Nerf plus a post-game code cave, version 1.0): the Tapus become battleable again and the gift Pokemon repeat. Nothing above in this README changes. Read `postgame-untested/README.md` first and keep a backup of your save.

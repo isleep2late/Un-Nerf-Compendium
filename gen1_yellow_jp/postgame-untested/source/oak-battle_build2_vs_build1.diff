@@ -1,0 +1,212 @@
+--- a/constants/unnerf_constants.asm
++++ b/constants/unnerf_constants.asm
+@@ -1,4 +1,6 @@
+-DEF UNNERF_BANK07_SIZE EQU 15
+-DEF UNNERF_BANK0F_SIZE EQU 18
+-DEF UNNERF_BANK3F_SIZE EQU 455
++DEF UNNERF_BANK07_SIZE EQU 20
++DEF UNNERF_BANK0F_SIZE EQU 19
++DEF UNNERF_BANK3F_SIZE EQU 671
+ DEF UNNERF_BANK03_SIZE EQU 157
++DEF UNNERF_BANK00_SIZE EQU 14
++DEF UNNERF_OAK_LAB_TEXT_ID EQU $cf
+--- a/engine/battle/unnerf_battle_moves.asm
++++ b/engine/battle/unnerf_battle_moves.asm
+@@ -1,6 +1,6 @@
+ UnNerfBattleMoves:
+ 	predef WriteMonMoves
+ 	ld a, [wIsInBattle]
+-	dec a
+-	ret nz
++	cp 2
++	ret nc
+ 	farjp UnNerfBattleMovesBody
+--- a/engine/unnerf_bank3f.asm
++++ b/engine/unnerf_bank3f.asm
+@@ -135,4 +135,87 @@
+ 	text "トラックの　うらから"
+ 	line "なにかが　とびだしてきた！"
+ 	done
++UnNerfOakBody::
++	ld a, [wNumHoFTeams]
++	and a
++	jr z, .end
++	ld hl, .WantToBattleText
++	call PrintText
++	call YesNoChoice
++	ld a, [wCurrentMenuItem]
++	and a
++	jr nz, .end
++	ld hl, wStatusFlags3
++	set BIT_TALKED_TO_TRAINER, [hl]
++	set BIT_PRINT_END_BATTLE_TEXT, [hl]
++	ld hl, .DefeatedText
++	ld d, h
++	ld e, l
++	call SaveEndBattleTextPointers
++	ld a, OPP_PROF_OAK
++	ld [wCurOpponent], a
++	ld a, [wRivalStarter]
++	dec a
++	cp 3
++	jr c, .gotParty
++	xor a
++.gotParty
++	inc a
++	ld [wTrainerNo], a
++.end
++	ld hl, TextScriptEnd
++	ret
++
++.WantToBattleText:
++	text "オーキド『どうじゃ　<PLAYER>"
++	line "わしと　しょうぶ　してみるか？"
++	done
++
++.DefeatedText:
++	text "ほっほう！　みごとじゃ！"
++	line "また　いつでも　かかって　こい！"
++	prompt
++
++UnNerfOakAfterBattle::
++	ld a, [wTrainerClass]
++	cp PROF_OAK
++	ret nz
++	callfar AnyPartyAlive
++	ld a, d
++	and a
++	ret nz
++	ld [wTrainerClass], a
++	ret
++
++UnNerfMapScriptBody::
++	ld a, [wCurMap]
++	cp OAKS_LAB
++	jp nz, UnNerfDockBody
++	ld a, [wTrainerClass]
++	cp PROF_OAK
++	jr nz, .done
++	xor a
++	ld [wTrainerClass], a
++	call EnableAutoTextBoxDrawing
++	ld hl, UnNerfOakLabTextPointer - 2 * (UNNERF_OAK_LAB_TEXT_ID - 1)
++	call SetMapTextPointer
++	ld hl, wTextPredefFlag
++	set BIT_TEXT_PREDEF, [hl]
++	ld a, UNNERF_OAK_LAB_TEXT_ID
++	ldh [hTextID], a
++.show
++	call DisplayTextID
++.shown
++	call RestoreMapTextPointer
++.done
++	ld hl, OaksLabNoopScript
++	ret
++
++UnNerfOakLabTextPointer:
++	dw UnNerfOakLabText
++
++UnNerfOakLabText:
++	text "オーキド『いや　まいった！"
++	line "<PLAYER>は　つよく　なったのう"
++	done
+ UnNerfBank3FEnd:
+--- a/garbage.asm
++++ b/garbage.asm
+@@ -12,13 +12,13 @@
+ 
+ SECTION "Garbage 0", ROM0
+ IF DEF(_REV0)
+-	INCBIN "garbage/rev_0/garbage_0.bin"
++	INCBIN "garbage/rev_0/garbage_0.bin", UNNERF_BANK00_SIZE
+ ELIF DEF(_REV1)
+-	INCBIN "garbage/rev_1/garbage_0.bin"
++	INCBIN "garbage/rev_1/garbage_0.bin", UNNERF_BANK00_SIZE
+ ELIF DEF(_REV2)
+-	INCBIN "garbage/rev_2/garbage_0.bin"
++	INCBIN "garbage/rev_2/garbage_0.bin", UNNERF_BANK00_SIZE
+ ELIF DEF(_REV3)
+-	INCBIN "garbage/rev_3/garbage_0.bin"
++	INCBIN "garbage/rev_3/garbage_0.bin", UNNERF_BANK00_SIZE
+ ENDC
+ 
+ 
+--- a/home.asm
++++ b/home.asm
+@@ -77,3 +77,10 @@
+ INCLUDE "home/predef.asm"
+ INCLUDE "home/hidden_events.asm"
+ INCLUDE "home/predef_text.asm"
++
++
++SECTION "Un-Nerf Home", ROM0
++
++INCLUDE "home/unnerf_home.asm"
++	DEF UNNERF_BANK00_ACTUAL = @ - UnNerfOaksLabFaintCheck
++	ASSERT UNNERF_BANK00_ACTUAL == UNNERF_BANK00_SIZE, "size {d:UNNERF_BANK00_ACTUAL}"
+--- a/home/overworld.asm
++++ b/home/overworld.asm
+@@ -285,7 +285,7 @@
+ 	set BIT_BATTLE_OVER_OR_BLACKOUT, [hl]
+ 	ld a, [wCurMap]
+ 	cp OAKS_LAB
+-	jp z, .noFaintCheck ; no blacking out if the player lost to the rival in Oak's lab
++	jp z, UnNerfOaksLabFaintCheck ; no blacking out if the player lost to the rival in Oak's lab
+ 	callfar AnyPartyAlive
+ 	ld a, d
+ 	and a
+--- a/home/unnerf_home.asm
++++ b/home/unnerf_home.asm
+@@ -0,0 +1,4 @@
++UnNerfOaksLabFaintCheck::
++	callfar UnNerfOakAfterBattle
++	jp z, AllPokemonFainted
++	jp OverworldLoopLessDelay.noFaintCheck
+--- a/layout.link
++++ b/layout.link
+@@ -33,6 +33,7 @@
+ 	"Header"
+ 	org $150
+  	"Home"
++	"Un-Nerf Home"
+ 	"Garbage 0"
+ ROMX $1
+ 	"bank1"
+--- a/scripts/OaksLab.asm
++++ b/scripts/OaksLab.asm
+@@ -34,7 +34,7 @@
+ 	dw_const OaksLabRivalArrivesAtOaksRequestScript, SCRIPT_OAKSLAB_RIVAL_ARRIVES_AT_OAKS_REQUEST
+ 	dw_const OaksLabOakGivesPokedexScript,           SCRIPT_OAKSLAB_OAK_GIVES_POKEDEX
+ 	dw_const OaksLabRivalLeavesWithPokedexScript,    SCRIPT_OAKSLAB_RIVAL_LEAVES_WITH_POKEDEX
+-	dw_const OaksLabNoopScript,                      SCRIPT_OAKSLAB_NOOP
++	dw_const UnNerfDock_Script,                      SCRIPT_OAKSLAB_NOOP
+ 
+ OaksLabDefaultScript:
+ 	CheckEvent EVENT_OAK_APPEARED_IN_PALLET
+@@ -829,7 +829,7 @@
+ 	ld a, $1
+ 	ld [wDoNotWaitForButtonPressAfterDisplayingText], a
+ 	predef DisplayDexRating
+-	jp .done
++	jp UnNerfOakEntry
+ .check_for_poke_balls
+ 	ld b, POKE_BALL
+ 	call IsItemInBag
+--- a/scripts/VermilionDockUnNerf.asm
++++ b/scripts/VermilionDockUnNerf.asm
+@@ -1,10 +1,14 @@
+ UnNerfDock_Script:
+-	ld hl, UnNerfDockBody
++	ld hl, UnNerfMapScriptBody
+ 	jr UnNerfDockFar
+ 
+ VermilionDockTruckText:
+ 	text_asm
+ 	ld hl, UnNerfTruckBody
++	jr UnNerfDockFar
++
++UnNerfOakEntry:
++	ld hl, UnNerfOakBody
+ UnNerfDockFar:
+ 	ld b, BANK(UnNerfDockBody)
+ 	call Bankswitch

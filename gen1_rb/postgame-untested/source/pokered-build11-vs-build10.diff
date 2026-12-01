@@ -1,0 +1,435 @@
+diff -ruN r10/data/events/hidden_events.asm r11/data/events/hidden_events.asm
+--- r10/data/events/hidden_events.asm	2026-12-01 16:31:54.458516561 -0500
++++ r11/data/events/hidden_events.asm	2026-12-01 16:32:07.375788745 -0500
+@@ -485,7 +485,11 @@
+ 	db -1 ; end
+ 
+ 	hidden_events_for BILLS_HOUSE
+-	hidden_event  1,  4, UnNerfBillsPC, SPRITE_FACING_UP
++	hidden_event  1,  4, BillsHousePC, SPRITE_FACING_UP
++	hidden_event  1,  2, UnNerfBillsCapsule, ANY_FACING
++	hidden_event  2,  1, UnNerfBillsCapsule, ANY_FACING
++	hidden_event  6,  2, UnNerfBillsCapsule, ANY_FACING
++	hidden_event  7,  1, UnNerfBillsCapsule, ANY_FACING
+ 	db -1 ; end
+ 
+ 	hidden_events_for VIRIDIAN_CITY
+diff -ruN r10/data/maps/unnerf_glitch.asm r11/data/maps/unnerf_glitch.asm
+--- r10/data/maps/unnerf_glitch.asm	2026-12-01 16:32:05.260744179 -0500
++++ r11/data/maps/unnerf_glitch.asm	2026-12-01 16:32:18.156015898 -0500
+@@ -4,10 +4,12 @@
+ 	db $ce, ARBOK
+ 	db $f7, PIDGEOT
+ 	db $f8, RATTATA
++	db $1f, $1f
+ ENDC
+ IF DEF(_BLUE)
+ 	db $cd, MAGNEMITE
+ 	db $ce, ARBOK
+ 	db $f8, RATTATA
++	db $1f, $1f
+ ENDC
+ 	db -1
+diff -ruN r10/data/maps/unnerf_regen.asm r11/data/maps/unnerf_regen.asm
+--- r10/data/maps/unnerf_regen.asm	2026-12-01 16:32:05.264744263 -0500
++++ r11/data/maps/unnerf_regen.asm	2026-12-01 16:32:18.161016003 -0500
+@@ -68,6 +68,16 @@
+ 	unnerf_regen_event CINNABAR_LAB_METRONOME_ROOM, EVENT_GOT_TM35
+ 	unnerf_regen_event SILPH_CO_2F, EVENT_GOT_TM36
+ 	unnerf_regen_event ROUTE_22, EVENT_2ND_ROUTE22_RIVAL_BATTLE, EVENT_ROUTE22_RIVAL_WANTS_BATTLE
++	unnerf_regen_event SILPH_CO_11F, EVENT_GOT_MASTER_BALL
++	db -1
++
++UnNerfRegenMons:
++	unnerf_regen_mon CERULEAN_CAVE_B1F, TOGGLE_MEWTWO, 27, 13, EVENT_BEAT_MEWTWO
++	unnerf_regen_mon SEAFOAM_ISLANDS_B4F, TOGGLE_ARTICUNO, 6, 1, EVENT_BEAT_ARTICUNO
++	unnerf_regen_mon POWER_PLANT, TOGGLE_ZAPDOS, 4, 9, EVENT_BEAT_ZAPDOS
++	unnerf_regen_mon VICTORY_ROAD_2F, TOGGLE_MOLTRES, 11, 5, EVENT_BEAT_MOLTRES
++	unnerf_regen_mon ROUTE_12, TOGGLE_ROUTE_12_SNORLAX, 10, 62, EVENT_FIGHT_ROUTE12_SNORLAX, EVENT_BEAT_ROUTE12_SNORLAX
++	unnerf_regen_mon ROUTE_16, TOGGLE_ROUTE_16_SNORLAX, 26, 10, EVENT_FIGHT_ROUTE16_SNORLAX, EVENT_BEAT_ROUTE16_SNORLAX
+ 	db -1
+ 
+ UnNerfRoomBalls:
+diff -ruN r10/engine/battle/core.asm r11/engine/battle/core.asm
+--- r10/engine/battle/core.asm	2026-12-01 16:31:57.892588922 -0500
++++ r11/engine/battle/core.asm	2026-12-01 16:32:10.785860600 -0500
+@@ -6136,7 +6136,9 @@
+ 	ld c, a
+ 	ld b, FLAG_SET
+ 	ld hl, wPokedexSeen
+-	predef FlagActionPredef ; mark this mon as seen in the pokedex
++	call UnNerfSeenFlag
++	nop
++	nop
+ 	ld hl, wEnemyMonLevel
+ 	ld de, wEnemyMonUnmodifiedLevel
+ 	ld bc, 1 + NUM_STATS * 2
+diff -ruN r10/engine/battle/unnerf_battle_moves.asm r11/engine/battle/unnerf_battle_moves.asm
+--- r10/engine/battle/unnerf_battle_moves.asm	2026-12-01 16:32:05.269744368 -0500
++++ r11/engine/battle/unnerf_battle_moves.asm	2026-12-01 16:32:18.165016087 -0500
+@@ -9,3 +9,13 @@
+ 	ld a, [wEnemyMonDVs + 1]
+ 	ld c, a
+ 	unnerf_special_move
++
++UnNerfSeenFlag::
++	ld a, c
++	inc a
++	jr nz, .flag
++	ld a, [wNumHoFTeams]
++	and a
++	ret nz
++.flag
++	predef_jump FlagActionPredef
+diff -ruN r10/engine/events/hidden_events/unnerf_bills_pc.asm r11/engine/events/hidden_events/unnerf_bills_pc.asm
+--- r10/engine/events/hidden_events/unnerf_bills_pc.asm	2026-12-01 16:32:05.278744558 -0500
++++ r11/engine/events/hidden_events/unnerf_bills_pc.asm	2026-12-01 16:32:18.174016277 -0500
+@@ -1,15 +1,12 @@
+-UnNerfBillsPC::
+-	ld a, [wSpritePlayerStateData1FacingDirection]
+-	cp SPRITE_FACING_UP
+-	jp nz, BillsHousePC
++UnNerfBillsCapsule::
+ 	CheckEvent EVENT_LEFT_BILLS_HOUSE_AFTER_HELPING
+-	jp z, BillsHousePC
++	ret z
+ 	ld a, [wNumHoFTeams]
+ 	and a
+-	jp z, BillsHousePC
++	ret z
+ 	ld a, [wPartyCount]
+ 	and a
+-	jp z, BillsHousePC
++	ret z
+ 	ld b, a
+ 	ld hl, wPartyMon1Moves
+ .mon
+@@ -26,7 +23,7 @@
+ 	add hl, de
+ 	dec b
+ 	jr nz, .mon
+-	jp BillsHousePC
++	ret
+ .fly
+ 	pop hl
+ 	call EnableAutoTextBoxDrawing
+@@ -42,7 +39,7 @@
+ 	call RestoreMapTextPointer
+ 	ld a, [wStatusFlags3]
+ 	bit BIT_WARP_FROM_CUR_SCRIPT, a
+-	jp z, BillsHousePC
++	ret z
+ 	call BillsHousePC.doCellSeparator
+ 	ld a, ROUTE_14
+ 	ld [wLastMap], a
+diff -ruN r10/engine/items/item_effects.asm r11/engine/items/item_effects.asm
+--- r10/engine/items/item_effects.asm	2026-12-01 16:31:58.322597983 -0500
++++ r11/engine/items/item_effects.asm	2026-12-01 16:32:11.216869682 -0500
+@@ -525,14 +525,18 @@
+ 	ld c, a
+ 	ld b, FLAG_TEST
+ 	ld hl, wPokedexOwned
+-	predef FlagActionPredef
++	call UnNerfDexFlagAction
++	nop
++	nop
+ 	ld a, c
+ 	push af
+ 	ld a, [wPokedexNum]
+ 	dec a
+ 	ld c, a
+ 	ld b, FLAG_SET
+-	predef FlagActionPredef
++	call UnNerfDexFlagAction
++	nop
++	nop
+ 	pop af
+ 
+ 	and a ; was the Pokémon already in the Pokédex?
+diff -ruN r10/engine/overworld/unnerf_map_entry.asm r11/engine/overworld/unnerf_map_entry.asm
+--- r10/engine/overworld/unnerf_map_entry.asm	2026-12-01 16:32:05.286744726 -0500
++++ r11/engine/overworld/unnerf_map_entry.asm	2026-12-01 16:32:18.183016466 -0500
+@@ -27,6 +27,20 @@
+ 	db \1, \2, \3
+ ENDM
+ 
++MACRO unnerf_regen_mon
++	ASSERT (\2) < NUM_TOGGLEABLE_OBJECTS
++	db \1, \4, \3
++	db (\2) / 8, ~(1 << ((\2) % 8)) & $FF
++	DEF _unnerf_byte = (\5) / 8
++	DEF _unnerf_mask = 0
++	FOR _unnerf_i, 5, _NARG + 1
++		ASSERT (\<_unnerf_i>) / 8 == _unnerf_byte
++		DEF _unnerf_mask |= 1 << ((\<_unnerf_i>) % 8)
++	ENDR
++	dw _unnerf_byte
++	db ~_unnerf_mask & $FF
++ENDM
++
+ UnNerfMapEntry::
+ 	call MarkTownVisitedAndLoadToggleableObjects
+ 	ld a, [wCurMap]
+@@ -78,6 +92,8 @@
+ 	ld hl, UnNerfRegenEvents
+ 	ld de, wEventFlags
+ 	call .apply
++	ld hl, UnNerfRegenMons
++	call .mons
+ 	ld a, c
+ 	cp ROUTE_22
+ 	ret nz
+@@ -107,5 +123,57 @@
+ 	inc hl
+ 	inc hl
+ 	jr .apply
++.mons
++	ld a, [hli]
++	cp -1
++	ret z
++	cp c
++	jr nz, .monSkip6
++	ld a, [wYCoord]
++	cp [hl]
++	inc hl
++	jr nz, .monApply
++	ld a, [wXCoord]
++	cp [hl]
++	jr z, .monSkip5
++.monApply
++	inc hl
++	ld a, [hli]
++	ld e, a
++	ld d, 0
++	call .monFlag
++	ld a, [hli]
++	ld e, a
++	ld a, [hli]
++	ld d, a
++	push hl
++	ld hl, wEventFlags
++	add hl, de
++	ld d, h
++	ld e, l
++	pop hl
++	ld a, [de]
++	and [hl]
++	ld [de], a
++	inc hl
++	jr .mons
++.monSkip6
++	inc hl
++.monSkip5
++	ld de, 6
++	add hl, de
++	jr .mons
++.monFlag
++	push hl
++	ld hl, wToggleableObjectFlags
++	add hl, de
++	ld d, h
++	ld e, l
++	pop hl
++	ld a, [de]
++	and [hl]
++	ld [de], a
++	inc hl
++	ret
+ 
+ INCLUDE "data/maps/unnerf_regen.asm"
+diff -ruN r10/engine/overworld/unnerf_route1.asm r11/engine/overworld/unnerf_route1.asm
+--- r10/engine/overworld/unnerf_route1.asm	2026-12-01 16:32:05.290744811 -0500
++++ r11/engine/overworld/unnerf_route1.asm	2026-12-01 16:32:18.187016551 -0500
+@@ -284,6 +284,8 @@
+ 	ld [wPokedexNum], a
+ 	predef IndexToPokedex
+ 	ld a, [wPokedexNum]
++	and a
++	jr z, .missingNo
+ 	dec a
+ 	ld c, a
+ 	ld b, FLAG_TEST
+@@ -291,6 +293,10 @@
+ 	predef FlagActionPredef
+ 	ld a, c
+ 	and a
++	jr .done
++.missingNo
++	inc a
++.done
+ 	pop bc
+ 	pop de
+ 	pop hl
+diff -ruN r10/engine/pokemon/add_mon.asm r11/engine/pokemon/add_mon.asm
+--- r10/engine/pokemon/add_mon.asm	2026-12-01 16:31:58.641604705 -0500
++++ r11/engine/pokemon/add_mon.asm	2026-12-01 16:32:11.535876403 -0500
+@@ -90,18 +90,18 @@
+ 	ld c, a
+ 	ld b, FLAG_TEST
+ 	ld hl, wPokedexOwned
+-	call FlagAction
+-	ld a, c ; whether the mon was already flagged as owned
++	call UnNerfDexFlagAction
++	ld a, c
+ 	ld [wUnusedAlreadyOwnedFlag], a
+ 	ld a, [wPokedexNum]
+ 	dec a
+ 	ld c, a
+ 	ld b, FLAG_SET
+ 	push bc
+-	call FlagAction
++	call UnNerfDexFlagAction
+ 	pop bc
+ 	ld hl, wPokedexSeen
+-	call FlagAction
++	call UnNerfDexFlagAction
+ 
+ 	pop hl
+ 	push hl
+@@ -327,10 +327,10 @@
+ 	ld b, FLAG_SET
+ 	ld hl, wPokedexOwned
+ 	push bc
+-	call FlagAction ; add to owned pokemon
++	call UnNerfDexFlagAction
+ 	pop bc
+ 	ld hl, wPokedexSeen
+-	call FlagAction ; add to seen pokemon
++	call UnNerfDexFlagAction
+ 	and a
+ 	ret                  ; return success
+ 
+diff -ruN r10/engine/pokemon/unnerf_dex_flags.asm r11/engine/pokemon/unnerf_dex_flags.asm
+--- r10/engine/pokemon/unnerf_dex_flags.asm	1969-12-31 19:00:00.000000000 -0500
++++ r11/engine/pokemon/unnerf_dex_flags.asm	2026-12-01 16:32:18.196016740 -0500
+@@ -0,0 +1,38 @@
++UnNerfDexFlagAction::
++	ld a, c
++	inc a
++	jp nz, FlagAction
++	ld a, [wNumHoFTeams]
++	and a
++	jp z, FlagAction
++	ld a, b
++	cp FLAG_TEST
++	ret nz
++	ld c, 1
++	ret
++
++UnNerfClampDim::
++	ld a, [wNumHoFTeams]
++	and a
++	ret z
++	ld a, e
++	call .nibble
++	swap a
++	call .nibble
++	swap a
++	ld e, a
++	ret
++.nibble
++	ld d, a
++	and $0f
++	jr nz, .notZero
++	inc a
++.notZero
++	cp 8
++	jr c, .fits
++	ld a, 7
++.fits
++	xor d
++	and $0f
++	xor d
++	ret
+diff -ruN r10/home/header.asm r11/home/header.asm
+--- r10/home/header.asm	2026-12-01 16:32:01.926673926 -0500
++++ r11/home/header.asm	2026-12-01 16:32:14.834945919 -0500
+@@ -22,26 +22,50 @@
+ SECTION "rst10", ROM0[$0010]
+ 	rst $38
+ 
++UnNerfDimFar::
++	push de
++	ld e, a
++	ld hl, UnNerfClampDim
++	jr UnNerfDimFar2
++
+ 	ds $18 - @, 0 ; unused
+ 
+ SECTION "rst18", ROM0[$0018]
+ 	rst $38
+ 
++UnNerfDimFar2:
++	ld b, BANK(UnNerfClampDim)
++	call Bankswitch
++	jr UnNerfDimFar3
++
+ 	ds $20 - @, 0 ; unused
+ 
+ SECTION "rst20", ROM0[$0020]
+ 	rst $38
+ 
++UnNerfDimFar3:
++	ld a, e
++	pop de
++	ret
++
+ 	ds $28 - @, 0 ; unused
+ 
+ SECTION "rst28", ROM0[$0028]
+ 	rst $38
+ 
++UnNerfSpriteDimA::
++	call ReadNextInputByte
++	jr UnNerfDimFar
++
+ 	ds $30 - @, 0 ; unused
+ 
+ SECTION "rst30", ROM0[$0030]
+ 	rst $38
+ 
++UnNerfSpriteDimB::
++	ld a, [wMonHSpriteDim]
++	jr UnNerfDimFar
++
+ 	ds $38 - @, 0 ; unused
+ 
+ SECTION "rst38", ROM0[$0038]
+diff -ruN r10/home/pics.asm r11/home/pics.asm
+--- r10/home/pics.asm	2026-12-01 16:32:02.029676096 -0500
++++ r11/home/pics.asm	2026-12-01 16:32:14.933948005 -0500
+@@ -50,9 +50,9 @@
+ 	push de
+ 	ld hl, wMonHFrontSprite - wMonHeader
+ 	call UncompressMonSprite
+-	ld hl, wMonHSpriteDim
+-	ld a, [hli]
++	call UnNerfSpriteDimB
+ 	ld c, a
++	nop
+ 	pop de
+ 	; fall through
+ 
+diff -ruN r10/home/uncompress.asm r11/home/uncompress.asm
+--- r10/home/uncompress.asm	2026-12-01 16:32:02.121678034 -0500
++++ r11/home/uncompress.asm	2026-12-01 16:32:15.026949965 -0500
+@@ -37,7 +37,7 @@
+ 	ld [wSpriteCurPosX], a
+ 	ld [wSpriteCurPosY], a
+ 	ld [wSpriteLoadFlags], a
+-	call ReadNextInputByte    ; first byte of input determines sprite width (high nybble) and height (low nybble) in tiles (8x8 pixels)
++	call UnNerfSpriteDimA
+ 	ld b, a
+ 	and $f
+ 	add a
+diff -ruN r10/main.asm r11/main.asm
+--- r10/main.asm	2026-12-01 16:32:02.218680078 -0500
++++ r11/main.asm	2026-12-01 16:32:15.123952008 -0500
+@@ -368,6 +368,7 @@
+ INCLUDE "engine/pokemon/unnerf_add_mon_moves.asm"
+ INCLUDE "engine/overworld/unnerf_map_entry.asm"
+ INCLUDE "engine/items/unnerf_rod.asm"
++INCLUDE "engine/pokemon/unnerf_dex_flags.asm"
+ 
+ 
+ SECTION "Un-Nerf Bills PC", ROMX, BANK[$07]

@@ -164,3 +164,7 @@ Pokemon.
   Pikachu is accepted only where the checker allows Pokemon Stadium moves.
 - Link trades with a clean game work; the clean game treats these Pokemon as ordinary data.
 - Not checked: real cartridges, link cable play, Pokemon Stadium.
+
+## Untested post-game draft (2026-12-01)
+
+`postgame-untested/` holds an **UNTESTED DRAFT**, written and built but never played. Post-game for Gold and Silver (on top of build 4, from the clean dump): TMs, vitamins and gifts come back, Lugia/Ho-Oh and the three roaming beasts come back, a new Ilex shrine Celebi battle. Nothing above in this README changes. Read `postgame-untested/README.md` first and keep a backup of your save.

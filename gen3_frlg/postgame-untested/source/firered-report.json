@@ -1,0 +1,570 @@
+{
+  "id": "firered-usa-r0+unnerf+postgame",
+  "input": "/path/to/AI/Games/Pokemon/Pokemon ROMs/Clean/Pokemon - FireRed Version (USA).gba",
+  "inputSha1": "41cb23d8dccc8ebd7c649cd8fbb58eeace6e2fdc",
+  "builder": "tools/build.py (S6-10): check, records_of, apply, BPS and live IPS; romio.ips_make for the full IPS",
+  "result": {
+    "sha1": "e5b1faa1ca9e2c456fdd57f14b620ef560edaede",
+    "crc32": "4c0e8ad3",
+    "size": 16777216
+  },
+  "live": {
+    "sha1": "a7ec26a7812b8ea6076967705e8237d314dad89e",
+    "crc32": "a99d832e",
+    "size": 16777216
+  },
+  "liveSafeSubset": [
+    "F1-union-room",
+    "F2-tower-level",
+    "F3-tower-banlist",
+    "F4-tower-clauses",
+    "F5-souldew"
+  ],
+  "anyAbilityChecked": [
+    "F6-any-ability"
+  ],
+  "s610": {
+    "records": 35,
+    "features": [
+      "F1-union-room",
+      "F10-postgame-items",
+      "F11-postgame-legendaries",
+      "F12-postgame-statics",
+      "F13-postgame-mystery-gift-man",
+      "F14-trainer-tower-unused-floors",
+      "F2-tower-level",
+      "F3-tower-banlist",
+      "F4-tower-clauses",
+      "F5-souldew",
+      "F6-any-ability",
+      "F9-postgame-hook"
+    ],
+    "liveSafe": false,
+    "liveSafeFeatures": [
+      "F1-union-room",
+      "F2-tower-level",
+      "F3-tower-banlist",
+      "F4-tower-clauses",
+      "F5-souldew"
+    ],
+    "files": {
+      "result": {
+        "path": "Pokemon - FireRed Version (USA) [Un-Nerf Postgame].gba",
+        "sha1": "e5b1faa1ca9e2c456fdd57f14b620ef560edaede",
+        "size": 16777216,
+        "write": "created"
+      },
+      "bps": {
+        "path": "firered-usa-r0_unnerf_postgame.bps",
+        "sha1": "77f4b5a02852fab4fa44c76d507bbc6930557bc8",
+        "size": 838,
+        "write": "created"
+      },
+      "ips": {
+        "path": "firered-usa-r0_unnerf_postgame_live.ips",
+        "sha1": "db56a38bffa90b84b128bdc6130e65fb52a67a3a",
+        "size": 63,
+        "write": "created"
+      }
+    }
+  },
+  "files": {
+    "rom": {
+      "path": "/path/to/AI/is2l-cloud/unc-gbjp/work/postgame/frlg/out/fr/firered-usa-r0+unnerf+postgame.gba",
+      "sha1": "e5b1faa1ca9e2c456fdd57f14b620ef560edaede",
+      "size": 16777216
+    },
+    "ips": {
+      "path": "/path/to/AI/is2l-cloud/unc-gbjp/work/postgame/frlg/out/fr/firered-usa-r0+unnerf+postgame.ips",
+      "sha1": "90e6bdaa04da249a84040c607296e82baab675bd",
+      "size": 878
+    },
+    "bps": {
+      "path": "/path/to/AI/is2l-cloud/unc-gbjp/work/postgame/frlg/out/fr/firered-usa-r0+unnerf+postgame.bps",
+      "sha1": "77f4b5a02852fab4fa44c76d507bbc6930557bc8",
+      "size": 838
+    },
+    "liveIps": {
+      "path": "/path/to/AI/is2l-cloud/unc-gbjp/work/postgame/frlg/out/fr/firered-usa-r0+unnerf+postgame.live.ips",
+      "sha1": "db56a38bffa90b84b128bdc6130e65fb52a67a3a",
+      "size": 63
+    },
+    "liveRom": {
+      "path": "/path/to/AI/is2l-cloud/unc-gbjp/work/postgame/frlg/out/fr/firered-usa-r0+unnerf+postgame.live.gba",
+      "sha1": "a7ec26a7812b8ea6076967705e8237d314dad89e",
+      "size": 16777216
+    }
+  },
+  "ipsRecords": 37,
+  "liveIpsRecords": 8,
+  "checks": {
+    "s610Check": true,
+    "s610LiveSafe": true,
+    "ipsRoundTrip": true,
+    "liveIpsRoundTrip": true,
+    "bpsRoundTrip": true,
+    "sizeKept": true,
+    "onlyRecordBytesChanged": true
+  },
+  "changedBytes": 685,
+  "records": [
+    {
+      "rom": "0x013154",
+      "len": 4,
+      "feature": "F6-any-ability",
+      "kind": "site",
+      "what": "BattleIntroDrawTrainersOrMonsSprites+0xE4: gBattleMons[gActiveBattler].ability from the party mon",
+      "pre": "2df0f0fd",
+      "post": "d1f3a6fb"
+    },
+    {
+      "rom": "0x023FDE",
+      "len": 4,
+      "feature": "F6-any-ability",
+      "kind": "site",
+      "what": "Cmd_switchindataupdate+0x96: gBattleMons[gActiveBattler].ability from the party mon",
+      "pre": "1cf0abfe",
+      "post": "c0f361fc"
+    },
+    {
+      "rom": "0x026E10",
+      "len": 4,
+      "feature": "F6-any-ability",
+      "kind": "site",
+      "what": "Cmd_various+0x360: GetMonData(mon, MON_DATA_ABILITY_NUM) returns the stored ability",
+      "pre": "18f0eafe",
+      "post": "bdf33efd"
+    },
+    {
+      "rom": "0x026EAE",
+      "len": 4,
+      "feature": "F6-any-ability",
+      "kind": "site",
+      "what": "Cmd_various+0x3FE: GetMonData(mon, MON_DATA_ABILITY_NUM) returns the stored ability",
+      "pre": "18f09bfe",
+      "post": "bdf3effc"
+    },
+    {
+      "rom": "0x02A80E",
+      "len": 4,
+      "feature": "F6-any-ability",
+      "kind": "site",
+      "what": "Cmd_healpartystatus+0x15E: GetMonData(mon, MON_DATA_ABILITY_NUM) returns the stored ability",
+      "pre": "15f0ebf9",
+      "post": "baf33ff8"
+    },
+    {
+      "rom": "0x02CE7A",
+      "len": 4,
+      "feature": "F6-any-ability",
+      "kind": "site",
+      "what": "Cmd_pickup+0x32: the full ability instead of the PID-bit slot",
+      "pre": "12f0b5fe",
+      "post": "13f07fff"
+    },
+    {
+      "rom": "0x02CE7E",
+      "len": 4,
+      "feature": "F6-any-ability",
+      "kind": "site",
+      "what": "Cmd_pickup+0x36: skip the slot select and compare the returned ability with Pickup",
+      "pre": "00280ad0",
+      "post": "10e0c046"
+    },
+    {
+      "rom": "0x03EF6A",
+      "len": 2,
+      "feature": "F5-souldew",
+      "kind": "site",
+      "what": "attacker: gBattleTypeFlags & BATTLE_TYPE_BATTLE_TOWER -> skip boost: bne -> nop",
+      "pre": "11d1",
+      "post": "c046"
+    },
+    {
+      "rom": "0x03EFA2",
+      "len": 2,
+      "feature": "F5-souldew",
+      "kind": "site",
+      "what": "defender: same gate: bne -> nop",
+      "pre": "11d1",
+      "post": "c046"
+    },
+    {
+      "rom": "0x040D3A",
+      "len": 4,
+      "feature": "F6-any-ability",
+      "kind": "site",
+      "what": "GetAbilityBySpecies+2: an abilityNum of 2..77 passes through as the ability",
+      "pre": "0004030c",
+      "post": "a3f39bfd"
+    },
+    {
+      "rom": "0x040D94",
+      "len": 4,
+      "feature": "F6-any-ability",
+      "kind": "site",
+      "what": "GetMonAbility+0x18: GetMonData(mon, MON_DATA_ABILITY_NUM) returns the stored ability",
+      "pre": "fef728ff",
+      "post": "a3f37cfd"
+    },
+    {
+      "rom": "0x04131E",
+      "len": 4,
+      "feature": "F6-any-ability",
+      "kind": "site",
+      "what": "CopyPlayerPartyMonToBattleData+0x266: gBattleMons[battlerId].ability from the party mon in r4",
+      "pre": "fff70bfd",
+      "post": "a3f3e2fa"
+    },
+    {
+      "rom": "0x06E148",
+      "len": 4,
+      "feature": "F9-postgame-hook",
+      "kind": "site",
+      "what": "bl FlagClear -> bl PostgameHook trampoline",
+      "pre": "00f0aefa",
+      "post": "00f00ef8"
+    },
+    {
+      "rom": "0x06E168",
+      "len": 8,
+      "feature": "F9-postgame-hook",
+      "kind": "site",
+      "what": "ldr r3,[pc]; bx r3; .word PostgameHook|1",
+      "pre": "00b5064800f072f9",
+      "post": "004b18470100c808"
+    },
+    {
+      "rom": "0x11B112",
+      "len": 2,
+      "feature": "F1-union-room",
+      "kind": "site",
+      "what": "HasAtLeastTwoMonsOfLevel30OrLower (0x0811B0F0): cmp r0,#30; bhi skip -> nop, so every non-egg Pokemon counts (the invite and accept checks)",
+      "pre": "08d8",
+      "post": "c046"
+    },
+    {
+      "rom": "0x127578",
+      "len": 2,
+      "feature": "F1-union-room",
+      "kind": "site",
+      "what": "cmp r0,#30; bls eligible -> b eligible (the default case = Union Room)",
+      "pre": "32d9",
+      "post": "32e0"
+    },
+    {
+      "rom": "0x1275AC",
+      "len": 2,
+      "feature": "F2-tower-level",
+      "kind": "site",
+      "what": "cmp r0,#50; bhi refuse -> nop (CHOOSE_MONS_FOR_BATTLE_TOWER, level-50 mode)",
+      "pre": "e5d8",
+      "post": "c046"
+    },
+    {
+      "rom": "0x12769E",
+      "len": 2,
+      "feature": "F4-tower-clauses",
+      "kind": "site",
+      "what": "species equal -> PARTY_MSG_MONS_CANT_BE_SAME: beq -> nop",
+      "pre": "2bd0",
+      "post": "c046"
+    },
+    {
+      "rom": "0x1276C4",
+      "len": 2,
+      "feature": "F4-tower-clauses",
+      "kind": "site",
+      "what": "held items equal -> PARTY_MSG_NO_SAME_HOLD_ITEMS: beq -> nop",
+      "pre": "1ad0",
+      "post": "c046"
+    },
+    {
+      "rom": "0x1366F8",
+      "len": 4,
+      "feature": "F6-any-ability",
+      "kind": "site",
+      "what": "BufferMonSkills+0x3A8: GetMonData(mon, MON_DATA_ABILITY_NUM) returns the stored ability",
+      "pre": "09f776fa",
+      "post": "aef2caf8"
+    },
+    {
+      "rom": "0x1BB1C6",
+      "len": 4,
+      "feature": "F13-postgame-mystery-gift-man",
+      "kind": "site",
+      "what": "goto_if_eq FALSE, EventScript_HideMysteryGiftMan -> PostgameHideOrShow",
+      "pre": "ceb11b08",
+      "post": "0004c808"
+    },
+    {
+      "rom": "0x1BB1D2",
+      "len": 5,
+      "feature": "F13-postgame-mystery-gift-man",
+      "kind": "site",
+      "what": "first command -> goto PostgameMysteryGift",
+      "pre": "258701210d",
+      "post": "054004c808"
+    },
+    {
+      "rom": "0x3E4874",
+      "len": 176,
+      "feature": "F6-any-ability",
+      "kind": "cave",
+      "what": "any-ability routines (sUnusedWater)",
+      "pre": "2583fdd385caefa03b7a2254da35b9a90e0bc268",
+      "post": "7f0e8223245f94ed68a4712a2bd2b57c6548dc5a"
+    },
+    {
+      "rom": "0x4020C4",
+      "len": 2,
+      "feature": "F3-tower-banlist",
+      "kind": "site",
+      "what": "first entry SPECIES_MEW -> 0xFFFF terminator (empty list)",
+      "pre": "9700",
+      "post": "ffff"
+    },
+    {
+      "rom": "0x482820",
+      "len": 4,
+      "feature": "F14-trainer-tower-unused-floors",
+      "kind": "site",
+      "what": "gTrainerTowerFloors[MIXED][3]: reused floor -> unused native floor",
+      "pre": "2cf94708",
+      "post": "0cfd4708"
+    },
+    {
+      "rom": "0x482828",
+      "len": 4,
+      "feature": "F14-trainer-tower-unused-floors",
+      "kind": "site",
+      "what": "gTrainerTowerFloors[MIXED][5]: reused floor -> unused native floor",
+      "pre": "ece14708",
+      "post": "6cb34708"
+    },
+    {
+      "rom": "0x48282C",
+      "len": 4,
+      "feature": "F14-trainer-tower-unused-floors",
+      "kind": "site",
+      "what": "gTrainerTowerFloors[MIXED][6]: reused floor -> unused native floor",
+      "pre": "4cd64708",
+      "post": "4c144808"
+    },
+    {
+      "rom": "0x482830",
+      "len": 4,
+      "feature": "F14-trainer-tower-unused-floors",
+      "kind": "site",
+      "what": "gTrainerTowerFloors[MIXED][7]: reused floor -> unused native floor",
+      "pre": "ccc64708",
+      "post": "0c1c4808"
+    },
+    {
+      "rom": "0xC80000",
+      "len": 156,
+      "feature": "F9-postgame-hook",
+      "kind": "site",
+      "what": "PostgameHook routine (src/postgame_hook.s)",
+      "pre": "b8b85d80128e20d5629f48abe0630189aec6a8c5",
+      "post": "9f9935ccf02c7acc9db86f280db68132a79c05ab"
+    },
+    {
+      "rom": "0xC80200",
+      "len": 2,
+      "feature": "F12-postgame-statics",
+      "kind": "site",
+      "what": "roamer re-arm switch",
+      "pre": "ffff",
+      "post": "0100"
+    },
+    {
+      "rom": "0xC80210",
+      "len": 160,
+      "feature": "F10-postgame-items",
+      "kind": "site",
+      "what": "item flags cleared after the Champion on each map load",
+      "pre": "7943aedf24be37cea2dc971caf05a608b188f4b1",
+      "post": "8f2284232054188ac197efbfd09c10532fba4b1f"
+    },
+    {
+      "rom": "0xC80360",
+      "len": 22,
+      "feature": "F11-postgame-legendaries",
+      "kind": "site",
+      "what": "legendary flags cleared after the Champion on each map load",
+      "pre": "2c2149fff393b0470a4562115815237b0233b499",
+      "post": "cdc2974c51279430338c8504ce5448964bc6bade"
+    },
+    {
+      "rom": "0xC803A0",
+      "len": 12,
+      "feature": "F12-postgame-statics",
+      "kind": "site",
+      "what": "static encounter flags cleared after the Champion",
+      "pre": "ffffffffffffffffffffffff",
+      "post": "540053028000d002d102ffff"
+    },
+    {
+      "rom": "0xC80400",
+      "len": 17,
+      "feature": "F13-postgame-mystery-gift-man",
+      "kind": "site",
+      "what": "PostgameHideOrShow script",
+      "pre": "5b888c25b9d96f3eb0288fdfa4174b99dc922572",
+      "post": "e7017b79a96a943e9b0af6093a4d6166043873ca"
+    },
+    {
+      "rom": "0xC80440",
+      "len": 65,
+      "feature": "F13-postgame-mystery-gift-man",
+      "kind": "site",
+      "what": "PostgameMysteryGift dispatcher script",
+      "pre": "bf0822f91c1aeaee3a06c8a6c598b0229e7fb2f3",
+      "post": "6a6a748ddb74a00b923e3a2ccd5e23fa42b4a56e"
+    }
+  ],
+  "patchedRom": [
+    [
+      "0x08013154",
+      "0x08013158"
+    ],
+    [
+      "0x08023FDE",
+      "0x08023FE2"
+    ],
+    [
+      "0x08026E10",
+      "0x08026E14"
+    ],
+    [
+      "0x08026EAE",
+      "0x08026EB2"
+    ],
+    [
+      "0x0802A80E",
+      "0x0802A812"
+    ],
+    [
+      "0x0802CE7A",
+      "0x0802CE7E"
+    ],
+    [
+      "0x0802CE7E",
+      "0x0802CE82"
+    ],
+    [
+      "0x0803EF6A",
+      "0x0803EF6C"
+    ],
+    [
+      "0x0803EFA2",
+      "0x0803EFA4"
+    ],
+    [
+      "0x08040D3A",
+      "0x08040D3E"
+    ],
+    [
+      "0x08040D94",
+      "0x08040D98"
+    ],
+    [
+      "0x0804131E",
+      "0x08041322"
+    ],
+    [
+      "0x0806E148",
+      "0x0806E14C"
+    ],
+    [
+      "0x0806E168",
+      "0x0806E170"
+    ],
+    [
+      "0x0811B112",
+      "0x0811B114"
+    ],
+    [
+      "0x08127578",
+      "0x0812757A"
+    ],
+    [
+      "0x081275AC",
+      "0x081275AE"
+    ],
+    [
+      "0x0812769E",
+      "0x081276A0"
+    ],
+    [
+      "0x081276C4",
+      "0x081276C6"
+    ],
+    [
+      "0x081366F8",
+      "0x081366FC"
+    ],
+    [
+      "0x081BB1C6",
+      "0x081BB1CA"
+    ],
+    [
+      "0x081BB1D2",
+      "0x081BB1D7"
+    ],
+    [
+      "0x083E4874",
+      "0x083E4924"
+    ],
+    [
+      "0x084020C4",
+      "0x084020C6"
+    ],
+    [
+      "0x08482820",
+      "0x08482824"
+    ],
+    [
+      "0x08482828",
+      "0x0848282C"
+    ],
+    [
+      "0x0848282C",
+      "0x08482830"
+    ],
+    [
+      "0x08482830",
+      "0x08482834"
+    ],
+    [
+      "0x08C80000",
+      "0x08C8009C"
+    ],
+    [
+      "0x08C80200",
+      "0x08C80202"
+    ],
+    [
+      "0x08C80210",
+      "0x08C802B0"
+    ],
+    [
+      "0x08C80360",
+      "0x08C80376"
+    ],
+    [
+      "0x08C803A0",
+      "0x08C803AC"
+    ],
+    [
+      "0x08C80400",
+      "0x08C80411"
+    ],
+    [
+      "0x08C80440",
+      "0x08C80481"
+    ]
+  ],
+  "recipeResultSha1Matches": null
+}

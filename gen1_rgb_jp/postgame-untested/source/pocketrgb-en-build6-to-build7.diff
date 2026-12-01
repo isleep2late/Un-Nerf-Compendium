@@ -1,0 +1,362 @@
+diff --git a/data/events/hidden_objects.asm b/data/events/hidden_objects.asm
+--- a/data/events/hidden_objects.asm
++++ b/data/events/hidden_objects.asm
+@@ -553,7 +553,7 @@
+ 	db -1 ; end
+ 
+ BillsHouseHiddenObjects:
+-	hidden_object  1,  4, SPRITE_FACING_UP, BillsHousePC
++	hidden_object  1,  4, SPRITE_FACING_UP, UnNerfBillsPC
+ 	db -1 ; end
+ 
+ ViridianCityHiddenObjects:
+diff --git a/engine/battle/core.asm b/engine/battle/core.asm
+--- a/engine/battle/core.asm
++++ b/engine/battle/core.asm
+@@ -6826,7 +6826,7 @@
+ 	push af
+ 	res 1, [hl]
+ 	callfar InitBattleVariables
+-	ld a, [wEnemyMonSpecies2]
++	call UnNerfInitBattleSpecies
+ 	sub OPP_ID_OFFSET
+ 	jp c, InitWildBattle
+ 	ld [wTrainerClass], a
+diff --git a/engine/battle/unnerf_battle_moves.asm b/engine/battle/unnerf_battle_moves.asm
+--- a/engine/battle/unnerf_battle_moves.asm
++++ b/engine/battle/unnerf_battle_moves.asm
+@@ -12,3 +12,10 @@
+ 	ld a, [wEnemyMonDVs + 1]
+ 	ld c, a
+ 	unnerf_special_move
++
++UnNerfInitBattleSpecies:
++	callfar UnNerfGlitchWild
++	ld a, [wEnemyMonSpecies2]
++	ret nc
++	xor a
++	ret
+diff --git a/engine/unnerf_glitch.asm b/engine/unnerf_glitch.asm
+--- /dev/null
++++ b/engine/unnerf_glitch.asm
+@@ -0,0 +1,209 @@
++INCLUDE "engine/unnerf_glitch_consts.asm"
++
++DEF GLITCH_ROW_SIZE EQU 4
++DEF GLITCH_CITY_WARP EQU 4
++DEF UNNERF_BILLS_TEXT_ID EQU $20
++
++UnNerfFindGlitch:
++	ld b, a
++	ld hl, UnNerfGlitchMons
++.loop
++	ld a, [hl]
++	cp $ff
++	scf
++	ret z
++	cp b
++	ret z
++	inc hl
++	inc hl
++	inc hl
++	inc hl
++	jr .loop
++
++UnNerfGlitchOwned:
++	push hl
++	inc hl
++	inc hl
++	ld a, [hli]
++	ld c, [hl]
++	ld hl, wPokedexOwned
++	add l
++	ld l, a
++	jr nc, .noCarry
++	inc h
++.noCarry
++	ld a, [hl]
++	and c
++	pop hl
++	ret
++
++UnNerfGlitchPick:
++	ld hl, UnNerfGlitchMons
++	ld d, 0
++.count
++	ld a, [hl]
++	cp $ff
++	jr z, .counted
++	call UnNerfGlitchOwned
++	jr z, .notOwned
++	inc d
++.notOwned
++	ld bc, GLITCH_ROW_SIZE
++	add hl, bc
++	jr .count
++.counted
++	ld a, d
++	and a
++	jr z, .none
++.roll
++	push de
++	call Random
++	pop de
++	and GLITCH_PICK_MASK
++	cp d
++	jr nc, .roll
++	ld e, a
++	ld hl, UnNerfGlitchMons
++.find
++	call UnNerfGlitchOwned
++	jr z, .next
++	ld a, e
++	and a
++	jr z, .found
++	dec e
++.next
++	ld bc, GLITCH_ROW_SIZE
++	add hl, bc
++	jr .find
++.found
++	ld a, [hl]
++	ld [wcf91], a
++	ld [wEnemyMonSpecies2], a
++	ld a, SIDE_GRASS_LEVEL
++	ld [wCurEnemyLVL], a
++	and a
++	ret
++.none
++	scf
++	ret
++
++UnNerfGlitchMoves:
++	push de
++	push af
++	ld hl, wMonHMoves
++	call UnNerfCopyMoves
++	pop af
++	pop de
++	ld c, a
++	ld a, [wcf91]
++	push af
++	ld a, c
++	ld [wcf91], a
++	predef WriteMonMoves
++	pop af
++	ld [wcf91], a
++	ret
++
++UnNerfGlitchWild::
++	ld a, [wCurOpponent]
++	and a
++	ret nz
++	ld a, [wCurEnemyLVL]
++	cp SIDE_GRASS_LEVEL
++	jr nz, .no
++	call UnNerfAreaLookupPos
++	ret nc
++	ld bc, AREA_KIND
++	add hl, bc
++	bit LIST_GLITCH_BIT, [hl]
++	jr z, .no
++	scf
++	ret
++.no
++	and a
++	ret
++
++UnNerfPartyKnowsFly:
++	ld a, [wPartyCount]
++	and a
++	ret z
++	ld c, a
++	ld hl, wPartyMon1Moves
++.mon
++	ld b, NUM_MOVES
++	push hl
++.move
++	ld a, [hli]
++	cp FLY
++	jr z, .yes
++	dec b
++	jr nz, .move
++	pop hl
++	ld de, wPartyMon2 - wPartyMon1
++	add hl, de
++	dec c
++	jr nz, .mon
++	and a
++	ret
++.yes
++	pop hl
++	scf
++	ret
++
++UnNerfBillsPC::
++	ld a, [wSpritePlayerStateData1FacingDirection]
++	cp SPRITE_FACING_UP
++	jr nz, .native
++	CheckEvent EVENT_LEFT_BILLS_HOUSE_AFTER_HELPING
++	jr z, .native
++	ld a, [wNumHoFTeams]
++	and a
++	jr z, .native
++	call UnNerfPartyKnowsFly
++	jr nc, .native
++	call EnableAutoTextBoxDrawing
++	ld a, UNNERF_BILLS_TEXT_ID
++	ldh [hSpriteIndexOrTextID], a
++	ld hl, UnNerfBillsTextPointers - 2 * (UNNERF_BILLS_TEXT_ID - 1)
++	call SetMapTextPointer
++	ld hl, wTextPredefFlag
++	set 0, [hl]
++	call DisplayTextID
++	call RestoreMapTextPointer
++	ld a, [wCurrentMenuItem]
++	and a
++	jr nz, .native
++	ld hl, BillsHousePC.doCellSeparator
++	ld b, BANK(BillsHousePC)
++	call Bankswitch
++	ld a, ROUTE_14
++	ld [wLastMap], a
++	ld a, LAST_MAP
++	ldh [hWarpDestinationMap], a
++	ld a, GLITCH_CITY_WARP
++	ld [wDestinationWarpID], a
++	ld hl, wd72d
++	set 3, [hl]
++	ret
++.native
++	ld hl, BillsHousePC
++	ld b, BANK(BillsHousePC)
++	jp Bankswitch
++
++UnNerfBillsTextPointers:
++	dw UnNerfBillsText
++
++UnNerfBillsText:
++	text_asm
++	ld hl, UnNerfBillsMonitorText
++	call PrintText
++	call YesNoChoice
++	ld a, 1
++	ld [wDoNotWaitForButtonPressAfterDisplayingText], a
++	jp TextScriptEnd
++
++UnNerfBillsMonitorText:
++	text_far _BillsHouseMonitorText
++	text_end
++
++INCLUDE "engine/unnerf_glitch_tables.asm"
+diff --git a/engine/unnerf_glitch_consts.asm b/engine/unnerf_glitch_consts.asm
+--- /dev/null
++++ b/engine/unnerf_glitch_consts.asm
+@@ -0,0 +1,7 @@
++IF DEF(_BLUE)
++DEF NUM_GLITCH_MONS EQU 1
++DEF GLITCH_PICK_MASK EQU 0
++ELSE
++DEF NUM_GLITCH_MONS EQU 1
++DEF GLITCH_PICK_MASK EQU 0
++ENDC
+diff --git a/engine/unnerf_glitch_tables.asm b/engine/unnerf_glitch_tables.asm
+--- /dev/null
++++ b/engine/unnerf_glitch_tables.asm
+@@ -0,0 +1,9 @@
++IF DEF(_BLUE)
++UnNerfGlitchMons:
++	db $f8, $a5, 2, $04
++	db $ff
++ELSE
++UnNerfGlitchMons:
++	db $fe, $25, 9, $40
++	db $ff
++ENDC
+diff --git a/engine/unnerf_postgame_tables.asm b/engine/unnerf_postgame_tables.asm
+--- a/engine/unnerf_postgame_tables.asm
++++ b/engine/unnerf_postgame_tables.asm
+@@ -275,4 +275,6 @@
+ 	db $07, 5, 11, 16, 18, $02, 25
+ 	db $18, 4, 34, 14, 16, $02, 25
+ 	db $19, 16, 18, 20, 49, $02, 25
++	db $19, 20, 255, 0, 255, $83, 15
++	db $19, 0, 255, 54, 255, $83, 15
+ 	db $ff
+diff --git a/engine/unnerf_side_grass.asm b/engine/unnerf_side_grass.asm
+--- a/engine/unnerf_side_grass.asm
++++ b/engine/unnerf_side_grass.asm
+@@ -8,16 +8,27 @@
+ DEF SIDE_GRASS_LEVEL EQU 100
+ DEF MAX_STAT_EXP_BONUS EQU 255 / 4 * SIDE_GRASS_LEVEL / 100
+ DEF NUM_SIDE_GRASS_SETS EQU 81
++DEF LIST_GLITCH_BIT EQU 7
+ 
+ UnNerfSideGrassBattle::
+ 	call UnNerfTableBattle
+ 	ret nz
+ 	ld a, [wEnemyMonSpecies2]
+ 	call UnNerfFindSideGrassSet
++	jr nc, .set
++	ld a, [wEnemyMonSpecies2]
++	call UnNerfFindGlitch
+ 	ccf
+ 	ret nc
++	inc hl
++	ld a, [hl]
++	ld de, wEnemyMonMoves
++	call UnNerfGlitchMoves
++	jr .dvs
++.set
+ 	ld de, wEnemyMonMoves
+ 	call UnNerfCopyMoves
++.dvs
+ 	ld a, [wEnemyBattleStatus3]
+ 	bit TRANSFORMED, a
+ 	jr nz, .gotDVs
+@@ -66,8 +77,17 @@
+ 	ret nz
+ 	ld a, [wcf91]
+ 	call UnNerfFindSideGrassSet
++	jr nc, .set
++	ld a, [wcf91]
++	call UnNerfFindGlitch
+ 	ccf
+ 	ret nc
++	inc hl
++	ld a, [hl]
++	call UnNerfGlitchMoves
++	scf
++	ret
++.set
+ 	call UnNerfCopyMoves
+ 	scf
+ 	ret
+@@ -219,6 +239,12 @@
+ UnNerfWildHook::
+ 	call UnNerfAreaLookupTile
+ 	jr nc, .repel
++	push hl
++	ld bc, AREA_KIND
++	add hl, bc
++	bit LIST_GLITCH_BIT, [hl]
++	pop hl
++	jp nz, UnNerfGlitchPick
+ 	call Random
+ 	ld l, a
+ 	ld h, 0
+diff --git a/main.asm b/main.asm
+--- a/main.asm
++++ b/main.asm
+@@ -377,9 +377,10 @@
+ INCLUDE "engine/pokemon/unnerf_add_mon_moves.asm"
+ 
+ 
+-SECTION "Un-Nerf Side Grass", ROMX
++SECTION "Un-Nerf Side Grass", ROMX[$4400], BANK[$30]
+ 
+ INCLUDE "engine/unnerf_side_grass.asm"
++INCLUDE "engine/unnerf_glitch.asm"
+ 
+ 
+ SECTION "Un-Nerf Regen", ROMX[$4000], BANK[$30]

@@ -1,0 +1,325 @@
+diff --git a/data/events/hidden_objects.asm b/data/events/hidden_objects.asm
+--- a/data/events/hidden_objects.asm
++++ b/data/events/hidden_objects.asm
+@@ -147,7 +147,7 @@
+ 	dw Route23HiddenObjects
+ 	dw VictoryRoad2HiddenObjects
+ 	dw Unused6FHiddenObjects
+-	dw BillsHouseHiddenObjects
++	dw UnNerfBillsHouseHiddenObjects
+ 	dw ViridianCityHiddenObjects
+ 	dw SafariZoneRestHouse2HiddenObjects
+ 	dw SafariZoneRestHouse3HiddenObjects
+@@ -553,7 +553,7 @@
+ 	db -1 ; end
+ 
+ BillsHouseHiddenObjects:
+-	hidden_object  1,  4, SPRITE_FACING_UP, UnNerfBillsPC
++	hidden_object  1,  4, SPRITE_FACING_UP, BillsHousePC
+ 	db -1 ; end
+ 
+ ViridianCityHiddenObjects:
+diff --git a/data/events/unnerf_bills_hidden_objects.asm b/data/events/unnerf_bills_hidden_objects.asm
+--- /dev/null
++++ b/data/events/unnerf_bills_hidden_objects.asm
+@@ -0,0 +1,5 @@
++UnNerfBillsHouseHiddenObjects:
++	hidden_object  1,  4, SPRITE_FACING_UP, BillsHousePC
++	hidden_object  1,  2, SPRITE_FACING_UP, UnNerfBillsCapsule
++	hidden_object  6,  2, SPRITE_FACING_UP, UnNerfBillsCapsule
++	db -1
+diff --git a/engine/flag_action.asm b/engine/flag_action.asm
+--- a/engine/flag_action.asm
++++ b/engine/flag_action.asm
+@@ -9,9 +9,8 @@
+ ;  2: read
+ ; Return the result in c.
+ 
+-	push hl
+-	push de
+-	push bc
++	jp UnNerfFlagGuard
++.unNerfAfterPush
+ 
+ 	; bit
+ 	ld a, c
+diff --git a/engine/unnerf_flag_guard.asm b/engine/unnerf_flag_guard.asm
+--- /dev/null
++++ b/engine/unnerf_flag_guard.asm
+@@ -0,0 +1,14 @@
++UnNerfFlagGuard:
++	ld a, c
++	inc a
++	jr nz, .native
++	ld a, [wNumHoFTeams]
++	and a
++	jr z, .native
++	ld c, 1
++	ret
++.native
++	push hl
++	push de
++	push bc
++	jp FlagAction.unNerfAfterPush
+diff --git a/engine/unnerf_glitch.asm b/engine/unnerf_glitch.asm
+--- a/engine/unnerf_glitch.asm
++++ b/engine/unnerf_glitch.asm
+@@ -1,4 +1,5 @@
+ INCLUDE "engine/unnerf_glitch_consts.asm"
++INCLUDE "engine/unnerf_missingno_consts.asm"
+ 
+ DEF GLITCH_ROW_SIZE EQU 4
+ DEF GLITCH_CITY_WARP EQU 4
+@@ -26,6 +27,9 @@
+ 	inc hl
+ 	ld a, [hli]
+ 	ld c, [hl]
++	inc c
++	dec c
++	jr z, .always
+ 	ld hl, wPokedexOwned
+ 	add l
+ 	ld l, a
+@@ -35,6 +39,10 @@
+ 	ld a, [hl]
+ 	and c
+ 	pop hl
++	ret
++.always
++	pop hl
++	or 1
+ 	ret
+ 
+ UnNerfGlitchPick:
+@@ -150,17 +158,14 @@
+ 	scf
+ 	ret
+ 
+-UnNerfBillsPC::
+-	ld a, [wSpritePlayerStateData1FacingDirection]
+-	cp SPRITE_FACING_UP
+-	jr nz, .native
++UnNerfBillsCapsule::
+ 	CheckEvent EVENT_LEFT_BILLS_HOUSE_AFTER_HELPING
+-	jr z, .native
++	ret z
+ 	ld a, [wNumHoFTeams]
+ 	and a
+-	jr z, .native
++	ret z
+ 	call UnNerfPartyKnowsFly
+-	jr nc, .native
++	ret nc
+ 	call EnableAutoTextBoxDrawing
+ 	ld a, UNNERF_BILLS_TEXT_ID
+ 	ldh [hSpriteIndexOrTextID], a
+@@ -172,7 +177,7 @@
+ 	call RestoreMapTextPointer
+ 	ld a, [wCurrentMenuItem]
+ 	and a
+-	jr nz, .native
++	ret nz
+ 	ld hl, BillsHousePC.doCellSeparator
+ 	ld b, BANK(BillsHousePC)
+ 	call Bankswitch
+@@ -185,10 +190,6 @@
+ 	ld hl, wd72d
+ 	set 3, [hl]
+ 	ret
+-.native
+-	ld hl, BillsHousePC
+-	ld b, BANK(BillsHousePC)
+-	jp Bankswitch
+ 
+ UnNerfBillsTextPointers:
+ 	dw UnNerfBillsText
+@@ -207,3 +208,23 @@
+ 	text_end
+ 
+ INCLUDE "engine/unnerf_glitch_tables.asm"
++
++UnNerfMissingNoHeaderFix::
++	ld a, [wNumHoFTeams]
++	and a
++	ret z
++	ld a, [wd0b5]
++	cp MISSINGNO_INDEX
++	ret nz
++	ld hl, UnNerfMissingNoHeader
++	ld de, wMonHeader
++	ld c, MISSINGNO_HEADER_SIZE
++.copy
++	ld a, [hli]
++	ld [de], a
++	inc de
++	dec c
++	jr nz, .copy
++	ret
++
++INCLUDE "engine/unnerf_missingno_tables.asm"
+diff --git a/engine/unnerf_glitch_consts.asm b/engine/unnerf_glitch_consts.asm
+--- a/engine/unnerf_glitch_consts.asm
++++ b/engine/unnerf_glitch_consts.asm
+@@ -1,7 +1,7 @@
+ IF DEF(_BLUE)
++DEF NUM_GLITCH_MONS EQU 2
++DEF GLITCH_PICK_MASK EQU 1
++ELSE
+ DEF NUM_GLITCH_MONS EQU 1
+ DEF GLITCH_PICK_MASK EQU 0
+-ELSE
+-DEF NUM_GLITCH_MONS EQU 0
+-DEF GLITCH_PICK_MASK EQU 0
+ ENDC
+diff --git a/engine/unnerf_glitch_tables.asm b/engine/unnerf_glitch_tables.asm
+--- a/engine/unnerf_glitch_tables.asm
++++ b/engine/unnerf_glitch_tables.asm
+@@ -1,8 +1,10 @@
+ IF DEF(_BLUE)
+ UnNerfGlitchMons:
+ 	db $f8, $a5, 2, $04
++	db $4f, $4f, 0, $00
+ 	db $ff
+ ELSE
+ UnNerfGlitchMons:
++	db $4f, $4f, 0, $00
+ 	db $ff
+ ENDC
+diff --git a/engine/unnerf_missingno_consts.asm b/engine/unnerf_missingno_consts.asm
+--- /dev/null
++++ b/engine/unnerf_missingno_consts.asm
+@@ -0,0 +1,7 @@
++IF DEF(_BLUE)
++DEF MISSINGNO_INDEX EQU $4f
++DEF MISSINGNO_HEADER_SIZE EQU 28
++ELSE
++DEF MISSINGNO_INDEX EQU $4f
++DEF MISSINGNO_HEADER_SIZE EQU 28
++ENDC
+diff --git a/engine/unnerf_missingno_tables.asm b/engine/unnerf_missingno_tables.asm
+--- /dev/null
++++ b/engine/unnerf_missingno_tables.asm
+@@ -0,0 +1,7 @@
++IF DEF(_BLUE)
++UnNerfMissingNoHeader:
++	db $4f, $21, $88, $00, $1d, $06, $06, $00, $1d, $8f, $66, $98, $7a, $57, $5c, $37, $37, $8f, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
++ELSE
++UnNerfMissingNoHeader:
++	db $4f, $21, $88, $00, $1d, $06, $06, $00, $1d, $8f, $66, $50, $7a, $81, $5b, $37, $37, $8f, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
++ENDC
+diff --git a/engine/unnerf_regen.asm b/engine/unnerf_regen.asm
+--- a/engine/unnerf_regen.asm
++++ b/engine/unnerf_regen.asm
+@@ -46,6 +46,9 @@
+ 	call UnNerfRegenApply
+ 	ld hl, UnNerfRegenEvents
+ 	ld de, wEventFlags
++	call UnNerfRegenApply
++	ld hl, UnNerfRegenEventsHigh
++	ld de, wEventFlags + $100
+ 	call UnNerfRegenApply
+ 	ld a, c
+ 	cp ROUTE_22
+diff --git a/engine/unnerf_regen_tables.asm b/engine/unnerf_regen_tables.asm
+--- a/engine/unnerf_regen_tables.asm
++++ b/engine/unnerf_regen_tables.asm
+@@ -5,7 +5,7 @@
+ 	db $c9, $10, $f9
+ 	db $3b, $0d, $ed
+ 	db $d8, $18, $fc
+-	db $17, $03, $3f
++	db $17, $03, $1f
+ 	db $24, $04, $bf
+ 	db $1a, $04, $fe
+ 	db $53, $0b, $fc
+@@ -22,7 +22,7 @@
+ 	db $9b, $08, $7f
+ 	db $3d, $0d, $7f
+ 	db $91, $07, $ef
+-	db $53, $0a, $3f
++	db $53, $0a, $1f
+ 	db $ca, $10, $af
+ 	db $0d, $03, $fb
+ 	db $d3, $14, $fd
+@@ -34,6 +34,10 @@
+ 	db $d6, $17, $f7
+ 	db $2d, $06, $fb
+ 	db $03, $00, $bf
++	db $1b, $04, $fd
++	db $c2, $0b, $f7
++	db $e3, $1a, $fd
++	db $a2, $1c, $f7
+ 	db $ae, $1c, $ef
+ 	db $68, $1c, $df
+ 	db $ff
+@@ -56,6 +60,15 @@
+ 	db $a9, $5a, $7f
+ 	db $cf, $df, $7f
+ 	db $21, $a4, $7d
++	db $eb, $f1, $df
++	db $17, $91, $3f
++	db $1b, $99, $fc
++	db $53, $8d, $fd
++	db $c2, $a7, $bf
++	db $ff
++UnNerfRegenEventsHigh:
++	db $e3, $18, $fd
++	db $a2, $3b, $fb
+ 	db $ff
+ UnNerfBallList:
+ 	db $71, 2, $e4
+diff --git a/home.asm b/home.asm
+--- a/home.asm
++++ b/home.asm
+@@ -95,3 +95,8 @@
+ SECTION "Un-Nerf Regen Home", ROM0
+ 
+ INCLUDE "home/unnerf_regen.asm"
++
++
++SECTION "Un-Nerf Mon Header Home", ROM0[$3ff0]
++
++INCLUDE "home/unnerf_missingno.asm"
+diff --git a/home/pokemon.asm b/home/pokemon.asm
+--- a/home/pokemon.asm
++++ b/home/pokemon.asm
+@@ -432,8 +432,10 @@
+ 	ld a, BANK(MewBaseStats)
+ 	call FarCopyData
+ .done
+-	ld a, [wd0b5]
+-	ld [wMonHIndex], a
++	call UnNerfMonHeaderDone
++	nop
++	nop
++	nop
+ 	pop af
+ 	ld [wd11e], a
+ 	pop hl
+diff --git a/home/unnerf_missingno.asm b/home/unnerf_missingno.asm
+--- /dev/null
++++ b/home/unnerf_missingno.asm
+@@ -0,0 +1,6 @@
++UnNerfMonHeaderDone::
++	ld a, [wd0b5]
++	ld [wMonHIndex], a
++	ld b, BANK(UnNerfMissingNoHeaderFix)
++	ld hl, UnNerfMissingNoHeaderFix
++	jp Bankswitch
+diff --git a/main.asm b/main.asm
+--- a/main.asm
++++ b/main.asm
+@@ -387,3 +387,13 @@
+ 
+ INCLUDE "engine/unnerf_regen.asm"
+ INCLUDE "engine/unnerf_regen_tables.asm"
++
++
++SECTION "Un-Nerf Bills House Hidden Objects", ROMX[$7f00], BANK[$11]
++
++INCLUDE "data/events/unnerf_bills_hidden_objects.asm"
++
++
++SECTION "Un-Nerf Flag Guard", ROMX[$7f00], BANK[$03]
++
++INCLUDE "engine/unnerf_flag_guard.asm"

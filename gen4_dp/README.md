@@ -103,3 +103,7 @@ revisions of either game are not supported.
   its rule validator; those are not part of the Diamond / Pearl feature list and stay as they are.
 * **Tower entry count's same-species-and-same-item filter:** unchanged, as in the Platinum full build; it only
   matters for a party whose Pokemon are all the same species holding the same item.
+
+## Untested post-game draft (2026-12-01)
+
+`postgame-untested/` holds an **UNTESTED DRAFT**, written and built but never played. Post-game BPS patches for Diamond and Pearl Rev 5, on top of the Un-Nerf output above or from the clean dump: TMs and items come back, the deliveryman gives the event items and a Manaphy Egg, legendaries come back. Nothing above in this README changes. Read `postgame-untested/README.md` first and keep a backup of your save.

@@ -1,0 +1,255 @@
+diff --git a/data/pokemon/base_stats/pikachu.asm b/data/pokemon/base_stats/pikachu.asm
+index 351740f..5d74b9f 100644
+--- a/data/pokemon/base_stats/pikachu.asm
++++ b/data/pokemon/base_stats/pikachu.asm
+@@ -21,5 +21,5 @@ ENDC
+ 	dn EGG_GROUND, EGG_FAIRY ; egg groups
+ 
+ 	; tm/hm learnset
+-	tmhm DYNAMICPUNCH, HEADBUTT, CURSE, ROLLOUT, TOXIC, ZAP_CANNON, HIDDEN_POWER, SNORE, PROTECT, RAIN_DANCE, ENDURE, FRUSTRATION, IRON_TAIL, THUNDER, RETURN, MUD_SLAP, DOUBLE_TEAM, SWAGGER, SLEEP_TALK, SWIFT, DEFENSE_CURL, THUNDERPUNCH, DETECT, REST, ATTRACT, STRENGTH, FLASH
++	tmhm DYNAMICPUNCH, HEADBUTT, CURSE, ROLLOUT, TOXIC, ZAP_CANNON, HIDDEN_POWER, SNORE, PROTECT, RAIN_DANCE, ENDURE, FRUSTRATION, IRON_TAIL, THUNDER, RETURN, MUD_SLAP, DOUBLE_TEAM, SWAGGER, SLEEP_TALK, SWIFT, DEFENSE_CURL, THUNDERPUNCH, DETECT, REST, ATTRACT, FLY, SURF, STRENGTH, FLASH
+ 	; end
+diff --git a/data/pokemon/base_stats/raichu.asm b/data/pokemon/base_stats/raichu.asm
+index a40d8cb..150db02 100644
+--- a/data/pokemon/base_stats/raichu.asm
++++ b/data/pokemon/base_stats/raichu.asm
+@@ -21,5 +21,5 @@ ENDC
+ 	dn EGG_GROUND, EGG_FAIRY ; egg groups
+ 
+ 	; tm/hm learnset
+-	tmhm DYNAMICPUNCH, HEADBUTT, CURSE, ROLLOUT, TOXIC, ZAP_CANNON, HIDDEN_POWER, SNORE, HYPER_BEAM, PROTECT, RAIN_DANCE, ENDURE, FRUSTRATION, IRON_TAIL, THUNDER, RETURN, MUD_SLAP, DOUBLE_TEAM, SWAGGER, SLEEP_TALK, SWIFT, DEFENSE_CURL, THUNDERPUNCH, DETECT, REST, ATTRACT, THIEF, STRENGTH, FLASH
++	tmhm DYNAMICPUNCH, HEADBUTT, CURSE, ROLLOUT, TOXIC, ZAP_CANNON, HIDDEN_POWER, SNORE, HYPER_BEAM, PROTECT, RAIN_DANCE, ENDURE, FRUSTRATION, IRON_TAIL, THUNDER, RETURN, MUD_SLAP, DOUBLE_TEAM, SWAGGER, SLEEP_TALK, SWIFT, DEFENSE_CURL, THUNDERPUNCH, DETECT, REST, ATTRACT, THIEF, FLY, SURF, STRENGTH, FLASH
+ 	; end
+diff --git a/engine/battle/core.asm b/engine/battle/core.asm
+index 90e2957..7a5bf04 100644
+--- a/engine/battle/core.asm
++++ b/engine/battle/core.asm
+@@ -6141,7 +6141,9 @@ LoadEnemyMon:
+ 	ld [hl], a
+ 	ld [wSkipMovesBeforeLevelUp], a
+ ; Fill moves based on level
+-	predef FillMoves
++	call UnNerfWildMoves
++	nop
++	nop
+ 
+ .PP:
+ ; Trainer battle?
+diff --git a/engine/pokemon/breeding.asm b/engine/pokemon/breeding.asm
+index 5340dd4..83c9779 100644
+--- a/engine/pokemon/breeding.asm
++++ b/engine/pokemon/breeding.asm
+@@ -281,7 +281,9 @@ HatchEggs:
+ 	ld bc, MON_STAT_EXP - 1
+ 	add hl, bc
+ 	ld b, FALSE
+-	predef CalcMonStats
++	call UnNerfHatchStats
++	nop
++	nop
+ 	pop bc
+ 	ld hl, MON_MAXHP
+ 	add hl, bc
+diff --git a/home/map.asm b/home/map.asm
+index 5e56497..93988a4 100644
+--- a/home/map.asm
++++ b/home/map.asm
+@@ -215,7 +215,7 @@ ReturnToMapFromSubmenu::
+ 
+ HandleNewMap::
+ 	call ClearUnusedMapBuffer
+-	call ResetMapBufferEventFlags
++	call UnNerfMapEntryHook
+ 	call ResetFlashIfOutOfCave
+ 	call GetCurrentMapSceneID
+ 	call ResetBikeFlags
+diff --git a/main.asm b/main.asm
+index c9bf590..d670d65 100644
+--- a/main.asm
++++ b/main.asm
+@@ -391,3 +391,23 @@ SECTION "Stadium 2 Checksums", ROMX[$7DF8], BANK[$7F]
+ ; If it is removed, also remove the "tools/stadium" command in the Makefile.
+ 
+ 	ds $208
++
++
++SECTION "Un-Nerf Special Moves", ROMX, BANK[$0f]
++
++INCLUDE "engine/battle/unnerf_special_moves.asm"
++
++
++SECTION "Un-Nerf Hatch", ROMX, BANK[$05]
++
++INCLUDE "engine/pokemon/unnerf_hatch.asm"
++
++
++SECTION "Un-Nerf Postgame Hook", ROM0
++
++INCLUDE "engine/overworld/unnerf_postgame_hook.asm"
++
++
++SECTION "Un-Nerf Postgame", ROMX
++
++INCLUDE "engine/overworld/unnerf_postgame.asm"
+diff --git a/maps/IlexForest.asm b/maps/IlexForest.asm
+index 9de4e3d..360f920 100644
+--- a/maps/IlexForest.asm
++++ b/maps/IlexForest.asm
+@@ -304,6 +304,25 @@ IlexForestSignpost:
+ 	jumptext IlexForestSignpostText
+ 
+ IlexForestShrineScript:
++	checkevent EVENT_BEAT_ELITE_FOUR
++	iffalse .UnNerfShrineText
++	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_8
++	iftrue .UnNerfShrineText
++	opentext
++	writetext Text_IlexForestShrine
++	waitbutton
++	closetext
++	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_8
++	special FadeOutMusic
++	pause 20
++	cry CELEBI
++	pause 20
++	loadwildmon CELEBI, 30
++	startbattle
++	reloadmapafterbattle
++	end
++
++.UnNerfShrineText:
+ 	jumptext Text_IlexForestShrine
+ 
+ MovementData_Farfetchd_Pos1_Pos2:
+diff --git a/maps/LakeOfRage.asm b/maps/LakeOfRage.asm
+index db759a6..ca00544 100644
+--- a/maps/LakeOfRage.asm
++++ b/maps/LakeOfRage.asm
+@@ -79,6 +79,8 @@ LakeOfRageLanceScript:
+ 	sjump .AgreedToHelp
+ 
+ RedGyarados:
++	checkevent EVENT_BEAT_ELITE_FOUR
++	iftrue .UnNerfRematch
+ 	opentext
+ 	writetext LakeOfRageGyaradosCryText
+ 	pause 15
+@@ -103,6 +105,19 @@ RedGyarados:
+ 	appear LAKEOFRAGE_LANCE
+ 	end
+ 
++.UnNerfRematch:
++	opentext
++	writetext LakeOfRageGyaradosCryText
++	pause 15
++	cry GYARADOS
++	closetext
++	loadwildmon GYARADOS, 30
++	loadvar VAR_BATTLETYPE, BATTLETYPE_FORCESHINY
++	startbattle
++	disappear LAKEOFRAGE_GYARADOS
++	reloadmapafterbattle
++	end
++
+ LakeOfRageGrampsScript:
+ 	faceplayer
+ 	opentext
+diff --git a/maps/OlivineGym.asm b/maps/OlivineGym.asm
+index 2b59ca1..14db928 100644
+--- a/maps/OlivineGym.asm
++++ b/maps/OlivineGym.asm
+@@ -37,16 +37,37 @@ OlivineGymJasmineScript:
+ 	setevent EVENT_GOT_TM23_IRON_TAIL
+ 	writetext Jasmine_IronTailSpeech
+ 	waitbutton
++	checkevent EVENT_BEAT_ELITE_FOUR
++	iftrue .UnNerfPsychUp
+ 	closetext
+ 	end
+ 
+ .GotIronTail:
++	checkevent EVENT_BEAT_ELITE_FOUR
++	iffalse .UnNerfGoodLuck
++.UnNerfPsychUp:
++	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_8
++	iftrue .UnNerfGoodLuck
++	giveitem TM_PSYCH_UP
++	iffalse .UnNerfPsychUpBagFull
++	writetext Text_ReceivedTM09
++	playsound SFX_ITEM
++	waitsfx
++	itemnotify
++	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_8
++.UnNerfGoodLuck:
+ 	writetext Jasmine_GoodLuck
+ 	waitbutton
+ .NoRoomForIronTail:
+ 	closetext
+ 	end
+ 
++.UnNerfPsychUpBagFull:
++	pocketisfull
++	waitbutton
++	closetext
++	end
++
+ OlivineGymActivateRockets:
+ 	ifequal 7, .RadioTowerRockets
+ 	ifequal 6, .GoldenrodRockets
+@@ -145,7 +166,7 @@ Jasmine_BadgeSpeech:
+ 	line "this too…"
+ 	done
+ 
+-Text_ReceivedTM09: ; unreferenced
++Text_ReceivedTM09:
+ 	text "<PLAYER> received"
+ 	line "TM09."
+ 	done
+diff --git a/maps/Route31.asm b/maps/Route31.asm
+index 11885c3..d2226f1 100644
+--- a/maps/Route31.asm
++++ b/maps/Route31.asm
+@@ -110,7 +110,7 @@ Route31MailRecipientScript:
+ 	faceplayer
+ 	opentext
+ 	checkevent EVENT_GOT_TM50_NIGHTMARE
+-	iftrue .DescribeNightmare
++	iftrue .UnNerfNightmareAgain
+ 	checkevent EVENT_GOT_KENYA
+ 	iftrue .TryGiveKenya
+ 	writetext Text_Route31SleepyMan
+@@ -142,6 +142,16 @@ Route31MailRecipientScript:
+ 	closetext
+ 	end
+ 
++.UnNerfNightmareAgain:
++	checkevent EVENT_BEAT_ELITE_FOUR
++	iffalse .DescribeNightmare
++	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_8
++	iftrue .DescribeNightmare
++	verbosegiveitem TM_NIGHTMARE
++	iffalse .NoRoomForItems
++	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_8
++	sjump .DescribeNightmare
++
+ .WrongMail:
+ 	writetext Text_Route31WrongMail
+ 	waitbutton
+diff --git a/maps/VioletGym.asm b/maps/VioletGym.asm
+index a4382db..f68cde1 100644
+--- a/maps/VioletGym.asm
++++ b/maps/VioletGym.asm
+@@ -32,10 +32,13 @@ VioletGymFalknerScript:
+ .FightDone:
+ 	checkevent EVENT_GOT_TM31_MUD_SLAP
+ 	iftrue .SpeechAfterTM
++	checkevent EVENT_BEAT_ELITE_FOUR
++	iftrue .UnNerfGiveMudSlap
+ 	setevent EVENT_BEAT_BIRD_KEEPER_ROD
+ 	setevent EVENT_BEAT_BIRD_KEEPER_ABE
+ 	setmapscene ELMS_LAB, SCENE_ELMSLAB_NOOP
+ 	specialphonecall SPECIALCALL_ASSISTANT
++.UnNerfGiveMudSlap:
+ 	writetext FalknerZephyrBadgeText
+ 	promptbutton
+ 	verbosegiveitem TM_MUD_SLAP

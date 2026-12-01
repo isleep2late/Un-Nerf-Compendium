@@ -1,0 +1,209 @@
+diff -ruN a/constants/unnerf_constants.asm b/constants/unnerf_constants.asm
+--- a/constants/unnerf_constants.asm	2026-12-01 09:30:32.000000000 -0500
++++ b/constants/unnerf_constants.asm	2026-12-01 12:23:16.011746098 -0500
+@@ -1,12 +1,12 @@
+ DEF UNNERF_BANK07_SIZE EQU 20
+ DEF UNNERF_BANK06_SIZE EQU 30
+-DEF UNNERF_BANK18_SIZE EQU 92
+-DEF UNNERF_BANK16_SIZE EQU 60
+-DEF UNNERF_UPNS_SIZE EQU 36
++DEF UNNERF_BANK18_SIZE EQU 115
++DEF UNNERF_BANK16_SIZE EQU 78
++DEF UNNERF_SUPER_NERD_TEXT_SIZE EQU 59
+ DEF UNNERF_ROOMS_OBJECT_OLD_SIZE EQU 165
+ DEF UNNERF_ROOMS_OBJECT_SIZE EQU 180
+ DEF UNNERF_BANK0F_SIZE EQU 19
+-DEF UNNERF_BANK3F_SIZE EQU 2838
++DEF UNNERF_BANK3F_SIZE EQU 2832
+ DEF UNNERF_BANK3D_SIZE EQU 14
+ DEF UNNERF_BANK03_SIZE EQU 166
+ DEF UNNERF_BANK00_SIZE EQU 23
+@@ -26,7 +26,7 @@
+ DEF UNNERF_KIND_WATER EQU 2
+ DEF UNNERF_KIND_MASK EQU 3
+ DEF UNNERF_WATER_TILE EQU $14
+-DEF UNNERF_BANK12_SIZE EQU 13
++DEF UNNERF_BANK12_SIZE EQU 19
+ DEF UNNERF_TOGGLE_LANCE_BALL EQU NUM_TOGGLEABLE_OBJECTS
+ DEF UNNERF_TOGGLE_CABIN_BALL EQU NUM_TOGGLEABLE_OBJECTS + 1
+ ASSERT UNNERF_TOGGLE_CABIN_BALL < $100
+diff -ruN a/data/maps/headers/LancesRoom.asm b/data/maps/headers/LancesRoom.asm
+--- a/data/maps/headers/LancesRoom.asm	2026-12-01 07:32:20.000000000 -0500
++++ b/data/maps/headers/LancesRoom.asm	2026-12-01 12:22:27.041703298 -0500
+@@ -1,8 +1,3 @@
+-LancesRoom_h::
+-	db DOJO
+-	db LANCES_ROOM_HEIGHT, LANCES_ROOM_WIDTH
+-	dw LancesRoom_Blocks
+-	dw UnNerfLancesRoom_TextPointers
+-	dw LancesRoom_Script
+-	db 0
+-	dw UnNerfLancesRoom_Object
++	map_header LancesRoom, LANCES_ROOM, DOJO, 0
++	REDEF CURRENT_MAP_OBJECT EQUS "UnNerfLancesRoom_Object"
++	end_map_header
+diff -ruN a/engine/unnerf_areas.asm b/engine/unnerf_areas.asm
+--- a/engine/unnerf_areas.asm	2026-12-01 08:58:07.000000000 -0500
++++ b/engine/unnerf_areas.asm	2026-12-01 12:22:48.174153142 -0500
+@@ -219,12 +219,6 @@
+ 	unnerf_block  7, 11, $4d, $53
+ 	unnerf_block  8, 17, $43, $6b
+ 	unnerf_block  9, 17, $43, $6b
+-	unnerf_map_blocks ROUTE_16, 5
+-	unnerf_block  7,  7, $51, $31
+-	unnerf_block  6,  8, $4e, $50
+-	unnerf_block  7,  8, $1d, $6b
+-	unnerf_block  8,  8, $1f, $6b
+-	unnerf_block  9,  8, $1f, $6b
+ 	unnerf_map_blocks ROUTE_2, 5
+ 	unnerf_block  3,  7, $52, $0a
+ 	unnerf_block  1,  9, $1a, $0a
+@@ -270,7 +264,7 @@
+ 	unnerf_block  9, 25, $43, $0f
+ 	unnerf_block  8, 15, $4d, $0a
+ 	unnerf_map_blocks ROUTE_18, 1
+-	unnerf_block 21,  6, $4d, $53
++	unnerf_block 21,  7, $4d, $53
+ 	unnerf_map_blocks ROUTE_23, 5
+ 	unnerf_block  2,  4, $42, $2a
+ 	unnerf_block  4,  7, $42, $2a
+@@ -306,7 +300,7 @@
+ 	unnerf_block  3, 17, $0a, $52
+ 	unnerf_block  4, 17, $0a, $52
+ 	unnerf_block  5, 17, $0a, $52
+-	unnerf_map_blocks VERMILION_CITY, 9
++	unnerf_map_blocks VERMILION_CITY, 15
+ 	unnerf_block 15,  0, $31, $51
+ 	unnerf_block 16,  0, $31, $51
+ 	unnerf_block 17,  0, $31, $51
+@@ -316,6 +310,12 @@
+ 	unnerf_block 19,  2, $31, $4d
+ 	unnerf_block 19,  3, $31, $4d
+ 	unnerf_block 15,  1, $77, $08
++	unnerf_block 12,  0, $31, $51
++	unnerf_block 13,  0, $31, $51
++	unnerf_block 14,  0, $31, $51
++	unnerf_block 19,  4, $31, $4d
++	unnerf_block 19,  5, $31, $4d
++	unnerf_block 19,  6, $77, $4f
+ 	unnerf_blocks_end
+ 
+ UnNerfExtraWarps:
+@@ -334,7 +334,6 @@
+ 	unnerf_area ROUTE_24,     16, 19, 22, 34, UNNERF_KIND_WATER
+ 	unnerf_area ROUTE_6,       0,  6, 32, 35, UNNERF_KIND_WATER
+ 	unnerf_area ROUTE_12,     16, 18,  4,  7, UNNERF_KIND_WATER
+-	unnerf_area ROUTE_16,     14, 23, 16, 17, UNNERF_KIND_WATER
+ 	unnerf_area FUCHSIA_CITY,  5, 11, 16, 18, UNNERF_KIND_WATER
+ 	unnerf_area ROUTE_13,      4, 34, 14, 16, UNNERF_KIND_WATER
+ 	unnerf_area ROUTE_14,     16, 18, 20, 49, UNNERF_KIND_WATER
+diff -ruN a/maps.asm b/maps.asm
+--- a/maps.asm	2026-12-01 07:32:35.000000000 -0500
++++ b/maps.asm	2026-12-01 12:22:36.560905901 -0500
+@@ -1079,7 +1079,12 @@
+ INCLUDE "scripts/SSAnneB1FRooms.asm"
+ INCLUDE "data/maps/objects/SSAnneB1FRooms.asm"
+ 	ASSERT @ - SSAnneB1FRooms_Object == UNNERF_ROOMS_OBJECT_SIZE
+-	ds UNNERF_ROOMS_OBJECT_OLD_SIZE + UNNERF_UPNS_SIZE - UNNERF_ROOMS_OBJECT_SIZE, 0
++	ds UNNERF_ROOMS_OBJECT_OLD_SIZE + UNNERF_SUPER_NERD_TEXT_SIZE - UNNERF_ROOMS_OBJECT_SIZE, 0
++
++INCLUDE "data/maps/headers/UndergroundPathNorthSouth.asm"
++INCLUDE "scripts/UndergroundPathNorthSouth.asm"
++INCLUDE "data/maps/objects/UndergroundPathNorthSouth.asm"
++	ASSERT UndergroundPathNorthSouth_h == $7283
+ 
+ INCLUDE "data/maps/headers/UndergroundPathWestEast.asm"
+ INCLUDE "scripts/UndergroundPathWestEast.asm"
+@@ -1287,21 +1292,20 @@
+ 
+ SECTION "Un-Nerf Bank 18", ROMX
+ 
+-INCLUDE "data/maps/headers/UndergroundPathNorthSouth.asm"
+-INCLUDE "scripts/UndergroundPathNorthSouth.asm"
+-INCLUDE "data/maps/objects/UndergroundPathNorthSouth.asm"
+-	ASSERT @ - UndergroundPathNorthSouth_h == UNNERF_UPNS_SIZE
++INCLUDE "scripts/SSAnneB1FRoomsUnNerf.asm"
++	ASSERT @ - SSAnneB1FRoomsSuperNerdText == UNNERF_SUPER_NERD_TEXT_SIZE
+ INCLUDE "data/maps/objects/SSAnneB1FUnNerf.asm"
+-	DEF UNNERF_BANK18_ACTUAL = @ - UndergroundPathNorthSouth_h
++	DEF UNNERF_BANK18_ACTUAL = @ - SSAnneB1FRoomsSuperNerdText
+ 	ASSERT UNNERF_BANK18_ACTUAL == UNNERF_BANK18_SIZE, "size {d:UNNERF_BANK18_ACTUAL}"
+ 	ASSERT BANK(UnNerfSSAnneB1F_Object) == BANK(SSAnneB1F_h)
+-	ASSERT BANK(UndergroundPathNorthSouth_h) == BANK(SSAnneB1F_h)
++	ASSERT BANK(SSAnneB1FRoomsSuperNerdText) == BANK(SSAnneB1FRooms_h)
+ 
+ 
+ SECTION "Un-Nerf Bank 16", ROMX
+ 
+ INCLUDE "scripts/LancesRoomUnNerf.asm"
+ INCLUDE "data/maps/objects/LancesRoomUnNerf.asm"
++INCLUDE "scripts/LancesRoomTextUnNerf.asm"
+ 	DEF UNNERF_BANK16_ACTUAL = @ - UnNerfWalkToLance
+ 	ASSERT UNNERF_BANK16_ACTUAL == UNNERF_BANK16_SIZE, "size {d:UNNERF_BANK16_ACTUAL}"
+ 	ASSERT BANK(UnNerfWalkToLance) == BANK(LancesRoom_Script)
+diff -ruN a/scripts/CeladonMartRoofUnNerf.asm b/scripts/CeladonMartRoofUnNerf.asm
+--- a/scripts/CeladonMartRoofUnNerf.asm	2026-12-01 07:32:35.000000000 -0500
++++ b/scripts/CeladonMartRoofUnNerf.asm	2026-12-01 12:22:27.042703319 -0500
+@@ -1,8 +1,12 @@
+ UnNerfRoofRefund:
++	ld a, [wNumHoFTeams]
++	and a
++	jr z, .print
+ 	push hl
+ 	ldh a, [hItemToRemoveID]
+ 	ld b, a
+ 	ld c, 1
+ 	call GiveItem
+ 	pop hl
++.print
+ 	jp PrintText
+diff -ruN a/scripts/LancesRoom.asm b/scripts/LancesRoom.asm
+--- a/scripts/LancesRoom.asm	2026-12-01 06:22:08.000000000 -0500
++++ b/scripts/LancesRoom.asm	2026-12-01 12:22:27.042703319 -0500
+@@ -1,6 +1,6 @@
+ LancesRoom_Script:
+ 	call LanceShowOrHideEntranceBlocks
+-	call EnableAutoTextBoxDrawing
++	call UnNerfLanceTextPointers
+ 	ld hl, LancesRoom_TrainerHeaders
+ 	ld de, LancesRoom_ScriptPointers
+ 	ld a, [wLancesRoomCurScript]
+diff -ruN a/scripts/LancesRoomTextUnNerf.asm b/scripts/LancesRoomTextUnNerf.asm
+--- a/scripts/LancesRoomTextUnNerf.asm	1969-12-31 19:00:00.000000000 -0500
++++ b/scripts/LancesRoomTextUnNerf.asm	2026-12-01 12:22:36.560905901 -0500
+@@ -0,0 +1,9 @@
++UnNerfLanceTextPointers:
++	ld a, [wNumHoFTeams]
++	and a
++	jp z, EnableAutoTextBoxDrawing
++	ld hl, wCurMapTextPtr
++	ld a, LOW(UnNerfLancesRoom_TextPointers)
++	ld [hli], a
++	ld [hl], HIGH(UnNerfLancesRoom_TextPointers)
++	jp EnableAutoTextBoxDrawing
+diff -ruN a/scripts/SSAnneB1FRooms.asm b/scripts/SSAnneB1FRooms.asm
+--- a/scripts/SSAnneB1FRooms.asm	2026-01-18 17:16:59.000000000 -0500
++++ b/scripts/SSAnneB1FRooms.asm	2026-12-01 12:22:27.041703298 -0500
+@@ -173,11 +173,3 @@
+ 	text "あなた　まかしたら　つりびとの"
+ 	line "つきびとに　しようと　おもってた"
+ 	done
+-
+-SSAnneB1FRoomsSuperNerdText:
+-	text "おれの　あいぼう　ゴーリキーは"
+-	line "ごっつい　ちから　もち！"
+-
+-	para "すごく　おもい　いわ　だって"
+-	line "かいりきで　うごかせるぜ！"
+-	done
+diff -ruN a/scripts/SSAnneB1FRoomsUnNerf.asm b/scripts/SSAnneB1FRoomsUnNerf.asm
+--- a/scripts/SSAnneB1FRoomsUnNerf.asm	1969-12-31 19:00:00.000000000 -0500
++++ b/scripts/SSAnneB1FRoomsUnNerf.asm	2026-12-01 12:22:27.041703298 -0500
+@@ -0,0 +1,7 @@
++SSAnneB1FRoomsSuperNerdText:
++	text "おれの　あいぼう　ゴーリキーは"
++	line "ごっつい　ちから　もち！"
++
++	para "すごく　おもい　いわ　だって"
++	line "かいりきで　うごかせるぜ！"
++	done

@@ -266,3 +266,7 @@ Not tested:
   save reach it.
 - A save made with the unpatched demo's debug Field mode has no box checksum: it loads with an empty box.
 - The demo's other unfinished parts are untouched (for example the start menu's reset entry and box switching).
+
+## Untested post-game draft (2026-12-01)
+
+`postgame-untested/` holds an **UNTESTED DRAFT**, written and built but never played. Un-Nerf on top of Save and Continue: Route 23 open, its gate door locked, trade-evolution data fixed, the debug box up to 251 species, the shiny sparkle. Nothing above in this README changes. Read `postgame-untested/README.md` first and keep a backup of your save.

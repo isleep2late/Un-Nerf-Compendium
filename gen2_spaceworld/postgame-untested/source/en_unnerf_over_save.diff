@@ -1,0 +1,190 @@
+diff -ruN '--exclude=*.o' '--exclude=*.gb' '--exclude=*.sym' '--exclude=*.map' '--exclude=.git' '--exclude=build' '--exclude=*.2bpp' '--exclude=*.1bpp' '--exclude=*.pic' '--exclude=tools' ../en-save/data/pokemon/evos_attacks.asm en/data/pokemon/evos_attacks.asm
+--- ../en-save/data/pokemon/evos_attacks.asm	2026-11-23 20:14:05.948396678 -0500
++++ en/data/pokemon/evos_attacks.asm	2026-12-01 14:08:01.045072003 -0500
+@@ -814,7 +814,7 @@
+ 	db 0 ; no more level-up moves
+ 
+ KadabraEvosAttacks:
+-	db EVOLVE_TRADE, 1, DEX_ALAKAZAM
++	db EVOLVE_TRADE, 1, 0, DEX_ALAKAZAM
+ 	db 0 ; no more evolutions
+ 	db  1, MOVE_TELEPORT
+ 	db 16, MOVE_CONFUSION
+@@ -857,7 +857,7 @@
+ 	db 0 ; no more level-up moves
+ 
+ MachokeEvosAttacks:
+-	db EVOLVE_TRADE, 1, DEX_MACHAMP
++	db EVOLVE_TRADE, 1, 0, DEX_MACHAMP
+ 	db 0 ; no more evolutions
+ 	db  1, MOVE_KARATE_CHOP
+ 	db  7, MOVE_LEER
+@@ -968,7 +968,7 @@
+ 	db 0 ; no more level-up moves
+ 
+ GravelerEvosAttacks:
+-	db EVOLVE_TRADE, 1, DEX_GOLEM
++	db EVOLVE_TRADE, 1, 0, DEX_GOLEM
+ 	db 0 ; no more evolutions
+ 	db  1, MOVE_DEFENSE_CURL
+ 	db  6, MOVE_TACKLE
+@@ -1215,7 +1215,7 @@
+ 	db 0 ; no more level-up moves
+ 
+ HaunterEvosAttacks:
+-	db EVOLVE_TRADE, 1, DEX_GENGAR
++	db EVOLVE_TRADE, 1, 0, DEX_GENGAR
+ 	db 0 ; no more evolutions
+ 	db  1, MOVE_LICK
+ 	db  7, MOVE_POISON_GAS
+@@ -1754,7 +1754,7 @@
+ 	db EVOLVE_STONE, 1, ITEM_HEART_STONE, DEX_EIFIE
+ 	db EVOLVE_STONE, 1, ITEM_POISON_STONE, DEX_BLACKY
+ 	db EVOLVE_STONE, 1, ITEM_LEAF_STONE, DEX_LEAFY
+-	; db 0 ; no more evolutions
++	db 0 ; no more evolutions
+ 	db  1, MOVE_TACKLE
+ 	db  7, MOVE_SAND_ATTACK
+ 	db 14, MOVE_QUICK_ATTACK
+diff -ruN '--exclude=*.o' '--exclude=*.gb' '--exclude=*.sym' '--exclude=*.map' '--exclude=.git' '--exclude=build' '--exclude=*.2bpp' '--exclude=*.1bpp' '--exclude=*.pic' '--exclude=tools' ../en-save/engine/battle/shiny_send_out.asm en/engine/battle/shiny_send_out.asm
+--- ../en-save/engine/battle/shiny_send_out.asm	1969-12-31 19:00:00.000000000 -0500
++++ en/engine/battle/shiny_send_out.asm	2026-12-01 14:08:01.025071562 -0500
+@@ -0,0 +1,48 @@
++INCLUDE "constants.asm"
++
++SECTION "engine/battle/shiny_send_out.asm@Enemy send out", ROMX
++	call SetSendOutAnimParam
++	jr @ + 22
++
++SECTION "engine/battle/shiny_send_out.asm@Player send out", ROMX
++	call SetSendOutAnimParam
++	jr @ + 22
++
++SECTION "engine/battle/shiny_send_out.asm@SetSendOutAnimParam", ROMX
++
++SetSendOutAnimParam::
++	ld a, [wMonDexIndex]
++	ld b, 1
++	cp DEX_SUNNY
++	jr z, .done
++	cp DEX_PIKACHU
++	jr z, .done
++	ld b, 2
++	cp DEX_HOHO
++	jr z, .done
++	ld b, 0
++	ld hl, wcddf
++	ldh a, [hBattleTurn]
++	and a
++	jr nz, .check
++	ld hl, wca08
++.check
++	ld a, [hl]
++	cp $a0
++	jr c, .done
++	ld a, [hli]
++	and $0f
++	cp $0a
++	jr c, .done
++	ld a, [hl]
++	cp $a0
++	jr c, .done
++	ld a, [hl]
++	and $0f
++	cp $0a
++	jr c, .done
++	inc b
++.done
++	ld a, b
++	ld [wca5c], a
++	ret
+diff -ruN '--exclude=*.o' '--exclude=*.gb' '--exclude=*.sym' '--exclude=*.map' '--exclude=.git' '--exclude=build' '--exclude=*.2bpp' '--exclude=*.1bpp' '--exclude=*.pic' '--exclude=tools' ../en-save/engine/movie/oak_speech.asm en/engine/movie/oak_speech.asm
+--- ../en-save/engine/movie/oak_speech.asm	2026-11-23 20:14:05.960396952 -0500
++++ en/engine/movie/oak_speech.asm	2026-12-01 14:08:01.046072025 -0500
+@@ -308,7 +308,7 @@
+ 	call Random
+ 	and a
+ 	jr z, .loop
+-	cp $F6
++	cp NUM_POKEMON + 1
+ 	jr nc, .loop
+ 	ret
+ 
+diff -ruN '--exclude=*.o' '--exclude=*.gb' '--exclude=*.sym' '--exclude=*.map' '--exclude=.git' '--exclude=build' '--exclude=*.2bpp' '--exclude=*.1bpp' '--exclude=*.pic' '--exclude=tools' ../en-save/layout.link en/layout.link
+--- ../en-save/layout.link	2026-11-29 04:00:58.017199643 -0500
++++ en/layout.link	2026-12-01 14:08:01.043071959 -0500
+@@ -284,10 +284,16 @@
+ 
+ ROMX $0f
+ 	org $4000
++	org $4fe9
++	"engine/battle/shiny_send_out.asm@Enemy send out"
++	org $5359
++	"engine/battle/shiny_send_out.asm@Player send out"
+ 	org $63da
+ 	"engine/battle/core.asm"
+ 	org $6a3c
+ 	"data/wild.asm"
++	org $764b
++	"engine/battle/shiny_send_out.asm@SetSendOutAnimParam"
+ 
+ ROMX $10
+ 	org $4000
+@@ -895,6 +901,8 @@
+ 	"engine/menu/set_time.asm"
+ 	"scripts/Route1P1.asm"
+ 	"scripts/Route1P2.asm"
++	org $7fe6
++	"scripts/RouteSilentEastLock.asm"
+ 
+ ROMX $37
+ 	org $4000
+diff -ruN '--exclude=*.o' '--exclude=*.gb' '--exclude=*.sym' '--exclude=*.map' '--exclude=.git' '--exclude=build' '--exclude=*.2bpp' '--exclude=*.1bpp' '--exclude=*.pic' '--exclude=tools' ../en-save/maps/SilentHill.blk en/maps/SilentHill.blk
+--- ../en-save/maps/SilentHill.blk	2026-11-23 20:14:06.010398091 -0500
++++ en/maps/SilentHill.blk	2026-12-01 14:06:00.334408311 -0500
+@@ -1,3 +1,3 @@
+ //AB@///>
+-9:>'BABk//9
++9:>'BAB//9
+ 'r/>///999999///
+\ No newline at end of file
+diff -ruN '--exclude=*.o' '--exclude=*.gb' '--exclude=*.sym' '--exclude=*.map' '--exclude=.git' '--exclude=build' '--exclude=*.2bpp' '--exclude=*.1bpp' '--exclude=*.pic' '--exclude=tools' ../en-save/scripts/RouteSilentEast.asm en/scripts/RouteSilentEast.asm
+--- ../en-save/scripts/RouteSilentEast.asm	2026-11-23 20:14:06.019398296 -0500
++++ en/scripts/RouteSilentEast.asm	2026-12-01 14:08:01.043071959 -0500
+@@ -2,7 +2,7 @@
+ 
+ SECTION "scripts/RouteSilentEast.asm", ROMX
+ 
+-RouteSilentEast_ScriptLoader::
++RouteSilentEast_UnusedScriptLoader:
+ 	ret
+ 
+ 	db "@"
+diff -ruN '--exclude=*.o' '--exclude=*.gb' '--exclude=*.sym' '--exclude=*.map' '--exclude=.git' '--exclude=build' '--exclude=*.2bpp' '--exclude=*.1bpp' '--exclude=*.pic' '--exclude=tools' ../en-save/scripts/RouteSilentEastLock.asm en/scripts/RouteSilentEastLock.asm
+--- ../en-save/scripts/RouteSilentEastLock.asm	1969-12-31 19:00:00.000000000 -0500
++++ en/scripts/RouteSilentEastLock.asm	2026-12-01 14:08:01.024071540 -0500
+@@ -0,0 +1,12 @@
++INCLUDE "constants.asm"
++
++SECTION "scripts/RouteSilentEastLock.asm", ROMX
++
++RouteSilentEast_ScriptLoader::
++	ld a, [wYCoord]
++	cp 10
++	ret nz
++	ld a, [wXCoord]
++	cp 55
++	ret nz
++	jp CheckLabDoor.jump
+diff -ruN '--exclude=*.o' '--exclude=*.gb' '--exclude=*.sym' '--exclude=*.map' '--exclude=.git' '--exclude=build' '--exclude=*.2bpp' '--exclude=*.1bpp' '--exclude=*.pic' '--exclude=tools' ../en-save/scripts/SilentHill.asm en/scripts/SilentHill.asm
+--- ../en-save/scripts/SilentHill.asm	2026-11-23 20:14:06.019398296 -0500
++++ en/scripts/SilentHill.asm	2026-12-01 14:08:01.043071959 -0500
+@@ -267,6 +267,8 @@
+ 	call WriteIntod637
+ 	ret
+ 
++	EXPORT CheckLabDoor.jump
++
+ SilentHillTextString1:
+ 	text "Huh?"
+ 	line "It's locked…"	

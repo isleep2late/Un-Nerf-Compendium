@@ -1,0 +1,285 @@
+diff -ruN '--exclude=*.o' '--exclude=*.gb' '--exclude=*.sym' '--exclude=*.map' '--exclude=*.sav' '--exclude=.git' '--exclude=build' '--exclude=*.2bpp' '--exclude=*.1bpp' '--exclude=*.pic' '--exclude=tools' ../jp-save/data/pokemon/evos_attacks.asm jp/data/pokemon/evos_attacks.asm
+--- ../jp-save/data/pokemon/evos_attacks.asm	2026-09-15 17:22:15.800945841 -0400
++++ jp/data/pokemon/evos_attacks.asm	2026-12-01 14:07:23.160236570 -0500
+@@ -14,7 +14,7 @@
+ ;    * db EVOLVE_LEVEL, level, dex
+ ;    * db EVOLVE_STONE, 1, used item, dex
+ ;    * db EVOLVE_ITEM, min level (1), held? item, dex
+-;    * db EVOLVE_TRADE, min level (1), dex
++;    * db EVOLVE_TRADE, min level (1), held item (0 = none), dex
+ ; - db 0 ; no more evolutions
+ ; - Learnset (in increasing level order):
+ ;    * db level, move
+@@ -810,7 +810,7 @@
+ 	db 0 ; no more level-up moves
+ 
+ KadabraEvosAttacks:
+-	db EVOLVE_TRADE, 1, DEX_ALAKAZAM
++	db EVOLVE_TRADE, 1, 0, DEX_ALAKAZAM
+ 	db 0 ; no more evolutions
+ 	db  1, MOVE_TELEPORT
+ 	db 16, MOVE_CONFUSION
+@@ -853,7 +853,7 @@
+ 	db 0 ; no more level-up moves
+ 
+ MachokeEvosAttacks:
+-	db EVOLVE_TRADE, 1, DEX_MACHAMP
++	db EVOLVE_TRADE, 1, 0, DEX_MACHAMP
+ 	db 0 ; no more evolutions
+ 	db  1, MOVE_KARATE_CHOP
+ 	db  7, MOVE_LEER
+@@ -964,7 +964,7 @@
+ 	db 0 ; no more level-up moves
+ 
+ GravelerEvosAttacks:
+-	db EVOLVE_TRADE, 1, DEX_GOLEM
++	db EVOLVE_TRADE, 1, 0, DEX_GOLEM
+ 	db 0 ; no more evolutions
+ 	db  1, MOVE_DEFENSE_CURL
+ 	db  6, MOVE_TACKLE
+@@ -1211,7 +1211,7 @@
+ 	db 0 ; no more level-up moves
+ 
+ HaunterEvosAttacks:
+-	db EVOLVE_TRADE, 1, DEX_GENGAR
++	db EVOLVE_TRADE, 1, 0, DEX_GENGAR
+ 	db 0 ; no more evolutions
+ 	db  1, MOVE_LICK
+ 	db  7, MOVE_POISON_GAS
+@@ -1750,7 +1750,7 @@
+ 	db EVOLVE_STONE, 1, ITEM_HEART_STONE, DEX_ESPEON
+ 	db EVOLVE_STONE, 1, ITEM_POISON_STONE, DEX_UMBREON
+ 	db EVOLVE_STONE, 1, ITEM_LEAF_STONE, DEX_LEAFY
+-	; db 0 ; no more evolutions
++	db 0 ; no more evolutions
+ 	db  1, MOVE_TACKLE
+ 	db  7, MOVE_SAND_ATTACK
+ 	db 14, MOVE_QUICK_ATTACK
+diff -ruN '--exclude=*.o' '--exclude=*.gb' '--exclude=*.sym' '--exclude=*.map' '--exclude=*.sav' '--exclude=.git' '--exclude=build' '--exclude=*.2bpp' '--exclude=*.1bpp' '--exclude=*.pic' '--exclude=tools' ../jp-save/engine/battle/core.asm jp/engine/battle/core.asm
+--- ../jp-save/engine/battle/core.asm	2026-09-15 17:22:15.802945883 -0400
++++ jp/engine/battle/core.asm	2026-12-01 14:07:23.161236593 -0500
+@@ -2189,8 +2189,8 @@
+ 	ldh [hBattleTurn], a
+ 
+ ; Play shiny animation for Sunflora and Pikachu
+-	ld b, 1
+-	ld a, [wCurPartySpecies]
++	call SetSendOutAnimParam
++	jr .send_out_anim
+ 	cp DEX_SUNNY
+ 	jr z, .apply_animation
+ 	cp DEX_PIKACHU
+@@ -2207,6 +2207,7 @@
+ .apply_animation
+ 	ld a, b
+ 	ld [wBattleAnimParam], a
++.send_out_anim
+ 	ld de, ANIM_SEND_OUT_MON
+ 	call Call_PlayBattleAnim
+ 
+@@ -2625,8 +2626,8 @@
+ 	ld [wNumHits], a
+ 
+ ; Play shiny animation for Sunflora and Pikachu
+-	ld b, 1
+-	ld a, [wCurPartySpecies]
++	call SetSendOutAnimParam
++	jr .send_out_anim
+ 	cp DEX_SUNNY
+ 	jr z, .apply_animation
+ 	cp DEX_PIKACHU
+@@ -2643,6 +2644,7 @@
+ .apply_animation
+ 	ld a, b
+ 	ld [wBattleAnimParam], a
++.send_out_anim
+ 	ld de, ANIM_SEND_OUT_MON
+ 	call Call_PlayBattleAnim
+ 
+diff -ruN '--exclude=*.o' '--exclude=*.gb' '--exclude=*.sym' '--exclude=*.map' '--exclude=*.sav' '--exclude=.git' '--exclude=build' '--exclude=*.2bpp' '--exclude=*.1bpp' '--exclude=*.pic' '--exclude=tools' ../jp-save/engine/movie/oak_speech.asm jp/engine/movie/oak_speech.asm
+--- ../jp-save/engine/movie/oak_speech.asm	2026-09-15 17:22:15.807945989 -0400
++++ jp/engine/movie/oak_speech.asm	2026-12-01 14:07:23.160236570 -0500
+@@ -281,7 +281,11 @@
+ 	call Random
+ 	and a
+ 	jr z, .loop
++if DEF(_DEBUG)
++	cp NUM_POKEMON + 1
++else
+ 	cp DEX_SUI + 1
++endc
+ 	jr nc, .loop
+ 	ret
+ 
+diff -ruN '--exclude=*.o' '--exclude=*.gb' '--exclude=*.sym' '--exclude=*.map' '--exclude=*.sav' '--exclude=.git' '--exclude=build' '--exclude=*.2bpp' '--exclude=*.1bpp' '--exclude=*.pic' '--exclude=tools' ../jp-save/engine/unnerf/route23_lock.asm jp/engine/unnerf/route23_lock.asm
+--- ../jp-save/engine/unnerf/route23_lock.asm	1969-12-31 19:00:00.000000000 -0500
++++ jp/engine/unnerf/route23_lock.asm	2026-12-01 14:07:23.133235975 -0500
+@@ -0,0 +1,12 @@
++Route23LockStart:
++
++Route23_ScriptLoader::
++	ld a, [wYCoord]
++	cp 10
++	ret nz
++	ld a, [wXCoord]
++	cp 55
++	ret nz
++	jp CheckLabDoor.jump
++
++Route23LockEnd:
+diff -ruN '--exclude=*.o' '--exclude=*.gb' '--exclude=*.sym' '--exclude=*.map' '--exclude=*.sav' '--exclude=.git' '--exclude=build' '--exclude=*.2bpp' '--exclude=*.1bpp' '--exclude=*.pic' '--exclude=tools' ../jp-save/engine/unnerf/shiny_send_out.asm jp/engine/unnerf/shiny_send_out.asm
+--- ../jp-save/engine/unnerf/shiny_send_out.asm	1969-12-31 19:00:00.000000000 -0500
++++ jp/engine/unnerf/shiny_send_out.asm	2026-12-01 14:07:23.134235997 -0500
+@@ -0,0 +1,40 @@
++ShinySendOutStart:
++
++SetSendOutAnimParam::
++	ld a, [wCurPartySpecies]
++	ld b, 1
++	cp DEX_SUNNY
++	jr z, .done
++	cp DEX_PIKACHU
++	jr z, .done
++	ld b, 2
++	cp DEX_HOOTHOOT
++	jr z, .done
++	ld b, 0
++	ld hl, wEnemyMonDVs
++	ldh a, [hBattleTurn]
++	and a
++	jr nz, .check
++	ld hl, wBattleMonDVs
++.check
++	ld a, [hl]
++	cp $a0
++	jr c, .done
++	ld a, [hli]
++	and $0f
++	cp $0a
++	jr c, .done
++	ld a, [hl]
++	cp $a0
++	jr c, .done
++	ld a, [hl]
++	and $0f
++	cp $0a
++	jr c, .done
++	inc b
++.done
++	ld a, b
++	ld [wBattleAnimParam], a
++	ret
++
++ShinySendOutEnd:
+diff -ruN '--exclude=*.o' '--exclude=*.gb' '--exclude=*.sym' '--exclude=*.map' '--exclude=*.sav' '--exclude=.git' '--exclude=build' '--exclude=*.2bpp' '--exclude=*.1bpp' '--exclude=*.pic' '--exclude=tools' ../jp-save/maps/Route23.asm jp/maps/Route23.asm
+--- ../jp-save/maps/Route23.asm	2026-09-15 17:22:15.820946265 -0400
++++ jp/maps/Route23.asm	2026-12-01 14:07:23.155236460 -0500
+@@ -15,4 +15,7 @@
+ Route23_Blocks::
+ INCBIN "maps/Route23.blk"
+ 
+-	map_dummy_script_bank27
++Route23_UnusedScriptLoader:
++	ret
++
++	db "@"
+diff -ruN '--exclude=*.o' '--exclude=*.gb' '--exclude=*.sym' '--exclude=*.map' '--exclude=*.sav' '--exclude=.git' '--exclude=build' '--exclude=*.2bpp' '--exclude=*.1bpp' '--exclude=*.pic' '--exclude=tools' ../jp-save/maps/scripts/SilentHill.asm jp/maps/scripts/SilentHill.asm
+--- ../jp-save/maps/scripts/SilentHill.asm	2026-09-15 17:22:15.822946307 -0400
++++ jp/maps/scripts/SilentHill.asm	2026-12-01 14:07:23.155236460 -0500
+@@ -309,6 +309,8 @@
+ 	text "あれ？　カギが　かかっている"
+ 	done
+ 
++	EXPORT CheckLabDoor.jump
++
+ .movement
+ 	slow_step DOWN
+ 	step_end
+diff -ruN '--exclude=*.o' '--exclude=*.gb' '--exclude=*.sym' '--exclude=*.map' '--exclude=*.sav' '--exclude=.git' '--exclude=build' '--exclude=*.2bpp' '--exclude=*.1bpp' '--exclude=*.pic' '--exclude=tools' ../jp-save/maps/SilentHill.blk jp/maps/SilentHill.blk
+--- ../jp-save/maps/SilentHill.blk	2026-07-10 20:10:14.024980175 -0400
++++ jp/maps/SilentHill.blk	2026-12-01 14:06:00.334408311 -0500
+@@ -1,3 +1,3 @@
+ //AB@///>
+-9:>'BABk//9
++9:>'BAB//9
+ 'r/>///999999///
+\ No newline at end of file
+diff -ruN '--exclude=*.o' '--exclude=*.gb' '--exclude=*.sym' '--exclude=*.map' '--exclude=*.sav' '--exclude=.git' '--exclude=build' '--exclude=*.2bpp' '--exclude=*.1bpp' '--exclude=*.pic' '--exclude=tools' ../jp-save/overdump/overdump.asm jp/overdump/overdump.asm
+--- ../jp-save/overdump/overdump.asm	2026-11-29 03:08:33.511361727 -0500
++++ jp/overdump/overdump.asm	2026-12-01 14:07:23.157236504 -0500
+@@ -281,19 +281,21 @@
+ 
+ SECTION "Bank 0f Overdump", ROMX
+ 
++INCLUDE "engine/unnerf/shiny_send_out.asm"
++
+ if DEF(_DEBUG)
+ 	if DEF(_GOLD)
+-INCBIN "overdump/debug/bank0f_gold.2bpp", 75
++INCBIN "overdump/debug/bank0f_gold.2bpp", 75 + (ShinySendOutEnd - ShinySendOutStart)
+ 	endc
+ 	if DEF(_SILVER)
+-INCBIN "overdump/debug/bank0f_silver.2bpp", 75
++INCBIN "overdump/debug/bank0f_silver.2bpp", 75 + (ShinySendOutEnd - ShinySendOutStart)
+ 	endc
+ else
+ 	if DEF(_GOLD)
+-INCBIN "overdump/bank0f_gold.2bpp", 75
++INCBIN "overdump/bank0f_gold.2bpp", 75 + (ShinySendOutEnd - ShinySendOutStart)
+ 	endc
+ 	if DEF(_SILVER)
+-INCBIN "overdump/bank0f_silver.2bpp", 75
++INCBIN "overdump/bank0f_silver.2bpp", 75 + (ShinySendOutEnd - ShinySendOutStart)
+ 	endc
+ endc
+ 
+@@ -304,19 +306,19 @@
+ if DEF(_DEBUG)
+ if DEF(_GOLD)
+ 	db $E6, $6D, $C3, $FF ; overdump
+-INCBIN "overdump/debug/bank10_gold.2bpp"
++INCBIN "overdump/debug/bank10_gold.2bpp", 5
+ endc
+ if DEF(_SILVER)
+ 	db 0, 0, 0, 0 ; overdump
+-INCBIN "overdump/debug/bank10_silver.2bpp"
++INCBIN "overdump/debug/bank10_silver.2bpp", 5
+ endc
+ else
+ 	if DEF(_GOLD)
+ 	db $1E, $DF, $90, $F6 ; overdump
+-INCBIN "overdump/bank10_gold.2bpp"
++INCBIN "overdump/bank10_gold.2bpp", 5
+ 	endc
+ 	if DEF(_SILVER)
+-INCBIN "overdump/bank10_silver.2bpp", 186
++INCBIN "overdump/bank10_silver.2bpp", 186 + 5
+ 	endc
+ endc
+ 
+@@ -1055,19 +1057,21 @@
+ 
+ SECTION "Bank 36 Overdump", ROMX
+ 
++INCLUDE "engine/unnerf/route23_lock.asm"
++
+ if DEF(_DEBUG)
+ 	if DEF(_GOLD)
+-	INCBIN "overdump/debug/bank36_gold.2bpp", 221
++	INCBIN "overdump/debug/bank36_gold.2bpp", 221 + (Route23LockEnd - Route23LockStart)
+ 	endc
+ 	if DEF(_SILVER)
+-	INCBIN "overdump/debug/bank36_silver.2bpp", 213
++	INCBIN "overdump/debug/bank36_silver.2bpp", 213 + (Route23LockEnd - Route23LockStart)
+ 	endc
+ else
+ 	if DEF(_GOLD)
+-	INCBIN "overdump/bank36_gold.2bpp", 221
++	INCBIN "overdump/bank36_gold.2bpp", 221 + (Route23LockEnd - Route23LockStart)
+ 	endc
+ 	if DEF(_SILVER)
+-	INCBIN "overdump/bank36_silver.2bpp", 213
++	INCBIN "overdump/bank36_silver.2bpp", 213 + (Route23LockEnd - Route23LockStart)
+ 	endc
+ endc
+ 
