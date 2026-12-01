@@ -12,7 +12,7 @@ public enum SW97Language
 }
 
 /// PKHaX: Space World '97 demo party editing, for emulator save states and the 32 KB battery file.
-public sealed class SW97Save
+public sealed partial class SW97Save // PKHaX: partial, the box, bag, Pokedex, money and badges are in SW97Save.Extras.cs
 {
     public const int MonSize = 48;
     public const int PartyLength = 6;
@@ -83,6 +83,7 @@ public sealed class SW97Save
         DetectedLanguage = DetectLanguage(data, partyOffset, player, rival, out int japanese, out int english);
         LanguageScoreJapanese = japanese;
         LanguageScoreEnglish = english;
+        HasBatteryBox = battery && IsBatteryBoxValid(data); // PKHaX: the Save patch's box copy in bank 2
     }
 
     public static bool TryLoad(ReadOnlySpan<byte> input, string path, out SW97Save? result)
@@ -459,6 +460,7 @@ public sealed class SW97Save
     {
         if (!IsBattery)
             return;
+        FixBoxChecksum(); // PKHaX
         Data[BatteryChecksum] = Checksum(Data.AsSpan(BatteryParty, BatteryPartyLength));
         Data[BatteryChecksum + 1] = Checksum(Data.AsSpan(BatteryGameData2, BatteryGameData2Length));
         Data[BatteryChecksum + 2] = Checksum(Data.AsSpan(BatteryGameData, BatteryGameDataLength));

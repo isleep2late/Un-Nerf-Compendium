@@ -113,6 +113,9 @@ public partial class Main : Form
         Menu_CorruptGen1.Click += ClickCorruptGen1Save; // PKHaX
         AddHackMenu();
         Menu_Tools.DropDownOpening += (_, _) => Menu_CorruptGen1.Enabled = CanCorruptGen1Save(); // PKHaX: only for a Gen 1 save loaded from a file on disk
+        Menu_Tools.DropDownItems.Add(Menu_ShinyHelpers); // PKHaX: shiny helpers (is2l v1.0.4 port)
+        Menu_ShinyHelpers.Click += ClickShinyHelpers; // PKHaX
+        Menu_Tools.DropDownOpening += (_, _) => Menu_ShinyHelpers.Enabled = C_SAV.SAV is { State.Exportable: true } and not FakeSaveFile; // PKHaX
 
         // Add translatable extra menu controls.
         Menu_Tools.DropDownItems.Add(new ToolStripSeparator());
@@ -1405,6 +1408,28 @@ public partial class Main : Form
     private SaveStateSession? StateSession; // PKHaX: pending save-state writeback for the currently open SAV
 
     private readonly ToolStripMenuItem Menu_CorruptGen1 = new("Corrupt Gen 1 save (Any% 2-swap)...") { Name = "Menu_CorruptGen1", Enabled = false }; // PKHaX: Gen 1 save corrupter
+
+    private readonly ToolStripMenuItem Menu_ShinyHelpers = new("Shiny helpers (untested)...") { Name = "Menu_ShinyHelpers", Enabled = false }; // PKHaX: shiny helpers, marked untested until tried on real saves
+
+    private void ClickShinyHelpers(object? sender, EventArgs e) // PKHaX: shiny helpers (Cute Charm start, Shiny Charm, Charm Power, egg seed, wormhole, make shiny)
+    {
+        if (C_SAV.SAV is not { State.Exportable: true } sav || sav is FakeSaveFile)
+        {
+            WinFormsUtil.Alert("Open a save file first.");
+            return;
+        }
+        if (!PKHaXUntested.ShowFirstUse("shiny-helpers")) // PKHaX: one plain sentence the first time
+            return;
+        if (!PKHaXUntested.TryBackup(sav.Metadata.FilePath, out var backupError)) // PKHaX: a backup of the save file before any change
+        {
+            WinFormsUtil.Error("No backup of the save file could be written, so the shiny helpers stay closed.", backupError);
+            return;
+        }
+        using var form = new SAV_ShinyHelpers(sav);
+        if (form.ShowDialog() != DialogResult.OK)
+            return;
+        C_SAV.ReloadSlots();
+    }
 
     /// <summary>PKHaX: the corrupter needs a Gen 1 save that lives as a plain file on disk (not inside an emulator save state).</summary>
     private bool CanCorruptGen1Save() // PKHaX
