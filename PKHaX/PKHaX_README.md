@@ -162,6 +162,37 @@ international and the Japanese layout:
   one for the mobile contract: a copy taken before `SaveUtil.GetSaveFile` stays equal to the opened bytes after
   OT/money/party edits and a `Write()`, which all land in the aliased array).
 
+## Shiny helpers and Space World additions (UNTESTED, 2026-12-01)
+**UNTESTED: none of this has been tried on a real save.** It compiles and the existing tests pass; that is all.
+The menu entry and the window titles say "(untested)", and the first use shows one plain sentence saying so.
+Ported from the is2l v1.0.4 helpers.
+
+- `Tools > Shiny helpers (untested)...` (desktop only). Before the window opens, the save file on disk is copied to
+  `<file>.bak-YYYYmmdd-HHMMSS`; if that copy fails the window stays closed. Changes are made on a copy of the save
+  and only reach the editor when you press Save; File > Export SAV writes them to disk as usual. Tabs appear only
+  for the games they apply to:
+  - **Shiny start (Cute Charm), Gen 4:** picks a Trainer/Secret ID pair for a Cute Charm group and adds a legal
+    Cute Charm lead. It is added, never replaced: party slot 1 with the others moved down, else the first free PC
+    slot; when both are full it refuses and changes nothing.
+  - **Shiny Charm** (B2W2, XY, ORAS, SM, USUM) and **Charm Power** (B2W2 Entralink levels, Pass Orbs): items are
+    only added; a full pouch is refused with a message.
+  - **Shiny egg next** (SM/USUM, writes only the daycare seed) with a read-only "Check my egg".
+  - **Wormhole shiny** (USUM): sets one flag.
+  - **Make shiny** for a party or box Pokemon: a new PID first, then a rebuild from its encounter; refuses a
+    shiny-locked one unless "Allow not legal" is ticked.
+- **Space World '97 editor:** a held-item picker, a "Judge as" legality guide (Native / Debug / Hacked / Blocked),
+  a "Demo cleared" marker, SHINY in the stats line, and a `Box, bag, Pokedex... (untested)` window (box add and
+  edit, bag and key-item add that never replaces and refuses when full, money, badges, Pokedex register and fill).
+  When any of these is used, Save first writes a timestamped `<file>.bak-YYYYmmdd-HHMMSS` and saves nothing if it cannot.
+  The box is not shown for English-patch files (their box layout is not known). The Pokedex follows the party block,
+  so it is read at the language's own offset.
+- Open questions: the "Demo cleared" bytes (`UNRF` at 0x3FF0) are a placeholder until the Un-Nerf ROM patch picks
+  its own; the box checksum at 0x7FFC is assumed to use the demo's checksum; the Gen 7 egg seed draw order and the
+  wormhole flag were never checked on a console.
+- Code: `PKHeX.Core/PKHaX/Shiny/`, `PKHeX.Core/SpaceWorld/SW97Save.Extras.cs`, `SW97Legality.cs`, `SW97Items.cs`,
+  `PKHeX.WinForms/Subforms/SAV_ShinyHelpers.cs`, `SAV_SpaceWorldMore.cs`, `PKHaXUntested.cs`. Mobile and Linux build
+  against the same PKHeX.Core but have no screens for these yet.
+
 ## Re-basing onto a newer upstream PKHeX
 **The re-base is now done in isleep2late Files, then exported here.** `PKHeX.Core` and the ROM hack folders
 come from there, so a re-base done in this tree makes `check-pkhax.sh` fail, and `export-pkhax.sh` (both in `tools/compendium/` of isleep2late Files) refuses any

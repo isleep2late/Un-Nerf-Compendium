@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Linq; // PKHaX
 using System.Windows.Forms;
 using PKHeX.Core;
 
@@ -31,6 +32,12 @@ public sealed class SAV_SpaceWorld : Form
     private readonly ComboBox CB_EnemyType2 = new();
     private readonly ComboBox CB_Language = new(); // PKHaX: name language, detected at load and switchable
     private readonly SW97LanguageMemory LanguageMemory = new(System.IO.Path.Combine(Program.WorkingDirectory, "sw97-languages.txt")); // PKHaX
+    private readonly ComboBox CB_HeldItem = new(); // PKHaX: held item, legality guide, Demo cleared and the box / bag / Pokedex window (untested)
+    private readonly ComboBox CB_Build = new(); // PKHaX
+    private readonly Label L_Legality = new(); // PKHaX
+    private readonly CheckBox CHK_DemoCleared = new(); // PKHaX
+    private readonly GroupBox GB_Extras = new(); // PKHaX
+    private bool ExtrasUsed; // PKHaX: a timestamped backup is written before a save that carries the untested additions
 
     public SAV_SpaceWorld(SW97Save save)
     {
@@ -50,7 +57,7 @@ public sealed class SAV_SpaceWorld : Form
         MaximizeBox = false;
         MinimizeBox = false;
         StartPosition = FormStartPosition.CenterParent;
-        ClientSize = new Size(620, 470);
+        ClientSize = new Size(620, 600); // PKHaX: room for the extras group
 
         LB_Party.SetBounds(12, 12, 170, 120);
         LB_Party.SelectedIndexChanged += (_, _) => ChangeSlot(LB_Party.SelectedIndex);
@@ -102,7 +109,7 @@ public sealed class SAV_SpaceWorld : Form
         TB_DVs.MaxLength = 4;
         Controls.Add(TB_DVs);
 
-        var maxAll = new Button { Text = "Max DVs + stat exp" };
+        var maxAll = new Button { Text = "Max DVs (shiny) + stat exp" }; // PKHaX: all DVs 10+ is shiny in Gen 2
         maxAll.SetBounds(x + 250, y - 1, 130, 24);
         maxAll.Click += (_, _) => MaxOut();
         Controls.Add(maxAll);
@@ -148,13 +155,15 @@ public sealed class SAV_SpaceWorld : Form
             GB_Battle.Controls.Add(cb);
         }
 
+        BuildExtras(); // PKHaX
+
         var save = new Button { Text = "Save", DialogResult = DialogResult.OK };
-        save.SetBounds(430, 410, 84, 30);
+        save.SetBounds(430, 560, 84, 30); // PKHaX: moved below the extras
         save.Click += (_, _) => Persist();
         Controls.Add(save);
 
         var cancel = new Button { Text = "Cancel", DialogResult = DialogResult.Cancel };
-        cancel.SetBounds(524, 410, 84, 30);
+        cancel.SetBounds(524, 560, 84, 30); // PKHaX
         Controls.Add(cancel);
         CancelButton = cancel;
     }
@@ -166,8 +175,95 @@ public sealed class SAV_SpaceWorld : Form
         return label;
     }
 
+    private void BuildExtras() // PKHaX: SPACEWORLD-UNNERF-PLAN.md 4.2
+    {
+        GB_Extras.Text = "Held item, legality guide, box / bag / Pokedex (untested)";
+        GB_Extras.SetBounds(12, 396, 596, 158);
+        Controls.Add(GB_Extras);
+
+        GB_Extras.Controls.Add(MakeLabel("Held item", 12, 24));
+        CB_HeldItem.SetBounds(90, 20, 200, 22);
+        CB_HeldItem.DropDownStyle = ComboBoxStyle.DropDownList;
+        CB_HeldItem.DisplayMember = nameof(ComboItem.Text);
+        CB_HeldItem.ValueMember = nameof(ComboItem.Value);
+        CB_HeldItem.SelectedIndexChanged += (_, _) => { if (!Loading) ShowLegality(); };
+        GB_Extras.Controls.Add(CB_HeldItem);
+
+        GB_Extras.Controls.Add(MakeLabel("Judge as", 12, 54));
+        CB_Build.SetBounds(90, 50, 200, 22);
+        CB_Build.DropDownStyle = ComboBoxStyle.DropDownList;
+        CB_Build.DataSource = Enum.GetValues<SW97Build>();
+        CB_Build.SelectedIndexChanged += (_, _) => ShowLegality();
+        GB_Extras.Controls.Add(CB_Build);
+
+        CHK_DemoCleared.Text = "Demo cleared (Route 23 open, Un-Nerf build)";
+        CHK_DemoCleared.SetBounds(300, 52, 290, 20);
+        CHK_DemoCleared.Enabled = Save.CanMarkDemoCleared;
+        CHK_DemoCleared.Checked = Save.IsDemoCleared;
+        GB_Extras.Controls.Add(CHK_DemoCleared);
+
+        L_Legality.SetBounds(12, 78, 470, 74);
+        L_Legality.AutoSize = false;
+        GB_Extras.Controls.Add(L_Legality);
+
+        var more = new Button { Text = "Box, bag, Pokedex..." };
+        more.SetBounds(488, 110, 100, 40);
+        more.Click += (_, _) => OpenMore();
+        GB_Extras.Controls.Add(more);
+    }
+
+    private void FillHeldItems() // PKHaX: SW97 item names, (!) marks items with no jump-table entry
+    {
+        var items = new List<ComboItem>();
+        for (int i = 0; i <= 0xFF; i++)
+        {
+            var name = SW97Items.GetName(i, Save.IsEnglish);
+            var mark = i == 0 || SW97Items.IsNativeHeld(i) ? string.Empty : SW97Items.HasNoJumpEntry(i) ? " (!)" : string.Empty;
+            items.Add(new ComboItem($"{i:X2} {name}{mark}", i));
+        }
+        bool wasLoading = Loading;
+        Loading = true;
+        CB_HeldItem.DataSource = items;
+        Loading = wasLoading;
+    }
+
+    private void ShowLegality() // PKHaX: Space World legality guide
+    {
+        if (CurrentSlot < 0 || CurrentSlot >= Save.PartyCount)
+        {
+            L_Legality.Text = string.Empty;
+            return;
+        }
+        var mon = Save.GetMon(CurrentSlot);
+        int species = (int)(CB_Species.SelectedValue ?? mon.Species);
+        int item = (int)(CB_HeldItem.SelectedValue ?? mon.HeldItem);
+        int[] moves = [.. CB_Moves.Select(c => (int)(c.SelectedValue ?? 0))];
+        var build = CB_Build.SelectedItem is SW97Build b ? b : SW97Build.Gold;
+        var verdict = SW97Legality.Judge(build, species, (int)NUD_Level.Value, moves, item, TB_OT.Text);
+        var itemNote = SW97Items.Describe(item);
+        L_Legality.Text = verdict.Text() + (itemNote.Length == 0 ? string.Empty : Environment.NewLine + itemNote);
+        L_Legality.ForeColor = verdict.Badge switch
+        {
+            SW97Badge.Blocked => WinFormsUtil.ColorWarn,
+            SW97Badge.Hacked => Color.DarkOrange,
+            _ => SystemColors.ControlText,
+        };
+    }
+
+    private void OpenMore() // PKHaX: box, bag, Pokedex window (untested)
+    {
+        if (!PKHaXUntested.ShowFirstUse("spaceworld-more")) // PKHaX: one plain sentence the first time
+            return;
+        StoreCurrentSlot();
+        ExtrasUsed = true; // PKHaX
+        using var form = new SAV_SpaceWorldMore(Save);
+        form.ShowDialog();
+        RefreshPartyList();
+    }
+
     private void PopulateSources()
     {
+        FillHeldItems(); // PKHaX
         var species = new List<ComboItem>();
         for (int i = 1; i <= SW97Data.MaxSpeciesID; i++)
             species.Add(new ComboItem($"{i:000} {SW97Data.GetSpeciesName(i)}", i));
@@ -246,8 +342,10 @@ public sealed class SAV_SpaceWorld : Form
         NUD_PPUps.Value = mon.GetPPUps(0);
         for (int i = 0; i < CB_Moves.Length; i++)
             CB_Moves[i].SelectedValue = mon.GetMove(i);
+        CB_HeldItem.SelectedValue = mon.HeldItem; // PKHaX
         Loading = false;
         ShowStats(mon);
+        ShowLegality(); // PKHaX
     }
 
     private void LanguageChanged() // PKHaX
@@ -257,6 +355,9 @@ public sealed class SAV_SpaceWorld : Form
         StoreCurrentSlot();
         Save.Language = (SW97Language)CB_Language.SelectedIndex;
         LanguageMemory.Remember(Save);
+        FillHeldItems(); // PKHaX: item names follow the language
+        if (CurrentSlot >= 0 && CurrentSlot < Save.PartyCount)
+            CB_HeldItem.SelectedValue = Save.GetMon(CurrentSlot).HeldItem; // PKHaX
         if (CurrentSlot >= 0 && CurrentSlot < Save.PartyCount)
         {
             var mon = Save.GetMon(CurrentSlot);
@@ -279,7 +380,8 @@ public sealed class SAV_SpaceWorld : Form
         L_Stats.Text = $"HP {mon.MaxHP}   Atk {mon.GetStat(0)}   Def {mon.GetStat(1)}   " +
                        $"Spd {mon.GetStat(2)}   SpA {mon.GetStat(3)}   SpD {mon.GetStat(4)}   " +
                        $"[{SW97Data.GetTypeName(mon.Type1)}" +
-                       (mon.Type1 == mon.Type2 ? "]" : $"/{SW97Data.GetTypeName(mon.Type2)}]");
+                       (mon.Type1 == mon.Type2 ? "]" : $"/{SW97Data.GetTypeName(mon.Type2)}]") +
+                       (mon.IsShiny ? "   SHINY (all DVs 10+)" : string.Empty); // PKHaX
     }
 
     private void SpeciesChanged()
@@ -314,6 +416,11 @@ public sealed class SAV_SpaceWorld : Form
         int ppUps = (int)NUD_PPUps.Value;
         for (int i = 0; i < CB_Moves.Length; i++)
             mon.SetMove(i, (int)(CB_Moves[i].SelectedValue ?? 0), ppUps);
+        if (CB_HeldItem.SelectedValue is int heldItem && heldItem != mon.HeldItem) // PKHaX: held item picker (untested)
+        {
+            mon.HeldItem = heldItem;
+            ExtrasUsed = true;
+        }
         if (TB_Nickname.Text.Length != 0) // PKHaX: the save's language, untouched when unchanged, kept when it cannot be stored
         {
             var result = mon.SetNickname(TB_Nickname.Text);
@@ -376,6 +483,11 @@ public sealed class SAV_SpaceWorld : Form
     {
         StoreCurrentSlot();
         Save.SyncSpeciesList();
+        if (Save.CanMarkDemoCleared && CHK_DemoCleared.Checked != Save.IsDemoCleared) // PKHaX: Demo cleared marker (untested)
+        {
+            Save.IsDemoCleared = CHK_DemoCleared.Checked;
+            ExtrasUsed = true;
+        }
         if (GB_Battle.Enabled)
         {
             var player = Save.GetBattleMon(false);
@@ -384,6 +496,11 @@ public sealed class SAV_SpaceWorld : Form
             player[SW97Save.BattleType2] = (byte)(int)(CB_Type2.SelectedValue ?? 0);
             enemy[SW97Save.BattleType1] = (byte)(int)(CB_EnemyType1.SelectedValue ?? 0);
             enemy[SW97Save.BattleType2] = (byte)(int)(CB_EnemyType2.SelectedValue ?? 0);
+        }
+        if (ExtrasUsed && !PKHaXUntested.TryBackup(Save.FilePath, out var backupError)) // PKHaX: backup before the untested additions are written
+        {
+            WinFormsUtil.Error("No backup of the file could be written, so nothing was saved.", backupError);
+            return;
         }
         try
         {
