@@ -1,0 +1,154 @@
+{
+ "game": "IRAO",
+ "edits": [
+  {
+   "kind": "item_or_champion",
+   "name": "Liberty Pass (Castelia harbor)",
+   "member": 72,
+   "offset": 383,
+   "item": 574
+  },
+  {
+   "kind": "item_or_champion",
+   "name": "Liberty Pass (Liberty Garden)",
+   "member": 474,
+   "offset": 769,
+   "item": 574
+  },
+  {
+   "kind": "item_or_champion",
+   "name": "Lock Capsule (Mr. Lock, TM95)",
+   "member": 100,
+   "offset": 615,
+   "item": 533
+  },
+  {
+   "kind": "recurring",
+   "name": "Virizion",
+   "script_file": 312
+  },
+  {
+   "kind": "recurring",
+   "name": "Terrakion",
+   "script_file": 458
+  },
+  {
+   "kind": "recurring",
+   "name": "Cobalion",
+   "script_file": 670
+  },
+  {
+   "kind": "recurring",
+   "name": "Volcarona",
+   "script_file": 364
+  },
+  {
+   "kind": "recurring",
+   "name": "Kyurem",
+   "script_file": 468
+  },
+  {
+   "kind": "recurring",
+   "name": "Reshiram/Zekrom (Dragonspiral)",
+   "script_file": 426
+  },
+  {
+   "kind": "recurring",
+   "name": "Landorus",
+   "script_file": 752
+  },
+  {
+   "kind": "recurring",
+   "name": "Victini",
+   "script_file": 474
+  },
+  {
+   "kind": "onload",
+   "script_file": 312,
+   "map_scripts": 313,
+   "zones": [
+    156
+   ],
+   "new_script": 2,
+   "chained_to": null
+  },
+  {
+   "kind": "onload",
+   "script_file": 458,
+   "map_scripts": 459,
+   "zones": [
+    229
+   ],
+   "new_script": 2,
+   "chained_to": null
+  },
+  {
+   "kind": "onload",
+   "script_file": 670,
+   "map_scripts": 671,
+   "zones": [
+    335
+   ],
+   "new_script": 4,
+   "chained_to": null
+  },
+  {
+   "kind": "onload",
+   "script_file": 364,
+   "map_scripts": 365,
+   "zones": [
+    182
+   ],
+   "new_script": 2,
+   "chained_to": null
+  },
+  {
+   "kind": "onload",
+   "script_file": 468,
+   "map_scripts": 469,
+   "zones": [
+    234
+   ],
+   "new_script": 4,
+   "chained_to": null
+  },
+  {
+   "kind": "onload",
+   "script_file": 426,
+   "map_scripts": 427,
+   "zones": [
+    213
+   ],
+   "new_script": 4,
+   "chained_to": 3
+  },
+  {
+   "kind": "onload",
+   "script_file": 752,
+   "map_scripts": 753,
+   "zones": [
+    376
+   ],
+   "new_script": 6,
+   "chained_to": 3
+  },
+  {
+   "kind": "onload",
+   "script_file": 474,
+   "map_scripts": 475,
+   "zones": [
+    237
+   ],
+   "new_script": 6,
+   "chained_to": 3
+  }
+ ],
+ "archive": {
+  "path": "a/0/5/7",
+  "placed": "after_data",
+  "offset": "0xc45d400",
+  "size": 447904
+ },
+ "input_sha1": "f85c9a359f6b",
+ "output_sha1": "41313411b62a"
+}

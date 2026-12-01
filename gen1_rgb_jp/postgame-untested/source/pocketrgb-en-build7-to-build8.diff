@@ -1,0 +1,77 @@
+diff --git a/engine/unnerf_glitch_consts.asm b/engine/unnerf_glitch_consts.asm
+--- a/engine/unnerf_glitch_consts.asm
++++ b/engine/unnerf_glitch_consts.asm
+@@ -2,6 +2,6 @@
+ DEF NUM_GLITCH_MONS EQU 1
+ DEF GLITCH_PICK_MASK EQU 0
+ ELSE
+-DEF NUM_GLITCH_MONS EQU 1
++DEF NUM_GLITCH_MONS EQU 0
+ DEF GLITCH_PICK_MASK EQU 0
+ ENDC
+diff --git a/engine/unnerf_glitch_tables.asm b/engine/unnerf_glitch_tables.asm
+--- a/engine/unnerf_glitch_tables.asm
++++ b/engine/unnerf_glitch_tables.asm
+@@ -4,6 +4,5 @@
+ 	db $ff
+ ELSE
+ UnNerfGlitchMons:
+-	db $fe, $25, 9, $40
+ 	db $ff
+ ENDC
+diff --git a/engine/unnerf_postgame_tables.asm b/engine/unnerf_postgame_tables.asm
+--- a/engine/unnerf_postgame_tables.asm
++++ b/engine/unnerf_postgame_tables.asm
+@@ -156,17 +156,23 @@
+ 	db $1d, 1
+ 	dw wOverworldMap + 303
+ 	db $53
+-	db $22, 5
++	db $22, 8
+ 	dw wOverworldMap + 117
+ 	db $2a
+ 	dw wOverworldMap + 167
+ 	db $2a
+ 	dw wOverworldMap + 181
+ 	db $2a
++	dw wOverworldMap + 1139
++	db $41
+ 	dw wOverworldMap + 1147
+ 	db $41
++	dw wOverworldMap + 1155
++	db $41
+ 	dw wOverworldMap + 1163
+ 	db $41
++	dw wOverworldMap + 1187
++	db $2c
+ 	db $0a, 4
+ 	dw wOverworldMap + 82
+ 	db $0a
+@@ -243,7 +249,13 @@
+ 	db $77
+ 	dw wOverworldMap + 527
+ 	db $77
+-	db $05, 9
++	db $05, 15
++	dw wOverworldMap + 93
++	db $51
++	dw wOverworldMap + 94
++	db $51
++	dw wOverworldMap + 95
++	db $51
+ 	dw wOverworldMap + 96
+ 	db $51
+ 	dw wOverworldMap + 97
+@@ -262,6 +274,12 @@
+ 	db $4d
+ 	dw wOverworldMap + 178
+ 	db $4d
++	dw wOverworldMap + 204
++	db $4d
++	dw wOverworldMap + 230
++	db $4d
++	dw wOverworldMap + 256
++	db $4f
+ 	db $ff
+ UnNerfAreaTable:
+ 	db $0c, 2, 3, 14, 17, $01, 0

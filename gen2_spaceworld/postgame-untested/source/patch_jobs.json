@@ -1,0 +1,104 @@
+[
+ {
+  "name": "SpaceWorldGold_Save_UnNerf",
+  "input": "/path/to/AI/Games/Pokemon/Pokemon Untouched ROMs/gen2/pokegold-spaceworld.gb",
+  "input_sha1": "b1d7539a87dea81b2cff6146afaad64470d08d84",
+  "output": "/path/to/AI/is2l-cloud/unc-gbjp/work/spaceworld/postgame/out/roms/Pokemon Gold - Space World 1997 demo (Japan) [Save] [Un-Nerf].gb"
+ },
+ {
+  "name": "SpaceWorldGold_Save_UnNerf_CorrectHeader",
+  "input": "/path/to/AI/Games/Pokemon/Pokemon Untouched ROMs/gen2/pokegold-spaceworld-correctheader.gb",
+  "input_sha1": "87fd8dbe5db39619529abcfc99e74cc5ecb8b94e",
+  "output": "/path/to/AI/is2l-cloud/unc-gbjp/work/spaceworld/postgame/out/roms/Pokemon Gold - Space World 1997 demo (Japan) [Save] [Un-Nerf].gb"
+ },
+ {
+  "name": "SpaceWorldSilver_Save_UnNerf",
+  "input": "/path/to/AI/Games/Pokemon/Pokemon Untouched ROMs/gen2/pokesilver-spaceworld.gb",
+  "input_sha1": "4c576dd4671bb1fe36c5e6d76c8909f98d739667",
+  "output": "/path/to/AI/is2l-cloud/unc-gbjp/work/spaceworld/postgame/out/roms/Pokemon Silver - Space World 1997 demo (Japan) [Save] [Un-Nerf].gb"
+ },
+ {
+  "name": "SpaceWorldSilver_Save_UnNerf_CorrectHeader",
+  "input": "/path/to/AI/Games/Pokemon/Pokemon Untouched ROMs/gen2/pokesilver-spaceworld-correctheader.gb",
+  "input_sha1": "51b78133bdb7b80e595014941bda5c20dac05967",
+  "output": "/path/to/AI/is2l-cloud/unc-gbjp/work/spaceworld/postgame/out/roms/Pokemon Silver - Space World 1997 demo (Japan) [Save] [Un-Nerf].gb"
+ },
+ {
+  "name": "SpaceWorldGold_NonDebug_Save_UnNerf",
+  "input": "/path/to/AI/is2l-cloud/unc-gbjp/work/spaceworld/jp-clean/pokegold-spaceworld.gb",
+  "input_sha1": "6a5df1b84698168b44ca53b0df15128e4bfaad6a",
+  "output": "/path/to/AI/is2l-cloud/unc-gbjp/work/spaceworld/postgame/out/roms/Pokemon Gold - Space World 1997 demo (Japan) (non-debug build) [Save] [Un-Nerf].gb"
+ },
+ {
+  "name": "SpaceWorldGold_NonDebug_Save_UnNerf_CorrectHeader",
+  "input": "/path/to/AI/is2l-cloud/unc-gbjp/work/spaceworld/jp-clean/pokegold-spaceworld-correctheader.gb",
+  "input_sha1": "5a0cb44a053c00e7c37f6aa0d0bd8da4e3a3a185",
+  "output": "/path/to/AI/is2l-cloud/unc-gbjp/work/spaceworld/postgame/out/roms/Pokemon Gold - Space World 1997 demo (Japan) (non-debug build) [Save] [Un-Nerf].gb"
+ },
+ {
+  "name": "SpaceWorldSilver_NonDebug_Save_UnNerf",
+  "input": "/path/to/AI/is2l-cloud/unc-gbjp/work/spaceworld/jp-clean/pokesilver-spaceworld.gb",
+  "input_sha1": "f338dafd76619be268b4987bd2c94adb15aa9386",
+  "output": "/path/to/AI/is2l-cloud/unc-gbjp/work/spaceworld/postgame/out/roms/Pokemon Silver - Space World 1997 demo (Japan) (non-debug build) [Save] [Un-Nerf].gb"
+ },
+ {
+  "name": "SpaceWorldSilver_NonDebug_Save_UnNerf_CorrectHeader",
+  "input": "/path/to/AI/is2l-cloud/unc-gbjp/work/spaceworld/jp-clean/pokesilver-spaceworld-correctheader.gb",
+  "input_sha1": "1ea711762d7fad318599904758dabba3d9390c41",
+  "output": "/path/to/AI/is2l-cloud/unc-gbjp/work/spaceworld/postgame/out/roms/Pokemon Silver - Space World 1997 demo (Japan) (non-debug build) [Save] [Un-Nerf].gb"
+ },
+ {
+  "name": "SpaceWorldGold_Save_UnNerf_English",
+  "input": "/path/to/AI/Games/Pokemon/Pokemon Untouched ROMs/gen2/pokegold-spaceworld.gb",
+  "input_sha1": "b1d7539a87dea81b2cff6146afaad64470d08d84",
+  "output": "/path/to/AI/is2l-cloud/unc-gbjp/work/spaceworld/postgame/out/roms/Pokemon Gold - Space World 1997 demo (English) [pokegold-spaceworld-en f4abc3d] [Save] [Un-Nerf].gb"
+ },
+ {
+  "name": "SpaceWorldGold_Save_UnNerf_English_CorrectHeader",
+  "input": "/path/to/AI/Games/Pokemon/Pokemon Untouched ROMs/gen2/pokegold-spaceworld-correctheader.gb",
+  "input_sha1": "87fd8dbe5db39619529abcfc99e74cc5ecb8b94e",
+  "output": "/path/to/AI/is2l-cloud/unc-gbjp/work/spaceworld/postgame/out/roms/Pokemon Gold - Space World 1997 demo (English) [pokegold-spaceworld-en f4abc3d] [Save] [Un-Nerf].gb"
+ },
+ {
+  "name": "SpaceWorldGold_Save_UnNerf_English_FromEnglish",
+  "input": "/path/to/AI/Games/Pokemon/Pokemon ROMs/Clean/Pokemon Gold - Space World 1997 demo (English) [pokegold-spaceworld-en f4abc3d] (as-dumped header).gb",
+  "input_sha1": "828e911f4113db1065c79cb3ffd2c34e8bdf913c",
+  "output": "/path/to/AI/is2l-cloud/unc-gbjp/work/spaceworld/postgame/out/roms/Pokemon Gold - Space World 1997 demo (English) [pokegold-spaceworld-en f4abc3d] [Save] [Un-Nerf].gb"
+ },
+ {
+  "name": "SpaceWorldGold_Save_UnNerf_English_FromEnglish_CorrectHeader",
+  "input": "/path/to/AI/Games/Pokemon/Pokemon ROMs/Clean/Pokemon Gold - Space World 1997 demo (English) [pokegold-spaceworld-en f4abc3d] (correct header).gb",
+  "input_sha1": "dcf3507df557b2b7aff269a926e9ec446f661add",
+  "output": "/path/to/AI/is2l-cloud/unc-gbjp/work/spaceworld/postgame/out/roms/Pokemon Gold - Space World 1997 demo (English) [pokegold-spaceworld-en f4abc3d] [Save] [Un-Nerf].gb"
+ },
+ {
+  "name": "SpaceWorldGold_UnNerf_OnSave",
+  "input": "/path/to/AI/is2l-cloud/unc-gbjp/work/spaceworld/out/roms/Pokemon Gold - Space World 1997 demo (Japan) [Save].gb",
+  "input_sha1": "61c1067ef1f378347970078e746817deb7b7f1a7",
+  "output": "/path/to/AI/is2l-cloud/unc-gbjp/work/spaceworld/postgame/out/roms/Pokemon Gold - Space World 1997 demo (Japan) [Save] [Un-Nerf].gb"
+ },
+ {
+  "name": "SpaceWorldSilver_UnNerf_OnSave",
+  "input": "/path/to/AI/is2l-cloud/unc-gbjp/work/spaceworld/out/roms/Pokemon Silver - Space World 1997 demo (Japan) [Save].gb",
+  "input_sha1": "7393bda4ab8d2a4ac3c96ae2697dd7bd4428755e",
+  "output": "/path/to/AI/is2l-cloud/unc-gbjp/work/spaceworld/postgame/out/roms/Pokemon Silver - Space World 1997 demo (Japan) [Save] [Un-Nerf].gb"
+ },
+ {
+  "name": "SpaceWorldGold_NonDebug_UnNerf_OnSave",
+  "input": "/path/to/AI/is2l-cloud/unc-gbjp/work/spaceworld/out/roms/Pokemon Gold - Space World 1997 demo (Japan) (non-debug build) [Save].gb",
+  "input_sha1": "d894fd10d13a245c40125347f289e10abe61f4cd",
+  "output": "/path/to/AI/is2l-cloud/unc-gbjp/work/spaceworld/postgame/out/roms/Pokemon Gold - Space World 1997 demo (Japan) (non-debug build) [Save] [Un-Nerf].gb"
+ },
+ {
+  "name": "SpaceWorldSilver_NonDebug_UnNerf_OnSave",
+  "input": "/path/to/AI/is2l-cloud/unc-gbjp/work/spaceworld/out/roms/Pokemon Silver - Space World 1997 demo (Japan) (non-debug build) [Save].gb",
+  "input_sha1": "dca2d55c0edb7dcb5fe20eedd4ebcc30aa0523bf",
+  "output": "/path/to/AI/is2l-cloud/unc-gbjp/work/spaceworld/postgame/out/roms/Pokemon Silver - Space World 1997 demo (Japan) (non-debug build) [Save] [Un-Nerf].gb"
+ },
+ {
+  "name": "SpaceWorldGold_English_UnNerf_OnSave",
+  "input": "/path/to/AI/is2l-cloud/unc-gbjp/work/spaceworld/out/roms/Pokemon Gold - Space World 1997 demo (English) [pokegold-spaceworld-en f4abc3d] [Save].gb",
+  "input_sha1": "8d959e04bf305f41e58bdc423bee9f44efccdb1e",
+  "output": "/path/to/AI/is2l-cloud/unc-gbjp/work/spaceworld/postgame/out/roms/Pokemon Gold - Space World 1997 demo (English) [pokegold-spaceworld-en f4abc3d] [Save] [Un-Nerf].gb"
+ }
+]

@@ -209,3 +209,7 @@ Not tested: a person playing; real hardware; link play and trades; using Fly in 
 Pokemon Center and in the PC box; gift Pokemon other than Eevee; wild battles started by walking in grass; trainer
 battles (their Pokemon have fixed DVs with an even Special DV, and the routine returns before the table for them, but no
 trainer battle was run).
+
+## Untested post-game draft (2026-12-01)
+
+`postgame-untested/` holds an **UNTESTED DRAFT**, written and built but never played. Un-Nerf build 8 for all four revisions of Japanese Yellow, with the post-game set. An automated suite passed; no person has played it. Nothing above in this README changes. Read `postgame-untested/README.md` first and keep a backup of your save.

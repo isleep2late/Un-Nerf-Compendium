@@ -1,0 +1,391 @@
+diff --git a/data/pokemon/base_stats/pikachu.asm b/data/pokemon/base_stats/pikachu.asm
+index 6a2afcf..bb8efca 100644
+--- a/data/pokemon/base_stats/pikachu.asm
++++ b/data/pokemon/base_stats/pikachu.asm
+@@ -17,5 +17,5 @@
+ 	dn EGG_GROUND, EGG_FAIRY ; egg groups
+ 
+ 	; tm/hm learnset
+-	tmhm DYNAMICPUNCH, HEADBUTT, CURSE, ROLLOUT, TOXIC, ZAP_CANNON, HIDDEN_POWER, SNORE, PROTECT, RAIN_DANCE, ENDURE, FRUSTRATION, IRON_TAIL, THUNDER, RETURN, MUD_SLAP, DOUBLE_TEAM, SWAGGER, SLEEP_TALK, SWIFT, DEFENSE_CURL, THUNDERPUNCH, DETECT, REST, ATTRACT, STRENGTH, FLASH, THUNDERBOLT
++	tmhm DYNAMICPUNCH, HEADBUTT, CURSE, ROLLOUT, TOXIC, ZAP_CANNON, HIDDEN_POWER, SNORE, PROTECT, RAIN_DANCE, ENDURE, FRUSTRATION, IRON_TAIL, THUNDER, RETURN, MUD_SLAP, DOUBLE_TEAM, SWAGGER, SLEEP_TALK, SWIFT, DEFENSE_CURL, THUNDERPUNCH, DETECT, REST, ATTRACT, FLY, SURF, STRENGTH, FLASH, THUNDERBOLT
+ 	; end
+diff --git a/data/pokemon/base_stats/raichu.asm b/data/pokemon/base_stats/raichu.asm
+index 4756cbf..51f07ad 100644
+--- a/data/pokemon/base_stats/raichu.asm
++++ b/data/pokemon/base_stats/raichu.asm
+@@ -17,5 +17,5 @@
+ 	dn EGG_GROUND, EGG_FAIRY ; egg groups
+ 
+ 	; tm/hm learnset
+-	tmhm DYNAMICPUNCH, HEADBUTT, CURSE, ROLLOUT, TOXIC, ZAP_CANNON, HIDDEN_POWER, SNORE, HYPER_BEAM, PROTECT, RAIN_DANCE, ENDURE, FRUSTRATION, IRON_TAIL, THUNDER, RETURN, MUD_SLAP, DOUBLE_TEAM, SWAGGER, SLEEP_TALK, SWIFT, DEFENSE_CURL, THUNDERPUNCH, DETECT, REST, ATTRACT, THIEF, STRENGTH, FLASH, THUNDERBOLT
++	tmhm DYNAMICPUNCH, HEADBUTT, CURSE, ROLLOUT, TOXIC, ZAP_CANNON, HIDDEN_POWER, SNORE, HYPER_BEAM, PROTECT, RAIN_DANCE, ENDURE, FRUSTRATION, IRON_TAIL, THUNDER, RETURN, MUD_SLAP, DOUBLE_TEAM, SWAGGER, SLEEP_TALK, SWIFT, DEFENSE_CURL, THUNDERPUNCH, DETECT, REST, ATTRACT, THIEF, FLY, SURF, STRENGTH, FLASH, THUNDERBOLT
+ 	; end
+diff --git a/engine/battle/core.asm b/engine/battle/core.asm
+index bd59893..09c036e 100644
+--- a/engine/battle/core.asm
++++ b/engine/battle/core.asm
+@@ -6344,7 +6344,9 @@ LoadEnemyMon:
+ 	ld [hl], a
+ 	ld [wSkipMovesBeforeLevelUp], a
+ ; Fill moves based on level
+-	predef FillMoves
++	call UnNerfWildMoves
++	nop
++	nop
+ 
+ .PP:
+ ; Trainer battle?
+diff --git a/engine/events/battle_tower/battle_tower.asm b/engine/events/battle_tower/battle_tower.asm
+index 0aa4e1f..b2b5606 100644
+--- a/engine/events/battle_tower/battle_tower.asm
++++ b/engine/events/battle_tower/battle_tower.asm
+@@ -224,7 +224,10 @@ RunBattleTowerTrainer:
+ 
+ 	xor a
+ 	ld [wLinkMode], a
+-	farcall StubbedTrainerRankings_Healings
++	call UnNerfBTAutoLevel
++	nop
++	nop
++	nop
+ 	farcall HealParty
+ 	call ReadBTTrainerParty
+ 	call Clears5_a89a
+@@ -1179,7 +1182,7 @@ BattleTowerAction_0A:
+ BattleTowerAction_GSBall:
+ 	ld a, BANK(sGSBallFlag)
+ 	call OpenSRAM
+-	ld a, [sGSBallFlag]
++	call UnNerfGSBallGate
+ 	ld [wScriptVar], a
+ 	call CloseSRAM
+ 	ret
+diff --git a/engine/events/battle_tower/rules.asm b/engine/events/battle_tower/rules.asm
+index a178da3..afef56d 100644
+--- a/engine/events/battle_tower/rules.asm
++++ b/engine/events/battle_tower/rules.asm
+@@ -211,7 +211,9 @@ CheckBTRule_PartyCountEq3:
+ 	ret
+ 
+ CheckBTRule_PartySpeciesAreUnique:
+-	ld hl, wPartyMon1Species
++	and a
++	ret
++	nop
+ 	call CheckPartyValueIsUnique
+ 	ret
+ 
+@@ -277,7 +279,9 @@ CheckPartyValueIsUnique:
+ 	ret
+ 
+ CheckBTRule_PartyItemsAreUnique:
+-	ld hl, wPartyMon1Item
++	and a
++	ret
++	nop
+ 	call CheckPartyValueIsUnique
+ 	ret
+ 
+diff --git a/engine/overworld/warp_connection.asm b/engine/overworld/warp_connection.asm
+index 59248c4..a379d45 100644
+--- a/engine/overworld/warp_connection.asm
++++ b/engine/overworld/warp_connection.asm
+@@ -1,6 +1,6 @@
+ HandleNewMap:
+ 	call ClearUnusedMapBuffer
+-	call ResetMapBufferEventFlags
++	call UnNerfMapEntryHook
+ 	call ResetFlashIfOutOfCave
+ 	call GetCurrentMapSceneID
+ 	call ResetBikeFlags
+diff --git a/engine/pokemon/breeding.asm b/engine/pokemon/breeding.asm
+index 4490e56..3db4362 100644
+--- a/engine/pokemon/breeding.asm
++++ b/engine/pokemon/breeding.asm
+@@ -283,7 +283,9 @@ HatchEggs:
+ 	ld bc, MON_STAT_EXP - 1
+ 	add hl, bc
+ 	ld b, FALSE
+-	predef CalcMonStats
++	call UnNerfHatchStats
++	nop
++	nop
+ 	pop bc
+ 	ld hl, MON_MAXHP
+ 	add hl, bc
+diff --git a/main.asm b/main.asm
+index 418538a..50d11f9 100644
+--- a/main.asm
++++ b/main.asm
+@@ -692,3 +692,28 @@ SECTION "Stadium 2 Checksums", ROMX[$7DE0], BANK[$7F]
+ ; If it is removed, also remove the "tools/stadium" command in the Makefile.
+ 
+ 	ds $220
++
++
++SECTION "Un-Nerf Special Moves", ROMX, BANK[$0f]
++
++INCLUDE "engine/battle/unnerf_special_moves.asm"
++
++
++SECTION "Un-Nerf Hatch", ROMX, BANK[$05]
++
++INCLUDE "engine/pokemon/unnerf_hatch.asm"
++
++
++SECTION "Un-Nerf Postgame Hook", ROMX, BANK[$41]
++
++INCLUDE "engine/overworld/unnerf_postgame_hook.asm"
++
++
++SECTION "Un-Nerf Postgame", ROMX
++
++INCLUDE "engine/overworld/unnerf_postgame.asm"
++
++
++SECTION "Un-Nerf GS Ball Gate", ROMX, BANK[$5c]
++
++INCLUDE "engine/events/battle_tower/unnerf_gs_ball.asm"
+diff --git a/maps/IlexForest.asm b/maps/IlexForest.asm
+index 4db77c3..19bee24 100644
+--- a/maps/IlexForest.asm
++++ b/maps/IlexForest.asm
+@@ -478,6 +478,10 @@ IlexForestShrineScript:
+ 	applymovement ILEXFOREST_KURT, IlexForestKurtStepsDownMovement
+ 	disappear ILEXFOREST_KURT
+ .DidntCatchCelebi:
++	checkevent EVENT_BEAT_ELITE_FOUR
++	iffalse .UnNerfCelebiDone
++	clearevent EVENT_GOT_GS_BALL_FROM_GOLDENROD_POKEMON_CENTER
++.UnNerfCelebiDone:
+ 	end
+ 
+ MovementData_Farfetchd_Pos1_Pos2:
+diff --git a/maps/LakeOfRage.asm b/maps/LakeOfRage.asm
+index 58e6c4c..c7b62a9 100644
+--- a/maps/LakeOfRage.asm
++++ b/maps/LakeOfRage.asm
+@@ -79,6 +79,8 @@ LakeOfRageLanceScript:
+ 	sjump .AgreedToHelp
+ 
+ RedGyarados:
++	checkevent EVENT_BEAT_ELITE_FOUR
++	iftrue .UnNerfRematch
+ 	opentext
+ 	writetext LakeOfRageGyaradosCryText
+ 	pause 15
+@@ -103,6 +105,19 @@ RedGyarados:
+ 	appear LAKEOFRAGE_LANCE
+ 	end
+ 
++.UnNerfRematch:
++	opentext
++	writetext LakeOfRageGyaradosCryText
++	pause 15
++	cry GYARADOS
++	closetext
++	loadwildmon GYARADOS, 30
++	loadvar VAR_BATTLETYPE, BATTLETYPE_FORCESHINY
++	startbattle
++	disappear LAKEOFRAGE_GYARADOS
++	reloadmapafterbattle
++	end
++
+ LakeOfRageGrampsScript:
+ 	faceplayer
+ 	opentext
+diff --git a/maps/OlivineGym.asm b/maps/OlivineGym.asm
+index 2b59ca1..14db928 100644
+--- a/maps/OlivineGym.asm
++++ b/maps/OlivineGym.asm
+@@ -37,16 +37,37 @@ OlivineGymJasmineScript:
+ 	setevent EVENT_GOT_TM23_IRON_TAIL
+ 	writetext Jasmine_IronTailSpeech
+ 	waitbutton
++	checkevent EVENT_BEAT_ELITE_FOUR
++	iftrue .UnNerfPsychUp
+ 	closetext
+ 	end
+ 
+ .GotIronTail:
++	checkevent EVENT_BEAT_ELITE_FOUR
++	iffalse .UnNerfGoodLuck
++.UnNerfPsychUp:
++	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_8
++	iftrue .UnNerfGoodLuck
++	giveitem TM_PSYCH_UP
++	iffalse .UnNerfPsychUpBagFull
++	writetext Text_ReceivedTM09
++	playsound SFX_ITEM
++	waitsfx
++	itemnotify
++	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_8
++.UnNerfGoodLuck:
+ 	writetext Jasmine_GoodLuck
+ 	waitbutton
+ .NoRoomForIronTail:
+ 	closetext
+ 	end
+ 
++.UnNerfPsychUpBagFull:
++	pocketisfull
++	waitbutton
++	closetext
++	end
++
+ OlivineGymActivateRockets:
+ 	ifequal 7, .RadioTowerRockets
+ 	ifequal 6, .GoldenrodRockets
+@@ -145,7 +166,7 @@ Jasmine_BadgeSpeech:
+ 	line "this too…"
+ 	done
+ 
+-Text_ReceivedTM09: ; unreferenced
++Text_ReceivedTM09:
+ 	text "<PLAYER> received"
+ 	line "TM09."
+ 	done
+diff --git a/maps/Route31.asm b/maps/Route31.asm
+index f7d1455..3b6ef3c 100644
+--- a/maps/Route31.asm
++++ b/maps/Route31.asm
+@@ -184,7 +184,7 @@ Route31MailRecipientScript:
+ 	faceplayer
+ 	opentext
+ 	checkevent EVENT_GOT_TM50_NIGHTMARE
+-	iftrue .DescribeNightmare
++	iftrue .UnNerfNightmareAgain
+ 	checkevent EVENT_GOT_KENYA
+ 	iftrue .TryGiveKenya
+ 	writetext Text_Route31SleepyMan
+@@ -216,6 +216,16 @@ Route31MailRecipientScript:
+ 	closetext
+ 	end
+ 
++.UnNerfNightmareAgain:
++	checkevent EVENT_BEAT_ELITE_FOUR
++	iffalse .DescribeNightmare
++	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_8
++	iftrue .DescribeNightmare
++	verbosegiveitem TM_NIGHTMARE
++	iffalse .NoRoomForItems
++	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_8
++	sjump .DescribeNightmare
++
+ .WrongMail:
+ 	writetext Text_Route31WrongMail
+ 	waitbutton
+diff --git a/maps/TinTower1F.asm b/maps/TinTower1F.asm
+index 0903212..d69cb99 100644
+--- a/maps/TinTower1F.asm
++++ b/maps/TinTower1F.asm
+@@ -40,7 +40,7 @@ TinTower1FNPCsCallback:
+ 	iffalse .Done
+ 	appear TINTOWER1F_EUSINE
+ .Done:
+-	endcallback
++	sjump .UnNerfSuicune
+ 
+ .FaceBeasts:
+ 	checkevent EVENT_FOUGHT_SUICUNE
+@@ -72,6 +72,13 @@ TinTower1FNPCsCallback:
+ 	disappear TINTOWER1F_ENTEI
+ 	clearevent EVENT_TIN_TOWER_1F_WISE_TRIO_1
+ 	setevent EVENT_TIN_TOWER_1F_WISE_TRIO_2
++.UnNerfSuicune:
++	checkevent EVENT_BEAT_ELITE_FOUR
++	iffalse .UnNerfSuicuneDone
++	checkevent EVENT_FOUGHT_SUICUNE
++	iffalse .UnNerfSuicuneDone
++	appear TINTOWER1F_SUICUNE
++.UnNerfSuicuneDone:
+ 	endcallback
+ 
+ TinTower1FStairsCallback:
+@@ -167,6 +174,22 @@ TinTower1FSuicuneBattleScript:
+ 	playmapmusic
+ 	end
+ 
++UnNerfTinTowerSuicuneScript:
++	checkevent EVENT_FOUGHT_SUICUNE
++	iffalse .Done
++	checkevent EVENT_BEAT_ELITE_FOUR
++	iffalse .Done
++	faceplayer
++	cry SUICUNE
++	pause 20
++	loadwildmon SUICUNE, 40
++	loadvar VAR_BATTLETYPE, BATTLETYPE_SUICUNE
++	startbattle
++	disappear TINTOWER1F_SUICUNE
++	reloadmapafterbattle
++.Done:
++	end
++
+ TinTower1FSage1Script:
+ 	jumptextfaceplayer TinTower1FSage1Text
+ 
+@@ -533,7 +556,7 @@ TinTower1F_MapEvents:
+ 	def_bg_events
+ 
+ 	def_object_events
+-	object_event  9,  9, SPRITE_SUICUNE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_TIN_TOWER_1F_SUICUNE
++	object_event  9,  9, SPRITE_SUICUNE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, UnNerfTinTowerSuicuneScript, EVENT_TIN_TOWER_1F_SUICUNE
+ 	object_event  7,  9, SPRITE_RAIKOU, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_TIN_TOWER_1F_RAIKOU
+ 	object_event 12,  9, SPRITE_ENTEI, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_TIN_TOWER_1F_ENTEI
+ 	object_event  8,  3, SPRITE_SUPER_NERD, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, TinTower1FEusine, EVENT_TIN_TOWER_1F_EUSINE
+diff --git a/maps/VioletGym.asm b/maps/VioletGym.asm
+index 5320a0f..78f415b 100644
+--- a/maps/VioletGym.asm
++++ b/maps/VioletGym.asm
+@@ -32,10 +32,13 @@ VioletGymFalknerScript:
+ .FightDone:
+ 	checkevent EVENT_GOT_TM31_MUD_SLAP
+ 	iftrue .SpeechAfterTM
++	checkevent EVENT_BEAT_ELITE_FOUR
++	iftrue .UnNerfGiveMudSlap
+ 	setevent EVENT_BEAT_BIRD_KEEPER_ROD
+ 	setevent EVENT_BEAT_BIRD_KEEPER_ABE
+ 	setmapscene ELMS_LAB, SCENE_ELMSLAB_NOOP
+ 	specialphonecall SPECIALCALL_ASSISTANT
++.UnNerfGiveMudSlap:
+ 	writetext FalknerZephyrBadgeText
+ 	promptbutton
+ 	verbosegiveitem TM_MUD_SLAP
+diff --git a/mobile/mobile_46.asm b/mobile/mobile_46.asm
+index 93bfef0..bf69478 100644
+--- a/mobile/mobile_46.asm
++++ b/mobile/mobile_46.asm
+@@ -1275,7 +1275,9 @@ BattleTowerRoomMenu_UpdatePickLevelMenu:
+ 	ld a, [wcd38]
+ 	and a
+ 	jr nz, .asm_118a30
+-	call BattleTower_LevelCheck
++	nop
++	nop
++	nop
+ 	ret c
+ 	call BattleTower_UbersCheck
+ 	ret c
+@@ -3938,7 +3940,7 @@ BattleTower_UbersCheck:
+ 	push af
+ 	ld a, [wcd4f]
+ 	cp 70 / 10
+-	jr nc, .level_70_or_more
++	jr .level_70_or_more
+ 	ld a, BANK(wPartyMons)
+ 	ldh [rWBK], a
+ 	ld hl, wPartyMon1Level
+diff --git a/mobile/mobile_5c.asm b/mobile/mobile_5c.asm
+index 5b7e680..552c05b 100644
+--- a/mobile/mobile_5c.asm
++++ b/mobile/mobile_5c.asm
+@@ -876,3 +876,8 @@ endc
+ 
+ Stadium2N64Attrmap:
+ INCBIN "gfx/mobile/stadium2_n64.attrmap"
++
++
++SECTION "Un-Nerf Battle Tower", ROMX, BANK[$5c]
++
++INCLUDE "engine/events/battle_tower/unnerf_auto_level.asm"

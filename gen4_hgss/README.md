@@ -159,3 +159,7 @@ bag there). Once Origin or Sky, a Pokemon stays that way until you change it in 
 | Battle Hall Lv 30 minimum and same-species pair | not clauses: the Hall scales opponents from your Pokemon's level and keeps its records per species, so these stay |
 | Link/Wi-Fi rulesets | the Soul Dew rule, Ubers clause and two-legendary limit of the link rulesets are not Frontier rules and stay as retail |
 | Receptionist's list of banned Pokemon | text only; it can still name legendaries when you have too few eligible Pokemon for other reasons |
+
+## Untested post-game draft (2026-12-01)
+
+`postgame-untested/` holds an **UNTESTED DRAFT**, written and built but never played. Post-game for HeartGold and SoulSilver as source only (script diff and build scripts; the draft made whole ROMs, no patch): items and TM givers again, legendaries again, event triggers, the deliveryman with new-placement Celebi, Jirachi, Manaphy and Arceus. Nothing above in this README changes. Read `postgame-untested/README.md` first and keep a backup of your save.

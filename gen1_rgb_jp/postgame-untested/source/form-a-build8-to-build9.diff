@@ -1,0 +1,589 @@
+diff -ruN a/source/unnerf_jp.asm b/source/unnerf_jp.asm
+--- a/source/unnerf_jp.asm	2026-12-01 16:34:55.815337849 -0500
++++ b/source/unnerf_jp.asm	2026-12-01 16:34:55.845338481 -0500
+@@ -48,6 +48,13 @@
+ DEF UNNERF_BILLS_TEXT_ID EQU $20
+ 
+ INCLUDE "glitch_consts.inc"
++INCLUDE "missingno_consts.inc"
++
++DEF BILLS_PC_Y EQU 4
++DEF BILLS_PC_X EQU 1
++DEF BILLS_CAPSULE_Y EQU 2
++DEF BILLS_CAPSULE_LEFT_X EQU 1
++DEF BILLS_CAPSULE_RIGHT_X EQU 6
+ 
+ SECTION "Un-Nerf Home", ROM0[FREE_HOME]
+ 
+@@ -136,6 +143,27 @@
+ 	ret nc
+ 	xor a
+ 	ret
++UnNerfFlagGuard:
++	ld a, c
++	inc a
++	jr nz, .native
++	ld a, [wNumHoFTeams]
++	and a
++	jr z, .native
++	ld c, 1
++	ret
++.native
++	push hl
++	push de
++	push bc
++	jp FLAG_ACTION_ADDR + 3
++
++UnNerfHeaderFix:
++	ld a, [wd0b5]
++	ld [wMonHIndex], a
++	ld b, BANK(UnNerfMissingNoFar)
++	ld hl, UnNerfMissingNoFar
++	jp Bankswitch
+ UnNerfHomeEnd:
+ 	ASSERT UnNerfHomeEnd <= FREE_HOME_END
+ 
+@@ -331,16 +359,6 @@
+ 	db $51, "かいりきで　おせば"
+ 	db $4f, "うしろを　しらべられそうだ", $57
+ 
+-SECTION "Un-Nerf Truck Mew Text", ROMX[FREE_TEXTS], BANK[FREE_TEXTS_BANK]
+-
+-UnNerfPrintMoved:
+-	ld hl, .MovedText
+-	jp PrintText
+-
+-.MovedText:
+-	db $00, "トラックの　うしろから"
+-	db $4f, "なにかが　とびだしてきた！", $57
+-
+ SECTION "Un-Nerf Oak Stub", ROMX[OAK_STUB_ADDR + 6], BANK[OAK_STUB_BANK]
+ 	dw UnNerfOakBank7
+ 
+@@ -517,9 +535,28 @@
+ SECTION "Un-Nerf Init Battle Site", ROMX[IBC_SITE_ADDR], BANK[IBC_SITE_BANK]
+ 	call UnNerfInitBattleSpecies
+ 
+-SECTION "Un-Nerf Bills PC Pointer", ROMX[BILLS_DBA_ADDR], BANK[BILLS_DBA_BANK]
+-	db BANK(UnNerfBillsPC)
+-	dw UnNerfBillsPC
++SECTION "Un-Nerf Bills House Hidden Objects", ROMX[FREE_TEXTS], BANK[FREE_TEXTS_BANK]
++
++UnNerfBillsHouseHiddenObjects:
++	db BILLS_PC_Y, BILLS_PC_X, SPRITE_FACING_UP, BILLS_PC_BANK
++	dw BILLS_PC_ADDR
++	db BILLS_CAPSULE_Y, BILLS_CAPSULE_LEFT_X, SPRITE_FACING_UP, BANK(UnNerfBillsCapsule)
++	dw UnNerfBillsCapsule
++	db BILLS_CAPSULE_Y, BILLS_CAPSULE_RIGHT_X, SPRITE_FACING_UP, BANK(UnNerfBillsCapsule)
++	dw UnNerfBillsCapsule
++	db $ff
++
++SECTION "Un-Nerf Bills House Hidden Pointer", ROMX[BILLS_HIDDEN_PTR_ADDR], BANK[BILLS_HIDDEN_PTR_BANK]
++	dw UnNerfBillsHouseHiddenObjects
++
++SECTION "Un-Nerf Flag Action Site", ROMX[FLAG_ACTION_ADDR], BANK[FLAG_ACTION_BANK]
++	jp UnNerfFlagGuard
++
++SECTION "Un-Nerf Mon Header Site", ROM0[MON_HEADER_DONE]
++	call UnNerfHeaderFix
++	nop
++	nop
++	nop
+ 
+ SECTION "Un-Nerf Bank 20", ROMX[$4000], BANK[$20]
+ 
+@@ -1122,6 +1159,9 @@
+ 	ld hl, UnNerfRegenEvents
+ 	ld de, wEventFlags
+ 	call UnNerfRegenApply
++	ld hl, UnNerfRegenEventsHigh
++	ld de, wEventFlags + $100
++	call UnNerfRegenApply
+ 	ld a, c
+ 	cp ROUTE_22
+ 	ret nz
+@@ -1245,6 +1285,9 @@
+ 	inc hl
+ 	ld a, [hli]
+ 	ld c, [hl]
++	inc c
++	dec c
++	jr z, .always
+ 	ld hl, wPokedexOwned
+ 	add l
+ 	ld l, a
+@@ -1255,6 +1298,10 @@
+ 	and c
+ 	pop hl
+ 	ret
++.always
++	pop hl
++	or 1
++	ret
+ 
+ UnNerfGlitchPick:
+ 	ld hl, UnNerfGlitchMons
+@@ -1377,18 +1424,15 @@
+ 	scf
+ 	ret
+ 
+-UnNerfBillsPC:
+-	ld a, [wSpritePlayerStateData1FacingDirection]
+-	cp SPRITE_FACING_UP
+-	jr nz, .native
++UnNerfBillsCapsule:
+ 	ld a, [BILLS_EVENT_ADDR]
+ 	bit BILLS_EVENT_BIT, a
+-	jr z, .native
++	ret z
+ 	ld a, [wNumHoFTeams]
+ 	and a
+-	jr z, .native
++	ret z
+ 	call UnNerfPartyKnowsFly
+-	jr nc, .native
++	ret nc
+ 	call EnableAutoTextBoxDrawing
+ 	ld a, UNNERF_BILLS_TEXT_ID
+ 	ldh [hSpriteIndexOrTextID], a
+@@ -1400,7 +1444,7 @@
+ 	call RestoreMapTextPointer
+ 	ld a, [wCurrentMenuItem]
+ 	and a
+-	jr nz, .native
++	ret nz
+ 	ld b, BILLS_PC_BANK
+ 	ld hl, BILLS_CELL_SEPARATOR
+ 	call Bankswitch
+@@ -1413,10 +1457,6 @@
+ 	ld hl, wd72d
+ 	set BIT_WARP_FROM_CUR_SCRIPT, [hl]
+ 	ret
+-.native
+-	ld b, BILLS_PC_BANK
+-	ld hl, BILLS_PC_ADDR
+-	jp Bankswitch
+ 
+ UnNerfBillsTextPointers:
+ 	dw UnNerfBillsText
+@@ -1433,3 +1473,32 @@
+ 	jp TextScriptEnd
+ 
+ INCLUDE "glitch_tables.inc"
++
++UnNerfMissingNoFar:
++	ld a, [wNumHoFTeams]
++	and a
++	ret z
++	ld a, [wd0b5]
++	cp MISSINGNO_INDEX
++	ret nz
++	ld hl, UnNerfMissingNoHeader
++	ld de, wMonHIndex
++	ld c, MISSINGNO_HEADER_SIZE
++.copy
++	ld a, [hli]
++	ld [de], a
++	inc de
++	dec c
++	jr nz, .copy
++	ret
++
++INCLUDE "missingno_tables.inc"
++
++
++UnNerfPrintMoved:
++	ld hl, .MovedText
++	jp PrintText
++
++.MovedText:
++	db $00, "トラックの　うしろから"
++	db $4f, "なにかが　とびだしてきた！", $57
+diff -ruN a/tools/build_jp.py b/tools/build_jp.py
+--- a/tools/build_jp.py	2026-12-01 16:34:55.816337870 -0500
++++ b/tools/build_jp.py	2026-12-01 16:34:55.847338523 -0500
+@@ -6,6 +6,7 @@
+ import regen_data as RG
+ import glitchlib as GL
+ import gcity
++import missingno as MN
+ 
+ SRC = os.path.join(HERE, "..", "source")
+ NAMES = {"aka": "Pocket Monsters - Aka (Japan) (SGB Enhanced) [Un-Nerf].gb", "midori": "Pocket Monsters - Midori (Japan) (SGB Enhanced) [Un-Nerf].gb", "ao": "Pocket Monsters - Ao (Japan) (SGB Enhanced) [Un-Nerf].gb"}
+@@ -15,7 +16,7 @@
+     return (o // 0x4000, o if o < 0x4000 else 0x4000 + o % 0x4000)
+ 
+ def site_list(A, clean):
+-    return [(A["pikachu_tmhm"] + 6, 1), (A["raichu_tmhm"] + 6, 1), (A["city_jr"], 2), (A["sailor_jr"], 2), (A["sailor_ticket"], A["sailor_end"] - A["sailor_ticket"]), (A["dock_script"], 3), (A["dock_textptrs"], 2), (A["add_site"], 5), (A["bat_site"], 5), (0x14E, 2), (A["oak_stub"] + 6, 2), (A["lab_faint_site"] + 1, 2), (0x147, 2), (0x14D, 1), (A["repel_site"], 18), (A["party_statexp_site"], 8), (A["box_statexp_site"], 8), (A["ltbm_calls"][0] + 1, 2), (A["ltbm_calls"][1] + 1, 2), (A["oaks_lab_noop_entry"], 2), (A["rate_site"], 21), (A["ldwp_call"] + 1, 2), (A["city_jr"] - 5, 5), (A["sailor_text"] + 1, 5), (A["gambler_check"], 5), (A["hidden_map_6f"], 1), (A["hidden_obj_6f"], 2), (A["hidden_coord_6f"], 3), (A["mtv_site"] + 1, 1), (A["mtv_site"] + 3, 2), (A["loadwild_site"] + 1, 2), (A["loadwild_site"] + 4, 1), (A["roof_bagfull"], 6), (A["ibc_site"], 3), (A["bills_dba"], 3)]
++    return [(A["pikachu_tmhm"] + 6, 1), (A["raichu_tmhm"] + 6, 1), (A["city_jr"], 2), (A["sailor_jr"], 2), (A["sailor_ticket"], A["sailor_end"] - A["sailor_ticket"]), (A["dock_script"], 3), (A["dock_textptrs"], 2), (A["add_site"], 5), (A["bat_site"], 5), (0x14E, 2), (A["oak_stub"] + 6, 2), (A["lab_faint_site"] + 1, 2), (0x147, 2), (0x14D, 1), (A["repel_site"], 18), (A["party_statexp_site"], 8), (A["box_statexp_site"], 8), (A["ltbm_calls"][0] + 1, 2), (A["ltbm_calls"][1] + 1, 2), (A["oaks_lab_noop_entry"], 2), (A["rate_site"], 21), (A["ldwp_call"] + 1, 2), (A["city_jr"] - 5, 5), (A["sailor_text"] + 1, 5), (A["gambler_check"], 5), (A["hidden_map_6f"], 1), (A["hidden_obj_6f"], 2), (A["hidden_coord_6f"], 3), (A["mtv_site"] + 1, 1), (A["mtv_site"] + 3, 2), (A["loadwild_site"] + 1, 2), (A["loadwild_site"] + 4, 1), (A["roof_bagfull"], 6), (A["ibc_site"], 3), (A["flag_action"], 3), (A["mon_header_done"], 6), (A["bills_hidden_ptr"], 2)]
+ 
+ def build(key, rompath, outdir):
+     clean = open(rompath, "rb").read()
+@@ -126,6 +127,13 @@
+         b2, a2 = split(A[k])
+         L.append("DEF %s_BANK EQU %d" % (nm, b2))
+         L.append("DEF %s_ADDR EQU $%04x" % (nm, a2))
++    for nm, k in (("FLAG_ACTION", "flag_action"), ("BILLS_HIDDEN_PTR", "bills_hidden_ptr")):
++        b2, a2 = split(A[k])
++        L.append("DEF %s_BANK EQU %d" % (nm, b2))
++        L.append("DEF %s_ADDR EQU $%04x" % (nm, a2))
++    assert A["mon_header_done"] < 0x4000
++    L.append("DEF MON_HEADER_DONE EQU $%04x" % A["mon_header_done"])
++    assert F["texts"]["bank"] == A["hidden_bank"]
+     open(os.path.join(outdir, "addrs.inc"), "w").write("\n".join(L) + "\n")
+     assert RG.check_rom(clean, A)
+     RG.write_tables(os.path.join(outdir, "regen_tables.inc"))
+@@ -143,7 +151,11 @@
+         r = gc["glitch"][idx]
+         assert r["safe"], (key, hex(idx), r["reasons"])
+         grows.append((idx, r["real_species"], r["dex"]))
++    mp = MN.pick(clean, "jp")
++    grows.append((mp["index"], mp["index"], 0))
+     GL.write_inc(os.path.join(outdir, "glitch_tables.inc"), os.path.join(outdir, "glitch_consts.inc"), grows)
++    open(os.path.join(outdir, "missingno_consts.inc"), "w").write("\n".join(MN.inc_lines(mp)) + "\n")
++    open(os.path.join(outdir, "missingno_tables.inc"), "w").write("\n".join(MN.table_lines(mp)) + "\n")
+     obj = os.path.join(outdir, "unnerf.o")
+     out_gb = os.path.join(outdir, "out.gb")
+     subprocess.check_call(["rgbasm", "-I", outdir + os.sep, "-I", SRC + os.sep, "-o", obj, os.path.join(SRC, "unnerf_jp.asm")])
+@@ -197,11 +209,18 @@
+     blk = A["route1_blocks"]
+     assert [clean[blk + 6 * 10 + 1], clean[blk + 7 * 10], clean[blk + 7 * 10 + 1], clean[blk + 8 * 10], clean[blk + 8 * 10 + 1], clean[blk + 9 * 10 + 1]] == [0x6E, 0x0A, 0x4D, 0x0A, 0x4D, 0x4D]
+     rows, _, _ = GL.check_game(key, clean, bytes(out))
+-    assert rows == grows, (rows, grows)
++    assert rows == grows[:-1], (rows, grows)
++    sym = {}
++    for line in open(os.path.join(outdir, "unnerf.sym")):
++        t = line.split()
++        if len(t) == 2 and ":" in t[0]:
++            bk, ad = t[0].split(":")
++            sym[t[1]] = int(bk, 16) * 0x4000 + int(ad, 16) - (0x4000 if int(bk, 16) else 0)
++    mninfo = MN.check_out(bytes(out), "jp", mp, sym["UnNerfMissingNoHeader"])
+     gcinfo = gcity.check(clean, bytes(out), A)
+     name = NAMES[key]
+     open(os.path.join(outdir, name), "wb").write(out)
+-    info = {"in_sha1": hashlib.sha1(clean).hexdigest(), "in_crc": "%08x" % zlib.crc32(clean), "out_sha1": hashlib.sha1(out).hexdigest(), "out_crc": "%08x" % zlib.crc32(out), "runs": [[o, n] for o, n in runs], "changed_bytes": sum(n for o, n in runs), "in_size": len(clean), "out_size": len(out), "free": dict(F, bank20={"bank": 0x20, "offset": 0x80000, "address": 0x4000, "size": 0x4000}), "free_used": used, "glitch_mons": [["%02x" % i, "%02x" % r, d] for i, r, d in grows], "glitch_city": gcinfo, "addrs": {k: v for k, v in A.items() if k not in ("h", "free")}}
++    info = {"in_sha1": hashlib.sha1(clean).hexdigest(), "in_crc": "%08x" % zlib.crc32(clean), "out_sha1": hashlib.sha1(out).hexdigest(), "out_crc": "%08x" % zlib.crc32(out), "runs": [[o, n] for o, n in runs], "changed_bytes": sum(n for o, n in runs), "in_size": len(clean), "out_size": len(out), "free": dict(F, bank20={"bank": 0x20, "offset": 0x80000, "address": 0x4000, "size": 0x4000}), "free_used": used, "glitch_mons": [["%02x" % i, "%02x" % r, d] for i, r, d in grows], "missingno": mninfo, "glitch_city": gcinfo, "addrs": {k: v for k, v in A.items() if k not in ("h", "free")}}
+     json.dump(info, open(os.path.join(outdir, "info.json"), "w"), indent=1)
+     json.dump(A, open(os.path.join(outdir, "addresses.json"), "w"), indent=1)
+     print(key, info["out_sha1"], info["out_crc"], [(hex(o), n) for o, n in runs])
+diff -ruN a/tools/discover.py b/tools/discover.py
+--- a/tools/discover.py	2026-12-01 16:34:55.818337912 -0500
++++ b/tools/discover.py	2026-12-01 16:34:55.848338544 -0500
+@@ -415,6 +415,33 @@
+     o, g = one_rx(rom, "e0 b8 ea 00 20 fe 02 20 ? 78 cd W", 0, 0x4000)
+     A["playsound_dispatch"] = o
+ 
++def discover_b9(rom, A):
++    o, g = one_rx(rom, "cd W e5 d5 c5 79 57 e6 07 5f 7a cb 3f cb 3f cb 3f 85 6f")
++    A["flag_action"] = o + 3
++    assert o // 0x4000 == 3
++    ms = list(rxb("fa W 3d 01 1c 00 21 W cd W 11 W 01 1c 00 cd W 18 B").finditer(rom, 0, 0x4000))
++    assert len(ms) == 1
++    m = ms[0]
++    e = m.end()
++    t = e + ((rom[e - 1] ^ 0x80) - 0x80)
++    o, g = one_rx(rom, "fa W ea W f1 ea W e1 d1 c1 f1", t, t + 14)
++    assert o == t
++    A["mon_header_done"] = t
++    A["wd0b5"] = g[0]
++    A["wMonHIndex"] = g[1]
++    assert A["wMonHIndex"] + 1 == A["wMonHBaseStats"]
++    hm = A["hidden_maps"]
++    end = rom.index(b"\xff", hm)
++    lst = rom[hm:end]
++    assert lst.count(0x58) == 1
++    p = end + 1 + 2 * lst.index(0x58)
++    bl = A["bills_dba"] - 3
++    assert p // 0x4000 == bl // 0x4000 == hm // 0x4000
++    assert (rom[p] | rom[p + 1] << 8) == 0x4000 + bl % 0x4000
++    assert rom[bl + 6] == 0xFF
++    A["bills_hidden_ptr"] = p
++    A["hidden_bank"] = p // 0x4000
++
+ def discover(path):
+     rom = open(path, "rb").read()
+     assert len(rom) == 0x80000 and rom[0x147] == 0x03 and rom[0x148] == 0x04
+@@ -527,6 +554,7 @@
+     discover_b5(rom, A)
+     discover_b6(rom, A)
+     discover_b7(rom, A)
++    discover_b9(rom, A)
+     A["free"] = free_space(rom)
+     A["rom_sha1"] = hashlib.sha1(rom).hexdigest()
+     return A
+diff -ruN a/tools/glitchlib.py b/tools/glitchlib.py
+--- a/tools/glitchlib.py	2026-12-01 16:34:55.823338017 -0500
++++ b/tools/glitchlib.py	2026-12-01 16:34:55.854338670 -0500
+@@ -312,6 +312,9 @@
+ def inc_lines(rows):
+     L = ["UnNerfGlitchMons:"]
+     for idx, real, dex in rows:
++        if dex == 0:
++            L.append("\tdb $%02x, $%02x, 0, $00" % (idx, real))
++            continue
+         L.append("\tdb $%02x, $%02x, %d, $%02x" % (idx, real, (dex - 1) // 8, 1 << ((dex - 1) % 8)))
+     L.append("\tdb $ff")
+     n = len(rows)
+diff -ruN a/tools/make_en_diff.py b/tools/make_en_diff.py
+--- a/tools/make_en_diff.py	2026-12-01 16:34:55.825338059 -0500
++++ b/tools/make_en_diff.py	2026-12-01 16:34:55.855338691 -0500
+@@ -1,6 +1,6 @@
+ import difflib, os, subprocess, sys
+ 
+-NEW_FILES = ["engine/battle/unnerf_battle_moves.asm", "engine/pokemon/unnerf_add_mon_moves.asm", "engine/unnerf_side_grass.asm", "engine/unnerf_side_grass_sets.asm", "engine/unnerf_postgame_tables.asm", "engine/unnerf_regen.asm", "engine/unnerf_regen_tables.asm", "engine/unnerf_glitch.asm", "engine/unnerf_glitch_consts.asm", "engine/unnerf_glitch_tables.asm", "home/unnerf_regen.asm", "data/maps/objects/SSAnneUnNerf.asm", "home/unnerf_oak.asm", "macros/unnerf.asm", "scripts/OaksLabUnNerf.asm", "scripts/VermilionDockUnNerf.asm"]
++NEW_FILES = ["engine/battle/unnerf_battle_moves.asm", "engine/pokemon/unnerf_add_mon_moves.asm", "engine/unnerf_side_grass.asm", "engine/unnerf_side_grass_sets.asm", "engine/unnerf_postgame_tables.asm", "engine/unnerf_regen.asm", "engine/unnerf_regen_tables.asm", "engine/unnerf_glitch.asm", "engine/unnerf_glitch_consts.asm", "engine/unnerf_glitch_tables.asm", "engine/unnerf_missingno_consts.asm", "engine/unnerf_missingno_tables.asm", "data/events/unnerf_bills_hidden_objects.asm", "engine/unnerf_flag_guard.asm", "home/unnerf_missingno.asm", "home/unnerf_regen.asm", "data/maps/objects/SSAnneUnNerf.asm", "home/unnerf_oak.asm", "macros/unnerf.asm", "scripts/OaksLabUnNerf.asm", "scripts/VermilionDockUnNerf.asm"]
+ 
+ def make(base, tree, listing=None):
+     files = subprocess.check_output(["git", "-C", listing or base, "ls-files"], text=True).split("\n")
+diff -ruN a/tools/missingno.py b/tools/missingno.py
+--- a/tools/missingno.py	1969-12-31 19:00:00.000000000 -0500
++++ b/tools/missingno.py	2026-12-01 16:34:55.858338755 -0500
+@@ -0,0 +1,104 @@
++import re, sys
++import glitchlib as GL
++
++BACK_PREFERENCE = [141, 142, 139, 138, 140]
++HEADER_SIZE = 28
++STATS = (33, 136, 0, 29, 6)
++TYPES = (0x06, 0x00)
++CATCH_RATE = 29
++BASE_EXP = 143
++MOVES = (0x37, 0x37, 0x8F, 0x00)
++GROWTH = 0
++FOSSIL_DIMS = 0x66
++
++def picbank(T, i):
++    for kind, v, b in T["PicRules"]:
++        if kind == "eq" and i == v:
++            return b
++        if kind == "lt" and i < v:
++            return b
++        if kind == "else":
++            return b
++
++def fossil_pointer(d):
++    ms = list(GL.P("11 ?? ?? 06 66 FE B6").finditer(d[:0x4000]))
++    assert len(ms) == 1
++    return GL.w(ms[0], 1)
++
++def rd(d, bank, addr):
++    if addr < 0x4000:
++        return d[addr]
++    if addr < 0x8000:
++        return d[bank * 0x4000 + addr - 0x4000]
++    return None
++
++def dims_ok(v):
++    return v is not None and 1 <= v >> 4 <= 7 and 1 <= v & 15 <= 7
++
++def pick(d, kind):
++    T = GL.find_tables(d)
++    r = GL.analyse(d, kind, T)
++    fb = picbank(T, 0xB6)
++    fp = fossil_pointer(d)
++    assert rd(d, fb, fp) == FOSSIL_DIMS, ("fossil picture header", hex(fb), hex(fp))
++    bb, ba = T["BaseStats"]
++    real_by_dex = r["real_by_dex"]
++    back = None
++    for dex in BACK_PREFERENCE + list(range(1, 152)):
++        if dex not in real_by_dex or picbank(T, real_by_dex[dex]) != fb:
++            continue
++        h = bb * 0x4000 + ba - 0x4000 + (dex - 1) * HEADER_SIZE
++        if d[h] != dex:
++            continue
++        bp = d[h + 13] | d[h + 14] << 8
++        if dims_ok(rd(d, fb, bp)):
++            back = (dex, bp)
++            break
++    assert back is not None
++    eb, ea = T["EvosMovesPointerTable"]
++    cands = []
++    for i, g in sorted(r["glitch"].items()):
++        if g["dex"] != 0 or i in (0, 0xFF) or i in GL.SERIAL_BYTES or i in (0xB6, 0xB7, 0xB8):
++            continue
++        if picbank(T, i) != fb:
++            continue
++        other = [x for x in g["reasons"] if "sprite" not in x and "no real header" not in x]
++        if other:
++            continue
++        p = int(g["evosptr"], 16)
++        if not (0x4000 <= p < 0x8000):
++            continue
++        if rd(d, eb, p) != 0 or rd(d, eb, p + 1) != 0:
++            continue
++        cands.append(i)
++    assert cands, "no MissingNo index fits the fossil bank"
++    idx = cands[0]
++    return {"index": idx, "bank": fb, "front": fp, "back_dex": back[0], "back": back[1], "candidates": cands, "name": r["glitch"][idx]["namehex"], "cry_sound_id": r["glitch"][idx]["cry_sound_id"]}
++
++def header_bytes(p):
++    h = [p["index"]] + list(STATS) + list(TYPES) + [CATCH_RATE, BASE_EXP, FOSSIL_DIMS, p["front"] & 255, p["front"] >> 8, p["back"] & 255, p["back"] >> 8] + list(MOVES) + [GROWTH] + [0] * 7 + [0]
++    assert len(h) == HEADER_SIZE
++    return h
++
++def inc_lines(p):
++    L = ["DEF MISSINGNO_INDEX EQU $%02x" % p["index"], "DEF MISSINGNO_HEADER_SIZE EQU %d" % HEADER_SIZE]
++    return L
++
++def table_lines(p):
++    h = header_bytes(p)
++    return ["UnNerfMissingNoHeader:", "\tdb " + ", ".join("$%02x" % x for x in h)]
++
++def check_out(d, kind, p, hdr_off):
++    T = GL.find_tables(d if kind == "en" else d[:0x80000])
++    h = d[hdr_off:hdr_off + HEADER_SIZE]
++    assert list(h) == header_bytes(p)
++    fb = picbank(T, p["index"])
++    assert fb == p["bank"]
++    fp = h[11] | h[12] << 8
++    bp = h[13] | h[14] << 8
++    assert dims_ok(rd(d, fb, fp)) and dims_ok(rd(d, fb, bp)) and h[10] == FOSSIL_DIMS
++    return {"index": "%02x" % p["index"], "pic_bank": fb, "front": "%04x" % fp, "back": "%04x" % bp, "back_from_dex": p["back_dex"], "front_dims": "%02x" % rd(d, fb, fp), "back_dims": "%02x" % rd(d, fb, bp)}
++
++if __name__ == "__main__":
++    d = open(sys.argv[1], "rb").read()
++    print(pick(d, sys.argv[2]))
+diff -ruN a/tools/regen_data.py b/tools/regen_data.py
+--- a/tools/regen_data.py	2026-12-01 16:34:55.836338291 -0500
++++ b/tools/regen_data.py	2026-12-01 16:34:55.868338965 -0500
+@@ -13,6 +13,7 @@
+     "ROCKET_HIDEOUT_B3F": 0xC9, "ROCKET_HIDEOUT_B4F": 0xCA, "SILPH_CO_2F": 0xCF, "SILPH_CO_5F": 0xD2,
+     "SILPH_CO_6F": 0xD3, "SILPH_CO_7F": 0xD4, "POKEMON_MANSION_2F": 0xD6, "POKEMON_MANSION_3F": 0xD7,
+     "POKEMON_MANSION_B1F": 0xD8, "SAFARI_ZONE_EAST": 0xD9, "SAFARI_ZONE_NORTH": 0xDA, "SILPH_CO_10F": 0xEA,
++    "ROUTE_16": 0x1B, "SEAFOAM_ISLANDS_B4F": 0xA2, "VICTORY_ROAD_2F": 0xC2, "CERULEAN_CAVE_B1F": 0xE3, "SILPH_CO_11F": 0xEB,
+ }
+ 
+ ITEMS = {"HP_UP": 0x23, "PROTEIN": 0x24, "IRON": 0x25, "CARBOS": 0x26, "CALCIUM": 0x27, "RARE_CANDY": 0x28, "PP_UP": 0x4F, "ETHER": 0x50}
+@@ -72,6 +73,31 @@
+     ("CERULEAN_CITY", 0x06, 2, "HS_CERULEAN_ROCKET"),
+ ]
+ 
++STANDING = [
++    ("ROUTE_12", 0x1D, 1, "HS_ROUTE_12_SNORLAX"),
++    ("ROUTE_16", 0x21, 7, "HS_ROUTE_16_SNORLAX"),
++    ("POWER_PLANT", 0x55, 9, "HS_ZAPDOS"),
++    ("VICTORY_ROAD_2F", 0x5B, 6, "HS_MOLTRES"),
++    ("CERULEAN_CAVE_B1F", 0xD1, 1, "HS_MEWTWO"),
++    ("SEAFOAM_ISLANDS_B4F", 0xE3, 3, "HS_ARTICUNO"),
++]
++
++STANDING_EVENTS = [
++    ("ROUTE_12", "EVENT_FIGHT_ROUTE12_SNORLAX", 0x48E),
++    ("ROUTE_12", "EVENT_BEAT_ROUTE12_SNORLAX", 0x48F),
++    ("ROUTE_16", "EVENT_FIGHT_ROUTE16_SNORLAX", 0x4C8),
++    ("ROUTE_16", "EVENT_BEAT_ROUTE16_SNORLAX", 0x4C9),
++    ("POWER_PLANT", "EVENT_BEAT_ZAPDOS", 0x469),
++    ("VICTORY_ROAD_2F", "EVENT_BEAT_MOLTRES", 0x53E),
++    ("CERULEAN_CAVE_B1F", "EVENT_BEAT_MEWTWO", 0x8C1),
++    ("SEAFOAM_ISLANDS_B4F", "EVENT_BEAT_ARTICUNO", 0x9DA),
++]
++TRAINER_FLAG_EVENTS = ("EVENT_BEAT_ZAPDOS", "EVENT_BEAT_MOLTRES", "EVENT_BEAT_MEWTWO", "EVENT_BEAT_ARTICUNO")
++
++GIFT_EVENTS = [
++    ("SILPH_CO_11F", "EVENT_GOT_MASTER_BALL", 0x78D),
++]
++
+ ROOM_BALLS = [
+     {"name": "lance", "map": "LANCES_ROOM", "key": "INDIGO_PLATEAU_LOBBY", "hs": 0xE4, "native": 1, "x": 20, "y": 2, "item": "RARE_CANDY", "text": 2, "texttable": True},
+     {"name": "cabin", "map": "SS_ANNE_B1F_ROOMS", "key": "SS_ANNE_B1F_ROOMS", "hs": 0xE5, "native": 11, "x": 22, "y": 11, "item": "PP_UP", "text": 9, "texttable": False},
+@@ -108,7 +134,7 @@
+ 
+ def toggle_list():
+     out = [(MAPS[m], hs, "%s %s" % (m, lbl)) for m, hs, sid, lbl, it in BALLS]
+-    out += [(MAPS[m], hs, n) for m, hs, sid, n in PEOPLE]
++    out += [(MAPS[m], hs, n) for m, hs, sid, n in PEOPLE + STANDING]
+     out += [(MAPS[b["key"]], b["hs"], "%s room ball" % b["name"]) for b in ROOM_BALLS]
+     return out
+ 
+@@ -126,8 +152,11 @@
+ def toggle_rows():
+     return merge([(m, hs) for m, hs, n in toggle_list()])
+ 
++def all_events():
++    return EVENTS + GIFT_EVENTS + STANDING_EVENTS
++
+ def event_rows():
+-    return merge([(MAPS[m], e) for m, n, e in EVENTS])
++    return merge([(MAPS[m], e) for m, n, e in all_events()])
+ 
+ def ball_record(b, picture, move1, move2):
+     return [picture, b["y"] + 4, b["x"] + 4, move1, move2, 0x80 | b["text"], ITEMS[b["item"]]]
+@@ -153,7 +182,13 @@
+     L.append("\tdb $ff")
+     L.append("UnNerfRegenEvents:")
+     for m, by, mask in event_rows():
+-        L.append("\tdb $%02x, $%02x, $%02x" % (m, by, mask))
++        if by < 0x100:
++            L.append("\tdb $%02x, $%02x, $%02x" % (m, by, mask))
++    L.append("\tdb $ff")
++    L.append("UnNerfRegenEventsHigh:")
++    for m, by, mask in event_rows():
++        if by >= 0x100:
++            L.append("\tdb $%02x, $%02x, $%02x" % (m, by - 0x100, mask))
+     L.append("\tdb $ff")
+     L.append("UnNerfBallList:")
+     for b in ROOM_BALLS:
+@@ -182,7 +217,7 @@
+     open(path, "w").write("\n".join(table_lines()) + "\n")
+ 
+ def summary():
+-    return {"toggle_rows": len(toggle_rows()), "toggles": len(toggle_list()), "event_rows": len(event_rows()), "events": len(EVENTS)}
++    return {"toggle_rows": len(toggle_rows()), "toggles": len(toggle_list()), "event_rows": len(event_rows()), "events": len(all_events())}
+ 
+ def _parse_consts(path, kw=("const",)):
+     v = 0
+@@ -212,11 +247,11 @@
+         assert MP[n] == v, n
+     for n, v in ITEMS.items():
+         assert IT[n] == v, n
+-    for m, n, e in EVENTS:
++    for m, n, e in all_events():
+         assert EV[n] == e, n
+     assert len(HS) == NUM_HS and max(HS.values()) == NUM_HS - 1
+     assert HS["HS_ROUTE_22_RIVAL_2"] == HS_ROUTE_22_RIVAL_2
+-    for m, hs, sid, n in PEOPLE:
++    for m, hs, sid, n in PEOPLE + STANDING:
+         assert HS[n] == hs, n
+     rows = []
+     for line in open(os.path.join(tree, "data/maps/hide_show_data.asm")):
+@@ -246,8 +281,11 @@
+         o = objs(m)[sid - 1]
+         assert o[0] == "SPRITE_POKE_BALL" and o[6] is not None and o[7] is None, (m, o)
+         assert (tms[o[6]] if o[6] in tms else IT[o[6]]) == it, (m, o)
+-    for m, hs, sid, n in PEOPLE:
++    for m, hs, sid, n in PEOPLE + STANDING:
+         assert rows[hs] == (m, sid), n
++    for m, hs, sid, n in STANDING:
++        o = objs(m)[sid - 1]
++        assert o[0] in ("SPRITE_SNORLAX", "SPRITE_BIRD", "SPRITE_MONSTER"), (m, o)
+     assert rows[HS_ROUTE_22_RIVAL_2] == ("ROUTE_22", 2)
+     for b in ROOM_BALLS:
+         o = objs(b["map"])
+@@ -295,7 +333,7 @@
+         objs, tp = rom_objects(rom, banks, ptrs, MAPS[m])
+         o = objs[sid - 1]
+         assert len(o) == 7 and o[0] == A["ball_picture"] and o[6] == it and o[5] & 0x3F == sid, (m, lbl, o.hex())
+-    for m, hs, sid, n in PEOPLE:
++    for m, hs, sid, n in PEOPLE + STANDING:
+         assert rom[mo + 3 * hs:mo + 3 * hs + 2] == bytes([MAPS[m], sid]), n
+     assert rom[mo + 3 * HS_ROUTE_22_RIVAL_2:mo + 3 * HS_ROUTE_22_RIVAL_2 + 2] == bytes([ROUTE_22, 2])
+     assert rom[mo + 3 * NUM_HS] == 0xFF and rom[mo + 3 * (NUM_HS - 1)] != 0xFF
+@@ -309,9 +347,17 @@
+     objs, tp = rom_objects(rom, banks, ptrs, MAPS["LANCES_ROOM"])
+     assert objs[0][5] == 0x41 and (rom[tp] | rom[tp + 1] << 8) == A["lance_text1"]
+     ef = A["wEventFlags"]
+-    for m, n, e in EVENTS:
++    for m, n, e in all_events():
+         a = ef + (e >> 3)
+         setp = bytes([0x21, a & 255, a >> 8, 0xCB, 0xC6 + 8 * (e & 7)])
+         resp = bytes([0x21, a & 255, a >> 8, 0xCB, 0x86 + 8 * (e & 7)])
++        if n in TRAINER_FLAG_EVENTS:
++            hits = 0
++            for k in range(0, 4):
++                a2 = ef + (e >> 3) - k
++                bit = e - ((e >> 3) - k) * 8
++                hits += len(re.findall(re.escape(bytes([bit])) + b"[\\x00-\\xf0]" + re.escape(bytes([a2 & 255, a2 >> 8])), rom))
++            assert hits >= 1, n
++            continue
+         assert rom.count(setp) + rom.count(resp) >= 1 or n.startswith("EVENT_ROUTE22") or n.startswith("EVENT_2ND"), n
+     return True

@@ -1,0 +1,1286 @@
+{
+ "red": {
+  "rows": [
+   {
+    "map": "ROUTE_2",
+    "toggle": "TOGGLE_ROUTE_2_ITEM_2",
+    "index": 26,
+    "obj": "ROUTE2_HP_UP",
+    "item": "HP_UP",
+    "kind": "HP_UP",
+    "x": 13,
+    "y": 45
+   },
+   {
+    "map": "ROUTE_4",
+    "toggle": "TOGGLE_ROUTE_4_ITEM",
+    "index": 27,
+    "obj": "ROUTE4_TM_WHIRLWIND",
+    "item": "TM_WHIRLWIND",
+    "kind": "TM04",
+    "x": 57,
+    "y": 3
+   },
+   {
+    "map": "ROUTE_9",
+    "toggle": "TOGGLE_ROUTE_9_ITEM",
+    "index": 28,
+    "obj": "ROUTE9_TM_TELEPORT",
+    "item": "TM_TELEPORT",
+    "kind": "TM30",
+    "x": 10,
+    "y": 15
+   },
+   {
+    "map": "ROUTE_12",
+    "toggle": "TOGGLE_ROUTE_12_ITEM_1",
+    "index": 30,
+    "obj": "ROUTE12_TM_PAY_DAY",
+    "item": "TM_PAY_DAY",
+    "kind": "TM16",
+    "x": 14,
+    "y": 35
+   },
+   {
+    "map": "ROUTE_12",
+    "toggle": "TOGGLE_ROUTE_12_ITEM_2",
+    "index": 31,
+    "obj": "ROUTE12_IRON",
+    "item": "IRON",
+    "kind": "IRON",
+    "x": 5,
+    "y": 89
+   },
+   {
+    "map": "ROUTE_15",
+    "toggle": "TOGGLE_ROUTE_15_ITEM",
+    "index": 32,
+    "obj": "ROUTE15_TM_RAGE",
+    "item": "TM_RAGE",
+    "kind": "TM20",
+    "x": 18,
+    "y": 5
+   },
+   {
+    "map": "ROUTE_24",
+    "toggle": "TOGGLE_ROUTE_24_ITEM",
+    "index": 37,
+    "obj": "ROUTE24_TM_THUNDER_WAVE",
+    "item": "TM_THUNDER_WAVE",
+    "kind": "TM45",
+    "x": 10,
+    "y": 5
+   },
+   {
+    "map": "ROUTE_25",
+    "toggle": "TOGGLE_ROUTE_25_ITEM",
+    "index": 38,
+    "obj": "ROUTE25_TM_SEISMIC_TOSS",
+    "item": "TM_SEISMIC_TOSS",
+    "kind": "TM19",
+    "x": 22,
+    "y": 2
+   },
+   {
+    "map": "POKEMON_TOWER_4F",
+    "toggle": "TOGGLE_POKEMON_TOWER_4F_ITEM_3",
+    "index": 60,
+    "obj": "POKEMONTOWER4F_HP_UP",
+    "item": "HP_UP",
+    "kind": "HP_UP",
+    "x": 12,
+    "y": 16
+   },
+   {
+    "map": "POKEMON_TOWER_6F",
+    "toggle": "TOGGLE_POKEMON_TOWER_6F_ITEM_1",
+    "index": 62,
+    "obj": "POKEMONTOWER6F_RARE_CANDY",
+    "item": "RARE_CANDY",
+    "kind": "RARE_CANDY",
+    "x": 6,
+    "y": 8
+   },
+   {
+    "map": "WARDENS_HOUSE",
+    "toggle": "TOGGLE_WARDENS_HOUSE_ITEM",
+    "index": 71,
+    "obj": "WARDENSHOUSE_RARE_CANDY",
+    "item": "RARE_CANDY",
+    "kind": "RARE_CANDY",
+    "x": 8,
+    "y": 3
+   },
+   {
+    "map": "POKEMON_MANSION_1F",
+    "toggle": "TOGGLE_POKEMON_MANSION_1F_ITEM_2",
+    "index": 73,
+    "obj": "POKEMONMANSION1F_CARBOS",
+    "item": "CARBOS",
+    "kind": "CARBOS",
+    "x": 18,
+    "y": 21
+   },
+   {
+    "map": "POWER_PLANT",
+    "toggle": "TOGGLE_POWER_PLANT_ITEM_1",
+    "index": 86,
+    "obj": "POWERPLANT_CARBOS",
+    "item": "CARBOS",
+    "kind": "CARBOS",
+    "x": 7,
+    "y": 25
+   },
+   {
+    "map": "POWER_PLANT",
+    "toggle": "TOGGLE_POWER_PLANT_ITEM_2",
+    "index": 87,
+    "obj": "POWERPLANT_HP_UP",
+    "item": "HP_UP",
+    "kind": "HP_UP",
+    "x": 28,
+    "y": 3
+   },
+   {
+    "map": "POWER_PLANT",
+    "toggle": "TOGGLE_POWER_PLANT_ITEM_3",
+    "index": 88,
+    "obj": "POWERPLANT_RARE_CANDY",
+    "item": "RARE_CANDY",
+    "kind": "RARE_CANDY",
+    "x": 34,
+    "y": 3
+   },
+   {
+    "map": "POWER_PLANT",
+    "toggle": "TOGGLE_POWER_PLANT_ITEM_4",
+    "index": 89,
+    "obj": "POWERPLANT_TM_THUNDER",
+    "item": "TM_THUNDER",
+    "kind": "TM25",
+    "x": 26,
+    "y": 32
+   },
+   {
+    "map": "MT_MOON_1F",
+    "toggle": "TOGGLE_MT_MOON_1F_ITEM_3",
+    "index": 105,
+    "obj": "MTMOON1F_RARE_CANDY",
+    "item": "RARE_CANDY",
+    "kind": "RARE_CANDY",
+    "x": 35,
+    "y": 31
+   },
+   {
+    "map": "MT_MOON_1F",
+    "toggle": "TOGGLE_MT_MOON_1F_ITEM_6",
+    "index": 108,
+    "obj": "MTMOON1F_TM_WATER_GUN",
+    "item": "TM_WATER_GUN",
+    "kind": "TM12",
+    "x": 5,
+    "y": 32
+   },
+   {
+    "map": "MT_MOON_B2F",
+    "toggle": "TOGGLE_MT_MOON_B2F_ITEM_1",
+    "index": 111,
+    "obj": "MTMOONB2F_HP_UP",
+    "item": "HP_UP",
+    "kind": "HP_UP",
+    "x": 25,
+    "y": 21
+   },
+   {
+    "map": "SS_ANNE_1F_ROOMS",
+    "toggle": "TOGGLE_SS_ANNE_1F_ROOMS_ITEM",
+    "index": 114,
+    "obj": "SSANNE1FROOMS_TM_BODY_SLAM",
+    "item": "TM_BODY_SLAM",
+    "kind": "TM08",
+    "x": 12,
+    "y": 15
+   },
+   {
+    "map": "SS_ANNE_2F_ROOMS",
+    "toggle": "TOGGLE_SS_ANNE_2F_ROOMS_ITEM_2",
+    "index": 116,
+    "obj": "SSANNE2FROOMS_RARE_CANDY",
+    "item": "RARE_CANDY",
+    "kind": "RARE_CANDY",
+    "x": 0,
+    "y": 12
+   },
+   {
+    "map": "SS_ANNE_B1F_ROOMS",
+    "toggle": "TOGGLE_SS_ANNE_B1F_ROOMS_ITEM_2",
+    "index": 118,
+    "obj": "SSANNEB1FROOMS_TM_REST",
+    "item": "TM_REST",
+    "kind": "TM44",
+    "x": 10,
+    "y": 2
+   },
+   {
+    "map": "VICTORY_ROAD_3F",
+    "toggle": "TOGGLE_VICTORY_ROAD_3F_ITEM_2",
+    "index": 121,
+    "obj": "VICTORYROAD3F_TM_EXPLOSION",
+    "item": "TM_EXPLOSION",
+    "kind": "TM47",
+    "x": 7,
+    "y": 7
+   },
+   {
+    "map": "ROCKET_HIDEOUT_B3F",
+    "toggle": "TOGGLE_ROCKET_HIDEOUT_B3F_ITEM_1",
+    "index": 129,
+    "obj": "ROCKETHIDEOUTB3F_TM_DOUBLE_EDGE",
+    "item": "TM_DOUBLE_EDGE",
+    "kind": "TM10",
+    "x": 26,
+    "y": 17
+   },
+   {
+    "map": "ROCKET_HIDEOUT_B3F",
+    "toggle": "TOGGLE_ROCKET_HIDEOUT_B3F_ITEM_2",
+    "index": 130,
+    "obj": "ROCKETHIDEOUTB3F_RARE_CANDY",
+    "item": "RARE_CANDY",
+    "kind": "RARE_CANDY",
+    "x": 20,
+    "y": 14
+   },
+   {
+    "map": "ROCKET_HIDEOUT_B4F",
+    "toggle": "TOGGLE_ROCKET_HIDEOUT_B4F_ITEM_1",
+    "index": 132,
+    "obj": "ROCKETHIDEOUTB4F_HP_UP",
+    "item": "HP_UP",
+    "kind": "HP_UP",
+    "x": 10,
+    "y": 12
+   },
+   {
+    "map": "ROCKET_HIDEOUT_B4F",
+    "toggle": "TOGGLE_ROCKET_HIDEOUT_B4F_ITEM_3",
+    "index": 134,
+    "obj": "ROCKETHIDEOUTB4F_IRON",
+    "item": "IRON",
+    "kind": "IRON",
+    "x": 12,
+    "y": 20
+   },
+   {
+    "map": "SILPH_CO_5F",
+    "toggle": "TOGGLE_SILPH_CO_5F_ITEM_2",
+    "index": 156,
+    "obj": "SILPHCO5F_PROTEIN",
+    "item": "PROTEIN",
+    "kind": "PROTEIN",
+    "x": 4,
+    "y": 6
+   },
+   {
+    "map": "SILPH_CO_6F",
+    "toggle": "TOGGLE_SILPH_CO_6F_ITEM_1",
+    "index": 161,
+    "obj": "SILPHCO6F_HP_UP",
+    "item": "HP_UP",
+    "kind": "HP_UP",
+    "x": 3,
+    "y": 12
+   },
+   {
+    "map": "SILPH_CO_7F",
+    "toggle": "TOGGLE_SILPH_CO_7F_ITEM_1",
+    "index": 168,
+    "obj": "SILPHCO7F_CALCIUM",
+    "item": "CALCIUM",
+    "kind": "CALCIUM",
+    "x": 1,
+    "y": 9
+   },
+   {
+    "map": "SILPH_CO_7F",
+    "toggle": "TOGGLE_SILPH_CO_7F_ITEM_2",
+    "index": 169,
+    "obj": "SILPHCO7F_TM_SWORDS_DANCE",
+    "item": "TM_SWORDS_DANCE",
+    "kind": "TM03",
+    "x": 24,
+    "y": 11
+   },
+   {
+    "map": "SILPH_CO_10F",
+    "toggle": "TOGGLE_SILPH_CO_10F_ITEM_1",
+    "index": 180,
+    "obj": "SILPHCO10F_TM_EARTHQUAKE",
+    "item": "TM_EARTHQUAKE",
+    "kind": "TM26",
+    "x": 2,
+    "y": 12
+   },
+   {
+    "map": "SILPH_CO_10F",
+    "toggle": "TOGGLE_SILPH_CO_10F_ITEM_2",
+    "index": 181,
+    "obj": "SILPHCO10F_RARE_CANDY",
+    "item": "RARE_CANDY",
+    "kind": "RARE_CANDY",
+    "x": 4,
+    "y": 14
+   },
+   {
+    "map": "SILPH_CO_10F",
+    "toggle": "TOGGLE_SILPH_CO_10F_ITEM_3",
+    "index": 182,
+    "obj": "SILPHCO10F_CARBOS",
+    "item": "CARBOS",
+    "kind": "CARBOS",
+    "x": 5,
+    "y": 11
+   },
+   {
+    "map": "POKEMON_MANSION_2F",
+    "toggle": "TOGGLE_POKEMON_MANSION_2F_ITEM",
+    "index": 187,
+    "obj": "POKEMONMANSION2F_CALCIUM",
+    "item": "CALCIUM",
+    "kind": "CALCIUM",
+    "x": 28,
+    "y": 7
+   },
+   {
+    "map": "POKEMON_MANSION_3F",
+    "toggle": "TOGGLE_POKEMON_MANSION_3F_ITEM_2",
+    "index": 189,
+    "obj": "POKEMONMANSION3F_IRON",
+    "item": "IRON",
+    "kind": "IRON",
+    "x": 25,
+    "y": 5
+   },
+   {
+    "map": "POKEMON_MANSION_B1F",
+    "toggle": "TOGGLE_POKEMON_MANSION_B1F_ITEM_1",
+    "index": 190,
+    "obj": "POKEMONMANSIONB1F_RARE_CANDY",
+    "item": "RARE_CANDY",
+    "kind": "RARE_CANDY",
+    "x": 10,
+    "y": 2
+   },
+   {
+    "map": "POKEMON_MANSION_B1F",
+    "toggle": "TOGGLE_POKEMON_MANSION_B1F_ITEM_3",
+    "index": 192,
+    "obj": "POKEMONMANSIONB1F_TM_BLIZZARD",
+    "item": "TM_BLIZZARD",
+    "kind": "TM14",
+    "x": 19,
+    "y": 25
+   },
+   {
+    "map": "POKEMON_MANSION_B1F",
+    "toggle": "TOGGLE_POKEMON_MANSION_B1F_ITEM_4",
+    "index": 193,
+    "obj": "POKEMONMANSIONB1F_TM_SOLARBEAM",
+    "item": "TM_SOLARBEAM",
+    "kind": "TM22",
+    "x": 5,
+    "y": 4
+   },
+   {
+    "map": "SAFARI_ZONE_EAST",
+    "toggle": "TOGGLE_SAFARI_ZONE_EAST_ITEM_3",
+    "index": 197,
+    "obj": "SAFARIZONEEAST_CARBOS",
+    "item": "CARBOS",
+    "kind": "CARBOS",
+    "x": 20,
+    "y": 13
+   },
+   {
+    "map": "SAFARI_ZONE_NORTH",
+    "toggle": "TOGGLE_SAFARI_ZONE_NORTH_ITEM_1",
+    "index": 199,
+    "obj": "SAFARIZONENORTH_PROTEIN",
+    "item": "PROTEIN",
+    "kind": "PROTEIN",
+    "x": 25,
+    "y": 1
+   },
+   {
+    "map": "SAFARI_ZONE_NORTH",
+    "toggle": "TOGGLE_SAFARI_ZONE_NORTH_ITEM_2",
+    "index": 200,
+    "obj": "SAFARIZONENORTH_TM_SKULL_BASH",
+    "item": "TM_SKULL_BASH",
+    "kind": "TM40",
+    "x": 19,
+    "y": 7
+   },
+   {
+    "map": "VICTORY_ROAD_1F",
+    "toggle": "TOGGLE_VICTORY_ROAD_1F_ITEM_1",
+    "index": 212,
+    "obj": "VICTORYROAD1F_TM_SKY_ATTACK",
+    "item": "TM_SKY_ATTACK",
+    "kind": "TM43",
+    "x": 11,
+    "y": 0
+   },
+   {
+    "map": "VICTORY_ROAD_1F",
+    "toggle": "TOGGLE_VICTORY_ROAD_1F_ITEM_2",
+    "index": 213,
+    "obj": "VICTORYROAD1F_RARE_CANDY",
+    "item": "RARE_CANDY",
+    "kind": "RARE_CANDY",
+    "x": 9,
+    "y": 2
+   }
+  ],
+  "num": 228,
+  "events": [
+   [
+    "PEWTER_GYM",
+    [
+     "EVENT_GOT_TM34"
+    ]
+   ],
+   [
+    "CERULEAN_GYM",
+    [
+     "EVENT_GOT_TM11"
+    ]
+   ],
+   [
+    "VERMILION_GYM",
+    [
+     "EVENT_GOT_TM24"
+    ]
+   ],
+   [
+    "CELADON_GYM",
+    [
+     "EVENT_GOT_TM21"
+    ]
+   ],
+   [
+    "FUCHSIA_GYM",
+    [
+     "EVENT_GOT_TM06"
+    ]
+   ],
+   [
+    "SAFFRON_GYM",
+    [
+     "EVENT_GOT_TM46"
+    ]
+   ],
+   [
+    "CINNABAR_GYM",
+    [
+     "EVENT_GOT_TM38"
+    ]
+   ],
+   [
+    "VIRIDIAN_GYM",
+    [
+     "EVENT_GOT_TM27"
+    ]
+   ],
+   [
+    "VIRIDIAN_CITY",
+    [
+     "EVENT_GOT_TM42"
+    ]
+   ],
+   [
+    "CELADON_CITY",
+    [
+     "EVENT_GOT_TM41"
+    ]
+   ],
+   [
+    "CELADON_MART_3F",
+    [
+     "EVENT_GOT_TM18"
+    ]
+   ],
+   [
+    "CELADON_MART_ROOF",
+    [
+     "EVENT_GOT_TM13",
+     "EVENT_GOT_TM48",
+     "EVENT_GOT_TM49"
+    ]
+   ],
+   [
+    "COPYCATS_HOUSE_2F",
+    [
+     "EVENT_GOT_TM31"
+    ]
+   ],
+   [
+    "MR_PSYCHICS_HOUSE",
+    [
+     "EVENT_GOT_TM29"
+    ]
+   ],
+   [
+    "ROUTE_12_GATE_2F",
+    [
+     "EVENT_GOT_TM39"
+    ]
+   ],
+   [
+    "CINNABAR_LAB_METRONOME_ROOM",
+    [
+     "EVENT_GOT_TM35"
+    ]
+   ],
+   [
+    "SILPH_CO_2F",
+    [
+     "EVENT_GOT_TM36"
+    ]
+   ],
+   [
+    "ROUTE_22",
+    [
+     "EVENT_2ND_ROUTE22_RIVAL_BATTLE",
+     "EVENT_ROUTE22_RIVAL_WANTS_BATTLE"
+    ]
+   ],
+   [
+    "SILPH_CO_11F",
+    [
+     "EVENT_GOT_MASTER_BALL"
+    ]
+   ]
+  ],
+  "givers": [
+   [
+    "VIRIDIAN_GYM",
+    "TOGGLE_VIRIDIAN_GYM_GIOVANNI"
+   ],
+   [
+    "CERULEAN_CITY",
+    "TOGGLE_CERULEAN_ROCKET"
+   ]
+  ],
+  "mons": [
+   [
+    "CERULEAN_CAVE_B1F",
+    "TOGGLE_MEWTWO",
+    27,
+    13,
+    [
+     "EVENT_BEAT_MEWTWO"
+    ]
+   ],
+   [
+    "SEAFOAM_ISLANDS_B4F",
+    "TOGGLE_ARTICUNO",
+    6,
+    1,
+    [
+     "EVENT_BEAT_ARTICUNO"
+    ]
+   ],
+   [
+    "POWER_PLANT",
+    "TOGGLE_ZAPDOS",
+    4,
+    9,
+    [
+     "EVENT_BEAT_ZAPDOS"
+    ]
+   ],
+   [
+    "VICTORY_ROAD_2F",
+    "TOGGLE_MOLTRES",
+    11,
+    5,
+    [
+     "EVENT_BEAT_MOLTRES"
+    ]
+   ],
+   [
+    "ROUTE_12",
+    "TOGGLE_ROUTE_12_SNORLAX",
+    10,
+    62,
+    [
+     "EVENT_FIGHT_ROUTE12_SNORLAX",
+     "EVENT_BEAT_ROUTE12_SNORLAX"
+    ]
+   ],
+   [
+    "ROUTE_16",
+    "TOGGLE_ROUTE_16_SNORLAX",
+    26,
+    10,
+    [
+     "EVENT_FIGHT_ROUTE16_SNORLAX",
+     "EVENT_BEAT_ROUTE16_SNORLAX"
+    ]
+   ]
+  ]
+ },
+ "yellow": {
+  "rows": [
+   {
+    "map": "ROUTE_2",
+    "toggle": "TOGGLE_ROUTE_2_ITEM_2",
+    "index": 27,
+    "obj": "ROUTE2_HP_UP",
+    "item": "HP_UP",
+    "kind": "HP_UP",
+    "x": 13,
+    "y": 45
+   },
+   {
+    "map": "ROUTE_4",
+    "toggle": "TOGGLE_ROUTE_4_ITEM",
+    "index": 28,
+    "obj": "ROUTE4_TM_WHIRLWIND",
+    "item": "TM_WHIRLWIND",
+    "kind": "TM04",
+    "x": 57,
+    "y": 3
+   },
+   {
+    "map": "ROUTE_9",
+    "toggle": "TOGGLE_ROUTE_9_ITEM",
+    "index": 29,
+    "obj": "ROUTE9_TM_TELEPORT",
+    "item": "TM_TELEPORT",
+    "kind": "TM30",
+    "x": 10,
+    "y": 15
+   },
+   {
+    "map": "ROUTE_12",
+    "toggle": "TOGGLE_ROUTE_12_ITEM_1",
+    "index": 31,
+    "obj": "ROUTE12_TM_PAY_DAY",
+    "item": "TM_PAY_DAY",
+    "kind": "TM16",
+    "x": 14,
+    "y": 35
+   },
+   {
+    "map": "ROUTE_12",
+    "toggle": "TOGGLE_ROUTE_12_ITEM_2",
+    "index": 32,
+    "obj": "ROUTE12_IRON",
+    "item": "IRON",
+    "kind": "IRON",
+    "x": 5,
+    "y": 89
+   },
+   {
+    "map": "ROUTE_15",
+    "toggle": "TOGGLE_ROUTE_15_ITEM",
+    "index": 33,
+    "obj": "ROUTE15_TM_RAGE",
+    "item": "TM_RAGE",
+    "kind": "TM20",
+    "x": 18,
+    "y": 5
+   },
+   {
+    "map": "ROUTE_24",
+    "toggle": "TOGGLE_ROUTE_24_ITEM",
+    "index": 38,
+    "obj": "ROUTE24_TM_THUNDER_WAVE",
+    "item": "TM_THUNDER_WAVE",
+    "kind": "TM45",
+    "x": 10,
+    "y": 5
+   },
+   {
+    "map": "ROUTE_25",
+    "toggle": "TOGGLE_ROUTE_25_ITEM",
+    "index": 39,
+    "obj": "ROUTE25_TM_SEISMIC_TOSS",
+    "item": "TM_SEISMIC_TOSS",
+    "kind": "TM19",
+    "x": 22,
+    "y": 2
+   },
+   {
+    "map": "CERULEAN_CAVE_1F",
+    "toggle": "TOGGLE_CERULEAN_CAVE_1F_ITEM_1",
+    "index": 53,
+    "obj": "CERULEANCAVE1F_RARE_CANDY",
+    "item": "RARE_CANDY",
+    "kind": "RARE_CANDY",
+    "x": 29,
+    "y": 16
+   },
+   {
+    "map": "POKEMON_TOWER_4F",
+    "toggle": "TOGGLE_POKEMON_TOWER_4F_ITEM_3",
+    "index": 61,
+    "obj": "POKEMONTOWER4F_HP_UP",
+    "item": "HP_UP",
+    "kind": "HP_UP",
+    "x": 12,
+    "y": 16
+   },
+   {
+    "map": "POKEMON_TOWER_6F",
+    "toggle": "TOGGLE_POKEMON_TOWER_6F_ITEM_1",
+    "index": 63,
+    "obj": "POKEMONTOWER6F_RARE_CANDY",
+    "item": "RARE_CANDY",
+    "kind": "RARE_CANDY",
+    "x": 6,
+    "y": 8
+   },
+   {
+    "map": "WARDENS_HOUSE",
+    "toggle": "TOGGLE_WARDENS_HOUSE_ITEM",
+    "index": 71,
+    "obj": "WARDENSHOUSE_RARE_CANDY",
+    "item": "RARE_CANDY",
+    "kind": "RARE_CANDY",
+    "x": 8,
+    "y": 3
+   },
+   {
+    "map": "POKEMON_MANSION_1F",
+    "toggle": "TOGGLE_POKEMON_MANSION_1F_ITEM_2",
+    "index": 73,
+    "obj": "POKEMONMANSION1F_CARBOS",
+    "item": "CARBOS",
+    "kind": "CARBOS",
+    "x": 18,
+    "y": 21
+   },
+   {
+    "map": "POWER_PLANT",
+    "toggle": "TOGGLE_POWER_PLANT_ITEM_1",
+    "index": 86,
+    "obj": "POWERPLANT_CARBOS",
+    "item": "CARBOS",
+    "kind": "CARBOS",
+    "x": 7,
+    "y": 25
+   },
+   {
+    "map": "POWER_PLANT",
+    "toggle": "TOGGLE_POWER_PLANT_ITEM_2",
+    "index": 87,
+    "obj": "POWERPLANT_HP_UP",
+    "item": "HP_UP",
+    "kind": "HP_UP",
+    "x": 28,
+    "y": 3
+   },
+   {
+    "map": "POWER_PLANT",
+    "toggle": "TOGGLE_POWER_PLANT_ITEM_3",
+    "index": 88,
+    "obj": "POWERPLANT_RARE_CANDY",
+    "item": "RARE_CANDY",
+    "kind": "RARE_CANDY",
+    "x": 34,
+    "y": 3
+   },
+   {
+    "map": "POWER_PLANT",
+    "toggle": "TOGGLE_POWER_PLANT_ITEM_4",
+    "index": 89,
+    "obj": "POWERPLANT_TM_THUNDER",
+    "item": "TM_THUNDER",
+    "kind": "TM25",
+    "x": 26,
+    "y": 32
+   },
+   {
+    "map": "MT_MOON_1F",
+    "toggle": "TOGGLE_MT_MOON_1F_ITEM_3",
+    "index": 105,
+    "obj": "MTMOON1F_RARE_CANDY",
+    "item": "RARE_CANDY",
+    "kind": "RARE_CANDY",
+    "x": 35,
+    "y": 31
+   },
+   {
+    "map": "MT_MOON_1F",
+    "toggle": "TOGGLE_MT_MOON_1F_ITEM_6",
+    "index": 108,
+    "obj": "MTMOON1F_TM_WATER_GUN",
+    "item": "TM_WATER_GUN",
+    "kind": "TM12",
+    "x": 5,
+    "y": 32
+   },
+   {
+    "map": "MT_MOON_B2F",
+    "toggle": "TOGGLE_MT_MOON_B2F_ITEM_1",
+    "index": 113,
+    "obj": "MTMOONB2F_HP_UP",
+    "item": "HP_UP",
+    "kind": "HP_UP",
+    "x": 25,
+    "y": 21
+   },
+   {
+    "map": "SS_ANNE_1F_ROOMS",
+    "toggle": "TOGGLE_SS_ANNE_1F_ROOMS_ITEM",
+    "index": 116,
+    "obj": "SSANNE1FROOMS_TM_BODY_SLAM",
+    "item": "TM_BODY_SLAM",
+    "kind": "TM08",
+    "x": 12,
+    "y": 15
+   },
+   {
+    "map": "SS_ANNE_2F_ROOMS",
+    "toggle": "TOGGLE_SS_ANNE_2F_ROOMS_ITEM_2",
+    "index": 118,
+    "obj": "SSANNE2FROOMS_RARE_CANDY",
+    "item": "RARE_CANDY",
+    "kind": "RARE_CANDY",
+    "x": 0,
+    "y": 12
+   },
+   {
+    "map": "SS_ANNE_B1F_ROOMS",
+    "toggle": "TOGGLE_SS_ANNE_B1F_ROOMS_ITEM_2",
+    "index": 120,
+    "obj": "SSANNEB1FROOMS_TM_REST",
+    "item": "TM_REST",
+    "kind": "TM44",
+    "x": 10,
+    "y": 2
+   },
+   {
+    "map": "VICTORY_ROAD_3F",
+    "toggle": "TOGGLE_VICTORY_ROAD_3F_ITEM_2",
+    "index": 123,
+    "obj": "VICTORYROAD3F_TM_EXPLOSION",
+    "item": "TM_EXPLOSION",
+    "kind": "TM47",
+    "x": 7,
+    "y": 7
+   },
+   {
+    "map": "ROCKET_HIDEOUT_B3F",
+    "toggle": "TOGGLE_ROCKET_HIDEOUT_B3F_ITEM_1",
+    "index": 131,
+    "obj": "ROCKETHIDEOUTB3F_TM_DOUBLE_EDGE",
+    "item": "TM_DOUBLE_EDGE",
+    "kind": "TM10",
+    "x": 26,
+    "y": 17
+   },
+   {
+    "map": "ROCKET_HIDEOUT_B3F",
+    "toggle": "TOGGLE_ROCKET_HIDEOUT_B3F_ITEM_2",
+    "index": 132,
+    "obj": "ROCKETHIDEOUTB3F_RARE_CANDY",
+    "item": "RARE_CANDY",
+    "kind": "RARE_CANDY",
+    "x": 20,
+    "y": 14
+   },
+   {
+    "map": "ROCKET_HIDEOUT_B4F",
+    "toggle": "TOGGLE_ROCKET_HIDEOUT_B4F_ITEM_1",
+    "index": 136,
+    "obj": "ROCKETHIDEOUTB4F_HP_UP",
+    "item": "HP_UP",
+    "kind": "HP_UP",
+    "x": 10,
+    "y": 12
+   },
+   {
+    "map": "ROCKET_HIDEOUT_B4F",
+    "toggle": "TOGGLE_ROCKET_HIDEOUT_B4F_ITEM_3",
+    "index": 138,
+    "obj": "ROCKETHIDEOUTB4F_IRON",
+    "item": "IRON",
+    "kind": "IRON",
+    "x": 12,
+    "y": 20
+   },
+   {
+    "map": "SILPH_CO_5F",
+    "toggle": "TOGGLE_SILPH_CO_5F_ITEM_2",
+    "index": 160,
+    "obj": "SILPHCO5F_PROTEIN",
+    "item": "PROTEIN",
+    "kind": "PROTEIN",
+    "x": 4,
+    "y": 6
+   },
+   {
+    "map": "SILPH_CO_6F",
+    "toggle": "TOGGLE_SILPH_CO_6F_ITEM_1",
+    "index": 165,
+    "obj": "SILPHCO6F_HP_UP",
+    "item": "HP_UP",
+    "kind": "HP_UP",
+    "x": 3,
+    "y": 12
+   },
+   {
+    "map": "SILPH_CO_7F",
+    "toggle": "TOGGLE_SILPH_CO_7F_ITEM_1",
+    "index": 172,
+    "obj": "SILPHCO7F_CALCIUM",
+    "item": "CALCIUM",
+    "kind": "CALCIUM",
+    "x": 1,
+    "y": 9
+   },
+   {
+    "map": "SILPH_CO_7F",
+    "toggle": "TOGGLE_SILPH_CO_7F_ITEM_2",
+    "index": 173,
+    "obj": "SILPHCO7F_TM_SWORDS_DANCE",
+    "item": "TM_SWORDS_DANCE",
+    "kind": "TM03",
+    "x": 24,
+    "y": 11
+   },
+   {
+    "map": "SILPH_CO_10F",
+    "toggle": "TOGGLE_SILPH_CO_10F_ITEM_1",
+    "index": 184,
+    "obj": "SILPHCO10F_TM_EARTHQUAKE",
+    "item": "TM_EARTHQUAKE",
+    "kind": "TM26",
+    "x": 2,
+    "y": 12
+   },
+   {
+    "map": "SILPH_CO_10F",
+    "toggle": "TOGGLE_SILPH_CO_10F_ITEM_2",
+    "index": 185,
+    "obj": "SILPHCO10F_RARE_CANDY",
+    "item": "RARE_CANDY",
+    "kind": "RARE_CANDY",
+    "x": 4,
+    "y": 14
+   },
+   {
+    "map": "SILPH_CO_10F",
+    "toggle": "TOGGLE_SILPH_CO_10F_ITEM_3",
+    "index": 186,
+    "obj": "SILPHCO10F_CARBOS",
+    "item": "CARBOS",
+    "kind": "CARBOS",
+    "x": 5,
+    "y": 11
+   },
+   {
+    "map": "POKEMON_MANSION_2F",
+    "toggle": "TOGGLE_POKEMON_MANSION_2F_ITEM",
+    "index": 192,
+    "obj": "POKEMONMANSION2F_CALCIUM",
+    "item": "CALCIUM",
+    "kind": "CALCIUM",
+    "x": 28,
+    "y": 7
+   },
+   {
+    "map": "POKEMON_MANSION_3F",
+    "toggle": "TOGGLE_POKEMON_MANSION_3F_ITEM_2",
+    "index": 194,
+    "obj": "POKEMONMANSION3F_IRON",
+    "item": "IRON",
+    "kind": "IRON",
+    "x": 25,
+    "y": 5
+   },
+   {
+    "map": "POKEMON_MANSION_B1F",
+    "toggle": "TOGGLE_POKEMON_MANSION_B1F_ITEM_1",
+    "index": 195,
+    "obj": "POKEMONMANSIONB1F_RARE_CANDY",
+    "item": "RARE_CANDY",
+    "kind": "RARE_CANDY",
+    "x": 10,
+    "y": 2
+   },
+   {
+    "map": "POKEMON_MANSION_B1F",
+    "toggle": "TOGGLE_POKEMON_MANSION_B1F_ITEM_3",
+    "index": 197,
+    "obj": "POKEMONMANSIONB1F_TM_BLIZZARD",
+    "item": "TM_BLIZZARD",
+    "kind": "TM14",
+    "x": 19,
+    "y": 25
+   },
+   {
+    "map": "POKEMON_MANSION_B1F",
+    "toggle": "TOGGLE_POKEMON_MANSION_B1F_ITEM_4",
+    "index": 198,
+    "obj": "POKEMONMANSIONB1F_TM_SOLARBEAM",
+    "item": "TM_SOLARBEAM",
+    "kind": "TM22",
+    "x": 5,
+    "y": 4
+   },
+   {
+    "map": "SAFARI_ZONE_EAST",
+    "toggle": "TOGGLE_SAFARI_ZONE_EAST_ITEM_3",
+    "index": 202,
+    "obj": "SAFARIZONEEAST_CARBOS",
+    "item": "CARBOS",
+    "kind": "CARBOS",
+    "x": 20,
+    "y": 13
+   },
+   {
+    "map": "SAFARI_ZONE_NORTH",
+    "toggle": "TOGGLE_SAFARI_ZONE_NORTH_ITEM_1",
+    "index": 204,
+    "obj": "SAFARIZONENORTH_PROTEIN",
+    "item": "PROTEIN",
+    "kind": "PROTEIN",
+    "x": 25,
+    "y": 1
+   },
+   {
+    "map": "SAFARI_ZONE_NORTH",
+    "toggle": "TOGGLE_SAFARI_ZONE_NORTH_ITEM_2",
+    "index": 205,
+    "obj": "SAFARIZONENORTH_TM_SKULL_BASH",
+    "item": "TM_SKULL_BASH",
+    "kind": "TM40",
+    "x": 19,
+    "y": 7
+   },
+   {
+    "map": "CERULEAN_CAVE_2F",
+    "toggle": "TOGGLE_CERULEAN_CAVE_2F_ITEM_1",
+    "index": 211,
+    "obj": "CERULEANCAVE2F_RARE_CANDY",
+    "item": "RARE_CANDY",
+    "kind": "RARE_CANDY",
+    "x": 0,
+    "y": 11
+   },
+   {
+    "map": "VICTORY_ROAD_1F",
+    "toggle": "TOGGLE_VICTORY_ROAD_1F_ITEM_1",
+    "index": 220,
+    "obj": "VICTORYROAD1F_TM_SKY_ATTACK",
+    "item": "TM_SKY_ATTACK",
+    "kind": "TM43",
+    "x": 11,
+    "y": 0
+   },
+   {
+    "map": "VICTORY_ROAD_1F",
+    "toggle": "TOGGLE_VICTORY_ROAD_1F_ITEM_2",
+    "index": 221,
+    "obj": "VICTORYROAD1F_RARE_CANDY",
+    "item": "RARE_CANDY",
+    "kind": "RARE_CANDY",
+    "x": 9,
+    "y": 2
+   }
+  ],
+  "num": 239,
+  "events": [
+   [
+    "PEWTER_GYM",
+    [
+     "EVENT_GOT_TM34"
+    ]
+   ],
+   [
+    "CERULEAN_GYM",
+    [
+     "EVENT_GOT_TM11"
+    ]
+   ],
+   [
+    "VERMILION_GYM",
+    [
+     "EVENT_GOT_TM24"
+    ]
+   ],
+   [
+    "CELADON_GYM",
+    [
+     "EVENT_GOT_TM21"
+    ]
+   ],
+   [
+    "FUCHSIA_GYM",
+    [
+     "EVENT_GOT_TM06"
+    ]
+   ],
+   [
+    "SAFFRON_GYM",
+    [
+     "EVENT_GOT_TM46"
+    ]
+   ],
+   [
+    "CINNABAR_GYM",
+    [
+     "EVENT_GOT_TM38"
+    ]
+   ],
+   [
+    "VIRIDIAN_GYM",
+    [
+     "EVENT_GOT_TM27"
+    ]
+   ],
+   [
+    "VIRIDIAN_CITY",
+    [
+     "EVENT_GOT_TM42"
+    ]
+   ],
+   [
+    "CELADON_CITY",
+    [
+     "EVENT_GOT_TM41"
+    ]
+   ],
+   [
+    "CELADON_MART_3F",
+    [
+     "EVENT_GOT_TM18"
+    ]
+   ],
+   [
+    "CELADON_MART_ROOF",
+    [
+     "EVENT_GOT_TM13",
+     "EVENT_GOT_TM48",
+     "EVENT_GOT_TM49"
+    ]
+   ],
+   [
+    "COPYCATS_HOUSE_2F",
+    [
+     "EVENT_GOT_TM31"
+    ]
+   ],
+   [
+    "MR_PSYCHICS_HOUSE",
+    [
+     "EVENT_GOT_TM29"
+    ]
+   ],
+   [
+    "ROUTE_12_GATE_2F",
+    [
+     "EVENT_GOT_TM39"
+    ]
+   ],
+   [
+    "CINNABAR_LAB_METRONOME_ROOM",
+    [
+     "EVENT_GOT_TM35"
+    ]
+   ],
+   [
+    "SILPH_CO_2F",
+    [
+     "EVENT_GOT_TM36"
+    ]
+   ],
+   [
+    "ROUTE_22",
+    [
+     "EVENT_2ND_ROUTE22_RIVAL_BATTLE",
+     "EVENT_ROUTE22_RIVAL_WANTS_BATTLE"
+    ]
+   ],
+   [
+    "SILPH_CO_11F",
+    [
+     "EVENT_GOT_MASTER_BALL"
+    ]
+   ]
+  ],
+  "givers": [
+   [
+    "VIRIDIAN_GYM",
+    "TOGGLE_VIRIDIAN_GYM_GIOVANNI"
+   ],
+   [
+    "CERULEAN_CITY",
+    "TOGGLE_CERULEAN_ROCKET"
+   ]
+  ],
+  "mons": [
+   [
+    "CERULEAN_CAVE_B1F",
+    "TOGGLE_MEWTWO",
+    27,
+    13,
+    [
+     "EVENT_BEAT_MEWTWO"
+    ]
+   ],
+   [
+    "SEAFOAM_ISLANDS_B4F",
+    "TOGGLE_ARTICUNO",
+    6,
+    1,
+    [
+     "EVENT_BEAT_ARTICUNO"
+    ]
+   ],
+   [
+    "POWER_PLANT",
+    "TOGGLE_ZAPDOS",
+    4,
+    9,
+    [
+     "EVENT_BEAT_ZAPDOS"
+    ]
+   ],
+   [
+    "VICTORY_ROAD_2F",
+    "TOGGLE_MOLTRES",
+    11,
+    5,
+    [
+     "EVENT_BEAT_MOLTRES"
+    ]
+   ],
+   [
+    "ROUTE_12",
+    "TOGGLE_ROUTE_12_SNORLAX",
+    10,
+    62,
+    [
+     "EVENT_FIGHT_ROUTE12_SNORLAX",
+     "EVENT_BEAT_ROUTE12_SNORLAX"
+    ]
+   ],
+   [
+    "ROUTE_16",
+    "TOGGLE_ROUTE_16_SNORLAX",
+    26,
+    10,
+    [
+     "EVENT_FIGHT_ROUTE16_SNORLAX",
+     "EVENT_BEAT_ROUTE16_SNORLAX"
+    ]
+   ]
+  ]
+ }
+}

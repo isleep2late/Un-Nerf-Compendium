@@ -1,0 +1,365 @@
+diff --git a/engine/unnerf_regen.asm b/engine/unnerf_regen.asm
+--- /dev/null
++++ b/engine/unnerf_regen.asm
+@@ -0,0 +1,145 @@
++DEF BALL_PICTURE EQU SPRITE_POKE_BALL
++DEF BALL_MOVE1 EQU STAY
++DEF BALL_MOVE2 EQU NONE
++
++UnNerfMapEntry::
++	callfar MarkTownVisitedAndLoadMissableObjects
++	ld a, [wNumHoFTeams]
++	and a
++	ret z
++	ld a, [wCurMap]
++	ld c, a
++	ld hl, UnNerfBallList
++.list
++	ld a, [hli]
++	cp $ff
++	jr z, .regen
++	cp c
++	ld a, [hli]
++	ld b, a
++	ld a, [hli]
++	jr nz, .list
++	ld e, a
++	push hl
++	ld hl, wMissableObjectList
++.end
++	ld a, [hli]
++	inc a
++	jr z, .append
++	inc hl
++	jr .end
++.append
++	dec hl
++	ld a, b
++	ld [hli], a
++	ld a, e
++	ld [hli], a
++	ld [hl], $ff
++	pop hl
++	jr .list
++.regen
++	ld a, [wd72e]
++	bit 5, a
++	ret nz
++	ld hl, UnNerfRegenToggles
++	ld de, wMissableObjectFlags
++	call UnNerfRegenApply
++	ld hl, UnNerfRegenEvents
++	ld de, wEventFlags
++	call UnNerfRegenApply
++	ld a, c
++	cp ROUTE_22
++	ret nz
++	ld hl, wMissableObjectFlags + HS_ROUTE_22_RIVAL_2 / 8
++	set HS_ROUTE_22_RIVAL_2 % 8, [hl]
++	ret
++
++UnNerfRegenApply:
++	ld a, [hli]
++	cp $ff
++	ret z
++	cp c
++	jr nz, .skip
++	push de
++	ld a, [hli]
++	add e
++	ld e, a
++	adc d
++	sub e
++	ld d, a
++	ld a, [de]
++	and [hl]
++	ld [de], a
++	pop de
++	inc hl
++	jr UnNerfRegenApply
++.skip
++	inc hl
++	inc hl
++	jr UnNerfRegenApply
++
++UnNerfLoadWildData::
++	call UnNerfBallMapLoad
++	farjp LoadWildData
++
++UnNerfBallMapLoad:
++	ld a, [wNumHoFTeams]
++	and a
++	ret z
++	ld a, [wCurMap]
++	ld c, a
++	ld hl, UnNerfBallTexts
++	call UnNerfApplyWrites
++	ld a, [wd72e]
++	bit 5, a
++	ret nz
++	ld hl, UnNerfBallSprites
++.row
++	ld a, [hli]
++	cp $ff
++	ret z
++	cp c
++	ld a, [hli]
++	ld b, [hl]
++	inc hl
++	jr nz, .skip
++	ld e, a
++	ld a, [wNumSprites]
++	cp e
++	ret nz
++	jr UnNerfWriteList
++.skip
++	ld a, b
++	add a
++	add b
++	ld e, a
++	ld d, 0
++	add hl, de
++	jr .row
++
++UnNerfApplyWrites:
++	ld a, [hli]
++	cp $ff
++	ret z
++	ld b, [hl]
++	inc hl
++	cp c
++	jr z, UnNerfWriteList
++	ld a, b
++	add a
++	add b
++	ld e, a
++	ld d, 0
++	add hl, de
++	jr UnNerfApplyWrites
++
++UnNerfWriteList:
++	ld a, [hli]
++	ld e, a
++	ld a, [hli]
++	ld d, a
++	ld a, [hli]
++	ld [de], a
++	dec b
++	jr nz, UnNerfWriteList
++	ret
+diff --git a/engine/unnerf_regen_tables.asm b/engine/unnerf_regen_tables.asm
+--- /dev/null
++++ b/engine/unnerf_regen_tables.asm
+@@ -0,0 +1,110 @@
++UnNerfRegenToggles:
++	db $d4, $15, $fc
++	db $0f, $03, $f7
++	db $66, $0e, $fb
++	db $c9, $10, $f9
++	db $3b, $0d, $ed
++	db $d8, $18, $fc
++	db $17, $03, $3f
++	db $24, $04, $bf
++	db $1a, $04, $fe
++	db $53, $0b, $fc
++	db $ea, $16, $8f
++	db $14, $03, $ef
++	db $da, $19, $fe
++	db $6c, $1a, $cf
++	db $68, $0e, $bf
++	db $23, $04, $df
++	db $c6, $0f, $fd
++	db $d8, $17, $bf
++	db $93, $07, $bf
++	db $67, $0e, $ef
++	db $9b, $08, $7f
++	db $3d, $0d, $7f
++	db $91, $07, $ef
++	db $53, $0a, $3f
++	db $ca, $10, $af
++	db $0d, $03, $fb
++	db $d3, $14, $fd
++	db $da, $18, $7f
++	db $d2, $13, $ef
++	db $d7, $17, $df
++	db $a5, $09, $fd
++	db $d9, $18, $df
++	db $d6, $17, $f7
++	db $2d, $06, $fb
++	db $03, $00, $bf
++	db $ae, $1c, $ef
++	db $68, $1c, $df
++	db $ff
++UnNerfRegenEvents:
++	db $36, $0e, $bf
++	db $41, $17, $bf
++	db $5c, $2c, $bf
++	db $86, $35, $fe
++	db $9d, $4b, $fe
++	db $b2, $6c, $fe
++	db $a6, $53, $fe
++	db $2d, $0a, $fe
++	db $01, $05, $fd
++	db $06, $30, $fe
++	db $7c, $31, $7f
++	db $7e, $31, $8f
++	db $b0, $68, $fe
++	db $b7, $76, $fe
++	db $c3, $90, $fe
++	db $a9, $5a, $7f
++	db $cf, $df, $7f
++	db $21, $a4, $7d
++	db $ff
++UnNerfBallList:
++	db $71, 2, $e4
++	db $68, 12, $e5
++	db $ff
++UnNerfBallSprites:
++	db $71, 1, 9
++	dw wSpriteStateData1 + $20
++	db BALL_PICTURE
++	dw wSpriteStateData2 + $24
++	db 6
++	dw wSpriteStateData2 + $25
++	db 24
++	dw wSpriteStateData2 + $26
++	db BALL_MOVE1
++	dw wMapSpriteData + 2
++	db BALL_MOVE2
++	dw wMapSpriteData + 3
++	db 2
++	dw wMapSpriteExtraData + 2
++	db $28
++	dw wMapSpriteExtraData + 3
++	db 0
++	dw wNumSprites
++	db 2
++	db $68, 11, 9
++	dw wSpriteStateData1 + $c0
++	db BALL_PICTURE
++	dw wSpriteStateData2 + $c4
++	db 15
++	dw wSpriteStateData2 + $c5
++	db 26
++	dw wSpriteStateData2 + $c6
++	db BALL_MOVE1
++	dw wMapSpriteData + 22
++	db BALL_MOVE2
++	dw wMapSpriteData + 23
++	db 9
++	dw wMapSpriteExtraData + 22
++	db $4f
++	dw wMapSpriteExtraData + 23
++	db 0
++	dw wNumSprites
++	db 12
++	db $ff
++UnNerfBallTexts:
++	db $71, 2
++	dw wMapTextPtr
++	db LOW(UnNerfLanceTextPointers)
++	dw wMapTextPtr + 1
++	db HIGH(UnNerfLanceTextPointers)
++	db $ff
+diff --git a/home.asm b/home.asm
+--- a/home.asm
++++ b/home.asm
+@@ -90,3 +90,8 @@
+ SECTION "Un-Nerf Oak Lab Faint Check", ROM0
+ 
+ INCLUDE "home/unnerf_oak.asm"
++
++
++SECTION "Un-Nerf Regen Home", ROM0
++
++INCLUDE "home/unnerf_regen.asm"
+diff --git a/home/overworld.asm b/home/overworld.asm
+--- a/home/overworld.asm
++++ b/home/overworld.asm
+@@ -2010,7 +2010,7 @@
+ 
+ ; function to load data from the map header
+ LoadMapHeader::
+-	farcall MarkTownVisitedAndLoadMissableObjects
++	farcall UnNerfMapEntry
+ 	ld a, [wCurMapTileset]
+ 	ld [wUnusedD119], a
+ 	ld a, [wCurMap]
+@@ -2258,7 +2258,7 @@
+ 	jp nz, .loadSpriteLoop
+ .finishUp
+ 	predef LoadTilesetHeader
+-	callfar LoadWildData
++	callfar UnNerfLoadWildData
+ 	pop hl ; restore hl from before going to the warp/sign/sprite data (this value was saved for seemingly no purpose)
+ 	ld a, [wCurMapHeight] ; map height in 4x4 tile blocks
+ 	add a ; double it
+diff --git a/home/unnerf_regen.asm b/home/unnerf_regen.asm
+--- /dev/null
++++ b/home/unnerf_regen.asm
+@@ -0,0 +1,15 @@
++UnNerfLanceTextPointers::
++	dw LanceText1
++	dw PickUpItemText
++
++UnNerfRoofBagFull::
++	ld a, [wNumHoFTeams]
++	and a
++	jr z, .text
++	ldh a, [hItemToRemoveID]
++	ld b, a
++	ld c, 1
++	call GiveItem
++.text
++	ld hl, CeladonMartRoofText_48526
++	jp PrintText
+diff --git a/main.asm b/main.asm
+--- a/main.asm
++++ b/main.asm
+@@ -380,3 +380,9 @@
+ SECTION "Un-Nerf Side Grass", ROMX
+ 
+ INCLUDE "engine/unnerf_side_grass.asm"
++
++
++SECTION "Un-Nerf Regen", ROMX[$4000], BANK[$30]
++
++INCLUDE "engine/unnerf_regen.asm"
++INCLUDE "engine/unnerf_regen_tables.asm"
+diff --git a/scripts/CeladonMartRoof.asm b/scripts/CeladonMartRoof.asm
+--- a/scripts/CeladonMartRoof.asm
++++ b/scripts/CeladonMartRoof.asm
+@@ -124,8 +124,10 @@
+ 	SetEvent EVENT_GOT_TM13
+ 	ret
+ .bagFull
+-	ld hl, CeladonMartRoofText_48526
+-	jp PrintText
++	jp UnNerfRoofBagFull
++	nop
++	nop
++	nop
+ .alreadyGaveDrink
+ 	ld hl, CeladonMartRoofText_4852c
+ 	jp PrintText
+@@ -173,7 +175,7 @@
+ 	text_waitbutton
+ 	text_end
+ 
+-CeladonMartRoofText_48526:
++CeladonMartRoofText_48526::
+ 	text_far _CeladonMartRoofText_48526
+ 	text_waitbutton
+ 	text_end
+diff --git a/scripts/LancesRoom.asm b/scripts/LancesRoom.asm
+--- a/scripts/LancesRoom.asm
++++ b/scripts/LancesRoom.asm
+@@ -134,7 +134,7 @@
+ 	trainer EVENT_BEAT_LANCES_ROOM_TRAINER_0, 0, LanceBeforeBattleText, LanceEndBattleText, LanceAfterBattleText
+ 	db -1 ; end
+ 
+-LanceText1:
++LanceText1::
+ 	text_asm
+ 	ld hl, LanceTrainerHeader0
+ 	call TalkToTrainer

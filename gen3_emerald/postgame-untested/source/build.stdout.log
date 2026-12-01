@@ -1,0 +1,31 @@
+variant main mirage_always=1 new_placement=0
+  .pgcave          0x08E40000 size 0x422
+  .hook_cleartemp  0x0809D344 size 0x8
+  .hook_eon        0x0813B514 size 0x10
+  .hook_mirage     0x0813793C size 0x4
+  .hook_mgman      0x08276B03 size 0x5
+  .hook_steven     0x0822DC7B size 0x5
+  rom    Emerald_UnNerf_Postgame_main.gba sha1 cbdccfa6a3e9
+  ips4   4_Emerald_Postgame_main.ips sha1 2300cbad4672
+  union  Emerald_UnNerf_Full_Hackmons_v3_plus_Postgame_main.ips sha1 abc586b2d1a2
+variant mirage-postgame mirage_always=0 new_placement=0
+  .pgcave          0x08E40000 size 0x422
+  .hook_cleartemp  0x0809D344 size 0x8
+  .hook_eon        0x0813B514 size 0x10
+  .hook_mirage     0x0813793C size 0x8
+  .hook_mgman      0x08276B03 size 0x5
+  .hook_steven     0x0822DC7B size 0x5
+  rom    Emerald_UnNerf_Postgame_mirage-postgame.gba sha1 3e7a2ccd3b96
+  ips4   4_Emerald_Postgame_mirage-postgame.ips sha1 ce0bd0b6dd10
+  union  Emerald_UnNerf_Full_Hackmons_v3_plus_Postgame_mirage-postgame.ips sha1 8b60213ccbf5
+variant newplacement mirage_always=1 new_placement=1
+  .pgcave          0x08E40000 size 0x501
+  .hook_cleartemp  0x0809D344 size 0x8
+  .hook_eon        0x0813B514 size 0x10
+  .hook_mirage     0x0813793C size 0x4
+  .hook_mgman      0x08276B03 size 0x5
+  .hook_steven     0x0822DC7B size 0x5
+  rom    Emerald_UnNerf_Postgame_newplacement.gba sha1 405724d108f5
+  ips4   4_Emerald_Postgame_newplacement.ips sha1 25ef2f301d50
+  union  Emerald_UnNerf_Full_Hackmons_v3_plus_Postgame_newplacement.ips sha1 c9c443385202
+BUILD OK

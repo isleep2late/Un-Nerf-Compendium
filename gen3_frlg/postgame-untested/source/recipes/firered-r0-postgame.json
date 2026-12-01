@@ -1,0 +1,926 @@
+{
+ "schema": "is2l-hack-unnerf/1",
+ "id": "firered-usa-r0+unnerf+postgame",
+ "set": "gen3-frlg-inplace",
+ "hack": {
+  "name": "Pokemon FireRed Version (USA)",
+  "version": "rev 0",
+  "platform": "gba",
+  "base": "firered-usa-r0",
+  "profile": "firered-usa-r0",
+  "sha1": "41cb23d8dccc8ebd7c649cd8fbb58eeace6e2fdc",
+  "crc32": "dd88761c",
+  "size": 16777216,
+  "engine": "pokefirered",
+  "gameCode": "BPRE"
+ },
+ "producer": {
+  "stream": "postgame-frlg",
+  "label": "draft-postgame-frlg",
+  "report": "none (draft)",
+  "date": "2026-12-01"
+ },
+ "compendium": {
+  "commit": "staged",
+  "unNerfSet": "derived:d13/gen3_frlg/firered-usa-r0@1",
+  "paths": [
+   "gen3_frlg/"
+  ]
+ },
+ "refsym": null,
+ "build": {
+  "tool": "tools/g3_inplace.py",
+  "command": "g3_inplace.py firered-r0-postgame.json --out <work out dir>",
+  "inputs": [
+   "/path/to/AI/Games/Pokemon/Pokemon ROMs/Clean/Pokemon - FireRed Version (USA).gba"
+  ],
+  "notes": [
+   "Sites are the symbols of the pokefirered build, which equals this dump byte for byte (sha1 41cb23d8dccc8ebd7c649cd8fbb58eeace6e2fdc); every pre is checked before writing and a mismatch aborts the build",
+   "Rev 1 dumps are refused by SHA-1 (the recipe accepts exactly one input)"
+  ]
+ },
+ "features": [
+  {
+   "id": "F1-union-room",
+   "method": "asm",
+   "verdict": "applied",
+   "func": "GetBattleEntryEligibility, HasAtLeastTwoMonsOfLevel30OrLower",
+   "where": [
+    "rom:0x127578",
+    "rom:0x11B112"
+   ],
+   "sites": [
+    {
+     "rom": "0x127578",
+     "pre": "32d9",
+     "post": "32e0",
+     "what": "cmp r0,#30; bls eligible -> b eligible (the default case = Union Room)"
+    },
+    {
+     "rom": "0x11B112",
+     "pre": "08d8",
+     "post": "c046",
+     "what": "HasAtLeastTwoMonsOfLevel30OrLower (0x0811B0F0): cmp r0,#30; bhi skip -> nop, so every non-egg Pokemon counts (the invite and accept checks)"
+    }
+   ],
+   "notes": [
+    "pokefirered src/party_menu.c GetBattleEntryEligibility default case: GetMonData(mon, MON_DATA_LEVEL) > 30 -> FALSE (the Union Room party menu)",
+    "pokefirered src/union_room.c HasAtLeastTwoMonsOfLevel30OrLower (UNION_ROOM_MAX_LEVEL 30): called when the player invites someone to a battle (union_room.c:2923) and when the player accepts an invite (union_room.c:3178); with fewer than two non-egg Pokemon at Lv 30 or below the game refuses before the party menu opens. Both gates are lifted; two non-egg Pokemon are still required",
+    "The Union Room attendant still explains the old Lv 30 rule (data/scripts/cable_club.inc text); the text is left as it is"
+   ]
+  },
+  {
+   "id": "F2-tower-level",
+   "method": "asm",
+   "verdict": "applied",
+   "func": "GetBattleEntryEligibility",
+   "where": [
+    "rom:0x1275AC"
+   ],
+   "sites": [
+    {
+     "rom": "0x1275AC",
+     "pre": "e5d8",
+     "post": "c046",
+     "what": "cmp r0,#50; bhi refuse -> nop (CHOOSE_MONS_FOR_BATTLE_TOWER, level-50 mode)"
+    }
+   ],
+   "notes": [
+    "Unreachable in FR/LG: no script calls special 245 ChooseBattleTowerPlayerParty (M8-1); opened so a hack that revives the Tower inherits it"
+   ]
+  },
+  {
+   "id": "F3-tower-banlist",
+   "method": "asm",
+   "verdict": "applied",
+   "func": "gBattleTowerBannedSpecies",
+   "where": [
+    "rom:0x4020C4"
+   ],
+   "sites": [
+    {
+     "rom": "0x4020C4",
+     "pre": "9700",
+     "post": "ffff",
+     "what": "first entry SPECIES_MEW -> 0xFFFF terminator (empty list)"
+    }
+   ]
+  },
+  {
+   "id": "F4-tower-clauses",
+   "method": "asm",
+   "verdict": "applied",
+   "func": "CheckBattleEntriesAndGetMessage",
+   "where": [
+    "rom:0x12769E",
+    "rom:0x1276C4"
+   ],
+   "sites": [
+    {
+     "rom": "0x12769E",
+     "pre": "2bd0",
+     "post": "c046",
+     "what": "species equal -> PARTY_MSG_MONS_CANT_BE_SAME: beq -> nop"
+    },
+    {
+     "rom": "0x1276C4",
+     "pre": "1ad0",
+     "post": "c046",
+     "what": "held items equal -> PARTY_MSG_NO_SAME_HOLD_ITEMS: beq -> nop"
+    }
+   ]
+  },
+  {
+   "id": "F5-souldew",
+   "method": "asm",
+   "verdict": "applied",
+   "func": "CalculateBaseDamage",
+   "where": [
+    "rom:0x03EF6A",
+    "rom:0x03EFA2"
+   ],
+   "sites": [
+    {
+     "rom": "0x03EF6A",
+     "pre": "11d1",
+     "post": "c046",
+     "what": "attacker: gBattleTypeFlags & BATTLE_TYPE_BATTLE_TOWER -> skip boost: bne -> nop"
+    },
+    {
+     "rom": "0x03EFA2",
+     "pre": "11d1",
+     "post": "c046",
+     "what": "defender: same gate: bne -> nop"
+    }
+   ],
+   "notes": [
+    "No reachable FR/LG battle sets BATTLE_TYPE_BATTLE_TOWER, so the boost already applied everywhere you can battle; removed for parity with the Emerald set"
+   ]
+  },
+  {
+   "id": "F6-any-ability",
+   "method": "asm",
+   "verdict": "applied",
+   "func": "g3_anyability",
+   "where": [
+    "rom:0x3E4874+0x1000 (sUnusedWater, unreferenced)",
+    "rom:0x040D3A",
+    "rom:0x040D94",
+    "rom:0x1366F8",
+    "rom:0x026E10",
+    "rom:0x026EAE",
+    "rom:0x02A80E",
+    "rom:0x013154",
+    "rom:0x023FDE",
+    "rom:0x04131E",
+    "rom:0x02CE7A",
+    "rom:0x02CE7E"
+   ],
+   "cave": {
+    "rom": "0x3E4874",
+    "len": 4096,
+    "sha1": "5783b0bb6671abcbcc32c591becdf9d3052eb134",
+    "symbol": "sUnusedWater",
+    "bytes": "0a06120e022a06d34d2a04d8204b1a70100002bc08470004030c7047837f022b03d34d2b01d8180070471a4b1847184710b5194bfff7fbff184a1278184b5100595a062912d2174b9b5c01242340164c002b00d0154c642359436418a17f022904d34d2902d80a4b1970080010bc02bc084700b5084bfff7daffa17f022904d34d2902d8024b1970080002bc084700006a3d0202e9fb0308390d0408c43b0202ce3b0202d63b0202844202022c400202",
+    "pre": "17c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c017c0"
+   },
+   "sites": [
+    {
+     "kind": "getter-entry",
+     "rom": "0x040D3A",
+     "pre": "0004030c",
+     "what": "GetAbilityBySpecies+2: an abilityNum of 2..77 passes through as the ability",
+     "post": "a3f39bfd"
+    },
+    {
+     "kind": "monnum-call",
+     "rom": "0x040D94",
+     "pre": "fef728ff",
+     "expect": "GetMonData",
+     "what": "GetMonAbility+0x18: GetMonData(mon, MON_DATA_ABILITY_NUM) returns the stored ability",
+     "post": "a3f37cfd"
+    },
+    {
+     "kind": "monnum-call",
+     "rom": "0x1366F8",
+     "pre": "09f776fa",
+     "expect": "GetMonData",
+     "what": "BufferMonSkills+0x3A8: GetMonData(mon, MON_DATA_ABILITY_NUM) returns the stored ability",
+     "post": "aef2caf8"
+    },
+    {
+     "kind": "monnum-call",
+     "rom": "0x026E10",
+     "pre": "18f0eafe",
+     "expect": "GetMonData",
+     "what": "Cmd_various+0x360: GetMonData(mon, MON_DATA_ABILITY_NUM) returns the stored ability",
+     "post": "bdf33efd"
+    },
+    {
+     "kind": "monnum-call",
+     "rom": "0x026EAE",
+     "pre": "18f09bfe",
+     "expect": "GetMonData",
+     "what": "Cmd_various+0x3FE: GetMonData(mon, MON_DATA_ABILITY_NUM) returns the stored ability",
+     "post": "bdf3effc"
+    },
+    {
+     "kind": "monnum-call",
+     "rom": "0x02A80E",
+     "pre": "15f0ebf9",
+     "expect": "GetMonData",
+     "what": "Cmd_healpartystatus+0x15E: GetMonData(mon, MON_DATA_ABILITY_NUM) returns the stored ability",
+     "post": "baf33ff8"
+    },
+    {
+     "kind": "battler-active-call",
+     "rom": "0x013154",
+     "pre": "2df0f0fd",
+     "expect": "GetAbilityBySpecies",
+     "what": "BattleIntroDrawTrainersOrMonsSprites+0xE4: gBattleMons[gActiveBattler].ability from the party mon",
+     "post": "d1f3a6fb"
+    },
+    {
+     "kind": "battler-active-call",
+     "rom": "0x023FDE",
+     "pre": "1cf0abfe",
+     "expect": "GetAbilityBySpecies",
+     "what": "Cmd_switchindataupdate+0x96: gBattleMons[gActiveBattler].ability from the party mon",
+     "post": "c0f361fc"
+    },
+    {
+     "kind": "mon-reg-call",
+     "reg": "r4",
+     "rom": "0x04131E",
+     "pre": "fff70bfd",
+     "expect": "GetAbilityBySpecies",
+     "what": "CopyPlayerPartyMonToBattleData+0x266: gBattleMons[battlerId].ability from the party mon in r4",
+     "post": "a3f3e2fa"
+    },
+    {
+     "kind": "bl",
+     "target": "GetMonAbility",
+     "rom": "0x02CE7A",
+     "pre": "12f0b5fe",
+     "expect": "GetMonData",
+     "what": "Cmd_pickup+0x32: the full ability instead of the PID-bit slot",
+     "post": "13f07fff"
+    },
+    {
+     "kind": "raw",
+     "rom": "0x02CE7E",
+     "pre": "00280ad0",
+     "post": "10e0c046",
+     "what": "Cmd_pickup+0x36: skip the slot select and compare the returned ability with Pickup"
+    }
+   ],
+   "trampoline": {
+    "storage": {
+     "kind": "pk3-u8-0x1E",
+     "min": 2,
+     "max": 77
+    },
+    "lastUsedAbilitySize": 1,
+    "monSize": 100,
+    "partySize": 6,
+    "symbols": {
+     "GetAbilityBySpecies": "0x08040D38",
+     "GetMonAbility": "0x08040D7C",
+     "gLastUsedAbility": "0x02023D6A",
+     "gActiveBattler": "0x02023BC4",
+     "gBattlerPositions": "0x02023BD6",
+     "gBattlerPartyIndexes": "0x02023BCE",
+     "gPlayerParty": "0x02024284",
+     "gEnemyParty": "0x0202402C",
+     "GetMonData": "0x0803FBE8"
+    }
+   },
+   "notes": [
+    "Storage = PK3 byte 0x1E as in the Emerald Un-Nerf (0 = the species ability by the PID bit; 2..77 = that ability; 1 and 78..255 are ignored); byte 0x1F stays free for the Deoxys forme of the Full build",
+    "The summary screen reads the ability in BufferMonSkills 0x081366F8 (DESIGN-8 3.2 named PokeSum_PrintAbilityNameAndDesc, which only prints the buffered text)",
+    "Hooked beyond DESIGN-8 3.2: Cmd_various (the two Poke Flute Soundproof checks) and Cmd_pickup (Pickup reads the full ability); the enemy AI guesses (battle_ai_switch_items.c) keep the species slot"
+   ]
+  },
+  {
+   "id": "F7-trainer-tower",
+   "verdict": "N/A-native",
+   "evidence": "pokefirered src/trainer_tower.c:931-1041: TrainerTowerGetDoublesEligiblity only needs two usable Pokemon for Doubles and GetPartyMaxLevel scales the opponents to your strongest Pokemon; there is no ban list, clause or level cap"
+  },
+  {
+   "id": "F8-link-battles",
+   "verdict": "N/A-native",
+   "evidence": "pokefirered src/party_menu.c GetBattleEntryEligibility: CHOOSE_MONS_FOR_CABLE_CLUB_BATTLE refuses only a Pokemon with 0 HP (Cable Club, Direct Corner, Seven Island battle house)"
+  },
+  {
+   "id": "F9-postgame-hook",
+   "method": "asm",
+   "verdict": "applied",
+   "func": "ClearTempFieldEventData",
+   "where": [
+    "ClearTempFieldEventData+0x38 (0x0806E148): bl FlagClear(0x842) -> bl trampoline",
+    "DisableNationalPokedex_RSE (0x0806E168, static, never called) becomes a 12-byte trampoline",
+    "PostgameHook in the cave: FlagClear(0x842) as before, then, only with FLAG_SYS_GAME_CLEAR, clears the flags of the F10/F11/F12 lists and re-arms the roamer (F12b)"
+   ],
+   "sites": [
+    {
+     "rom": "0x06E148",
+     "pre": "00f0aefa",
+     "post": "00f00ef8",
+     "what": "bl FlagClear -> bl PostgameHook trampoline"
+    },
+    {
+     "rom": "0x06E168",
+     "pre": "00b5064800f072f9",
+     "post": "004b18470100c808",
+     "what": "ldr r3,[pc]; bx r3; .word PostgameHook|1"
+    },
+    {
+     "rom": "0xC80000",
+     "pre": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+     "post": "10b51b4b00f032f81a481b4b00f02ef800281cd0194c00f01df8194c00f01af8184c00f017f81848008801280fd117480068017903290ad1154a80180189002905d0c17c002902d1124b00f00ff810bc01bc004700b520880f49884204d0044b00f004f80234f6e701bc004718470000a9e606082c080000d1e606081002c8086003c808a003c8080002c80808500003d03000009d1d1408ffff0000",
+     "what": "PostgameHook routine (src/postgame_hook.s)"
+    }
+   ],
+   "notes": [
+    "Runs on every map load from a warp or a camera transition, before the map's ON_TRANSITION script, so the regenerated objects and statics are shown by the map's own scripts",
+    "Each list ends with 0xFFFF; a carved list feature leaves 0xFFFF (the free cave) and the routine skips it"
+   ]
+  },
+  {
+   "id": "F10-postgame-items",
+   "method": "data",
+   "verdict": "applied",
+   "func": "PostgameHook list 1",
+   "where": [
+    "79 flags: single-copy TM balls, hidden TMs, vitamins and Rare Candies at their spots, the 8 gym leader TM flags, the other TM givers, Giovanni's hide flag and the Silph Master Ball flag"
+   ],
+   "sites": [
+    {
+     "rom": "0xC80210",
+     "pre": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+     "post": "1904fc01f501b9015a015c016001dd019f01ca01a101cb01cc01a3010804a701a4017c019b019c01700172017301740176017e017f016a047d048001f9035f046b01630467018401860187018801970199017704c9017004fe0171049001910193017304950196017404c8017604e501bb015704a901aa01ac01ae01b001540297023102930259029a024e029802550045025b0296029502940236025002ffff",
+     "what": "item flags cleared after the Champion on each map load"
+    }
+   ]
+  },
+  {
+   "id": "F11-postgame-legendaries",
+   "method": "data",
+   "verdict": "applied",
+   "func": "PostgameHook list 2",
+   "where": [
+    "FOUGHT/FLEW_AWAY flags of Mewtwo, Articuno, Zapdos, Moltres, Lugia, Ho-Oh, Deoxys"
+   ],
+   "sites": [
+    {
+     "rom": "0xC80360",
+     "pre": "ffffffffffffffffffffffffffffffffffffffffffff",
+     "post": "bc02be02bf02bd02f202f502f302f602e402f702ffff",
+     "what": "legendary flags cleared after the Champion on each map load"
+    }
+   ]
+  },
+  {
+   "id": "F12-postgame-statics",
+   "method": "data",
+   "verdict": "applied",
+   "func": "PostgameHook list 3 and roamer switch",
+   "where": [
+    "Snorlax (Route 12, Route 16) hide flags and the two Power Plant Electrode flags",
+    "roamer switch word = 1: on a map load in map group 3 (Kanto routes) after the Champion, an inactive roamer that was started once (species != 0) is started again by InitRoamer"
+   ],
+   "sites": [
+    {
+     "rom": "0xC803A0",
+     "pre": "ffffffffffffffffffffffff",
+     "post": "540053028000d002d102ffff",
+     "what": "static encounter flags cleared after the Champion"
+    },
+    {
+     "rom": "0xC80200",
+     "pre": "ffff",
+     "post": "0100",
+     "what": "roamer re-arm switch"
+    }
+   ]
+  },
+  {
+   "id": "F13-postgame-mystery-gift-man",
+   "method": "script",
+   "verdict": "applied",
+   "func": "CableClub_EventScript_HideOrShowMysteryGiftMan, CableClub_EventScript_MysteryGiftMan",
+   "where": [
+    "The Pokemon Center 2F Mystery Gift deliveryman is shown after the Champion",
+    "After the Champion each talk runs the next native Mystery Event script: Aurora Ticket, Mystic Ticket, Surf Pichu egg (only while FLAG_MYSTERY_GIFT_DONE is clear), a saved Wonder Card script, then the Altering Cave rumor (moves VAR_ALTERING_CAVE_WILD_SET to the next set)",
+    "Before the Champion the man behaves exactly as before"
+   ],
+   "sites": [
+    {
+     "rom": "0x1BB1C6",
+     "pre": "ceb11b08",
+     "post": "0004c808",
+     "what": "goto_if_eq FALSE, EventScript_HideMysteryGiftMan -> PostgameHideOrShow"
+    },
+    {
+     "rom": "0x1BB1D2",
+     "pre": "258701210d",
+     "post": "054004c808",
+     "what": "first command -> goto PostgameMysteryGift"
+    },
+    {
+     "rom": "0xC80400",
+     "pre": "ffffffffffffffffffffffffffffffffff",
+     "post": "2b2c0806010d04c808297000032a700003",
+     "what": "PostgameHideOrShow script"
+    },
+    {
+     "rom": "0xC80440",
+     "pre": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+     "post": "258701210d8002000601e07a1a082588012b2c0806007b04c8082ba7020600b99448082ba8020600899648082bd8030600b58e4808cf0562984808cf05e4b11b08",
+     "what": "PostgameMysteryGift dispatcher script"
+    }
+   ]
+  },
+  {
+   "id": "F14-trainer-tower-unused-floors",
+   "method": "data",
+   "verdict": "applied",
+   "func": "gTrainerTowerFloors",
+   "where": [
+    "Mixed challenge floors 4, 6, 7, 8 use the four native floors no table names (Double_Unused1, Single_Unused, Double_Unused2, Double_Unused3)"
+   ],
+   "sites": [
+    {
+     "rom": "0x482820",
+     "pre": "2cf94708",
+     "post": "0cfd4708",
+     "what": "gTrainerTowerFloors[MIXED][3]: reused floor -> unused native floor"
+    },
+    {
+     "rom": "0x482828",
+     "pre": "ece14708",
+     "post": "6cb34708",
+     "what": "gTrainerTowerFloors[MIXED][5]: reused floor -> unused native floor"
+    },
+    {
+     "rom": "0x48282C",
+     "pre": "4cd64708",
+     "post": "4c144808",
+     "what": "gTrainerTowerFloors[MIXED][6]: reused floor -> unused native floor"
+    },
+    {
+     "rom": "0x482830",
+     "pre": "ccc64708",
+     "post": "0c1c4808",
+     "what": "gTrainerTowerFloors[MIXED][7]: reused floor -> unused native floor"
+    }
+   ]
+  }
+ ],
+ "unNerf": {
+  "set": "derived:d13/gen3_frlg/firered-usa-r0@1",
+  "live": [
+   "F1-union-room",
+   "F2-tower-level",
+   "F3-tower-banlist",
+   "F4-tower-clauses",
+   "F5-souldew"
+  ],
+  "anyAbility": {
+   "kind": "pk3-u8-0x1E",
+   "max": 77,
+   "evidence": "byte 0x1E = 2..77 is the ability; 0 (and 1, and 78..255) = the species ability by the PID bit; routines in sUnusedWater, see F6 and functional/m8-2-cave.json"
+  },
+  "deoxysForm": {
+   "kind": "none"
+  },
+  "frontierShift": 0
+ },
+ "result": {
+  "file": "UnNerf/Pokemon - FireRed Version (USA) [Un-Nerf Postgame].gba",
+  "liveSafeSubset": "F1-F5"
+ },
+ "layout": {
+  "ram": "parent",
+  "saveCompatibleWith": [
+   {
+    "id": "firered-usa-r0",
+    "saves": "same",
+    "states": "none",
+    "evidence": "Construction",
+    "note": "code-only change in ROM; RAM and save layout are the parent's. States stay per image (D24): the full file adds next-boot code (F6)"
+   }
+  ],
+  "liveSafe": {
+   "features": [
+    "F1-union-room",
+    "F2-tower-level",
+    "F3-tower-banlist",
+    "F4-tower-clauses",
+    "F5-souldew"
+   ],
+   "sha1": "a7ec26a7812b8ea6076967705e8237d314dad89e",
+   "saves": "same",
+   "states": "shared",
+   "evidence": "Construction",
+   "note": "the live-safe IPS on the parent is flipped live in one session (S8-27 catalog rows)"
+  }
+ },
+ "platformData": {
+  "gameCode": "BPRE",
+  "revision": 0,
+  "patchedRom": [
+   [
+    "0x08013154",
+    "0x08013158"
+   ],
+   [
+    "0x08023FDE",
+    "0x08023FE2"
+   ],
+   [
+    "0x08026E10",
+    "0x08026E14"
+   ],
+   [
+    "0x08026EAE",
+    "0x08026EB2"
+   ],
+   [
+    "0x0802A80E",
+    "0x0802A812"
+   ],
+   [
+    "0x0802CE7A",
+    "0x0802CE7E"
+   ],
+   [
+    "0x0802CE7E",
+    "0x0802CE82"
+   ],
+   [
+    "0x0803EF6A",
+    "0x0803EF6C"
+   ],
+   [
+    "0x0803EFA2",
+    "0x0803EFA4"
+   ],
+   [
+    "0x08040D3A",
+    "0x08040D3E"
+   ],
+   [
+    "0x08040D94",
+    "0x08040D98"
+   ],
+   [
+    "0x0804131E",
+    "0x08041322"
+   ],
+   [
+    "0x0811B112",
+    "0x0811B114"
+   ],
+   [
+    "0x08127578",
+    "0x0812757A"
+   ],
+   [
+    "0x081275AC",
+    "0x081275AE"
+   ],
+   [
+    "0x0812769E",
+    "0x081276A0"
+   ],
+   [
+    "0x081276C4",
+    "0x081276C6"
+   ],
+   [
+    "0x081366F8",
+    "0x081366FC"
+   ],
+   [
+    "0x083E4874",
+    "0x083E4924"
+   ],
+   [
+    "0x084020C4",
+    "0x084020C6"
+   ]
+  ],
+  "liveSafeRom": [
+   [
+    "0x0803EF6A",
+    "0x0803EF6C"
+   ],
+   [
+    "0x0803EFA2",
+    "0x0803EFA4"
+   ],
+   [
+    "0x0811B112",
+    "0x0811B114"
+   ],
+   [
+    "0x08127578",
+    "0x0812757A"
+   ],
+   [
+    "0x081275AC",
+    "0x081275AE"
+   ],
+   [
+    "0x0812769E",
+    "0x081276A0"
+   ],
+   [
+    "0x081276C4",
+    "0x081276C6"
+   ],
+   [
+    "0x084020C4",
+    "0x084020C6"
+   ]
+  ],
+  "liveSafeSha1": "a7ec26a7812b8ea6076967705e8237d314dad89e"
+ },
+ "verify": [
+  {
+   "gate": "gba-static-preimage",
+   "level": "static",
+   "result": "pass",
+   "summary": "S6-10 build.py --check: every pre-image (and the data cave: SHA-1, evidence, no aligned pointer into it) checked on the clean dump; 20 records, 233 bytes changed; build.py --live F1-union-room,F2-tower-level,F3-tower-banlist,F4-tower-clauses,F5-souldew gives this result, the BPS and the live-safe IPS; full IPS (21 records), live-safe IPS (8 records) and BPS round-trip, also through u05 parse_ips and S6-0 bps.py",
+   "logs": [
+    "logs/fix-S8-10a/build-firered-r0.json",
+    "logs/fix-S8-10a/s610-build-cli.txt",
+    "logs/fix-S8-10a/ips-roundtrip-independent.txt"
+   ],
+   "tie": {
+    "kind": "sha1",
+    "value": "cc8f0fa0a4fb3cb6f6c9c917ecc50d853dc3a57a",
+    "file": "result"
+   }
+  },
+  {
+   "gate": "gba-boot",
+   "level": "boot",
+   "result": "pass",
+   "core": "libmgx 7f6bfd08 (oct02-release-2026-10-04b)",
+   "summary": "no save: GAME FREAK intro, FIRERED title, START -> the new-game Controls tutorial, 2992 frames",
+   "evidence": [
+    "evidence/unnerf/firered-usa-r0+unnerf/boot.png"
+   ],
+   "logs": [
+    "logs/fix-S8-10a/boot.txt"
+   ],
+   "tie": {
+    "kind": "sha1",
+    "value": "cc8f0fa0a4fb3cb6f6c9c917ecc50d853dc3a57a",
+    "file": "result"
+   }
+  },
+  {
+   "gate": "unicorn-union-room",
+   "level": "functional",
+   "result": "pass",
+   "core": "unicorn 2.1.4 on the built ROM",
+   "summary": "Union Room: both gates open. HasAtLeastTwoMonsOfLevel30OrLower (the invite and accept check) counts every non-egg Pokemon: two Lv31 1, six Lv100 1, Lv30 + five Lv100 1 (clean: 0, 0, 0); Lv100 + egg 0, one Lv100 0, two eggs 0 (clean the same); GetBattleEntryEligibility (the party menu): Lv31 and Lv100 eligible (clean: refused), Lv30 eligible, egg refused",
+   "evidence": [
+    "evidence/unnerf/firered-usa-r0+unnerf/functional/unicorn.json",
+    "evidence/unnerf/firered-usa-r0+unnerf/functional/unicorn-clean-control.json"
+   ],
+   "tie": {
+    "kind": "sha1",
+    "value": "cc8f0fa0a4fb3cb6f6c9c917ecc50d853dc3a57a",
+    "file": "result"
+   }
+  },
+  {
+   "gate": "unicorn-entry-rules",
+   "level": "functional",
+   "result": "pass",
+   "core": "unicorn 2.1.4 on the built ROM",
+   "summary": "GetBattleEntryEligibility: Cable Club refuses only 0 HP; Battle Tower Lv51 and Mew eligible in level-50 mode, Mew in level-100 mode (clean: refused)",
+   "evidence": [
+    "evidence/unnerf/firered-usa-r0+unnerf/functional/unicorn.json",
+    "evidence/unnerf/firered-usa-r0+unnerf/functional/unicorn-clean-control.json"
+   ],
+   "tie": {
+    "kind": "sha1",
+    "value": "cc8f0fa0a4fb3cb6f6c9c917ecc50d853dc3a57a",
+    "file": "result"
+   }
+  },
+  {
+   "gate": "unicorn-tower-clauses",
+   "level": "functional",
+   "result": "pass",
+   "core": "unicorn 2.1.4 on the built ROM",
+   "summary": "CheckBattleEntriesAndGetMessage (Tower): two of one species and two holding Leftovers return 0xFF (clean: 0x13 / 0x14); fewer than three chosen still returns 0x11",
+   "evidence": [
+    "evidence/unnerf/firered-usa-r0+unnerf/functional/unicorn.json"
+   ],
+   "tie": {
+    "kind": "sha1",
+    "value": "cc8f0fa0a4fb3cb6f6c9c917ecc50d853dc3a57a",
+    "file": "result"
+   }
+  },
+  {
+   "gate": "unicorn-souldew",
+   "level": "functional",
+   "result": "pass",
+   "core": "unicorn 2.1.4 on the built ROM",
+   "summary": "CalculateBaseDamage, Latias + Soul Dew, Psychic: 81 with BATTLE_TYPE_BATTLE_TOWER = 81 without (clean: 54 vs 81); 1.50x a Latias without Soul Dew; Latios defender the same",
+   "evidence": [
+    "evidence/unnerf/firered-usa-r0+unnerf/functional/unicorn.json"
+   ],
+   "tie": {
+    "kind": "sha1",
+    "value": "cc8f0fa0a4fb3cb6f6c9c917ecc50d853dc3a57a",
+    "file": "result"
+   }
+  },
+  {
+   "gate": "mgba-battle-souldew",
+   "level": "functional",
+   "result": "pass",
+   "core": "libmgx 7f6bfd08 (oct02-release-2026-10-04b), RetroArch Route 1 state",
+   "summary": "real wild battle, the player battler set to Latias (Psychic, Sp. Atk 100, Lv50), RNG seeded at the action menu: with BATTLE_TYPE_BATTLE_TOWER set, Soul Dew deals 78 = the Sp. Atk 150 no-item reference 78 (Sp. Atk 100 no item: 52); without the flag 78. Clean ROM, same inputs: 52 under the flag (= no item), 78 without",
+   "evidence": [
+    "evidence/unnerf/firered-usa-r0+unnerf/functional/souldew-battle.json",
+    "evidence/unnerf/firered-usa-r0+unnerf/functional/souldew-battle-clean-control.json"
+   ],
+   "tie": {
+    "kind": "sha1",
+    "value": "cc8f0fa0a4fb3cb6f6c9c917ecc50d853dc3a57a",
+    "file": "result"
+   }
+  },
+  {
+   "gate": "unicorn-anyability",
+   "level": "functional",
+   "result": "pass",
+   "core": "unicorn 2.1.4 on the built ROM",
+   "summary": "GetMonAbility / GetAbilityBySpecies / both battle helpers: byte 0x1E = 2, 22, 33, 77 returns that ability and sets gLastUsedAbility; 0, 1, 78, 99, 255 and a party index of 7 keep the species ability; Pickup by byte 0x1E finds items in 33/300 runs",
+   "evidence": [
+    "evidence/unnerf/firered-usa-r0+unnerf/functional/unicorn.json"
+   ],
+   "tie": {
+    "kind": "sha1",
+    "value": "cc8f0fa0a4fb3cb6f6c9c917ecc50d853dc3a57a",
+    "file": "result"
+   }
+  },
+  {
+   "gate": "mgba-battle-anyability",
+   "level": "functional",
+   "result": "pass",
+   "core": "libmgx 7f6bfd08 (oct02-release-2026-10-04b), RetroArch Route 1 state",
+   "summary": "g3_frlg_battle.py --expect-first 22 --expect-second 2 (exit 0): Squirtle with byte 0x1E = 22: summary shows INTIMIDATE; wild battle start: gBattleMons[0].ability 22 and \"SQUIRTLE's INTIMIDATE cuts Wild RATTATA's ATTACK!\"; after switching to a copy with byte 0x1E = 2: gBattleMons[0].ability 2 and \"SQUIRTLE's DRIZZLE made it rain!\" (weather 5); clean ROM, --expect-first 67 --expect-second 67 and no such messages (exit 0); byte 0x1E = 78 keeps Torrent (67), 45 gives Sand Stream",
+   "evidence": [
+    "evidence/unnerf/firered-usa-r0+unnerf/functional/battle.json",
+    "evidence/unnerf/firered-usa-r0+unnerf/functional/battle-sheet.png",
+    "evidence/unnerf/firered-usa-r0+unnerf/functional/summary-ability.png",
+    "evidence/unnerf/firered-usa-r0+unnerf/functional/battle-clean-control.json"
+   ],
+   "tie": {
+    "kind": "sha1",
+    "value": "cc8f0fa0a4fb3cb6f6c9c917ecc50d853dc3a57a",
+    "file": "result"
+   }
+  },
+  {
+   "gate": "unicorn-soundproof",
+   "level": "functional",
+   "result": "pass",
+   "core": "unicorn 2.1.4 on the built ROM",
+   "summary": "Heal Bell (Cmd_healpartystatus) and the Poke Flute (Cmd_various) skip the party mons whose byte 0x1E is Soundproof and include a Soundproof species whose byte 0x1E is 22: mask 0x15 (clean: 0x07)",
+   "evidence": [
+    "evidence/unnerf/firered-usa-r0+unnerf/functional/unicorn.json",
+    "evidence/unnerf/firered-usa-r0+unnerf/functional/unicorn-clean-control.json"
+   ],
+   "tie": {
+    "kind": "sha1",
+    "value": "cc8f0fa0a4fb3cb6f6c9c917ecc50d853dc3a57a",
+    "file": "result"
+   }
+  },
+  {
+   "gate": "live-safe-write",
+   "level": "functional",
+   "result": "pass",
+   "core": "libmgx 7f6bfd08",
+   "summary": "the 8 live-safe records (F1-F5, both Union Room sites included) written into a running clean core (Route 1 state, frame 60), read back patched, a wild battle starts (144 frames) and runs, the original bytes restored and read back; clean + live IPS = the live-safe SHA-1 a7ec26a7812b8ea6076967705e8237d314dad89e",
+   "evidence": [
+    "evidence/unnerf/firered-usa-r0+unnerf/functional/live-ips.json",
+    "evidence/unnerf/firered-usa-r0+unnerf/functional/live-ips-after-write.png"
+   ],
+   "tie": {
+    "kind": "sha1",
+    "value": "41cb23d8dccc8ebd7c649cd8fbb58eeace6e2fdc",
+    "file": "parent"
+   }
+  },
+  {
+   "gate": "union-room-ingame",
+   "level": "functional",
+   "result": "not-run",
+   "summary": "an in-game Union Room battle needs a Wireless Adapter; the app's emulated one is on unmerged feat/rfu-app (c1f674c), not at feat/oct02. Both gates are proved by running the game's own functions in Unicorn (unicorn-union-room) and the live-safe write; an all-Lv>30 Union Room battle through feat/rfu-app's WirelessProof harness is left for S8-27 or the rfu-app landing"
+  }
+ ],
+ "evidence": {
+  "static.json": {
+   "from": "/path/to/AI/Games/is2l/bundle-2026-10-12/logs/fix-S8-10a/build-firered-r0.json",
+   "what": "g3_inplace.py build report (through S6-10 build.py): every record, pre/post, IPS/BPS round trips"
+  },
+  "boot.png": {
+   "from": "/path/to/AI/Games/is2l/bundle-2026-10-12/logs/fix-S8-10a/boot-firered-r0.png",
+   "what": "headless boot strip (libmgx), no save"
+  },
+  "functional/unicorn.json": {
+   "from": "/path/to/AI/Games/is2l/bundle-2026-10-12/logs/fix-S8-10a/unicorn-fr-unnerf.json",
+   "what": "g3_frlg_unicorn.py on the built ROM: 56 cases incl. both Union Room gates"
+  },
+  "functional/unicorn-clean-control.json": {
+   "from": "/path/to/AI/Games/is2l/bundle-2026-10-12/logs/fix-S8-10a/unicorn-fr-clean.json",
+   "what": "the same cases on the clean dump, vanilla expectations: 49 cases"
+  },
+  "functional/battle.json": {
+   "from": "/path/to/AI/Games/is2l/bundle-2026-10-12/logs/fix-S8-10a/battle-fr-unnerf/result.json",
+   "what": "g3_frlg_battle.py on the built ROM, with its expectations"
+  },
+  "functional/battle-sheet.png": {
+   "from": "/path/to/AI/Games/is2l/bundle-2026-10-12/logs/fix-S8-10a/battle-fr-unnerf/sheet.png",
+   "what": "summary, battle messages, party menu, after the switch"
+  },
+  "functional/summary-ability.png": {
+   "from": "/path/to/AI/Games/is2l/bundle-2026-10-12/logs/fix-S8-10a/battle-fr-unnerf/01-summary-skills.png",
+   "what": "summary page 2: ABILITY INTIMIDATE on a Squirtle"
+  },
+  "functional/battle-clean-control.json": {
+   "from": "/path/to/AI/Games/is2l/bundle-2026-10-12/logs/fix-S8-10a/battle-fr-clean/result.json",
+   "what": "the same inputs on the clean dump (expects Torrent twice)"
+  },
+  "functional/souldew-battle.json": {
+   "from": "/path/to/AI/Games/is2l/bundle-2026-10-12/logs/fix-S8-10a/souldew-fr-unnerf/result.json",
+   "what": "g3_frlg_souldew.py on the built ROM: Soul Dew under the Battle Tower flag in a real battle"
+  },
+  "functional/souldew-battle-clean-control.json": {
+   "from": "/path/to/AI/Games/is2l/bundle-2026-10-12/logs/fix-S8-10a/souldew-fr-clean/result.json",
+   "what": "the same runs on the clean dump"
+  },
+  "functional/m8-1.txt": {
+   "from": "/path/to/AI/Games/is2l/bundle-2026-10-12/logs/impl-S8-10a/m8-1-battle-tower-special.txt",
+   "what": "M8-1: no script reaches the Battle Tower party menu"
+  },
+  "functional/m8-2-cave.json": {
+   "from": "/path/to/AI/Games/is2l/bundle-2026-10-12/logs/impl-S8-10a/m8-2-cave-references.json",
+   "what": "M8-2: no code or aligned pointer reaches the cave (the cave bytes are unchanged by the fix pass; build.py --check repeats the pointer scan)"
+  },
+  "functional/live-ips.json": {
+   "from": "/path/to/AI/Games/is2l/bundle-2026-10-12/logs/fix-S8-10a/live-fr/result.json",
+   "what": "g3_live_ips.py: the live-safe IPS written into a running core, battle, read back, restored"
+  },
+  "functional/live-ips-after-write.png": {
+   "from": "/path/to/AI/Games/is2l/bundle-2026-10-12/logs/fix-S8-10a/live-fr/after-write.png",
+   "what": "the wild battle after the live write"
+  }
+ },
+ "notes": [
+  "Live-safe subset (F1-F5, 8 two-byte edits) is the IPS the app may apply while the game runs; the any-ability code (F6) is next boot only.",
+  "Saves are shared with the clean game (code-only change; byte 0x1E is ignored by the clean game, which shows the species ability).",
+  "Link battles with a Pokemon that has a custom ability need both players on an Un-Nerf build; a clean game computes the species ability and the battle can desync.",
+  "The Union Room cap matters only with a Wireless Adapter (real hardware, or the app once feat/rfu-app lands). The Union Room attendant still explains the old Lv 30 rule; the text is unchanged.",
+  "Deoxys formes: the [Un-Nerf Full] build (S8-10b, Phase C)."
+ ],
+ "readme": {
+  "features": "Union Room level-30 limit lifted (both checks: inviting or accepting a battle, and the party menu); Battle Tower (unreachable Ruby code) level 50 / ban list / Species and Item Clause opened; Soul Dew gate removed; any ability from PK3 byte 0x1E (2-77, set in PKHaX)",
+  "byteCheck": "pass (233 bytes in 20 records; full IPS, live-safe IPS F1-F5 and BPS round-trip; S6-10 build.py --check)",
+  "boots": "yes (libmgx), FIRERED title, new game",
+  "functional": "Unicorn: Union Room both gates open (a party of six Lv100 may invite, accept and enter), Tower rules open, Soul Dew 1.5x under the Tower flag; real battle: Soul Dew x1.5 under the Tower flag, Intimidate and Drizzle from byte 0x1E at battle start and after a switch, summary shows the ability"
+ },
+ "caves": [
+  {
+   "rom": "0x3E4874",
+   "len": 4096,
+   "sha1": "5783b0bb6671abcbcc32c591becdf9d3052eb134",
+   "symbol": "sUnusedWater",
+   "evidence": "pokefirered src/battle_anim_water.c:57, named nowhere else; no pointer or BL from code reaches it (functional/m8-2-cave.json); unreferenced data, not a 0x00/0xFF run"
+  },
+  {
+   "rom": "0xC80000",
+   "len": 4096,
+   "evidence": "0xFF run 0x71A23C..0xD00000 of the retail dump, after the last linked section; nothing points into it"
+  }
+ ],
+ "postgame": {
+  "parent": "firered-usa-r0+unnerf",
+  "parentResultSha1": "cc8f0fa0a4fb3cb6f6c9c917ecc50d853dc3a57a",
+  "tables": "gen/tables.json",
+  "status": "DRAFT, built only, never played"
+ }
+}

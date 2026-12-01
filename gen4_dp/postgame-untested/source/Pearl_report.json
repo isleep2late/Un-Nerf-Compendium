@@ -1,0 +1,916 @@
+{
+ "game": "APAE",
+ "input_sha1": "d625d95f69e43f278f6141c37694c6a3ce0d5a02",
+ "output": "/path/to/AI/is2l-cloud/unc-gbjp/work/postgame/dp/build/Pearl_UnNerf_Postgame.nds",
+ "output_sha1": "75695bc6858bd32a8ec3037683075a6d363d9b20",
+ "narc_files": 1055,
+ "narc_offset": "0x3a56000",
+ "narc_size": 223196,
+ "changed_script_files": [
+  34,
+  36,
+  43,
+  50,
+  69,
+  72,
+  82,
+  96,
+  120,
+  131,
+  132,
+  136,
+  154,
+  170,
+  212,
+  217,
+  218,
+  228,
+  230,
+  232,
+  256,
+  259,
+  266,
+  267,
+  272,
+  274,
+  276,
+  277,
+  278,
+  283,
+  302,
+  309,
+  310,
+  312,
+  313,
+  314,
+  321,
+  329,
+  333,
+  336,
+  338,
+  344,
+  348,
+  352,
+  354,
+  368,
+  373,
+  381,
+  395,
+  396,
+  403,
+  404,
+  406,
+  412,
+  416,
+  417,
+  421,
+  422,
+  424,
+  429,
+  431,
+  433,
+  434,
+  436,
+  439,
+  443,
+  446,
+  450,
+  451,
+  454,
+  456,
+  460,
+  499,
+  506,
+  513,
+  532,
+  535,
+  545,
+  559,
+  583,
+  594,
+  595,
+  599,
+  617,
+  633,
+  672,
+  677,
+  678,
+  688,
+  690,
+  692,
+  716,
+  719,
+  726,
+  727,
+  732,
+  734,
+  736,
+  737,
+  743,
+  762,
+  769,
+  770,
+  772,
+  773,
+  774,
+  781,
+  789,
+  793,
+  796,
+  798,
+  804,
+  808,
+  812,
+  814,
+  831,
+  840,
+  841,
+  848,
+  849,
+  851,
+  857,
+  861,
+  862,
+  866,
+  867,
+  869,
+  874,
+  876,
+  878,
+  879,
+  881,
+  884,
+  888,
+  891,
+  895,
+  896,
+  899,
+  901,
+  905,
+  931,
+  958,
+  974,
+  976,
+  1001,
+  1028,
+  1047,
+  1049,
+  1051,
+  1052,
+  1053,
+  1054
+ ],
+ "header_changes": {
+  "MAP_VICTORY_ROAD_2F": 1051,
+  "MAP_SNOWPOINT_TEMPLE_B1F": 1052,
+  "MAP_IRON_ISLAND_B2F_ROOM_1": 1053,
+  "MAP_ROUTE_220": 1054
+ },
+ "log": [
+  "file 34 @164: CheckFlag 0x158 branch made never-taken: Canalave sailor: Darkrai caught no longer blocks the Newmoon ferry (Champion still required)",
+  "file 230 @110: CheckFlag 0x11E branch made never-taken: Spear Pillar: Arceus caught no longer blocks the Azure Flute stairs (Champion and National Dex still required)",
+  "file 278 @3B: CheckFlag 0x120 branch made never-taken: Stark Mountain: Heatran caught no longer hides Heatran (Champion still required)",
+  "file 329 @10: CheckFlag 0x149 branch made never-taken: Old Chateau TV: Rotom caught no longer blocks the TV battle (Champion still required)",
+  "MAP_CANALAVE_GYM (id 35): script 36 appended as local 5; clears 0x92",
+  "MAP_CANALAVE_SOUTHEAST_HOUSE (id 41): script 43 appended as local 3; clears 0xC9",
+  "MAP_OREBURGH_GYM (id 47): script 50 appended as local 4; clears 0x75",
+  "MAP_ETERNA (id 65): script 69 appended as local 24; clears 0x3F2",
+  "MAP_ETERNA_GYM (id 68): script 72 appended as local 8; clears 0x74",
+  "MAP_ETERNA_CONDOMINIUMS_2F (id 77): script 82 appended as local 3; clears 0xC2",
+  "MAP_HEARTHOME_GYM_LEADER_ROOM (id 100): script 96 appended as local 6; clears 0x7D",
+  "MAP_PASTORIA_GYM (id 122): script 120 appended as local 8; clears 0x9C",
+  "MAP_VEILSTONE (id 132): script 131 appended as local 31; clears 0x448 0xCC",
+  "MAP_VEILSTONE_GYM (id 133): script 132 appended as local 5; clears 0x9D",
+  "MAP_VEILSTONE_GAME_CORNER (id 136): script 136 appended as local 22; clears 0x130",
+  "MAP_SUNYSHORE_GYM_ROOM_3 (id 156): script 154 appended as local 5; clears 0xB6",
+  "MAP_SNOWPOINT_GYM (id 167): script 170 appended as local 5; clears 0x9E",
+  "MAP_ETERNA_FOREST_EXTERIOR (id 202): script 212 appended as local 5; clears 0x3F6",
+  "MAP_MOUNT_CORONET_SOUTH_1F (id 207): script 217 appended as local 3; clears 0x408",
+  "MAP_MOUNT_CORONET_SOUTH_2F (id 208): script 218 appended as local 2; clears 0x485",
+  "MAP_MOUNT_CORONET_NORTH_1F_ROOM_1 (id 218): script 228 appended as local 2; clears 0x470 0x46E 0x488",
+  "MAP_MOUNT_CORONET_SPEAR_PILLAR (id 220): script 230 appended as local 15; clears  + spear_pillar",
+  "MAP_SOLACEON_RUINS_B4F_ROOM_2 (id 240): script 256 appended as local 2; clears 0x43C",
+  "MAP_VICTORY_ROAD_1F (id 244): script 259 appended as local 10; clears 0x491 0x48F 0x492",
+  "MAP_VICTORY_ROAD_2F: level script file 827 is shared, cloned to 1051",
+  "MAP_VICTORY_ROAD_2F (id 245): script 368 appended as local 2; clears 0x496",
+  "MAP_AMITY_SQUARE (id 253): script 266 appended as local 27; clears 0x40E",
+  "MAP_RAVAGED_PATH (id 254): script 267 appended as local 2; clears 0x3E5 0x3E7",
+  "MAP_OREBURGH_GATE_B1F (id 259): script 272 appended as local 2; clears 0x3DD",
+  "MAP_FULLMOON_ISLAND_INTERIOR (id 261): script 274 appended as local 3; clears 0x26D",
+  "MAP_STARK_MOUNTAIN_INTERIOR_1 (id 263): script 276 appended as local 5; clears 0x4B0",
+  "MAP_STARK_MOUNTAIN_INTERIOR_2 (id 264): script 277 appended as local 7; clears 0x4B2 0x4B9 0x4B6",
+  "MAP_TURNBACK_CAVE_GIRATINA_ROOM (id 270): script 283 appended as local 6; clears 0x26E",
+  "MAP_FLOWER_PARADISE (id 274): script 302 appended as local 4; clears 0x26F",
+  "MAP_SNOWPOINT_TEMPLE_B1F: level script file 827 is shared, cloned to 1052",
+  "MAP_SNOWPOINT_TEMPLE_B1F (id 279): script 368 appended as local 3; clears 0x4CC",
+  "MAP_SNOWPOINT_TEMPLE_B5F (id 283): script 309 appended as local 3; clears 0x261",
+  "MAP_WAYWARD_CAVE_1F (id 284): script 310 appended as local 7; clears 0x3FD",
+  "MAP_RUIN_MANIAC_CAVE_STAGE_1 (id 286): script 312 appended as local 3; clears 0x44E",
+  "MAP_IRON_ISLAND_B2F_ROOM_1: level script file 827 is shared, cloned to 1053",
+  "MAP_IRON_ISLAND_B2F_ROOM_1 (id 292): script 368 appended as local 4; clears 0x465",
+  "MAP_IRON_ISLAND_B2F_ROOM_2 (id 293): script 321 appended as local 10; clears 0x469",
+  "MAP_OLD_CHATEAU_2F_ROOM_2 (id 300): script 329 appended as local 2; clears 0xAB0",
+  "MAP_VEILSTONE_GALACTIC_HEADQUARTERS_1F (id 305): script 333 appended as local 9; clears 0x47F",
+  "MAP_VEILSTONE_GALACTIC_HEADQUARTERS_4F_1 (id 308): script 336 appended as local 5; clears  + cyrus",
+  "MAP_VEILSTONE_GALACTIC_HEADQUARTERS_B2F (id 310): script 338 appended as local 4; clears 0x4CE",
+  "MAP_VERITY_CAVERN (id 313): script 344 appended as local 3; clears 0x1FD",
+  "MAP_VALOR_CAVERN (id 316): script 348 appended as local 5; clears 0x1FE",
+  "MAP_ACUITY_CAVERN (id 319): script 352 appended as local 4; clears 0x1FF",
+  "MAP_NEWMOON_ISLAND_INTERIOR (id 321): script 354 appended as local 4; clears 0x25E",
+  "MAP_VALOR_LAKEFRONT (id 336): script 381 appended as local 11; clears 0x42D",
+  "MAP_ROUTE_204_SOUTH (id 345): script 395 appended as local 4; clears 0x3E4",
+  "MAP_ROUTE_204_NORTH (id 346): script 396 appended as local 4; clears 0x3E8 0xC5",
+  "MAP_ROUTE_207 (id 353): script 403 appended as local 8; clears 0x407",
+  "MAP_ROUTE_208 (id 354): script 404 appended as local 6; clears 0x40A",
+  "MAP_ROUTE_209 (id 356): script 406 appended as local 10; clears 0x433 0x432 0x434",
+  "MAP_ROUTE_210_SOUTH (id 362): script 412 appended as local 8; clears 0xC7",
+  "MAP_ROUTE_211_WEST (id 365): script 416 appended as local 4; clears 0x3F5",
+  "MAP_ROUTE_211_EAST (id 366): script 417 appended as local 5; clears 0xC6",
+  "MAP_ROUTE_212_POKEMON_MANSION_EAST_ROOM (id 370): script 421 appended as local 8; clears 0x413",
+  "MAP_ROUTE_212_SOUTH (id 371): script 422 appended as local 9; clears 0x416 0x417 0x418",
+  "MAP_ROUTE_213 (id 373): script 424 appended as local 9; clears 0x425 0x42A 0x42B",
+  "MAP_ROUTE_213_GRAND_LAKE_WEST_ROOM (id 378): script 429 appended as local 4; clears 0xCA",
+  "MAP_ROUTE_214 (id 380): script 431 appended as local 5; clears 0x44D",
+  "MAP_ROUTE_215 (id 382): script 433 appended as local 9; clears 0x446 0xCD",
+  "MAP_ROUTE_216 (id 383): script 434 appended as local 4; clears 0x4D0",
+  "MAP_ROUTE_217 (id 385): script 436 appended as local 4; clears 0x47C",
+  "MAP_ROUTE_218 (id 388): script 439 appended as local 3; clears 0x45E",
+  "MAP_ROUTE_221 (id 392): script 443 appended as local 5; clears 0x45C",
+  "MAP_ROUTE_222 (id 395): script 446 appended as local 9; clears 0x489 0xCE",
+  "MAP_ROUTE_224 (id 399): script 450 appended as local 5; clears 0x49D",
+  "MAP_ROUTE_225 (id 400): script 451 appended as local 3; clears 0x4A0 0x4A1",
+  "MAP_ROUTE_227 (id 403): script 454 appended as local 4; clears 0x4AB",
+  "MAP_ROUTE_228 (id 406): script 456 appended as local 3; clears 0x4BB",
+  "MAP_ROUTE_229 (id 407): script 460 appended as local 3; clears 0x4C0",
+  "MAP_FLOAROMA_MIDDLE_HOUSE (id 432): script 1001 appended as local 4; clears 0x83",
+  "MAP_SURVIVAL_AREA_SOUTH_HOUSE (id 455): script 1028 appended as local 2; clears 0xCB",
+  "MAP_ROUTE_220: level script file 827 is shared, cloned to 1054",
+  "MAP_ROUTE_220 (id 467): script 368 appended as local 5; clears 0x459",
+  "MAP_ROUTE_226 (id 469): script 1047 appended as local 3; clears 0x4A9",
+  "MAP_ROUTE_230 (id 471): script 1049 appended as local 4; clears 0x4C3",
+  "MAP_HALL_OF_ORIGIN (id 510): script 232 appended as local 5; clears 0x26C",
+  "MAP_RUIN_MANIAC_CAVE_STAGE_2 (id 512): script 313 appended as local 2; clears 0x44E",
+  "MAP_RUIN_MANIAC_CAVE_STAGE_3 (id 513): script 314 appended as local 2; clears 0x44E",
+  "file 373 (Poke Mart scripts 10200/10201): deliveryman gives Member Card, Oak's Letter, Azure Flute, then the Manaphy Egg, after the Champion"
+ ],
+ "table": [
+  [
+   "MAP_ETERNA",
+   65,
+   "0x3F2",
+   "TM46",
+   "ball"
+  ],
+  [
+   "MAP_VEILSTONE",
+   132,
+   "0x448",
+   "item 51",
+   "ball"
+  ],
+  [
+   "MAP_ETERNA_FOREST_EXTERIOR",
+   202,
+   "0x3F6",
+   "TM82",
+   "ball"
+  ],
+  [
+   "MAP_MOUNT_CORONET_SOUTH_1F",
+   207,
+   "0x408",
+   "item 46",
+   "ball"
+  ],
+  [
+   "MAP_MOUNT_CORONET_SOUTH_2F",
+   208,
+   "0x485",
+   "TM80",
+   "ball"
+  ],
+  [
+   "MAP_MOUNT_CORONET_NORTH_1F_ROOM_1",
+   218,
+   "0x470",
+   "item 50",
+   "ball"
+  ],
+  [
+   "MAP_MOUNT_CORONET_NORTH_1F_ROOM_1",
+   218,
+   "0x46E",
+   "TM69",
+   "ball"
+  ],
+  [
+   "MAP_MOUNT_CORONET_NORTH_1F_ROOM_1",
+   218,
+   "0x488",
+   "TM02",
+   "ball"
+  ],
+  [
+   "MAP_SOLACEON_RUINS_B4F_ROOM_2",
+   240,
+   "0x43C",
+   "item 50",
+   "ball"
+  ],
+  [
+   "MAP_VICTORY_ROAD_1F",
+   244,
+   "0x491",
+   "item 50",
+   "ball"
+  ],
+  [
+   "MAP_VICTORY_ROAD_1F",
+   244,
+   "0x48F",
+   "TM41",
+   "ball"
+  ],
+  [
+   "MAP_VICTORY_ROAD_1F",
+   244,
+   "0x492",
+   "item 52",
+   "ball"
+  ],
+  [
+   "MAP_VICTORY_ROAD_2F",
+   245,
+   "0x496",
+   "TM79",
+   "ball"
+  ],
+  [
+   "MAP_AMITY_SQUARE",
+   253,
+   "0x40E",
+   "TM43",
+   "ball"
+  ],
+  [
+   "MAP_RAVAGED_PATH",
+   254,
+   "0x3E5",
+   "TM39",
+   "ball"
+  ],
+  [
+   "MAP_RAVAGED_PATH",
+   254,
+   "0x3E7",
+   "TM03",
+   "ball"
+  ],
+  [
+   "MAP_OREBURGH_GATE_B1F",
+   259,
+   "0x3DD",
+   "TM01",
+   "ball"
+  ],
+  [
+   "MAP_STARK_MOUNTAIN_INTERIOR_1",
+   263,
+   "0x4B0",
+   "item 51",
+   "ball"
+  ],
+  [
+   "MAP_STARK_MOUNTAIN_INTERIOR_2",
+   264,
+   "0x4B2",
+   "TM50",
+   "ball"
+  ],
+  [
+   "MAP_STARK_MOUNTAIN_INTERIOR_2",
+   264,
+   "0x4B9",
+   "item 49",
+   "ball"
+  ],
+  [
+   "MAP_STARK_MOUNTAIN_INTERIOR_2",
+   264,
+   "0x4B6",
+   "item 50",
+   "ball"
+  ],
+  [
+   "MAP_SNOWPOINT_TEMPLE_B1F",
+   279,
+   "0x4CC",
+   "item 49",
+   "ball"
+  ],
+  [
+   "MAP_WAYWARD_CAVE_1F",
+   284,
+   "0x3FD",
+   "item 50",
+   "ball"
+  ],
+  [
+   "MAP_RUIN_MANIAC_CAVE_STAGE_1",
+   286,
+   "0x44E",
+   "TM28",
+   "ball"
+  ],
+  [
+   "MAP_IRON_ISLAND_B2F_ROOM_1",
+   292,
+   "0x465",
+   "TM23",
+   "ball"
+  ],
+  [
+   "MAP_IRON_ISLAND_B2F_ROOM_2",
+   293,
+   "0x469",
+   "item 45",
+   "ball"
+  ],
+  [
+   "MAP_VEILSTONE_GALACTIC_HEADQUARTERS_1F",
+   305,
+   "0x47F",
+   "TM49",
+   "ball"
+  ],
+  [
+   "MAP_VEILSTONE_GALACTIC_HEADQUARTERS_B2F",
+   310,
+   "0x4CE",
+   "item 52",
+   "ball"
+  ],
+  [
+   "MAP_VALOR_LAKEFRONT",
+   336,
+   "0x42D",
+   "TM85",
+   "ball"
+  ],
+  [
+   "MAP_ROUTE_204_SOUTH",
+   345,
+   "0x3E4",
+   "item 45",
+   "ball"
+  ],
+  [
+   "MAP_ROUTE_204_NORTH",
+   346,
+   "0x3E8",
+   "TM09",
+   "ball"
+  ],
+  [
+   "MAP_ROUTE_207",
+   353,
+   "0x407",
+   "item 47",
+   "ball"
+  ],
+  [
+   "MAP_ROUTE_208",
+   354,
+   "0x40A",
+   "item 48",
+   "ball"
+  ],
+  [
+   "MAP_ROUTE_209",
+   356,
+   "0x433",
+   "TM47",
+   "ball"
+  ],
+  [
+   "MAP_ROUTE_209",
+   356,
+   "0x432",
+   "item 49",
+   "ball"
+  ],
+  [
+   "MAP_ROUTE_209",
+   356,
+   "0x434",
+   "TM19",
+   "ball"
+  ],
+  [
+   "MAP_ROUTE_211_WEST",
+   365,
+   "0x3F5",
+   "TM12",
+   "ball"
+  ],
+  [
+   "MAP_ROUTE_212_POKEMON_MANSION_EAST_ROOM",
+   370,
+   "0x413",
+   "TM87",
+   "ball"
+  ],
+  [
+   "MAP_ROUTE_212_SOUTH",
+   371,
+   "0x416",
+   "TM84",
+   "ball"
+  ],
+  [
+   "MAP_ROUTE_212_SOUTH",
+   371,
+   "0x417",
+   "TM62",
+   "ball"
+  ],
+  [
+   "MAP_ROUTE_212_SOUTH",
+   371,
+   "0x418",
+   "item 52",
+   "ball"
+  ],
+  [
+   "MAP_ROUTE_213",
+   373,
+   "0x425",
+   "TM05",
+   "ball"
+  ],
+  [
+   "MAP_ROUTE_213",
+   373,
+   "0x42A",
+   "item 51",
+   "ball"
+  ],
+  [
+   "MAP_ROUTE_213",
+   373,
+   "0x42B",
+   "item 46",
+   "ball"
+  ],
+  [
+   "MAP_ROUTE_214",
+   380,
+   "0x44D",
+   "item 50",
+   "ball"
+  ],
+  [
+   "MAP_ROUTE_215",
+   382,
+   "0x446",
+   "TM34",
+   "ball"
+  ],
+  [
+   "MAP_ROUTE_216",
+   383,
+   "0x4D0",
+   "item 45",
+   "ball"
+  ],
+  [
+   "MAP_ROUTE_217",
+   385,
+   "0x47C",
+   "item 47",
+   "ball"
+  ],
+  [
+   "MAP_ROUTE_218",
+   388,
+   "0x45E",
+   "item 50",
+   "ball"
+  ],
+  [
+   "MAP_ROUTE_221",
+   392,
+   "0x45C",
+   "item 46",
+   "ball"
+  ],
+  [
+   "MAP_ROUTE_222",
+   395,
+   "0x489",
+   "item 48",
+   "ball"
+  ],
+  [
+   "MAP_ROUTE_224",
+   399,
+   "0x49D",
+   "item 50",
+   "ball"
+  ],
+  [
+   "MAP_ROUTE_225",
+   400,
+   "0x4A0",
+   "item 45",
+   "ball"
+  ],
+  [
+   "MAP_ROUTE_225",
+   400,
+   "0x4A1",
+   "item 50",
+   "ball"
+  ],
+  [
+   "MAP_ROUTE_227",
+   403,
+   "0x4AB",
+   "item 52",
+   "ball"
+  ],
+  [
+   "MAP_ROUTE_228",
+   406,
+   "0x4BB",
+   "item 47",
+   "ball"
+  ],
+  [
+   "MAP_ROUTE_229",
+   407,
+   "0x4C0",
+   "item 46",
+   "ball"
+  ],
+  [
+   "MAP_ROUTE_220",
+   467,
+   "0x459",
+   "item 48",
+   "ball"
+  ],
+  [
+   "MAP_ROUTE_226",
+   469,
+   "0x4A9",
+   "item 48",
+   "ball"
+  ],
+  [
+   "MAP_ROUTE_230",
+   471,
+   "0x4C3",
+   "item 50",
+   "ball"
+  ],
+  [
+   "MAP_RUIN_MANIAC_CAVE_STAGE_2",
+   512,
+   "0x44E",
+   "TM28",
+   "ball"
+  ],
+  [
+   "MAP_RUIN_MANIAC_CAVE_STAGE_3",
+   513,
+   "0x44E",
+   "TM28",
+   "ball"
+  ],
+  [
+   "MAP_CANALAVE_GYM",
+   35,
+   "0x092",
+   "TM91",
+   "gift"
+  ],
+  [
+   "MAP_CANALAVE_SOUTHEAST_HOUSE",
+   41,
+   "0x0C9",
+   "TM48",
+   "gift"
+  ],
+  [
+   "MAP_OREBURGH_GYM",
+   47,
+   "0x075",
+   "TM76",
+   "gift"
+  ],
+  [
+   "MAP_ETERNA_GYM",
+   68,
+   "0x074",
+   "TM86",
+   "gift"
+  ],
+  [
+   "MAP_ETERNA_CONDOMINIUMS_2F",
+   77,
+   "0x0C2",
+   "TM67",
+   "gift"
+  ],
+  [
+   "MAP_HEARTHOME_GYM_LEADER_ROOM",
+   100,
+   "0x07D",
+   "TM65",
+   "gift"
+  ],
+  [
+   "MAP_PASTORIA_GYM",
+   122,
+   "0x09C",
+   "TM55",
+   "gift"
+  ],
+  [
+   "MAP_VEILSTONE",
+   132,
+   "0x0CC",
+   "TM63",
+   "gift"
+  ],
+  [
+   "MAP_VEILSTONE_GYM",
+   133,
+   "0x09D",
+   "TM60",
+   "gift"
+  ],
+  [
+   "MAP_VEILSTONE_GAME_CORNER",
+   136,
+   "0x130",
+   "TM64",
+   "gift"
+  ],
+  [
+   "MAP_SUNYSHORE_GYM_ROOM_3",
+   156,
+   "0x0B6",
+   "TM57",
+   "gift"
+  ],
+  [
+   "MAP_SNOWPOINT_GYM",
+   167,
+   "0x09E",
+   "TM72",
+   "gift"
+  ],
+  [
+   "MAP_ROUTE_204_NORTH",
+   346,
+   "0x0C5",
+   "TM78",
+   "gift"
+  ],
+  [
+   "MAP_ROUTE_210_SOUTH",
+   362,
+   "0x0C7",
+   "TM51",
+   "gift"
+  ],
+  [
+   "MAP_ROUTE_211_EAST",
+   366,
+   "0x0C6",
+   "TM77",
+   "gift"
+  ],
+  [
+   "MAP_ROUTE_213_GRAND_LAKE_WEST_ROOM",
+   378,
+   "0x0CA",
+   "TM92",
+   "gift"
+  ],
+  [
+   "MAP_ROUTE_215",
+   382,
+   "0x0CD",
+   "TM66",
+   "gift"
+  ],
+  [
+   "MAP_ROUTE_222",
+   395,
+   "0x0CE",
+   "TM56",
+   "gift"
+  ],
+  [
+   "MAP_FLOAROMA_MIDDLE_HOUSE",
+   432,
+   "0x083",
+   "TM88",
+   "gift"
+  ],
+  [
+   "MAP_SURVIVAL_AREA_SOUTH_HOUSE",
+   455,
+   "0x0CB",
+   "TM42",
+   "gift"
+  ],
+  [
+   "MAP_NEWMOON_ISLAND_INTERIOR",
+   321,
+   "0x25E",
+   "Darkrai",
+   "legend"
+  ],
+  [
+   "MAP_FLOWER_PARADISE",
+   274,
+   "0x26F",
+   "Shaymin",
+   "legend"
+  ],
+  [
+   "MAP_HALL_OF_ORIGIN",
+   510,
+   "0x26C",
+   "Arceus",
+   "legend"
+  ],
+  [
+   "MAP_TURNBACK_CAVE_GIRATINA_ROOM",
+   270,
+   "0x26E",
+   "Giratina",
+   "legend"
+  ],
+  [
+   "MAP_SNOWPOINT_TEMPLE_B5F",
+   283,
+   "0x261",
+   "Regigigas",
+   "legend"
+  ],
+  [
+   "MAP_VALOR_CAVERN",
+   316,
+   "0x1FE",
+   "Azelf",
+   "legend"
+  ],
+  [
+   "MAP_ACUITY_CAVERN",
+   319,
+   "0x1FF",
+   "Uxie",
+   "legend"
+  ],
+  [
+   "MAP_VERITY_CAVERN",
+   313,
+   "0x1FD",
+   "Mesprit (roamer start)",
+   "legend"
+  ],
+  [
+   "MAP_FULLMOON_ISLAND_INTERIOR",
+   261,
+   "0x26D",
+   "Cresselia (roamer start)",
+   "legend"
+  ],
+  [
+   "MAP_OLD_CHATEAU_2F_ROOM_2",
+   300,
+   "0xAB0",
+   "Rotom TV once-per-visit",
+   "legend"
+  ],
+  [
+   "MAP_MOUNT_CORONET_SPEAR_PILLAR",
+   220,
+   "VAR 0x4098",
+   "Dialga/Palkia",
+   "legend"
+  ],
+  [
+   "MAP_VEILSTONE_GALACTIC_HEADQUARTERS_4F_1",
+   308,
+   "VAR 0x40D6 / 0x1DC",
+   "Master Ball (Cyrus)",
+   "gift"
+  ]
+ ]
+}

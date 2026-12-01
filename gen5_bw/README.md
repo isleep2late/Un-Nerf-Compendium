@@ -76,3 +76,7 @@ DSi mode with signature checks on; emulators and DS-mode loaders do not check th
 * **Pokestar Studios props and the PWT:** they do not exist in Black / White.
 * **Soul Dew, any ability, 6-Pokemon Subway:** not part of the Black 2 / White 2 set this one follows; the party
   sizes stay as in Black 2 / White 2.
+
+## Untested post-game draft (2026-12-01)
+
+`postgame-untested/` holds an **UNTESTED DRAFT**, written and built but never played. A post-game patch tool for the Un-Nerf Black and White ROM: Liberty Garden and Mr. Lock without the event items, recurring legendaries. Nothing above in this README changes. Read `postgame-untested/README.md` first and keep a backup of your save.

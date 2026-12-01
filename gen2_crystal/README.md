@@ -180,3 +180,7 @@ Pokemon.
 - Not checked: real cartridges, link cable play, Pokemon Stadium.
 - The Battle Tower was never meant to see three of the same Pokemon or a level 5 Pokemon raised to level 100; a full
   seven-battle run with such a team has not been played yet.
+
+## Untested post-game draft (2026-12-01)
+
+`postgame-untested/` holds an **UNTESTED DRAFT**, written and built but never played. Post-game for Crystal 1.0 and 1.1 (on top of build 4, from the clean dump): TMs, vitamins and gifts come back, Lugia/Ho-Oh and the roaming beasts come back, the GS Ball chain repeats, Tin Tower Suicune. Nothing above in this README changes. Read `postgame-untested/README.md` first and keep a backup of your save.

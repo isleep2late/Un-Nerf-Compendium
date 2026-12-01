@@ -1,0 +1,361 @@
+{
+ "game": "IRDO",
+ "edits": [
+  {
+   "kind": "recurring",
+   "name": "Cobalion",
+   "script_file": 740
+  },
+  {
+   "kind": "recurring",
+   "name": "Virizion",
+   "script_file": 730
+  },
+  {
+   "kind": "recurring",
+   "name": "Terrakion",
+   "script_file": 948
+  },
+  {
+   "kind": "recurring",
+   "name": "Volcarona",
+   "script_file": 364
+  },
+  {
+   "kind": "recurring",
+   "name": "Regice",
+   "script_file": 1224
+  },
+  {
+   "kind": "recurring",
+   "name": "Regirock",
+   "script_file": 1222
+  },
+  {
+   "kind": "recurring",
+   "name": "Registeel",
+   "script_file": 1226
+  },
+  {
+   "kind": "recurring",
+   "name": "Regigigas",
+   "script_file": 1018
+  },
+  {
+   "kind": "recurring",
+   "name": "Haxorus (Nature Preserve)",
+   "script_file": 1168
+  },
+  {
+   "kind": "recurring",
+   "name": "Crustle (Seaside Cave)",
+   "script_file": 1030
+  },
+  {
+   "kind": "recurring",
+   "name": "Reshiram/Zekrom (Dragonspiral)",
+   "script_file": 426
+  },
+  {
+   "kind": "recurring",
+   "name": "Kyurem (Giant Chasm)",
+   "script_file": 1208
+  },
+  {
+   "kind": "recurring",
+   "name": "Uxie",
+   "script_file": 32
+  },
+  {
+   "kind": "recurring",
+   "name": "Mesprit",
+   "script_file": 684
+  },
+  {
+   "kind": "recurring",
+   "name": "Azelf",
+   "script_file": 950
+  },
+  {
+   "kind": "recurring",
+   "name": "Cresselia",
+   "script_file": 526
+  },
+  {
+   "kind": "recurring",
+   "name": "Heatran (Reversal Mountain B2)",
+   "script_file": 1068
+  },
+  {
+   "kind": "recurring",
+   "name": "Heatran (Reversal Mountain W2)",
+   "script_file": 1080
+  },
+  {
+   "kind": "recurring",
+   "name": "Latias/Latios (Dreamyard)",
+   "script_file": 304
+  },
+  {
+   "kind": "placement",
+   "name": "Victini",
+   "member": 474,
+   "species": 494,
+   "level": 15,
+   "local_flag": 95,
+   "entry": 4
+  },
+  {
+   "kind": "placement",
+   "name": "Keldeo",
+   "member": 1228,
+   "species": 647,
+   "level": 10,
+   "local_flag": 95,
+   "entry": 1
+  },
+  {
+   "kind": "placement",
+   "name": "Meloetta",
+   "member": 106,
+   "species": 648,
+   "level": 10,
+   "local_flag": 95,
+   "entry": 1
+  },
+  {
+   "kind": "placement",
+   "name": "Genesect",
+   "member": 478,
+   "species": 649,
+   "level": 10,
+   "local_flag": 95,
+   "entry": 2
+  },
+  {
+   "kind": "key_system",
+   "member": 856,
+   "script": 19,
+   "flag": 1096,
+   "local_var": 16408
+  },
+  {
+   "kind": "onload",
+   "script_file": 740,
+   "map_scripts": 741,
+   "zones": [
+    370
+   ],
+   "new_script": 7,
+   "chained_to": null
+  },
+  {
+   "kind": "onload",
+   "script_file": 730,
+   "map_scripts": 731,
+   "zones": [
+    365
+   ],
+   "new_script": 7,
+   "chained_to": 5
+  },
+  {
+   "kind": "onload",
+   "script_file": 948,
+   "map_scripts": 949,
+   "zones": [
+    474
+   ],
+   "new_script": 4,
+   "chained_to": null
+  },
+  {
+   "kind": "onload",
+   "script_file": 364,
+   "map_scripts": 365,
+   "zones": [
+    182
+   ],
+   "new_script": 2,
+   "chained_to": null
+  },
+  {
+   "kind": "onload",
+   "script_file": 1224,
+   "map_scripts": 1225,
+   "zones": [
+    612
+   ],
+   "new_script": 7,
+   "chained_to": 1
+  },
+  {
+   "kind": "onload",
+   "script_file": 1222,
+   "map_scripts": 1223,
+   "zones": [
+    611
+   ],
+   "new_script": 7,
+   "chained_to": 1
+  },
+  {
+   "kind": "onload",
+   "script_file": 1226,
+   "map_scripts": 1227,
+   "zones": [
+    613
+   ],
+   "new_script": 7,
+   "chained_to": 1
+  },
+  {
+   "kind": "onload",
+   "script_file": 1018,
+   "map_scripts": 1019,
+   "zones": [
+    509
+   ],
+   "new_script": 5,
+   "chained_to": null
+  },
+  {
+   "kind": "onload",
+   "script_file": 1168,
+   "map_scripts": 1169,
+   "zones": [
+    584
+   ],
+   "new_script": 4,
+   "chained_to": null
+  },
+  {
+   "kind": "onload",
+   "script_file": 1030,
+   "map_scripts": 1031,
+   "zones": [
+    515
+   ],
+   "new_script": 7,
+   "chained_to": null
+  },
+  {
+   "kind": "onload",
+   "script_file": 426,
+   "map_scripts": 427,
+   "zones": [
+    213
+   ],
+   "new_script": 4,
+   "chained_to": 1
+  },
+  {
+   "kind": "onload",
+   "script_file": 1208,
+   "map_scripts": 1209,
+   "zones": [
+    604
+   ],
+   "new_script": 12,
+   "chained_to": 1
+  },
+  {
+   "kind": "onload",
+   "script_file": 32,
+   "map_scripts": 33,
+   "zones": [
+    16
+   ],
+   "new_script": 20,
+   "chained_to": 1
+  },
+  {
+   "kind": "onload",
+   "script_file": 684,
+   "map_scripts": 685,
+   "zones": [
+    342
+   ],
+   "new_script": 5,
+   "chained_to": 1
+  },
+  {
+   "kind": "onload",
+   "script_file": 950,
+   "map_scripts": 951,
+   "zones": [
+    475
+   ],
+   "new_script": 4,
+   "chained_to": 1
+  },
+  {
+   "kind": "onload",
+   "script_file": 526,
+   "map_scripts": 527,
+   "zones": [
+    263
+   ],
+   "new_script": 9,
+   "chained_to": 1
+  },
+  {
+   "kind": "onload",
+   "script_file": 1068,
+   "map_scripts": 1069,
+   "zones": [
+    534
+   ],
+   "new_script": 5,
+   "chained_to": 1
+  },
+  {
+   "kind": "onload",
+   "script_file": 1080,
+   "map_scripts": 1081,
+   "zones": [
+    540
+   ],
+   "new_script": 5,
+   "chained_to": 1
+  },
+  {
+   "kind": "onload",
+   "script_file": 304,
+   "map_scripts": 305,
+   "zones": [
+    152
+   ],
+   "new_script": 11,
+   "chained_to": 3
+  },
+  {
+   "kind": "onload",
+   "script_file": 474,
+   "map_scripts": 475,
+   "zones": [
+    237
+   ],
+   "new_script": 5,
+   "chained_to": 1
+  },
+  {
+   "kind": "onload",
+   "script_file": 856,
+   "map_scripts": 857,
+   "zones": [
+    428
+   ],
+   "new_script": 20,
+   "chained_to": 1
+  }
+ ],
+ "archive": {
+  "path": "a/0/5/6",
+  "placed": "below_twl",
+  "offset": "0x11261400",
+  "size": 622960
+ },
+ "input_sha1": "628b02e04ca4",
+ "output_sha1": "76037a82efdb"
+}

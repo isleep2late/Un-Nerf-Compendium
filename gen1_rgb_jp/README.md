@@ -260,3 +260,7 @@ battles only) was never the one that decided.
   Pokemon carrying a New York move.
 - The Japanese outputs keep the `.gb` name and the original header flags apart from the two bytes above; the
   translation outputs keep the translation's `.gbc` name.
+
+## Untested post-game draft (2026-12-01)
+
+`postgame-untested/` holds an **UNTESTED DRAFT**, written and built but never played. Un-Nerf build 9 for Midori, Ao and the Red/Green/Blue translations, with the post-game set (Oak battle, areas, items, Master Ball, legendaries and Snorlax, Glitch City and MissingNo.). An automated suite passed 485 of 486 runs (one known Ao glitch-battle stall); no person has played it. Nothing above in this README changes. Read `postgame-untested/README.md` first and keep a backup of your save.

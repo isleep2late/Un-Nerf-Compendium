@@ -1,0 +1,124 @@
+redirect iron_island_b2f_right_room -> iron_island_b1f_right_room (the map has no script file of its own)
+redirect route_223 -> sunyshore_city, pokemon_league (the map has no script file of its own)
+redirect victory_road_2f -> victory_road_1f (the map has no script file of its own)
+redirect route_220 -> route_219, route_221 (the map has no script file of its own)
+redirect snowpoint_temple_b1f -> snowpoint_temple_1f (the map has no script file of its own)
+redirect victory_road_b1f -> victory_road_1f (the map has no script file of its own)
+redirect wayward_cave_b1f -> wayward_cave_1f (the map has no script file of its own)
+regen amity_square (prepended to AmitySquare_OnTransition): ClearFlag FLAG_OBTAINED_AMITY_SQUARE_TM43
+regen canalave_city_gym (prepended to CanalaveGym_Init): ClearFlag FLAG_RECEIVED_BYRON_TM91
+regen canalave_city_southeast_house (new OnTransition 3): ClearFlag FLAG_RECEIVED_CANALAVE_CITY_SOUTHEAST_HOUSE_TM48
+regen eterna_city (prepended to EternaCity_OnTransition): ClearFlag FLAG_OBTAINED_ETERNA_CITY_TM46
+regen eterna_city_condominiums_2f (new OnTransition 4): ClearFlag FLAG_RECEIVED_ETERNA_CITY_CONDOMINIUMS_2F_TM67
+regen eterna_city_gym (prepended to EternaGym_InitFeatures): ClearFlag FLAG_RECEIVED_GARDENIA_TM86
+regen eterna_forest_outside (prepended to EternaForestOutside_OnTransition): ClearFlag FLAG_OBTAINED_ETERNA_FOREST_OUTSIDE_TM82
+regen floaroma_town_middle_house (new OnTransition 4): ClearFlag FLAG_RECEIVED_FLOAROMA_TOWN_MIDDLE_HOUSE_TM88
+regen galactic_hq_1f (prepended to GalacticHQ1F_OnTransition): ClearFlag FLAG_OBTAINED_GALACTIC_HQ_1F_TM49
+regen game_corner (new OnTransition 23): ClearFlag FLAG_RECEIVED_GAME_CORNER_TM64
+regen grand_lake_route_213_northwest_house (new OnTransition 4): ClearFlag FLAG_RECEIVED_GRAND_LAKE_ROUTE_213_NORTHWEST_HOUSE_TM92
+regen hearthome_city_gym_leader_room (new OnTransition 7): ClearFlag FLAG_RECEIVED_FANTINA_TM65
+regen maniac_tunnel (prepended to ManiacTunnel_OnTransition): ClearFlag FLAG_OBTAINED_RUIN_MANIAC_CAVE_OR_TUNNEL_TM28
+regen mt_coronet_1f_north_room_1 (new OnTransition 3): ClearFlag FLAG_OBTAINED_MT_CORONET_1F_NORTH_ROOM_1_TM02; ClearFlag FLAG_OBTAINED_MT_CORONET_1F_NORTH_ROOM_1_TM69; ClearFlag FLAG_OBTAINED_MT_CORONET_1F_NORTH_ROOM_1_RARE_CANDY
+regen mt_coronet_2f (new OnTransition 5): ClearFlag FLAG_OBTAINED_MT_CORONET_2F_TM80
+regen oreburgh_city_gym (new OnTransition 4): ClearFlag FLAG_RECEIVED_ROARK_TM76
+regen oreburgh_gate_b1f (new OnTransition 2): ClearFlag FLAG_OBTAINED_OREBURGH_GATE_B1F_TM01
+regen pastoria_city_gym (prepended to PastoriaGym_Init): ClearFlag FLAG_RECEIVED_WAKE_TM55
+regen pokemon_mansion_office (prepended to PokemonMansionOffice_OnTransition): ClearFlag FLAG_OBTAINED_POKEMON_MANSION_OFFICE_TM87
+regen ravaged_path (prepended to RavagedPath_OnTransition): ClearFlag FLAG_OBTAINED_RAVAGED_PATH_TM03; ClearFlag FLAG_OBTAINED_RAVAGED_PATH_TM39
+regen route_204_north (new OnTransition 4): ClearFlag FLAG_OBTAINED_ROUTE_204_NORTH_TM09; ClearFlag FLAG_RECEIVED_ROUTE_204_NORTH_TM78
+regen route_209 (prepended to Route209_OnTransition): ClearFlag FLAG_OBTAINED_ROUTE_209_TM19; ClearFlag FLAG_OBTAINED_ROUTE_209_TM47; ClearFlag FLAG_OBTAINED_ROUTE_209_CALCIUM
+regen route_210_south (prepended to Route210South_OnTransition): ClearFlag FLAG_RECEIVED_ROUTE_210_SOUTH_TM51
+regen route_211_east (new OnTransition 5): ClearFlag FLAG_RECEIVED_ROUTE_211_EAST_TM77; ClearFlag FLAG_OBTAINED_ROUTE_211_EAST_CARBOS
+regen route_211_west (new OnTransition 4): ClearFlag FLAG_OBTAINED_ROUTE_211_WEST_TM12
+regen route_212_north (prepended to Route212North_OnTransition): ClearFlag FLAG_OBTAINED_ROUTE_212_NORTH_TM11; ClearFlag FLAG_OBTAINED_ROUTE_212_NORTH_IRON
+regen route_212_south (prepended to Route212South_OnTransition): ClearFlag FLAG_OBTAINED_ROUTE_212_SOUTH_TM62; ClearFlag FLAG_OBTAINED_ROUTE_212_SOUTH_TM84; ClearFlag FLAG_OBTAINED_ROUTE_212_SOUTH_ZINC
+regen route_213 (prepended to Route213_OnTransition): ClearFlag FLAG_OBTAINED_ROUTE_213_TM05; ClearFlag FLAG_OBTAINED_ROUTE_213_PP_UP; ClearFlag FLAG_OBTAINED_ROUTE_213_PROTEIN
+regen route_215 (prepended to Route215_OnTransition): ClearFlag FLAG_OBTAINED_ROUTE_215_TM34; ClearFlag FLAG_RECEIVED_ROUTE_215_TM66; ClearFlag FLAG_OBTAINED_ROUTE_215_HP_UP
+regen route_217 (new OnTransition 5): ClearFlag FLAG_OBTAINED_ROUTE_217_TM07; ClearFlag FLAG_OBTAINED_ROUTE_217_IRON; ClearFlag FLAG_OBTAINED_ROUTE_217_RARE_CANDY
+regen route_222 (prepended to Route222_OnTransition): ClearFlag FLAG_RECEIVED_ROUTE_222_TM56; ClearFlag FLAG_OBTAINED_ROUTE_222_CARBOS; ClearFlag FLAG_OBTAINED_ROUTE_222_PP_UP
+regen route_228 (prepended to Route228_OnTransition): ClearFlag FLAG_OBTAINED_ROUTE_228_TM37; ClearFlag FLAG_OBTAINED_ROUTE_228_IRON
+regen ruin_maniac_cave_long (prepended to RuinManiacCaveLong_OnTransition): ClearFlag FLAG_OBTAINED_RUIN_MANIAC_CAVE_OR_TUNNEL_TM28
+regen ruin_maniac_cave_short (prepended to RuinManiacCaveShort_OnTransition): ClearFlag FLAG_OBTAINED_RUIN_MANIAC_CAVE_OR_TUNNEL_TM28
+regen snowpoint_city_gym (prepended to SnowpointGym_Init): ClearFlag FLAG_RECEIVED_CANDICE_TM72
+regen stark_mountain_room_2 (prepended to StarkMountainRoom2_OnTransition): ClearFlag FLAG_OBTAINED_STARK_MOUNTAIN_ROOM_2_TM50; ClearFlag FLAG_OBTAINED_STARK_MOUNTAIN_ROOM_2_CALCIUM; ClearFlag FLAG_OBTAINED_STARK_MOUNTAIN_ROOM_2_RARE_CANDY
+regen sunyshore_city_gym_room_3 (prepended to SunyshoreGymRoom3_Init): ClearFlag FLAG_RECEIVED_VOLKNER_TM57
+regen survival_area_south_house (new OnTransition 2): ClearFlag FLAG_RECEIVED_SURVIVAL_AREA_SOUTH_HOUSE_TM42
+regen valor_lakefront (prepended to ValorLakefront_OnTransition): ClearFlag FLAG_OBTAINED_VALOR_LAKEFRONT_TM85; ClearFlag FLAG_OBTAINED_VALOR_LAKEFRONT_IRON
+regen veilstone_city (prepended to VeilstoneCity_OnTransition): ClearFlag FLAG_RECEIVED_VEILSTONE_CITY_TM63; ClearFlag FLAG_OBTAINED_VEILSTONE_CITY_RARE_CANDY
+regen veilstone_city_gym (prepended to VeilstoneGym_Init): ClearFlag FLAG_RECEIVED_MAYLENE_TM60
+regen victory_road_1f (prepended to VictoryRoad_OnTransition): ClearFlag FLAG_OBTAINED_VICTORY_ROAD_1F_TM41; ClearFlag FLAG_OBTAINED_VICTORY_ROAD_1F_RARE_CANDY; ClearFlag FLAG_OBTAINED_VICTORY_ROAD_1F_ZINC; ClearFlag FLAG_OBTAINED_VICTORY_ROAD_2F_TM79; ClearFlag FLAG_OBTAINED_VICTORY_ROAD_B1F_CALCIUM
+regen floaroma_meadow (prepended to FloaromaMeadow_OnTransition): ClearFlag FLAG_OBTAINED_FLOAROMA_MEADOW_RARE_CANDY
+regen fuego_ironworks_building (prepended to FuegoIronworksBuilding_OnTransition): ClearFlag FLAG_OBTAINED_FUEGO_IRONWORKS_BUILDING_CALCIUM
+regen galactic_hq_3f (new OnTransition 4): ClearFlag FLAG_OBTAINED_GALACTIC_HQ_3F_PROTEIN
+regen galactic_hq_b2f (new OnTransition 4): ClearFlag FLAG_OBTAINED_GALACTIC_HQ_B2F_ZINC
+regen iron_island_b2f_left_room (prepended to IronIslandB2FLeftRoom_OnTransition): ClearFlag FLAG_OBTAINED_IRON_ISLAND_B2F_LEFT_ROOM_HP_UP
+regen mt_coronet_1f_south (new OnTransition 2): ClearFlag FLAG_OBTAINED_MT_CORONET_1F_SOUTH_PROTEIN
+regen old_chateau_dining_area (prepended to OldChateauDiningArea_OnTransition): ClearFlag FLAG_OBTAINED_OLD_CHATEAU_DINING_AREA_RARE_CANDY
+regen route_204_south (new OnTransition 4): ClearFlag FLAG_OBTAINED_ROUTE_204_SOUTH_HP_UP
+regen route_206 (prepended to Route206_OnTransition): ClearFlag FLAG_OBTAINED_ROUTE_206_PP_UP
+regen route_207 (prepended to Route207_OnTransition): ClearFlag FLAG_OBTAINED_ROUTE_207_IRON
+regen route_208 (new OnTransition 6): ClearFlag FLAG_OBTAINED_ROUTE_208_CARBOS
+regen route_210_north (new OnTransition 4): ClearFlag FLAG_OBTAINED_ROUTE_210_NORTH_ZINC
+regen route_214 (prepended to Route214_OnTransition): ClearFlag FLAG_OBTAINED_ROUTE_214_RARE_CANDY
+regen route_216 (new OnTransition 4): ClearFlag FLAG_OBTAINED_ROUTE_216_HP_UP
+regen route_218 (new OnTransition 8): ClearFlag FLAG_OBTAINED_ROUTE_218_RARE_CANDY
+regen route_221 (prepended to Route221_OnTransition): ClearFlag FLAG_OBTAINED_ROUTE_221_PROTEIN; ClearFlag FLAG_OBTAINED_ROUTE_220_CARBOS
+regen route_224 (prepended to Route224_OnTransition): ClearFlag FLAG_OBTAINED_ROUTE_224_RARE_CANDY; ClearFlag FLAG_OBTAINED_ROUTE_224_PP_MAX
+regen route_225 (new OnTransition 3): ClearFlag FLAG_OBTAINED_ROUTE_225_RARE_CANDY; ClearFlag FLAG_OBTAINED_ROUTE_225_HP_UP
+regen route_226 (new OnTransition 3): ClearFlag FLAG_OBTAINED_ROUTE_226_CARBOS
+regen route_227 (new OnTransition 5): ClearFlag FLAG_OBTAINED_ROUTE_227_ZINC
+regen route_229 (new OnTransition 3): ClearFlag FLAG_OBTAINED_ROUTE_229_PROTEIN
+regen route_230 (new OnTransition 4): ClearFlag FLAG_OBTAINED_ROUTE_230_RARE_CANDY
+regen solaceon_town (prepended to SolaceonTown_OnTransition): ClearFlag FLAG_OBTAINED_SOLACEON_TOWN_PP_UP; ClearFlag FLAG_OBTAINED_SOLACEON_TOWN_RARE_CANDY
+regen stark_mountain_room_1 (prepended to StarkMountainOutside_OnTransition): ClearFlag FLAG_OBTAINED_STARK_MOUNTAIN_ROOM_1_PP_UP
+regen survival_area (prepended to SurvivalArea_OnTransition): ClearFlag FLAG_OBTAINED_SURVIVAL_AREA_RARE_CANDY
+regen galactic_hq_4f (new OnTransition 5): ClearFlag FLAG_HIDE_GALACTIC_HQ_4F_CYRUS; SetVar VAR_GALACTIC_HQ_4F_STATE, 0
+regen acuity_cavern (prepended to AcuityCavern_OnTransition): ClearFlag FLAG_HIDE_ACUITY_CAVERN_UXIE
+regen valor_cavern (prepended to ValorCavern_OnTransition): ClearFlag FLAG_HIDE_VALOR_CAVERN_AZELF
+regen turnback_cave_giratina_room (prepended to TurnbackCaveGiratinaRoom_OnTransition): ClearFlag FLAG_HIDE_TURNBACK_CAVE_GIRATINA_ROOM_GIRATINA
+regen snowpoint_temple_b5f (new OnTransition 3): ClearFlag FLAG_HIDE_SNOWPOINT_TEMPLE_B5F_REGIGIGAS
+regen old_chateau_back_middle_west_room (new OnTransition 2): ClearFlag FLAG_CAUGHT_OLD_CHATEAU_ROTOM; ClearFlag FLAG_DAILY_BATTLED_OLD_CHATEAU_ROTOM
+regen verity_cavern (prepended to VerityCavern_OnTransition): GoToIfEq VAR_ROAMING_MESPRIT_STATE, ROAMER_STATE_CAPTURED, UncPostgame_RearmRoamer; GoToIfEq VAR_ROAMING_MESPRIT_STATE, ROAMER_STATE_DEFEATED, UncPostgame_RearmRoamer
+regen fullmoon_island_forest (new OnTransition 3): GoToIfEq VAR_ROAMING_CRESSELIA_STATE, ROAMER_STATE_CAPTURED, UncPostgame_RearmRoamer; GoToIfEq VAR_ROAMING_CRESSELIA_STATE, ROAMER_STATE_DEFEATED, UncPostgame_RearmRoamer
+regen mt_coronet_6f (prepended to MtCoronet6F_OnTransition): Call UncPostgame_RearmRifts
+regen iron_island_b1f_right_room (prepended to IronIslandB1FRightRoom_OnTransition): ClearFlag FLAG_OBTAINED_IRON_ISLAND_B2F_RIGHT_ROOM_TM23
+regen sunyshore_city (prepended to SunyshoreCity_OnTransition): ClearFlag FLAG_OBTAINED_ROUTE_223_TM18; ClearFlag FLAG_OBTAINED_ROUTE_223_RARE_CANDY
+regen pokemon_league (new OnTransition 4): ClearFlag FLAG_OBTAINED_ROUTE_223_TM18; ClearFlag FLAG_OBTAINED_ROUTE_223_RARE_CANDY
+regen route_219 (new OnTransition 2): ClearFlag FLAG_OBTAINED_ROUTE_220_CARBOS
+regen snowpoint_temple_1f (prepended to SnowpointTemple1F_OnTransition): ClearFlag FLAG_OBTAINED_SNOWPOINT_TEMPLE_B1F_CALCIUM
+regen wayward_cave_1f (prepended to WaywardCave1F_OnTransition): ClearFlag FLAG_OBTAINED_WAYWARD_CAVE_B1F_RARE_CANDY
+edit res/field/maps/stark_mountain_room_3/scripts.s
+edit res/field/maps/stark_mountain_room_3/scripts.s
+edit res/field/maps/rock_peak_ruins/scripts.s
+edit res/field/maps/iceberg_ruins/scripts.s
+edit res/field/maps/iron_ruins/scripts.s
+edit res/field/maps/route_228/scripts.s
+edit res/field/maps/route_228/scripts.s
+edit res/field/maps/mt_coronet_1f_north_room_2/scripts.s
+edit res/field/maps/mt_coronet_1f_north_room_2/scripts.s
+edit res/field/maps/iron_island_b3f/scripts.s
+edit res/field/maps/iron_island_b3f/scripts.s
+edit res/field/maps/mt_coronet_6f/scripts.s
+edit res/field/maps/mt_coronet_6f/scripts.s
+edit res/field/maps/spear_pillar_dialga/scripts.s
+edit res/field/maps/spear_pillar_palkia/scripts.s
+edit res/field/maps/newmoon_island_forest/scripts.s
+edit res/field/maps/flower_paradise/scripts.s
+edit res/field/maps/hall_of_origin/scripts.s
+edit res/field/maps/spear_pillar/scripts.s
+edit res/field/maps/spear_pillar_dialga/scripts.s
+edit res/field/maps/spear_pillar_palkia/scripts.s
+edit res/field/scripts/common.s
+edit res/field/maps/eterna_city_south_house/scripts.s
+edit res/field/maps/canalave_city/scripts.s
+edit res/field/maps/newmoon_island_forest/scripts.s
+edit res/field/maps/flower_paradise/scripts.s
+edit res/field/maps/route_224/scripts.s
+edit res/field/maps/spear_pillar/scripts.s
+edit res/field/maps/spear_pillar_dialga/scripts.s
+edit res/field/maps/spear_pillar_palkia/scripts.s
+edit res/field/scripts/common.s
+edit res/field/maps/canalave_city_harbor_inn/scripts.s
+edit res/field/scripts/mystery_gift_deliveryman.s
+edit res/field/scripts/mystery_gift_deliveryman.s
+edit res/field/scripts/mystery_gift_deliveryman.s

@@ -1,0 +1,133 @@
+diff -ruN -x '*.o' -x 'pocket*' -x .git build2/data/trainers/name_pointers.asm build3/data/trainers/name_pointers.asm
+--- build2/data/trainers/name_pointers.asm	2026-11-23 20:13:11.464145021 -0500
++++ build3/data/trainers/name_pointers.asm	2026-11-29 17:37:27.874645542 -0500
+@@ -63,7 +63,7 @@
+ .RockerName:        db "ROCKER@"
+ .JugglerName:       db "JUGGLER@"
+ .BlackbeltName:     db "BLACKBELT@"
+-.ProfOakName:       db "PROF.OAK@"
++.ProfOakName:       db "OHKIDO@@@"
+ .ChiefName:         db "CHIEF@"
+ .ScientistName:     db "SCIENTIST@"
+ .RocketName:        db "ROCKET@"
+diff -ruN -x '*.o' -x 'pocket*' -x .git build2/engine/battle/unnerf_battle_moves.asm build3/engine/battle/unnerf_battle_moves.asm
+--- build2/engine/battle/unnerf_battle_moves.asm	2026-11-29 03:02:42.831261195 -0500
++++ build3/engine/battle/unnerf_battle_moves.asm	2026-11-29 16:20:03.971613302 -0500
+@@ -1,8 +1,8 @@
+ UnNerfBattleMoves:
+ 	predef WriteMonMoves
+ 	ld a, [wIsInBattle]
+-	dec a
+-	ret nz
++	cp 2
++	ret nc
+ 	ld de, wEnemyMonMoves
+ 	ld a, [wEnemyMonDVs + 1]
+ 	ld c, a
+diff -ruN -x '*.o' -x 'pocket*' -x .git build2/home/overworld.asm build3/home/overworld.asm
+--- build2/home/overworld.asm	2026-11-23 20:13:11.504145948 -0500
++++ build3/home/overworld.asm	2026-11-29 16:20:03.971613302 -0500
+@@ -342,7 +342,8 @@
+ 	set 5, [hl]
+ 	ld a, [wCurMap]
+ 	cp OAKS_LAB
+-	jp z, .noFaintCheck ; no blacking out if the player lost to the rival in Oak's lab
++	jp z, UnNerfOakLabFaintCheck
++.faintCheck
+ 	callfar AnyPartyAlive
+ 	ld a, d
+ 	and a
+diff -ruN -x '*.o' -x 'pocket*' -x .git build2/home/unnerf_oak.asm build3/home/unnerf_oak.asm
+--- build2/home/unnerf_oak.asm	1969-12-31 19:00:00.000000000 -0500
++++ build3/home/unnerf_oak.asm	2026-11-29 16:20:03.971613302 -0500
+@@ -0,0 +1,5 @@
++UnNerfOakLabFaintCheck::
++	ld a, [wNumHoFTeams]
++	and a
++	jp z, OverworldLoopLessDelay.noFaintCheck
++	jp OverworldLoopLessDelay.faintCheck
+diff -ruN -x '*.o' -x 'pocket*' -x .git build2/home.asm build3/home.asm
+--- build2/home.asm	2026-11-23 20:13:11.503145925 -0500
++++ build3/home.asm	2026-11-29 16:20:03.971613302 -0500
+@@ -85,3 +85,8 @@
+ INCLUDE "home/predef.asm"
+ INCLUDE "home/hidden_objects.asm"
+ INCLUDE "home/predef_text.asm"
++
++
++SECTION "Un-Nerf Oak Lab Faint Check", ROM0
++
++INCLUDE "home/unnerf_oak.asm"
+diff -ruN -x '*.o' -x 'pocket*' -x .git build2/maps.asm build3/maps.asm
+--- build2/maps.asm	2026-11-29 03:02:42.831261195 -0500
++++ build3/maps.asm	2026-11-29 16:20:03.972613320 -0500
+@@ -1242,3 +1242,8 @@
+ SECTION "Un-Nerf Vermilion Dock", ROMX, BANK[$07]
+ 
+ INCLUDE "scripts/VermilionDockUnNerf.asm"
++
++
++SECTION "Un-Nerf Oaks Lab", ROMX, BANK[$07]
++
++INCLUDE "scripts/OaksLabUnNerf.asm"
+diff -ruN -x '*.o' -x 'pocket*' -x .git build2/scripts/OaksLab.asm build3/scripts/OaksLab.asm
+--- build2/scripts/OaksLab.asm	2026-11-23 20:13:11.596148080 -0500
++++ build3/scripts/OaksLab.asm	2026-11-29 16:32:33.553226176 -0500
+@@ -980,7 +980,7 @@
+ 	ld a, $1
+ 	ld [wDoNotWaitForButtonPressAfterDisplayingText], a
+ 	predef DisplayDexRating
+-	jp .asm_1d2ed
++	jp UnNerfOakRating
+ .asm_1d279
+ 	ld b, POKE_BALL
+ 	call IsItemInBag
+diff -ruN -x '*.o' -x 'pocket*' -x .git build2/scripts/OaksLabUnNerf.asm build3/scripts/OaksLabUnNerf.asm
+--- build2/scripts/OaksLabUnNerf.asm	1969-12-31 19:00:00.000000000 -0500
++++ build3/scripts/OaksLabUnNerf.asm	2026-11-29 17:11:52.043783762 -0500
+@@ -0,0 +1,45 @@
++UnNerfOakRating:
++	ld a, [wNumHoFTeams]
++	and a
++	jr z, .done
++	ld hl, .AskText
++	call PrintText
++	call YesNoChoice
++	ld a, [wCurrentMenuItem]
++	and a
++	jr nz, .done
++	ld hl, wd72d
++	set 6, [hl]
++	set 7, [hl]
++	ld a, OPP_PROF_OAK
++	ld [wCurOpponent], a
++	call UnNerfOakParty
++	ld [wTrainerNo], a
++	ld hl, .WinText
++	ld de, .WinText
++	call SaveEndBattleTextPointers
++.done
++	jp TextScriptEnd
++
++.AskText:
++	text "How about a battle"
++	line "with me, <PLAYER>?"
++	done
++
++.WinText:
++	text "Superb!"
++	line "A true CHAMPION!"
++	prompt
++
++UnNerfOakParty:
++	ld a, [wPlayerStarter]
++	ld b, 2
++	cp STARTER1
++	jr z, .done
++	inc b
++	cp STARTER2
++	jr z, .done
++	ld b, 1
++.done
++	ld a, b
++	ret

@@ -1,0 +1,2085 @@
+{
+ "about": "Space World 1997 demo [Save] [Un-Nerf] builds: memory and save facts for shiny hunting and the save editor. Generated from the linker .sym files of each build by tools/addresses.py; addresses are bank:address as the Game Boy sees them. WRAM bank is 0 (the demo is DMG/CGB single-bank WRAM in the C000-DFFF window).",
+ "shiny_rule": {
+  "text": "A Pokemon is shiny when all four DVs are 10 or more (CheckShininess). DV bytes: byte0 = Attack<<4 | Defense, byte1 = Speed<<4 | Special.",
+  "byte0_min": "0xAA",
+  "check": "(b0>>4)>=10 && (b0&15)>=10 && (b1>>4)>=10 && (b1&15)>=10",
+  "max_dvs_is_shiny": true
+ },
+ "shiny_send_out_sparkle": "Un-Nerf builds play the native shiny send-out animation (wBattleAnimParam=1) for shiny Pokemon on both sides, after the demo's own Sunny/Pikachu (1) and Hoothoot (2) cases.",
+ "wild_dv_generation": "LoadEnemyMon: b = BattleRandom, a = BattleRandom, wEnemyMonDVs = [a, b]. BattleRandom = Random outside link battles (hRandomAdd/hRandomSub). Trainer Pokemon get fixed DVs 9/8/8/8 (never shiny).",
+ "soft_reset": "A+B+Select+Start (home/joypad.asm), native.",
+ "checksum": {
+  "algorithm": "cpl(sum of bytes mod 256)",
+  "sChecksum+0": "sPokemonData, length wPokemonDataEnd-wPokemonData",
+  "sChecksum+1": "sGameData2, length wGameData2End-wGameData2",
+  "sChecksum+2": "sGameData, length wGameDataEnd-wGameData",
+  "sBoxChecksum": "sBox1, length wBoxEnd-wBox (Save patch)"
+ },
+ "battery_file": {
+  "size": 32768,
+  "offset_of": "bank*0x2000 + (addr - 0xA000)",
+  "saved_ranges": [
+   "0x0600-0x0E4A",
+   "0x2000-0x23D8",
+   "0x4000-0x4547",
+   "0x7FFC-0x7FFF"
+  ],
+  "valid_flag": "sOptions bit 0 set and all three sChecksum bytes match"
+ },
+ "structs": {},
+ "maps": {
+  "group_SILENT": 1,
+  "ROUTE_1": {
+   "group": 1,
+   "id": 1,
+   "w": 15,
+   "h": 9
+  },
+  "ROUTE_2": {
+   "group": 1,
+   "id": 2,
+   "w": 10,
+   "h": 18
+  },
+  "ROUTE_23": {
+   "group": 1,
+   "id": 3,
+   "w": 30,
+   "h": 9
+  },
+  "SILENT_HILL": {
+   "group": 1,
+   "id": 4,
+   "w": 10,
+   "h": 9
+  },
+  "ROUTE_23_GATE": {
+   "group": 1,
+   "id": 7,
+   "w": 5,
+   "h": 4
+  },
+  "PLAYER_HOUSE_2F": {
+   "group": 1,
+   "id": 9,
+   "w": 5,
+   "h": 4
+  },
+  "note": "wMapGroup/wMapId; w/h in blocks (2x2 cells). The English tree names ROUTE_23 ROUTE_SILENT_EAST (same ids)."
+ },
+ "route23": {
+  "open_block": "Silent Hill block (9,3) $6B -> $01 in ROM map data",
+  "locked_door_cell": [
+   55,
+   9
+  ],
+  "lock_trigger_cell": [
+   55,
+   10
+  ],
+  "wild_levels": "native table L27-35"
+ },
+ "builds": {
+  "jp_gold_debug": {
+   "language": "ja",
+   "version": "gold",
+   "debug_menu": true,
+   "rom_sha1": "cfe4935e6d99cb334ce1faddc578be8dd0108d8d",
+   "wram": {
+    "wPartyCount": {
+     "bank": 0,
+     "addr": "0xD6AA"
+    },
+    "wPartySpecies": {
+     "bank": 0,
+     "addr": "0xD6AB"
+    },
+    "wPartyMons": {
+     "bank": 0,
+     "addr": "0xD6B2"
+    },
+    "wPartyMon1DVs": {
+     "bank": 0,
+     "addr": "0xD6C7"
+    },
+    "wPartyMonOTs": {
+     "bank": 0,
+     "addr": "0xD7D2"
+    },
+    "wPartyMonNicknames": {
+     "bank": 0,
+     "addr": "0xD7F6"
+    },
+    "wPokedexCaught": {
+     "bank": 0,
+     "addr": "0xD81A"
+    },
+    "wPokedexSeen": {
+     "bank": 0,
+     "addr": "0xD83A"
+    },
+    "wBox": {
+     "bank": 0,
+     "addr": "0xDA83"
+    },
+    "wBoxCount": {
+     "bank": 0,
+     "addr": "0xDA83"
+    },
+    "wBoxSpecies": {
+     "bank": 0,
+     "addr": "0xDA84"
+    },
+    "wBoxMons": {
+     "bank": 0,
+     "addr": "0xDAA3"
+    },
+    "wBoxMonOTs": {
+     "bank": 0,
+     "addr": "0xDE63"
+    },
+    "wBoxMonNicknames": {
+     "bank": 0,
+     "addr": "0xDF17"
+    },
+    "wBoxEnd": {
+     "bank": 0,
+     "addr": "0xDFCB"
+    },
+    "wCurBox": {
+     "bank": 0,
+     "addr": "0xD4B6"
+    },
+    "wBattleMode": {
+     "bank": 0,
+     "addr": "0xCE00"
+    },
+    "wLinkMode": {
+     "bank": 0,
+     "addr": "0xCDBD"
+    },
+    "wTempEnemyMonSpecies": {
+     "bank": 0,
+     "addr": "0xCDD7"
+    },
+    "wTempWildMonSpecies": {
+     "bank": 0,
+     "addr": "0xCE01"
+    },
+    "wCurPartyLevel": {
+     "bank": 0,
+     "addr": "0xCDBB"
+    },
+    "wCurPartySpecies": {
+     "bank": 0,
+     "addr": "0xCD78"
+    },
+    "wEnemyMon": {
+     "bank": 0,
+     "addr": "0xCDD9"
+    },
+    "wEnemyMonSpecies": {
+     "bank": 0,
+     "addr": "0xCDD9"
+    },
+    "wEnemyMonItem": {
+     "bank": 0,
+     "addr": "0xCDDA"
+    },
+    "wEnemyMonDVs": {
+     "bank": 0,
+     "addr": "0xCDDF"
+    },
+    "wEnemyMonLevel": {
+     "bank": 0,
+     "addr": "0xCDE6"
+    },
+    "wEnemyMonHP": {
+     "bank": 0,
+     "addr": "0xCDE9"
+    },
+    "wEnemyMonCatchRate": {
+     "bank": 0,
+     "addr": "0xCDFE"
+    },
+    "wBattleMon": {
+     "bank": 0,
+     "addr": "0xCA02"
+    },
+    "wBattleMonDVs": {
+     "bank": 0,
+     "addr": "0xCA08"
+    },
+    "wBattleShinyPaletteFlags": {
+     "bank": 0,
+     "addr": "0xCAE1"
+    },
+    "wBattleAnimParam": {
+     "bank": 0,
+     "addr": "0xCA5C"
+    },
+    "wBattleResult": {
+     "bank": 0,
+     "addr": "0xCD5D"
+    },
+    "wWildMons": {
+     "bank": 0,
+     "addr": "0xD91E"
+    },
+    "wTimeOfDay": {
+     "bank": 0,
+     "addr": "0xCE3D"
+    },
+    "wMapGroup": {
+     "bank": 0,
+     "addr": "0xD656"
+    },
+    "wMapId": {
+     "bank": 0,
+     "addr": "0xD657"
+    },
+    "wYCoord": {
+     "bank": 0,
+     "addr": "0xD65A"
+    },
+    "wXCoord": {
+     "bank": 0,
+     "addr": "0xD65B"
+    },
+    "wPlayerFacing": {
+     "bank": 0,
+     "addr": "0xCEB4"
+    },
+    "wMapStatus": {
+     "bank": 0,
+     "addr": "0xD637"
+    },
+    "wPlayerName": {
+     "bank": 0,
+     "addr": "0xCE67"
+    },
+    "wPlayerID": {
+     "bank": 0,
+     "addr": "0xCE73"
+    },
+    "wRivalName": {
+     "bank": 0,
+     "addr": "0xD258"
+    },
+    "wMoney": {
+     "bank": 0,
+     "addr": "0xD15D"
+    },
+    "wNumBagItems": {
+     "bank": 0,
+     "addr": "0xD19E"
+    },
+    "wBagItems": {
+     "bank": 0,
+     "addr": "0xD19F"
+    },
+    "wTMsHMs": {
+     "bank": 0,
+     "addr": "0xD165"
+    },
+    "wEventFlags": {
+     "bank": 0,
+     "addr": "0xD41A"
+    },
+    "wOptions": {
+     "bank": 0,
+     "addr": "0xCE5F"
+    },
+    "wSaveFileFlags": {
+     "bank": 0,
+     "addr": "0xCE60"
+    },
+    "wDebugFlags": {
+     "bank": 0,
+     "addr": "0xCE63"
+    },
+    "wJoypadDisable": {
+     "bank": 0,
+     "addr": "0xD4AB"
+    },
+    "wLinkBattleRNs": {
+     "bank": 0,
+     "addr": "0xCDCD"
+    },
+    "wGameData": {
+     "bank": 0,
+     "addr": "0xCE67"
+    },
+    "wGameDataEnd": {
+     "bank": 0,
+     "addr": "0xD639"
+    },
+    "wGameData2": {
+     "bank": 0,
+     "addr": "0xD639"
+    },
+    "wGameData2End": {
+     "bank": 0,
+     "addr": "0xD6AA"
+    },
+    "wPokemonData": {
+     "bank": 0,
+     "addr": "0xD6AA"
+    },
+    "wPokemonDataEnd": {
+     "bank": 0,
+     "addr": "0xDA83"
+    }
+   },
+   "hram": {
+    "hRandomAdd": {
+     "bank": 0,
+     "addr": "0xFFEF"
+    },
+    "hRandomSub": {
+     "bank": 0,
+     "addr": "0xFFF0"
+    },
+    "hRTCRandom": {
+     "bank": 0,
+     "addr": "0xFFF1"
+    },
+    "hBattleTurn": {
+     "bank": 0,
+     "addr": "0xFFF2"
+    },
+    "hJoyState": {
+     "bank": 0,
+     "addr": "0xFFA3"
+    },
+    "hJoypadDown": {
+     "bank": 0,
+     "addr": "0xFF9E"
+    }
+   },
+   "sram": {
+    "sOptions": {
+     "bank": 0,
+     "addr": "0xA600"
+    },
+    "sDebugFlags": {
+     "bank": 0,
+     "addr": "0xA604"
+    },
+    "sGameData": {
+     "bank": 0,
+     "addr": "0xA608"
+    },
+    "sGameDataEnd": {
+     "bank": 0,
+     "addr": "0xADDA"
+    },
+    "sGameData2": {
+     "bank": 0,
+     "addr": "0xADDA"
+    },
+    "sGameData2End": {
+     "bank": 0,
+     "addr": "0xAE4B"
+    },
+    "sPokemonData": {
+     "bank": 1,
+     "addr": "0xA000"
+    },
+    "sBox1": {
+     "bank": 2,
+     "addr": "0xA000"
+    },
+    "sBox1End": {
+     "bank": 2,
+     "addr": "0xA548"
+    },
+    "sBoxChecksum": {
+     "bank": 3,
+     "addr": "0xBFFC"
+    },
+    "sChecksum": {
+     "bank": 3,
+     "addr": "0xBFFD"
+    }
+   },
+   "rom": {
+    "SetSendOutAnimParam": {
+     "bank": 15,
+     "addr": "0x764B"
+    },
+    "Route23_ScriptLoader": {
+     "bank": 54,
+     "addr": "0x7DDD"
+    },
+    "CheckLabDoor": {
+     "bank": 54,
+     "addr": "0x781B"
+    },
+    "CheckShininess": {
+     "bank": 2,
+     "addr": "0x55B0"
+    },
+    "SilentHill_Blocks": {
+     "bank": 54,
+     "addr": "0x40B3"
+    },
+    "Route23_Blocks": {
+     "bank": 54,
+     "addr": "0x727C"
+    },
+    "EvosAttacks": {
+     "bank": 16,
+     "addr": "0x6689"
+    },
+    "RandomSpecies_RaiEnSuiOrUnder": {
+     "bank": 1,
+     "addr": "0x5818"
+    },
+    "CheckSaveFileValid": {
+     "bank": 5,
+     "addr": "0x4F4A"
+    },
+    "SaveCurrentBox": {
+     "bank": 5,
+     "addr": "0x4F6C"
+    },
+    "LoadPokemonDataAndBox": {
+     "bank": 5,
+     "addr": "0x4F94"
+    }
+   },
+   "missing": [],
+   "structs": {
+    "party_mon_length": 48,
+    "box_mon_length": 32,
+    "party_capacity": 6,
+    "box_capacity": 30,
+    "dv_offset_in_mon": 21,
+    "level_offset_in_party_mon": 31,
+    "species_offset": 0,
+    "item_offset": 1,
+    "moves_offset": 2,
+    "ot_id_offset": 6,
+    "exp_offset": 8,
+    "stat_exp_offset": 11,
+    "pp_offset": 23,
+    "party_nickname_length": 6,
+    "party_ot_name_length": 6,
+    "box_nickname_length": 6,
+    "box_ot_name_length": 6
+   }
+  },
+  "jp_silver_debug": {
+   "language": "ja",
+   "version": "silver",
+   "debug_menu": true,
+   "rom_sha1": "4b3fb1876f80626720507be90ee73e780773544e",
+   "wram": {
+    "wPartyCount": {
+     "bank": 0,
+     "addr": "0xD6AA"
+    },
+    "wPartySpecies": {
+     "bank": 0,
+     "addr": "0xD6AB"
+    },
+    "wPartyMons": {
+     "bank": 0,
+     "addr": "0xD6B2"
+    },
+    "wPartyMon1DVs": {
+     "bank": 0,
+     "addr": "0xD6C7"
+    },
+    "wPartyMonOTs": {
+     "bank": 0,
+     "addr": "0xD7D2"
+    },
+    "wPartyMonNicknames": {
+     "bank": 0,
+     "addr": "0xD7F6"
+    },
+    "wPokedexCaught": {
+     "bank": 0,
+     "addr": "0xD81A"
+    },
+    "wPokedexSeen": {
+     "bank": 0,
+     "addr": "0xD83A"
+    },
+    "wBox": {
+     "bank": 0,
+     "addr": "0xDA83"
+    },
+    "wBoxCount": {
+     "bank": 0,
+     "addr": "0xDA83"
+    },
+    "wBoxSpecies": {
+     "bank": 0,
+     "addr": "0xDA84"
+    },
+    "wBoxMons": {
+     "bank": 0,
+     "addr": "0xDAA3"
+    },
+    "wBoxMonOTs": {
+     "bank": 0,
+     "addr": "0xDE63"
+    },
+    "wBoxMonNicknames": {
+     "bank": 0,
+     "addr": "0xDF17"
+    },
+    "wBoxEnd": {
+     "bank": 0,
+     "addr": "0xDFCB"
+    },
+    "wCurBox": {
+     "bank": 0,
+     "addr": "0xD4B6"
+    },
+    "wBattleMode": {
+     "bank": 0,
+     "addr": "0xCE00"
+    },
+    "wLinkMode": {
+     "bank": 0,
+     "addr": "0xCDBD"
+    },
+    "wTempEnemyMonSpecies": {
+     "bank": 0,
+     "addr": "0xCDD7"
+    },
+    "wTempWildMonSpecies": {
+     "bank": 0,
+     "addr": "0xCE01"
+    },
+    "wCurPartyLevel": {
+     "bank": 0,
+     "addr": "0xCDBB"
+    },
+    "wCurPartySpecies": {
+     "bank": 0,
+     "addr": "0xCD78"
+    },
+    "wEnemyMon": {
+     "bank": 0,
+     "addr": "0xCDD9"
+    },
+    "wEnemyMonSpecies": {
+     "bank": 0,
+     "addr": "0xCDD9"
+    },
+    "wEnemyMonItem": {
+     "bank": 0,
+     "addr": "0xCDDA"
+    },
+    "wEnemyMonDVs": {
+     "bank": 0,
+     "addr": "0xCDDF"
+    },
+    "wEnemyMonLevel": {
+     "bank": 0,
+     "addr": "0xCDE6"
+    },
+    "wEnemyMonHP": {
+     "bank": 0,
+     "addr": "0xCDE9"
+    },
+    "wEnemyMonCatchRate": {
+     "bank": 0,
+     "addr": "0xCDFE"
+    },
+    "wBattleMon": {
+     "bank": 0,
+     "addr": "0xCA02"
+    },
+    "wBattleMonDVs": {
+     "bank": 0,
+     "addr": "0xCA08"
+    },
+    "wBattleShinyPaletteFlags": {
+     "bank": 0,
+     "addr": "0xCAE1"
+    },
+    "wBattleAnimParam": {
+     "bank": 0,
+     "addr": "0xCA5C"
+    },
+    "wBattleResult": {
+     "bank": 0,
+     "addr": "0xCD5D"
+    },
+    "wWildMons": {
+     "bank": 0,
+     "addr": "0xD91E"
+    },
+    "wTimeOfDay": {
+     "bank": 0,
+     "addr": "0xCE3D"
+    },
+    "wMapGroup": {
+     "bank": 0,
+     "addr": "0xD656"
+    },
+    "wMapId": {
+     "bank": 0,
+     "addr": "0xD657"
+    },
+    "wYCoord": {
+     "bank": 0,
+     "addr": "0xD65A"
+    },
+    "wXCoord": {
+     "bank": 0,
+     "addr": "0xD65B"
+    },
+    "wPlayerFacing": {
+     "bank": 0,
+     "addr": "0xCEB4"
+    },
+    "wMapStatus": {
+     "bank": 0,
+     "addr": "0xD637"
+    },
+    "wPlayerName": {
+     "bank": 0,
+     "addr": "0xCE67"
+    },
+    "wPlayerID": {
+     "bank": 0,
+     "addr": "0xCE73"
+    },
+    "wRivalName": {
+     "bank": 0,
+     "addr": "0xD258"
+    },
+    "wMoney": {
+     "bank": 0,
+     "addr": "0xD15D"
+    },
+    "wNumBagItems": {
+     "bank": 0,
+     "addr": "0xD19E"
+    },
+    "wBagItems": {
+     "bank": 0,
+     "addr": "0xD19F"
+    },
+    "wTMsHMs": {
+     "bank": 0,
+     "addr": "0xD165"
+    },
+    "wEventFlags": {
+     "bank": 0,
+     "addr": "0xD41A"
+    },
+    "wOptions": {
+     "bank": 0,
+     "addr": "0xCE5F"
+    },
+    "wSaveFileFlags": {
+     "bank": 0,
+     "addr": "0xCE60"
+    },
+    "wDebugFlags": {
+     "bank": 0,
+     "addr": "0xCE63"
+    },
+    "wJoypadDisable": {
+     "bank": 0,
+     "addr": "0xD4AB"
+    },
+    "wLinkBattleRNs": {
+     "bank": 0,
+     "addr": "0xCDCD"
+    },
+    "wGameData": {
+     "bank": 0,
+     "addr": "0xCE67"
+    },
+    "wGameDataEnd": {
+     "bank": 0,
+     "addr": "0xD639"
+    },
+    "wGameData2": {
+     "bank": 0,
+     "addr": "0xD639"
+    },
+    "wGameData2End": {
+     "bank": 0,
+     "addr": "0xD6AA"
+    },
+    "wPokemonData": {
+     "bank": 0,
+     "addr": "0xD6AA"
+    },
+    "wPokemonDataEnd": {
+     "bank": 0,
+     "addr": "0xDA83"
+    }
+   },
+   "hram": {
+    "hRandomAdd": {
+     "bank": 0,
+     "addr": "0xFFEF"
+    },
+    "hRandomSub": {
+     "bank": 0,
+     "addr": "0xFFF0"
+    },
+    "hRTCRandom": {
+     "bank": 0,
+     "addr": "0xFFF1"
+    },
+    "hBattleTurn": {
+     "bank": 0,
+     "addr": "0xFFF2"
+    },
+    "hJoyState": {
+     "bank": 0,
+     "addr": "0xFFA3"
+    },
+    "hJoypadDown": {
+     "bank": 0,
+     "addr": "0xFF9E"
+    }
+   },
+   "sram": {
+    "sOptions": {
+     "bank": 0,
+     "addr": "0xA600"
+    },
+    "sDebugFlags": {
+     "bank": 0,
+     "addr": "0xA604"
+    },
+    "sGameData": {
+     "bank": 0,
+     "addr": "0xA608"
+    },
+    "sGameDataEnd": {
+     "bank": 0,
+     "addr": "0xADDA"
+    },
+    "sGameData2": {
+     "bank": 0,
+     "addr": "0xADDA"
+    },
+    "sGameData2End": {
+     "bank": 0,
+     "addr": "0xAE4B"
+    },
+    "sPokemonData": {
+     "bank": 1,
+     "addr": "0xA000"
+    },
+    "sBox1": {
+     "bank": 2,
+     "addr": "0xA000"
+    },
+    "sBox1End": {
+     "bank": 2,
+     "addr": "0xA548"
+    },
+    "sBoxChecksum": {
+     "bank": 3,
+     "addr": "0xBFFC"
+    },
+    "sChecksum": {
+     "bank": 3,
+     "addr": "0xBFFD"
+    }
+   },
+   "rom": {
+    "SetSendOutAnimParam": {
+     "bank": 15,
+     "addr": "0x764B"
+    },
+    "Route23_ScriptLoader": {
+     "bank": 54,
+     "addr": "0x7DD5"
+    },
+    "CheckLabDoor": {
+     "bank": 54,
+     "addr": "0x781B"
+    },
+    "CheckShininess": {
+     "bank": 2,
+     "addr": "0x55B0"
+    },
+    "SilentHill_Blocks": {
+     "bank": 54,
+     "addr": "0x40B3"
+    },
+    "Route23_Blocks": {
+     "bank": 54,
+     "addr": "0x727C"
+    },
+    "EvosAttacks": {
+     "bank": 16,
+     "addr": "0x6689"
+    },
+    "RandomSpecies_RaiEnSuiOrUnder": {
+     "bank": 1,
+     "addr": "0x5818"
+    },
+    "CheckSaveFileValid": {
+     "bank": 5,
+     "addr": "0x4F4A"
+    },
+    "SaveCurrentBox": {
+     "bank": 5,
+     "addr": "0x4F6C"
+    },
+    "LoadPokemonDataAndBox": {
+     "bank": 5,
+     "addr": "0x4F94"
+    }
+   },
+   "missing": [],
+   "structs": {
+    "party_mon_length": 48,
+    "box_mon_length": 32,
+    "party_capacity": 6,
+    "box_capacity": 30,
+    "dv_offset_in_mon": 21,
+    "level_offset_in_party_mon": 31,
+    "species_offset": 0,
+    "item_offset": 1,
+    "moves_offset": 2,
+    "ot_id_offset": 6,
+    "exp_offset": 8,
+    "stat_exp_offset": 11,
+    "pp_offset": 23,
+    "party_nickname_length": 6,
+    "party_ot_name_length": 6,
+    "box_nickname_length": 6,
+    "box_ot_name_length": 6
+   }
+  },
+  "jp_gold": {
+   "language": "ja",
+   "version": "gold",
+   "debug_menu": false,
+   "rom_sha1": "d8d07adea5d2f9e1fa8c9352b667a0dd3f7fbc94",
+   "wram": {
+    "wPartyCount": {
+     "bank": 0,
+     "addr": "0xD6AA"
+    },
+    "wPartySpecies": {
+     "bank": 0,
+     "addr": "0xD6AB"
+    },
+    "wPartyMons": {
+     "bank": 0,
+     "addr": "0xD6B2"
+    },
+    "wPartyMon1DVs": {
+     "bank": 0,
+     "addr": "0xD6C7"
+    },
+    "wPartyMonOTs": {
+     "bank": 0,
+     "addr": "0xD7D2"
+    },
+    "wPartyMonNicknames": {
+     "bank": 0,
+     "addr": "0xD7F6"
+    },
+    "wPokedexCaught": {
+     "bank": 0,
+     "addr": "0xD81A"
+    },
+    "wPokedexSeen": {
+     "bank": 0,
+     "addr": "0xD83A"
+    },
+    "wBox": {
+     "bank": 0,
+     "addr": "0xDA83"
+    },
+    "wBoxCount": {
+     "bank": 0,
+     "addr": "0xDA83"
+    },
+    "wBoxSpecies": {
+     "bank": 0,
+     "addr": "0xDA84"
+    },
+    "wBoxMons": {
+     "bank": 0,
+     "addr": "0xDAA3"
+    },
+    "wBoxMonOTs": {
+     "bank": 0,
+     "addr": "0xDE63"
+    },
+    "wBoxMonNicknames": {
+     "bank": 0,
+     "addr": "0xDF17"
+    },
+    "wBoxEnd": {
+     "bank": 0,
+     "addr": "0xDFCB"
+    },
+    "wCurBox": {
+     "bank": 0,
+     "addr": "0xD4B6"
+    },
+    "wBattleMode": {
+     "bank": 0,
+     "addr": "0xCE00"
+    },
+    "wLinkMode": {
+     "bank": 0,
+     "addr": "0xCDBD"
+    },
+    "wTempEnemyMonSpecies": {
+     "bank": 0,
+     "addr": "0xCDD7"
+    },
+    "wTempWildMonSpecies": {
+     "bank": 0,
+     "addr": "0xCE01"
+    },
+    "wCurPartyLevel": {
+     "bank": 0,
+     "addr": "0xCDBB"
+    },
+    "wCurPartySpecies": {
+     "bank": 0,
+     "addr": "0xCD78"
+    },
+    "wEnemyMon": {
+     "bank": 0,
+     "addr": "0xCDD9"
+    },
+    "wEnemyMonSpecies": {
+     "bank": 0,
+     "addr": "0xCDD9"
+    },
+    "wEnemyMonItem": {
+     "bank": 0,
+     "addr": "0xCDDA"
+    },
+    "wEnemyMonDVs": {
+     "bank": 0,
+     "addr": "0xCDDF"
+    },
+    "wEnemyMonLevel": {
+     "bank": 0,
+     "addr": "0xCDE6"
+    },
+    "wEnemyMonHP": {
+     "bank": 0,
+     "addr": "0xCDE9"
+    },
+    "wEnemyMonCatchRate": {
+     "bank": 0,
+     "addr": "0xCDFE"
+    },
+    "wBattleMon": {
+     "bank": 0,
+     "addr": "0xCA02"
+    },
+    "wBattleMonDVs": {
+     "bank": 0,
+     "addr": "0xCA08"
+    },
+    "wBattleShinyPaletteFlags": {
+     "bank": 0,
+     "addr": "0xCAE1"
+    },
+    "wBattleAnimParam": {
+     "bank": 0,
+     "addr": "0xCA5C"
+    },
+    "wBattleResult": {
+     "bank": 0,
+     "addr": "0xCD5D"
+    },
+    "wWildMons": {
+     "bank": 0,
+     "addr": "0xD91E"
+    },
+    "wTimeOfDay": {
+     "bank": 0,
+     "addr": "0xCE3D"
+    },
+    "wMapGroup": {
+     "bank": 0,
+     "addr": "0xD656"
+    },
+    "wMapId": {
+     "bank": 0,
+     "addr": "0xD657"
+    },
+    "wYCoord": {
+     "bank": 0,
+     "addr": "0xD65A"
+    },
+    "wXCoord": {
+     "bank": 0,
+     "addr": "0xD65B"
+    },
+    "wPlayerFacing": {
+     "bank": 0,
+     "addr": "0xCEB4"
+    },
+    "wMapStatus": {
+     "bank": 0,
+     "addr": "0xD637"
+    },
+    "wPlayerName": {
+     "bank": 0,
+     "addr": "0xCE67"
+    },
+    "wPlayerID": {
+     "bank": 0,
+     "addr": "0xCE73"
+    },
+    "wRivalName": {
+     "bank": 0,
+     "addr": "0xD258"
+    },
+    "wMoney": {
+     "bank": 0,
+     "addr": "0xD15D"
+    },
+    "wNumBagItems": {
+     "bank": 0,
+     "addr": "0xD19E"
+    },
+    "wBagItems": {
+     "bank": 0,
+     "addr": "0xD19F"
+    },
+    "wTMsHMs": {
+     "bank": 0,
+     "addr": "0xD165"
+    },
+    "wEventFlags": {
+     "bank": 0,
+     "addr": "0xD41A"
+    },
+    "wOptions": {
+     "bank": 0,
+     "addr": "0xCE5F"
+    },
+    "wSaveFileFlags": {
+     "bank": 0,
+     "addr": "0xCE60"
+    },
+    "wDebugFlags": {
+     "bank": 0,
+     "addr": "0xCE63"
+    },
+    "wJoypadDisable": {
+     "bank": 0,
+     "addr": "0xD4AB"
+    },
+    "wLinkBattleRNs": {
+     "bank": 0,
+     "addr": "0xCDCD"
+    },
+    "wGameData": {
+     "bank": 0,
+     "addr": "0xCE67"
+    },
+    "wGameDataEnd": {
+     "bank": 0,
+     "addr": "0xD639"
+    },
+    "wGameData2": {
+     "bank": 0,
+     "addr": "0xD639"
+    },
+    "wGameData2End": {
+     "bank": 0,
+     "addr": "0xD6AA"
+    },
+    "wPokemonData": {
+     "bank": 0,
+     "addr": "0xD6AA"
+    },
+    "wPokemonDataEnd": {
+     "bank": 0,
+     "addr": "0xDA83"
+    }
+   },
+   "hram": {
+    "hRandomAdd": {
+     "bank": 0,
+     "addr": "0xFFEF"
+    },
+    "hRandomSub": {
+     "bank": 0,
+     "addr": "0xFFF0"
+    },
+    "hRTCRandom": {
+     "bank": 0,
+     "addr": "0xFFF1"
+    },
+    "hBattleTurn": {
+     "bank": 0,
+     "addr": "0xFFF2"
+    },
+    "hJoyState": {
+     "bank": 0,
+     "addr": "0xFFA3"
+    },
+    "hJoypadDown": {
+     "bank": 0,
+     "addr": "0xFF9E"
+    }
+   },
+   "sram": {
+    "sOptions": {
+     "bank": 0,
+     "addr": "0xA600"
+    },
+    "sDebugFlags": {
+     "bank": 0,
+     "addr": "0xA604"
+    },
+    "sGameData": {
+     "bank": 0,
+     "addr": "0xA608"
+    },
+    "sGameDataEnd": {
+     "bank": 0,
+     "addr": "0xADDA"
+    },
+    "sGameData2": {
+     "bank": 0,
+     "addr": "0xADDA"
+    },
+    "sGameData2End": {
+     "bank": 0,
+     "addr": "0xAE4B"
+    },
+    "sPokemonData": {
+     "bank": 1,
+     "addr": "0xA000"
+    },
+    "sBox1": {
+     "bank": 2,
+     "addr": "0xA000"
+    },
+    "sBox1End": {
+     "bank": 2,
+     "addr": "0xA548"
+    },
+    "sBoxChecksum": {
+     "bank": 3,
+     "addr": "0xBFFC"
+    },
+    "sChecksum": {
+     "bank": 3,
+     "addr": "0xBFFD"
+    }
+   },
+   "rom": {
+    "SetSendOutAnimParam": {
+     "bank": 15,
+     "addr": "0x764B"
+    },
+    "Route23_ScriptLoader": {
+     "bank": 54,
+     "addr": "0x7DDD"
+    },
+    "CheckLabDoor": {
+     "bank": 54,
+     "addr": "0x781B"
+    },
+    "CheckShininess": {
+     "bank": 2,
+     "addr": "0x55B0"
+    },
+    "SilentHill_Blocks": {
+     "bank": 54,
+     "addr": "0x40B3"
+    },
+    "Route23_Blocks": {
+     "bank": 54,
+     "addr": "0x727C"
+    },
+    "EvosAttacks": {
+     "bank": 16,
+     "addr": "0x6689"
+    },
+    "RandomSpecies_RaiEnSuiOrUnder": {
+     "bank": 1,
+     "addr": "0x5818"
+    },
+    "CheckSaveFileValid": {
+     "bank": 5,
+     "addr": "0x4F26"
+    },
+    "SaveCurrentBox": {
+     "bank": 5,
+     "addr": "0x4F48"
+    },
+    "LoadPokemonDataAndBox": {
+     "bank": 5,
+     "addr": "0x4F70"
+    }
+   },
+   "missing": [],
+   "structs": {
+    "party_mon_length": 48,
+    "box_mon_length": 32,
+    "party_capacity": 6,
+    "box_capacity": 30,
+    "dv_offset_in_mon": 21,
+    "level_offset_in_party_mon": 31,
+    "species_offset": 0,
+    "item_offset": 1,
+    "moves_offset": 2,
+    "ot_id_offset": 6,
+    "exp_offset": 8,
+    "stat_exp_offset": 11,
+    "pp_offset": 23,
+    "party_nickname_length": 6,
+    "party_ot_name_length": 6,
+    "box_nickname_length": 6,
+    "box_ot_name_length": 6
+   }
+  },
+  "jp_silver": {
+   "language": "ja",
+   "version": "silver",
+   "debug_menu": false,
+   "rom_sha1": "ea6b024ebb55b1dba9911de23e71edc548d0b965",
+   "wram": {
+    "wPartyCount": {
+     "bank": 0,
+     "addr": "0xD6AA"
+    },
+    "wPartySpecies": {
+     "bank": 0,
+     "addr": "0xD6AB"
+    },
+    "wPartyMons": {
+     "bank": 0,
+     "addr": "0xD6B2"
+    },
+    "wPartyMon1DVs": {
+     "bank": 0,
+     "addr": "0xD6C7"
+    },
+    "wPartyMonOTs": {
+     "bank": 0,
+     "addr": "0xD7D2"
+    },
+    "wPartyMonNicknames": {
+     "bank": 0,
+     "addr": "0xD7F6"
+    },
+    "wPokedexCaught": {
+     "bank": 0,
+     "addr": "0xD81A"
+    },
+    "wPokedexSeen": {
+     "bank": 0,
+     "addr": "0xD83A"
+    },
+    "wBox": {
+     "bank": 0,
+     "addr": "0xDA83"
+    },
+    "wBoxCount": {
+     "bank": 0,
+     "addr": "0xDA83"
+    },
+    "wBoxSpecies": {
+     "bank": 0,
+     "addr": "0xDA84"
+    },
+    "wBoxMons": {
+     "bank": 0,
+     "addr": "0xDAA3"
+    },
+    "wBoxMonOTs": {
+     "bank": 0,
+     "addr": "0xDE63"
+    },
+    "wBoxMonNicknames": {
+     "bank": 0,
+     "addr": "0xDF17"
+    },
+    "wBoxEnd": {
+     "bank": 0,
+     "addr": "0xDFCB"
+    },
+    "wCurBox": {
+     "bank": 0,
+     "addr": "0xD4B6"
+    },
+    "wBattleMode": {
+     "bank": 0,
+     "addr": "0xCE00"
+    },
+    "wLinkMode": {
+     "bank": 0,
+     "addr": "0xCDBD"
+    },
+    "wTempEnemyMonSpecies": {
+     "bank": 0,
+     "addr": "0xCDD7"
+    },
+    "wTempWildMonSpecies": {
+     "bank": 0,
+     "addr": "0xCE01"
+    },
+    "wCurPartyLevel": {
+     "bank": 0,
+     "addr": "0xCDBB"
+    },
+    "wCurPartySpecies": {
+     "bank": 0,
+     "addr": "0xCD78"
+    },
+    "wEnemyMon": {
+     "bank": 0,
+     "addr": "0xCDD9"
+    },
+    "wEnemyMonSpecies": {
+     "bank": 0,
+     "addr": "0xCDD9"
+    },
+    "wEnemyMonItem": {
+     "bank": 0,
+     "addr": "0xCDDA"
+    },
+    "wEnemyMonDVs": {
+     "bank": 0,
+     "addr": "0xCDDF"
+    },
+    "wEnemyMonLevel": {
+     "bank": 0,
+     "addr": "0xCDE6"
+    },
+    "wEnemyMonHP": {
+     "bank": 0,
+     "addr": "0xCDE9"
+    },
+    "wEnemyMonCatchRate": {
+     "bank": 0,
+     "addr": "0xCDFE"
+    },
+    "wBattleMon": {
+     "bank": 0,
+     "addr": "0xCA02"
+    },
+    "wBattleMonDVs": {
+     "bank": 0,
+     "addr": "0xCA08"
+    },
+    "wBattleShinyPaletteFlags": {
+     "bank": 0,
+     "addr": "0xCAE1"
+    },
+    "wBattleAnimParam": {
+     "bank": 0,
+     "addr": "0xCA5C"
+    },
+    "wBattleResult": {
+     "bank": 0,
+     "addr": "0xCD5D"
+    },
+    "wWildMons": {
+     "bank": 0,
+     "addr": "0xD91E"
+    },
+    "wTimeOfDay": {
+     "bank": 0,
+     "addr": "0xCE3D"
+    },
+    "wMapGroup": {
+     "bank": 0,
+     "addr": "0xD656"
+    },
+    "wMapId": {
+     "bank": 0,
+     "addr": "0xD657"
+    },
+    "wYCoord": {
+     "bank": 0,
+     "addr": "0xD65A"
+    },
+    "wXCoord": {
+     "bank": 0,
+     "addr": "0xD65B"
+    },
+    "wPlayerFacing": {
+     "bank": 0,
+     "addr": "0xCEB4"
+    },
+    "wMapStatus": {
+     "bank": 0,
+     "addr": "0xD637"
+    },
+    "wPlayerName": {
+     "bank": 0,
+     "addr": "0xCE67"
+    },
+    "wPlayerID": {
+     "bank": 0,
+     "addr": "0xCE73"
+    },
+    "wRivalName": {
+     "bank": 0,
+     "addr": "0xD258"
+    },
+    "wMoney": {
+     "bank": 0,
+     "addr": "0xD15D"
+    },
+    "wNumBagItems": {
+     "bank": 0,
+     "addr": "0xD19E"
+    },
+    "wBagItems": {
+     "bank": 0,
+     "addr": "0xD19F"
+    },
+    "wTMsHMs": {
+     "bank": 0,
+     "addr": "0xD165"
+    },
+    "wEventFlags": {
+     "bank": 0,
+     "addr": "0xD41A"
+    },
+    "wOptions": {
+     "bank": 0,
+     "addr": "0xCE5F"
+    },
+    "wSaveFileFlags": {
+     "bank": 0,
+     "addr": "0xCE60"
+    },
+    "wDebugFlags": {
+     "bank": 0,
+     "addr": "0xCE63"
+    },
+    "wJoypadDisable": {
+     "bank": 0,
+     "addr": "0xD4AB"
+    },
+    "wLinkBattleRNs": {
+     "bank": 0,
+     "addr": "0xCDCD"
+    },
+    "wGameData": {
+     "bank": 0,
+     "addr": "0xCE67"
+    },
+    "wGameDataEnd": {
+     "bank": 0,
+     "addr": "0xD639"
+    },
+    "wGameData2": {
+     "bank": 0,
+     "addr": "0xD639"
+    },
+    "wGameData2End": {
+     "bank": 0,
+     "addr": "0xD6AA"
+    },
+    "wPokemonData": {
+     "bank": 0,
+     "addr": "0xD6AA"
+    },
+    "wPokemonDataEnd": {
+     "bank": 0,
+     "addr": "0xDA83"
+    }
+   },
+   "hram": {
+    "hRandomAdd": {
+     "bank": 0,
+     "addr": "0xFFEF"
+    },
+    "hRandomSub": {
+     "bank": 0,
+     "addr": "0xFFF0"
+    },
+    "hRTCRandom": {
+     "bank": 0,
+     "addr": "0xFFF1"
+    },
+    "hBattleTurn": {
+     "bank": 0,
+     "addr": "0xFFF2"
+    },
+    "hJoyState": {
+     "bank": 0,
+     "addr": "0xFFA3"
+    },
+    "hJoypadDown": {
+     "bank": 0,
+     "addr": "0xFF9E"
+    }
+   },
+   "sram": {
+    "sOptions": {
+     "bank": 0,
+     "addr": "0xA600"
+    },
+    "sDebugFlags": {
+     "bank": 0,
+     "addr": "0xA604"
+    },
+    "sGameData": {
+     "bank": 0,
+     "addr": "0xA608"
+    },
+    "sGameDataEnd": {
+     "bank": 0,
+     "addr": "0xADDA"
+    },
+    "sGameData2": {
+     "bank": 0,
+     "addr": "0xADDA"
+    },
+    "sGameData2End": {
+     "bank": 0,
+     "addr": "0xAE4B"
+    },
+    "sPokemonData": {
+     "bank": 1,
+     "addr": "0xA000"
+    },
+    "sBox1": {
+     "bank": 2,
+     "addr": "0xA000"
+    },
+    "sBox1End": {
+     "bank": 2,
+     "addr": "0xA548"
+    },
+    "sBoxChecksum": {
+     "bank": 3,
+     "addr": "0xBFFC"
+    },
+    "sChecksum": {
+     "bank": 3,
+     "addr": "0xBFFD"
+    }
+   },
+   "rom": {
+    "SetSendOutAnimParam": {
+     "bank": 15,
+     "addr": "0x764B"
+    },
+    "Route23_ScriptLoader": {
+     "bank": 54,
+     "addr": "0x7DD5"
+    },
+    "CheckLabDoor": {
+     "bank": 54,
+     "addr": "0x781B"
+    },
+    "CheckShininess": {
+     "bank": 2,
+     "addr": "0x55B0"
+    },
+    "SilentHill_Blocks": {
+     "bank": 54,
+     "addr": "0x40B3"
+    },
+    "Route23_Blocks": {
+     "bank": 54,
+     "addr": "0x727C"
+    },
+    "EvosAttacks": {
+     "bank": 16,
+     "addr": "0x6689"
+    },
+    "RandomSpecies_RaiEnSuiOrUnder": {
+     "bank": 1,
+     "addr": "0x5818"
+    },
+    "CheckSaveFileValid": {
+     "bank": 5,
+     "addr": "0x4F26"
+    },
+    "SaveCurrentBox": {
+     "bank": 5,
+     "addr": "0x4F48"
+    },
+    "LoadPokemonDataAndBox": {
+     "bank": 5,
+     "addr": "0x4F70"
+    }
+   },
+   "missing": [],
+   "structs": {
+    "party_mon_length": 48,
+    "box_mon_length": 32,
+    "party_capacity": 6,
+    "box_capacity": 30,
+    "dv_offset_in_mon": 21,
+    "level_offset_in_party_mon": 31,
+    "species_offset": 0,
+    "item_offset": 1,
+    "moves_offset": 2,
+    "ot_id_offset": 6,
+    "exp_offset": 8,
+    "stat_exp_offset": 11,
+    "pp_offset": 23,
+    "party_nickname_length": 6,
+    "party_ot_name_length": 6,
+    "box_nickname_length": 6,
+    "box_ot_name_length": 6
+   }
+  },
+  "en_gold": {
+   "language": "en",
+   "version": "gold",
+   "debug_menu": true,
+   "rom_sha1": "7078204ef34f581deeaff319d33ddcd6e477225d",
+   "wram": {
+    "wPartyCount": {
+     "bank": 0,
+     "addr": "0xD6AA"
+    },
+    "wPartySpecies": {
+     "bank": 0,
+     "addr": "0xD6AB"
+    },
+    "wPartyMons": {
+     "bank": 0,
+     "addr": "0xD6B2"
+    },
+    "wPartyMon1DVs": {
+     "bank": 0,
+     "addr": "0xD6C7"
+    },
+    "wPartyMonOTs": {
+     "bank": 0,
+     "addr": "0xD7D2",
+     "en_label": "wPartyMonOT"
+    },
+    "wPartyMonNicknames": {
+     "bank": 0,
+     "addr": "0xD7F6"
+    },
+    "wPokedexCaught": {
+     "bank": 0,
+     "addr": "0xD838",
+     "en_label": "wPokedexOwned"
+    },
+    "wPokedexSeen": {
+     "bank": 0,
+     "addr": "0xD858"
+    },
+    "wBox": {
+     "bank": 0,
+     "addr": "0xDA83",
+     "en_label": "wBoxListLength"
+    },
+    "wBoxCount": {
+     "bank": 0,
+     "addr": "0xDA83",
+     "en_label": "wBoxListLength"
+    },
+    "wBoxSpecies": {
+     "bank": 0,
+     "addr": "0xDA84",
+     "en_label": "wBoxList"
+    },
+    "wBoxMons": {
+     "bank": 0,
+     "addr": "0xDAA3",
+     "from": "jp_gold_debug (English tree has no label; same SRAM layout and same bank bytes, checked for CheckShininess)"
+    },
+    "wBoxMonOTs": {
+     "bank": 0,
+     "addr": "0xDE63",
+     "en_label": "wde63"
+    },
+    "wBoxMonNicknames": {
+     "bank": 0,
+     "addr": "0xDF17",
+     "en_label": "wdf17"
+    },
+    "wBoxEnd": {
+     "bank": 0,
+     "addr": "0xDFCB",
+     "en_label": "wdfcb"
+    },
+    "wCurBox": {
+     "bank": 0,
+     "addr": "0xD4B6",
+     "en_label": "wd4b6"
+    },
+    "wBattleMode": {
+     "bank": 0,
+     "addr": "0xCE00"
+    },
+    "wLinkMode": {
+     "bank": 0,
+     "addr": "0xCDBD"
+    },
+    "wTempEnemyMonSpecies": {
+     "bank": 0,
+     "addr": "0xCDD7",
+     "en_label": "wcdd7"
+    },
+    "wTempWildMonSpecies": {
+     "bank": 0,
+     "addr": "0xCE01",
+     "en_label": "wce01"
+    },
+    "wCurPartyLevel": {
+     "bank": 0,
+     "addr": "0xCDBB"
+    },
+    "wCurPartySpecies": {
+     "bank": 0,
+     "addr": "0xCD78",
+     "en_label": "wMonDexIndex"
+    },
+    "wEnemyMon": {
+     "bank": 0,
+     "addr": "0xCDD9",
+     "en_label": "wcdd9"
+    },
+    "wEnemyMonSpecies": {
+     "bank": 0,
+     "addr": "0xCDD9",
+     "en_label": "wcdd9"
+    },
+    "wEnemyMonItem": {
+     "bank": 0,
+     "addr": "0xCDDA",
+     "en_label": "wcdda"
+    },
+    "wEnemyMonDVs": {
+     "bank": 0,
+     "addr": "0xCDDF",
+     "en_label": "wcddf"
+    },
+    "wEnemyMonLevel": {
+     "bank": 0,
+     "addr": "0xCDE6",
+     "en_label": "wcde6"
+    },
+    "wEnemyMonHP": {
+     "bank": 0,
+     "addr": "0xCDE9",
+     "en_label": "wcde9"
+    },
+    "wEnemyMonCatchRate": {
+     "bank": 0,
+     "addr": "0xCDFE",
+     "from": "jp_gold_debug (same layout below 0xD7F6)"
+    },
+    "wBattleMon": {
+     "bank": 0,
+     "addr": "0xCA02",
+     "from": "jp_gold_debug (same layout below 0xD7F6)"
+    },
+    "wBattleMonDVs": {
+     "bank": 0,
+     "addr": "0xCA08",
+     "en_label": "wca08"
+    },
+    "wBattleShinyPaletteFlags": {
+     "bank": 0,
+     "addr": "0xCAE1",
+     "from": "jp_gold_debug (same layout below 0xD7F6)"
+    },
+    "wBattleAnimParam": {
+     "bank": 0,
+     "addr": "0xCA5C",
+     "en_label": "wca5c"
+    },
+    "wBattleResult": {
+     "bank": 0,
+     "addr": "0xCD5D",
+     "from": "jp_gold_debug (same layout below 0xD7F6)"
+    },
+    "wWildMons": {
+     "bank": 0,
+     "addr": "0xD91B"
+    },
+    "wTimeOfDay": {
+     "bank": 0,
+     "addr": "0xCE3D"
+    },
+    "wMapGroup": {
+     "bank": 0,
+     "addr": "0xD656"
+    },
+    "wMapId": {
+     "bank": 0,
+     "addr": "0xD657"
+    },
+    "wYCoord": {
+     "bank": 0,
+     "addr": "0xD65A"
+    },
+    "wXCoord": {
+     "bank": 0,
+     "addr": "0xD65B"
+    },
+    "wPlayerFacing": {
+     "bank": 0,
+     "addr": "0xCEB4"
+    },
+    "wMapStatus": {
+     "bank": 0,
+     "addr": "0xD637",
+     "from": "jp_gold_debug (same layout below 0xD7F6)"
+    },
+    "wPlayerName": {
+     "bank": 0,
+     "addr": "0xCE67"
+    },
+    "wPlayerID": {
+     "bank": 0,
+     "addr": "0xCE73",
+     "en_label": "wce73"
+    },
+    "wRivalName": {
+     "bank": 0,
+     "addr": "0xD258"
+    },
+    "wMoney": {
+     "bank": 0,
+     "addr": "0xD15D",
+     "en_label": "wd15d"
+    },
+    "wNumBagItems": {
+     "bank": 0,
+     "addr": "0xD19E"
+    },
+    "wBagItems": {
+     "bank": 0,
+     "addr": "0xD19F",
+     "from": "jp_gold_debug (same layout below 0xD7F6)"
+    },
+    "wTMsHMs": {
+     "bank": 0,
+     "addr": "0xD165"
+    },
+    "wEventFlags": {
+     "bank": 0,
+     "addr": "0xD41A",
+     "en_label": "wd41a"
+    },
+    "wOptions": {
+     "bank": 0,
+     "addr": "0xD35F"
+    },
+    "wSaveFileFlags": {
+     "bank": 0,
+     "addr": "0xCE60",
+     "en_label": "wce60"
+    },
+    "wDebugFlags": {
+     "bank": 0,
+     "addr": "0xCE63"
+    },
+    "wJoypadDisable": {
+     "bank": 0,
+     "addr": "0xD4AB",
+     "from": "jp_gold_debug (same layout below 0xD7F6)"
+    },
+    "wLinkBattleRNs": {
+     "bank": 0,
+     "addr": "0xCDCD"
+    },
+    "wGameData": {
+     "bank": 0,
+     "addr": "0xCE67",
+     "from": "jp_gold_debug (same layout below 0xD7F6)"
+    },
+    "wGameDataEnd": {
+     "bank": 0,
+     "addr": "0xD639",
+     "from": "jp_gold_debug (same layout below 0xD7F6)"
+    },
+    "wGameData2": {
+     "bank": 0,
+     "addr": "0xD639",
+     "from": "jp_gold_debug (same layout below 0xD7F6)"
+    },
+    "wGameData2End": {
+     "bank": 0,
+     "addr": "0xD6AA",
+     "from": "jp_gold_debug (same layout below 0xD7F6)"
+    },
+    "wPokemonData": {
+     "bank": 0,
+     "addr": "0xD6AA",
+     "from": "jp_gold_debug (same layout below 0xD7F6)"
+    },
+    "wPokemonDataEnd": {
+     "bank": 0,
+     "addr": "0xDA83",
+     "from": "jp_gold_debug (English tree has no label; same SRAM layout and same bank bytes, checked for CheckShininess)"
+    }
+   },
+   "hram": {
+    "hRandomAdd": {
+     "bank": 0,
+     "addr": "0xFFEF"
+    },
+    "hRandomSub": {
+     "bank": 0,
+     "addr": "0xFFF0"
+    },
+    "hRTCRandom": {
+     "bank": 0,
+     "addr": "0xFFF1"
+    },
+    "hBattleTurn": {
+     "bank": 0,
+     "addr": "0xFFF2"
+    },
+    "hJoyState": {
+     "bank": 0,
+     "addr": "0xFFA3"
+    },
+    "hJoypadDown": {
+     "bank": 0,
+     "addr": "0xFF9E"
+    }
+   },
+   "sram": {
+    "sOptions": {
+     "bank": 0,
+     "addr": "0xA600",
+     "en_label": "s0_a600"
+    },
+    "sDebugFlags": {
+     "bank": 0,
+     "addr": "0xA604",
+     "from": "jp_gold_debug (English tree has no label; same SRAM layout and same bank bytes, checked for CheckShininess)"
+    },
+    "sGameData": {
+     "bank": 0,
+     "addr": "0xA608",
+     "from": "jp_gold_debug (English tree has no label; same SRAM layout and same bank bytes, checked for CheckShininess)"
+    },
+    "sGameDataEnd": {
+     "bank": 0,
+     "addr": "0xADDA",
+     "from": "jp_gold_debug (English tree has no label; same SRAM layout and same bank bytes, checked for CheckShininess)"
+    },
+    "sGameData2": {
+     "bank": 0,
+     "addr": "0xADDA",
+     "from": "jp_gold_debug (English tree has no label; same SRAM layout and same bank bytes, checked for CheckShininess)"
+    },
+    "sGameData2End": {
+     "bank": 0,
+     "addr": "0xAE4B",
+     "from": "jp_gold_debug (English tree has no label; same SRAM layout and same bank bytes, checked for CheckShininess)"
+    },
+    "sPokemonData": {
+     "bank": 1,
+     "addr": "0xA000",
+     "from": "jp_gold_debug (English tree has no label; same SRAM layout and same bank bytes, checked for CheckShininess)"
+    },
+    "sBox1": {
+     "bank": 2,
+     "addr": "0xA000",
+     "from": "jp_gold_debug (English tree has no label; same SRAM layout and same bank bytes, checked for CheckShininess)"
+    },
+    "sBox1End": {
+     "bank": 2,
+     "addr": "0xA548",
+     "from": "jp_gold_debug (English tree has no label; same SRAM layout and same bank bytes, checked for CheckShininess)"
+    },
+    "sBoxChecksum": {
+     "bank": 3,
+     "addr": "0xBFFC",
+     "from": "jp_gold_debug (English tree has no label; same SRAM layout and same bank bytes, checked for CheckShininess)"
+    },
+    "sChecksum": {
+     "bank": 3,
+     "addr": "0xBFFD",
+     "from": "jp_gold_debug (English tree has no label; same SRAM layout and same bank bytes, checked for CheckShininess)"
+    }
+   },
+   "rom": {
+    "SetSendOutAnimParam": {
+     "bank": 15,
+     "addr": "0x764B"
+    },
+    "RouteSilentEast_ScriptLoader": {
+     "bank": 54,
+     "addr": "0x7FE6"
+    },
+    "CheckLabDoor": {
+     "bank": 54,
+     "addr": "0x781B"
+    },
+    "CheckShininess": {
+     "bank": 2,
+     "addr": "0x55B0",
+     "from": "jp_gold_debug (English tree has no label; same SRAM layout and same bank bytes, checked for CheckShininess)"
+    },
+    "SilentHill_Blocks": {
+     "bank": 54,
+     "addr": "0x40B3"
+    },
+    "RouteSilentEast_Blocks": {
+     "bank": 54,
+     "addr": "0x727C"
+    },
+    "EvosAttacks": {
+     "bank": 16,
+     "addr": "0x6689"
+    },
+    "RandomUnder246": {
+     "bank": 1,
+     "addr": "0x5815"
+    },
+    "CheckSaveFileValid": {
+     "bank": 5,
+     "addr": "0x4F4A"
+    },
+    "SaveCurrentBox": {
+     "bank": 5,
+     "addr": "0x4F6C"
+    },
+    "LoadPokemonDataAndBox": {
+     "bank": 5,
+     "addr": "0x4F94"
+    }
+   },
+   "missing": [],
+   "structs": {
+    "party_mon_length": 48,
+    "box_mon_length": 32,
+    "party_capacity": 6,
+    "box_capacity": 30,
+    "dv_offset_in_mon": 21,
+    "level_offset_in_party_mon": 31,
+    "species_offset": 0,
+    "item_offset": 1,
+    "moves_offset": 2,
+    "ot_id_offset": 6,
+    "exp_offset": 8,
+    "stat_exp_offset": 11,
+    "pp_offset": 23,
+    "party_nickname_length": 11,
+    "party_ot_name_length": 6,
+    "box_nickname_length": 6,
+    "box_ot_name_length": 6
+   }
+  }
+ }
+}

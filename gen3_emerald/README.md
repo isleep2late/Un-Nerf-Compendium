@@ -53,3 +53,7 @@ Modified files from PKHeX master (net10): `PK3.cs`, `G3PKM.cs`, `EditPK3.cs`, `P
 ## BPS keyed to the No-Intro dump
 
 `bps/Emerald_UnNerf_Full.bps` is `Emerald_UnNerf_Full.xdelta` re-keyed to `Pokemon - Emerald Version (USA, Europe).gba` (CRC32 `1F1C08FB`), plus an xdelta without secondary compression; expected dump and target hashes are in `bps/SOURCES.md`.
+
+## Untested post-game draft (2026-12-01)
+
+`postgame-untested/` holds an **UNTESTED DRAFT**, written and built but never played. A fourth IPS on top of `3_Emerald_Full_Hackmons_v3.ips`: TMs, vitamins, gifts and legendaries come back, the Mystery Gift man hands out the event tickets, Steven gives TM47 again, Mirage Island (three variants). Nothing above in this README changes. Read `postgame-untested/README.md` first and keep a backup of your save.

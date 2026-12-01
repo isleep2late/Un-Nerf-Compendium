@@ -1,0 +1,49 @@
+diff -ruN a/tools/glitchlib.py b/tools/glitchlib.py
+--- a/tools/glitchlib.py	2026-12-01 12:59:44.469532134 -0500
++++ b/tools/glitchlib.py	2026-12-01 12:59:44.506532940 -0500
+@@ -8,12 +8,14 @@
+ SAFE_LISTS = {
+     "midori": [0xF8],
+     "ao": [0xC0, 0xCE],
+-    "red": [0xFE],
+-    "green": [0xFE],
++    "red": [],
++    "green": [],
+     "blue": [0xF8],
+ }
+ 
+-HELD_OUT = {"red": [0xC9, 0xDA], "green": [0xC9, 0xDA]}
++HELD_OUT = {"red": [0xC9, 0xDA, 0xFE], "green": [0xC9, 0xDA, 0xFE]}
++
++SERIAL_BYTES = {0xFD: "serial preamble byte", 0xFE: "serial no-data byte"}
+ 
+ def P(s):
+     out = b""
+@@ -214,6 +216,8 @@
+             reasons.append("index 0")
+         if i == 0xFF:
+             reasons.append("index $FF is the species list terminator")
++        if i in SERIAL_BYTES:
++            reasons.append("index $%02X is the link %s" % (i, SERIAL_BYTES[i]))
+         if i in special:
+             reasons.append("fossil/ghost special")
+         hb = rd(bb, (ba + ((dex - 1) & 255) * 28) & 0xFFFF, 28)
+diff -ruN a/tools/postgame_data.py b/tools/postgame_data.py
+--- a/tools/postgame_data.py	2026-12-01 12:59:44.478532330 -0500
++++ b/tools/postgame_data.py	2026-12-01 12:59:44.515533136 -0500
+@@ -46,6 +46,7 @@
+     ("R23-a", "ROUTE_23", [((2, 4), 0x42, 0x2A)]),
+     ("R23-b", "ROUTE_23", [((4, 7), 0x42, 0x2A)]),
+     ("R23-c", "ROUTE_23", [((2, 8), 0x42, 0x2A)]),
++    ("R23-d", "ROUTE_23", [((0, 68), 0x18, 0x41), ((0, 69), 0x2C, 0x41), ((0, 71), 0x01, 0x2C)]),
+     ("R23-e", "ROUTE_23", [((8, 68), 0x1A, 0x41), ((8, 69), 0x28, 0x41)]),
+     ("Saffron-top-left", "SAFFRON_CITY", [((1, 0), 0x52, 0x0A), ((5, 0), 0x4F, 0x0F)]),
+     ("Saffron-top-right", "SAFFRON_CITY", [((19, 0), 0x39, 0x08), ((19, 1), 0x00, 0x4D)]),
+@@ -55,6 +56,7 @@
+     ("Pewter-SW", "PEWTER_CITY", [((2, 16), 0x51, 0x0A), ((0, 17), 0x0A, 0x0F)] + _cells(range(1, 6), [17], 0x0A, 0x52)),
+     ("Cerulean-SW", "CERULEAN_CITY", _cells([0], range(13, 17), 0x74, 0x4E) + [((0, 17), 0x74, 0x50)] + _cells(range(1, 5), [17], 0x74, 0x77) + [((2, 16), 0x50, 0x52)]),
+     ("Vermilion-NE", "VERMILION_CITY", _cells(range(15, 19), [0], 0x31, 0x51) + [((19, 0), 0x31, 0x3A)] + _cells([19], range(1, 4), 0x31, 0x4D) + [((15, 1), 0x77, 0x08)]),
++    ("Vermilion-NE-edges", "VERMILION_CITY", _cells(range(12, 15), [0], 0x31, 0x51) + _cells([19], range(4, 6), 0x31, 0x4D) + [((19, 6), 0x77, 0x4F)]),
+ ]
+ 
+ KIND_GRASS, KIND_WATER, KIND_ANY = 1, 2, 3

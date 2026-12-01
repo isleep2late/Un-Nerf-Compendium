@@ -1,0 +1,591 @@
+--- a/constants/unnerf_constants.asm
++++ b/constants/unnerf_constants.asm
+@@ -1,6 +1,13 @@
+ DEF UNNERF_BANK07_SIZE EQU 20
+ DEF UNNERF_BANK0F_SIZE EQU 19
+-DEF UNNERF_BANK3F_SIZE EQU 671
+-DEF UNNERF_BANK03_SIZE EQU 157
+-DEF UNNERF_BANK00_SIZE EQU 14
++DEF UNNERF_BANK3F_SIZE EQU 1407
++DEF UNNERF_BANK03_SIZE EQU 166
++DEF UNNERF_BANK00_SIZE EQU 23
+ DEF UNNERF_OAK_LAB_TEXT_ID EQU $cf
++DEF UNNERF_BAY_EAST_X EQU 4
++DEF UNNERF_BAY_LEVEL EQU 100
++DEF UNNERF_BAY_ENTRY_SIZE EQU 1 + NUM_MOVES
++DEF UNNERF_DVS_MAX EQU $ffff
++DEF UNNERF_DVS_SHINY EQU $faaa
++DEF UNNERF_STAT_EXP_BONUS EQU $ff >> 2
++ASSERT UNNERF_BAY_LEVEL == 100
+--- a/engine/battle/unnerf_battle_moves.asm
++++ b/engine/battle/unnerf_battle_moves.asm
+@@ -3,4 +3,4 @@
+ 	ld a, [wIsInBattle]
+ 	cp 2
+ 	ret nc
+-	farjp UnNerfBattleMovesBody
++	farjp UnNerfBattleHook
+--- a/engine/battle/wild_encounters.asm
++++ b/engine/battle/wild_encounters.asm
+@@ -76,15 +76,12 @@
+ 	ld a, [hl]
+ 	ld [wCurPartySpecies], a
+ 	ld [wEnemyMonSpecies2], a
+-	ld a, [wRepelRemainingSteps]
+-	and a
+-	jr z, .willEncounter
+-	ld a, [wPartyMon1Level]
+-	ld b, a
+-	ld a, [wCurEnemyLevel]
+-	cp b
+-	jr c, .CantEncounter2 ; repel prevents encounters if the leading party mon's level is higher than the wild mon
++	ld b, BANK(UnNerfWildHook)
++	ld hl, UnNerfWildHook
++	call Bankswitch
++	jr c, .CantEncounter2
+ 	jr .willEncounter
++	ds 6, 0
+ .lastRepelStep
+ 	ld [wRepelRemainingSteps], a
+ 	ld a, TEXT_REPEL_WORE_OFF
+--- a/engine/events/pokedex_rating.asm
++++ b/engine/events/pokedex_rating.asm
+@@ -158,7 +158,7 @@
+ 	line "もはや　プロフェッショナル　じゃ！"
+ 	done
+ 
+-DexRatingText_Own140To149:
++DexRatingText_Own140To149::
+ 	text "わしゃ　もう　いうことは　ない！"
+ 	line "きみが　#はかせ　じゃ！"
+ 	done
+--- a/engine/items/item_effects.asm
++++ b/engine/items/item_effects.asm
+@@ -3141,13 +3141,9 @@
+ 	ldh a, [hExperience + 2]
+ 	ld [de], a
+ 	inc de
+-	xor a
+-	ld b, NUM_STATS * 2
+-.statLoop
+-	ld [de], a
+-	inc de
+-	dec b
+-	jr nz, .statLoop
++	ld b, BANK(UnNerfBoxStatExp)
++	ld hl, UnNerfBoxStatExp
++	call Bankswitch
+ 
+ 	ld hl, wEnemyMonDVs
+ 	ld a, [hli]
+--- a/engine/pokemon/add_mon.asm
++++ b/engine/pokemon/add_mon.asm
+@@ -220,13 +220,9 @@
+ 	inc de
+ 	ldh a, [hExperience + 2]
+ 	ld [de], a
+-	xor a
+-	ld b, NUM_STATS * 2
+-.writeEVsLoop              ; set all EVs to 0
+-	inc de
+-	ld [de], a
+-	dec b
+-	jr nz, .writeEVsLoop
++	ld b, BANK(UnNerfPartyStatExp)
++	ld hl, UnNerfPartyStatExp
++	call Bankswitch
+ 	inc de
+ 	inc de
+ 	pop hl
+--- a/engine/pokemon/unnerf_add_mon_moves.asm
++++ b/engine/pokemon/unnerf_add_mon_moves.asm
+@@ -2,6 +2,8 @@
+ 	push de
+ 	predef WriteMonMoves
+ 	pop de
++	callfar UnNerfAddMonBay
++	ret c
+ 	ld hl, MON_DVS + 1 - MON_MOVES
+ 	add hl, de
+ 	ld c, [hl]
+--- a/engine/unnerf_bank3f.asm
++++ b/engine/unnerf_bank3f.asm
+@@ -172,9 +172,16 @@
+ 	done
+ 
+ .DefeatedText:
+-	text "ほっほう！　みごとじゃ！"
+-	line "また　いつでも　かかって　こい！"
+-	prompt
++	text_asm
++	ld b, BANK(DexRatingText_Own140To149)
++	ld hl, DexRatingText_Own140To149
++	call FarPrintText
++	ld hl, .WaitText
++	ret
++
++.WaitText:
++	text_promptbutton
++	text_end
+ 
+ UnNerfOakAfterBattle::
+ 	ld a, [wTrainerClass]
+@@ -215,7 +222,11 @@
+ 	dw UnNerfOakLabText
+ 
+ UnNerfOakLabText:
+-	text "オーキド『いや　まいった！"
+-	line "<PLAYER>は　つよく　なったのう"
+-	done
++	text_asm
++	ld b, BANK(ChampionsRoomOakCongratulatesPlayerText)
++	ld hl, ChampionsRoomOakCongratulatesPlayerText + 1
++	call Bankswitch
++	jp TextScriptEnd
++
++INCLUDE "engine/unnerf_route1.asm"
+ UnNerfBank3FEnd:
+--- a/engine/unnerf_route1.asm
++++ b/engine/unnerf_route1.asm
+@@ -0,0 +1,330 @@
++UnNerfInBayBattle::
++	ld a, [wIsInBattle]
++	dec a
++	ret nz
++UnNerfInSideGrass::
++	call UnNerfRoute1Unlocked
++	ret nz
++	ld a, [wXCoord]
++	cp UNNERF_BAY_EAST_X
++	jr nc, .no
++	xor a
++	ret
++.no
++	or 1
++	ret
++
++UnNerfRoute1Unlocked:
++	ld a, [wCurMap]
++	cp ROUTE_1
++	ret nz
++	ld a, [wNumHoFTeams]
++	and a
++	jr z, .no
++	xor a
++	ret
++.no
++	inc a
++	ret
++
++UnNerfRoute1Open::
++	call UnNerfRoute1Unlocked
++	ret nz
++	ld hl, UnNerfRoute1Edits
++	ld c, (UnNerfRoute1EditsEnd - UnNerfRoute1Edits) / 3
++.loop
++	ld a, [hli]
++	ld e, a
++	ld a, [hli]
++	ld d, a
++	ld a, [hli]
++	ld [de], a
++	dec c
++	jr nz, .loop
++	ret
++
++UnNerfRoute1Edits:
++	unnerf_route1_block 1, 6, $0f
++	unnerf_route1_block 0, 7, $13
++	unnerf_route1_block 1, 7, $0b
++	unnerf_route1_block 0, 8, $13
++	unnerf_route1_block 1, 8, $0b
++	unnerf_route1_block 1, 9, $13
++UnNerfRoute1EditsEnd:
++
++UnNerfWildHook::
++	call UnNerfInSideGrass
++	jr nz, .repel
++.pick
++	call Random
++	ld hl, 0
++	call .scale
++	ld l, h
++	ld h, 0
++	ldh a, [hRandomSub]
++	call .scale
++	ld c, h
++	ld b, 0
++	ld h, b
++	ld l, c
++	add hl, hl
++	add hl, hl
++	add hl, bc
++	ld bc, UnNerfBayTable
++	add hl, bc
++	ld a, [hl]
++	ld [wCurPartySpecies], a
++	ld [wEnemyMonSpecies2], a
++	ld a, UNNERF_BAY_LEVEL
++	ld [wCurEnemyLevel], a
++.repel
++	ld a, [wRepelRemainingSteps]
++	and a
++	ret z
++	ld a, [wPartyMon1Level]
++	ld b, a
++	ld a, [wCurEnemyLevel]
++	cp b
++	ret
++
++.scale
++	ld e, a
++	ld d, 0
++	ld b, (UnNerfBayTableEnd - UnNerfBayTable) / UNNERF_BAY_ENTRY_SIZE
++.scaleLoop
++	add hl, de
++	dec b
++	jr nz, .scaleLoop
++	ret
++
++UnNerfBayMoves:
++	ld c, a
++	ld hl, UnNerfBayTable
++.find
++	ld a, [hli]
++	cp -1
++	jr z, .none
++	cp c
++	jr z, .found
++	inc hl
++	inc hl
++	inc hl
++	inc hl
++	jr .find
++.found
++	ld b, NUM_MOVES
++.copy
++	ld a, [hli]
++	ld [de], a
++	inc de
++	dec b
++	jr nz, .copy
++	and a
++	ret
++.none
++	scf
++	ret
++
++UnNerfBattleHook::
++	call UnNerfInBayBattle
++	jp nz, UnNerfBattleMovesBody
++	ld a, [wEnemyMonLevel]
++	cp UNNERF_BAY_LEVEL
++	jp nz, UnNerfBattleMovesBody
++	ld a, [wEnemyMonSpecies]
++	ld de, wEnemyMonMoves
++	call UnNerfBayMoves
++	jp c, UnNerfBattleMovesBody
++	ld a, [wEnemyBattleStatus3]
++	bit TRANSFORMED, a
++	jr nz, .gotDVs
++	ld hl, wEnemyMonDVs
++	ld a, [hl]
++	rra
++	ld a, HIGH(UNNERF_DVS_MAX)
++	ld b, LOW(UNNERF_DVS_MAX)
++	jr c, .storeDVs
++	ld a, HIGH(UNNERF_DVS_SHINY)
++	ld b, LOW(UNNERF_DVS_SHINY)
++.storeDVs
++	ld [hli], a
++	ld [hl], b
++.gotDVs
++	ld a, [wEnemyMonDVs]
++	cp HIGH(UNNERF_DVS_MAX)
++	ld hl, UnNerfMaxSpread
++	jr z, .calc
++	ld hl, UnNerfShinySpread
++.calc
++	ld de, wMonHBaseStats
++	ld bc, wEnemyMonMaxHP
++.statLoop
++	ld a, [de]
++	inc de
++	push de
++	ld e, a
++	ld d, 0
++	ld a, [hli]
++	add e
++	ld e, a
++	jr nc, .noCarry1
++	inc d
++.noCarry1
++	sla e
++	rl d
++	ld a, [hli]
++	add e
++	ld e, a
++	jr nc, .noCarry2
++	inc d
++.noCarry2
++	ld a, d
++	ld [bc], a
++	inc bc
++	ld a, e
++	ld [bc], a
++	inc bc
++	pop de
++	ld a, c
++	cp LOW(wEnemyMonMaxHP + NUM_STATS * 2)
++	jr nz, .statLoop
++	ld a, [wEnemyBattleStatus3]
++	bit TRANSFORMED, a
++	ret nz
++	ld hl, wEnemyMonMaxHP
++	ld a, [hli]
++	ld [wEnemyMonHP], a
++	ld a, [hl]
++	ld [wEnemyMonHP + 1], a
++	ret
++
++UnNerfAddMonBay::
++	call UnNerfInBayBattle
++	jr nz, .no
++	ld a, [wCurPartySpecies]
++	push de
++	call UnNerfBayMoves
++	pop de
++	ccf
++	ret
++.no
++	and a
++	ret
++
++UnNerfStatExpByte:
++	call UnNerfInBayBattle
++	ld a, 0
++	ret nz
++	dec a
++	ret
++
++UnNerfPartyStatExp::
++	call UnNerfStatExpByte
++	ld b, NUM_STATS * 2
++.loop
++	inc de
++	ld [de], a
++	dec b
++	jr nz, .loop
++	ret
++
++UnNerfBoxStatExp::
++	call UnNerfStatExpByte
++	ld b, NUM_STATS * 2
++.loop
++	ld [de], a
++	inc de
++	dec b
++	jr nz, .loop
++	ret
++
++UnNerfMaxSpread:
++	unnerf_stat_spread UNNERF_DVS_MAX
++
++UnNerfShinySpread:
++	unnerf_stat_spread UNNERF_DVS_SHINY
++
++UnNerfBayTable:
++	db RHYDON, EARTHQUAKE, ROCK_SLIDE, BODY_SLAM, SUBSTITUTE
++	db NIDOKING, EARTHQUAKE, BLIZZARD, THUNDERBOLT, BODY_SLAM
++	db SLOWBRO, AMNESIA, SURF, THUNDER_WAVE, REST
++	db EXEGGUTOR, SLEEP_POWDER, PSYCHIC_M, STUN_SPORE, EXPLOSION
++	db GENGAR, HYPNOSIS, THUNDERBOLT, NIGHT_SHADE, EXPLOSION
++	db NIDOQUEEN, EARTHQUAKE, BLIZZARD, THUNDERBOLT, BODY_SLAM
++	db ARCANINE, FIRE_BLAST, BODY_SLAM, HYPER_BEAM, AGILITY
++	db GYARADOS, BLIZZARD, THUNDERBOLT, BODY_SLAM, HYPER_BEAM
++	db BLASTOISE, SURF, BLIZZARD, BODY_SLAM, REST
++	db FEAROW, DRILL_PECK, DOUBLE_EDGE, HYPER_BEAM, AGILITY
++	db ARBOK, GLARE, EARTHQUAKE, BODY_SLAM, HYPER_BEAM
++	db PARASECT, SPORE, SLASH, SWORDS_DANCE, HYPER_BEAM
++	db GOLEM, EARTHQUAKE, ROCK_SLIDE, BODY_SLAM, EXPLOSION
++	db MAGNETON, THUNDERBOLT, THUNDER_WAVE, HYPER_BEAM, REST
++	db DRAGONITE, AGILITY, WRAP, BLIZZARD, HYPER_BEAM
++	db NINETALES, FIRE_BLAST, BODY_SLAM, CONFUSE_RAY, HYPER_BEAM
++	db RAICHU, THUNDERBOLT, THUNDER_WAVE, BODY_SLAM, SEISMIC_TOSS
++	db KABUTOPS, SWORDS_DANCE, SLASH, SURF, HYPER_BEAM
++	db SEADRA, SURF, BLIZZARD, AGILITY, HYPER_BEAM
++	db SANDSLASH, SWORDS_DANCE, EARTHQUAKE, ROCK_SLIDE, BODY_SLAM
++	db OMASTAR, SURF, BLIZZARD, SEISMIC_TOSS, REST
++	db WIGGLYTUFF, SING, BODY_SLAM, BLIZZARD, THUNDER_WAVE
++	db FLAREON, FIRE_BLAST, BODY_SLAM, QUICK_ATTACK, HYPER_BEAM
++	db JOLTEON, THUNDERBOLT, THUNDER_WAVE, DOUBLE_KICK, PIN_MISSILE
++	db VAPOREON, SURF, BLIZZARD, ACID_ARMOR, REST
++	db POLIWRATH, AMNESIA, HYPNOSIS, SURF, PSYCHIC_M
++	db BEEDRILL, SWORDS_DANCE, TWINEEDLE, AGILITY, HYPER_BEAM
++	db DODRIO, DRILL_PECK, BODY_SLAM, AGILITY, HYPER_BEAM
++	db PRIMEAPE, SUBMISSION, ROCK_SLIDE, BODY_SLAM, HYPER_BEAM
++	db DUGTRIO, EARTHQUAKE, SLASH, ROCK_SLIDE, SUBSTITUTE
++	db VENOMOTH, PSYCHIC_M, SLEEP_POWDER, STUN_SPORE, MEGA_DRAIN
++	db DEWGONG, SURF, BLIZZARD, BODY_SLAM, REST
++	db BUTTERFREE, PSYCHIC_M, SLEEP_POWDER, STUN_SPORE, MEGA_DRAIN
++	db MACHAMP, SUBMISSION, EARTHQUAKE, ROCK_SLIDE, BODY_SLAM
++	db GOLDUCK, SURF, BLIZZARD, SEISMIC_TOSS, REST
++	db HYPNO, PSYCHIC_M, HYPNOSIS, THUNDER_WAVE, REST
++	db GOLBAT, CONFUSE_RAY, DOUBLE_EDGE, MEGA_DRAIN, HYPER_BEAM
++	db MUK, SLUDGE, BODY_SLAM, THUNDERBOLT, EXPLOSION
++	db KINGLER, CRABHAMMER, SWORDS_DANCE, BODY_SLAM, HYPER_BEAM
++	db CLOYSTER, CLAMP, BLIZZARD, EXPLOSION, HYPER_BEAM
++	db ELECTRODE, THUNDERBOLT, THUNDER_WAVE, SCREECH, EXPLOSION
++	db CLEFABLE, BLIZZARD, THUNDERBOLT, BODY_SLAM, THUNDER_WAVE
++	db WEEZING, SLUDGE, THUNDERBOLT, FIRE_BLAST, EXPLOSION
++	db PERSIAN, SLASH, BUBBLEBEAM, THUNDERBOLT, HYPER_BEAM
++	db MAROWAK, EARTHQUAKE, BLIZZARD, BODY_SLAM, SEISMIC_TOSS
++	db ALAKAZAM, PSYCHIC_M, SEISMIC_TOSS, THUNDER_WAVE, RECOVER
++	db PIDGEOT, DOUBLE_EDGE, HYPER_BEAM, AGILITY, SKY_ATTACK
++	db STARMIE, PSYCHIC_M, BLIZZARD, THUNDER_WAVE, RECOVER
++	db VENUSAUR, RAZOR_LEAF, SLEEP_POWDER, BODY_SLAM, SWORDS_DANCE
++	db TENTACRUEL, WRAP, SWORDS_DANCE, BLIZZARD, HYPER_BEAM
++	db SEAKING, SURF, BLIZZARD, AGILITY, DOUBLE_EDGE
++	db RAPIDASH, FIRE_BLAST, BODY_SLAM, AGILITY, HYPER_BEAM
++	db RATICATE, SUPER_FANG, BODY_SLAM, BLIZZARD, HYPER_BEAM
++	db CHARIZARD, FIRE_BLAST, EARTHQUAKE, SWORDS_DANCE, HYPER_BEAM
++	db VILEPLUME, SLEEP_POWDER, STUN_SPORE, MEGA_DRAIN, SWORDS_DANCE
++	db VICTREEBEL, RAZOR_LEAF, WRAP, SLEEP_POWDER, HYPER_BEAM
++	db KANGASKHAN, BODY_SLAM, HYPER_BEAM, EARTHQUAKE, ROCK_SLIDE
++	db LICKITUNG, SWORDS_DANCE, BODY_SLAM, HYPER_BEAM, EARTHQUAKE
++	db LAPRAS, BLIZZARD, THUNDERBOLT, BODY_SLAM, CONFUSE_RAY
++	db SCYTHER, SWORDS_DANCE, SLASH, AGILITY, HYPER_BEAM
++	db PINSIR, SWORDS_DANCE, BODY_SLAM, HYPER_BEAM, SEISMIC_TOSS
++	db TANGELA, SLEEP_POWDER, SWORDS_DANCE, BODY_SLAM, HYPER_BEAM
++	db ONIX, EARTHQUAKE, ROCK_SLIDE, EXPLOSION, BODY_SLAM
++	db CHANSEY, ICE_BEAM, THUNDERBOLT, THUNDER_WAVE, SOFTBOILED
++	db MR_MIME, PSYCHIC_M, THUNDERBOLT, THUNDER_WAVE, SEISMIC_TOSS
++	db HITMONLEE, HI_JUMP_KICK, BODY_SLAM, SEISMIC_TOSS, MEDITATE
++	db HITMONCHAN, SUBMISSION, BODY_SLAM, SEISMIC_TOSS, AGILITY
++	db MAGMAR, FIRE_BLAST, PSYCHIC_M, CONFUSE_RAY, HYPER_BEAM
++	db ELECTABUZZ, THUNDERBOLT, PSYCHIC_M, THUNDER_WAVE, SEISMIC_TOSS
++	db TAUROS, BODY_SLAM, HYPER_BEAM, BLIZZARD, EARTHQUAKE
++	db FARFETCHD, SWORDS_DANCE, SLASH, AGILITY, BODY_SLAM
++	db JYNX, LOVELY_KISS, BLIZZARD, PSYCHIC_M, REST
++	db DITTO, TRANSFORM, NO_MOVE, NO_MOVE, NO_MOVE
++	db SNORLAX, BODY_SLAM, HYPER_BEAM, EARTHQUAKE, SELFDESTRUCT
++	db PORYGON, PSYCHIC_M, ICE_BEAM, THUNDER_WAVE, RECOVER
++	db AERODACTYL, DOUBLE_EDGE, FIRE_BLAST, AGILITY, HYPER_BEAM
++	db MEW, PSYCHIC_M, BLIZZARD, THUNDER_WAVE, SOFTBOILED
++	db MOLTRES, FIRE_BLAST, FIRE_SPIN, AGILITY, HYPER_BEAM
++	db ARTICUNO, BLIZZARD, AGILITY, REST, HYPER_BEAM
++	db ZAPDOS, THUNDERBOLT, DRILL_PECK, THUNDER_WAVE, AGILITY
++	db MEWTWO, PSYCHIC_M, AMNESIA, RECOVER, BLIZZARD
++UnNerfBayTableEnd:
++	db -1
+--- a/garbage.asm
++++ b/garbage.asm
+@@ -10,18 +10,6 @@
+ ENDC
+ 
+ 
+-SECTION "Garbage 0", ROM0
+-IF DEF(_REV0)
+-	INCBIN "garbage/rev_0/garbage_0.bin", UNNERF_BANK00_SIZE
+-ELIF DEF(_REV1)
+-	INCBIN "garbage/rev_1/garbage_0.bin", UNNERF_BANK00_SIZE
+-ELIF DEF(_REV2)
+-	INCBIN "garbage/rev_2/garbage_0.bin", UNNERF_BANK00_SIZE
+-ELIF DEF(_REV3)
+-	INCBIN "garbage/rev_3/garbage_0.bin", UNNERF_BANK00_SIZE
+-ENDC
+-
+-
+ SECTION "Garbage 1", ROMX
+ IF DEF(_REV0)
+ 	INCBIN "garbage/rev_0/garbage_1.bin"
+--- a/home.asm
++++ b/home.asm
+@@ -84,3 +84,7 @@
+ INCLUDE "home/unnerf_home.asm"
+ 	DEF UNNERF_BANK00_ACTUAL = @ - UnNerfOaksLabFaintCheck
+ 	ASSERT UNNERF_BANK00_ACTUAL == UNNERF_BANK00_SIZE, "size {d:UNNERF_BANK00_ACTUAL}"
++
++IF DEF(_REV0)
++	INCBIN "garbage/rev_0/garbage_0.bin", UNNERF_BANK00_SIZE
++ENDC
+--- a/home/overworld.asm
++++ b/home/overworld.asm
+@@ -655,7 +655,7 @@
+ ; Since the sprite set shouldn't change, this will just update VRAM slots at
+ ; x#SPRITESTATEDATA2_IMAGEBASEOFFSET without loading any tile patterns.
+ 	call InitMapSprites
+-	call LoadTileBlockMap
++	call UnNerfLoadTileBlockMap
+ 	jp OverworldLoopLessDelay
+ 
+ .didNotEnterConnectedMap
+@@ -1981,7 +1981,7 @@
+ 	ret
+ 
+ LoadScreenRelatedData::
+-	call LoadTileBlockMap
++	call UnNerfLoadTileBlockMap
+ 	call LoadTilesetTilePatternData
+ 	call LoadCurrentMapView
+ 	ret
+@@ -2008,7 +2008,7 @@
+ 	push af
+ 	ld a, [wCurMap]
+ 	call SwitchToMapRomBank
+-	call LoadTileBlockMap
++	call UnNerfLoadTileBlockMap
+ 	pop af
+ 	call BankswitchCommon
+ FinishReloadingMap:
+--- a/home/unnerf_home.asm
++++ b/home/unnerf_home.asm
+@@ -1,4 +1,12 @@
+ UnNerfOaksLabFaintCheck::
+-	callfar UnNerfOakAfterBattle
++	ld hl, UnNerfOakAfterBattle
++	call UnNerfFar3F
+ 	jp z, AllPokemonFainted
+ 	jp OverworldLoopLessDelay.noFaintCheck
++
++UnNerfLoadTileBlockMap::
++	call LoadTileBlockMap
++	ld hl, UnNerfRoute1Open
++UnNerfFar3F:
++	ld b, BANK(UnNerfRoute1Open)
++	jp Bankswitch
+--- a/layout.link
++++ b/layout.link
+@@ -34,7 +34,6 @@
+ 	org $150
+  	"Home"
+ 	"Un-Nerf Home"
+-	"Garbage 0"
+ ROMX $1
+ 	"bank1"
+ 	"Garbage 1"
+--- a/macros/unnerf.asm
++++ b/macros/unnerf.asm
+@@ -101,3 +101,22 @@
+ 	db DRATINI, HYDRO_PUMP
+ 	db -1
+ ENDM
++
++MACRO unnerf_route1_block
++	dw wOverworldMap + ((\2) + MAP_BORDER) * (ROUTE_1_WIDTH + MAP_BORDER * 2) + (\1) + MAP_BORDER
++	db \3
++ENDM
++
++MACRO unnerf_stat_spread
++	DEF _ATK = ((\1) >> 12) & $f
++	DEF _DEF = ((\1) >> 8) & $f
++	DEF _SPD = ((\1) >> 4) & $f
++	DEF _SPC = (\1) & $f
++	DEF _HP = ((_ATK & 1) << 3) | ((_DEF & 1) << 2) | ((_SPD & 1) << 1) | (_SPC & 1)
++	db _HP, UNNERF_STAT_EXP_BONUS + UNNERF_BAY_LEVEL + 10
++	db _ATK, UNNERF_STAT_EXP_BONUS + 5
++	db _DEF, UNNERF_STAT_EXP_BONUS + 5
++	db _SPD, UNNERF_STAT_EXP_BONUS + 5
++	db _SPC, UNNERF_STAT_EXP_BONUS + 5
++	PURGE _ATK, _DEF, _SPD, _SPC, _HP
++ENDM

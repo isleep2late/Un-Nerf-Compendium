@@ -1,0 +1,74 @@
+item balls regenerating: 54 (21 single-copy TMs + vitamins, Rare Candy, PP Up/Max)
+gift givers re-armed on map entry: 20 (+ Falkner once per visit, + Pryce re-give branch)
+legendary/static places re-armed on entry: 12 + roamers + Embedded Tower
+scr_seq_0023_D18R0101.s (scr_seq_0284_D18R0101_hdr.s): new OnTransition script 4; 1 units; maps MAP_BURNED_TOWER_1F
+scr_seq_0178_R04.s (scr_seq_0423_R04_hdr.s): new OnTransition script 1; 1 units; maps MAP_ROUTE_4
+scr_seq_0184_R06.s (scr_seq_0429_R06_hdr.s): new OnTransition script 2; 1 units; maps MAP_ROUTE_6
+scr_seq_0190_R09.s (scr_seq_0435_R09_hdr.s): new OnTransition script 1; 1 units; maps MAP_ROUTE_9
+scr_seq_0197_R11.s (scr_seq_0442_R11_hdr.s): new OnTransition script 4; 1 units; maps MAP_ROUTE_11
+scr_seq_0199_R12.s (scr_seq_0444_R12_hdr.s): prepended to scr_seq_R12_001; 2 units; maps MAP_ROUTE_12
+scr_seq_0203_R15.s (scr_seq_0448_R15_hdr.s): new OnTransition script 1; 1 units; maps MAP_ROUTE_15
+scr_seq_0216_R25.s (scr_seq_0461_R25_hdr.s): prepended to scr_seq_R25_003; 1 units; maps MAP_ROUTE_25
+scr_seq_0221_R27.s (scr_seq_0466_R27_hdr.s): prepended to scr_seq_R27_003; 2 units; maps MAP_ROUTE_27
+scr_seq_0232_R32.s (scr_seq_0477_R32_hdr.s): prepended to scr_seq_R32_004; 2 units; maps MAP_ROUTE_32
+scr_seq_0237_R34.s (scr_seq_0482_R34_hdr.s): prepended to scr_seq_R34_000; 1 units; maps MAP_ROUTE_34
+scr_seq_0240_R35.s (scr_seq_0485_R35_hdr.s): prepended to scr_seq_R35_001; 1 units; maps MAP_ROUTE_35
+scr_seq_0249_R39.s (scr_seq_0494_R39_hdr.s): prepended to scr_seq_R39_001; 1 units; maps MAP_ROUTE_39
+scr_seq_0252_R42.s (scr_seq_0497_R42_hdr.s): new OnTransition script 6; 1 units; maps MAP_ROUTE_42
+scr_seq_0785_T07.s (scr_seq_0558_T07_hdr.s): prepended to scr_seq_T07_015; 1 units; maps MAP_CELADON
+scr_seq_0857_T22.s (scr_seq_0630_T22_hdr.s): new OnTransition script 15; 2 units; maps MAP_VIOLET
+scr_seq_0911_T26.s (scr_seq_0684_T26_hdr.s): prepended to scr_seq_T26_012; 1 units; maps MAP_OLIVINE
+scr_seq_0938_T29.s (scr_seq_0711_T29_hdr.s): prepended to scr_seq_T29_000; 2 units; maps MAP_LAKE_OF_RAGE
+scr_seq_0962_W40.s (scr_seq_0731_W40_hdr.s): prepended to scr_seq_W40_000; 1 units; maps MAP_ROUTE_40
+scr_seq_0005_D01R0101.s (scr_seq_0266_D01R0101_hdr.s): prepended to scr_seq_D01R0101_000; 1 units; maps MAP_DIGLETT_CAVE
+scr_seq_0139_EVERYWHERE.s (scr_seq_0399_EVERYWHERE_hdr.s): new OnTransition script 1; 12 units; maps MAP_EVERYWHERE,MAP_NOTHING,MAP_UNDERGROUND,MAP_RUINS_OF_ALPH_UNUSED...
+scr_seq_0099_D39R0101.s (scr_seq_0360_D39R0101_hdr.s): prepended to scr_seq_D39R0101_001; 2 units; maps MAP_ICE_PATH_1F
+scr_seq_0115_D46R0101.s (scr_seq_0376_D46R0101_hdr.s): prepended to scr_seq_D46R0101_001; 1 units; maps MAP_VIRIDIAN_FOREST
+scr_seq_0057_D25R0102.s (scr_seq_0318_D25R0102_hdr.s): new OnTransition script 1; 1 units; maps MAP_UNION_CAVE_B1F
+scr_seq_0109_D43R0102.s (scr_seq_0370_D43R0102_hdr.s): new OnTransition script 2; 1 units; maps MAP_VICTORY_ROAD_2F
+scr_seq_0110_D43R0103.s (scr_seq_0371_D43R0103_hdr.s): new OnTransition script 7; 1 units; maps MAP_VICTORY_ROAD_3F
+scr_seq_0061_D26R0103.s (scr_seq_0322_D26R0103_hdr.s): new OnTransition script 1; 1 units; maps MAP_SLOWPOKE_WELL_B2F
+scr_seq_0097_D37R0105.s (scr_seq_0358_D37R0105_hdr.s): prepended to scr_seq_D37R0105_000; 1 units; maps MAP_GOLDENROD_TUNNEL_WAREHOUSE
+scr_seq_0063_D27R0103.s (scr_seq_0324_D27R0103_hdr.s): new OnTransition script 2; 1 units; maps MAP_OLIVINE_LIGHTHOUSE_EXTERIOR
+scr_seq_0100_D39R0102.s (scr_seq_0361_D39R0102_hdr.s): new OnTransition script 4; 1 units; maps MAP_ICE_PATH_B1F
+scr_seq_0102_D40R0102.s (scr_seq_0363_D40R0102_hdr.s): new OnTransition script 1; 2 units; maps MAP_WHIRL_ISLANDS_B1F
+scr_seq_0090_D35R0103.s (scr_seq_0351_D35R0103_hdr.s): new OnTransition script 15; 1 units; maps MAP_TEAM_ROCKET_HEADQUARTERS_B2F
+scr_seq_0091_D35R0104.s (scr_seq_0352_D35R0104_hdr.s): prepended to scr_seq_D35R0104_006; 2 units; maps MAP_TEAM_ROCKET_HEADQUARTERS_B3F
+scr_seq_0098_D38R0104.s (scr_seq_0359_D38R0104_hdr.s): new OnTransition script 1; 2 units; maps MAP_MOUNT_MORTAR_B1F
+scr_seq_0111_D44R0102.s (scr_seq_0372_D44R0102_hdr.s): prepended to scr_seq_D44R0102_002; 1 units; maps MAP_DRAGONS_DEN
+scr_seq_0194_R10R0101.s (scr_seq_0439_R10R0101_hdr.s): new OnTransition script 1; 1 units; maps MAP_ROUTE_10_SOUTH
+scr_seq_0170_R02R0101.s (scr_seq_0415_R02R0101_hdr.s): new OnTransition script 1; 1 units; maps MAP_ROUTE_2_EAST
+scr_seq_0877_T24GYM0101.s (scr_seq_0650_T24GYM0101_hdr.s): prepended to scr_seq_T24GYM0101_001; 1 units; maps MAP_CIANWOOD_GYM
+scr_seq_0760_T04GYM0101.s (scr_seq_0533_T04GYM0101_hdr.s): prepended to scr_seq_T04GYM0101_007; 1 units; maps MAP_CERULEAN_GYM
+scr_seq_0932_T28GYM0101.s (scr_seq_0705_T28GYM0101_hdr.s): prepended to scr_seq_T28GYM0101_001; 1 units; maps MAP_MAHOGANY_GYM_LEADER_ROOM
+scr_seq_0031_D23R0103.s (scr_seq_0292_D23R0103_hdr.s): prepended to scr_seq_D23R0103_000; 1 units; maps MAP_GOLDENROD_RADIO_TOWER_3F
+scr_seq_0786_T07GYM0101.s (scr_seq_0559_T07GYM0101_hdr.s): prepended to scr_seq_T07GYM0101_002; 1 units; maps MAP_CELADON_GYM
+scr_seq_0913_T26GYM0101.s (scr_seq_0686_T26GYM0101_hdr.s): prepended to scr_seq_T26GYM0101_007; 1 units; maps MAP_OLIVINE_GYM
+scr_seq_0778_T06GYM0101.s (scr_seq_0551_T06GYM0101_hdr.s): prepended to scr_seq_T06GYM0101_021; 1 units; maps MAP_VERMILION_GYM
+scr_seq_0222_R27R0101.s (scr_seq_0467_R27R0101_hdr.s): new OnTransition script 1; 1 units; maps MAP_ROUTE_27_HOUSE
+scr_seq_0224_R28R0101.s (scr_seq_0469_R28R0101_hdr.s): new OnTransition script 3; 1 units; maps MAP_ROUTE_28_HOUSE
+scr_seq_0829_T11GYM0101.s (scr_seq_0602_T11GYM0101_hdr.s): prepended to scr_seq_T11GYM0101_004; 1 units; maps MAP_SAFFRON_GYM
+scr_seq_0015_D11R0106.s (scr_seq_0276_D11R0106_hdr.s): prepended to scr_seq_D11R0106_009; 1 units; maps MAP_SEAFOAM_ISLANDS_CINNABAR_GYM
+scr_seq_0752_T03GYM0101.s (scr_seq_0525_T03GYM0101_hdr.s): prepended to scr_seq_T03GYM0101_003; 1 units; maps MAP_PEWTER_GYM
+scr_seq_0809_T08GYM0101.s (scr_seq_0582_T08GYM0101_hdr.s): prepended to scr_seq_T08GYM0101_000; 1 units; maps MAP_FUCHSIA_GYM
+scr_seq_0741_T02.s (scr_seq_0514_T02_hdr.s): prepended to scr_seq_T02_008; 1 units; maps MAP_VIRIDIAN
+scr_seq_0743_T02GYM0101.s (scr_seq_0516_T02GYM0101_hdr.s): prepended to scr_seq_T02GYM0101_002; 1 units; maps MAP_VIRIDIAN_GYM
+scr_seq_0181_R05R0202.s (scr_seq_0426_R05R0202_hdr.s): prepended to scr_seq_R05R0202_001; 1 units; maps MAP_ROUTE_5_UNDERGROUND_PATH
+scr_seq_0869_T23GYM0102.s (scr_seq_0642_T23GYM0102_hdr.s): prepended to scr_seq_T23GYM0102_016; 1 units; maps MAP_AZALEA_GYM
+scr_seq_0886_T25GYM0101.s (scr_seq_0659_T25GYM0101_hdr.s): prepended to scr_seq_T25GYM0101_004; 1 units; maps MAP_GOLDENROD_GYM
+scr_seq_0922_T27GYM0101.s (scr_seq_0695_T27GYM0101_hdr.s): prepended to scr_seq_T27GYM0101_000; 1 units; maps MAP_ECRUTEAK_GYM
+scr_seq_0011_D03R0103.s (scr_seq_0272_D03R0103_hdr.s): new OnTransition script 2; 1 units; maps MAP_CERULEAN_CAVE_B1F
+scr_seq_0014_D11R0105.s (scr_seq_0275_D11R0105_hdr.s): new OnTransition script 2; 1 units; maps MAP_SEAFOAM_ISLANDS_B4F
+scr_seq_0106_D41R0105.s (scr_seq_0367_D41R0105_hdr.s): new OnTransition script 2; 1 units; maps MAP_MOUNT_SILVER_CAVE_MOLTRES_CHAMBER
+scr_seq_0191_R10.s (scr_seq_0436_R10_hdr.s): prepended to scr_seq_R10_001; 1 units; maps MAP_ROUTE_10
+scr_seq_0021_D17R0110.s (scr_seq_0282_D17R0110_hdr.s): prepended to scr_seq_D17R0110_003; 1 units; maps MAP_BELL_TOWER_ROOF
+scr_seq_0104_D40R0107.s (scr_seq_0365_D40R0107_hdr.s): prepended to scr_seq_D40R0107_006; 1 units; maps MAP_WHIRL_ISLANDS_B3F_LUGIA_CAVE
+scr_seq_0243_R36.s (scr_seq_0488_R36_hdr.s): prepended to scr_seq_R36_002; 1 units; maps MAP_ROUTE_36
+scr_seq_0024_D18R0102.s (scr_seq_0285_D18R0102_hdr.s): new OnTransition script 3; 1 units; maps MAP_BURNED_TOWER_B1F
+scr_seq_0135_D52R0103.s (scr_seq_0396_D52R0103_hdr.s): prepended to scr_seq_D52R0103_003; 1 units; maps MAP_EMBEDDED_TOWER_RAYQUAZA_ROOM
+scr_seq_0750_T03.s (scr_seq_0523_T03_hdr.s): prepended to scr_seq_T03_008; 1 units; maps MAP_PEWTER
+scr_seq_0776_T06.s (scr_seq_0549_T06_hdr.s): prepended to scr_seq_T06_009; 1 units; maps MAP_VERMILION
+scr_seq_0133_D52R0101.s (scr_seq_0394_D52R0101_hdr.s): prepended to scr_seq_D52R0101_001; 1 units; maps MAP_EMBEDDED_TOWER_GROUDON_ROOM
+scr_seq_0134_D52R0102.s (scr_seq_0395_D52R0102_hdr.s): prepended to scr_seq_D52R0102_001; 1 units; maps MAP_EMBEDDED_TOWER_KYOGRE_ROOM
+event triggers loosened after the Champion: Spiky-eared Pichu, Celebi, 15 Arceus sites
+deliveryman (scr_seq_0144): post-game gifts Enigma Stone, Celebi Lv30, Jirachi Lv5, Manaphy Egg, Arceus Lv80

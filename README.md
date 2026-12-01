@@ -734,3 +734,31 @@ rows, and the `gen5_bw2/` xdeltas and `gen5_bw2/bps/` files were rebuilt; the ne
 ## Live (in-place) patches (added 2026-09)
 
 Some of the un-nerfs are same-size, in-place edits and can be applied to a game that is already running; others are rebuilt ROMs and cannot. Each folder now says which: `gen5_bw2/live/` holds the Black 2 / White 2 ban-list + clause removal as length-preserving IPS32 and BPS patches (the Arceus and Pokéstar parts stay whole-ROM), and `gen3_emerald/LIVE.md`, `gen4_platinum/LIVE.md`, `gen6_oras/azahar-mods/LIVE.md`, `gen7_usum/azahar-mods/LIVE.md` state what is live-safe there and what a running game would see. No new features; the same edits, classified.
+
+## Untested post-game drafts (2026-12-01)
+
+Written and built, **never played by a person**. Each lives in a `postgame-untested/` subfolder next to the tested
+patches, which are unchanged. Read that folder's README first, check your dump's SHA-1, and keep a backup of your save.
+
+| Gen | Game(s) | Folder | Delivered as |
+|-----|---------|--------|--------------|
+| 1 | Red / Blue, Yellow (build 11) | `gen1_rb/postgame-untested/`, `gen1_yellow/postgame-untested/` | IPS + BPS (automated suite passed) |
+| 1 | Midori / Ao and the RGB translations (build 9) | `gen1_rgb_jp/postgame-untested/` | IPS + BPS (automated suite, one known red row) |
+| 1 | Japanese Yellow Rev 0-3 (build 8) | `gen1_yellow_jp/postgame-untested/` | IPS + BPS (automated suite passed) |
+| 2 | Crystal 1.0/1.1, Gold / Silver | `gen2_crystal/postgame-untested/`, `gen2_gs/postgame-untested/` | IPS + BPS |
+| 2 proto | Space World '97 (on Save and Continue) | `gen2_spaceworld/postgame-untested/` | IPS + BPS |
+| 3 | Emerald (on the Hackmons v3 IPS) | `gen3_emerald/postgame-untested/` | IPS |
+| 3 | FireRed / LeafGreen rev 0 (Un-Nerf + post-game) | `gen3_frlg/postgame-untested/` | IPS + BPS |
+| 3 | Ruby / Sapphire rev 0 | `gen3_rs/postgame-untested/` | IPS |
+| 4 | Diamond / Pearl Rev 5 | `gen4_dp/postgame-untested/` | BPS |
+| 4 | Platinum rev 0 | `gen4_platinum/postgame-untested/` | xdelta |
+| 4 | HeartGold / SoulSilver | `gen4_hgss/postgame-untested/` | source and build scripts only |
+| 5 | Black / White, Black 2 / White 2 | `gen5_bw/postgame-untested/`, `gen5_bw2/postgame-untested/` | Python patch tool |
+| 6 | X / Y, Omega Ruby / Alpha Sapphire | `gen6_xy/postgame-untested/`, `gen6_oras/postgame-untested/` | Azahar load/mods (IPS) |
+| 7 | Sun / Moon, Ultra Sun / Ultra Moon | `gen7_sm/postgame-untested/`, `gen7_usum/postgame-untested/` | Azahar load/mods (IPS) |
+
+In general, after the Champion: single-copy TMs, vitamins and gift TMs come back, legendaries and one-time encounters
+come back, and the event items or tickets are handed out in game. Some folders add new placements (Pokemon the game
+never gave in that version); their READMEs say which.
+
+Note on the `postgame-untested/source` folders: paths that start with `/path/to` were absolute paths on the build machine; point them at your own folders before running a script.

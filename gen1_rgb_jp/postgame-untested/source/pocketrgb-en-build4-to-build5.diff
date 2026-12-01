@@ -1,0 +1,743 @@
+diff --git a/data/events/hidden_item_coords.asm b/data/events/hidden_item_coords.asm
+--- a/data/events/hidden_item_coords.asm
++++ b/data/events/hidden_item_coords.asm
+@@ -38,7 +38,7 @@
+ 	hidden_item ROUTE_23,                       8,  90
+ 	hidden_item VICTORY_ROAD_2F,                5,   2
+ 	hidden_item VICTORY_ROAD_2F,               26,   7
+-	hidden_item UNUSED_MAP_6F,                 14,  11
++	hidden_item LANCES_ROOM,                   22,   1
+ 	hidden_item VIRIDIAN_CITY,                 14,   4
+ 	hidden_item ROUTE_11,                      48,   5
+ 	hidden_item ROUTE_12,                       2,  63
+diff --git a/data/events/hidden_objects.asm b/data/events/hidden_objects.asm
+--- a/data/events/hidden_objects.asm
++++ b/data/events/hidden_objects.asm
+@@ -57,7 +57,7 @@
+ 	db POKEMON_MANSION_3F
+ 	db ROUTE_23
+ 	db VICTORY_ROAD_2F
+-	db UNUSED_MAP_6F
++	db LANCES_ROOM
+ 	db BILLS_HOUSE
+ 	db VIRIDIAN_CITY
+ 	db SAFARI_ZONE_WEST_REST_HOUSE
+@@ -549,7 +549,7 @@
+ 	db -1 ; end
+ 
+ Unused6FHiddenObjects:
+-	hidden_object 14, 11, MAX_ELIXER, HiddenItems
++	hidden_object 22,  1, MAX_ELIXER, HiddenItems
+ 	db -1 ; end
+ 
+ BillsHouseHiddenObjects:
+diff --git a/data/maps/objects/SSAnneB1F.asm b/data/maps/objects/SSAnneB1F.asm
+--- a/data/maps/objects/SSAnneB1F.asm
++++ b/data/maps/objects/SSAnneB1F.asm
+@@ -1,4 +1,4 @@
+-SSAnneB1F_Object:
++SSAnneB1FOld_Object:
+ 	db $c ; border block
+ 
+ 	def_warps
+diff --git a/data/maps/objects/SSAnneB1FRooms.asm b/data/maps/objects/SSAnneB1FRooms.asm
+--- a/data/maps/objects/SSAnneB1FRooms.asm
++++ b/data/maps/objects/SSAnneB1FRooms.asm
+@@ -1,4 +1,4 @@
+-SSAnneB1FRooms_Object:
++SSAnneB1FRoomsOld_Object:
+ 	db $c ; border block
+ 
+ 	def_warps
+diff --git a/data/maps/objects/SSAnneUnNerf.asm b/data/maps/objects/SSAnneUnNerf.asm
+--- /dev/null
++++ b/data/maps/objects/SSAnneUnNerf.asm
+@@ -0,0 +1,50 @@
++SSAnneB1F_Object:
++	db $c
++
++	def_warps
++	warp 23,  3, 8, SS_ANNE_B1F_ROOMS
++	warp 19,  3, 6, SS_ANNE_B1F_ROOMS
++	warp 15,  3, 4, SS_ANNE_B1F_ROOMS
++	warp 11,  3, 2, SS_ANNE_B1F_ROOMS
++	warp  7,  3, 0, SS_ANNE_B1F_ROOMS
++	warp 27,  5, 9, SS_ANNE_1F
++	warp 27,  3, 10, SS_ANNE_B1F_ROOMS
++
++	def_signs
++
++	def_objects
++
++	def_warps_to SS_ANNE_B1F
++SSAnneB1FRooms_Object:
++	db $c
++
++	def_warps
++	warp  2,  5, 4, SS_ANNE_B1F
++	warp  3,  5, 4, SS_ANNE_B1F
++	warp 12,  5, 3, SS_ANNE_B1F
++	warp 13,  5, 3, SS_ANNE_B1F
++	warp 22,  5, 2, SS_ANNE_B1F
++	warp 23,  5, 2, SS_ANNE_B1F
++	warp  2, 15, 1, SS_ANNE_B1F
++	warp  3, 15, 1, SS_ANNE_B1F
++	warp 12, 15, 0, SS_ANNE_B1F
++	warp 13, 15, 0, SS_ANNE_B1F
++	warp 22, 15, 6, SS_ANNE_B1F
++	warp 23, 15, 6, SS_ANNE_B1F
++
++	def_signs
++
++	def_objects
++	object SPRITE_SAILOR, 0, 13, STAY, DOWN, 1, OPP_SAILOR, 3
++	object SPRITE_SAILOR, 2, 11, STAY, DOWN, 2, OPP_SAILOR, 4
++	object SPRITE_SAILOR, 12, 3, STAY, LEFT, 3, OPP_SAILOR, 5
++	object SPRITE_SAILOR, 22, 2, STAY, DOWN, 4, OPP_SAILOR, 6
++	object SPRITE_SAILOR, 0, 2, STAY, RIGHT, 5, OPP_SAILOR, 7
++	object SPRITE_FISHER, 0, 4, STAY, RIGHT, 6, OPP_FISHER, 2
++	object SPRITE_SUPER_NERD, 10, 13, STAY, RIGHT, 7
++	object SPRITE_MONSTER, 11, 12, STAY, NONE, 8
++	object SPRITE_POKE_BALL, 20, 2, STAY, NONE, 9, ETHER
++	object SPRITE_POKE_BALL, 10, 2, STAY, NONE, 10, TM_REST
++	object SPRITE_POKE_BALL, 12, 11, STAY, NONE, 11, MAX_POTION
++
++	def_warps_to SS_ANNE_B1F_ROOMS
+diff --git a/engine/battle/wild_encounters.asm b/engine/battle/wild_encounters.asm
+--- a/engine/battle/wild_encounters.asm
++++ b/engine/battle/wild_encounters.asm
+@@ -25,16 +25,19 @@
+ .next
+ ; determine if wild pokemon can appear in the half-block we're standing in
+ ; is the bottom right tile (9,9) of the half-block we're standing in a grass/water tile?
+-	hlcoord 8, 9
+-	ld c, [hl]
+-	ld a, [wGrassTile]
+-	cp c
+-	ld a, [wGrassRate]
+-	jr z, .CanEncounter
+-	ld a, $14 ; in all tilesets with a water tile, this is its id
+-	cp c
+-	ld a, [wWaterRate]
+-	jr z, .CanEncounter
++	callfar UnNerfEncounterRate
++	ld a, l
++	jr c, .CanEncounter
++	jr .indoorCheck
++	nop
++	nop
++	nop
++	nop
++	nop
++	nop
++	nop
++	nop
++.indoorCheck
+ ; even if not in grass/water, standing anywhere we can encounter pokemon
+ ; so long as the map is "indoor" and has wild pokemon defined.
+ ; ...as long as it's not Viridian Forest or Safari Zone.
+diff --git a/engine/unnerf_postgame_tables.asm b/engine/unnerf_postgame_tables.asm
+--- /dev/null
++++ b/engine/unnerf_postgame_tables.asm
+@@ -0,0 +1,278 @@
++UnNerfBlockEdits:
++	db $0c, 10
++	dw wOverworldMap + 53
++	db $0a
++	dw wOverworldMap + 54
++	db $0a
++	dw wOverworldMap + 58
++	db $0a
++	dw wOverworldMap + 59
++	db $0a
++	dw wOverworldMap + 148
++	db $0f
++	dw wOverworldMap + 163
++	db $13
++	dw wOverworldMap + 164
++	db $0b
++	dw wOverworldMap + 179
++	db $13
++	dw wOverworldMap + 180
++	db $0b
++	dw wOverworldMap + 196
++	db $13
++	db $71, 8
++	dw wOverworldMap + 146
++	db $4b
++	dw wOverworldMap + 147
++	db $4c
++	dw wOverworldMap + 165
++	db $4b
++	dw wOverworldMap + 166
++	db $4c
++	dw wOverworldMap + 184
++	db $4b
++	dw wOverworldMap + 185
++	db $4c
++	dw wOverworldMap + 203
++	db $5b
++	dw wOverworldMap + 204
++	db $55
++	db $24, 1
++	dw wOverworldMap + 349
++	db $0a
++	db $11, 1
++	dw wOverworldMap + 276
++	db $51
++	db $07, 1
++	dw wOverworldMap + 295
++	db $4c
++	db $17, 2
++	dw wOverworldMap + 92
++	db $19
++	dw wOverworldMap + 108
++	db $19
++	db $23, 3
++	dw wOverworldMap + 234
++	db $53
++	dw wOverworldMap + 331
++	db $6b
++	dw wOverworldMap + 332
++	db $6b
++	db $1b, 5
++	dw wOverworldMap + 270
++	db $31
++	dw wOverworldMap + 295
++	db $50
++	dw wOverworldMap + 296
++	db $6b
++	dw wOverworldMap + 297
++	db $6b
++	dw wOverworldMap + 298
++	db $6b
++	db $0d, 5
++	dw wOverworldMap + 132
++	db $40
++	dw wOverworldMap + 166
++	db $0a
++	dw wOverworldMap + 196
++	db $0a
++	dw wOverworldMap + 387
++	db $0a
++	dw wOverworldMap + 390
++	db $0a
++	db $62, 1
++	dw wOverworldMap + 100
++	db $19
++	db $18, 17
++	dw wOverworldMap + 339
++	db $08
++	dw wOverworldMap + 401
++	db $6b
++	dw wOverworldMap + 402
++	db $6b
++	dw wOverworldMap + 403
++	db $6b
++	dw wOverworldMap + 404
++	db $6b
++	dw wOverworldMap + 405
++	db $6b
++	dw wOverworldMap + 406
++	db $6b
++	dw wOverworldMap + 407
++	db $6b
++	dw wOverworldMap + 408
++	db $6b
++	dw wOverworldMap + 409
++	db $6b
++	dw wOverworldMap + 410
++	db $6b
++	dw wOverworldMap + 411
++	db $6b
++	dw wOverworldMap + 412
++	db $6b
++	dw wOverworldMap + 413
++	db $6b
++	dw wOverworldMap + 414
++	db $6b
++	dw wOverworldMap + 415
++	db $6b
++	dw wOverworldMap + 416
++	db $15
++	db $19, 17
++	dw wOverworldMap + 220
++	db $19
++	dw wOverworldMap + 236
++	db $19
++	dw wOverworldMap + 252
++	db $19
++	dw wOverworldMap + 268
++	db $19
++	dw wOverworldMap + 284
++	db $19
++	dw wOverworldMap + 299
++	db $0a
++	dw wOverworldMap + 300
++	db $19
++	dw wOverworldMap + 316
++	db $19
++	dw wOverworldMap + 332
++	db $19
++	dw wOverworldMap + 348
++	db $19
++	dw wOverworldMap + 364
++	db $19
++	dw wOverworldMap + 380
++	db $19
++	dw wOverworldMap + 396
++	db $19
++	dw wOverworldMap + 412
++	db $19
++	dw wOverworldMap + 428
++	db $19
++	dw wOverworldMap + 444
++	db $19
++	dw wOverworldMap + 460
++	db $0f
++	db $1d, 1
++	dw wOverworldMap + 303
++	db $53
++	db $22, 5
++	dw wOverworldMap + 117
++	db $2a
++	dw wOverworldMap + 167
++	db $2a
++	dw wOverworldMap + 181
++	db $2a
++	dw wOverworldMap + 1147
++	db $41
++	dw wOverworldMap + 1163
++	db $41
++	db $0a, 4
++	dw wOverworldMap + 82
++	db $0a
++	dw wOverworldMap + 86
++	db $0f
++	dw wOverworldMap + 100
++	db $08
++	dw wOverworldMap + 126
++	db $4d
++	db $01, 5
++	dw wOverworldMap + 473
++	db $31
++	dw wOverworldMap + 486
++	db $31
++	dw wOverworldMap + 528
++	db $0f
++	dw wOverworldMap + 529
++	db $0f
++	dw wOverworldMap + 537
++	db $0f
++	db $02, 17
++	dw wOverworldMap + 438
++	db $4d
++	dw wOverworldMap + 462
++	db $53
++	dw wOverworldMap + 464
++	db $4d
++	dw wOverworldMap + 490
++	db $4d
++	dw wOverworldMap + 499
++	db $0a
++	dw wOverworldMap + 516
++	db $4d
++	dw wOverworldMap + 523
++	db $0f
++	dw wOverworldMap + 524
++	db $52
++	dw wOverworldMap + 525
++	db $52
++	dw wOverworldMap + 526
++	db $52
++	dw wOverworldMap + 527
++	db $52
++	dw wOverworldMap + 528
++	db $52
++	dw wOverworldMap + 538
++	db $77
++	dw wOverworldMap + 539
++	db $77
++	dw wOverworldMap + 540
++	db $77
++	dw wOverworldMap + 541
++	db $77
++	dw wOverworldMap + 542
++	db $4f
++	db $03, 10
++	dw wOverworldMap + 419
++	db $4e
++	dw wOverworldMap + 445
++	db $4e
++	dw wOverworldMap + 471
++	db $4e
++	dw wOverworldMap + 497
++	db $4e
++	dw wOverworldMap + 499
++	db $52
++	dw wOverworldMap + 523
++	db $50
++	dw wOverworldMap + 524
++	db $77
++	dw wOverworldMap + 525
++	db $77
++	dw wOverworldMap + 526
++	db $77
++	dw wOverworldMap + 527
++	db $77
++	db $05, 9
++	dw wOverworldMap + 96
++	db $51
++	dw wOverworldMap + 97
++	db $51
++	dw wOverworldMap + 98
++	db $51
++	dw wOverworldMap + 99
++	db $51
++	dw wOverworldMap + 100
++	db $3a
++	dw wOverworldMap + 122
++	db $08
++	dw wOverworldMap + 126
++	db $4d
++	dw wOverworldMap + 152
++	db $4d
++	dw wOverworldMap + 178
++	db $4d
++	db $ff
++UnNerfAreaTable:
++	db $0c, 2, 3, 14, 17, $01, 0
++	db $0d, 0, 7, 20, 21, $01, 25
++	db $24, 56, 59, 2, 13, $02, 25
++	db $24, 36, 59, 14, 17, $02, 25
++	db $23, 16, 19, 22, 34, $02, 25
++	db $11, 0, 6, 32, 35, $02, 25
++	db $17, 16, 18, 4, 7, $02, 25
++	db $1b, 14, 23, 16, 17, $02, 25
++	db $07, 5, 11, 16, 18, $02, 25
++	db $18, 4, 34, 14, 16, $02, 25
++	db $19, 16, 18, 20, 49, $02, 25
++	db $ff
+diff --git a/engine/unnerf_side_grass.asm b/engine/unnerf_side_grass.asm
+--- a/engine/unnerf_side_grass.asm
++++ b/engine/unnerf_side_grass.asm
+@@ -1,10 +1,16 @@
+-DEF SIDE_GRASS_MAX_X EQU 3
++DEF KIND_MASK EQU $0f
++DEF KIND_GRASS EQU 1
++DEF KIND_WATER EQU 2
++DEF KIND_ANY EQU 3
++DEF AREA_ROW_SIZE EQU 7
++DEF AREA_KIND EQU 5
++DEF AREA_RATE EQU 6
+ DEF SIDE_GRASS_LEVEL EQU 100
+ DEF MAX_STAT_EXP_BONUS EQU 255 / 4 * SIDE_GRASS_LEVEL / 100
+ DEF NUM_SIDE_GRASS_SETS EQU 81
+ 
+ UnNerfSideGrassBattle::
+-	call UnNerfInSideGrass
++	call UnNerfTableBattle
+ 	ret nz
+ 	ld a, [wEnemyMonSpecies2]
+ 	call UnNerfFindSideGrassSet
+@@ -56,7 +62,7 @@
+ 	ret
+ 
+ UnNerfSideGrassCatchMoves::
+-	call UnNerfSideGrassCatch
++	call UnNerfTableBattle
+ 	ret nz
+ 	ld a, [wcf91]
+ 	call UnNerfFindSideGrassSet
+@@ -92,19 +98,14 @@
+ 	inc hl
+ 	jr .loop
+ 
+-UnNerfSideGrassCatch:
++UnNerfTableBattle:
+ 	ld a, [wIsInBattle]
+ 	dec a
+-	ret nz
+-UnNerfInSideGrass:
+-	ld a, [wCurMap]
+-	cp ROUTE_1
+-	ret nz
+-	ld a, [wNumHoFTeams]
+-	and a
+-	jr z, .no
+-	ld a, [wXCoord]
+-	cp SIDE_GRASS_MAX_X + 1
++	jr nz, .no
++	ld a, [wCurEnemyLVL]
++	cp SIDE_GRASS_LEVEL
++	jr nz, .no
++	call UnNerfAreaLookupPos
+ 	jr nc, .no
+ 	xor a
+ 	ret
+@@ -112,9 +113,112 @@
+ 	or 1
+ 	ret
+ 
++UnNerfAreaLookupPos:
++	ld a, [wNumHoFTeams]
++	and a
++	ret z
++	ld hl, UnNerfAreaTable
++.row
++	ld a, [hl]
++	cp $ff
++	jr z, .none
++	ld b, a
++	ld a, [wCurMap]
++	cp b
++	jr nz, .next
++	push hl
++	inc hl
++	ld a, [wXCoord]
++	cp [hl]
++	jr c, .pop
++	inc hl
++	ld c, a
++	ld a, [hl]
++	cp c
++	jr c, .pop
++	inc hl
++	ld a, [wYCoord]
++	cp [hl]
++	jr c, .pop
++	inc hl
++	ld c, a
++	ld a, [hl]
++	cp c
++	jr c, .pop
++	pop hl
++	scf
++	ret
++.pop
++	pop hl
++.next
++	ld bc, AREA_ROW_SIZE
++	add hl, bc
++	jr .row
++.none
++	and a
++	ret
++
++UnNerfAreaLookupTile:
++	call UnNerfAreaLookupPos
++	ret nc
++	push hl
++	ld bc, AREA_KIND
++	add hl, bc
++	ld a, [hl]
++	pop hl
++	and KIND_MASK
++	cp KIND_ANY
++	jr z, .yes
++	cp KIND_WATER
++	ld a, [wTileMap + 9 * SCREEN_WIDTH + 8]
++	jr z, .water
++	ld c, a
++	ld a, [wGrassTile]
++	cp c
++	jr z, .yes
++	and a
++	ret
++.water
++	cp $14
++	jr z, .yes
++	and a
++	ret
++.yes
++	scf
++	ret
++
++UnNerfEncounterRate::
++	call UnNerfAreaLookupTile
++	jr nc, .native
++	ld bc, AREA_RATE
++	add hl, bc
++	ld a, [hl]
++	and a
++	jr z, .native
++	ld l, a
++	scf
++	ret
++.native
++	hlcoord 8, 9
++	ld c, [hl]
++	ld a, [wGrassTile]
++	cp c
++	ld a, [wGrassRate]
++	jr z, .yes
++	ld a, $14
++	cp c
++	ld a, [wWaterRate]
++	jr z, .yes
++	and a
++	ret
++.yes
++	ld l, a
++	scf
++	ret
++
+ UnNerfWildHook::
+-	call UnNerfInSideGrass
+-	jr nz, .repel
++	call UnNerfAreaLookupTile
++	jr nc, .repel
+ 	call Random
+ 	ld l, a
+ 	ld h, 0
+@@ -177,29 +281,46 @@
+ 	ret
+ 
+ UnNerfStatExpValue:
+-	call UnNerfSideGrassCatch
++	call UnNerfTableBattle
+ 	ld a, 0
+ 	ret nz
+ 	dec a
+ 	ret
+ 
+-UnNerfRoute1Open::
++UnNerfMapBlocks::
++	ld a, [wNumHoFTeams]
++	and a
++	ret z
+ 	ld a, [wCurMap]
+-	cp ROUTE_1
+-	ret nz
+-	ld a, [wNumHoFTeams]
+-	and a
+-	ret z
+-	ld a, $0f
+-	ld [wOverworldMap + (6 + 3) * (ROUTE_1_WIDTH + 6) + 1 + 3], a
+-	ld a, $13
+-	ld [wOverworldMap + (7 + 3) * (ROUTE_1_WIDTH + 6) + 0 + 3], a
+-	ld [wOverworldMap + (8 + 3) * (ROUTE_1_WIDTH + 6) + 0 + 3], a
+-	ld [wOverworldMap + (9 + 3) * (ROUTE_1_WIDTH + 6) + 1 + 3], a
+-	ld a, $0b
+-	ld [wOverworldMap + (7 + 3) * (ROUTE_1_WIDTH + 6) + 1 + 3], a
+-	ld [wOverworldMap + (8 + 3) * (ROUTE_1_WIDTH + 6) + 1 + 3], a
+-	ret
++	ld c, a
++	ld hl, UnNerfBlockEdits
++.map
++	ld a, [hli]
++	cp $ff
++	ret z
++	ld b, [hl]
++	inc hl
++	cp c
++	jr z, .apply
++	ld a, b
++	add a
++	add b
++	ld e, a
++	ld d, 0
++	add hl, de
++	jr .map
++.apply
++	ld a, [hli]
++	ld e, a
++	ld a, [hli]
++	ld d, a
++	ld a, [hli]
++	ld [de], a
++	dec b
++	jr nz, .apply
++	ret
++
++INCLUDE "engine/unnerf_postgame_tables.asm"
+ 
+ UnNerfMaxDVs:
+ 	db $ff, $ff
+diff --git a/home/unnerf_oak.asm b/home/unnerf_oak.asm
+--- a/home/unnerf_oak.asm
++++ b/home/unnerf_oak.asm
+@@ -6,4 +6,14 @@
+ 
+ UnNerfLoadTileBlockMap::
+ 	call LoadTileBlockMap
+-	farjp UnNerfRoute1Open
++	farjp UnNerfMapBlocks
++
++UnNerfCheckSSAnneLeft::
++	ld a, [wNumHoFTeams]
++	and a
++	jr z, .native
++	xor a
++	ret
++.native
++	CheckEvent EVENT_SS_ANNE_LEFT
++	ret
+diff --git a/maps.asm b/maps.asm
+--- a/maps.asm
++++ b/maps.asm
+@@ -1247,3 +1247,8 @@
+ SECTION "Un-Nerf Oaks Lab", ROMX, BANK[$07]
+ 
+ INCLUDE "scripts/OaksLabUnNerf.asm"
++
++
++SECTION "Un-Nerf SS Anne Objects", ROMX, BANK[$18]
++
++INCLUDE "data/maps/objects/SSAnneUnNerf.asm"
+diff --git a/scripts/VermilionCity.asm b/scripts/VermilionCity.asm
+--- a/scripts/VermilionCity.asm
++++ b/scripts/VermilionCity.asm
+@@ -50,7 +50,9 @@
+ 	ld a, $3
+ 	ldh [hSpriteIndexOrTextID], a
+ 	call DisplayTextID
+-	CheckEvent EVENT_SS_ANNE_LEFT
++	call UnNerfCheckSSAnneLeft
++	nop
++	nop
+ 	ret nz
+ 	nop
+ 	ld b, S_S_TICKET
+@@ -135,7 +137,9 @@
+ 
+ VermilionCityText2:
+ 	text_asm
+-	CheckEvent EVENT_SS_ANNE_LEFT
++	call UnNerfCheckSSAnneLeft
++	nop
++	nop
+ 	jr nz, .shipHasDeparted
+ 	ld hl, VermilionCityTextDidYouSee
+ 	call PrintText
+@@ -156,7 +160,9 @@
+ 
+ VermilionCityText3:
+ 	text_asm
+-	CheckEvent EVENT_SS_ANNE_LEFT
++	call UnNerfCheckSSAnneLeft
++	nop
++	nop
+ 	jr nz, .shipHasDeparted
+ 	ld a, [wSpritePlayerStateData1FacingDirection]
+ 	cp SPRITE_FACING_RIGHT
+diff --git a/scripts/VermilionDockUnNerf.asm b/scripts/VermilionDockUnNerf.asm
+--- a/scripts/VermilionDockUnNerf.asm
++++ b/scripts/VermilionDockUnNerf.asm
+@@ -39,6 +39,16 @@
+ 	ret
+ 
+ UnNerfDockRemoveShip:
++	ld a, [wNumHoFTeams]
++	and a
++	jr z, .native
++	CheckEvent EVENT_SS_ANNE_LEFT
++	ret nz
++	SetEvent EVENT_SS_ANNE_LEFT
++	SetEvent EVENT_STARTED_WALKING_OUT_OF_DOCK
++	SetEvent EVENT_WALKED_OUT_OF_DOCK
++	ret
++.native
+ 	CheckEvent EVENT_SS_ANNE_LEFT
+ 	ret z
+ 	ld a, 1

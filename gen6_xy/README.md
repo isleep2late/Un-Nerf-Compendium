@@ -118,3 +118,7 @@ results.
 - **A `.cia` whose `.code` is compressed** is refused by `complete_unnerf.py` (as in OR/AS); extract and use
   `xy_unnerf.py`, or use the `.3ds`.
 - Nothing was tested in game or in an emulator.
+
+## Untested post-game draft (2026-12-01)
+
+`postgame-untested/` holds an **UNTESTED DRAFT**, written and built but never played. Azahar mod folders (Un-Nerf plus a post-game code cave, version 1.0): Zygarde, Mewtwo and Snorlax come back after the Champion. Nothing above in this README changes. Read `postgame-untested/README.md` first and keep a backup of your save.

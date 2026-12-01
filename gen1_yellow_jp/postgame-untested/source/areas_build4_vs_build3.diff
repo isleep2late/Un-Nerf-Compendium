@@ -1,0 +1,883 @@
+diff --git a/constants/unnerf_constants.asm b/constants/unnerf_constants.asm
+--- a/constants/unnerf_constants.asm
++++ b/constants/unnerf_constants.asm
+@@ -1,13 +1,27 @@
+ DEF UNNERF_BANK07_SIZE EQU 20
++DEF UNNERF_BANK06_SIZE EQU 30
++DEF UNNERF_BANK18_SIZE EQU 92
++DEF UNNERF_BANK16_SIZE EQU 13
++DEF UNNERF_UPNS_SIZE EQU 36
++DEF UNNERF_ROOMS_OBJECT_OLD_SIZE EQU 165
++DEF UNNERF_ROOMS_OBJECT_SIZE EQU 173
+ DEF UNNERF_BANK0F_SIZE EQU 19
+-DEF UNNERF_BANK3F_SIZE EQU 1407
++DEF UNNERF_BANK3F_SIZE EQU 2082
+ DEF UNNERF_BANK03_SIZE EQU 166
+ DEF UNNERF_BANK00_SIZE EQU 23
+ DEF UNNERF_OAK_LAB_TEXT_ID EQU $cf
+-DEF UNNERF_BAY_EAST_X EQU 4
+ DEF UNNERF_BAY_LEVEL EQU 100
+ DEF UNNERF_BAY_ENTRY_SIZE EQU 1 + NUM_MOVES
+ DEF UNNERF_DVS_MAX EQU $ffff
+ DEF UNNERF_DVS_SHINY EQU $faaa
+ DEF UNNERF_STAT_EXP_BONUS EQU $ff >> 2
+ ASSERT UNNERF_BAY_LEVEL == 100
++DEF UNNERF_AREA_ROW EQU 7
++DEF UNNERF_AREA_KIND EQU 5
++DEF UNNERF_AREA_RATE EQU 6
++DEF UNNERF_AREA_RATE_DEFAULT EQU 25
++DEF UNNERF_KIND_ANY EQU 0
++DEF UNNERF_KIND_GRASS EQU 1
++DEF UNNERF_KIND_WATER EQU 2
++DEF UNNERF_KIND_MASK EQU 3
++DEF UNNERF_WATER_TILE EQU $14
+diff --git a/data/events/hidden_events.asm b/data/events/hidden_events.asm
+--- a/data/events/hidden_events.asm
++++ b/data/events/hidden_events.asm
+@@ -13,7 +13,7 @@
+ 	hidden_event_map SAFARI_ZONE_WEST
+ 	hidden_event_map CERULEAN_CAVE_2F
+ 	hidden_event_map CERULEAN_CAVE_B1F
+-	hidden_event_map UNUSED_MAP_6F
++	hidden_event_map LANCES_ROOM
+ 	hidden_event_map SEAFOAM_ISLANDS_B2F
+ 	hidden_event_map SEAFOAM_ISLANDS_B3F
+ 	hidden_event_map SEAFOAM_ISLANDS_B4F
+@@ -149,8 +149,8 @@
+ 	hidden_event  8, 14, HiddenItems, PP_UP
+ 	db -1 ; end
+ 
+-	hidden_events_for UNUSED_MAP_6F
+-	hidden_event 14, 11, HiddenItems, MAX_ELIXER
++	hidden_events_for LANCES_ROOM
++	hidden_event 22, 1, HiddenItems, MAX_ELIXER
+ 	db -1 ; end
+ 
+ 	hidden_events_for SEAFOAM_ISLANDS_B2F
+diff --git a/data/events/hidden_item_coords.asm b/data/events/hidden_item_coords.asm
+--- a/data/events/hidden_item_coords.asm
++++ b/data/events/hidden_item_coords.asm
+@@ -12,7 +12,7 @@
+ 	hidden_item SAFARI_ZONE_WEST,               6,   5
+ 	hidden_item CERULEAN_CAVE_2F,              16,  13
+ 	hidden_item CERULEAN_CAVE_B1F,              8,  14
+-	hidden_item UNUSED_MAP_6F,                 14,  11
++	hidden_item LANCES_ROOM,                   22,   1
+ 	hidden_item SEAFOAM_ISLANDS_B2F,           15,  15
+ 	hidden_item SEAFOAM_ISLANDS_B3F,            9,  16
+ 	hidden_item SEAFOAM_ISLANDS_B4F,           25,  17
+diff --git a/data/maps/headers/SSAnneB1F.asm b/data/maps/headers/SSAnneB1F.asm
+--- a/data/maps/headers/SSAnneB1F.asm
++++ b/data/maps/headers/SSAnneB1F.asm
+@@ -1,2 +1,3 @@
+ 	map_header SSAnneB1F, SS_ANNE_B1F, SHIP, 0
++	REDEF CURRENT_MAP_OBJECT EQUS "UnNerfSSAnneB1F_Object"
+ 	end_map_header
+diff --git a/data/maps/objects/SSAnneB1FRooms.asm b/data/maps/objects/SSAnneB1FRooms.asm
+--- a/data/maps/objects/SSAnneB1FRooms.asm
++++ b/data/maps/objects/SSAnneB1FRooms.asm
+@@ -42,3 +42,5 @@
+ 	object_event 12, 11, SPRITE_POKE_BALL, STAY, NONE, TEXT_SSANNEB1FROOMS_MAX_POTION, MAX_POTION
+ 
+ 	def_warps_to SS_ANNE_B1F_ROOMS
++	warp_to 22, 15, SS_ANNE_B1F_ROOMS_WIDTH
++	warp_to 23, 15, SS_ANNE_B1F_ROOMS_WIDTH
+diff --git a/data/maps/objects/SSAnneB1FUnNerf.asm b/data/maps/objects/SSAnneB1FUnNerf.asm
+new file mode 100644
+--- /dev/null
++++ b/data/maps/objects/SSAnneB1FUnNerf.asm
+@@ -0,0 +1,17 @@
++UnNerfSSAnneB1F_Object:
++	db $c
++
++	def_warp_events
++	warp_event 23,  3, SS_ANNE_B1F_ROOMS, 9
++	warp_event 19,  3, SS_ANNE_B1F_ROOMS, 7
++	warp_event 15,  3, SS_ANNE_B1F_ROOMS, 5
++	warp_event 11,  3, SS_ANNE_B1F_ROOMS, 3
++	warp_event  7,  3, SS_ANNE_B1F_ROOMS, 1
++	warp_event 27,  5, SS_ANNE_1F, 10
++
++	def_bg_events
++
++	def_object_events
++
++	def_warps_to SS_ANNE_B1F
++	warp_to 27, 3, SS_ANNE_B1F_WIDTH
+diff --git a/engine/battle/wild_encounters.asm b/engine/battle/wild_encounters.asm
+--- a/engine/battle/wild_encounters.asm
++++ b/engine/battle/wild_encounters.asm
+@@ -25,19 +25,17 @@
+ .next
+ ; determine if wild pokemon can appear in the half-block we're standing in
+ ; is the bottom left tile (8,9) of the half-block we're standing in a grass/water tile?
+-	hlcoord 8, 9
+-	ld c, [hl]
+-	ld a, [wGrassTile]
+-	cp c
+-	ld a, [wGrassRate]
+-	jr z, .CanEncounter
+-	ld a, $14 ; in all tilesets with a water tile, this is its id
+-	cp c
+-	ld a, [wWaterRate]
+-	jr z, .CanEncounter
++	ld b, BANK(UnNerfEncounterRate)
++	ld hl, UnNerfEncounterRate
++	call Bankswitch
++	ld a, l
++	jr c, .CanEncounter
++	jr .indoorRule
++	ds 8, 0
+ ; even if not in grass/water, standing anywhere we can encounter pokemon
+ ; so long as the map is "indoor" and has wild pokemon defined.
+ ; ...as long as it's not Viridian Forest or Safari Zone.
++.indoorRule
+ 	ld a, [wCurMap]
+ 	cp FIRST_INDOOR_MAP ; is this an indoor map?
+ 	jr c, .CantEncounter2
+diff --git a/engine/unnerf_areas.asm b/engine/unnerf_areas.asm
+new file mode 100644
+--- /dev/null
++++ b/engine/unnerf_areas.asm
+@@ -0,0 +1,341 @@
++UnNerfMapBlocks::
++	ld a, [wNumHoFTeams]
++	and a
++	ret z
++	ld a, [wCurMap]
++	ld c, a
++	ld hl, UnNerfBlockEdits
++.map
++	ld a, [hli]
++	cp -1
++	jr z, .warps
++	cp c
++	ld a, [hli]
++	ld b, a
++	jr z, .edit
++	add a
++	add b
++	add l
++	ld l, a
++	jr nc, .map
++	inc h
++	jr .map
++.edit
++	ld a, [hli]
++	ld e, a
++	ld a, [hli]
++	ld d, a
++	ld a, [hli]
++	ld [de], a
++	dec b
++	jr nz, .edit
++.warps
++	ld hl, UnNerfExtraWarps
++.warpMap
++	ld a, [hli]
++	cp -1
++	ret z
++	cp c
++	ld a, [hli]
++	ld b, a
++	jr z, .warpFound
++	add a
++	add a
++	inc a
++	add l
++	ld l, a
++	jr nc, .warpMap
++	inc h
++	jr .warpMap
++.warpFound
++	ld a, [hli]
++	ld [wNumberOfWarps], a
++	sub b
++	add a
++	add a
++	ld e, a
++	ld d, 0
++	push hl
++	ld hl, wWarpEntries
++	add hl, de
++	ld d, h
++	ld e, l
++	pop hl
++	ld a, b
++	add a
++	add a
++	ld b, a
++.warpCopy
++	ld a, [hli]
++	ld [de], a
++	inc de
++	dec b
++	jr nz, .warpCopy
++	ret
++
++UnNerfAreaLookupPos::
++	ld a, [wNumHoFTeams]
++	and a
++	ret z
++	ld hl, UnNerfAreas - UNNERF_AREA_ROW
++.next
++	ld de, UNNERF_AREA_ROW
++	add hl, de
++	ld a, [hl]
++	cp -1
++	ret z
++	ld a, [wCurMap]
++	cp [hl]
++	jr nz, .next
++	push hl
++	inc hl
++	ld a, [wXCoord]
++	call .range
++	jr c, .no
++	ld a, [wYCoord]
++	call .range
++	jr c, .no
++	pop hl
++	scf
++	ret
++.no
++	pop hl
++	jr .next
++
++.range
++	cp [hl]
++	inc hl
++	jr c, .out
++	ld e, a
++	ld a, [hli]
++	cp e
++	ret
++.out
++	inc hl
++	scf
++	ret
++
++UnNerfAreaLookupTile::
++	call UnNerfAreaLookupPos
++	ret nc
++	push hl
++	ld de, UNNERF_AREA_KIND
++	add hl, de
++	ld a, [hl]
++	pop hl
++	and UNNERF_KIND_MASK
++	jr z, .yes
++	ld e, a
++	lda_coord 8, 9
++	ld d, a
++	ld a, e
++	cp UNNERF_KIND_WATER
++	ld a, UNNERF_WATER_TILE
++	jr z, .compare
++	ld a, [wGrassTile]
++.compare
++	cp d
++	jr nz, .no
++.yes
++	scf
++	ret
++.no
++	and a
++	ret
++
++UnNerfTableBattle::
++	ld a, [wIsInBattle]
++	dec a
++	ret nz
++	ld a, [wCurEnemyLevel]
++	cp UNNERF_BAY_LEVEL
++	ret nz
++	push de
++	call UnNerfAreaLookupPos
++	pop de
++	sbc a
++	inc a
++	ret
++
++UnNerfEncounterRate::
++	push de
++	call UnNerfAreaLookupTile
++	pop de
++	jr nc, .native
++	ld bc, UNNERF_AREA_RATE
++	add hl, bc
++	ld l, [hl]
++	scf
++	ret
++.native
++	lda_coord 8, 9
++	ld c, a
++	ld a, [wGrassTile]
++	cp c
++	ld a, [wGrassRate]
++	jr z, .rate
++	ld a, UNNERF_WATER_TILE
++	cp c
++	ld a, [wWaterRate]
++	jr z, .rate
++	and a
++	ret
++.rate
++	ld l, a
++	scf
++	ret
++
++UnNerfBlockEdits:
++	unnerf_map_blocks ROUTE_1, 10
++	unnerf_block  1,  6, $6e, $0f
++	unnerf_block  0,  7, $0a, $13
++	unnerf_block  1,  7, $4d, $0b
++	unnerf_block  0,  8, $0a, $13
++	unnerf_block  1,  8, $4d, $0b
++	unnerf_block  1,  9, $4d, $13
++	unnerf_block  2,  0, $52, $0a
++	unnerf_block  3,  0, $52, $0a
++	unnerf_block  7,  0, $52, $0a
++	unnerf_block  8,  0, $52, $0a
++	unnerf_map_blocks LANCES_ROOM, 8
++	unnerf_block 10,  4, $03, $4b
++	unnerf_block 10,  5, $03, $4b
++	unnerf_block 10,  6, $03, $4b
++	unnerf_block 11,  4, $03, $4c
++	unnerf_block 11,  5, $03, $4c
++	unnerf_block 11,  6, $03, $4c
++	unnerf_block 10,  7, $01, $5b
++	unnerf_block 11,  7, $01, $55
++	unnerf_map_blocks ROUTE_25, 1
++	unnerf_block 22,  6, $52, $0a
++	unnerf_map_blocks ROUTE_6, 1
++	unnerf_block  1, 14, $63, $51
++	unnerf_map_blocks FUCHSIA_CITY, 1
++	unnerf_block  6,  8, $6d, $4c
++	unnerf_map_blocks ROUTE_12, 2
++	unnerf_block  9,  2, $43, $19
++	unnerf_block  9,  3, $6b, $19
++	unnerf_map_blocks ROUTE_24, 3
++	unnerf_block  7, 11, $4d, $53
++	unnerf_block  8, 17, $43, $6b
++	unnerf_block  9, 17, $43, $6b
++	unnerf_map_blocks ROUTE_16, 5
++	unnerf_block  7,  7, $51, $31
++	unnerf_block  6,  8, $4e, $50
++	unnerf_block  7,  8, $1d, $6b
++	unnerf_block  8,  8, $1f, $6b
++	unnerf_block  9,  8, $1f, $6b
++	unnerf_map_blocks ROUTE_2, 5
++	unnerf_block  3,  7, $52, $0a
++	unnerf_block  1,  9, $1a, $0a
++	unnerf_block  1,  5, $6d, $40
++	unnerf_block  3, 21, $52, $0a
++	unnerf_block  0, 21, $52, $0a
++	unnerf_map_blocks SS_ANNE_B1F, 1
++	unnerf_block 13,  1, $05, $19
++	unnerf_map_blocks ROUTE_13, 17
++	unnerf_block  2,  8, $1f, $6b
++	unnerf_block  3,  8, $1f, $6b
++	unnerf_block  4,  8, $1f, $6b
++	unnerf_block  5,  8, $1f, $6b
++	unnerf_block  6,  8, $1f, $6b
++	unnerf_block  7,  8, $1f, $6b
++	unnerf_block  8,  8, $1f, $6b
++	unnerf_block  9,  8, $43, $6b
++	unnerf_block 10,  8, $43, $6b
++	unnerf_block 11,  8, $43, $6b
++	unnerf_block 12,  8, $43, $6b
++	unnerf_block 13,  8, $43, $6b
++	unnerf_block 14,  8, $43, $6b
++	unnerf_block 15,  8, $43, $6b
++	unnerf_block 16,  8, $43, $6b
++	unnerf_block 17,  8, $19, $15
++	unnerf_block 12,  6, $77, $08
++	unnerf_map_blocks ROUTE_14, 17
++	unnerf_block  9, 10, $1f, $19
++	unnerf_block  9, 11, $43, $19
++	unnerf_block  9, 12, $43, $19
++	unnerf_block  9, 13, $43, $19
++	unnerf_block  9, 14, $43, $19
++	unnerf_block  9, 15, $43, $19
++	unnerf_block  9, 16, $43, $19
++	unnerf_block  9, 17, $43, $19
++	unnerf_block  9, 18, $43, $19
++	unnerf_block  9, 19, $43, $19
++	unnerf_block  9, 20, $43, $19
++	unnerf_block  9, 21, $43, $19
++	unnerf_block  9, 22, $43, $19
++	unnerf_block  9, 23, $43, $19
++	unnerf_block  9, 24, $43, $19
++	unnerf_block  9, 25, $43, $0f
++	unnerf_block  8, 15, $4d, $0a
++	unnerf_map_blocks ROUTE_18, 1
++	unnerf_block 21,  6, $4d, $53
++	unnerf_map_blocks ROUTE_23, 5
++	unnerf_block  2,  4, $42, $2a
++	unnerf_block  4,  7, $42, $2a
++	unnerf_block  2,  8, $42, $2a
++	unnerf_block  8, 68, $1a, $41
++	unnerf_block  8, 69, $28, $41
++	unnerf_map_blocks SAFFRON_CITY, 4
++	unnerf_block  1,  0, $52, $0a
++	unnerf_block  5,  0, $4f, $0f
++	unnerf_block 19,  0, $39, $08
++	unnerf_block 19,  1, $00, $4d
++	unnerf_map_blocks VIRIDIAN_CITY, 5
++	unnerf_block  2, 15, $77, $31
++	unnerf_block  5, 17, $0a, $0f
++	unnerf_block  6, 17, $4d, $0f
++	unnerf_block 15, 15, $77, $31
++	unnerf_block 14, 17, $4e, $0f
++	unnerf_map_blocks PEWTER_CITY, 17
++	unnerf_block 15, 17, $0a, $77
++	unnerf_block 16, 17, $0a, $77
++	unnerf_block 17, 17, $0a, $77
++	unnerf_block 18, 17, $0a, $77
++	unnerf_block 17, 14, $4d, $53
++	unnerf_block 19, 13, $0a, $4d
++	unnerf_block 19, 14, $0a, $4d
++	unnerf_block 19, 15, $0a, $4d
++	unnerf_block 19, 16, $0a, $4d
++	unnerf_block 19, 17, $0a, $4f
++	unnerf_block  2, 16, $51, $0a
++	unnerf_block  0, 17, $0a, $0f
++	unnerf_block  1, 17, $0a, $52
++	unnerf_block  2, 17, $0a, $52
++	unnerf_block  3, 17, $0a, $52
++	unnerf_block  4, 17, $0a, $52
++	unnerf_block  5, 17, $0a, $52
++	unnerf_map_blocks VERMILION_CITY, 9
++	unnerf_block 15,  0, $31, $51
++	unnerf_block 16,  0, $31, $51
++	unnerf_block 17,  0, $31, $51
++	unnerf_block 18,  0, $31, $51
++	unnerf_block 19,  0, $31, $3a
++	unnerf_block 19,  1, $31, $4d
++	unnerf_block 19,  2, $31, $4d
++	unnerf_block 19,  3, $31, $4d
++	unnerf_block 15,  1, $77, $08
++	unnerf_blocks_end
++
++UnNerfExtraWarps:
++	unnerf_extra_warps SS_ANNE_B1F, 1, 7
++	unnerf_warp 27,  3, SS_ANNE_B1F_ROOMS, 11
++	unnerf_extra_warps SS_ANNE_B1F_ROOMS, 2, 12
++	unnerf_warp 22, 15, SS_ANNE_B1F, 7
++	unnerf_warp 23, 15, SS_ANNE_B1F, 7
++	db -1
++
++UnNerfAreas:
++	unnerf_area ROUTE_1,       2,  3, 14, 17, UNNERF_KIND_GRASS
++	unnerf_area ROUTE_2,       0,  7, 20, 21, UNNERF_KIND_GRASS
++	unnerf_area ROUTE_25,     56, 59,  2, 13, UNNERF_KIND_WATER
++	unnerf_area ROUTE_25,     36, 59, 14, 17, UNNERF_KIND_WATER
++	unnerf_area ROUTE_24,     16, 19, 22, 34, UNNERF_KIND_WATER
++	unnerf_area ROUTE_6,       0,  6, 32, 35, UNNERF_KIND_WATER
++	unnerf_area ROUTE_12,     16, 18,  4,  7, UNNERF_KIND_WATER
++	unnerf_area ROUTE_16,     14, 23, 16, 17, UNNERF_KIND_WATER
++	unnerf_area FUCHSIA_CITY,  5, 11, 16, 18, UNNERF_KIND_WATER
++	unnerf_area ROUTE_13,      4, 34, 14, 16, UNNERF_KIND_WATER
++	unnerf_area ROUTE_14,     16, 18, 20, 49, UNNERF_KIND_WATER
++	db -1
+diff --git a/engine/unnerf_bank3f.asm b/engine/unnerf_bank3f.asm
+--- a/engine/unnerf_bank3f.asm
++++ b/engine/unnerf_bank3f.asm
+@@ -72,6 +72,22 @@
+ 	ret
+ 
+ UnNerfDockRemoveShip:
++	ld a, [wNumHoFTeams]
++	and a
++	jr z, .native
++	ld b, S_S_TICKET
++	predef GetQuantityOfItemInBag
++	ld a, b
++	and a
++	jr z, .native
++	CheckEvent EVENT_SS_ANNE_LEFT
++	ret nz
++	SetEvent EVENT_SS_ANNE_LEFT
++	SetEventReuseHL EVENT_WALKED_PAST_GUARD_AFTER_SS_ANNE_LEFT
++	SetEventReuseHL EVENT_STARTED_WALKING_OUT_OF_DOCK
++	SetEventReuseHL EVENT_WALKED_OUT_OF_DOCK
++	ret
++.native
+ 	CheckEvent EVENT_SS_ANNE_LEFT
+ 	ret z
+ 	ld a, 1
+@@ -229,4 +245,5 @@
+ 	jp TextScriptEnd
+ 
+ INCLUDE "engine/unnerf_route1.asm"
++INCLUDE "engine/unnerf_areas.asm"
+ UnNerfBank3FEnd:
+diff --git a/engine/unnerf_route1.asm b/engine/unnerf_route1.asm
+--- a/engine/unnerf_route1.asm
++++ b/engine/unnerf_route1.asm
+@@ -1,60 +1,6 @@
+-UnNerfInBayBattle::
+-	ld a, [wIsInBattle]
+-	dec a
+-	ret nz
+-UnNerfInSideGrass::
+-	call UnNerfRoute1Unlocked
+-	ret nz
+-	ld a, [wXCoord]
+-	cp UNNERF_BAY_EAST_X
+-	jr nc, .no
+-	xor a
+-	ret
+-.no
+-	or 1
+-	ret
+-
+-UnNerfRoute1Unlocked:
+-	ld a, [wCurMap]
+-	cp ROUTE_1
+-	ret nz
+-	ld a, [wNumHoFTeams]
+-	and a
+-	jr z, .no
+-	xor a
+-	ret
+-.no
+-	inc a
+-	ret
+-
+-UnNerfRoute1Open::
+-	call UnNerfRoute1Unlocked
+-	ret nz
+-	ld hl, UnNerfRoute1Edits
+-	ld c, (UnNerfRoute1EditsEnd - UnNerfRoute1Edits) / 3
+-.loop
+-	ld a, [hli]
+-	ld e, a
+-	ld a, [hli]
+-	ld d, a
+-	ld a, [hli]
+-	ld [de], a
+-	dec c
+-	jr nz, .loop
+-	ret
+-
+-UnNerfRoute1Edits:
+-	unnerf_route1_block 1, 6, $0f
+-	unnerf_route1_block 0, 7, $13
+-	unnerf_route1_block 1, 7, $0b
+-	unnerf_route1_block 0, 8, $13
+-	unnerf_route1_block 1, 8, $0b
+-	unnerf_route1_block 1, 9, $13
+-UnNerfRoute1EditsEnd:
+-
+ UnNerfWildHook::
+-	call UnNerfInSideGrass
+-	jr nz, .repel
++	call UnNerfAreaLookupTile
++	jr nc, .repel
+ .pick
+ 	call Random
+ 	ld hl, 0
+@@ -126,7 +72,7 @@
+ 	ret
+ 
+ UnNerfBattleHook::
+-	call UnNerfInBayBattle
++	call UnNerfTableBattle
+ 	jp nz, UnNerfBattleMovesBody
+ 	ld a, [wEnemyMonLevel]
+ 	cp UNNERF_BAY_LEVEL
+@@ -199,7 +145,7 @@
+ 	ret
+ 
+ UnNerfAddMonBay::
+-	call UnNerfInBayBattle
++	call UnNerfTableBattle
+ 	jr nz, .no
+ 	ld a, [wCurPartySpecies]
+ 	push de
+@@ -212,7 +158,7 @@
+ 	ret
+ 
+ UnNerfStatExpByte:
+-	call UnNerfInBayBattle
++	call UnNerfTableBattle
+ 	ld a, 0
+ 	ret nz
+ 	dec a
+diff --git a/garbage.asm b/garbage.asm
+--- a/garbage.asm
++++ b/garbage.asm
+@@ -68,13 +68,11 @@
+ 
+ SECTION "Garbage 6", ROMX
+ IF DEF(_REV0)
+-	INCBIN "garbage/rev_0/garbage_6.bin"
++	INCBIN "garbage/rev_0/garbage_6.bin", UNNERF_BANK06_SIZE
+ ELIF DEF(_REV1)
+-	INCBIN "garbage/rev_1/garbage_6.bin"
++	INCBIN "garbage/rev_1/garbage_6.bin", UNNERF_BANK06_SIZE
+ ELIF DEF(_REV2)
+-	INCBIN "garbage/rev_2/garbage_6.bin"
+-ELIF DEF(_REV3)
+-	db $FF, $20
++	INCBIN "garbage/rev_2/garbage_6.bin", UNNERF_BANK06_SIZE
+ ENDC
+ 
+ 
+@@ -246,11 +244,11 @@
+ 
+ 	SECTION "Garbage 22", ROMX, BANK[22]
+ 	IF DEF(_REV0)
+-		INCBIN "garbage/rev_0/garbage_22.bin"
++		INCBIN "garbage/rev_0/garbage_22.bin", UNNERF_BANK16_SIZE
+ 	ELIF DEF(_REV1)
+-		INCBIN "garbage/rev_1/garbage_22.bin"
++		INCBIN "garbage/rev_1/garbage_22.bin", UNNERF_BANK16_SIZE
+ 	ELIF DEF(_REV2)
+-		INCBIN "garbage/rev_2/garbage_22.bin"
++		INCBIN "garbage/rev_2/garbage_22.bin", UNNERF_BANK16_SIZE
+ 	ENDC
+ 
+ ENDC
+@@ -270,13 +268,11 @@
+ 
+ SECTION "Garbage 24", ROMX
+ IF DEF(_REV0)
+-	INCBIN "garbage/rev_0/garbage_24.bin"
++	INCBIN "garbage/rev_0/garbage_24.bin", UNNERF_BANK18_SIZE
+ ELIF DEF(_REV1)
+-	INCBIN "garbage/rev_1/garbage_24.bin"
++	INCBIN "garbage/rev_1/garbage_24.bin", UNNERF_BANK18_SIZE
+ ELIF DEF(_REV2)
+-	INCBIN "garbage/rev_2/garbage_24.bin"
+-ELIF DEF(_REV3)
+-	INCBIN "garbage/rev_3/garbage_24.bin"
++	INCBIN "garbage/rev_2/garbage_24.bin", UNNERF_BANK18_SIZE
+ ENDC
+ 
+ 
+diff --git a/home/unnerf_home.asm b/home/unnerf_home.asm
+--- a/home/unnerf_home.asm
++++ b/home/unnerf_home.asm
+@@ -6,7 +6,7 @@
+ 
+ UnNerfLoadTileBlockMap::
+ 	call LoadTileBlockMap
+-	ld hl, UnNerfRoute1Open
++	ld hl, UnNerfMapBlocks
+ UnNerfFar3F:
+-	ld b, BANK(UnNerfRoute1Open)
++	ld b, BANK(UnNerfMapBlocks)
+ 	jp Bankswitch
+diff --git a/layout.link b/layout.link
+--- a/layout.link
++++ b/layout.link
+@@ -62,6 +62,7 @@
+ 	"Maps 1"
+ 	"Maps 2"
+ 	"Doors and Ledges"
++	"Un-Nerf Bank 6"
+ 	"Garbage 6"
+ ROMX $7
+ 	"Maps 3"
+@@ -138,6 +139,7 @@
+ 	"bank16"
+ 	"Maps 14"
+ 	"Saffron Guards"
++	"Un-Nerf Bank 16"
+ 	; Rev.0 - Rev.2: "Garbage 22"
+ ROMX $17
+ 	"Maps 15"
+@@ -150,6 +152,7 @@
+ 	"Cinnabar Lab Fossils"
+ 	"Maps 18"
+ 	"Hidden Events 4"
++	"Un-Nerf Bank 18"
+ 	"Garbage 24"
+ ROMX $19
+ 	"Tilesets 1"
+diff --git a/macros/unnerf.asm b/macros/unnerf.asm
+--- a/macros/unnerf.asm
++++ b/macros/unnerf.asm
+@@ -102,9 +102,39 @@
+ 	db -1
+ ENDM
+ 
+-MACRO unnerf_route1_block
+-	dw wOverworldMap + ((\2) + MAP_BORDER) * (ROUTE_1_WIDTH + MAP_BORDER * 2) + (\1) + MAP_BORDER
+-	db \3
++MACRO unnerf_map_blocks
++	IF DEF(UNNERF_ROWS_LEFT)
++		ASSERT UNNERF_ROWS_LEFT == 0, "block count"
++	ENDC
++	db \1, \2
++	DEF UNNERF_ROWS_LEFT = \2
++	DEF UNNERF_MAP_WIDTH = \1_WIDTH
++	DEF UNNERF_MAP_HEIGHT = \1_HEIGHT
++ENDM
++
++MACRO unnerf_block
++	ASSERT (\1) < UNNERF_MAP_WIDTH && (\2) < UNNERF_MAP_HEIGHT
++	ASSERT (\3) != (\4)
++	dw wOverworldMap + ((\2) + MAP_BORDER) * (UNNERF_MAP_WIDTH + MAP_BORDER * 2) + (\1) + MAP_BORDER
++	db \4
++	DEF UNNERF_ROWS_LEFT -= 1
++ENDM
++
++MACRO unnerf_blocks_end
++	ASSERT UNNERF_ROWS_LEFT == 0, "block count"
++	db -1
++ENDM
++
++MACRO unnerf_extra_warps
++	db \1, \2, \3
++ENDM
++
++MACRO unnerf_warp
++	db \2, \1, \4 - 1, \3
++ENDM
++
++MACRO unnerf_area
++	db \1, \2, \3, \4, \5, \6, UNNERF_AREA_RATE_DEFAULT
+ ENDM
+ 
+ MACRO unnerf_stat_spread
+diff --git a/maps.asm b/maps.asm
+--- a/maps.asm
++++ b/maps.asm
+@@ -1078,10 +1078,8 @@
+ INCLUDE "data/maps/headers/SSAnneB1FRooms.asm"
+ INCLUDE "scripts/SSAnneB1FRooms.asm"
+ INCLUDE "data/maps/objects/SSAnneB1FRooms.asm"
+-
+-INCLUDE "data/maps/headers/UndergroundPathNorthSouth.asm"
+-INCLUDE "scripts/UndergroundPathNorthSouth.asm"
+-INCLUDE "data/maps/objects/UndergroundPathNorthSouth.asm"
++	ASSERT @ - SSAnneB1FRooms_Object == UNNERF_ROOMS_OBJECT_SIZE
++	ds UNNERF_ROOMS_OBJECT_OLD_SIZE + UNNERF_UPNS_SIZE - UNNERF_ROOMS_OBJECT_SIZE, 0
+ 
+ INCLUDE "data/maps/headers/UndergroundPathWestEast.asm"
+ INCLUDE "scripts/UndergroundPathWestEast.asm"
+@@ -1277,3 +1275,32 @@
+ INCLUDE "engine/unnerf_bank3f.asm"
+ 	DEF UNNERF_BANK3F_ACTUAL = @ - UnNerfIsStarterSpeciesAtHL
+ 	ASSERT UNNERF_BANK3F_ACTUAL == UNNERF_BANK3F_SIZE, "size {d:UNNERF_BANK3F_ACTUAL}"
++
++
++SECTION "Un-Nerf Bank 6", ROMX
++
++INCLUDE "scripts/VermilionCityUnNerf.asm"
++	DEF UNNERF_BANK06_ACTUAL = @ - UnNerfSSAnneLeft
++	ASSERT UNNERF_BANK06_ACTUAL == UNNERF_BANK06_SIZE, "size {d:UNNERF_BANK06_ACTUAL}"
++	ASSERT BANK(UnNerfSSAnneLeft) == BANK(VermilionCity_Script)
++
++
++SECTION "Un-Nerf Bank 18", ROMX
++
++INCLUDE "data/maps/headers/UndergroundPathNorthSouth.asm"
++INCLUDE "scripts/UndergroundPathNorthSouth.asm"
++INCLUDE "data/maps/objects/UndergroundPathNorthSouth.asm"
++	ASSERT @ - UndergroundPathNorthSouth_h == UNNERF_UPNS_SIZE
++INCLUDE "data/maps/objects/SSAnneB1FUnNerf.asm"
++	DEF UNNERF_BANK18_ACTUAL = @ - UndergroundPathNorthSouth_h
++	ASSERT UNNERF_BANK18_ACTUAL == UNNERF_BANK18_SIZE, "size {d:UNNERF_BANK18_ACTUAL}"
++	ASSERT BANK(UnNerfSSAnneB1F_Object) == BANK(SSAnneB1F_h)
++	ASSERT BANK(UndergroundPathNorthSouth_h) == BANK(SSAnneB1F_h)
++
++
++SECTION "Un-Nerf Bank 16", ROMX
++
++INCLUDE "scripts/LancesRoomUnNerf.asm"
++	DEF UNNERF_BANK16_ACTUAL = @ - UnNerfWalkToLance
++	ASSERT UNNERF_BANK16_ACTUAL == UNNERF_BANK16_SIZE, "size {d:UNNERF_BANK16_ACTUAL}"
++	ASSERT BANK(UnNerfWalkToLance) == BANK(LancesRoom_Script)
+diff --git a/scripts/LancesRoom.asm b/scripts/LancesRoom.asm
+--- a/scripts/LancesRoom.asm
++++ b/scripts/LancesRoom.asm
+@@ -95,8 +95,10 @@
+ 
+ WalkToLance:
+ ; Moves the player down the hallway to Lance's room.
+-	ld a, PAD_BUTTONS | PAD_CTRL_PAD
+-	ld [wJoyIgnore], a
++	jp UnNerfWalkToLance
++	nop
++	nop
++.resume
+ 	ld hl, wSimulatedJoypadStatesEnd
+ 	ld de, WalkToLance_RLEList
+ 	call DecodeRLEList
+diff --git a/scripts/LancesRoomUnNerf.asm b/scripts/LancesRoomUnNerf.asm
+new file mode 100644
+--- /dev/null
++++ b/scripts/LancesRoomUnNerf.asm
+@@ -0,0 +1,7 @@
++UnNerfWalkToLance:
++	ld a, [wNumHoFTeams]
++	and a
++	ret nz
++	ld a, PAD_BUTTONS | PAD_CTRL_PAD
++	ld [wJoyIgnore], a
++	jp WalkToLance.resume
+diff --git a/scripts/VermilionCity.asm b/scripts/VermilionCity.asm
+--- a/scripts/VermilionCity.asm
++++ b/scripts/VermilionCity.asm
+@@ -66,7 +66,9 @@
+ 	ld a, TEXT_VERMILIONCITY_SAILOR1
+ 	ldh [hTextID], a
+ 	call DisplayTextID
+-	CheckEvent EVENT_SS_ANNE_LEFT
++	call UnNerfSSAnneLeft
++	nop
++	nop
+ 	ret nz
+ 	nop
+ 	ld b, S_S_TICKET
+@@ -160,7 +162,9 @@
+ 
+ VermilionCityGambler1Text:
+ 	text_asm
+-	CheckEvent EVENT_SS_ANNE_LEFT
++	call UnNerfSSAnneLeft
++	nop
++	nop
+ 	jr nz, .ship_departed
+ 	ld hl, .DidYouSeeText
+ 	call PrintText
+@@ -187,7 +191,9 @@
+ 
+ VermilionCitySailor1Text:
+ 	text_asm
+-	CheckEvent EVENT_SS_ANNE_LEFT
++	call UnNerfSSAnneLeft
++	nop
++	nop
+ 	jr nz, .ship_departed
+ 	ld a, [wSpritePlayerStateData1FacingDirection]
+ 	cp SPRITE_FACING_RIGHT
+diff --git a/scripts/VermilionCityUnNerf.asm b/scripts/VermilionCityUnNerf.asm
+new file mode 100644
+--- /dev/null
++++ b/scripts/VermilionCityUnNerf.asm
+@@ -0,0 +1,19 @@
++UnNerfSSAnneLeft:
++	call UnNerfShipInPort
++	jr nc, .native
++	xor a
++	ret
++.native
++	CheckEvent EVENT_SS_ANNE_LEFT
++	ret
++
++UnNerfShipInPort:
++	ld a, [wNumHoFTeams]
++	and a
++	ret z
++	ld b, S_S_TICKET
++	predef GetQuantityOfItemInBag
++	ld a, b
++	cp 1
++	ccf
++	ret

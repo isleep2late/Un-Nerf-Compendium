@@ -1,0 +1,2098 @@
+{
+ "tool": "gen67-postgame/1",
+ "built": [
+  {
+   "game": "Pokemon X",
+   "key": "X",
+   "titleId": "0004000000055D00",
+   "variant": "all",
+   "clean_code_sha1": "cee48dc75e0711de439954f34158fa42281234e2",
+   "unnerf_code_sha1": "e13d6c47d6a62df26bd172aa1c9eb63b35e93bce",
+   "result_code_sha1": "b74a32e00ed1066d7ead063055dec4339459c559",
+   "unnerf_source": "/path/to/AI/is2l-cloud/compendium-gen12/gen6_xy/azahar-mods/0004000000055D00/v1.0/all/exefs/code.ips",
+   "unnerf_ips_sha1": "82ecc31f615f409ed697f4d894a5f53ddfb5d0ce",
+   "cave": "0x53BF30",
+   "cave_size": 124,
+   "cave_free_after": 84,
+   "hooks": [
+    {
+     "function": "SetEventFlag",
+     "at": "0x3E3250",
+     "to": "0x53BF30"
+    },
+    {
+     "function": "CheckEventFlag",
+     "at": "0x140170",
+     "to": "0x53BF4C"
+    }
+   ],
+   "champion_flag": 2640,
+   "champion_byte": "0x43E",
+   "champion_mask": "0x1",
+   "recur_flags": [
+    {
+     "id": 210,
+     "name": "Zygarde Captured"
+    },
+    {
+     "id": 886,
+     "name": "Zygarde Defeated"
+    },
+    {
+     "id": 211,
+     "name": "Mewtwo Captured"
+    },
+    {
+     "id": 1059,
+     "name": "Mewtwo Defeated"
+    },
+    {
+     "id": 321,
+     "name": "Snorlax Captured"
+    },
+    {
+     "id": 631,
+     "name": "Snorlax Disappeared"
+    },
+    {
+     "id": 949,
+     "name": "Received Lucario Gift"
+    }
+   ],
+   "force_true_flags": [],
+   "works": [],
+   "layeredfs": "out/azahar-mods/all/0004000000055D00",
+   "layeredfs_code_ips_sha1": "1fc75a93cc53f46dc295ea1e3f1aa9728ed3699e",
+   "romfs_ext_copied": [
+    "romfs_ext/a/1/8/9.ips"
+   ],
+   "feature_ips": "out/features/all/X_0004000000055D00.postgame.on-unnerf.code.ips",
+   "feature_ips_sha1": "784d6b1e7ffd232fda3789f15eac5adaf5ff0a7a"
+  },
+  {
+   "game": "Pokemon Y",
+   "key": "Y",
+   "titleId": "0004000000055E00",
+   "variant": "all",
+   "clean_code_sha1": "4a0c0b79fdfa68d383cf55eca1969b6a7e0316bf",
+   "unnerf_code_sha1": "fadd7cb928b8146955182316b0f23b937b43acdc",
+   "result_code_sha1": "478efbda495a0d254359849bdbfd498d32d51ccf",
+   "unnerf_source": "/path/to/AI/is2l-cloud/compendium-gen12/gen6_xy/azahar-mods/0004000000055E00/v1.0/all/exefs/code.ips",
+   "unnerf_ips_sha1": "82ecc31f615f409ed697f4d894a5f53ddfb5d0ce",
+   "cave": "0x53BF30",
+   "cave_size": 124,
+   "cave_free_after": 84,
+   "hooks": [
+    {
+     "function": "SetEventFlag",
+     "at": "0x3E3250",
+     "to": "0x53BF30"
+    },
+    {
+     "function": "CheckEventFlag",
+     "at": "0x140170",
+     "to": "0x53BF4C"
+    }
+   ],
+   "champion_flag": 2640,
+   "champion_byte": "0x43E",
+   "champion_mask": "0x1",
+   "recur_flags": [
+    {
+     "id": 210,
+     "name": "Zygarde Captured"
+    },
+    {
+     "id": 886,
+     "name": "Zygarde Defeated"
+    },
+    {
+     "id": 211,
+     "name": "Mewtwo Captured"
+    },
+    {
+     "id": 1059,
+     "name": "Mewtwo Defeated"
+    },
+    {
+     "id": 321,
+     "name": "Snorlax Captured"
+    },
+    {
+     "id": 631,
+     "name": "Snorlax Disappeared"
+    },
+    {
+     "id": 949,
+     "name": "Received Lucario Gift"
+    }
+   ],
+   "force_true_flags": [],
+   "works": [],
+   "layeredfs": "out/azahar-mods/all/0004000000055E00",
+   "layeredfs_code_ips_sha1": "1fc75a93cc53f46dc295ea1e3f1aa9728ed3699e",
+   "romfs_ext_copied": [
+    "romfs_ext/a/1/8/9.ips"
+   ],
+   "feature_ips": "out/features/all/Y_0004000000055E00.postgame.on-unnerf.code.ips",
+   "feature_ips_sha1": "784d6b1e7ffd232fda3789f15eac5adaf5ff0a7a"
+  },
+  {
+   "game": "Pokemon Omega Ruby",
+   "key": "OR",
+   "titleId": "000400000011C400",
+   "variant": "all",
+   "clean_code_sha1": "f0a007360be0e6ea096bb0518cef52c93cf4e165",
+   "unnerf_code_sha1": "2813cd508f0a14e14e0bc5a2f6995b6c531c06b4",
+   "result_code_sha1": "c1ce1f28d32e8a7a4d57f4a8c5fc35d72278f01e",
+   "unnerf_source": "/path/to/AI/is2l-cloud/compendium-gen12/gen6_oras/azahar-mods/000400000011C400/all/exefs/code.ips",
+   "unnerf_ips_sha1": "c671ee6b2aa6660d19174ef70e8b829273f40e4a",
+   "cave": "0x579650",
+   "cave_size": 256,
+   "cave_free_after": 2224,
+   "hooks": [
+    {
+     "function": "SetEventFlag",
+     "at": "0x406B30",
+     "to": "0x579650"
+    },
+    {
+     "function": "CheckEventFlag",
+     "at": "0x12FD48",
+     "to": "0x57966C"
+    }
+   ],
+   "champion_flag": 2720,
+   "champion_byte": "0x448",
+   "champion_mask": "0x1",
+   "recur_flags": [
+    {
+     "id": 744,
+     "name": "Groudon Defeated"
+    },
+    {
+     "id": 2935,
+     "name": "Groudon Captured"
+    },
+    {
+     "id": 304,
+     "name": "Ho-Oh Defeated"
+    },
+    {
+     "id": 2911,
+     "name": "Ho-Oh Captured"
+    },
+    {
+     "id": 2916,
+     "name": "Palkia Captured"
+    },
+    {
+     "id": 2924,
+     "name": "Tornadus Captured"
+    },
+    {
+     "id": 2928,
+     "name": "Landorus Captured"
+    },
+    {
+     "id": 278,
+     "name": "Reshiram Defeated"
+    },
+    {
+     "id": 2926,
+     "name": "Reshiram Captured"
+    },
+    {
+     "id": 515,
+     "name": "Latias Disappeared (Southern Island, Eon Ticket)"
+    },
+    {
+     "id": 2930,
+     "name": "Latias Captured"
+    },
+    {
+     "id": 1041,
+     "name": "Deoxys Disappeared @ Sky Pillar"
+    },
+    {
+     "id": 2938,
+     "name": "Deoxys Captured @ Sky Pillar"
+    },
+    {
+     "id": 269,
+     "name": "Raikou Defeated"
+    },
+    {
+     "id": 2907,
+     "name": "Raikou Captured"
+    },
+    {
+     "id": 270,
+     "name": "Entei Defeated"
+    },
+    {
+     "id": 2908,
+     "name": "Entei Captured"
+    },
+    {
+     "id": 271,
+     "name": "Suicune Defeated"
+    },
+    {
+     "id": 2909,
+     "name": "Suicune Captured"
+    },
+    {
+     "id": 272,
+     "name": "Cobalion Defeated"
+    },
+    {
+     "id": 2921,
+     "name": "Cobalion Captured"
+    },
+    {
+     "id": 273,
+     "name": "Terrakion Defeated"
+    },
+    {
+     "id": 2922,
+     "name": "Terrakion Captured"
+    },
+    {
+     "id": 274,
+     "name": "Virizion Defeated"
+    },
+    {
+     "id": 2923,
+     "name": "Virizion Captured"
+    },
+    {
+     "id": 280,
+     "name": "Kyurem Defeated"
+    },
+    {
+     "id": 2929,
+     "name": "Kyurem Captured"
+    },
+    {
+     "id": 275,
+     "name": "Uxie Defeated"
+    },
+    {
+     "id": 2912,
+     "name": "Uxie Captured"
+    },
+    {
+     "id": 276,
+     "name": "Mesprit Defeated"
+    },
+    {
+     "id": 2913,
+     "name": "Mesprit Captured"
+    },
+    {
+     "id": 277,
+     "name": "Azelf Defeated"
+    },
+    {
+     "id": 2914,
+     "name": "Azelf Captured"
+    },
+    {
+     "id": 268,
+     "name": "Cresselia Defeated"
+    },
+    {
+     "id": 2920,
+     "name": "Cresselia Captured"
+    },
+    {
+     "id": 2919,
+     "name": "Giratina Captured"
+    },
+    {
+     "id": 356,
+     "name": "Heatran Defeated"
+    },
+    {
+     "id": 2917,
+     "name": "Heatran Captured"
+    },
+    {
+     "id": 1052,
+     "name": "Regirock Defeated"
+    },
+    {
+     "id": 2932,
+     "name": "Regirock Captured"
+    },
+    {
+     "id": 1053,
+     "name": "Regice Defeated"
+    },
+    {
+     "id": 2933,
+     "name": "Regice Captured"
+    },
+    {
+     "id": 1054,
+     "name": "Registeel Defeated"
+    },
+    {
+     "id": 2934,
+     "name": "Registeel Captured"
+    },
+    {
+     "id": 348,
+     "name": "Regigigas Defeated"
+    },
+    {
+     "id": 2918,
+     "name": "Regigigas Captured"
+    },
+    {
+     "id": 927,
+     "name": "Voltorb (1) Disappeared from New Mauville"
+    },
+    {
+     "id": 928,
+     "name": "Voltorb (2) Disappeared from New Mauville"
+    },
+    {
+     "id": 929,
+     "name": "Voltorb (3) Disappeared from New Mauville"
+    },
+    {
+     "id": 930,
+     "name": "Voltorb (4) Disappeared from New Mauville"
+    },
+    {
+     "id": 1044,
+     "name": "Electrode (1) Disappeared from Team Magma Hideout"
+    },
+    {
+     "id": 1045,
+     "name": "Electrode (2) Disappeared from Team Magma Hideout"
+    },
+    {
+     "id": 504,
+     "name": "Invisible Kecleon Disappeared (Route 119, Above the Waterfall)"
+    },
+    {
+     "id": 506,
+     "name": "Invisible Kecleon Disappeared (Route 120, Stairs)"
+    },
+    {
+     "id": 508,
+     "name": "Invisible Kecleon Disappeared (Route 120, Left of Long Grass Maze)"
+    },
+    {
+     "id": 510,
+     "name": "Invisible Kecleon Disappeared (Lavaridge Town)"
+    },
+    {
+     "id": 512,
+     "name": "Invisible Kecleon Disappeared (Mossdeep Space Center)"
+    },
+    {
+     "id": 302,
+     "name": "Spiritomb Defeated"
+    },
+    {
+     "id": 303,
+     "name": "Spiritomb Captured"
+    },
+    {
+     "id": 119,
+     "name": "Received Castform Gift (Weather Institute)"
+    },
+    {
+     "id": 249,
+     "name": "Received Beldum Gift (Mossdeep City Steven's House)"
+    },
+    {
+     "id": 147,
+     "name": "Received Wynaut Egg Gift (Lavaridge Town Hot-Springs)"
+    },
+    {
+     "id": 187,
+     "name": "Received Togepi Egg Gift (Lavaridge Town Hot-Springs)"
+    },
+    {
+     "id": 264,
+     "name": "Received Camerupt Gift (Battle Resort)"
+    },
+    {
+     "id": 265,
+     "name": "Received Sharpedo Gift (Battle Resort)"
+    }
+   ],
+   "force_true_flags": [
+    {
+     "id": 3010,
+     "name": "Received Eon Ticket"
+    }
+   ],
+   "works": [],
+   "layeredfs": "out/azahar-mods/all/000400000011C400",
+   "layeredfs_code_ips_sha1": "9ec6de314252d48969d0157dd532d5d1f5ab29a6",
+   "romfs_ext_copied": [
+    "romfs_ext/DllBattle.cro.ips",
+    "romfs_ext/a/1/7/0.ips"
+   ],
+   "feature_ips": "out/features/all/OR_000400000011C400.postgame.on-unnerf.code.ips",
+   "feature_ips_sha1": "dee20b08d56e959144c4cfd29bfb64067b093308"
+  },
+  {
+   "game": "Pokemon Omega Ruby",
+   "key": "OR",
+   "titleId": "000400000011C400",
+   "variant": "no-forced-events",
+   "clean_code_sha1": "f0a007360be0e6ea096bb0518cef52c93cf4e165",
+   "unnerf_code_sha1": "2813cd508f0a14e14e0bc5a2f6995b6c531c06b4",
+   "result_code_sha1": "90a52556b1b7e2c46364d99e74e5674966b81748",
+   "unnerf_source": "/path/to/AI/is2l-cloud/compendium-gen12/gen6_oras/azahar-mods/000400000011C400/all/exefs/code.ips",
+   "unnerf_ips_sha1": "c671ee6b2aa6660d19174ef70e8b829273f40e4a",
+   "cave": "0x579650",
+   "cave_size": 244,
+   "cave_free_after": 2236,
+   "hooks": [
+    {
+     "function": "SetEventFlag",
+     "at": "0x406B30",
+     "to": "0x579650"
+    },
+    {
+     "function": "CheckEventFlag",
+     "at": "0x12FD48",
+     "to": "0x57966C"
+    }
+   ],
+   "champion_flag": 2720,
+   "champion_byte": "0x448",
+   "champion_mask": "0x1",
+   "recur_flags": [
+    {
+     "id": 744,
+     "name": "Groudon Defeated"
+    },
+    {
+     "id": 2935,
+     "name": "Groudon Captured"
+    },
+    {
+     "id": 304,
+     "name": "Ho-Oh Defeated"
+    },
+    {
+     "id": 2911,
+     "name": "Ho-Oh Captured"
+    },
+    {
+     "id": 2916,
+     "name": "Palkia Captured"
+    },
+    {
+     "id": 2924,
+     "name": "Tornadus Captured"
+    },
+    {
+     "id": 2928,
+     "name": "Landorus Captured"
+    },
+    {
+     "id": 278,
+     "name": "Reshiram Defeated"
+    },
+    {
+     "id": 2926,
+     "name": "Reshiram Captured"
+    },
+    {
+     "id": 515,
+     "name": "Latias Disappeared (Southern Island, Eon Ticket)"
+    },
+    {
+     "id": 2930,
+     "name": "Latias Captured"
+    },
+    {
+     "id": 1041,
+     "name": "Deoxys Disappeared @ Sky Pillar"
+    },
+    {
+     "id": 2938,
+     "name": "Deoxys Captured @ Sky Pillar"
+    },
+    {
+     "id": 269,
+     "name": "Raikou Defeated"
+    },
+    {
+     "id": 2907,
+     "name": "Raikou Captured"
+    },
+    {
+     "id": 270,
+     "name": "Entei Defeated"
+    },
+    {
+     "id": 2908,
+     "name": "Entei Captured"
+    },
+    {
+     "id": 271,
+     "name": "Suicune Defeated"
+    },
+    {
+     "id": 2909,
+     "name": "Suicune Captured"
+    },
+    {
+     "id": 272,
+     "name": "Cobalion Defeated"
+    },
+    {
+     "id": 2921,
+     "name": "Cobalion Captured"
+    },
+    {
+     "id": 273,
+     "name": "Terrakion Defeated"
+    },
+    {
+     "id": 2922,
+     "name": "Terrakion Captured"
+    },
+    {
+     "id": 274,
+     "name": "Virizion Defeated"
+    },
+    {
+     "id": 2923,
+     "name": "Virizion Captured"
+    },
+    {
+     "id": 280,
+     "name": "Kyurem Defeated"
+    },
+    {
+     "id": 2929,
+     "name": "Kyurem Captured"
+    },
+    {
+     "id": 275,
+     "name": "Uxie Defeated"
+    },
+    {
+     "id": 2912,
+     "name": "Uxie Captured"
+    },
+    {
+     "id": 276,
+     "name": "Mesprit Defeated"
+    },
+    {
+     "id": 2913,
+     "name": "Mesprit Captured"
+    },
+    {
+     "id": 277,
+     "name": "Azelf Defeated"
+    },
+    {
+     "id": 2914,
+     "name": "Azelf Captured"
+    },
+    {
+     "id": 268,
+     "name": "Cresselia Defeated"
+    },
+    {
+     "id": 2920,
+     "name": "Cresselia Captured"
+    },
+    {
+     "id": 2919,
+     "name": "Giratina Captured"
+    },
+    {
+     "id": 356,
+     "name": "Heatran Defeated"
+    },
+    {
+     "id": 2917,
+     "name": "Heatran Captured"
+    },
+    {
+     "id": 1052,
+     "name": "Regirock Defeated"
+    },
+    {
+     "id": 2932,
+     "name": "Regirock Captured"
+    },
+    {
+     "id": 1053,
+     "name": "Regice Defeated"
+    },
+    {
+     "id": 2933,
+     "name": "Regice Captured"
+    },
+    {
+     "id": 1054,
+     "name": "Registeel Defeated"
+    },
+    {
+     "id": 2934,
+     "name": "Registeel Captured"
+    },
+    {
+     "id": 348,
+     "name": "Regigigas Defeated"
+    },
+    {
+     "id": 2918,
+     "name": "Regigigas Captured"
+    },
+    {
+     "id": 927,
+     "name": "Voltorb (1) Disappeared from New Mauville"
+    },
+    {
+     "id": 928,
+     "name": "Voltorb (2) Disappeared from New Mauville"
+    },
+    {
+     "id": 929,
+     "name": "Voltorb (3) Disappeared from New Mauville"
+    },
+    {
+     "id": 930,
+     "name": "Voltorb (4) Disappeared from New Mauville"
+    },
+    {
+     "id": 1044,
+     "name": "Electrode (1) Disappeared from Team Magma Hideout"
+    },
+    {
+     "id": 1045,
+     "name": "Electrode (2) Disappeared from Team Magma Hideout"
+    },
+    {
+     "id": 504,
+     "name": "Invisible Kecleon Disappeared (Route 119, Above the Waterfall)"
+    },
+    {
+     "id": 506,
+     "name": "Invisible Kecleon Disappeared (Route 120, Stairs)"
+    },
+    {
+     "id": 508,
+     "name": "Invisible Kecleon Disappeared (Route 120, Left of Long Grass Maze)"
+    },
+    {
+     "id": 510,
+     "name": "Invisible Kecleon Disappeared (Lavaridge Town)"
+    },
+    {
+     "id": 512,
+     "name": "Invisible Kecleon Disappeared (Mossdeep Space Center)"
+    },
+    {
+     "id": 302,
+     "name": "Spiritomb Defeated"
+    },
+    {
+     "id": 303,
+     "name": "Spiritomb Captured"
+    },
+    {
+     "id": 119,
+     "name": "Received Castform Gift (Weather Institute)"
+    },
+    {
+     "id": 249,
+     "name": "Received Beldum Gift (Mossdeep City Steven's House)"
+    },
+    {
+     "id": 147,
+     "name": "Received Wynaut Egg Gift (Lavaridge Town Hot-Springs)"
+    },
+    {
+     "id": 187,
+     "name": "Received Togepi Egg Gift (Lavaridge Town Hot-Springs)"
+    },
+    {
+     "id": 264,
+     "name": "Received Camerupt Gift (Battle Resort)"
+    },
+    {
+     "id": 265,
+     "name": "Received Sharpedo Gift (Battle Resort)"
+    }
+   ],
+   "force_true_flags": [],
+   "works": [],
+   "layeredfs": "out/azahar-mods/no-forced-events/000400000011C400",
+   "layeredfs_code_ips_sha1": "b1392ff1c06c1a5105b799092687f47db8cfec21",
+   "romfs_ext_copied": [
+    "romfs_ext/DllBattle.cro.ips",
+    "romfs_ext/a/1/7/0.ips"
+   ],
+   "feature_ips": "out/features/no-forced-events/OR_000400000011C400.postgame.on-unnerf.code.ips",
+   "feature_ips_sha1": "674f4c1a9391748f45c4fb8b4dcd46a94116655d"
+  },
+  {
+   "game": "Pokemon Alpha Sapphire",
+   "key": "AS",
+   "titleId": "000400000011C500",
+   "variant": "all",
+   "clean_code_sha1": "8819d013d63a184d01954eed2f30eea68b9582c5",
+   "unnerf_code_sha1": "ebd793b0799a6a4da907ab585212dffca6a5396a",
+   "result_code_sha1": "8af7f1ae0fe91e0814b8e6fde51c1255ab2cf32c",
+   "unnerf_source": "/path/to/AI/is2l-cloud/compendium-gen12/gen6_oras/azahar-mods/000400000011C500/all/exefs/code.ips",
+   "unnerf_ips_sha1": "3f8b044ac47ccaef37ff3ac6ecdcee832ec630a7",
+   "cave": "0x579650",
+   "cave_size": 256,
+   "cave_free_after": 2224,
+   "hooks": [
+    {
+     "function": "SetEventFlag",
+     "at": "0x406B28",
+     "to": "0x579650"
+    },
+    {
+     "function": "CheckEventFlag",
+     "at": "0x12FD48",
+     "to": "0x57966C"
+    }
+   ],
+   "champion_flag": 2720,
+   "champion_byte": "0x448",
+   "champion_mask": "0x1",
+   "recur_flags": [
+    {
+     "id": 743,
+     "name": "Kyogre Defeated"
+    },
+    {
+     "id": 2936,
+     "name": "Kyogre Captured"
+    },
+    {
+     "id": 305,
+     "name": "Lugia Defeated"
+    },
+    {
+     "id": 2910,
+     "name": "Lugia Captured"
+    },
+    {
+     "id": 2915,
+     "name": "Dialga Captured"
+    },
+    {
+     "id": 2925,
+     "name": "Thundurus Captured"
+    },
+    {
+     "id": 2928,
+     "name": "Landorus Captured"
+    },
+    {
+     "id": 279,
+     "name": "Zekrom Defeated"
+    },
+    {
+     "id": 2927,
+     "name": "Zekrom Captured"
+    },
+    {
+     "id": 516,
+     "name": "Latios Disappeared (Southern Island, Eon Ticket)"
+    },
+    {
+     "id": 2931,
+     "name": "Latios Captured"
+    },
+    {
+     "id": 1041,
+     "name": "Deoxys Disappeared @ Sky Pillar"
+    },
+    {
+     "id": 2938,
+     "name": "Deoxys Captured @ Sky Pillar"
+    },
+    {
+     "id": 269,
+     "name": "Raikou Defeated"
+    },
+    {
+     "id": 2907,
+     "name": "Raikou Captured"
+    },
+    {
+     "id": 270,
+     "name": "Entei Defeated"
+    },
+    {
+     "id": 2908,
+     "name": "Entei Captured"
+    },
+    {
+     "id": 271,
+     "name": "Suicune Defeated"
+    },
+    {
+     "id": 2909,
+     "name": "Suicune Captured"
+    },
+    {
+     "id": 272,
+     "name": "Cobalion Defeated"
+    },
+    {
+     "id": 2921,
+     "name": "Cobalion Captured"
+    },
+    {
+     "id": 273,
+     "name": "Terrakion Defeated"
+    },
+    {
+     "id": 2922,
+     "name": "Terrakion Captured"
+    },
+    {
+     "id": 274,
+     "name": "Virizion Defeated"
+    },
+    {
+     "id": 2923,
+     "name": "Virizion Captured"
+    },
+    {
+     "id": 280,
+     "name": "Kyurem Defeated"
+    },
+    {
+     "id": 2929,
+     "name": "Kyurem Captured"
+    },
+    {
+     "id": 275,
+     "name": "Uxie Defeated"
+    },
+    {
+     "id": 2912,
+     "name": "Uxie Captured"
+    },
+    {
+     "id": 276,
+     "name": "Mesprit Defeated"
+    },
+    {
+     "id": 2913,
+     "name": "Mesprit Captured"
+    },
+    {
+     "id": 277,
+     "name": "Azelf Defeated"
+    },
+    {
+     "id": 2914,
+     "name": "Azelf Captured"
+    },
+    {
+     "id": 268,
+     "name": "Cresselia Defeated"
+    },
+    {
+     "id": 2920,
+     "name": "Cresselia Captured"
+    },
+    {
+     "id": 2919,
+     "name": "Giratina Captured"
+    },
+    {
+     "id": 356,
+     "name": "Heatran Defeated"
+    },
+    {
+     "id": 2917,
+     "name": "Heatran Captured"
+    },
+    {
+     "id": 1052,
+     "name": "Regirock Defeated"
+    },
+    {
+     "id": 2932,
+     "name": "Regirock Captured"
+    },
+    {
+     "id": 1053,
+     "name": "Regice Defeated"
+    },
+    {
+     "id": 2933,
+     "name": "Regice Captured"
+    },
+    {
+     "id": 1054,
+     "name": "Registeel Defeated"
+    },
+    {
+     "id": 2934,
+     "name": "Registeel Captured"
+    },
+    {
+     "id": 348,
+     "name": "Regigigas Defeated"
+    },
+    {
+     "id": 2918,
+     "name": "Regigigas Captured"
+    },
+    {
+     "id": 927,
+     "name": "Voltorb (1) Disappeared from New Mauville"
+    },
+    {
+     "id": 928,
+     "name": "Voltorb (2) Disappeared from New Mauville"
+    },
+    {
+     "id": 929,
+     "name": "Voltorb (3) Disappeared from New Mauville"
+    },
+    {
+     "id": 930,
+     "name": "Voltorb (4) Disappeared from New Mauville"
+    },
+    {
+     "id": 1042,
+     "name": "Electrode (1) Disappeared from Team Aqua Hideout"
+    },
+    {
+     "id": 1043,
+     "name": "Electrode (2) Disappeared from Team Aqua Hideout"
+    },
+    {
+     "id": 504,
+     "name": "Invisible Kecleon Disappeared (Route 119, Above the Waterfall)"
+    },
+    {
+     "id": 506,
+     "name": "Invisible Kecleon Disappeared (Route 120, Stairs)"
+    },
+    {
+     "id": 508,
+     "name": "Invisible Kecleon Disappeared (Route 120, Left of Long Grass Maze)"
+    },
+    {
+     "id": 510,
+     "name": "Invisible Kecleon Disappeared (Lavaridge Town)"
+    },
+    {
+     "id": 512,
+     "name": "Invisible Kecleon Disappeared (Mossdeep Space Center)"
+    },
+    {
+     "id": 302,
+     "name": "Spiritomb Defeated"
+    },
+    {
+     "id": 303,
+     "name": "Spiritomb Captured"
+    },
+    {
+     "id": 119,
+     "name": "Received Castform Gift (Weather Institute)"
+    },
+    {
+     "id": 249,
+     "name": "Received Beldum Gift (Mossdeep City Steven's House)"
+    },
+    {
+     "id": 147,
+     "name": "Received Wynaut Egg Gift (Lavaridge Town Hot-Springs)"
+    },
+    {
+     "id": 187,
+     "name": "Received Togepi Egg Gift (Lavaridge Town Hot-Springs)"
+    },
+    {
+     "id": 264,
+     "name": "Received Camerupt Gift (Battle Resort)"
+    },
+    {
+     "id": 265,
+     "name": "Received Sharpedo Gift (Battle Resort)"
+    }
+   ],
+   "force_true_flags": [
+    {
+     "id": 3010,
+     "name": "Received Eon Ticket"
+    }
+   ],
+   "works": [],
+   "layeredfs": "out/azahar-mods/all/000400000011C500",
+   "layeredfs_code_ips_sha1": "0e49ab1a46c381b353ca7cb8bc8cd139ecdabceb",
+   "romfs_ext_copied": [
+    "romfs_ext/DllBattle.cro.ips",
+    "romfs_ext/a/1/7/0.ips"
+   ],
+   "feature_ips": "out/features/all/AS_000400000011C500.postgame.on-unnerf.code.ips",
+   "feature_ips_sha1": "4156a0d46e73d642fda16b2f9391771910e47f59"
+  },
+  {
+   "game": "Pokemon Alpha Sapphire",
+   "key": "AS",
+   "titleId": "000400000011C500",
+   "variant": "no-forced-events",
+   "clean_code_sha1": "8819d013d63a184d01954eed2f30eea68b9582c5",
+   "unnerf_code_sha1": "ebd793b0799a6a4da907ab585212dffca6a5396a",
+   "result_code_sha1": "8844f0fb339c6242250943c69d5dd88a68a10480",
+   "unnerf_source": "/path/to/AI/is2l-cloud/compendium-gen12/gen6_oras/azahar-mods/000400000011C500/all/exefs/code.ips",
+   "unnerf_ips_sha1": "3f8b044ac47ccaef37ff3ac6ecdcee832ec630a7",
+   "cave": "0x579650",
+   "cave_size": 244,
+   "cave_free_after": 2236,
+   "hooks": [
+    {
+     "function": "SetEventFlag",
+     "at": "0x406B28",
+     "to": "0x579650"
+    },
+    {
+     "function": "CheckEventFlag",
+     "at": "0x12FD48",
+     "to": "0x57966C"
+    }
+   ],
+   "champion_flag": 2720,
+   "champion_byte": "0x448",
+   "champion_mask": "0x1",
+   "recur_flags": [
+    {
+     "id": 743,
+     "name": "Kyogre Defeated"
+    },
+    {
+     "id": 2936,
+     "name": "Kyogre Captured"
+    },
+    {
+     "id": 305,
+     "name": "Lugia Defeated"
+    },
+    {
+     "id": 2910,
+     "name": "Lugia Captured"
+    },
+    {
+     "id": 2915,
+     "name": "Dialga Captured"
+    },
+    {
+     "id": 2925,
+     "name": "Thundurus Captured"
+    },
+    {
+     "id": 2928,
+     "name": "Landorus Captured"
+    },
+    {
+     "id": 279,
+     "name": "Zekrom Defeated"
+    },
+    {
+     "id": 2927,
+     "name": "Zekrom Captured"
+    },
+    {
+     "id": 516,
+     "name": "Latios Disappeared (Southern Island, Eon Ticket)"
+    },
+    {
+     "id": 2931,
+     "name": "Latios Captured"
+    },
+    {
+     "id": 1041,
+     "name": "Deoxys Disappeared @ Sky Pillar"
+    },
+    {
+     "id": 2938,
+     "name": "Deoxys Captured @ Sky Pillar"
+    },
+    {
+     "id": 269,
+     "name": "Raikou Defeated"
+    },
+    {
+     "id": 2907,
+     "name": "Raikou Captured"
+    },
+    {
+     "id": 270,
+     "name": "Entei Defeated"
+    },
+    {
+     "id": 2908,
+     "name": "Entei Captured"
+    },
+    {
+     "id": 271,
+     "name": "Suicune Defeated"
+    },
+    {
+     "id": 2909,
+     "name": "Suicune Captured"
+    },
+    {
+     "id": 272,
+     "name": "Cobalion Defeated"
+    },
+    {
+     "id": 2921,
+     "name": "Cobalion Captured"
+    },
+    {
+     "id": 273,
+     "name": "Terrakion Defeated"
+    },
+    {
+     "id": 2922,
+     "name": "Terrakion Captured"
+    },
+    {
+     "id": 274,
+     "name": "Virizion Defeated"
+    },
+    {
+     "id": 2923,
+     "name": "Virizion Captured"
+    },
+    {
+     "id": 280,
+     "name": "Kyurem Defeated"
+    },
+    {
+     "id": 2929,
+     "name": "Kyurem Captured"
+    },
+    {
+     "id": 275,
+     "name": "Uxie Defeated"
+    },
+    {
+     "id": 2912,
+     "name": "Uxie Captured"
+    },
+    {
+     "id": 276,
+     "name": "Mesprit Defeated"
+    },
+    {
+     "id": 2913,
+     "name": "Mesprit Captured"
+    },
+    {
+     "id": 277,
+     "name": "Azelf Defeated"
+    },
+    {
+     "id": 2914,
+     "name": "Azelf Captured"
+    },
+    {
+     "id": 268,
+     "name": "Cresselia Defeated"
+    },
+    {
+     "id": 2920,
+     "name": "Cresselia Captured"
+    },
+    {
+     "id": 2919,
+     "name": "Giratina Captured"
+    },
+    {
+     "id": 356,
+     "name": "Heatran Defeated"
+    },
+    {
+     "id": 2917,
+     "name": "Heatran Captured"
+    },
+    {
+     "id": 1052,
+     "name": "Regirock Defeated"
+    },
+    {
+     "id": 2932,
+     "name": "Regirock Captured"
+    },
+    {
+     "id": 1053,
+     "name": "Regice Defeated"
+    },
+    {
+     "id": 2933,
+     "name": "Regice Captured"
+    },
+    {
+     "id": 1054,
+     "name": "Registeel Defeated"
+    },
+    {
+     "id": 2934,
+     "name": "Registeel Captured"
+    },
+    {
+     "id": 348,
+     "name": "Regigigas Defeated"
+    },
+    {
+     "id": 2918,
+     "name": "Regigigas Captured"
+    },
+    {
+     "id": 927,
+     "name": "Voltorb (1) Disappeared from New Mauville"
+    },
+    {
+     "id": 928,
+     "name": "Voltorb (2) Disappeared from New Mauville"
+    },
+    {
+     "id": 929,
+     "name": "Voltorb (3) Disappeared from New Mauville"
+    },
+    {
+     "id": 930,
+     "name": "Voltorb (4) Disappeared from New Mauville"
+    },
+    {
+     "id": 1042,
+     "name": "Electrode (1) Disappeared from Team Aqua Hideout"
+    },
+    {
+     "id": 1043,
+     "name": "Electrode (2) Disappeared from Team Aqua Hideout"
+    },
+    {
+     "id": 504,
+     "name": "Invisible Kecleon Disappeared (Route 119, Above the Waterfall)"
+    },
+    {
+     "id": 506,
+     "name": "Invisible Kecleon Disappeared (Route 120, Stairs)"
+    },
+    {
+     "id": 508,
+     "name": "Invisible Kecleon Disappeared (Route 120, Left of Long Grass Maze)"
+    },
+    {
+     "id": 510,
+     "name": "Invisible Kecleon Disappeared (Lavaridge Town)"
+    },
+    {
+     "id": 512,
+     "name": "Invisible Kecleon Disappeared (Mossdeep Space Center)"
+    },
+    {
+     "id": 302,
+     "name": "Spiritomb Defeated"
+    },
+    {
+     "id": 303,
+     "name": "Spiritomb Captured"
+    },
+    {
+     "id": 119,
+     "name": "Received Castform Gift (Weather Institute)"
+    },
+    {
+     "id": 249,
+     "name": "Received Beldum Gift (Mossdeep City Steven's House)"
+    },
+    {
+     "id": 147,
+     "name": "Received Wynaut Egg Gift (Lavaridge Town Hot-Springs)"
+    },
+    {
+     "id": 187,
+     "name": "Received Togepi Egg Gift (Lavaridge Town Hot-Springs)"
+    },
+    {
+     "id": 264,
+     "name": "Received Camerupt Gift (Battle Resort)"
+    },
+    {
+     "id": 265,
+     "name": "Received Sharpedo Gift (Battle Resort)"
+    }
+   ],
+   "force_true_flags": [],
+   "works": [],
+   "layeredfs": "out/azahar-mods/no-forced-events/000400000011C500",
+   "layeredfs_code_ips_sha1": "26357faecd4b6bce8ac6bdec233f4652eb31b043",
+   "romfs_ext_copied": [
+    "romfs_ext/DllBattle.cro.ips",
+    "romfs_ext/a/1/7/0.ips"
+   ],
+   "feature_ips": "out/features/no-forced-events/AS_000400000011C500.postgame.on-unnerf.code.ips",
+   "feature_ips_sha1": "4d708be3fa0367b71106fb480dfeeeab8d6f41ad"
+  },
+  {
+   "game": "Pokemon Sun",
+   "key": "S",
+   "titleId": "0004000000164800",
+   "variant": "all",
+   "clean_code_sha1": "271b0c77432c339fdd6086475646a9a00586214e",
+   "unnerf_code_sha1": "2f90f102bbe5ad13333a1861460dadf59e2ec5ac",
+   "result_code_sha1": "5c2d1e558e5939027b1d044d8322a1ec35856ed0",
+   "unnerf_source": "/path/to/AI/is2l-cloud/compendium-gen12/gen7_sm/azahar-mods/0004000000164800/v1.0/all/exefs/code.ips",
+   "unnerf_ips_sha1": "56695ffca728011eaf3a37d8f938801c0b82b879",
+   "cave": "0x5957F0",
+   "cave_size": 232,
+   "cave_free_after": 1832,
+   "hooks": [
+    {
+     "function": "SetEventFlag",
+     "at": "0x399FD8",
+     "to": "0x5957F0"
+    },
+    {
+     "function": "CheckEventFlag",
+     "at": "0x49F05C",
+     "to": "0x59580C"
+    },
+    {
+     "function": "SetEventWork",
+     "at": "0x39A058",
+     "to": "0x59585C"
+    }
+   ],
+   "champion_flag": 3100,
+   "champion_byte": "0x957",
+   "champion_mask": "0x10",
+   "recur_flags": [
+    {
+     "id": 1216,
+     "name": "Received Gift Cosmog (second source of Solgaleo/Lunala)"
+    },
+    {
+     "id": 499,
+     "name": "Received Gift Type: Null"
+    },
+    {
+     "id": 493,
+     "name": "Received Gift Porygon"
+    },
+    {
+     "id": 504,
+     "name": "Received Gift Aerodactyl"
+    },
+    {
+     "id": 443,
+     "name": "Received Gift Eevee Egg"
+    },
+    {
+     "id": 3487,
+     "name": "Received Gift Magearna (QR constant still needed)"
+    }
+   ],
+   "force_true_flags": [],
+   "works": [
+    {
+     "id": 432,
+     "name": "Tapu Koko",
+     "battleable": 3,
+     "rewrites": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": 433,
+     "name": "Tapu Lele",
+     "battleable": 1,
+     "rewrites": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": 434,
+     "name": "Tapu Bulu",
+     "battleable": 1,
+     "rewrites": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": 404,
+     "name": "Tapu Fini",
+     "battleable": 3,
+     "rewrites": [
+      4,
+      5
+     ]
+    }
+   ],
+   "layeredfs": "out/azahar-mods/all/0004000000164800",
+   "layeredfs_code_ips_sha1": "e1cd277dae7d81f6e2993ef80d8895926bea827a",
+   "romfs_ext_copied": [
+    "romfs_ext/Battle.cro.ips",
+    "romfs_ext/a/1/3/7.ips",
+    "romfs_ext/a/0/3/2.ips"
+   ],
+   "feature_ips": "out/features/all/S_0004000000164800.postgame.on-unnerf.code.ips",
+   "feature_ips_sha1": "1e6abff09552d7b0af6acc0c7bd83cc79d3803e7"
+  },
+  {
+   "game": "Pokemon Moon",
+   "key": "M",
+   "titleId": "0004000000175E00",
+   "variant": "all",
+   "clean_code_sha1": "90b2a20adcf67a0508f7380381e4f32b2d9255d3",
+   "unnerf_code_sha1": "cdc1ef2d579f64e40df2ca94d7e1b4ec6e81d480",
+   "result_code_sha1": "07e33c4c343ae617a6362a69f82b0fc91a35c7bd",
+   "unnerf_source": "/path/to/AI/is2l-cloud/compendium-gen12/gen7_sm/azahar-mods/0004000000175E00/v1.0/all/exefs/code.ips",
+   "unnerf_ips_sha1": "56695ffca728011eaf3a37d8f938801c0b82b879",
+   "cave": "0x5957F0",
+   "cave_size": 232,
+   "cave_free_after": 1832,
+   "hooks": [
+    {
+     "function": "SetEventFlag",
+     "at": "0x399FD8",
+     "to": "0x5957F0"
+    },
+    {
+     "function": "CheckEventFlag",
+     "at": "0x49F05C",
+     "to": "0x59580C"
+    },
+    {
+     "function": "SetEventWork",
+     "at": "0x39A058",
+     "to": "0x59585C"
+    }
+   ],
+   "champion_flag": 3100,
+   "champion_byte": "0x957",
+   "champion_mask": "0x10",
+   "recur_flags": [
+    {
+     "id": 1216,
+     "name": "Received Gift Cosmog (second source of Solgaleo/Lunala)"
+    },
+    {
+     "id": 499,
+     "name": "Received Gift Type: Null"
+    },
+    {
+     "id": 493,
+     "name": "Received Gift Porygon"
+    },
+    {
+     "id": 504,
+     "name": "Received Gift Aerodactyl"
+    },
+    {
+     "id": 443,
+     "name": "Received Gift Eevee Egg"
+    },
+    {
+     "id": 3487,
+     "name": "Received Gift Magearna (QR constant still needed)"
+    }
+   ],
+   "force_true_flags": [],
+   "works": [
+    {
+     "id": 432,
+     "name": "Tapu Koko",
+     "battleable": 3,
+     "rewrites": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": 433,
+     "name": "Tapu Lele",
+     "battleable": 1,
+     "rewrites": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": 434,
+     "name": "Tapu Bulu",
+     "battleable": 1,
+     "rewrites": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": 404,
+     "name": "Tapu Fini",
+     "battleable": 3,
+     "rewrites": [
+      4,
+      5
+     ]
+    }
+   ],
+   "layeredfs": "out/azahar-mods/all/0004000000175E00",
+   "layeredfs_code_ips_sha1": "e1cd277dae7d81f6e2993ef80d8895926bea827a",
+   "romfs_ext_copied": [
+    "romfs_ext/Battle.cro.ips",
+    "romfs_ext/a/1/3/7.ips",
+    "romfs_ext/a/0/3/2.ips"
+   ],
+   "feature_ips": "out/features/all/M_0004000000175E00.postgame.on-unnerf.code.ips",
+   "feature_ips_sha1": "1e6abff09552d7b0af6acc0c7bd83cc79d3803e7"
+  },
+  {
+   "game": "Pokemon Ultra Sun",
+   "key": "US",
+   "titleId": "00040000001B5000",
+   "variant": "all",
+   "clean_code_sha1": "d05602171c1854f4c6d33c28589689f52f56c4cd",
+   "unnerf_code_sha1": "8f8d5d98498cf3645a23838c758a9924e6e70ef6",
+   "result_code_sha1": "63b79a128abe74c32a7d62a90a06e1f86f64d822",
+   "unnerf_source": "/path/to/AI/is2l-cloud/compendium-gen12/gen7_usum/azahar-mods/00040000001B5000/all/exefs/code.ips",
+   "unnerf_ips_sha1": "c3cd2fb654e09d68c03ec60cb142b60dace1842e",
+   "cave": "0x5B9A40",
+   "cave_size": 312,
+   "cave_free_after": 1160,
+   "hooks": [
+    {
+     "function": "SetEventFlag",
+     "at": "0x3A8A7C",
+     "to": "0x5B9A40"
+    },
+    {
+     "function": "CheckEventFlag",
+     "at": "0x4BB1F0",
+     "to": "0x5B9A5C"
+    },
+    {
+     "function": "SetEventWork",
+     "at": "0x3A8AFC",
+     "to": "0x5B9AAC"
+    }
+   ],
+   "champion_flag": 4060,
+   "champion_byte": "0x9CF",
+   "champion_mask": "0x10",
+   "recur_flags": [
+    {
+     "id": 4420,
+     "name": "Articuno Captured"
+    },
+    {
+     "id": 4421,
+     "name": "Zapdos Captured"
+    },
+    {
+     "id": 4422,
+     "name": "Moltres Captured"
+    },
+    {
+     "id": 4423,
+     "name": "Mewtwo Captured"
+    },
+    {
+     "id": 4260,
+     "name": "Raikou Captured"
+    },
+    {
+     "id": 4262,
+     "name": "Suicune Captured"
+    },
+    {
+     "id": 4264,
+     "name": "Ho-Oh Captured"
+    },
+    {
+     "id": 4285,
+     "name": "Regirock Captured"
+    },
+    {
+     "id": 4286,
+     "name": "Regice Captured"
+    },
+    {
+     "id": 4287,
+     "name": "Registeel Captured"
+    },
+    {
+     "id": 4284,
+     "name": "Latios Captured"
+    },
+    {
+     "id": 4288,
+     "name": "Groudon Captured"
+    },
+    {
+     "id": 4290,
+     "name": "Rayquaza Captured"
+    },
+    {
+     "id": 4265,
+     "name": "Uxie Captured"
+    },
+    {
+     "id": 4266,
+     "name": "Mesprit Captured"
+    },
+    {
+     "id": 4267,
+     "name": "Azelf Captured"
+    },
+    {
+     "id": 4268,
+     "name": "Dialga Captured"
+    },
+    {
+     "id": 4270,
+     "name": "Heatran Captured"
+    },
+    {
+     "id": 4272,
+     "name": "Giratina Captured"
+    },
+    {
+     "id": 4273,
+     "name": "Cresselia Captured"
+    },
+    {
+     "id": 4274,
+     "name": "Cobalion Captured"
+    },
+    {
+     "id": 4275,
+     "name": "Terrakion Captured"
+    },
+    {
+     "id": 4276,
+     "name": "Virizion Captured"
+    },
+    {
+     "id": 4277,
+     "name": "Tornadus Captured"
+    },
+    {
+     "id": 4279,
+     "name": "Reshiram Captured"
+    },
+    {
+     "id": 4281,
+     "name": "Landorus Captured"
+    },
+    {
+     "id": 4282,
+     "name": "Kyurem Captured"
+    },
+    {
+     "id": 4424,
+     "name": "Xerneas Captured"
+    },
+    {
+     "id": 1627,
+     "name": "Solgaleo/Lunala Captured (Mahalo Trail)"
+    },
+    {
+     "id": 1552,
+     "name": "Necrozma Captured (Mount Lanakila)"
+    },
+    {
+     "id": 4371,
+     "name": "Blacephalon in Poni Grove"
+    },
+    {
+     "id": 503,
+     "name": "Received Gift Cosmog (second source of Solgaleo/Lunala)"
+    },
+    {
+     "id": 654,
+     "name": "Received Gift Type: Null (1)"
+    },
+    {
+     "id": 1101,
+     "name": "Received Gift Type: Null (2)"
+    },
+    {
+     "id": 269,
+     "name": "Received Gift Poipole"
+    },
+    {
+     "id": 493,
+     "name": "Received Gift Porygon"
+    },
+    {
+     "id": 504,
+     "name": "Received Gift Aerodactyl"
+    },
+    {
+     "id": 443,
+     "name": "Received Gift Eevee Egg"
+    },
+    {
+     "id": 4447,
+     "name": "Received Gift Magearna (QR constant still needed)"
+    },
+    {
+     "id": 4563,
+     "name": "Received Partner Cap Pikachu (QR constant still needed)"
+    },
+    {
+     "id": 547,
+     "name": "Defeated Bewear in Hau'oli City Shopping District"
+    },
+    {
+     "id": 607,
+     "name": "Defeated Route 14 Frillish"
+    }
+   ],
+   "force_true_flags": [],
+   "works": [
+    {
+     "id": 432,
+     "name": "Tapu Koko",
+     "battleable": 3,
+     "rewrites": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": 433,
+     "name": "Tapu Lele",
+     "battleable": 1,
+     "rewrites": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": 434,
+     "name": "Tapu Bulu",
+     "battleable": 1,
+     "rewrites": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": 404,
+     "name": "Tapu Fini",
+     "battleable": 3,
+     "rewrites": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": 755,
+     "name": "Zygarde (Resolution Cave)",
+     "battleable": 1,
+     "rewrites": [
+      2,
+      5
+     ]
+    }
+   ],
+   "layeredfs": "out/azahar-mods/all/00040000001B5000",
+   "layeredfs_code_ips_sha1": "7b60386cfc63657f3538fdb6117443a4f28c9087",
+   "romfs_ext_copied": [
+    "romfs_ext/Battle.cro.ips",
+    "romfs_ext/a/1/4/1.ips",
+    "romfs_ext/a/0/3/2.ips"
+   ],
+   "feature_ips": "out/features/all/US_00040000001B5000.postgame.on-unnerf.code.ips",
+   "feature_ips_sha1": "10f4c85ca9e8a9d732d0b657e6af81dc1548f991"
+  },
+  {
+   "game": "Pokemon Ultra Moon",
+   "key": "UM",
+   "titleId": "00040000001B5100",
+   "variant": "all",
+   "clean_code_sha1": "46be5f8a8502a8b2e494f8be394ef275c0fc406c",
+   "unnerf_code_sha1": "4a2c258411fd8bc41f44eef1e3b53894c3919b30",
+   "result_code_sha1": "287a034c3f497a012d951c322601f673b1ee22f5",
+   "unnerf_source": "/path/to/AI/is2l-cloud/compendium-gen12/gen7_usum/azahar-mods/00040000001B5100/all/exefs/code.ips",
+   "unnerf_ips_sha1": "e6b105810c1e79f8c1e1ee47b5428061b7670bf5",
+   "cave": "0x5B9A50",
+   "cave_size": 316,
+   "cave_free_after": 1140,
+   "hooks": [
+    {
+     "function": "SetEventFlag",
+     "at": "0x3A8A80",
+     "to": "0x5B9A50"
+    },
+    {
+     "function": "CheckEventFlag",
+     "at": "0x4BB1F8",
+     "to": "0x5B9A6C"
+    },
+    {
+     "function": "SetEventWork",
+     "at": "0x3A8B00",
+     "to": "0x5B9ABC"
+    }
+   ],
+   "champion_flag": 4060,
+   "champion_byte": "0x9CF",
+   "champion_mask": "0x10",
+   "recur_flags": [
+    {
+     "id": 4420,
+     "name": "Articuno Captured"
+    },
+    {
+     "id": 4421,
+     "name": "Zapdos Captured"
+    },
+    {
+     "id": 4422,
+     "name": "Moltres Captured"
+    },
+    {
+     "id": 4423,
+     "name": "Mewtwo Captured"
+    },
+    {
+     "id": 4261,
+     "name": "Entei Captured"
+    },
+    {
+     "id": 4262,
+     "name": "Suicune Captured"
+    },
+    {
+     "id": 4263,
+     "name": "Lugia Captured"
+    },
+    {
+     "id": 4285,
+     "name": "Regirock Captured"
+    },
+    {
+     "id": 4286,
+     "name": "Regice Captured"
+    },
+    {
+     "id": 4287,
+     "name": "Registeel Captured"
+    },
+    {
+     "id": 4283,
+     "name": "Latias Captured"
+    },
+    {
+     "id": 4289,
+     "name": "Kyogre Captured"
+    },
+    {
+     "id": 4290,
+     "name": "Rayquaza Captured"
+    },
+    {
+     "id": 4265,
+     "name": "Uxie Captured"
+    },
+    {
+     "id": 4266,
+     "name": "Mesprit Captured"
+    },
+    {
+     "id": 4267,
+     "name": "Azelf Captured"
+    },
+    {
+     "id": 4269,
+     "name": "Palkia Captured"
+    },
+    {
+     "id": 4271,
+     "name": "Regigigas Captured"
+    },
+    {
+     "id": 4272,
+     "name": "Giratina Captured"
+    },
+    {
+     "id": 4273,
+     "name": "Cresselia Captured"
+    },
+    {
+     "id": 4274,
+     "name": "Cobalion Captured"
+    },
+    {
+     "id": 4275,
+     "name": "Terrakion Captured"
+    },
+    {
+     "id": 4276,
+     "name": "Virizion Captured"
+    },
+    {
+     "id": 4278,
+     "name": "Thundurus Captured"
+    },
+    {
+     "id": 4280,
+     "name": "Zekrom Captured"
+    },
+    {
+     "id": 4281,
+     "name": "Landorus Captured"
+    },
+    {
+     "id": 4282,
+     "name": "Kyurem Captured"
+    },
+    {
+     "id": 4425,
+     "name": "Yveltal Captured"
+    },
+    {
+     "id": 1627,
+     "name": "Solgaleo/Lunala Captured (Mahalo Trail)"
+    },
+    {
+     "id": 1552,
+     "name": "Necrozma Captured (Mount Lanakila)"
+    },
+    {
+     "id": 4370,
+     "name": "Stakataka in Poni Grove"
+    },
+    {
+     "id": 503,
+     "name": "Received Gift Cosmog (second source of Solgaleo/Lunala)"
+    },
+    {
+     "id": 654,
+     "name": "Received Gift Type: Null (1)"
+    },
+    {
+     "id": 1101,
+     "name": "Received Gift Type: Null (2)"
+    },
+    {
+     "id": 269,
+     "name": "Received Gift Poipole"
+    },
+    {
+     "id": 493,
+     "name": "Received Gift Porygon"
+    },
+    {
+     "id": 504,
+     "name": "Received Gift Aerodactyl"
+    },
+    {
+     "id": 443,
+     "name": "Received Gift Eevee Egg"
+    },
+    {
+     "id": 4447,
+     "name": "Received Gift Magearna (QR constant still needed)"
+    },
+    {
+     "id": 4563,
+     "name": "Received Partner Cap Pikachu (QR constant still needed)"
+    },
+    {
+     "id": 547,
+     "name": "Defeated Bewear in Hau'oli City Shopping District"
+    },
+    {
+     "id": 607,
+     "name": "Defeated Route 14 Frillish"
+    },
+    {
+     "id": 1592,
+     "name": "Defeated Route 15 Sandygast"
+    }
+   ],
+   "force_true_flags": [],
+   "works": [
+    {
+     "id": 432,
+     "name": "Tapu Koko",
+     "battleable": 3,
+     "rewrites": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": 433,
+     "name": "Tapu Lele",
+     "battleable": 1,
+     "rewrites": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": 434,
+     "name": "Tapu Bulu",
+     "battleable": 1,
+     "rewrites": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": 404,
+     "name": "Tapu Fini",
+     "battleable": 3,
+     "rewrites": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": 755,
+     "name": "Zygarde (Resolution Cave)",
+     "battleable": 1,
+     "rewrites": [
+      2,
+      5
+     ]
+    }
+   ],
+   "layeredfs": "out/azahar-mods/all/00040000001B5100",
+   "layeredfs_code_ips_sha1": "bdb5ed5e238ae632f1c007b4eb81dcadd8f26447",
+   "romfs_ext_copied": [
+    "romfs_ext/Battle.cro.ips",
+    "romfs_ext/a/1/4/1.ips",
+    "romfs_ext/a/0/3/2.ips"
+   ],
+   "feature_ips": "out/features/all/UM_00040000001B5100.postgame.on-unnerf.code.ips",
+   "feature_ips_sha1": "4d57ad5cca86d67dfcfe9005a5ddd227c24fb924"
+  }
+ ],
+ "refused": []
+}
