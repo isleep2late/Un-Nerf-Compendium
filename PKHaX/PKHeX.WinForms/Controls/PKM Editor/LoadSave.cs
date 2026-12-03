@@ -24,8 +24,9 @@ public partial class PKMEditor
         {
             // Sanity check level and EXP
             var current = pk.CurrentLevel;
-            if (current == Experience.MaxLevel) // clamp back to max EXP
-                pk.CurrentLevel = Experience.MaxLevel;
+            var top = UnNerfRules.Level255For(pk.Format) ? UnNerfExperience.TopLevel(pk.PersonalInfo.EXPGrowth, pk.Format) : (byte)Experience.MaxLevel;
+            if (current == top) // clamp back to max EXP
+                pk.CurrentLevel = top;
         }
 
         CB_Species.SelectedValue = (int)pk.Species;
