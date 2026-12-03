@@ -82,6 +82,7 @@ public sealed class SlotEditorView : UserControl
 			evs[k] = Box(evNow[k].ToString(Invariant));
 			Row(grid, $"{LinuxSaveSession.StatLabels[k]} EVs", evs[k]);
 		}
+		var limits = new TextBlock { Text = $"Level: 1-{LinuxUnNerf.TopLevel(pk)}. {LinuxUnNerf.EvLimitLine(pk)}", Foreground = DropPanel.Muted, FontSize = 11, TextWrapping = TextWrapping.Wrap };
 		var apply = DropPanel.MakeButton("Apply to this slot", DropPanel.Good);
 		apply.Click += (_, _) => Apply();
 		showdown = new TextBox { AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, MinHeight = 120, Foreground = DropPanel.Ink, Background = DropPanel.Well, PlaceholderText = "Showdown set text" };
@@ -92,6 +93,7 @@ public sealed class SlotEditorView : UserControl
 		var panel = new StackPanel { Spacing = 8 };
 		panel.Children.Add(DropPanel.Title($"Edit {where}"));
 		panel.Children.Add(grid);
+		panel.Children.Add(limits);
 		panel.Children.Add(apply);
 		panel.Children.Add(DropPanel.Title("Showdown"));
 		panel.Children.Add(showdown);
@@ -184,8 +186,9 @@ public sealed class SlotEditorView : UserControl
 			return Fail(bad, out why);
 		if (levelValue != original.CurrentLevel)
 		{
-			if (levelValue is < 1 or > 100)
-				return Fail($"Level: {levelValue} is outside 1-100", out why);
+			var top = LinuxUnNerf.TopLevel(original);
+			if (levelValue < 1 || levelValue > top)
+				return Fail($"Level: {levelValue} is outside 1-{top}", out why);
 			edit = edit with { Level = (byte)levelValue };
 		}
 		if (shiny.IsChecked is { } wantShiny && wantShiny != original.IsShiny)
