@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using PKHaX.Hacks.Intake;
 using PKHaX.Hacks.UnNerf;
 using PKHeX.Core;
 
@@ -57,7 +58,8 @@ public static class UnNerfSession
         if (string.IsNullOrWhiteSpace(path))
             return null;
         var dir = Path.GetFileName(Path.GetDirectoryName(path)) ?? "";
-        return (dir + " " + Path.GetFileNameWithoutExtension(path)).Trim().ToLowerInvariant();
+        var kit = HackOpen.Current is { } open && ReferenceEquals(open.Stock, sav) && open.Kit is { } stored ? $"{stored.Kit.Key} {stored.Kit.Name} " : "";
+        return (kit + dir + " " + Path.GetFileNameWithoutExtension(path)).Trim().ToLowerInvariant();
     }
 
     public static UnNerfSaveRulesState? Bind(SaveFile? sav)
