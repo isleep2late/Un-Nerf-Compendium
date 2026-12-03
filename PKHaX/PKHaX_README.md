@@ -193,6 +193,16 @@ Ported from the is2l v1.0.4 helpers.
   `PKHeX.WinForms/Subforms/SAV_ShinyHelpers.cs`, `SAV_SpaceWorldMore.cs`, `PKHaXUntested.cs`. Mobile and Linux build
   against the same PKHeX.Core but have no screens for these yet.
 
+## Un-Nerf rules on patched saves (UNTESTED, 2026-12-03)
+
+- Library: `PKHaX.Hacks` (`UnNerfSaveRules`, `UnNerfRulesStore`, `UnNerfSaveFlags`, `UnNerfFlagAccess`,
+  `UnNerfHackCurves`), shared by all three heads.
+- Per save: the first time a save looks patched, PKHaX asks once whether to use the Un-Nerf rules; the answer is kept
+  for that save. Three switches: levels to 255, EV total past 510 (Gens 6-9 keep 252 per stat), Un-Nerf flags.
+- Editor: the level box goes to 255 and the EV limits follow the save's rules; experience follows each growth curve,
+  and five Gen 3 hacks use their own scaled 21-bit curve, picked from the hack kit, the folder or the file name.
+- Built with 0 errors for WinForms, Mobile and Linux. Not yet tested on a real save or device.
+
 ## Re-basing onto a newer upstream PKHeX
 **The re-base is now done in isleep2late Files, then exported here.** `PKHeX.Core` and the ROM hack folders
 come from there, so a re-base done in this tree makes `check-pkhax.sh` fail, and `export-pkhax.sh` (both in `tools/compendium/` of isleep2late Files) refuses any

@@ -428,6 +428,14 @@ cleanly huge (the level itself stays 255); legality will flag the mon (expected 
 a >100 mon cannot be traded Gen-1 -> Gen-2 over the Time Capsule (`ValidateOTTrademon` rejects level
 >100), so edit each game's save directly.
 
+### Un-Nerf rules on patched saves (untested, 2026-12-03)
+
+PKHaX, PKHaX Mobile and PKHaX for Linux can follow the Un-Nerf add-ons a save was played with: levels up to 255 with
+the right experience for each growth curve, EV totals past 510 (252 per stat in Gens 6-9), and the Un-Nerf event flags
+shown as their own group. The first time you open a save that looks patched, PKHaX asks once whether to use these rules
+for that save; you can change the three switches later. Written and built, not yet tested on a real save. The code is
+`PKHaX/PKHaX.Hacks` (the rules library) and each head's Un-Nerf view.
+
 ### Status condition editing (all generations)
 
 You can now set a Pokemon's status condition (Sleep / Poison / Burn / Freeze / Paralysis) in every
@@ -762,3 +770,33 @@ come back, and the event items or tickets are handed out in game. Some folders a
 never gave in that version); their READMEs say which.
 
 Note on the `postgame-untested/source` folders: paths that start with `/path/to` were absolute paths on the build machine; point them at your own folders before running a script.
+
+## Optional Un-Nerf add-on blocks (untested draft, 2026-12-03)
+
+Written and built for is2l v1.0.4, **never played by a person**. Each patch was only checked on copies: it applies, its
+result matches by SHA-1, and blocks combine as intended. Keep a backup of your save.
+
+Every block is optional. You add only the ones you want, on top of that game's Un-Nerf build:
+
+| Block | What it does |
+|-------|--------------|
+| `level255` | Pokemon can level past 100, up to 255; experience follows each growth curve |
+| `evtotal` | EVs are no longer capped at 510 in total (Gens 6-9 keep 252 per stat) |
+| `facility255` | Solo battle facilities (Battle Tower, Frontier, Maison, Tree, Subway, PWT and the rest) level the opponents to 255 |
+| `facilityhackmons` | A "hackmons" facility mode: opponents get teams generated in the game; the `-pool` forms use a fixed pool instead |
+| `rematch` | After your first Champion win, the Gym Leaders, Elite Four and Champion can be rematched with type-themed teams at levels 100, 100, 150, 200, 250 and then 255; TMs are given again |
+| `choices`, `pieces`, `starters`, `bothoptions`, `legends`, `returns` | Hack and Switch extras: every starter or gift choice can be taken, legendaries come back after the Champion |
+
+Where they are:
+- `addons/<game>/`: one file per block, and one file per combination where two blocks touch the same bytes (for example
+  `...addon-level255+rematch.bps`). The folder name is the game and the first 8 characters of the SHA-1 of the build the
+  add-ons go on.
+- `is2l/`: the index the is2l and iswitch2late apps read (`unc-index.json` lists every data file with its size and
+  SHA-256; `addons.json` says which file to apply for which ticked blocks and in what order). With the apps you only tick
+  the blocks you want; new or changed patches reach the apps through this index, with no app update.
+
+By hand: apply the game's Un-Nerf build first, then each add-on you want, one at a time. If you want two blocks that
+have a combined file, use the combined file instead of the two single ones.
+
+Some add-ons are not in this repository yet: their patch files still carried bytes from the retail games and are being
+rebuilt. `is2l/addons.json` already lists them, so the apps will not be able to download those until they are added.

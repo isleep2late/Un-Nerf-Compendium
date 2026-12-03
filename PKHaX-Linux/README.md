@@ -67,3 +67,9 @@ the full editor: `isleep2late-Files --editor <save>`. The Windows
 `PKHaX.exe` does not work under Wine 9.0 as tested: the zip's exe needs a
 .NET 10 Desktop Runtime in the Wine prefix, and a self-contained build draws
 its window but stops when any menu is opened. On Linux, use this build.
+
+## Un-Nerf rules (untested, 2026-12-03)
+
+Opening a save made with the Un-Nerf add-ons offers, once, to use that save's rules: levels to 255, EV totals past
+510 and the Un-Nerf flag group (Views/UnNerfView.cs). The hack kit a save was opened with picks the hack's experience
+curve. See `PKHaX/PKHaX_README.md`. Built, not yet tested.
