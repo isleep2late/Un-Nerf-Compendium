@@ -1,0 +1,36 @@
+{
+  "schema": "pkhax-profile/1",
+  "platform": "3ds",
+  "base": "y-usa",
+  "headerFamily": "3ds:0004000000055E00",
+  "engine": {
+    "family": "ctr-gen6",
+    "version": "y-1.0",
+    "ramLayout": "base",
+    "romLayout": "base"
+  },
+  "id": "y-usa+unnerf-postgame-caps-level255",
+  "displayName": "Pokemon Y (Un-Nerf post-game, level 255) - post-game, untested",
+  "kind": "unnerf",
+  "inherits": "y-usa",
+  "parent": "y-usa",
+  "match": [
+    {
+      "titleId": "0004000000055E00",
+      "codeSha1": "27b9e5d25bb03706c9b49f0b3cfb8d057110ab39",
+      "modSet": "5f249f0347ddc4c6a430107dd40cfdc8fb4137bb0602b462817f5d14f2989c30",
+      "updateVersion": 0,
+      "label": "mods"
+    }
+  ],
+  "save": {
+    "variant": "vanilla:SAV6XY"
+  },
+  "sources": [
+    {
+      "kind": "measurement",
+      "path": "tools/games/ctr/ctr-postgame-defs.json",
+      "note": "y-usa+unnerf-postgame-caps-level255 (azahar-mods): the mod set of the title's mods folder as the draft ships it (the code patch and 4 RomFS patch files), hashed by ModSetHash, and the SHA-1 of the clean game's code with that code patch applied (.text + .rodata), measured read-only by ProfileGen ctr-rows; untested draft, never run"
+    }
+  ]
+}

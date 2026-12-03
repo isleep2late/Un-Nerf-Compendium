@@ -29,7 +29,9 @@ public sealed class EffortValueVerifier : Verifier
         }
 
         int sum = pk.EVTotal;
-        if (sum > EffortValues.Max510) // format >= 3
+        if (sum > EffortValues.Max510 && UnNerfRules.EvTotalLiftedFor(format))
+            data.AddLine(Get(Severity.Fishy, EffortUnNerf));
+        else if (sum > EffortValues.Max510) // format >= 3
         {
             data.AddLine(GetInvalid(EffortAbove510));
             return;

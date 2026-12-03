@@ -83,6 +83,6 @@ public sealed class SAV7USUM : SAV7, ISaveBlock7USUM
 
         flag = EventWork.GetEventFlag(EventWork7USUM.CapPikachuEventFlag); // 4060
         value = flag ? CapPikachuConst : 0ul;
-        WriteUInt64LittleEndian(block[0x16C..], value);
+        WriteUInt64LittleEndian(block[0x170..], value);
     }
 }

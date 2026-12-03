@@ -139,6 +139,7 @@ public sealed class LegalityCheckLocalization
     public string Effort2Remaining { get; init; } = "2 EVs remaining.";
     public string EffortAbove252 { get; init; } = "EVs cannot go above 252.";
     public string EffortAbove510 { get; init; } = "EV total cannot be above 510.";
+    public string EffortUnNerf { get; init; } = "EV total above 510: allowed by Un-Nerf (EV total block).";
     public string EffortAllEqual { get; init; } = "EVs are all equal.";
     public string EffortCap100 { get; init; } = "Individual EV for a level 100 encounter in Generation 4 cannot be greater than 100.";
     public string EffortEgg { get; init; } = "Eggs cannot receive EVs.";
@@ -252,6 +253,7 @@ public sealed class LegalityCheckLocalization
     public string LevelMetGift { get; init; } = "Met Level does not match Mystery Gift level.";
     public string LevelMetGiftFail { get; init; } = "Current Level below Mystery Gift level.";
     public string LevelMetSane { get; init; } = "Current level is not below met level.";
+    public string LevelUnNerf { get; init; } = "Level above 100: allowed by Un-Nerf (level 255 block).";
 
     public string MarkValueOutOfRange_0 { get; init; } = "Individual marking at index {0} is not within the allowed value range.";
     public string MarkValueShouldBeZero { get; init; } = "Marking flags cannot be set.";

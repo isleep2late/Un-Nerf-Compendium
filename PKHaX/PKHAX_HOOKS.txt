@@ -90,3 +90,11 @@ H5|PKHeX.Core/SaveStates/SaveStateBridge.cs|SaveStateSession.CreateRamParty|3 =>
 H6|PKHeX.Core/Moves/MoveInfo.cs|MoveInfo.GetPP|if (MoveOverride.Current is { } overridden && overridden.TryGetPP(context, move, out var pp))
 H6|PKHeX.Core/Moves/MoveInfo.cs|MoveInfo.GetType|public static byte GetType(ushort move, EntityContext context) => MoveOverride.Current is { } overridden && overridden.TryGetType(context, move, out var type)
 H6|PKHeX.Core/Moves/MoveOverride.cs|MoveOverride.Use|public static IDisposable Use(EntityContext context, ReadOnlyMemory<byte> types, ReadOnlyMemory<byte> pp)
+H7|PKHeX.Core/PKM/Util/UnNerfRules.cs|UnNerfRules.Set|public static void Set(UnNerfRuleSet? rules)
+H7|PKHeX.Core/PKM/Util/Experience.cs|Experience.GetLevel|return UnNerfExperience.GetLevel(exp, growth, generation);
+H7|PKHeX.Core/PKM/Util/Experience.cs|Experience.GetEXP|return UnNerfExperience.GetEXP(level, growth, generation);
+H7|PKHeX.Core/PKM/PKM.cs|PKM.CurrentLevel|Experience.GetLevel(EXP, PersonalInfo.EXPGrowth, Format)
+H7|PKHeX.Core/PKM/Shared/GBPKM.cs|GBPKM.LoadStats|stat = Math.Min(stat, (ushort)999);
+H7|PKHeX.Core/Legality/Verifiers/LevelVerifier.cs|LevelVerifier.Verify|data.AddLine(Get(Severity.Fishy, LevelUnNerf));
+H7|PKHeX.Core/Legality/Verifiers/EffortValueVerifier.cs|EffortValueVerifier.Verify|data.AddLine(Get(Severity.Fishy, EffortUnNerf));
+H7|PKHeX.Core/Editing/CommonEdits.cs|CommonEdits.GetMaximumEV|int remaining = UnNerfRules.EvTotal(pk.Format) - sum;

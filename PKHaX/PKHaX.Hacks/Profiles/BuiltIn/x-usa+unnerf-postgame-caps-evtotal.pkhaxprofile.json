@@ -1,0 +1,36 @@
+{
+  "schema": "pkhax-profile/1",
+  "platform": "3ds",
+  "base": "x-usa",
+  "headerFamily": "3ds:0004000000055D00",
+  "engine": {
+    "family": "ctr-gen6",
+    "version": "x-1.0",
+    "ramLayout": "base",
+    "romLayout": "base"
+  },
+  "id": "x-usa+unnerf-postgame-caps-evtotal",
+  "displayName": "Pokemon X (Un-Nerf post-game, EV total past 510) - post-game, untested",
+  "kind": "unnerf",
+  "inherits": "x-usa",
+  "parent": "x-usa",
+  "match": [
+    {
+      "titleId": "0004000000055D00",
+      "codeSha1": "c61eb74cf3e0583fe118e537188bcaa7e3bd374b",
+      "modSet": "d1243d31866ebd3c2fddeb0b4305e082f31b56728296c271fa5ff4d0a01af000",
+      "updateVersion": 0,
+      "label": "mods"
+    }
+  ],
+  "save": {
+    "variant": "vanilla:SAV6XY"
+  },
+  "sources": [
+    {
+      "kind": "measurement",
+      "path": "tools/games/ctr/ctr-postgame-defs.json",
+      "note": "x-usa+unnerf-postgame-caps-evtotal (azahar-mods): the mod set of the title's mods folder as the draft ships it (the code patch and 5 RomFS patch files), hashed by ModSetHash, and the SHA-1 of the clean game's code with that code patch applied (.text + .rodata), measured read-only by ProfileGen ctr-rows; untested draft, never run"
+    }
+  ]
+}
