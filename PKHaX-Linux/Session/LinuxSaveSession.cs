@@ -279,8 +279,8 @@ public sealed class LinuxSaveSession : IDisposable
 			return "Species: an egg's species is not changed here";
 		if (edit.Species is { } species && (species == 0 || species > sav.MaxSpeciesID))
 			return string.Create(CultureInfo.InvariantCulture, $"Species: #{species} is outside 1-{sav.MaxSpeciesID}");
-		if (edit.Level is { } level && level is < 1 or > 100)
-			return string.Create(CultureInfo.InvariantCulture, $"Level: {level} is outside 1-100");
+		if (edit.Level is { } level && (level < 1 || level > LinuxUnNerf.TopLevel(pk)))
+			return string.Create(CultureInfo.InvariantCulture, $"Level: {level} is outside 1-{LinuxUnNerf.TopLevel(pk)}");
 		if (edit.Nickname is { } nick && nick.Length > pk.MaxStringLengthNickname)
 			return string.Create(CultureInfo.InvariantCulture, $"Nickname: \"{nick}\" is longer than the {pk.MaxStringLengthNickname} letters this game holds");
 		if (edit.HeldItem is { } item && (item < 0 || item > sav.MaxItemID))
@@ -301,8 +301,8 @@ public sealed class LinuxSaveSession : IDisposable
 		}
 		if (edit.Ivs is { } ivs && (ivs.Count != 6 || ivs.Any(v => v < 0 || v > pk.MaxIV)))
 			return string.Create(CultureInfo.InvariantCulture, $"IVs: give six values of 0-{pk.MaxIV}");
-		if (edit.Evs is { } evs && (evs.Count != 6 || evs.Any(v => v < 0 || v > pk.MaxEV)))
-			return string.Create(CultureInfo.InvariantCulture, $"EVs: give six values of 0-{pk.MaxEV}");
+		if (edit.Evs is { } evs && (evs.Count != 6 || evs.Any(v => v < 0 || v > LinuxUnNerf.EvPerStat(pk))))
+			return string.Create(CultureInfo.InvariantCulture, $"EVs: give six values of 0-{LinuxUnNerf.EvPerStat(pk)}");
 		if (edit.Nature is { } nature && (pk.Format < 3 || nature is < 0 or > 24))
 			return pk.Format < 3 ? "Nature: Generation 1 and 2 Pokemon have no nature" : string.Create(CultureInfo.InvariantCulture, $"Nature: {nature} is outside 0-24");
 		if (edit.AbilityIndex is { } ability && (pk.Format < 3 || ability < 0 || ability >= pk.PersonalInfo.AbilityCount))
@@ -472,6 +472,8 @@ public sealed class LinuxSaveSession : IDisposable
 			return null;
 		return Mark(hack.Apply(edit));
 	}
+
+	internal void MarkChanged() => Dirty = true;
 
 	private string? Mark(string? refusal)
 	{

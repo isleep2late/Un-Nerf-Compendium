@@ -168,7 +168,7 @@ public static class CommonEdits
 
             pk.ApplyHeldItem(set.HeldItem, set.Context);
             // PKHaX: EXP tables cap at L100; for Gen 1/2 also stamp the raw stored level byte (supports up to 255).
-            pk.CurrentLevel = (byte)Math.Min((int)set.Level, Experience.MaxLevel);
+            pk.CurrentLevel = (byte)Math.Min((int)set.Level, UnNerfRules.Level255For(pk.Format) ? UnNerfExperience.TopLevel(pk.PersonalInfo.EXPGrowth, pk.Format) : Experience.MaxLevel);
             if (pk is GBPKM gbLevel)
                 gbLevel.Stat_Level = set.Level;
             pk.CurrentFriendship = set.Friendship;
@@ -355,8 +355,8 @@ public static class CommonEdits
                 return EffortValues.Max12;
 
             var sum = pk.EVTotal - pk.GetEV(index);
-            int remaining = EffortValues.Max510 - sum;
-            return Math.Clamp(remaining, 0, EffortValues.Max252);
+            int remaining = UnNerfRules.EvTotal(pk.Format) - sum;
+            return Math.Clamp(remaining, 0, UnNerfRules.EvPerStatForEdit(pk.Format));
         }
 
         /// <summary>

@@ -1,0 +1,36 @@
+{
+  "schema": "pkhax-profile/1",
+  "platform": "3ds",
+  "base": "sun-usa",
+  "headerFamily": "3ds:0004000000164800",
+  "engine": {
+    "family": "ctr-gen7",
+    "version": "sm-1.0",
+    "ramLayout": "base",
+    "romLayout": "base"
+  },
+  "id": "sun-usa+unnerf-postgame-caps-evtotal",
+  "displayName": "Pokemon Sun (Un-Nerf post-game, EV total past 510) - post-game, untested",
+  "kind": "unnerf",
+  "inherits": "sun-usa",
+  "parent": "sun-usa",
+  "match": [
+    {
+      "titleId": "0004000000164800",
+      "codeSha1": "5fdb4641189fe527076015caad40c8892ac78f02",
+      "modSet": "4c45e12ff90115904a0e56ddafdf5a2a5f1fb5b0eb8e5a502c0a7e12a53aea6e",
+      "updateVersion": 0,
+      "label": "mods"
+    }
+  ],
+  "save": {
+    "variant": "vanilla:SAV7SM"
+  },
+  "sources": [
+    {
+      "kind": "measurement",
+      "path": "tools/games/ctr/ctr-postgame-defs.json",
+      "note": "sun-usa+unnerf-postgame-caps-evtotal (azahar-mods): the mod set of the title's mods folder as the draft ships it (the code patch and 7 RomFS patch files), hashed by ModSetHash, and the SHA-1 of the clean game's code with that code patch applied (.text + .rodata), measured read-only by ProfileGen ctr-rows; untested draft, never run"
+    }
+  ]
+}

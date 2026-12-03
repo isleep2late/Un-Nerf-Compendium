@@ -44,7 +44,11 @@ public sealed class LevelVerifier : Verifier
         }
 
         var lvl = pk.CurrentLevel;
-        if (lvl >= Experience.MaxLevel)
+        if (lvl > Experience.MaxLevel && UnNerfRules.Level255For(pk.Format))
+        {
+            data.AddLine(Get(Severity.Fishy, LevelUnNerf));
+        }
+        else if (lvl >= Experience.MaxLevel)
         {
             var expect = Experience.GetEXP(Experience.MaxLevel, data.PersonalInfo.EXPGrowth);
             if (pk.EXP != expect)
@@ -53,7 +57,7 @@ public sealed class LevelVerifier : Verifier
 
         if (lvl < pk.MetLevel)
             data.AddLine(GetInvalid(LevelMetBelow, lvl));
-        else if (!enc.IsWithinEncounterRange(pk) && lvl != Experience.MaxLevel && pk.EXP == Experience.GetEXP(lvl, data.PersonalInfo.EXPGrowth))
+        else if (!enc.IsWithinEncounterRange(pk) && lvl < Experience.MaxLevel && pk.EXP == Experience.GetEXP(lvl, data.PersonalInfo.EXPGrowth))
             data.AddLine(Get(Severity.Fishy, LevelEXPThreshold));
         else
             data.AddLine(GetValid(LevelMetSane));

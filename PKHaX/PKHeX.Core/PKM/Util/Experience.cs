@@ -14,15 +14,10 @@ public static class Experience
     public static bool IsValidLevel(byte level)
     {
         // Level must be between 1 and 100, inclusive.
-        return level is >= MinLevel and <= MaxLevel;
+        return level >= MinLevel && level <= UnNerfRules.MaxLevel(UnNerfRules.Generation);
     }
 
-    public static byte ClampLevel(byte level) => level switch
-    {
-        < MinLevel => MinLevel,
-        > MaxLevel => MaxLevel,
-        _ => level,
-    };
+    public static byte ClampLevel(byte level) => level < MinLevel ? (byte)MinLevel : Math.Min(level, UnNerfRules.MaxLevel(UnNerfRules.Generation));
 
     /// <summary>
     /// Gets the current level of a species.
@@ -30,8 +25,12 @@ public static class Experience
     /// <param name="exp">Experience points</param>
     /// <param name="growth">Experience growth rate</param>
     /// <returns>Current level of the species.</returns>
-    public static byte GetLevel(uint exp, byte growth)
+    public static byte GetLevel(uint exp, byte growth) => GetLevel(exp, growth, UnNerfRules.Generation);
+
+    public static byte GetLevel(uint exp, byte growth, byte generation)
     {
+        if (UnNerfRules.Level255For(generation))
+            return UnNerfExperience.GetLevel(exp, growth, generation);
         var table = GetTable(growth);
         return GetLevel(exp, table);
     }
@@ -63,10 +62,14 @@ public static class Experience
     /// <param name="level">Current level</param>
     /// <param name="growth">Growth Rate type</param>
     /// <returns>Experience points needed to have specified level.</returns>
-    public static uint GetEXP(byte level, byte growth)
+    public static uint GetEXP(byte level, byte growth) => GetEXP(level, growth, UnNerfRules.Generation);
+
+    public static uint GetEXP(byte level, byte growth, byte generation)
     {
         if (level <= MinLevel)
             return 0;
+        if (level > MaxLevel && UnNerfRules.Level255For(generation))
+            return UnNerfExperience.GetEXP(level, growth, generation);
         if (level > MaxLevel)
             level = MaxLevel;
 
@@ -93,6 +96,11 @@ public static class Experience
     /// <returns>True if the current amount of Experience points is exactly at the level threshold.</returns>
     public static bool IsAtLevelThreshold(uint exp, byte growth, out byte currentLevel)
     {
+        if (UnNerfRules.Level255For(UnNerfRules.Generation) && exp >= GetTable(growth)[^1])
+        {
+            currentLevel = GetLevel(exp, growth);
+            return exp == GetEXP(currentLevel, growth);
+        }
         var table = GetTable(growth);
         currentLevel = GetLevel(exp, table);
         var min = GetEXP(currentLevel, table);
@@ -150,6 +158,8 @@ public static class Experience
     /// <returns>EXP to level up</returns>
     public static uint GetEXPToLevelUp(byte level, byte growth)
     {
+        if (level >= MaxLevel && UnNerfRules.Level255For(UnNerfRules.Generation))
+            return level >= UnNerfExperience.TopLevel(growth, UnNerfRules.Generation) ? 0 : GetEXP((byte)(level + 1), growth) - GetEXP(level, growth);
         if (level >= MaxLevel)
             return 0;
         var table = GetTable(growth);
@@ -167,6 +177,13 @@ public static class Experience
     /// <returns>Percentage [0,1.00)</returns>
     public static double GetEXPToLevelUpPercentage(byte level, uint exp, byte growth)
     {
+        if (level >= MaxLevel && UnNerfRules.Level255For(UnNerfRules.Generation))
+        {
+            if (level >= UnNerfExperience.TopLevel(growth, UnNerfRules.Generation))
+                return 0;
+            var low = GetEXP(level, growth);
+            return (double)(exp - low) / (GetEXP((byte)(level + 1), growth) - low);
+        }
         if (level >= MaxLevel)
             return 0;
 

@@ -1,0 +1,36 @@
+{
+  "schema": "pkhax-profile/1",
+  "platform": "3ds",
+  "base": "x-usa",
+  "headerFamily": "3ds:0004000000055D00",
+  "engine": {
+    "family": "ctr-gen6",
+    "version": "x-1.0",
+    "ramLayout": "base",
+    "romLayout": "base"
+  },
+  "id": "x-usa+unnerf-postgame",
+  "displayName": "Pokemon X (Un-Nerf post-game) - post-game, untested",
+  "kind": "unnerf",
+  "inherits": "x-usa",
+  "parent": "x-usa",
+  "match": [
+    {
+      "titleId": "0004000000055D00",
+      "codeSha1": "ffa1ae9069976300aa960ec39be46aa18291e94b",
+      "modSet": "fb92be89178077ebddb18f97616311bfbaf24d3e17abe35cfbfec5585697dec8",
+      "updateVersion": 0,
+      "label": "mods"
+    }
+  ],
+  "save": {
+    "variant": "vanilla:SAV6XY"
+  },
+  "sources": [
+    {
+      "kind": "measurement",
+      "path": "tools/games/ctr/ctr-postgame-defs.json",
+      "note": "x-usa+unnerf-postgame (azahar-mods): the mod set of the title's mods folder as the draft ships it (the code patch and 2 RomFS patch files), hashed by ModSetHash, and the SHA-1 of the clean game's code with that code patch applied (.text + .rodata), measured read-only by ProfileGen ctr-rows; untested draft, never run"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "pkhax-profile/1",
+  "platform": "3ds",
+  "base": "omega-ruby-r2",
+  "headerFamily": "3ds:000400000011C400",
+  "engine": {
+    "family": "ctr-gen6",
+    "version": "oras-1.0-rev2",
+    "ramLayout": "base",
+    "romLayout": "base"
+  },
+  "id": "omega-ruby-r2+unnerf-postgame-caps-level255",
+  "displayName": "Pokemon Omega Ruby (Un-Nerf post-game, level 255) - post-game, untested",
+  "kind": "unnerf",
+  "inherits": "omega-ruby-r2",
+  "parent": "omega-ruby-r2",
+  "match": [
+    {
+      "titleId": "000400000011C400",
+      "codeSha1": "f20bde5b15d3d7ccf76f4369b342775badf0a3d8",
+      "modSet": "5806119e81d97f9a57b14cfcd6fc6288482b960e43de6a365538375db610e8b4",
+      "updateVersion": 0,
+      "label": "mods"
+    }
+  ],
+  "save": {
+    "variant": "vanilla:SAV6AO"
+  },
+  "sources": [
+    {
+      "kind": "measurement",
+      "path": "tools/games/ctr/ctr-postgame-defs.json",
+      "note": "omega-ruby-r2+unnerf-postgame-caps-level255 (azahar-mods): the mod set of the title's mods folder as the draft ships it (the code patch and 4 RomFS patch files), hashed by ModSetHash, and the SHA-1 of the clean game's code with that code patch applied (.text + .rodata), measured read-only by ProfileGen ctr-rows; untested draft, never run"
+    }
+  ]
+}

@@ -96,6 +96,8 @@ public partial class MainPage : ContentPage
 			if (saves.Save is not null) lists.Build(saves.Save);
 			StatusLabel.Text = error ?? (saves.IsLoaded ? "Loaded." : "Cancelled.");
 			RefreshSummary();
+			if (error is null && saves.Save is not null)
+				await AskUnNerfOnceAsync();
 		}
 		finally
 		{
@@ -137,6 +139,22 @@ public partial class MainPage : ContentPage
 	{
 		if (saves.Save is null) return;
 		await Shell.Current.Navigation.PushAsync(new TrainerPage(saves, lists));
+	}
+
+	private async void OnUnNerfClicked(object? sender, EventArgs e)
+	{
+		if (saves.Save is null) return;
+		await Shell.Current.Navigation.PushAsync(new UnNerfPage(saves));
+	}
+
+	private async Task AskUnNerfOnceAsync()
+	{
+		if (UnNerfSession.State is not { Asking: true } state)
+			return;
+		var yes = await DisplayAlertAsync("Un-Nerf patched save?", state.Question() + "\n\n" + state.Why(), "Yes, turn on", "No, keep retail");
+		var after = yes ? UnNerfSession.Accept() : UnNerfSession.Decline();
+		if (after is not null)
+			StatusLabel.Text = "Loaded. Un-Nerf rules: " + after.Describe();
 	}
 
 	private async void OnSaveClicked(object? sender, EventArgs e)
@@ -184,6 +202,8 @@ public partial class MainPage : ContentPage
 		}
 		if (saves.Save is not null) lists.Build(saves.Save);
 		StatusLabel.Text = error ?? "Loaded.";
+		if (error is null && saves.Save is not null)
+			await AskUnNerfOnceAsync();
 	}
 
 	private async void OnAddHackClicked(object? sender, EventArgs e)
@@ -377,6 +397,7 @@ public partial class MainPage : ContentPage
 	private void SetSaveFilePagesVisible(bool visible)
 	{
 		PartyButton.IsVisible = visible;
+		UnNerfButton.IsVisible = visible;
 		BoxesButton.IsVisible = visible;
 		TeamsButton.IsVisible = visible;
 		BoxToolsButton.IsVisible = visible;

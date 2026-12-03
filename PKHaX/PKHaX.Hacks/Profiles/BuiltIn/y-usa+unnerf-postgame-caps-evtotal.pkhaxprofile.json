@@ -1,0 +1,36 @@
+{
+  "schema": "pkhax-profile/1",
+  "platform": "3ds",
+  "base": "y-usa",
+  "headerFamily": "3ds:0004000000055E00",
+  "engine": {
+    "family": "ctr-gen6",
+    "version": "y-1.0",
+    "ramLayout": "base",
+    "romLayout": "base"
+  },
+  "id": "y-usa+unnerf-postgame-caps-evtotal",
+  "displayName": "Pokemon Y (Un-Nerf post-game, EV total past 510) - post-game, untested",
+  "kind": "unnerf",
+  "inherits": "y-usa",
+  "parent": "y-usa",
+  "match": [
+    {
+      "titleId": "0004000000055E00",
+      "codeSha1": "985a22633929647dfedc76cde23fb99fe8bdc61b",
+      "modSet": "442907783cec33d421c6a4a090838123c7eb5151d3b1806de62faa728b2f5162",
+      "updateVersion": 0,
+      "label": "mods"
+    }
+  ],
+  "save": {
+    "variant": "vanilla:SAV6XY"
+  },
+  "sources": [
+    {
+      "kind": "measurement",
+      "path": "tools/games/ctr/ctr-postgame-defs.json",
+      "note": "y-usa+unnerf-postgame-caps-evtotal (azahar-mods): the mod set of the title's mods folder as the draft ships it (the code patch and 5 RomFS patch files), hashed by ModSetHash, and the SHA-1 of the clean game's code with that code patch applied (.text + .rodata), measured read-only by ProfileGen ctr-rows; untested draft, never run"
+    }
+  ]
+}

@@ -115,7 +115,9 @@ public static class SW97Items
         _ => "Item FF",
     };
 
-    private static readonly HashSet<int> KeyItems = [0x06, 0x07, 0x36, 0x37, 0x38, 0x39, 0x3A, 0x3B, 0x3D, 0x7B, 0x83, 0xA0];
+    private static readonly HashSet<int> KeyItems = [0x06, 0x07, 0x36, 0x37, 0x38, 0x39, 0x3A, 0x3B, 0x3D, 0x7B, 0x83, 0xA0]; // PKHaX
+
+    public static IReadOnlyCollection<int> KeyItemList => KeyItems; // PKHaX
 
     public static bool IsKeyItem(int item) => KeyItems.Contains(item);
 
@@ -131,6 +133,10 @@ public static class SW97Items
     public static bool HasNoJumpEntry(int item) => item is >= 0xAB and <= 0xC3;
 
     public static bool IsNativeHeld(int item) => item is 0 or Berry or Apple;
+
+    public static bool IsHeldEffectRead(int item) => SW97Tables.HeldEffectRead.Contains(item); // PKHaX: the battle engine checks this item's HELD_ effect
+
+    public static string DescribeHeld(int item) => item == 0 || IsHeldEffectRead(item) ? string.Empty : "Held, it does nothing: the demo engine never reads its held effect."; // PKHaX
 
     public static IReadOnlyList<int> BagChoices()
     {

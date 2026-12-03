@@ -987,9 +987,10 @@ public sealed partial class PKMEditor : UserControl, IMainEditor
             // Change the Level
             var expInput = Util.ToUInt32(TB_EXP.Text);
             var expCalc = expInput;
+            var top = LevelTop(gr);
             var lvlExp = Experience.GetLevel(expInput, gr);
-            if (lvlExp == Experience.MaxLevel)
-                expCalc = Experience.GetEXP(Experience.MaxLevel, gr);
+            if (lvlExp >= top)
+                expCalc = Experience.GetEXP(top, gr);
 
             var lvlInput = Experience.ClampLevel((byte)Util.ToInt32(TB_Level.Text));
             if (lvlInput != lvlExp)
@@ -1005,17 +1006,18 @@ public sealed partial class PKMEditor : UserControl, IMainEditor
             var input = Util.ToInt32(TB_Level.Text);
             // PKHaX: every generation stores level as a party byte the game reads directly and never
             // recomputes from EXP on load. In HaX mode allow up to 255 and stamp Stat_Level directly.
-            var maxLvl = HaX ? byte.MaxValue : Experience.MaxLevel;
+            var top = LevelTop(gr);
+            var maxLvl = HaX ? byte.MaxValue : top;
             var level = (byte)Math.Clamp(input, Experience.MinLevel, maxLvl);
             if (input != level && !string.IsNullOrWhiteSpace(TB_Level.Text))
                 TB_Level.Text = level.ToString();
-            if (level > Experience.MaxLevel)
+            if (level > top)
             {
                 // PKHaX: EXP can only encode up to L100; peg EXP at the L100 minimum and write the byte the game uses.
-                var expCapped = Experience.GetEXP(Experience.MaxLevel, gr);
+                var expCapped = Experience.GetEXP(top, gr);
                 TB_EXP.Text = expCapped.ToString();
                 Entity.Stat_Level = level;
-                ExperienceBar.Update(expCapped, gr, Experience.MaxLevel);
+                ExperienceBar.Update(expCapped, gr, top);
             }
             else
             {
@@ -1029,6 +1031,12 @@ public sealed partial class PKMEditor : UserControl, IMainEditor
             Entity.EXP = Util.ToUInt32(TB_EXP.Text);
         UpdateStats();
         UpdateLegality();
+    }
+
+    private byte LevelTop(byte growth)
+    {
+        var generation = Entity.Format;
+        return UnNerfRules.Level255For(generation) ? UnNerfExperience.TopLevel(growth, generation) : (byte)Experience.MaxLevel;
     }
 
     private void UpdateRandomPID(object sender, EventArgs e)

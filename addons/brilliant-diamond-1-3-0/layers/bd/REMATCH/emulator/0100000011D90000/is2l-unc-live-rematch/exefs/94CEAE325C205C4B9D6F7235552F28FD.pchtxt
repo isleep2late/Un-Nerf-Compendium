@@ -1,0 +1,7 @@
+# is2l UNC LIVE REMATCH hooks
+@nsobid-94CEAE325C205C4B9D6F7235552F28FD
+@flag offset_shift 0x100
+
+@enabled
+02CC1BA0 18D40094
+@stop

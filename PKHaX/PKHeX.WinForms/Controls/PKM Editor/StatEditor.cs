@@ -57,7 +57,7 @@ public partial class StatEditor : UserControl
                 return true;
             if (Entity is IAwakened a)
                 return a.AwakeningAllValid();
-            return Convert.ToUInt32(TB_EVTotal.Text) <= EffortValues.Max510;
+            return Convert.ToUInt32(TB_EVTotal.Text) <= UnNerfRules.EvTotal(Entity.Format);
         }
     }
 
@@ -386,12 +386,15 @@ public partial class StatEditor : UserControl
     {
         var evtotal = Entity.EVTotal;
         TB_EVTotal.Text = evtotal.ToString();
-        TB_EVTotal.BackColor = GetEVTotalColor(evtotal, TB_IVTotal.BackColor);
+        var cap = UnNerfRules.EvTotal(Entity.Format);
+        TB_EVTotal.BackColor = evtotal > EffortValues.Max510 && cap > EffortValues.Max510
+            ? (evtotal > cap ? EVsInvalid : evtotal == cap ? EVsMaxed : TB_IVTotal.BackColor)
+            : GetEVTotalColor(evtotal, TB_IVTotal.BackColor);
         if (TB_EVTotal.BackColor != TB_IVTotal.BackColor)
             TB_EVTotal.ForeColor = Color.Black;
         else
             TB_EVTotal.ResetForeColor();
-        EVTip.SetToolTip(TB_EVTotal, $"Remaining: {510 - evtotal}");
+        EVTip.SetToolTip(TB_EVTotal, $"Remaining: {cap - evtotal}");
     }
 
     private static Color GetEVTotalColor(int evtotal, Color defaultColor) => EffortValues.GetGrade(evtotal) switch

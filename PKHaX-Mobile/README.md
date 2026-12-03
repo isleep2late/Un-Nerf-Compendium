@@ -98,3 +98,8 @@ The editor surfaces the headline fields; the full PKHeX.Core object model is one
 Gen 1 sprite/typing desync UI, bind new controls in `EntityEditorPage` to the `PK1` members the fork added
 (`HeaderSpeciesInternal`, the type bytes) — the data layer already round-trips them because it is the same
 `PKHeX.Core` the desktop app uses. No server round-trip, no data duplication.
+
+## Un-Nerf rules (untested, 2026-12-03)
+
+Opening a save made with the Un-Nerf add-ons offers, once, to use that save's rules: levels to 255, EV totals past
+510 and the Un-Nerf flag group. See `PKHaX/PKHaX_README.md`. Built, not yet tested on a phone.

@@ -130,14 +130,16 @@ public sealed partial class EntityEditorPage : ContentPage
 		// The desktop editor reads the STORED level byte, not the EXP-derived one, and PKHaX's level-255
 		// feature works by stamping Stat_Level directly while pegging EXP at the level-100 value. Setting
 		// CurrentLevel alone would silently clamp back to 100 and lose the fork behaviour.
-		var (lvlRow, lvlEntry) = Ui.NumberRow("Level", pk.Stat_Level, saves.IllegalMode ? "1-255" : "1-100");
+		var top = UnNerfSession.TopLevel(pk);
+		var (lvlRow, lvlEntry) = Ui.NumberRow("Level", pk.Stat_Level, saves.IllegalMode ? "1-255" : $"1-{top}");
 		lvlEntry.Unfocused += (_, _) =>
 		{
-			var cap = saves.IllegalMode ? 255 : 100;
+			var levelTop = UnNerfSession.TopLevel(pk);
+			var cap = saves.IllegalMode ? 255 : levelTop;
 			var lv = Ui.ParseInt(lvlEntry.Text, pk.Stat_Level, 1, cap);
-			if (lv > 100)
+			if (lv > levelTop)
 			{
-				pk.EXP = Experience.GetEXP(100, pk.PersonalInfo.EXPGrowth);
+				pk.EXP = Experience.GetEXP((byte)levelTop, pk.PersonalInfo.EXPGrowth);
 				pk.Stat_Level = (byte)lv;
 			}
 			else
@@ -324,11 +326,11 @@ public sealed partial class EntityEditorPage : ContentPage
 		root.Add(Ui.SectionHeader("Stats"));
 
 		var evNames = new[] { "HP", "Attack", "Defense", "Sp. Atk", "Sp. Def", "Speed" };
-		int evMax = pk.Format >= 3 ? 252 : 65535;
+		int evMax = pk.Format >= 3 ? UnNerfRules.EvPerStatForEdit(pk.Format) : 65535;
 		int ivMax = pk.MaxIV;
 
 		var evBox = new VerticalStackLayout { Spacing = 0 };
-		evBox.Add(Ui.Caption($"EVs — max {evMax} each" + (pk.Format >= 3 ? ", 510 total" : "")));
+		evBox.Add(Ui.Caption($"EVs — max {evMax} each" + (pk.Format >= 3 ? $", {UnNerfRules.EvTotal(pk.Format)} total" : "")));
 		var evEntries = new Entry[6];
 		for (int i = 0; i < 6; i++)
 		{

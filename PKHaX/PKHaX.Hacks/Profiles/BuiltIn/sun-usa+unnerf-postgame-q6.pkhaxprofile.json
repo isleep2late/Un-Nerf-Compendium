@@ -1,0 +1,36 @@
+{
+  "schema": "pkhax-profile/1",
+  "platform": "3ds",
+  "base": "sun-usa",
+  "headerFamily": "3ds:0004000000164800",
+  "engine": {
+    "family": "ctr-gen7",
+    "version": "sm-1.0",
+    "ramLayout": "base",
+    "romLayout": "base"
+  },
+  "id": "sun-usa+unnerf-postgame-q6",
+  "displayName": "Pokemon Sun (Un-Nerf post-game) - post-game build q6, untested",
+  "kind": "unnerf",
+  "inherits": "sun-usa",
+  "parent": "sun-usa",
+  "match": [
+    {
+      "titleId": "0004000000164800",
+      "codeSha1": "a826e768de3a768024222686468ca4024bb5a7a1",
+      "modSet": "5698c4e2c92a15fcf5d4e003841f49d91cb546169886c714c8cb9da0dd57075c",
+      "updateVersion": 0,
+      "label": "mods"
+    }
+  ],
+  "save": {
+    "variant": "vanilla:SAV7SM"
+  },
+  "sources": [
+    {
+      "kind": "measurement",
+      "path": "tools/games/ctr/ctr-postgame-defs.json",
+      "note": "sun-usa+unnerf-postgame-q6 (azahar-mods): the mod set of the title's mods folder as the draft ships it (the code patch and 4 RomFS patch files), hashed by ModSetHash, and the SHA-1 of the clean game's code with that code patch applied (.text + .rodata), measured read-only by ProfileGen ctr-rows; untested draft, never run"
+    }
+  ]
+}

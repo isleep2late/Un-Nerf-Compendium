@@ -82,6 +82,9 @@
                     <Button x:Name="TrainerButton" Text="Trainer info" Clicked="OnTrainerClicked"
                             HeightRequest="50" CornerRadius="12"
                             BackgroundColor="{StaticResource SurfaceAlt}" TextColor="{StaticResource Text}" />
+                    <Button x:Name="UnNerfButton" Text="Un-Nerf rules and flags" Clicked="OnUnNerfClicked"
+                            HeightRequest="50" CornerRadius="12"
+                            BackgroundColor="{StaticResource SurfaceAlt}" TextColor="{StaticResource Text}" />
                     <Button x:Name="SpaceWorldButton" IsVisible="False" Text="SpaceWorld party" Clicked="OnSpaceWorldClicked"
                             HeightRequest="50" CornerRadius="12"
                             BackgroundColor="{StaticResource SurfaceAlt}" TextColor="{StaticResource Text}" />

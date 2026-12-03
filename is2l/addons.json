@@ -1,0 +1,5459 @@
+{
+ "schema": 2,
+ "note": "UNTESTED DRAFT: every add-on is an optional Un-Nerf block over the base Un-Nerf build; nothing here has run on a game. Each game's add-ons and mixes are in the file its detail row names, checked by size and SHA-256. Written by tools/unnerf/gen-addons.py.",
+ "blocks": [
+  {
+   "block": "LEVEL255",
+   "description": "Levels go past 100 up to 255; experience keeps following each growth curve.",
+   "requires": [],
+   "conflicts": []
+  },
+  {
+   "block": "EVTOTAL",
+   "description": "Lifts the 510 EV total, so every stat can reach its own maximum.",
+   "requires": [],
+   "conflicts": []
+  },
+  {
+   "block": "FACILITY255",
+   "description": "Opponents in the solo battle facilities are levelled to 255.",
+   "requires": [
+    "LEVEL255"
+   ],
+   "conflicts": []
+  },
+  {
+   "block": "FACILITYHACKMONS",
+   "description": "Opponents in the solo battle facilities use generated hackmons sets.",
+   "requires": [],
+   "conflicts": []
+  },
+  {
+   "block": "REMATCH",
+   "description": "After the first Champion win, Gym Leaders, the Elite Four and the Champion battle again with generated teams and give their TMs again.",
+   "requires": [],
+   "conflicts": []
+  },
+  {
+   "block": "REVERIEUNBAN",
+   "description": "Removes the Eternal Battle Reverie's limits on which Pokemon you may bring.",
+   "requires": [],
+   "conflicts": []
+  }
+ ],
+ "games": [
+  {
+   "key": "pokemon-alpha-sapphire-hack-sinkingsapphire",
+   "game": "Pokemon Alpha Sapphire",
+   "revision": "hack-SinkingSapphire",
+   "platform": "3ds",
+   "generation": 6,
+   "clean_sha1": null,
+   "title_id": "000400000011C500",
+   "base_build_sha1": "358e52325401a9e61ffdb1140827b3a398e06215",
+   "entries": [],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-alpha-sapphire-hack-sinkingsapphire.json",
+    "size": 21705,
+    "sha256": "6d3a92e804cd84ecff0c22e467a9d3d7ea0e009f57a67eab6b25d14514c10a5f"
+   }
+  },
+  {
+   "key": "pokemon-alpha-sapphire-hack-starsapphire",
+   "game": "Pokemon Alpha Sapphire",
+   "revision": "hack-StarSapphire",
+   "platform": "3ds",
+   "generation": 6,
+   "clean_sha1": null,
+   "title_id": "000400000011C500",
+   "base_build_sha1": "358e52325401a9e61ffdb1140827b3a398e06215",
+   "entries": [],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-alpha-sapphire-hack-starsapphire.json",
+    "size": 21270,
+    "sha256": "d711205afab37047813828177ebee2107f0ea18671cae1c5c5a3abf04fefb823"
+   }
+  },
+  {
+   "key": "pokemon-alpha-sapphire-v1.0",
+   "game": "Pokemon Alpha Sapphire",
+   "revision": "v1.0",
+   "platform": "3ds",
+   "generation": 6,
+   "clean_sha1": "8819d013d63a184d01954eed2f30eea68b9582c5",
+   "title_id": "000400000011C500",
+   "base_build_sha1": "93ec9aa259154d15cb6c4d95fab4b232807a2c42",
+   "entries": [
+    "Pokemon Alpha Sapphire post-game v1.0 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-alpha-sapphire-v1.0.json",
+    "size": 19295,
+    "sha256": "801e064095020074344add588d595508067fb2cb5e9e0a8753e1583d95f4cc52"
+   }
+  },
+  {
+   "key": "pokemon-alpha-sapphire-v1.4",
+   "game": "Pokemon Alpha Sapphire",
+   "revision": "v1.4",
+   "platform": "3ds",
+   "generation": 6,
+   "clean_sha1": "d339151d46ce0d16b66a135329f6167553364e41",
+   "title_id": "000400000011C500",
+   "base_build_sha1": "9facd32aa9531eb9add77a3829c8559a1e86af30",
+   "entries": [
+    "Pokemon Alpha Sapphire post-game v1.4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-alpha-sapphire-v1.4.json",
+    "size": 19295,
+    "sha256": "80f03772b784fa6c6d3aeace5bc15cb5e1d8649f673d55e34584111c30c3caed"
+   }
+  },
+  {
+   "key": "pokemon-omega-ruby-hack-risingruby",
+   "game": "Pokemon Omega Ruby",
+   "revision": "hack-RisingRuby",
+   "platform": "3ds",
+   "generation": 6,
+   "clean_sha1": null,
+   "title_id": "000400000011C400",
+   "base_build_sha1": "8a279a5fa063d45606d1e3fed8eb57876854a9ec",
+   "entries": [],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-omega-ruby-hack-risingruby.json",
+    "size": 20702,
+    "sha256": "b4777892ce67bfe79469886a9fb9489572657c4fcb44ff6b3691991174da6944"
+   }
+  },
+  {
+   "key": "pokemon-omega-ruby-hack-rutileruby",
+   "game": "Pokemon Omega Ruby",
+   "revision": "hack-RutileRuby",
+   "platform": "3ds",
+   "generation": 6,
+   "clean_sha1": null,
+   "title_id": "000400000011C400",
+   "base_build_sha1": "8a279a5fa063d45606d1e3fed8eb57876854a9ec",
+   "entries": [],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-omega-ruby-hack-rutileruby.json",
+    "size": 20696,
+    "sha256": "956fb1cca64eea9b1c57e34a30592e74005283a18cb66d227f4a516bac83aa5f"
+   }
+  },
+  {
+   "key": "pokemon-omega-ruby-v1.0",
+   "game": "Pokemon Omega Ruby",
+   "revision": "v1.0",
+   "platform": "3ds",
+   "generation": 6,
+   "clean_sha1": "f0a007360be0e6ea096bb0518cef52c93cf4e165",
+   "title_id": "000400000011C400",
+   "base_build_sha1": "57f7c49ed19ce12f89ad8924000d810766d2286a",
+   "entries": [
+    "Pokemon Omega Ruby post-game v1.0 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-omega-ruby-v1.0.json",
+    "size": 19007,
+    "sha256": "84697c430d34b9b11fd19692ddce00c73e6416af5128157f7775d23f10ca6db9"
+   }
+  },
+  {
+   "key": "pokemon-omega-ruby-v1.4",
+   "game": "Pokemon Omega Ruby",
+   "revision": "v1.4",
+   "platform": "3ds",
+   "generation": 6,
+   "clean_sha1": "a3772033a12353b7a598bdabd02d0632301e3c20",
+   "title_id": "000400000011C400",
+   "base_build_sha1": "14d1a0c7698f1541480d963a5335b539b6406c94",
+   "entries": [
+    "Pokemon Omega Ruby post-game v1.4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-omega-ruby-v1.4.json",
+    "size": 19007,
+    "sha256": "e917c87a546e5f692ec451150b959b3b670161eeaeb7b0dce68865d7e8f52cdb"
+   }
+  },
+  {
+   "key": "pokemon-x-hack-xtremeyangx",
+   "game": "Pokemon X",
+   "revision": "hack-XtremeYangX",
+   "platform": "3ds",
+   "generation": 6,
+   "clean_sha1": null,
+   "title_id": "0004000000055D00",
+   "base_build_sha1": "ef8658093964a16d475cc469b4e909968d9d8df9",
+   "entries": [],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-x-hack-xtremeyangx.json",
+    "size": 20203,
+    "sha256": "df34e4d0e6725e02b704531abeef9bddc1b36ecce47d0453c73acecc051489d2"
+   }
+  },
+  {
+   "key": "pokemon-x-v1.0",
+   "game": "Pokemon X",
+   "revision": "v1.0",
+   "platform": "3ds",
+   "generation": 6,
+   "clean_sha1": "cee48dc75e0711de439954f34158fa42281234e2",
+   "title_id": "0004000000055D00",
+   "base_build_sha1": "a5e6fd6f9e03ac10385f699190d6d6e5f7592375",
+   "entries": [
+    "Pokemon X post-game v1.0 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-x-v1.0.json",
+    "size": 18359,
+    "sha256": "b3305d4cd6a89562339a96d99ff2e49d9244f19ae176e170e0173d10589c0eb3"
+   }
+  },
+  {
+   "key": "pokemon-x-v1.5",
+   "game": "Pokemon X",
+   "revision": "v1.5",
+   "platform": "3ds",
+   "generation": 6,
+   "clean_sha1": "e0343026b064bb30f43e6c401c308d56d5b9cf31",
+   "title_id": "0004000000055D00",
+   "base_build_sha1": "7a7549638e4b96b4bf3a25750865e00917e6aa29",
+   "entries": [
+    "Pokemon X post-game v1.5 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-x-v1.5.json",
+    "size": 18359,
+    "sha256": "2a09fc1a275b7160c59f38be2bf7401b67fa1b9c22994b6b87ce8d832f450645"
+   }
+  },
+  {
+   "key": "pokemon-y-hack-ravyiny",
+   "game": "Pokemon Y",
+   "revision": "hack-RavYinY",
+   "platform": "3ds",
+   "generation": 6,
+   "clean_sha1": null,
+   "title_id": "0004000000055E00",
+   "base_build_sha1": "ef8658093964a16d475cc469b4e909968d9d8df9",
+   "entries": [],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-y-hack-ravyiny.json",
+    "size": 19663,
+    "sha256": "cebd640bfc782790149024ba6dc08523fc2a3937d773efe7b61a629afdb7176b"
+   }
+  },
+  {
+   "key": "pokemon-y-v1.0",
+   "game": "Pokemon Y",
+   "revision": "v1.0",
+   "platform": "3ds",
+   "generation": 6,
+   "clean_sha1": "4a0c0b79fdfa68d383cf55eca1969b6a7e0316bf",
+   "title_id": "0004000000055E00",
+   "base_build_sha1": "107da68f2939aff18713668c1c977352e2e33784",
+   "entries": [
+    "Pokemon Y post-game v1.0 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-y-v1.0.json",
+    "size": 18359,
+    "sha256": "6ef20d6c5bda60425f3b28be35e877610656e4812aebed5db6cd47a51e1cee04"
+   }
+  },
+  {
+   "key": "pokemon-y-v1.5",
+   "game": "Pokemon Y",
+   "revision": "v1.5",
+   "platform": "3ds",
+   "generation": 6,
+   "clean_sha1": "df2fa3527a73cd0b5d61816385c4c3fb6fa52e39",
+   "title_id": "0004000000055E00",
+   "base_build_sha1": "2cea69111f89b7b39343c754e74dfdc5bec17322",
+   "entries": [
+    "Pokemon Y post-game v1.5 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-y-v1.5.json",
+    "size": 18359,
+    "sha256": "4efe8cbd65712066703925d1c47df7b716a521a54c07d29707c0ccc3491b9c33"
+   }
+  },
+  {
+   "key": "pokemon-moon-hack-umbramoon",
+   "game": "Pokemon Moon",
+   "revision": "hack-UmbraMoon",
+   "platform": "3ds",
+   "generation": 7,
+   "clean_sha1": null,
+   "title_id": "0004000000175E00",
+   "base_build_sha1": "1a49057eb66a61e7aa0edcda578d26ade272b66b",
+   "entries": [],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-moon-hack-umbramoon.json",
+    "size": 22881,
+    "sha256": "231704933a609fe951a596e72f3109e20c0de12d17daa752bc822060d7e819be"
+   }
+  },
+  {
+   "key": "pokemon-moon-v1.0",
+   "game": "Pokemon Moon",
+   "revision": "v1.0",
+   "platform": "3ds",
+   "generation": 7,
+   "clean_sha1": "90b2a20adcf67a0508f7380381e4f32b2d9255d3",
+   "title_id": "0004000000175E00",
+   "base_build_sha1": "54b6c4253a5674b6d0512b3da0d872f3d4a823ea",
+   "entries": [
+    "Pokemon Moon post-game v1.0 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-moon-v1.0.json",
+    "size": 21115,
+    "sha256": "4574d177b24fe491dbdddaf46a3999a247772bce01d90fa3f4f580805477c466"
+   }
+  },
+  {
+   "key": "pokemon-moon-v1.2",
+   "game": "Pokemon Moon",
+   "revision": "v1.2",
+   "platform": "3ds",
+   "generation": 7,
+   "clean_sha1": "ff3a56730c2b5e389ae11849a48ee7691d77e8a5",
+   "title_id": "0004000000175E00",
+   "base_build_sha1": "925a47c76558bc0d9994180ba06eb4eeffe61e0b",
+   "entries": [
+    "Pokemon Moon post-game v1.2 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-moon-v1.2.json",
+    "size": 21115,
+    "sha256": "543eb507253b93cb123e18bc7c753f9245d5a0b3c3468c50450c851262a8d8df"
+   }
+  },
+  {
+   "key": "pokemon-sun-hack-novasun",
+   "game": "Pokemon Sun",
+   "revision": "hack-NovaSun",
+   "platform": "3ds",
+   "generation": 7,
+   "clean_sha1": null,
+   "title_id": "0004000000164800",
+   "base_build_sha1": "1a49057eb66a61e7aa0edcda578d26ade272b66b",
+   "entries": [],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-sun-hack-novasun.json",
+    "size": 22463,
+    "sha256": "f68081894e248fdd0fb43f5f20c2ef2d5f187fc7c858f538a99afe56f7dfea78"
+   }
+  },
+  {
+   "key": "pokemon-sun-v1.0",
+   "game": "Pokemon Sun",
+   "revision": "v1.0",
+   "platform": "3ds",
+   "generation": 7,
+   "clean_sha1": "271b0c77432c339fdd6086475646a9a00586214e",
+   "title_id": "0004000000164800",
+   "base_build_sha1": "b16cb9c153b6697f4b8d3ca8b74a9ed10c49801d",
+   "entries": [
+    "Pokemon Sun post-game v1.0 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-sun-v1.0.json",
+    "size": 21031,
+    "sha256": "92b206fe5a9afe17a6149361d14a35249097bde3e1c902d424dbd7472486f4ca"
+   }
+  },
+  {
+   "key": "pokemon-sun-v1.2",
+   "game": "Pokemon Sun",
+   "revision": "v1.2",
+   "platform": "3ds",
+   "generation": 7,
+   "clean_sha1": "b53cddb1ef1c87513d70652c7488e254a21d2a30",
+   "title_id": "0004000000164800",
+   "base_build_sha1": "1ef0794c445eb281080c38a8cff891bdd9ed4fb8",
+   "entries": [
+    "Pokemon Sun post-game v1.2 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-sun-v1.2.json",
+    "size": 21031,
+    "sha256": "02bc4158f17b88a21343f37114378eb11914edc6b323f65e44dfacf42f4747b7"
+   }
+  },
+  {
+   "key": "pokemon-ultra-moon-hack-penumbramoon",
+   "game": "Pokemon Ultra Moon",
+   "revision": "hack-PenumbraMoon",
+   "platform": "3ds",
+   "generation": 7,
+   "clean_sha1": null,
+   "title_id": "00040000001B5100",
+   "base_build_sha1": "b5bf18334e7b0a038d043dc24b628cb05811702c",
+   "entries": [],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-ultra-moon-hack-penumbramoon.json",
+    "size": 23982,
+    "sha256": "10f10b8a889b4c7194869b9011cbc8495c72b0853014dc4c013c281a6a18418e"
+   }
+  },
+  {
+   "key": "pokemon-ultra-moon-v1.0",
+   "game": "Pokemon Ultra Moon",
+   "revision": "v1.0",
+   "platform": "3ds",
+   "generation": 7,
+   "clean_sha1": "46be5f8a8502a8b2e494f8be394ef275c0fc406c",
+   "title_id": "00040000001B5100",
+   "base_build_sha1": "b3be701894a4cc90e1a8986d78d086bce6579bc2",
+   "entries": [
+    "Pokemon Ultra Moon post-game v1.0 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-ultra-moon-v1.0.json",
+    "size": 21609,
+    "sha256": "bbd4159c22e5c8cb1104964522092481574ac9ff8603b0ae73695f8178f4489d"
+   }
+  },
+  {
+   "key": "pokemon-ultra-moon-v1.2",
+   "game": "Pokemon Ultra Moon",
+   "revision": "v1.2",
+   "platform": "3ds",
+   "generation": 7,
+   "clean_sha1": "d2f0a2f9b52b30fad092a63dc2b240dfd35506e9",
+   "title_id": "00040000001B5100",
+   "base_build_sha1": "bbc331a679e8cc347fa6b915d3a14cf0cd96bb1c",
+   "entries": [
+    "Pokemon Ultra Moon post-game v1.2 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-ultra-moon-v1.2.json",
+    "size": 21607,
+    "sha256": "709350658d432e6e93669153957d3555f6dc9fc9041444be5a08d27f049902ae"
+   }
+  },
+  {
+   "key": "pokemon-ultra-sun-hack-supernovasun",
+   "game": "Pokemon Ultra Sun",
+   "revision": "hack-SupernovaSun",
+   "platform": "3ds",
+   "generation": 7,
+   "clean_sha1": null,
+   "title_id": "00040000001B5000",
+   "base_build_sha1": "67f07791faf22158e71b9f2305b20ea32d6fe21d",
+   "entries": [],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-ultra-sun-hack-supernovasun.json",
+    "size": 23898,
+    "sha256": "08b822565d2444dd6e3f9de20115962c6e53c0187764f4a0323620ffef25903c"
+   }
+  },
+  {
+   "key": "pokemon-ultra-sun-v1.0",
+   "game": "Pokemon Ultra Sun",
+   "revision": "v1.0",
+   "platform": "3ds",
+   "generation": 7,
+   "clean_sha1": "d05602171c1854f4c6d33c28589689f52f56c4cd",
+   "title_id": "00040000001B5000",
+   "base_build_sha1": "2105b2398b0593c2d27ba28cd1b5d4c6101577b9",
+   "entries": [
+    "Pokemon Ultra Sun post-game v1.0 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-ultra-sun-v1.0.json",
+    "size": 21525,
+    "sha256": "3932721c84f6fee0d47deae64af3ac28bbd68f4133a9f0fa2a15cc803852fbcf"
+   }
+  },
+  {
+   "key": "pokemon-ultra-sun-v1.2",
+   "game": "Pokemon Ultra Sun",
+   "revision": "v1.2",
+   "platform": "3ds",
+   "generation": 7,
+   "clean_sha1": "c1d248c147bf0990bbcd2f6f3fba77a8c2ac95d4",
+   "title_id": "00040000001B5000",
+   "base_build_sha1": "33ee2bd92b4a8ef75f8379f575d5fb5719ca2e8c",
+   "entries": [
+    "Pokemon Ultra Sun post-game v1.2 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-ultra-sun-v1.2.json",
+    "size": 21523,
+    "sha256": "cb6ea0d92466b2c17b8d2919093d0ac0e22d079f027354b8b8be061cd2c8f058"
+   }
+  },
+  {
+   "key": "pocket-monsters-aka-english-translation-pocketrgb-en-v1-0-1-pocketrgb-en-5ca72647-5c88b7ca",
+   "game": "Pocket Monsters Aka, English translation pocketrgb-en v1.0.1",
+   "revision": "pocketrgb-en 5ca72647",
+   "platform": "gb",
+   "generation": 1,
+   "clean_sha1": "782b586fc05efd6554c57d16b78e8cd84b4eba4e",
+   "title_id": null,
+   "base_build_sha1": "5c88b7cae150c751c95bb20d73235013bac8d134",
+   "entries": [
+    "Pocket Monsters Red pocketrgb-en translation post-game build 13 (untested)",
+    "Pocket Monsters Red pocketrgb-en translation post-game build 13 (untested)",
+    "Pokemon Red to Pocket Monsters Red English post-game build 13 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pocket-monsters-aka-english-translation-pocketrgb-en-v1-0-1-pocketrgb-en-5ca72647-5c88b7ca.json",
+    "size": 2195,
+    "sha256": "acdda5eb3495f505b962d79b8e2be4e264efe602e3b677423150a26d11242992"
+   }
+  },
+  {
+   "key": "pocket-monsters-aka-japan-japanese-text-1-0-ace7eb85",
+   "game": "Pocket Monsters Aka (Japan), Japanese text",
+   "revision": "1.0",
+   "platform": "gb",
+   "generation": 1,
+   "clean_sha1": "0623ad12f48c259447980d68bd85ddbf8204b2cd",
+   "title_id": null,
+   "base_build_sha1": "ace7eb85129f63b1ca3657897c921e184cd97a9a",
+   "entries": [
+    "Pocket Monsters Aka (Japan) Un-Nerf, Japanese text (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pocket-monsters-aka-japan-japanese-text-1-0-ace7eb85.json",
+    "size": 2028,
+    "sha256": "3a67b6f006081ebf8818465d981c28c7b0cb31c8423db9b67c8fbd77e33bc482"
+   }
+  },
+  {
+   "key": "pocket-monsters-ao-english-translation-pocketrgb-en-v1-0-1-pocketrgb-en-5ca72647-752c5aa3",
+   "game": "Pocket Monsters Ao, English translation pocketrgb-en v1.0.1",
+   "revision": "pocketrgb-en 5ca72647",
+   "platform": "gb",
+   "generation": 1,
+   "clean_sha1": "0da501e3e5c51ab8fef55b092dcdd7e6b050e424",
+   "title_id": null,
+   "base_build_sha1": "752c5aa3e7e72166693abc8593718ca55bd2f890",
+   "entries": [
+    "Pocket Monsters Ao (Japan) post-game build 13 (untested)",
+    "Pocket Monsters Blue pocketrgb-en translation post-game build 13 (untested)",
+    "Pocket Monsters Blue pocketrgb-en translation post-game build 13 (untested)",
+    "Pokemon Blue to Pocket Monsters Green or Blue English post-game build 13 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pocket-monsters-ao-english-translation-pocketrgb-en-v1-0-1-pocketrgb-en-5ca72647-752c5aa3.json",
+    "size": 2188,
+    "sha256": "e266f3e5fb8d25e6f750e71b70cc389611f288c03f7c16bab7e79fb74d002da2"
+   }
+  },
+  {
+   "key": "pocket-monsters-ao-japan-ao-english-unnerf-level255",
+   "game": "Pocket Monsters Ao (Japan)",
+   "revision": "Ao_English_UnNerf_Level255",
+   "platform": "gb",
+   "generation": 1,
+   "clean_sha1": "0da501e3e5c51ab8fef55b092dcdd7e6b050e424",
+   "title_id": null,
+   "base_build_sha1": null,
+   "entries": [
+    "Pocket Monsters Ao (Japan) level 255 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH"
+   ],
+   "built": [],
+   "detail": {
+    "path": "is2l/addons/pocket-monsters-ao-japan-ao-english-unnerf-level255.json",
+    "size": 690,
+    "sha256": "3bc8a7e3e89d6c225b53d97bfa3a1897fd8872259b1e9776ed85c124f488c4aa"
+   }
+  },
+  {
+   "key": "pocket-monsters-ao-japan-ao-unnerf-level255",
+   "game": "Pocket Monsters Ao (Japan)",
+   "revision": "Ao_UnNerf_Level255",
+   "platform": "gb",
+   "generation": 1,
+   "clean_sha1": "0da501e3e5c51ab8fef55b092dcdd7e6b050e424",
+   "title_id": null,
+   "base_build_sha1": null,
+   "entries": [
+    "Pocket Monsters Ao (Japan) level 255 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH"
+   ],
+   "built": [],
+   "detail": {
+    "path": "is2l/addons/pocket-monsters-ao-japan-ao-unnerf-level255.json",
+    "size": 672,
+    "sha256": "2c9475daaff7e1d79050dbf8964e74323f26ba8ed6c7fa8cdfadb6292859c3dd"
+   }
+  },
+  {
+   "key": "pocket-monsters-ao-japan-japanese-text-1-0-a472310f",
+   "game": "Pocket Monsters Ao (Japan), Japanese text",
+   "revision": "1.0",
+   "platform": "gb",
+   "generation": 1,
+   "clean_sha1": "0da501e3e5c51ab8fef55b092dcdd7e6b050e424",
+   "title_id": null,
+   "base_build_sha1": "a472310f8154cb70aa859253e94e9fd11db239d0",
+   "entries": [
+    "Pocket Monsters Ao (Japan) post-game build 13 (untested)",
+    "Pocket Monsters Ao (Japan) post-game build 13 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pocket-monsters-ao-japan-japanese-text-1-0-a472310f.json",
+    "size": 2021,
+    "sha256": "2faf848585d1515cc92ebbaac9f5a64377878ba52a7d01cfaecdc167a1979a43"
+   }
+  },
+  {
+   "key": "pocket-monsters-blue-pocketrgb-en-translation-ao-english-from-translation-unnerf-level255",
+   "game": "Pocket Monsters Blue pocketrgb-en translation",
+   "revision": "Ao_English_from_translation_UnNerf_Level255",
+   "platform": "gb",
+   "generation": 1,
+   "clean_sha1": "1552d5038d850b83b7643030f1920eeb21d5deeb",
+   "title_id": null,
+   "base_build_sha1": null,
+   "entries": [
+    "Pocket Monsters Blue pocketrgb-en translation level 255 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH"
+   ],
+   "built": [],
+   "detail": {
+    "path": "is2l/addons/pocket-monsters-blue-pocketrgb-en-translation-ao-english-from-translation-unnerf-level255.json",
+    "size": 744,
+    "sha256": "feeb1bc9b7004a9b1cf0b033b3f86e8851727beda82ab52a40677ce454ce31d2"
+   }
+  },
+  {
+   "key": "pocket-monsters-green-pocketrgb-en-translation-midori-english-from-translation-unnerf-level255",
+   "game": "Pocket Monsters Green pocketrgb-en translation",
+   "revision": "Midori_English_from_translation_UnNerf_Level255",
+   "platform": "gb",
+   "generation": 1,
+   "clean_sha1": "3fb21280ae49d2be2dbf5db2cc246158e3742c20",
+   "title_id": null,
+   "base_build_sha1": null,
+   "entries": [
+    "Pocket Monsters Green pocketrgb-en translation level 255 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH"
+   ],
+   "built": [],
+   "detail": {
+    "path": "is2l/addons/pocket-monsters-green-pocketrgb-en-translation-midori-english-from-translation-unnerf-level255.json",
+    "size": 753,
+    "sha256": "c1194214975fd940b331edfa7776fa3dc5484a78d40953fadddca11d0651b005"
+   }
+  },
+  {
+   "key": "pocket-monsters-midori-english-translation-pocketrgb-en-v1-0-1-pocketrgb-en-5ca72647-84fa7c3e",
+   "game": "Pocket Monsters Midori, English translation pocketrgb-en v1.0.1",
+   "revision": "pocketrgb-en 5ca72647",
+   "platform": "gb",
+   "generation": 1,
+   "clean_sha1": "82c0eef40a5e2423699d9fd8ba15dfaa8b51d196",
+   "title_id": null,
+   "base_build_sha1": "84fa7c3e8cfa42fdd609c778800c5e0bdec5434a",
+   "entries": [
+    "Pocket Monsters Midori (Japan) post-game build 13 (untested)",
+    "Pocket Monsters Green pocketrgb-en translation post-game build 13 (untested)",
+    "Pocket Monsters Green pocketrgb-en translation post-game build 13 (untested)",
+    "Pokemon Blue to Pocket Monsters Green or Blue English post-game build 13 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pocket-monsters-midori-english-translation-pocketrgb-en-v1-0-1-pocketrgb-en-5ca72647-84fa7c3e.json",
+    "size": 2216,
+    "sha256": "933ffdff6ddb2b1a70b0a7de153fa3fda14bb604552c0e536c0969c3a287a573"
+   }
+  },
+  {
+   "key": "pocket-monsters-midori-japan-japanese-text-1-0-3d9aaaea",
+   "game": "Pocket Monsters Midori (Japan), Japanese text",
+   "revision": "1.0",
+   "platform": "gb",
+   "generation": 1,
+   "clean_sha1": "82c0eef40a5e2423699d9fd8ba15dfaa8b51d196",
+   "title_id": null,
+   "base_build_sha1": "3d9aaaea52d70fbfb06afbe15c583f7ad3ec4efa",
+   "entries": [
+    "Pocket Monsters Midori (Japan) post-game build 13 (untested)",
+    "Pocket Monsters Midori (Japan) post-game build 13 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pocket-monsters-midori-japan-japanese-text-1-0-3d9aaaea.json",
+    "size": 2049,
+    "sha256": "6ac1e2f18a7cf615fb783c7cb15181dba0d9a2e2e46e617d54ffe8c08725df82"
+   }
+  },
+  {
+   "key": "pocket-monsters-midori-japan-midori-english-unnerf-level255",
+   "game": "Pocket Monsters Midori (Japan)",
+   "revision": "Midori_English_UnNerf_Level255",
+   "platform": "gb",
+   "generation": 1,
+   "clean_sha1": "82c0eef40a5e2423699d9fd8ba15dfaa8b51d196",
+   "title_id": null,
+   "base_build_sha1": null,
+   "entries": [
+    "Pocket Monsters Midori (Japan) level 255 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH"
+   ],
+   "built": [],
+   "detail": {
+    "path": "is2l/addons/pocket-monsters-midori-japan-midori-english-unnerf-level255.json",
+    "size": 702,
+    "sha256": "8c0d914c8b7af03797da1343ed8d04ea0d1d5efd936eda3d92df0abd89b42dc0"
+   }
+  },
+  {
+   "key": "pocket-monsters-midori-japan-midori-unnerf-level255",
+   "game": "Pocket Monsters Midori (Japan)",
+   "revision": "Midori_UnNerf_Level255",
+   "platform": "gb",
+   "generation": 1,
+   "clean_sha1": "82c0eef40a5e2423699d9fd8ba15dfaa8b51d196",
+   "title_id": null,
+   "base_build_sha1": null,
+   "entries": [
+    "Pocket Monsters Midori (Japan) level 255 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH"
+   ],
+   "built": [],
+   "detail": {
+    "path": "is2l/addons/pocket-monsters-midori-japan-midori-unnerf-level255.json",
+    "size": 684,
+    "sha256": "0f486d1221f9c72270b215eed5cbac0486aa92fafb2dedb43cba3e5a2e21c027"
+   }
+  },
+  {
+   "key": "pocket-monsters-pikachu-japan-1-0-3ad3e7d7",
+   "game": "Pocket Monsters Pikachu (Japan)",
+   "revision": "1.0",
+   "platform": "gb",
+   "generation": 1,
+   "clean_sha1": "1fb6c264e950d97ce3fd99b347e485b2150df4ff",
+   "title_id": null,
+   "base_build_sha1": "3ad3e7d7894815f7c22a88f6b198628118110bc6",
+   "entries": [
+    "Pocket Monsters Pikachu revision 0 post-game build 13 (untested)",
+    "Pocket Monsters Pikachu revision 0 post-game build 13 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pocket-monsters-pikachu-japan-1-0-3ad3e7d7.json",
+    "size": 2009,
+    "sha256": "dc8f05013f3e0fd7a7aee3d99a778d162f5f236cb18129fe35177e20b2226296"
+   }
+  },
+  {
+   "key": "pocket-monsters-pikachu-japan-1-1-9df9802f",
+   "game": "Pocket Monsters Pikachu (Japan)",
+   "revision": "1.1",
+   "platform": "gb",
+   "generation": 1,
+   "clean_sha1": "28e4b8531ea4ea1de5a396fccb0cfba51b06b149",
+   "title_id": null,
+   "base_build_sha1": "9df9802f939ad8c5436a31f2a91c1970426798cd",
+   "entries": [
+    "Pocket Monsters Pikachu revision 1 post-game build 13 (untested)",
+    "Pocket Monsters Pikachu revision 1 post-game build 13 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pocket-monsters-pikachu-japan-1-1-9df9802f.json",
+    "size": 2009,
+    "sha256": "ce24573d3cda4241bf86e813d45ca1bab39685e84b80da012b76bbc84824c199"
+   }
+  },
+  {
+   "key": "pocket-monsters-pikachu-japan-1-2-1b4fa152",
+   "game": "Pocket Monsters Pikachu (Japan)",
+   "revision": "1.2",
+   "platform": "gb",
+   "generation": 1,
+   "clean_sha1": "91864ecdf26d1c593bde4d9ed615520eb57d5e41",
+   "title_id": null,
+   "base_build_sha1": "1b4fa1524d703c78795cfd1f794acab433c78752",
+   "entries": [
+    "Pocket Monsters Pikachu revision 2 post-game build 13 (untested)",
+    "Pocket Monsters Pikachu revision 2 post-game build 13 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pocket-monsters-pikachu-japan-1-2-1b4fa152.json",
+    "size": 2009,
+    "sha256": "c3f5911337b185a695ec743892fb81525dd00082b5e6de9681f11874107c4420"
+   }
+  },
+  {
+   "key": "pocket-monsters-pikachu-japan-1-3-51fe9f56",
+   "game": "Pocket Monsters Pikachu (Japan)",
+   "revision": "1.3",
+   "platform": "gb",
+   "generation": 1,
+   "clean_sha1": "a40298a8123613ee60cd7aab204d788b8425976e",
+   "title_id": null,
+   "base_build_sha1": "51fe9f5625bbc9508635a487327d808b2f44e196",
+   "entries": [
+    "Pocket Monsters Pikachu revision 3 post-game build 13 (untested)",
+    "Pocket Monsters Pikachu revision 3 post-game build 13 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pocket-monsters-pikachu-japan-1-3-51fe9f56.json",
+    "size": 2009,
+    "sha256": "2020cfe920e5d696c6b1e7f827bb1167e22955e9822e96ba38fcab4b02deb5e6"
+   }
+  },
+  {
+   "key": "pocket-monsters-pikachu-revision-0-pikachu-unnerf-level255",
+   "game": "Pocket Monsters Pikachu revision 0",
+   "revision": "Pikachu_UnNerf_Level255",
+   "platform": "gb",
+   "generation": 1,
+   "clean_sha1": "1fb6c264e950d97ce3fd99b347e485b2150df4ff",
+   "title_id": null,
+   "base_build_sha1": null,
+   "entries": [
+    "Pocket Monsters Pikachu revision 0 level 255 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH"
+   ],
+   "built": [],
+   "detail": {
+    "path": "is2l/addons/pocket-monsters-pikachu-revision-0-pikachu-unnerf-level255.json",
+    "size": 695,
+    "sha256": "cf101cb38ae3b0f3650c8a5fe13e8598040ed6081cc932ff2e29969027698ad5"
+   }
+  },
+  {
+   "key": "pocket-monsters-pikachu-revision-1-pikachu11-unnerf-level255",
+   "game": "Pocket Monsters Pikachu revision 1",
+   "revision": "Pikachu11_UnNerf_Level255",
+   "platform": "gb",
+   "generation": 1,
+   "clean_sha1": "28e4b8531ea4ea1de5a396fccb0cfba51b06b149",
+   "title_id": null,
+   "base_build_sha1": null,
+   "entries": [
+    "Pocket Monsters Pikachu revision 1 level 255 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH"
+   ],
+   "built": [],
+   "detail": {
+    "path": "is2l/addons/pocket-monsters-pikachu-revision-1-pikachu11-unnerf-level255.json",
+    "size": 699,
+    "sha256": "730b20e0b6134da2f91c0dadd846454cb6d8ddbdfcafb8e81790f151af2dd91d"
+   }
+  },
+  {
+   "key": "pocket-monsters-pikachu-revision-2-pikachu12-unnerf-level255",
+   "game": "Pocket Monsters Pikachu revision 2",
+   "revision": "Pikachu12_UnNerf_Level255",
+   "platform": "gb",
+   "generation": 1,
+   "clean_sha1": "91864ecdf26d1c593bde4d9ed615520eb57d5e41",
+   "title_id": null,
+   "base_build_sha1": null,
+   "entries": [
+    "Pocket Monsters Pikachu revision 2 level 255 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH"
+   ],
+   "built": [],
+   "detail": {
+    "path": "is2l/addons/pocket-monsters-pikachu-revision-2-pikachu12-unnerf-level255.json",
+    "size": 699,
+    "sha256": "09a21892f1149c2a6ca059dcb212d99018a5337ba84be3293ac04953a2a0c8e4"
+   }
+  },
+  {
+   "key": "pocket-monsters-pikachu-revision-3-pikachu13-unnerf-level255",
+   "game": "Pocket Monsters Pikachu revision 3",
+   "revision": "Pikachu13_UnNerf_Level255",
+   "platform": "gb",
+   "generation": 1,
+   "clean_sha1": "a40298a8123613ee60cd7aab204d788b8425976e",
+   "title_id": null,
+   "base_build_sha1": null,
+   "entries": [
+    "Pocket Monsters Pikachu revision 3 level 255 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH"
+   ],
+   "built": [],
+   "detail": {
+    "path": "is2l/addons/pocket-monsters-pikachu-revision-3-pikachu13-unnerf-level255.json",
+    "size": 699,
+    "sha256": "e1b7bcaa051cb135bafca0d471474d0b371702935337370e100a4c9af1e08a4c"
+   }
+  },
+  {
+   "key": "pocket-monsters-red-pocketrgb-en-translation-aka-english-from-translation-unnerf-level255",
+   "game": "Pocket Monsters Red pocketrgb-en translation",
+   "revision": "Aka_English_from_translation_UnNerf_Level255",
+   "platform": "gb",
+   "generation": 1,
+   "clean_sha1": "782b586fc05efd6554c57d16b78e8cd84b4eba4e",
+   "title_id": null,
+   "base_build_sha1": null,
+   "entries": [
+    "Pocket Monsters Red pocketrgb-en translation level 255 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH"
+   ],
+   "built": [],
+   "detail": {
+    "path": "is2l/addons/pocket-monsters-red-pocketrgb-en-translation-aka-english-from-translation-unnerf-level255.json",
+    "size": 745,
+    "sha256": "489ef25c0343f8ca8ba593b5302d4f5e599d3171f889799b686867eb40325916"
+   }
+  },
+  {
+   "key": "pokemon-blue-blue-unnerf-level255",
+   "game": "Pokemon Blue",
+   "revision": "Blue_UnNerf_Level255",
+   "platform": "gb",
+   "generation": 1,
+   "clean_sha1": "d7037c83e1ae5b39bde3c30787637ba1d4c48ce2",
+   "title_id": null,
+   "base_build_sha1": null,
+   "entries": [
+    "Pokemon Blue level 255 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH"
+   ],
+   "built": [],
+   "detail": {
+    "path": "is2l/addons/pokemon-blue-blue-unnerf-level255.json",
+    "size": 661,
+    "sha256": "c0bcfbc55808933d74c8b7250d48fc636998254dbeaf139f30fb4ad412dddd5b"
+   }
+  },
+  {
+   "key": "pokemon-blue-to-pocket-monsters-green-or-blue-english-ao-english-from-usa-blue-unnerf-level255",
+   "game": "Pokemon Blue to Pocket Monsters Green or Blue English",
+   "revision": "Ao_English_from_USA_Blue_UnNerf_Level255",
+   "platform": "gb",
+   "generation": 1,
+   "clean_sha1": "d7037c83e1ae5b39bde3c30787637ba1d4c48ce2",
+   "title_id": null,
+   "base_build_sha1": null,
+   "entries": [
+    "Pokemon Blue to Pocket Monsters Green or Blue English level 255 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH"
+   ],
+   "built": [],
+   "detail": {
+    "path": "is2l/addons/pokemon-blue-to-pocket-monsters-green-or-blue-english-ao-english-from-usa-blue-unnerf-level255.json",
+    "size": 747,
+    "sha256": "2d278927f4f1dc22a6dd6ac7f8cf79ef96071fbc4a12583f4129b7cd41bd5af7"
+   }
+  },
+  {
+   "key": "pokemon-blue-to-pocket-monsters-green-or-blue-english-midori-english-from-usa-blue-unnerf-level255",
+   "game": "Pokemon Blue to Pocket Monsters Green or Blue English",
+   "revision": "Midori_English_from_USA_Blue_UnNerf_Level255",
+   "platform": "gb",
+   "generation": 1,
+   "clean_sha1": "d7037c83e1ae5b39bde3c30787637ba1d4c48ce2",
+   "title_id": null,
+   "base_build_sha1": null,
+   "entries": [
+    "Pokemon Blue to Pocket Monsters Green or Blue English level 255 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH"
+   ],
+   "built": [],
+   "detail": {
+    "path": "is2l/addons/pokemon-blue-to-pocket-monsters-green-or-blue-english-midori-english-from-usa-blue-unnerf-level255.json",
+    "size": 755,
+    "sha256": "eb73c763a8a0de75d0e0c9b92e0b45ae1e16f08124b8fecb897c26271ecfe60d"
+   }
+  },
+  {
+   "key": "pokemon-blue-usa-europe-1-0-8cf3b30f",
+   "game": "Pokemon Blue (USA, Europe)",
+   "revision": "1.0",
+   "platform": "gb",
+   "generation": 1,
+   "clean_sha1": "d7037c83e1ae5b39bde3c30787637ba1d4c48ce2",
+   "title_id": null,
+   "base_build_sha1": "8cf3b30f569de47b7364a0916680ed126d566df3",
+   "entries": [
+    "Pokemon Blue post-game build 16 (untested)",
+    "Pokemon Blue post-game build 16 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-blue-usa-europe-1-0-8cf3b30f.json",
+    "size": 1958,
+    "sha256": "df9dfb83f5ff865269f89a45eb77c98b0cda536f6aaacd2ebb5757f08fddb4f3"
+   }
+  },
+  {
+   "key": "pokemon-red-red-unnerf-level255",
+   "game": "Pokemon Red",
+   "revision": "Red_UnNerf_Level255",
+   "platform": "gb",
+   "generation": 1,
+   "clean_sha1": "ea9bcae617fdf159b045185467ae58b2e4a48b9a",
+   "title_id": null,
+   "base_build_sha1": null,
+   "entries": [
+    "Pokemon Red level 255 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH"
+   ],
+   "built": [],
+   "detail": {
+    "path": "is2l/addons/pokemon-red-red-unnerf-level255.json",
+    "size": 658,
+    "sha256": "d553daaaeb2e5412649a7e1f718b07b4574a4d21820b6454b68d88fd4ba76f1c"
+   }
+  },
+  {
+   "key": "pokemon-red-to-pocket-monsters-red-english-aka-english-from-usa-red-unnerf-level255",
+   "game": "Pokemon Red to Pocket Monsters Red English",
+   "revision": "Aka_English_from_USA_Red_UnNerf_Level255",
+   "platform": "gb",
+   "generation": 1,
+   "clean_sha1": "ea9bcae617fdf159b045185467ae58b2e4a48b9a",
+   "title_id": null,
+   "base_build_sha1": null,
+   "entries": [
+    "Pokemon Red to Pocket Monsters Red English level 255 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH"
+   ],
+   "built": [],
+   "detail": {
+    "path": "is2l/addons/pokemon-red-to-pocket-monsters-red-english-aka-english-from-usa-red-unnerf-level255.json",
+    "size": 736,
+    "sha256": "a758b8fde590bc5967b20636887470b04ada9829d66ab81f213177b67f5e6e3c"
+   }
+  },
+  {
+   "key": "pokemon-red-usa-europe-1-0-ffb93427",
+   "game": "Pokemon Red (USA, Europe)",
+   "revision": "1.0",
+   "platform": "gb",
+   "generation": 1,
+   "clean_sha1": "ea9bcae617fdf159b045185467ae58b2e4a48b9a",
+   "title_id": null,
+   "base_build_sha1": "ffb93427ff73c42732b4d1b55c5f43a4e2d87658",
+   "entries": [
+    "Pokemon Red post-game build 16 (untested)",
+    "Pokemon Red post-game build 16 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-red-usa-europe-1-0-ffb93427.json",
+    "size": 1951,
+    "sha256": "50dd937e00c1f28986f898579eee2360db21221687a54ab0f99a158766845bcb"
+   }
+  },
+  {
+   "key": "pokemon-yellow-usa-europe-1-0-bf24678b",
+   "game": "Pokemon Yellow (USA, Europe)",
+   "revision": "1.0",
+   "platform": "gb",
+   "generation": 1,
+   "clean_sha1": "cc7d03262ebfaf2f06772c1a480c7d9d5f4a38e1",
+   "title_id": null,
+   "base_build_sha1": "bf24678b7198b9141d67be4252d05c74b52a80b0",
+   "entries": [
+    "Pokemon Yellow post-game build 16 (untested)",
+    "Pokemon Yellow post-game build 16 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-yellow-usa-europe-1-0-bf24678b.json",
+    "size": 1972,
+    "sha256": "a26e8eb278f0b28e36e2ea9caf0bfe43814b26dbb641d5f250c2fd42f2f14594"
+   }
+  },
+  {
+   "key": "pokemon-yellow-yellow-unnerf-level255",
+   "game": "Pokemon Yellow",
+   "revision": "Yellow_UnNerf_Level255",
+   "platform": "gb",
+   "generation": 1,
+   "clean_sha1": "cc7d03262ebfaf2f06772c1a480c7d9d5f4a38e1",
+   "title_id": null,
+   "base_build_sha1": null,
+   "entries": [
+    "Pokemon Yellow level 255 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH"
+   ],
+   "built": [],
+   "detail": {
+    "path": "is2l/addons/pokemon-yellow-yellow-unnerf-level255.json",
+    "size": 670,
+    "sha256": "6de45b9bff9425bc34d58ecba235af0272bb1cf4e788b9b26e1679f53e7be21a"
+   }
+  },
+  {
+   "key": "pokemon-crystal-1-1-un-nerf-all-starters-q4-crystal11-unnerf-level255",
+   "game": "Pokemon Crystal 1.1 Un-Nerf all starters q4",
+   "revision": "Crystal11_UnNerf_Level255",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "f2f52230b536214ef7c9924f483392993e226cfb",
+   "title_id": null,
+   "base_build_sha1": null,
+   "entries": [
+    "Pokemon Crystal 1.1 Un-Nerf all starters q4 level 255 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "REMATCH"
+   ],
+   "built": [],
+   "detail": {
+    "path": "is2l/addons/pokemon-crystal-1-1-un-nerf-all-starters-q4-crystal11-unnerf-level255.json",
+    "size": 995,
+    "sha256": "9217aff79a5a2675e4afa07bbdd93b99caf5f8bab723f841d6de2332c96af047"
+   }
+  },
+  {
+   "key": "pokemon-crystal-un-nerf-all-starters-q4-crystal-unnerf-level255",
+   "game": "Pokemon Crystal Un-Nerf all starters q4",
+   "revision": "Crystal_UnNerf_Level255",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "f4cd194bdee0d04ca4eac29e09b8e4e9d818c133",
+   "title_id": null,
+   "base_build_sha1": null,
+   "entries": [
+    "Pokemon Crystal Un-Nerf all starters q4 level 255 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "REMATCH"
+   ],
+   "built": [],
+   "detail": {
+    "path": "is2l/addons/pokemon-crystal-un-nerf-all-starters-q4-crystal-unnerf-level255.json",
+    "size": 987,
+    "sha256": "bff2841bbef85c97abde48489499207a81e80b4e46b579a37e9b202358120636"
+   }
+  },
+  {
+   "key": "pokemon-crystal-usa-europe-1-0-04ab47a3",
+   "game": "Pokemon Crystal (USA, Europe)",
+   "revision": "1.0",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "f4cd194bdee0d04ca4eac29e09b8e4e9d818c133",
+   "title_id": null,
+   "base_build_sha1": "04ab47a3852794cc39276abe315581df2200b91b",
+   "entries": [
+    "Pokemon Crystal post-game q4 (untested)",
+    "Pokemon Crystal post-game q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-crystal-usa-europe-1-0-04ab47a3.json",
+    "size": 14726,
+    "sha256": "ef91aea1d2b8b3cad52270c3109b37704de67aff3a5b675de115458a477aa95b"
+   }
+  },
+  {
+   "key": "pokemon-crystal-usa-europe-1-0-2f0cf69e",
+   "game": "Pokemon Crystal (USA, Europe)",
+   "revision": "1.0",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "f4cd194bdee0d04ca4eac29e09b8e4e9d818c133",
+   "title_id": null,
+   "base_build_sha1": "2f0cf69e0dbe25cc3a97594d787051ee27c9efc2",
+   "entries": [
+    "Pokemon Crystal Un-Nerf all starters q4 (untested)",
+    "Pokemon Crystal Un-Nerf all starters q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-crystal-usa-europe-1-0-2f0cf69e.json",
+    "size": 14726,
+    "sha256": "eec357f478d48ec3a15281228a51b400d20176deabb94d4548cccd0aac7736ab"
+   }
+  },
+  {
+   "key": "pokemon-crystal-usa-europe-1-0-3c0bfa74",
+   "game": "Pokemon Crystal (USA, Europe)",
+   "revision": "1.0",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "f4cd194bdee0d04ca4eac29e09b8e4e9d818c133",
+   "title_id": null,
+   "base_build_sha1": "3c0bfa7406a037c1173019e2d86bb20aa0fb1727",
+   "entries": [
+    "Pokemon Crystal post-game q4 (untested)",
+    "Pokemon Crystal post-game q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-crystal-usa-europe-1-0-3c0bfa74.json",
+    "size": 14726,
+    "sha256": "814957e0e632b78f762aed9a70d3bd9501f6650bd02abe735a62ea4b0efb1126"
+   }
+  },
+  {
+   "key": "pokemon-crystal-usa-europe-1-0-652460de",
+   "game": "Pokemon Crystal (USA, Europe)",
+   "revision": "1.0",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "f4cd194bdee0d04ca4eac29e09b8e4e9d818c133",
+   "title_id": null,
+   "base_build_sha1": "652460de2c808e7c84b2388a18b6f39cadf7deb2",
+   "entries": [
+    "Pokemon Crystal post-game q4 (untested)",
+    "Pokemon Crystal post-game q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-crystal-usa-europe-1-0-652460de.json",
+    "size": 14726,
+    "sha256": "1a960ccebfb52e9c0aa4b05de2a92eaea027a96b81dd6eaa95c14692717ea21e"
+   }
+  },
+  {
+   "key": "pokemon-crystal-usa-europe-1-0-96aa7f78",
+   "game": "Pokemon Crystal (USA, Europe)",
+   "revision": "1.0",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "f4cd194bdee0d04ca4eac29e09b8e4e9d818c133",
+   "title_id": null,
+   "base_build_sha1": "96aa7f78742847801979f5e972764f8c76aabafd",
+   "entries": [
+    "Pokemon Crystal post-game q4 (untested)",
+    "Pokemon Crystal post-game q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-crystal-usa-europe-1-0-96aa7f78.json",
+    "size": 14726,
+    "sha256": "c4417edac89958fc9ed596ffb9eb36854a2fe61ddf5d074e4a76095ddc5582ac"
+   }
+  },
+  {
+   "key": "pokemon-crystal-usa-europe-1-0-98fa7f12",
+   "game": "Pokemon Crystal (USA, Europe)",
+   "revision": "1.0",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "f4cd194bdee0d04ca4eac29e09b8e4e9d818c133",
+   "title_id": null,
+   "base_build_sha1": "98fa7f12a51ace127dcba1d0f55e0c1fecbffaf9",
+   "entries": [
+    "Pokemon Crystal post-game q4 (untested)",
+    "Pokemon Crystal post-game q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-crystal-usa-europe-1-0-98fa7f12.json",
+    "size": 14726,
+    "sha256": "e76aca0679570d35159a1ba67d0a78398f96053e0141d946885b579d97116e90"
+   }
+  },
+  {
+   "key": "pokemon-crystal-usa-europe-1-0-a4e0d166",
+   "game": "Pokemon Crystal (USA, Europe)",
+   "revision": "1.0",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "f4cd194bdee0d04ca4eac29e09b8e4e9d818c133",
+   "title_id": null,
+   "base_build_sha1": "a4e0d1661c2a1a98062e6942973cf1fa61a6f8cf",
+   "entries": [
+    "Pokemon Crystal post-game q4 (untested)",
+    "Pokemon Crystal post-game q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-crystal-usa-europe-1-0-a4e0d166.json",
+    "size": 14726,
+    "sha256": "c1f4a519a284e9fa9dc032e66a7b5ff71cbd3353d8346ccae29f8c48eff33148"
+   }
+  },
+  {
+   "key": "pokemon-crystal-usa-europe-1-0-ac9eb081",
+   "game": "Pokemon Crystal (USA, Europe)",
+   "revision": "1.0",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "f4cd194bdee0d04ca4eac29e09b8e4e9d818c133",
+   "title_id": null,
+   "base_build_sha1": "ac9eb081890a7986646dce7c0915e5bcd1cfb44c",
+   "entries": [
+    "Pokemon Crystal post-game q4 (untested)",
+    "Pokemon Crystal post-game q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-crystal-usa-europe-1-0-ac9eb081.json",
+    "size": 14726,
+    "sha256": "262b7cd797f67279e037fb84e5c82ed2bb1e8c222aa8b0e67816fb20d5d844c5"
+   }
+  },
+  {
+   "key": "pokemon-crystal-usa-europe-1-0-c125bd96",
+   "game": "Pokemon Crystal (USA, Europe)",
+   "revision": "1.0",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "f4cd194bdee0d04ca4eac29e09b8e4e9d818c133",
+   "title_id": null,
+   "base_build_sha1": "c125bd96c8883be9dd6c73a9527d41c514b2c4c2",
+   "entries": [
+    "Pokemon Crystal post-game q4 (untested)",
+    "Pokemon Crystal post-game q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-crystal-usa-europe-1-0-c125bd96.json",
+    "size": 14726,
+    "sha256": "84a36868f6acc14766074f443bca40b68462bcf9b192c00d04f77a37a264210b"
+   }
+  },
+  {
+   "key": "pokemon-crystal-usa-europe-1-0-dd896d08",
+   "game": "Pokemon Crystal (USA, Europe)",
+   "revision": "1.0",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "f4cd194bdee0d04ca4eac29e09b8e4e9d818c133",
+   "title_id": null,
+   "base_build_sha1": "dd896d083ebe7a17fa1816b9ab6211966970019e",
+   "entries": [
+    "Pokemon Crystal post-game q4 (untested)",
+    "Pokemon Crystal post-game q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-crystal-usa-europe-1-0-dd896d08.json",
+    "size": 14726,
+    "sha256": "c43e2c0f0b87c3658ab7155953360c8b62d78508d8c39ee86531169f34c7902e"
+   }
+  },
+  {
+   "key": "pokemon-crystal-usa-europe-1-0-e4087e70",
+   "game": "Pokemon Crystal (USA, Europe)",
+   "revision": "1.0",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "f4cd194bdee0d04ca4eac29e09b8e4e9d818c133",
+   "title_id": null,
+   "base_build_sha1": "e4087e7020a14940c417cc260f388c5389c84972",
+   "entries": [
+    "Pokemon Crystal post-game q4 (untested)",
+    "Pokemon Crystal post-game q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-crystal-usa-europe-1-0-e4087e70.json",
+    "size": 14726,
+    "sha256": "fe52ba8660b94e768c198c3d7a96c12e9f9c80b9053284859effc77ef0170bd2"
+   }
+  },
+  {
+   "key": "pokemon-crystal-usa-europe-1-1-680e9ba0",
+   "game": "Pokemon Crystal (USA, Europe)",
+   "revision": "1.1",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "f2f52230b536214ef7c9924f483392993e226cfb",
+   "title_id": null,
+   "base_build_sha1": "680e9ba0d87abdf7cce9b0605cf5df3dd1b0a992",
+   "entries": [
+    "Pokemon Crystal 1.1 post-game q4 (untested)",
+    "Pokemon Crystal 1.1 post-game q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-crystal-usa-europe-1-1-680e9ba0.json",
+    "size": 14726,
+    "sha256": "d250ce85c677eda52a3fa4a1c29ab11e55d6a816a508571204dd1906924c79ad"
+   }
+  },
+  {
+   "key": "pokemon-crystal-usa-europe-1-1-86088888",
+   "game": "Pokemon Crystal (USA, Europe)",
+   "revision": "1.1",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "f2f52230b536214ef7c9924f483392993e226cfb",
+   "title_id": null,
+   "base_build_sha1": "86088888e2f37905cef56d8b54d97e16797da51c",
+   "entries": [
+    "Pokemon Crystal 1.1 post-game q4 (untested)",
+    "Pokemon Crystal 1.1 post-game q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-crystal-usa-europe-1-1-86088888.json",
+    "size": 14726,
+    "sha256": "0b6ab39dd7c22f64943c44405d4d35d9cdcc5a241a05abdb8c1a096a577d8587"
+   }
+  },
+  {
+   "key": "pokemon-crystal-usa-europe-1-1-a4b8a02d",
+   "game": "Pokemon Crystal (USA, Europe)",
+   "revision": "1.1",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "f2f52230b536214ef7c9924f483392993e226cfb",
+   "title_id": null,
+   "base_build_sha1": "a4b8a02d7f367bf8ecb00c7d3e1615b9ef1a63c8",
+   "entries": [
+    "Pokemon Crystal 1.1 Un-Nerf all starters q4 (untested)",
+    "Pokemon Crystal 1.1 Un-Nerf all starters q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-crystal-usa-europe-1-1-a4b8a02d.json",
+    "size": 14726,
+    "sha256": "3f6c21ee53c18e8b88588b5ffabc22b5dd95de41cab9b8713f9633c5bb564f17"
+   }
+  },
+  {
+   "key": "pokemon-crystal-usa-europe-1-1-b6e2cd7a",
+   "game": "Pokemon Crystal (USA, Europe)",
+   "revision": "1.1",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "f2f52230b536214ef7c9924f483392993e226cfb",
+   "title_id": null,
+   "base_build_sha1": "b6e2cd7a4ffb329657bfe85c914782bdaa2e28ec",
+   "entries": [
+    "Pokemon Crystal 1.1 post-game q4 (untested)",
+    "Pokemon Crystal 1.1 post-game q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-crystal-usa-europe-1-1-b6e2cd7a.json",
+    "size": 14726,
+    "sha256": "2b2e43d383bc201d2ff34220f0415133434a55f5fe6197ce0e7defa8dad3f6e7"
+   }
+  },
+  {
+   "key": "pokemon-crystal-usa-europe-1-1-b7daaa7c",
+   "game": "Pokemon Crystal (USA, Europe)",
+   "revision": "1.1",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "f2f52230b536214ef7c9924f483392993e226cfb",
+   "title_id": null,
+   "base_build_sha1": "b7daaa7cb68ceda0bef11d9467402b49d443eacd",
+   "entries": [
+    "Pokemon Crystal 1.1 post-game q4 (untested)",
+    "Pokemon Crystal 1.1 post-game q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-crystal-usa-europe-1-1-b7daaa7c.json",
+    "size": 14726,
+    "sha256": "22d7ca5b701fc99efee633ccbab7de7adb95e240e50c47cd8d51a64225d6f751"
+   }
+  },
+  {
+   "key": "pokemon-crystal-usa-europe-1-1-c9eb0e8d",
+   "game": "Pokemon Crystal (USA, Europe)",
+   "revision": "1.1",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "f2f52230b536214ef7c9924f483392993e226cfb",
+   "title_id": null,
+   "base_build_sha1": "c9eb0e8d5e9f1007af95681b0f4d53de97106cdd",
+   "entries": [
+    "Pokemon Crystal 1.1 post-game q4 (untested)",
+    "Pokemon Crystal 1.1 post-game q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-crystal-usa-europe-1-1-c9eb0e8d.json",
+    "size": 14726,
+    "sha256": "e3302478831405c5ca46737a5e3d586c236b1e09076960888f4eacc9c9b6f317"
+   }
+  },
+  {
+   "key": "pokemon-crystal-usa-europe-1-1-d3b3598a",
+   "game": "Pokemon Crystal (USA, Europe)",
+   "revision": "1.1",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "f2f52230b536214ef7c9924f483392993e226cfb",
+   "title_id": null,
+   "base_build_sha1": "d3b3598a82882d16017536538db14d065bb1f3af",
+   "entries": [
+    "Pokemon Crystal 1.1 post-game q4 (untested)",
+    "Pokemon Crystal 1.1 post-game q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-crystal-usa-europe-1-1-d3b3598a.json",
+    "size": 14726,
+    "sha256": "f775191f817645c098bc469c276a33cc7e0e809803daf5d1e7ae2989260b67a8"
+   }
+  },
+  {
+   "key": "pokemon-crystal-usa-europe-1-1-e0ed0a6a",
+   "game": "Pokemon Crystal (USA, Europe)",
+   "revision": "1.1",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "f2f52230b536214ef7c9924f483392993e226cfb",
+   "title_id": null,
+   "base_build_sha1": "e0ed0a6a263ffc787e00fdcc02fc68e775891456",
+   "entries": [
+    "Pokemon Crystal 1.1 post-game q4 (untested)",
+    "Pokemon Crystal 1.1 post-game q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-crystal-usa-europe-1-1-e0ed0a6a.json",
+    "size": 14726,
+    "sha256": "8da71d8d4dc6414839e97e71c5c3945d2165574dd98f0c64208566f28e7db336"
+   }
+  },
+  {
+   "key": "pokemon-crystal-usa-europe-1-1-e76c481c",
+   "game": "Pokemon Crystal (USA, Europe)",
+   "revision": "1.1",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "f2f52230b536214ef7c9924f483392993e226cfb",
+   "title_id": null,
+   "base_build_sha1": "e76c481c38f1be400f0526ee327bc64ded8ae14c",
+   "entries": [
+    "Pokemon Crystal 1.1 post-game q4 (untested)",
+    "Pokemon Crystal 1.1 post-game q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-crystal-usa-europe-1-1-e76c481c.json",
+    "size": 14726,
+    "sha256": "17203d3e65361865780158675d89d117de48aa7d55db72707efffc63d3b1354c"
+   }
+  },
+  {
+   "key": "pokemon-crystal-usa-europe-1-1-f52c9372",
+   "game": "Pokemon Crystal (USA, Europe)",
+   "revision": "1.1",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "f2f52230b536214ef7c9924f483392993e226cfb",
+   "title_id": null,
+   "base_build_sha1": "f52c9372552d186e6701a0a5cd0f6011852e59b2",
+   "entries": [
+    "Pokemon Crystal 1.1 post-game q4 (untested)",
+    "Pokemon Crystal 1.1 post-game q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-crystal-usa-europe-1-1-f52c9372.json",
+    "size": 14726,
+    "sha256": "0442d82aa831f4ecf9b4a9a3c4f9dd2f6a0742b1f8b6eb926fe25840a21484a0"
+   }
+  },
+  {
+   "key": "pokemon-crystal-usa-europe-1-1-fc96afd7",
+   "game": "Pokemon Crystal (USA, Europe)",
+   "revision": "1.1",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "f2f52230b536214ef7c9924f483392993e226cfb",
+   "title_id": null,
+   "base_build_sha1": "fc96afd791494d418a994b1bce4ced52392fefd6",
+   "entries": [
+    "Pokemon Crystal 1.1 post-game q4 (untested)",
+    "Pokemon Crystal 1.1 post-game q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-crystal-usa-europe-1-1-fc96afd7.json",
+    "size": 14726,
+    "sha256": "5a3ea828e341a0ec57231bdd13087847b0bf14a979b3e2634d7f1d9bb742cb06"
+   }
+  },
+  {
+   "key": "pokemon-gold-space-world-1997-demo-english-pokegold-spaceworld-en-f4abc3d-save-un-nerf-space-world-1997-demo-7078204e",
+   "game": "Pokemon Gold - Space World 1997 demo (English) [pokegold-spaceworld-en f4abc3d] [Save] [Un-Nerf]",
+   "revision": "Space World 1997 demo",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "b1d7539a87dea81b2cff6146afaad64470d08d84",
+   "title_id": null,
+   "base_build_sha1": "7078204ef34f581deeaff319d33ddcd6e477225d",
+   "entries": [
+    "Pokemon Gold Space World 1997 from pokegold-spaceworld b1d7539a",
+    "Pokemon Gold Space World 1997 from pokegold-spaceworld-correctheader 87fd8dbe",
+    "Pokemon Gold Space World 1997 from Pokemon Gold - Space World 1997 demo (English) [pokegold-spaceworld-en f4abc3d] (as-dumped header) 828e911f",
+    "Pokemon Gold Space World 1997 from Pokemon Gold - Space World 1997 demo (English) [pokegold-spaceworld-en f4abc3d] (correct header) dcf3507d",
+    "Pokemon Gold Space World 1997 from Pokemon Gold - Space World 1997 demo (English) [pokegold-spaceworld-en f4abc3d] [Save] 8d959e04"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255"
+   ],
+   "built": [
+    "LEVEL255"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-gold-space-world-1997-demo-english-pokegold-spaceworld-en-f4abc3d-save-un-nerf-space-world-1997-demo-7078204e.json",
+    "size": 686,
+    "sha256": "03886dd0f309468c76dcf96a20d79bfcea370b814e44e185ef8260ab4b11c5cd"
+   }
+  },
+  {
+   "key": "pokemon-gold-space-world-1997-demo-japan-non-debug-build-save-un-nerf-space-world-1997-demo-d8d07ade",
+   "game": "Pokemon Gold - Space World 1997 demo (Japan) (non-debug build) [Save] [Un-Nerf]",
+   "revision": "Space World 1997 demo",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "6a5df1b84698168b44ca53b0df15128e4bfaad6a",
+   "title_id": null,
+   "base_build_sha1": "d8d07adea5d2f9e1fa8c9352b667a0dd3f7fbc94",
+   "entries": [
+    "Pokemon Gold Space World 1997 from pokegold-spaceworld 6a5df1b8",
+    "Pokemon Gold Space World 1997 from pokegold-spaceworld-correctheader 5a0cb44a",
+    "Pokemon Gold Space World 1997 from Pokemon Gold - Space World 1997 demo (Japan) (non-debug build) [Save] d894fd10"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255"
+   ],
+   "built": [
+    "LEVEL255"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-gold-space-world-1997-demo-japan-non-debug-build-save-un-nerf-space-world-1997-demo-d8d07ade.json",
+    "size": 652,
+    "sha256": "0e7c98b5811b0e19d65bcb97865332d403e506e7588c63bf3dabce7d78e326c6"
+   }
+  },
+  {
+   "key": "pokemon-gold-space-world-1997-demo-japan-save-un-nerf-space-world-1997-demo-cfe4935e",
+   "game": "Pokemon Gold - Space World 1997 demo (Japan) [Save] [Un-Nerf]",
+   "revision": "Space World 1997 demo",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "b1d7539a87dea81b2cff6146afaad64470d08d84",
+   "title_id": null,
+   "base_build_sha1": "cfe4935e6d99cb334ce1faddc578be8dd0108d8d",
+   "entries": [
+    "Pokemon Gold Space World 1997 from pokegold-spaceworld b1d7539a",
+    "Pokemon Gold Space World 1997 from pokegold-spaceworld-correctheader 87fd8dbe",
+    "Pokemon Gold Space World 1997 from Pokemon Gold - Space World 1997 demo (Japan) [Save] 61c1067e"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255"
+   ],
+   "built": [
+    "LEVEL255"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-gold-space-world-1997-demo-japan-save-un-nerf-space-world-1997-demo-cfe4935e.json",
+    "size": 620,
+    "sha256": "fc1cca38897ad395dc88120ad3269efde0f1759a77734f84f7532346b5abd757"
+   }
+  },
+  {
+   "key": "pokemon-gold-un-nerf-all-starters-q4-gold-unnerf-level255",
+   "game": "Pokemon Gold Un-Nerf all starters q4",
+   "revision": "Gold_UnNerf_Level255",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "d8b8a3600a465308c9953dfa04f0081c05bdcb94",
+   "title_id": null,
+   "base_build_sha1": null,
+   "entries": [
+    "Pokemon Gold Un-Nerf all starters q4 level 255 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH"
+   ],
+   "built": [],
+   "detail": {
+    "path": "is2l/addons/pokemon-gold-un-nerf-all-starters-q4-gold-unnerf-level255.json",
+    "size": 683,
+    "sha256": "6631e5420c8ad083cc2031948ba4ce87c4d6029e4cdc3c5ed48578a17ac8a035"
+   }
+  },
+  {
+   "key": "pokemon-gold-usa-europe-1-0-2bcac4a3",
+   "game": "Pokemon Gold (USA, Europe)",
+   "revision": "1.0",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "d8b8a3600a465308c9953dfa04f0081c05bdcb94",
+   "title_id": null,
+   "base_build_sha1": "2bcac4a34b8dbaa6c822069330a60d19128df1ff",
+   "entries": [
+    "Pokemon Gold post-game q4 (untested)",
+    "Pokemon Gold post-game q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-gold-usa-europe-1-0-2bcac4a3.json",
+    "size": 3329,
+    "sha256": "1156b810990870c21a27d4c49d2dd681068bcf06f5750dd53c450199da9b9c34"
+   }
+  },
+  {
+   "key": "pokemon-gold-usa-europe-1-0-30ac35c0",
+   "game": "Pokemon Gold (USA, Europe)",
+   "revision": "1.0",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "d8b8a3600a465308c9953dfa04f0081c05bdcb94",
+   "title_id": null,
+   "base_build_sha1": "30ac35c00db9c029accef7d9b3d156dfa08d3f39",
+   "entries": [
+    "Pokemon Gold post-game q4 (untested)",
+    "Pokemon Gold post-game q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-gold-usa-europe-1-0-30ac35c0.json",
+    "size": 3329,
+    "sha256": "73a386ca2c3ca5418e3198d954f69dabc7925bf544d8db881d90376177186e2e"
+   }
+  },
+  {
+   "key": "pokemon-gold-usa-europe-1-0-34667484",
+   "game": "Pokemon Gold (USA, Europe)",
+   "revision": "1.0",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "d8b8a3600a465308c9953dfa04f0081c05bdcb94",
+   "title_id": null,
+   "base_build_sha1": "34667484588ccae83f677e89d56ae5225a8844b3",
+   "entries": [
+    "Pokemon Gold Un-Nerf all starters q4 (untested)",
+    "Pokemon Gold Un-Nerf all starters q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-gold-usa-europe-1-0-34667484.json",
+    "size": 3329,
+    "sha256": "057af1f9304bc6fbb961092817fcd49da43a460da2bc6b5ef5f98497335f58e2"
+   }
+  },
+  {
+   "key": "pokemon-gold-usa-europe-1-0-75887a2a",
+   "game": "Pokemon Gold (USA, Europe)",
+   "revision": "1.0",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "d8b8a3600a465308c9953dfa04f0081c05bdcb94",
+   "title_id": null,
+   "base_build_sha1": "75887a2ab369382e632044846f53199f162d5c9c",
+   "entries": [
+    "Pokemon Gold post-game q4 (untested)",
+    "Pokemon Gold post-game q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-gold-usa-europe-1-0-75887a2a.json",
+    "size": 3329,
+    "sha256": "c173d3304449fe74ca5034dd6eb3c3522a24a4cdf5604329c974760611aae1e2"
+   }
+  },
+  {
+   "key": "pokemon-gold-usa-europe-1-0-8d6c21bd",
+   "game": "Pokemon Gold (USA, Europe)",
+   "revision": "1.0",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "d8b8a3600a465308c9953dfa04f0081c05bdcb94",
+   "title_id": null,
+   "base_build_sha1": "8d6c21bd7b28e7e8a0c130a46f5e3d86e68c656d",
+   "entries": [
+    "Pokemon Gold post-game q4 (untested)",
+    "Pokemon Gold post-game q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-gold-usa-europe-1-0-8d6c21bd.json",
+    "size": 3329,
+    "sha256": "3b0fb8114149d5d67b457ef996ce77e9da74f0a1458adbc241e73d7221264325"
+   }
+  },
+  {
+   "key": "pokemon-gold-usa-europe-1-0-a4446eb4",
+   "game": "Pokemon Gold (USA, Europe)",
+   "revision": "1.0",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "d8b8a3600a465308c9953dfa04f0081c05bdcb94",
+   "title_id": null,
+   "base_build_sha1": "a4446eb4493f14bf3df44aec386f262071631ccf",
+   "entries": [
+    "Pokemon Gold post-game q4 (untested)",
+    "Pokemon Gold post-game q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-gold-usa-europe-1-0-a4446eb4.json",
+    "size": 3329,
+    "sha256": "3de874cc8908935309397338639cff9b2796050c5f49f1c7e38fc0b2ccb6c0e7"
+   }
+  },
+  {
+   "key": "pokemon-gold-usa-europe-1-0-a4bbcca0",
+   "game": "Pokemon Gold (USA, Europe)",
+   "revision": "1.0",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "d8b8a3600a465308c9953dfa04f0081c05bdcb94",
+   "title_id": null,
+   "base_build_sha1": "a4bbcca083892aa0f06e73aaadd751168f9fb668",
+   "entries": [
+    "Pokemon Gold post-game q4 (untested)",
+    "Pokemon Gold post-game q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-gold-usa-europe-1-0-a4bbcca0.json",
+    "size": 3329,
+    "sha256": "0595e629f63ebffe75693e5a88849a837e9899437b42f287a7a9f42934b6e867"
+   }
+  },
+  {
+   "key": "pokemon-gold-usa-europe-1-0-c6496d60",
+   "game": "Pokemon Gold (USA, Europe)",
+   "revision": "1.0",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "d8b8a3600a465308c9953dfa04f0081c05bdcb94",
+   "title_id": null,
+   "base_build_sha1": "c6496d6096893460518287fe2fd7179b2352cecf",
+   "entries": [
+    "Pokemon Gold post-game q4 (untested)",
+    "Pokemon Gold post-game q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-gold-usa-europe-1-0-c6496d60.json",
+    "size": 3329,
+    "sha256": "e1f77361d4fd7cee31ec121eebc7c9f034d967c84c3ac6ce4d30cc59281b1b43"
+   }
+  },
+  {
+   "key": "pokemon-gold-usa-europe-1-0-d8bd8801",
+   "game": "Pokemon Gold (USA, Europe)",
+   "revision": "1.0",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "d8b8a3600a465308c9953dfa04f0081c05bdcb94",
+   "title_id": null,
+   "base_build_sha1": "d8bd8801c59f2acf9a7f746d29dab931a32f1475",
+   "entries": [
+    "Pokemon Gold post-game q4 (untested)",
+    "Pokemon Gold post-game q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-gold-usa-europe-1-0-d8bd8801.json",
+    "size": 3329,
+    "sha256": "80203bb4cdbfad7c8ac023ed46c2e300b7536d994c3b15513e199a7b392667d3"
+   }
+  },
+  {
+   "key": "pokemon-gold-usa-europe-1-0-f428aae7",
+   "game": "Pokemon Gold (USA, Europe)",
+   "revision": "1.0",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "d8b8a3600a465308c9953dfa04f0081c05bdcb94",
+   "title_id": null,
+   "base_build_sha1": "f428aae756f2f6617df5dd0ed4a3306116e53efe",
+   "entries": [
+    "Pokemon Gold post-game q4 (untested)",
+    "Pokemon Gold post-game q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-gold-usa-europe-1-0-f428aae7.json",
+    "size": 4766,
+    "sha256": "e241b25f68ca952458f7a67f4a38836dc75d79e0cd48ad3f7d8537462e02f1f8"
+   }
+  },
+  {
+   "key": "pokemon-silver-space-world-1997-demo-japan-non-debug-build-save-un-nerf-space-world-1997-demo-ea6b024e",
+   "game": "Pokemon Silver - Space World 1997 demo (Japan) (non-debug build) [Save] [Un-Nerf]",
+   "revision": "Space World 1997 demo",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "f338dafd76619be268b4987bd2c94adb15aa9386",
+   "title_id": null,
+   "base_build_sha1": "ea6b024ebb55b1dba9911de23e71edc548d0b965",
+   "entries": [
+    "Pokemon Silver Space World 1997 from pokesilver-spaceworld f338dafd",
+    "Pokemon Silver Space World 1997 from pokesilver-spaceworld-correctheader 1ea71176",
+    "Pokemon Silver Space World 1997 from Pokemon Silver - Space World 1997 demo (Japan) (non-debug build) [Save] dca2d55c"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255"
+   ],
+   "built": [
+    "LEVEL255"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-silver-space-world-1997-demo-japan-non-debug-build-save-un-nerf-space-world-1997-demo-ea6b024e.json",
+    "size": 656,
+    "sha256": "e32a3577cb496ad92cc7071d4e0d8acaab353a1ee1ba7ada57666cb3a733a7e2"
+   }
+  },
+  {
+   "key": "pokemon-silver-space-world-1997-demo-japan-save-un-nerf-space-world-1997-demo-4b3fb187",
+   "game": "Pokemon Silver - Space World 1997 demo (Japan) [Save] [Un-Nerf]",
+   "revision": "Space World 1997 demo",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "4c576dd4671bb1fe36c5e6d76c8909f98d739667",
+   "title_id": null,
+   "base_build_sha1": "4b3fb1876f80626720507be90ee73e780773544e",
+   "entries": [
+    "Pokemon Silver Space World 1997 from pokesilver-spaceworld 4c576dd4",
+    "Pokemon Silver Space World 1997 from pokesilver-spaceworld-correctheader 51b78133",
+    "Pokemon Silver Space World 1997 from Pokemon Silver - Space World 1997 demo (Japan) [Save] 7393bda4"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255"
+   ],
+   "built": [
+    "LEVEL255"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-silver-space-world-1997-demo-japan-save-un-nerf-space-world-1997-demo-4b3fb187.json",
+    "size": 624,
+    "sha256": "a0926d714d481d5c0471db29fc079b238afab7346e4a8679b03f7542e0b16692"
+   }
+  },
+  {
+   "key": "pokemon-silver-un-nerf-all-starters-q4-silver-unnerf-level255",
+   "game": "Pokemon Silver Un-Nerf all starters q4",
+   "revision": "Silver_UnNerf_Level255",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "49b163f7e57702bc939d642a18f591de55d92dae",
+   "title_id": null,
+   "base_build_sha1": null,
+   "entries": [
+    "Pokemon Silver Un-Nerf all starters q4 level 255 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH"
+   ],
+   "built": [],
+   "detail": {
+    "path": "is2l/addons/pokemon-silver-un-nerf-all-starters-q4-silver-unnerf-level255.json",
+    "size": 689,
+    "sha256": "e1ec451d870fcd8dfe8465135d92600dbc381b4e93c67053f5ca773357794e47"
+   }
+  },
+  {
+   "key": "pokemon-silver-usa-europe-1-0-1e5e9798",
+   "game": "Pokemon Silver (USA, Europe)",
+   "revision": "1.0",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "49b163f7e57702bc939d642a18f591de55d92dae",
+   "title_id": null,
+   "base_build_sha1": "1e5e9798ebc84c81398dc6446191061eda8fce6e",
+   "entries": [
+    "Pokemon Silver post-game q4 (untested)",
+    "Pokemon Silver post-game q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-silver-usa-europe-1-0-1e5e9798.json",
+    "size": 3347,
+    "sha256": "7f86981b191b8ddfd34142dfbb3f700b61a0709e4f3195747e2523ef9eab7bc6"
+   }
+  },
+  {
+   "key": "pokemon-silver-usa-europe-1-0-57ef9211",
+   "game": "Pokemon Silver (USA, Europe)",
+   "revision": "1.0",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "49b163f7e57702bc939d642a18f591de55d92dae",
+   "title_id": null,
+   "base_build_sha1": "57ef9211ee185a41127bd561737e2d9eb8788f1d",
+   "entries": [
+    "Pokemon Silver post-game q4 (untested)",
+    "Pokemon Silver post-game q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-silver-usa-europe-1-0-57ef9211.json",
+    "size": 3347,
+    "sha256": "f008c5c9bf1eafa6faf6fe61a5164657cfdc2525ad25e837da3a55671ee1ed70"
+   }
+  },
+  {
+   "key": "pokemon-silver-usa-europe-1-0-61126e41",
+   "game": "Pokemon Silver (USA, Europe)",
+   "revision": "1.0",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "49b163f7e57702bc939d642a18f591de55d92dae",
+   "title_id": null,
+   "base_build_sha1": "61126e41b8dabf842f9490695a81934a22d2c1fb",
+   "entries": [
+    "Pokemon Silver post-game q4 (untested)",
+    "Pokemon Silver post-game q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-silver-usa-europe-1-0-61126e41.json",
+    "size": 3347,
+    "sha256": "8913cb3bf6b32302c83356b34a36399df08c67702bc6ead2a665b4eb7cec77e4"
+   }
+  },
+  {
+   "key": "pokemon-silver-usa-europe-1-0-867ffc64",
+   "game": "Pokemon Silver (USA, Europe)",
+   "revision": "1.0",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "49b163f7e57702bc939d642a18f591de55d92dae",
+   "title_id": null,
+   "base_build_sha1": "867ffc64cb0dbf027428e365338b8caf326eae3e",
+   "entries": [
+    "Pokemon Silver post-game q4 (untested)",
+    "Pokemon Silver post-game q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-silver-usa-europe-1-0-867ffc64.json",
+    "size": 3347,
+    "sha256": "9dcdfc0378a1ed5fcb235bf7ad68c7183f99aedfec07784223e49aca5567944a"
+   }
+  },
+  {
+   "key": "pokemon-silver-usa-europe-1-0-9ed3c424",
+   "game": "Pokemon Silver (USA, Europe)",
+   "revision": "1.0",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "49b163f7e57702bc939d642a18f591de55d92dae",
+   "title_id": null,
+   "base_build_sha1": "9ed3c4246d49ebcd99e3905e4c0c0eeea55c002c",
+   "entries": [
+    "Pokemon Silver post-game q4 (untested)",
+    "Pokemon Silver post-game q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-silver-usa-europe-1-0-9ed3c424.json",
+    "size": 3347,
+    "sha256": "433eb59958a147cf0b8c065c1b49e2d3d5d57514f2d276809145038d255080bc"
+   }
+  },
+  {
+   "key": "pokemon-silver-usa-europe-1-0-abedbcdc",
+   "game": "Pokemon Silver (USA, Europe)",
+   "revision": "1.0",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "49b163f7e57702bc939d642a18f591de55d92dae",
+   "title_id": null,
+   "base_build_sha1": "abedbcdc3b7219edc4f17fd62e1e8a41ed040c33",
+   "entries": [
+    "Pokemon Silver post-game q4 (untested)",
+    "Pokemon Silver post-game q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-silver-usa-europe-1-0-abedbcdc.json",
+    "size": 3347,
+    "sha256": "513dda626589ea3ab692f29f3f2e786fb9bcc1468686ed0f75370eba2fbfd168"
+   }
+  },
+  {
+   "key": "pokemon-silver-usa-europe-1-0-aec2221b",
+   "game": "Pokemon Silver (USA, Europe)",
+   "revision": "1.0",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "49b163f7e57702bc939d642a18f591de55d92dae",
+   "title_id": null,
+   "base_build_sha1": "aec2221bc1a302586e73675dd84c59cee004d679",
+   "entries": [
+    "Pokemon Silver post-game q4 (untested)",
+    "Pokemon Silver post-game q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-silver-usa-europe-1-0-aec2221b.json",
+    "size": 3347,
+    "sha256": "b9beb8768249bc84d508fe943da7fcc8145a77d08dad19796be1c10bda0f6b3d"
+   }
+  },
+  {
+   "key": "pokemon-silver-usa-europe-1-0-aedbb0e8",
+   "game": "Pokemon Silver (USA, Europe)",
+   "revision": "1.0",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "49b163f7e57702bc939d642a18f591de55d92dae",
+   "title_id": null,
+   "base_build_sha1": "aedbb0e89cd5f2ca0343fb4c2de90b96261ef4a7",
+   "entries": [
+    "Pokemon Silver post-game q4 (untested)",
+    "Pokemon Silver post-game q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-silver-usa-europe-1-0-aedbb0e8.json",
+    "size": 4794,
+    "sha256": "b08d18483fde889e44a56f2863434b83be3edfda1d1bf6cca79abdd0f40f9a83"
+   }
+  },
+  {
+   "key": "pokemon-silver-usa-europe-1-0-f733c0b6",
+   "game": "Pokemon Silver (USA, Europe)",
+   "revision": "1.0",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "49b163f7e57702bc939d642a18f591de55d92dae",
+   "title_id": null,
+   "base_build_sha1": "f733c0b67fcae528f6916afa512e5c9bb02bbafd",
+   "entries": [
+    "Pokemon Silver Un-Nerf all starters q4 (untested)",
+    "Pokemon Silver Un-Nerf all starters q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-silver-usa-europe-1-0-f733c0b6.json",
+    "size": 3347,
+    "sha256": "14a8b388dcd438b7a748bfa6d0159df4a302e6c8167a4f6d73b0ea92af7274a7"
+   }
+  },
+  {
+   "key": "pokemon-silver-usa-europe-1-0-ff0ddbe5",
+   "game": "Pokemon Silver (USA, Europe)",
+   "revision": "1.0",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "49b163f7e57702bc939d642a18f591de55d92dae",
+   "title_id": null,
+   "base_build_sha1": "ff0ddbe51ebdb66f63ec42ff7cb1a89bb23ac50d",
+   "entries": [
+    "Pokemon Silver post-game q4 (untested)",
+    "Pokemon Silver post-game q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-silver-usa-europe-1-0-ff0ddbe5.json",
+    "size": 3347,
+    "sha256": "460406adc3d4fb0f608ceb41fa7b4e63a00d3895bd3355b17c3bfeed62464ac4"
+   }
+  },
+  {
+   "key": "hack-126ec4b5a50d",
+   "game": "Pokemon Team Rocket Edition Johto 2025-04-30",
+   "revision": "hack 126ec4b5",
+   "platform": "gba",
+   "generation": 3,
+   "clean_sha1": "126ec4b5a50d2ba9f15921d59a3b718f04a169b3",
+   "title_id": null,
+   "base_build_sha1": "eadb40f66a288cf6aa074816551ab71431454317",
+   "entries": [],
+   "draft": true,
+   "hack": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "PIECES"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "PIECES"
+   ],
+   "detail": {
+    "path": "is2l/addons/hack-126ec4b5a50d.json",
+    "size": 5153,
+    "sha256": "9e842a7e484843f5ff6ea95d37057a8043dde90584b161039f429e5d28ccaca4"
+   }
+  },
+  {
+   "key": "hack-22b15310616c",
+   "game": "Pokemon Odyssey 4.1",
+   "revision": "hack 22b15310",
+   "platform": "gba",
+   "generation": 3,
+   "clean_sha1": "22b15310616c36af5d7fff11198d2abe4759151d",
+   "title_id": null,
+   "base_build_sha1": "d3ddbf3e3da2b29f57959eb5cbeab27398634bd2",
+   "entries": [],
+   "draft": true,
+   "hack": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "CHOICES",
+    "PIECES"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "CHOICES",
+    "PIECES"
+   ],
+   "detail": {
+    "path": "is2l/addons/hack-22b15310616c.json",
+    "size": 3670,
+    "sha256": "de5116573e41f93ea2302afd68216c6c5acf78ab63c1dfd613135b2033d46747"
+   }
+  },
+  {
+   "key": "hack-3875cd9eb97a",
+   "game": "Pokemon Vega Fairy Edition EX 1.4",
+   "revision": "hack 3875cd9e",
+   "platform": "gba",
+   "generation": 3,
+   "clean_sha1": "3875cd9eb97ac685811cc6a054d6c5564bfef9fa",
+   "title_id": null,
+   "base_build_sha1": "a84995fddec1b67beb28b67465955c94433ad1b6",
+   "entries": [],
+   "draft": true,
+   "hack": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "CHOICES",
+    "PIECES"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "CHOICES",
+    "PIECES"
+   ],
+   "detail": {
+    "path": "is2l/addons/hack-3875cd9eb97a.json",
+    "size": 3686,
+    "sha256": "d37d8cf25162d1585abdb1af29d136fdc28712073c16a96d76069dd688a18506"
+   }
+  },
+  {
+   "key": "hack-46e1cbb178df",
+   "game": "Pokemon Ghost Grey 1.03",
+   "revision": "hack 46e1cbb1",
+   "platform": "gba",
+   "generation": 3,
+   "clean_sha1": "46e1cbb178df0bed76f703dd2148e703b409e60d",
+   "title_id": null,
+   "base_build_sha1": "00ed8b28d4505a3c488c625350d9b78df1fdd3e5",
+   "entries": [],
+   "draft": true,
+   "hack": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "CHOICES",
+    "PIECES"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "CHOICES",
+    "PIECES"
+   ],
+   "detail": {
+    "path": "is2l/addons/hack-46e1cbb178df.json",
+    "size": 5627,
+    "sha256": "8b97539a5e17c48397b228678249e1882f746b4ed6280fe77e92a15530242cd5"
+   }
+  },
+  {
+   "key": "hack-5a4354488753",
+   "game": "Pokemon Unbound 2.1.1.1 + Z-A Megas 1.2",
+   "revision": "hack 5a435448",
+   "platform": "gba",
+   "generation": 3,
+   "clean_sha1": "5a4354488753896608125d4dbdaa33451b1fbeb7",
+   "title_id": null,
+   "base_build_sha1": "518e0099a0a7d80664d65014dfc6f619462a6240",
+   "entries": [],
+   "draft": true,
+   "hack": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "CHOICES",
+    "PIECES"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "CHOICES",
+    "PIECES"
+   ],
+   "detail": {
+    "path": "is2l/addons/hack-5a4354488753.json",
+    "size": 5649,
+    "sha256": "7746456f75a0d2ca1d17019bb6f5310cefe3d8e52f6688255f4d99a28825dae2"
+   }
+  },
+  {
+   "key": "hack-67949d03fd3d",
+   "game": "Pokemon Scorched Silver 1.3",
+   "revision": "hack 67949d03",
+   "platform": "gba",
+   "generation": 3,
+   "clean_sha1": "67949d03fd3dbfcec7903857560128ae6438110b",
+   "title_id": null,
+   "base_build_sha1": "ac106d0d05c4dcd94c9249f918cc6868d47fd3ed",
+   "entries": [],
+   "draft": true,
+   "hack": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "PIECES"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "PIECES"
+   ],
+   "detail": {
+    "path": "is2l/addons/hack-67949d03fd3d.json",
+    "size": 5152,
+    "sha256": "255e082a822e2973f07a945c41f24e5c7eadee93e6a071d5c32879aa19b0db0b"
+   }
+  },
+  {
+   "key": "hack-79ee6df0869c",
+   "game": "Pokemon Heart & Soul 2.0.6",
+   "revision": "hack 79ee6df0",
+   "platform": "gba",
+   "generation": 3,
+   "clean_sha1": "79ee6df0869c1773c8c6a5f764afc1f8d833d8bb",
+   "title_id": null,
+   "base_build_sha1": "19f648a89dbe8177c5675f0e1dcd3dc5c986cbaf",
+   "entries": [],
+   "draft": true,
+   "hack": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "CHOICES",
+    "PIECES"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "CHOICES",
+    "PIECES"
+   ],
+   "detail": {
+    "path": "is2l/addons/hack-79ee6df0869c.json",
+    "size": 5648,
+    "sha256": "f9d7053abf4d1416a9464ce8cae407a8510210f0d876c5a672716d34a00008df"
+   }
+  },
+  {
+   "key": "hack-7dcdc7e280bc",
+   "game": "Pokemon Lazarus 2.0",
+   "revision": "hack 7dcdc7e2",
+   "platform": "gba",
+   "generation": 3,
+   "clean_sha1": "7dcdc7e280bc4631487e13dd37e6e0cea04adea6",
+   "title_id": null,
+   "base_build_sha1": "63da9306f8bb0085c7c3052a7b8be54b7b0d891d",
+   "entries": [],
+   "draft": true,
+   "hack": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "PIECES"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "PIECES"
+   ],
+   "detail": {
+    "path": "is2l/addons/hack-7dcdc7e280bc.json",
+    "size": 5088,
+    "sha256": "0da3165bcd64352f13b675267c6b198da30413a95cdbf0fe49e1172645c87ac9"
+   }
+  },
+  {
+   "key": "hack-831fe0f97301",
+   "game": "Super MarioMon Anniversary 1.5.1",
+   "revision": "hack 831fe0f9",
+   "platform": "gba",
+   "generation": 3,
+   "clean_sha1": "831fe0f97301f17b24a9cd4a64ef0520835c4dde",
+   "title_id": null,
+   "base_build_sha1": "cb758747b7fc0889f3d3f762529696e0d66c2c6b",
+   "entries": [],
+   "draft": true,
+   "hack": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "PIECES"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "PIECES"
+   ],
+   "detail": {
+    "path": "is2l/addons/hack-831fe0f97301.json",
+    "size": 5156,
+    "sha256": "96cef724eb6cf9ce70c67ff800004af31bc08053c3210bbb93f469857ae3b11c"
+   }
+  },
+  {
+   "key": "hack-964f951a0fda",
+   "game": "Pokemon Radical Red 4.1",
+   "revision": "hack 964f951a",
+   "platform": "gba",
+   "generation": 3,
+   "clean_sha1": "964f951a0fdaf209e4ea1344883ef0d557bb3a80",
+   "title_id": null,
+   "base_build_sha1": "bae917e8552ccf2df5bbe0f1d1530cf70605c58a",
+   "entries": [],
+   "draft": true,
+   "hack": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "CHOICES",
+    "PIECES"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "CHOICES",
+    "PIECES"
+   ],
+   "detail": {
+    "path": "is2l/addons/hack-964f951a0fda.json",
+    "size": 5618,
+    "sha256": "b2179e4630cf4e008623684783c43d7b1b581c22da36e6c70770bcd1baafacb9"
+   }
+  },
+  {
+   "key": "hack-b4776b82a4c7",
+   "game": "Pokemon Unbound 2.1.1.1",
+   "revision": "hack b4776b82",
+   "platform": "gba",
+   "generation": 3,
+   "clean_sha1": "b4776b82a4c7915d0fadeaa27e013523f99dfd94",
+   "title_id": null,
+   "base_build_sha1": "a60983f478b02875fe6bca99cab4c4c33ad57561",
+   "entries": [],
+   "draft": true,
+   "hack": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "CHOICES",
+    "PIECES"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "CHOICES",
+    "PIECES"
+   ],
+   "detail": {
+    "path": "is2l/addons/hack-b4776b82a4c7.json",
+    "size": 5590,
+    "sha256": "8f8e855616ac70740508e4d33e0b3594f33c454052806a9c661ac43f0402fc94"
+   }
+  },
+  {
+   "key": "hack-b9f4d332d30f",
+   "game": "Pokemon Emerald Seaglass 3.0",
+   "revision": "hack b9f4d332",
+   "platform": "gba",
+   "generation": 3,
+   "clean_sha1": "b9f4d332d30fc88c379f9e037f9eae3b2755ead4",
+   "title_id": null,
+   "base_build_sha1": "dc45f347062bc897c864909e004299ce604f42b9",
+   "entries": [],
+   "draft": true,
+   "hack": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "PIECES"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "PIECES"
+   ],
+   "detail": {
+    "path": "is2l/addons/hack-b9f4d332d30f.json",
+    "size": 5112,
+    "sha256": "a02e2de78713763c5b661b54575ed71ea3acc1a57afeca2c49acbcb749c109b8"
+   }
+  },
+  {
+   "key": "hack-d5b1e77975fc",
+   "game": "Pokemon Gaia 3.2",
+   "revision": "hack d5b1e779",
+   "platform": "gba",
+   "generation": 3,
+   "clean_sha1": "d5b1e77975fcda831e0e9a7b527906bf3f40ecd0",
+   "title_id": null,
+   "base_build_sha1": "4bfde4743aa168b3461812379f8d210d3d4e8180",
+   "entries": [],
+   "draft": true,
+   "hack": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "CHOICES",
+    "PIECES"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "CHOICES",
+    "PIECES"
+   ],
+   "detail": {
+    "path": "is2l/addons/hack-d5b1e77975fc.json",
+    "size": 3653,
+    "sha256": "6b8166a402dfb0b201edcbd02a20b955528423ae9bcec5981052080249a0e7bd"
+   }
+  },
+  {
+   "key": "hack-ea5d369cc8a3",
+   "game": "Pokemon SoulGold GBA 1.1.4",
+   "revision": "hack ea5d369c",
+   "platform": "gba",
+   "generation": 3,
+   "clean_sha1": "ea5d369cc8a31cbf1cfacb7c9470ea670f08957b",
+   "title_id": null,
+   "base_build_sha1": "a4b73b25fb1211e7691669154d5063d0100a6e94",
+   "entries": [],
+   "draft": true,
+   "hack": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "CHOICES",
+    "PIECES"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "CHOICES",
+    "PIECES"
+   ],
+   "detail": {
+    "path": "is2l/addons/hack-ea5d369cc8a3.json",
+    "size": 5633,
+    "sha256": "d5d773ff9df8d46f949b455808bff1186f75f97a9ea18ed163cef3751bc6708b"
+   }
+  },
+  {
+   "key": "hack-ef575893a9a5",
+   "game": "Pokemon Inclement Emerald 1.13 (Custom 1.5)",
+   "revision": "hack ef575893",
+   "platform": "gba",
+   "generation": 3,
+   "clean_sha1": "ef575893a9a516fcc710370dbc384b381879d034",
+   "title_id": null,
+   "base_build_sha1": "8ebca23f9bf07f2ac17ac2574088a52c067633ca",
+   "entries": [],
+   "draft": true,
+   "hack": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "PIECES"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "PIECES"
+   ],
+   "detail": {
+    "path": "is2l/addons/hack-ef575893a9a5.json",
+    "size": 5160,
+    "sha256": "c971464edafecc0993152bde033f6f1138c73db86b531f53e14e07353a717153"
+   }
+  },
+  {
+   "key": "hack-f1323126bc04",
+   "game": "Pokemon Elite Redux 2.65 beta 2",
+   "revision": "hack f1323126",
+   "platform": "gba",
+   "generation": 3,
+   "clean_sha1": "f1323126bc043f3ce931bcc670957930559eb515",
+   "title_id": null,
+   "base_build_sha1": "5c60fe2b2fa1634bfa09baa018ea8062e9170408",
+   "entries": [],
+   "draft": true,
+   "hack": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "CHOICES",
+    "PIECES"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "CHOICES",
+    "PIECES"
+   ],
+   "detail": {
+    "path": "is2l/addons/hack-f1323126bc04.json",
+    "size": 5636,
+    "sha256": "9cb9684c007bb8c29abba72d34e3f83360bb0480686d4e8ffcc4b112be015736"
+   }
+  },
+  {
+   "key": "pokemon-emerald-fd40ba24",
+   "game": "Pokemon Emerald",
+   "revision": "Un-Nerf with all choices",
+   "platform": "gba",
+   "generation": 3,
+   "clean_sha1": "f3ae088181bf583e55daf962a92bb46f4f1d07b7",
+   "title_id": null,
+   "base_build_sha1": "fd40ba24f02ad1c04e401edcfa0542cd4f2a0d34",
+   "entries": [
+    "Pokemon Emerald Un-Nerf choices plus level 255 and EV total (untested)",
+    "Pokemon Emerald Un-Nerf choices with level 255 and EV total (untested)",
+    "Pokemon Emerald Un-Nerf all choices q4 (untested)",
+    "Pokemon Emerald Un-Nerf all plus choices q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-emerald-fd40ba24.json",
+    "size": 3965,
+    "sha256": "dcb02b19961304dc530dbf2edc03ae0cb505613d5b57dada5e929f924f261e88"
+   }
+  },
+  {
+   "key": "pokemon-firered-62d3676e",
+   "game": "Pokemon FireRed",
+   "revision": "Un-Nerf with all choices",
+   "platform": "gba",
+   "generation": 3,
+   "clean_sha1": "41cb23d8dccc8ebd7c649cd8fbb58eeace6e2fdc",
+   "title_id": null,
+   "base_build_sha1": "62d3676e5ec824aa83b53b27544a7265dee8d466",
+   "entries": [
+    "Pokemon FireRed Un-Nerf choices plus level 255 and EV total (untested)",
+    "Pokemon FireRed Un-Nerf choices with level 255 and EV total (untested)",
+    "Pokemon FireRed Un-Nerf all choices q4 (untested)",
+    "Pokemon FireRed Un-Nerf all choices q4 (untested)",
+    "Pokemon FireRed Un-Nerf plus choices q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-firered-62d3676e.json",
+    "size": 3985,
+    "sha256": "d672d47339063392821eb93841a609b32c50c39831aaa8788043ba12768f4c57"
+   }
+  },
+  {
+   "key": "pokemon-leafgreen-43b26fa1",
+   "game": "Pokemon LeafGreen",
+   "revision": "Un-Nerf with all choices",
+   "platform": "gba",
+   "generation": 3,
+   "clean_sha1": "574fa542ffebb14be69902d1d36f1ec0a4afd71e",
+   "title_id": null,
+   "base_build_sha1": "43b26fa148d05fa93871e766ad5ce6462ab1e2af",
+   "entries": [
+    "Pokemon LeafGreen Un-Nerf choices plus level 255 and EV total (untested)",
+    "Pokemon LeafGreen Un-Nerf choices with level 255 and EV total (untested)",
+    "Pokemon LeafGreen Un-Nerf all choices q4 (untested)",
+    "Pokemon LeafGreen Un-Nerf all choices q4 (untested)",
+    "Pokemon LeafGreen Un-Nerf plus choices q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-leafgreen-43b26fa1.json",
+    "size": 4015,
+    "sha256": "df556b25cea1b2a730bea72570b77ff92813ecf4f91b4b43702beb30e92cd4ce"
+   }
+  },
+  {
+   "key": "pokemon-ruby-245e393b",
+   "game": "Pokemon Ruby",
+   "revision": "Un-Nerf with all choices",
+   "platform": "gba",
+   "generation": 3,
+   "clean_sha1": "f28b6ffc97847e94a6c21a63cacf633ee5c8df1e",
+   "title_id": null,
+   "base_build_sha1": "245e393bc9c7d42ef48193be5d1fc31a7abbf4a5",
+   "entries": [
+    "Pokemon Ruby Un-Nerf choices plus level 255 and EV total (untested)",
+    "Pokemon Ruby Un-Nerf choices with level 255 and EV total (untested)",
+    "Pokemon Ruby Un-Nerf all choices q3 (untested)",
+    "Pokemon Ruby Un-Nerf plus choices q3 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-ruby-245e393b.json",
+    "size": 4003,
+    "sha256": "839e9a7b89565d5fa3cbe8fd0589b564bc4073c8b73b77a1c6fb9d8e51bc21f9"
+   }
+  },
+  {
+   "key": "pokemon-ruby-c50271f1",
+   "game": "Pokemon Ruby",
+   "revision": "Un-Nerf with all choices (in-place pipeline)",
+   "platform": "gba",
+   "generation": 3,
+   "clean_sha1": "f28b6ffc97847e94a6c21a63cacf633ee5c8df1e",
+   "title_id": null,
+   "base_build_sha1": "c50271f1242e8af2e7d4cebe70803ef32cb78e97",
+   "entries": [
+    "Pokemon Ruby Un-Nerf choices plus level 255 and EV total pipeline (untested)",
+    "Pokemon Ruby Un-Nerf choices with level 255 and EV total (untested)",
+    "Pokemon Ruby Un-Nerf all choices q3 (untested)",
+    "Pokemon Ruby Un-Nerf all choices q3 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-ruby-c50271f1.json",
+    "size": 3933,
+    "sha256": "4a79579b543322e0bc9ec667b436f745a22800d5108822c25adc364735b7c286"
+   }
+  },
+  {
+   "key": "pokemon-sapphire-d98921f1",
+   "game": "Pokemon Sapphire",
+   "revision": "Un-Nerf with all choices (in-place pipeline)",
+   "platform": "gba",
+   "generation": 3,
+   "clean_sha1": "3ccbbd45f8553c36463f13b938e833f652b793e4",
+   "title_id": null,
+   "base_build_sha1": "d98921f1001b0b7e45ec2a5828e1241502f75d6c",
+   "entries": [
+    "Pokemon Sapphire Un-Nerf choices plus level 255 and EV total pipeline (untested)",
+    "Pokemon Sapphire Un-Nerf choices with level 255 and EV total (untested)",
+    "Pokemon Sapphire Un-Nerf all choices q3 (untested)",
+    "Pokemon Sapphire Un-Nerf all choices q3 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-sapphire-d98921f1.json",
+    "size": 3993,
+    "sha256": "1ebff968e3c72edb1ec73b4157d3bd3e30403817d744da73ee1f655a409eb0aa"
+   }
+  },
+  {
+   "key": "pokemon-sapphire-f196b4df",
+   "game": "Pokemon Sapphire",
+   "revision": "Un-Nerf with all choices",
+   "platform": "gba",
+   "generation": 3,
+   "clean_sha1": "3ccbbd45f8553c36463f13b938e833f652b793e4",
+   "title_id": null,
+   "base_build_sha1": "f196b4dfc58dd8dcaa5321425b8c4e8789818d36",
+   "entries": [
+    "Pokemon Sapphire Un-Nerf choices plus level 255 and EV total (untested)",
+    "Pokemon Sapphire Un-Nerf choices with level 255 and EV total (untested)",
+    "Pokemon Sapphire Un-Nerf all choices q3 (untested)",
+    "Pokemon Sapphire Un-Nerf plus choices q3 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-sapphire-f196b4df.json",
+    "size": 4063,
+    "sha256": "9fe64059605f478031af97aa8b7e8b063b0963a9092b179af3e0a619616a30f0"
+   }
+  },
+  {
+   "key": "following-renegade-platinum-2-0-hack-frp-pieces-rev-0-10badd2d",
+   "game": "Following Renegade Platinum 2.0",
+   "revision": "hack-frp+pieces (rev 0)",
+   "platform": "nds",
+   "generation": 4,
+   "clean_sha1": null,
+   "title_id": null,
+   "base_build_sha1": "10badd2ddabf8acd3de10155ef7acbc5ed29f113",
+   "entries": [],
+   "draft": true,
+   "hack": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/following-renegade-platinum-2-0-hack-frp-pieces-rev-0-10badd2d.json",
+    "size": 7151,
+    "sha256": "1e0e515275e3fe8c13c4b0e6ccb3193bbe37a4b0fb84d1c53439d05d4978d14e"
+   }
+  },
+  {
+   "key": "following-renegade-platinum-2-0-hack-frp-rev-0-688f7b1c",
+   "game": "Following Renegade Platinum 2.0",
+   "revision": "hack-frp (rev 0)",
+   "platform": "nds",
+   "generation": 4,
+   "clean_sha1": null,
+   "title_id": null,
+   "base_build_sha1": "688f7b1c9e01fee19f2f719e4b2045afb23a28e7",
+   "entries": [],
+   "draft": true,
+   "hack": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "PIECES"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "PIECES"
+   ],
+   "detail": {
+    "path": "is2l/addons/following-renegade-platinum-2-0-hack-frp-rev-0-688f7b1c.json",
+    "size": 13791,
+    "sha256": "2f6fca8bba18546166ffc79a2fe8b771460f982700e67a8584e5cbab01fb780a"
+   }
+  },
+  {
+   "key": "pokemon-diamond-689221c9",
+   "game": "Pokemon Diamond",
+   "revision": "Un-Nerf with the post-game (q4)",
+   "platform": "nds",
+   "generation": 4,
+   "clean_sha1": "a46233d8b79a69ea87aa295a0efad5237d02841e",
+   "title_id": null,
+   "base_build_sha1": "689221c95bf32f77d5066a78d2c9de9ba9296e8c",
+   "entries": [
+    "Pokemon Diamond post-game q4 plus level 255 and EV total (untested)",
+    "Pokemon Diamond post-game q4 with level 255 and EV total (untested)",
+    "Pokemon Diamond post-game q4 (untested)",
+    "Pokemon Diamond Un-Nerf plus post-game q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-diamond-689221c9.json",
+    "size": 6833,
+    "sha256": "43404ff77712542cff8614ac96e611df394b2cffeb25eb34c9c1333eb60c2f0d"
+   }
+  },
+  {
+   "key": "pokemon-heartgold-082f8093",
+   "game": "Pokemon HeartGold",
+   "revision": "Un-Nerf with the post-game (q4)",
+   "platform": "nds",
+   "generation": 4,
+   "clean_sha1": "4fcded0e2713dc03929845de631d0932ea2b5a37",
+   "title_id": null,
+   "base_build_sha1": "082f809379e4284f5dc6dac10aa72d38e842309c",
+   "entries": [
+    "Pokemon HeartGold post-game q4 plus level 255 and EV total (untested)",
+    "Pokemon HeartGold post-game q4 with level 255 and EV total (untested)",
+    "Pokemon HeartGold post-game q4 (untested)",
+    "Pokemon HeartGold post-game q4 (untested)",
+    "Pokemon HeartGold Un-Nerf plus post-game q4 (untested)",
+    "Pokemon HeartGold Un-Nerf plus post-game q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-heartgold-082f8093.json",
+    "size": 25014,
+    "sha256": "4d0073efe831c9f3beb07cb5d90d44e45972d550f131f4654558c9823a335b37"
+   }
+  },
+  {
+   "key": "pokemon-pearl-e32a2f5a",
+   "game": "Pokemon Pearl",
+   "revision": "Un-Nerf with the post-game (q4)",
+   "platform": "nds",
+   "generation": 4,
+   "clean_sha1": "99083bf15ec7c6b81b4ba241ee10abd9e80999ac",
+   "title_id": null,
+   "base_build_sha1": "e32a2f5aba474902fda0b3c70a7e5b51e075c005",
+   "entries": [
+    "Pokemon Pearl post-game q4 plus level 255 and EV total (untested)",
+    "Pokemon Pearl post-game q4 with level 255 and EV total (untested)",
+    "Pokemon Pearl post-game q4 (untested)",
+    "Pokemon Pearl Un-Nerf plus post-game q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-pearl-e32a2f5a.json",
+    "size": 6795,
+    "sha256": "f408d8fa2fcb5d91d1fb208061b8d08e7b5f366f71a211179880592575cb3bf2"
+   }
+  },
+  {
+   "key": "pokemon-platinum-0848fa64",
+   "game": "Pokemon Platinum",
+   "revision": "Un-Nerf with the post-game (q4c)",
+   "platform": "nds",
+   "generation": 4,
+   "clean_sha1": "ce81046eda7d232513069519cb2085349896dec7",
+   "title_id": null,
+   "base_build_sha1": "0848fa64efdf2ca848e2b542b4f62b2984d38434",
+   "entries": [
+    "Pokemon Platinum post-game q4c plus level 255 and EV total (untested)",
+    "Pokemon Platinum post-game q4c with level 255 and EV total (untested)",
+    "Pokemon Platinum post-game q4c (untested)",
+    "Pokemon Platinum Un-Nerf Full q4c plus post-game (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-platinum-0848fa64.json",
+    "size": 6799,
+    "sha256": "559fee9d9616e99f79b8e75d666227b22f3657a0bc4e3a90a33a5c1273340507"
+   }
+  },
+  {
+   "key": "pokemon-soulsilver-a758ca27",
+   "game": "Pokemon SoulSilver",
+   "revision": "Un-Nerf with the post-game (q4)",
+   "platform": "nds",
+   "generation": 4,
+   "clean_sha1": "f8dc38ea20c17541a43b58c5e6d18c1732c7e582",
+   "title_id": null,
+   "base_build_sha1": "a758ca270114ca4340bcb0cea29b66bd10993a15",
+   "entries": [
+    "Pokemon SoulSilver post-game q4 plus level 255 and EV total (untested)",
+    "Pokemon SoulSilver post-game q4 with level 255 and EV total (untested)",
+    "Pokemon SoulSilver post-game q4 (untested)",
+    "Pokemon SoulSilver post-game q4 (untested)",
+    "Pokemon SoulSilver Un-Nerf plus post-game q4 (untested)",
+    "Pokemon SoulSilver Un-Nerf plus post-game q4 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-soulsilver-a758ca27.json",
+    "size": 25091,
+    "sha256": "5487e997c6e9b666a469ba7a083cfc2623b96cff41dbcf280e69c618ec278ed4"
+   }
+  },
+  {
+   "key": "blaze-black-2-redux-1-4-1-hack-bb2r-f29ab681",
+   "game": "Blaze Black 2 Redux 1.4.1",
+   "revision": "hack-bb2r",
+   "platform": "nds",
+   "generation": 5,
+   "clean_sha1": null,
+   "title_id": null,
+   "base_build_sha1": "f29ab681b6930d2b61b77e1073dde4d6a849ec97",
+   "entries": [],
+   "draft": true,
+   "hack": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "PIECES"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "PIECES"
+   ],
+   "detail": {
+    "path": "is2l/addons/blaze-black-2-redux-1-4-1-hack-bb2r-f29ab681.json",
+    "size": 51597,
+    "sha256": "6ede8a900d62f5b8b68666e86d800bdf3afb56d3b198d31f1e7a2712b8fde2d5"
+   }
+  },
+  {
+   "key": "blaze-black-2-redux-1-4-1-hack-bb2r-pieces-ec79d4a4",
+   "game": "Blaze Black 2 Redux 1.4.1",
+   "revision": "hack-bb2r+pieces",
+   "platform": "nds",
+   "generation": 5,
+   "clean_sha1": null,
+   "title_id": null,
+   "base_build_sha1": "ec79d4a476cf0cd9b11dde508d245c67e5016363",
+   "entries": [],
+   "draft": true,
+   "hack": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/blaze-black-2-redux-1-4-1-hack-bb2r-pieces-ec79d4a4.json",
+    "size": 26642,
+    "sha256": "bee15c8af3858d920c87a520a57b2ce85f59ef80ec5fa54fb735da2f9275f9de"
+   }
+  },
+  {
+   "key": "blaze-black-2-redux-evless-1-4-1-hack-bb2r-evless-61bdf9d8",
+   "game": "Blaze Black 2 Redux EVless 1.4.1",
+   "revision": "hack-bb2r-evless",
+   "platform": "nds",
+   "generation": 5,
+   "clean_sha1": null,
+   "title_id": null,
+   "base_build_sha1": "61bdf9d88d9126450b85c0dc32719b4a6b83bb62",
+   "entries": [],
+   "draft": true,
+   "hack": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "PIECES"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "PIECES"
+   ],
+   "detail": {
+    "path": "is2l/addons/blaze-black-2-redux-evless-1-4-1-hack-bb2r-evless-61bdf9d8.json",
+    "size": 53832,
+    "sha256": "789dec4d2bb8a91ad8e185865f3d832d0efd7816c450ed3422d454fe435c2b58"
+   }
+  },
+  {
+   "key": "blaze-black-2-redux-evless-1-4-1-hack-bb2r-evless-pieces-589f4543",
+   "game": "Blaze Black 2 Redux EVless 1.4.1",
+   "revision": "hack-bb2r-evless+pieces",
+   "platform": "nds",
+   "generation": 5,
+   "clean_sha1": null,
+   "title_id": null,
+   "base_build_sha1": "589f4543962cc27817deedaaf17c374199056f3b",
+   "entries": [],
+   "draft": true,
+   "hack": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/blaze-black-2-redux-evless-1-4-1-hack-bb2r-evless-pieces-589f4543.json",
+    "size": 27756,
+    "sha256": "8ca5692f64506f10e4169bfe10ffb49fc367b8fa04d48c60e65fe0a72814cfd8"
+   }
+  },
+  {
+   "key": "pokemon-black-2-d3ab3039",
+   "game": "Pokemon Black 2",
+   "revision": "Un-Nerf with the post-game (q5)",
+   "platform": "nds",
+   "generation": 5,
+   "clean_sha1": "e51e6dfb8678a3d19dcd2a10691b96a569ca0abb",
+   "title_id": null,
+   "base_build_sha1": "d3ab3039b9622f5166d918124de052319da3dbd9",
+   "entries": [
+    "Pokemon Black 2 post-game q5 plus level 255 and EV total (untested)",
+    "Pokemon Black 2 post-game q5 with level 255 and EV total (untested)",
+    "Pokemon Black 2 post-game q5 (untested)",
+    "Pokemon Black 2 Un-Nerf plus post-game q5 (untested)",
+    "Pokemon Black 2 Un-Nerf choices plus post-game q5 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-black-2-d3ab3039.json",
+    "size": 25570,
+    "sha256": "e182a88f358baaaf991d3ddc94a0bebfe3c7c90520220150d6dbe2899135d45a"
+   }
+  },
+  {
+   "key": "pokemon-black-3c1c6220",
+   "game": "Pokemon Black",
+   "revision": "Un-Nerf with the post-game (q5)",
+   "platform": "nds",
+   "generation": 5,
+   "clean_sha1": "26ad0b9967aa279c4a266ee69f52b9b2332399a5",
+   "title_id": null,
+   "base_build_sha1": "3c1c6220fe34a26ff2ebb63c135ff682be775361",
+   "entries": [
+    "Pokemon Black post-game q5 plus level 255 and EV total (untested)",
+    "Pokemon Black post-game q5 with level 255 and EV total (untested)",
+    "Pokemon Black post-game q5 (untested)",
+    "Pokemon Black Un-Nerf plus post-game q5 (untested)",
+    "Pokemon Black Un-Nerf choices plus post-game q5 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-black-3c1c6220.json",
+    "size": 25403,
+    "sha256": "7c98b0b2b5b11ef1907ba4543f03b0b49b7057539e9d424200fc9f6f74ea2d50"
+   }
+  },
+  {
+   "key": "pokemon-white-2-390a2450",
+   "game": "Pokemon White 2",
+   "revision": "Un-Nerf with the post-game (q5)",
+   "platform": "nds",
+   "generation": 5,
+   "clean_sha1": "b5d7490be7b415b8f1e672a53e978a9cc667e56a",
+   "title_id": null,
+   "base_build_sha1": "390a2450346dcd0a720670a5e52e52a77ae7427a",
+   "entries": [
+    "Pokemon White 2 post-game q5 plus level 255 and EV total (untested)",
+    "Pokemon White 2 post-game q5 with level 255 and EV total (untested)",
+    "Pokemon White 2 post-game q5 (untested)",
+    "Pokemon White 2 Un-Nerf plus post-game q5 (untested)",
+    "Pokemon White 2 Un-Nerf choices plus post-game q5 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-white-2-390a2450.json",
+    "size": 25570,
+    "sha256": "da16f5bb2026ac2ce03c93609bac61e7aaf9a2d9b2d51f02f2a60a3c57900ccf"
+   }
+  },
+  {
+   "key": "pokemon-white-41e2801c",
+   "game": "Pokemon White",
+   "revision": "Un-Nerf with the post-game (q5)",
+   "platform": "nds",
+   "generation": 5,
+   "clean_sha1": "bc696a0dfb448c7b3a8a206f0f8214411a039208",
+   "title_id": null,
+   "base_build_sha1": "41e2801cf96f362487256021207a8961972b537a",
+   "entries": [
+    "Pokemon White post-game q5 plus level 255 and EV total (untested)",
+    "Pokemon White post-game q5 with level 255 and EV total (untested)",
+    "Pokemon White post-game q5 (untested)",
+    "Pokemon White Un-Nerf plus post-game q5 (untested)",
+    "Pokemon White Un-Nerf choices plus post-game q5 (untested)"
+   ],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/pokemon-white-41e2801c.json",
+    "size": 25403,
+    "sha256": "bbfb968666cbee807bdfc8f26907ed7c0675d08dd9b677bf6272d39d6774c780"
+   }
+  },
+  {
+   "key": "volt-white-2-redux-1-4-1-hack-vw2r-5d9898d2",
+   "game": "Volt White 2 Redux 1.4.1",
+   "revision": "hack-vw2r",
+   "platform": "nds",
+   "generation": 5,
+   "clean_sha1": null,
+   "title_id": null,
+   "base_build_sha1": "5d9898d237f03cca4d10dc6f956fefc189a759cf",
+   "entries": [],
+   "draft": true,
+   "hack": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "PIECES"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "PIECES"
+   ],
+   "detail": {
+    "path": "is2l/addons/volt-white-2-redux-1-4-1-hack-vw2r-5d9898d2.json",
+    "size": 51485,
+    "sha256": "b840cdbf9232dd5f7dc4a0904f3f5c2677b3efe494f59bff12818602ae04ba8b"
+   }
+  },
+  {
+   "key": "volt-white-2-redux-1-4-1-hack-vw2r-pieces-9bc2b668",
+   "game": "Volt White 2 Redux 1.4.1",
+   "revision": "hack-vw2r+pieces",
+   "platform": "nds",
+   "generation": 5,
+   "clean_sha1": null,
+   "title_id": null,
+   "base_build_sha1": "9bc2b66822e1cf3740ff87a493ce9a12628354d7",
+   "entries": [],
+   "draft": true,
+   "hack": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/volt-white-2-redux-1-4-1-hack-vw2r-pieces-9bc2b668.json",
+    "size": 26586,
+    "sha256": "0f5c15791c3d1517cd7e7e37eb5638d0289761123a0f775733edb72a0a5fb42b"
+   }
+  },
+  {
+   "key": "volt-white-2-redux-evless-1-4-1-hack-vw2r-evless-218ef32b",
+   "game": "Volt White 2 Redux EVless 1.4.1",
+   "revision": "hack-vw2r-evless",
+   "platform": "nds",
+   "generation": 5,
+   "clean_sha1": null,
+   "title_id": null,
+   "base_build_sha1": "218ef32b2fbaa852db199f03a8a71b3a0286fdc6",
+   "entries": [],
+   "draft": true,
+   "hack": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "PIECES"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "PIECES"
+   ],
+   "detail": {
+    "path": "is2l/addons/volt-white-2-redux-evless-1-4-1-hack-vw2r-evless-218ef32b.json",
+    "size": 53720,
+    "sha256": "00614ebc54131017f62ebd0efa69422147890a74eb25bda0e3bac98666b782c6"
+   }
+  },
+  {
+   "key": "volt-white-2-redux-evless-1-4-1-hack-vw2r-evless-pieces-fab2a398",
+   "game": "Volt White 2 Redux EVless 1.4.1",
+   "revision": "hack-vw2r-evless+pieces",
+   "platform": "nds",
+   "generation": 5,
+   "clean_sha1": null,
+   "title_id": null,
+   "base_build_sha1": "fab2a398d8795a8ffc589f021b4f546c5a538d0a",
+   "entries": [],
+   "draft": true,
+   "hack": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/volt-white-2-redux-evless-1-4-1-hack-vw2r-evless-pieces-fab2a398.json",
+    "size": 27700,
+    "sha256": "aefdb360d5cbf143eb51a4f87b86db0662be61ed0b93e252a5d2509064ec2a90"
+   }
+  },
+  {
+   "key": "let-s-go-eevee-1-0-2",
+   "game": "Let's Go Eevee",
+   "revision": "1.0.2",
+   "platform": "switch",
+   "generation": 1,
+   "clean_sha1": null,
+   "title_id": "0100187003A36000",
+   "base_build_sha1": null,
+   "entries": [],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL",
+    "GIFTSBOTH"
+   ],
+   "built": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL",
+    "GIFTSBOTH"
+   ],
+   "detail": {
+    "path": "is2l/addons/let-s-go-eevee-1-0-2.json",
+    "size": 3297,
+    "sha256": "104e466212e934d889ded39471022339d8c12d30237785349026fea9077d49a2"
+   }
+  },
+  {
+   "key": "let-s-go-eevee-hack-pokemon-lets-go-polished-pikachu-enhanced-eevee",
+   "game": "Let's Go Eevee",
+   "revision": "hack-pokemon-lets-go-polished-pikachu-enhanced-eevee",
+   "platform": "switch",
+   "generation": 1,
+   "clean_sha1": null,
+   "title_id": "0100187003A36000",
+   "base_build_sha1": "11f40851041dc3f54ead51e2c6f462e3627c1185",
+   "entries": [],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL",
+    "GIFTSBOTH"
+   ],
+   "built": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL",
+    "GIFTSBOTH"
+   ],
+   "detail": {
+    "path": "is2l/addons/let-s-go-eevee-hack-pokemon-lets-go-polished-pikachu-enhanced-eevee.json",
+    "size": 3641,
+    "sha256": "65203cb2bbfa494b3594a320326aab7468d4ddd874d90001c1e3539be7e89cf3"
+   }
+  },
+  {
+   "key": "let-s-go-pikachu-1-0-2",
+   "game": "Let's Go Pikachu",
+   "revision": "1.0.2",
+   "platform": "switch",
+   "generation": 1,
+   "clean_sha1": null,
+   "title_id": "010003F003A34000",
+   "base_build_sha1": null,
+   "entries": [],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL",
+    "GIFTSBOTH"
+   ],
+   "built": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL",
+    "GIFTSBOTH"
+   ],
+   "detail": {
+    "path": "is2l/addons/let-s-go-pikachu-1-0-2.json",
+    "size": 3311,
+    "sha256": "b955d93d651c647d2f36a30b22612972b008ee262aa8dd0f69cfacf2a8c7c45d"
+   }
+  },
+  {
+   "key": "let-s-go-pikachu-hack-pokemon-lets-go-polished-pikachu-enhanced-eevee",
+   "game": "Let's Go Pikachu",
+   "revision": "hack-pokemon-lets-go-polished-pikachu-enhanced-eevee",
+   "platform": "switch",
+   "generation": 1,
+   "clean_sha1": null,
+   "title_id": "010003F003A34000",
+   "base_build_sha1": "d61dc4715f927d98e4ac2f78c700cd440cb4de68",
+   "entries": [],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL",
+    "GIFTSBOTH"
+   ],
+   "built": [
+    "LEVEL255",
+    "REMATCH",
+    "REMATCH_POOL",
+    "GIFTSBOTH"
+   ],
+   "detail": {
+    "path": "is2l/addons/let-s-go-pikachu-hack-pokemon-lets-go-polished-pikachu-enhanced-eevee.json",
+    "size": 3655,
+    "sha256": "d375298ede22747ddeb21311455bd3f77f902c6e5e79a323197f1b7341af88ce"
+   }
+  },
+  {
+   "key": "switch-brilliant-diamond",
+   "game": "Pokemon Brilliant Diamond",
+   "revision": "",
+   "platform": "switch",
+   "generation": 8,
+   "clean_sha1": null,
+   "title_id": "0100000011D90000",
+   "base_build_sha1": "025001a195f1252b4aafab8cd824821f36814cdf",
+   "entries": [],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "ARCEUS",
+    "BOTHOPTIONS",
+    "GIFTS",
+    "LEGENDS",
+    "ROAMERS",
+    "STARTERS"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "ARCEUS",
+    "BOTHOPTIONS",
+    "GIFTS",
+    "LEGENDS",
+    "ROAMERS",
+    "STARTERS"
+   ],
+   "detail": {
+    "path": "is2l/addons/switch-brilliant-diamond.json",
+    "size": 45162,
+    "sha256": "9818ff16e19ae2276183ed5371ce1c320cd4c3e53374bdfc425e7ee5a960112b"
+   }
+  },
+  {
+   "key": "switch-legends-arceus",
+   "game": "Pokemon Legends: Arceus",
+   "revision": "1.1.1",
+   "platform": "switch",
+   "generation": 8,
+   "clean_sha1": null,
+   "title_id": "01001F5010DFA000",
+   "base_build_sha1": "817b67e397c408a62c024ea54c7e1846424cbb07",
+   "entries": [],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/switch-legends-arceus.json",
+    "size": 5375,
+    "sha256": "c8947934ab77321678451d7ceacebc899a64cfc022bc8053fbd3e91904bdfeda"
+   }
+  },
+  {
+   "key": "switch-legends-z-a",
+   "game": "Pokemon Legends: Z-A",
+   "revision": "",
+   "platform": "switch",
+   "generation": 8,
+   "clean_sha1": null,
+   "title_id": "0100F43008C44000",
+   "base_build_sha1": null,
+   "entries": [],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL"
+   ],
+   "detail": {
+    "path": "is2l/addons/switch-legends-z-a.json",
+    "size": 1353,
+    "sha256": "541c2bcd5b1af2ccde25727cc9d3cb8dbbddcb1188464f5f93d74cfb61d78a8d"
+   }
+  },
+  {
+   "key": "switch-shield",
+   "game": "Pokemon Shield",
+   "revision": "1.3.1",
+   "platform": "switch",
+   "generation": 8,
+   "clean_sha1": null,
+   "title_id": "01008DB008C2C000",
+   "base_build_sha1": "3cec1f5b87de0452363ed0c0a858d8f7e79a7c7d",
+   "entries": [],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "RETURNS"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "RETURNS"
+   ],
+   "detail": {
+    "path": "is2l/addons/switch-shield.json",
+    "size": 10357,
+    "sha256": "579d4ef87f40f422b7faa7f4490053e31d5ab28314a57ceea68dadeef55d9c91"
+   }
+  },
+  {
+   "key": "switch-shining-pearl",
+   "game": "Pokemon Shining Pearl",
+   "revision": "",
+   "platform": "switch",
+   "generation": 8,
+   "clean_sha1": null,
+   "title_id": "010018E011D92000",
+   "base_build_sha1": "1afebd3d37ec63cf6772f2dace1be64738138ff2",
+   "entries": [],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "ARCEUS",
+    "BOTHOPTIONS",
+    "GIFTS",
+    "LEGENDS",
+    "ROAMERS",
+    "STARTERS"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "ARCEUS",
+    "BOTHOPTIONS",
+    "GIFTS",
+    "LEGENDS",
+    "ROAMERS",
+    "STARTERS"
+   ],
+   "detail": {
+    "path": "is2l/addons/switch-shining-pearl.json",
+    "size": 44874,
+    "sha256": "88f8838258a8a35d3eee399f0c303f55738c2fecb881d43953c23e4a837e254d"
+   }
+  },
+  {
+   "key": "switch-sword",
+   "game": "Pokemon Sword",
+   "revision": "1.3.1",
+   "platform": "switch",
+   "generation": 8,
+   "clean_sha1": null,
+   "title_id": "0100ABF008968000",
+   "base_build_sha1": "afbbb210519587bf48df49eefc1bc5030795a45e",
+   "entries": [],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "RETURNS"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL",
+    "RETURNS"
+   ],
+   "detail": {
+    "path": "is2l/addons/switch-sword.json",
+    "size": 10317,
+    "sha256": "78d2a573a49206527b3091e7a12d8c6ce4240dab82e767adaf81686297636db5"
+   }
+  },
+  {
+   "key": "switch-scarlet",
+   "game": "Pokemon Scarlet",
+   "revision": "3.0.1",
+   "platform": "switch",
+   "generation": 9,
+   "clean_sha1": null,
+   "title_id": "0100A3D008C5C000",
+   "base_build_sha1": "1d69eb6e4c9769ee2e5b3990514d003a379af458",
+   "entries": [],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/switch-scarlet.json",
+    "size": 27610,
+    "sha256": "61b7a9e6b9c4dd0a0ea98e27ecce1c79e8985096ce8af78f3ed68df15ebf52dd"
+   }
+  },
+  {
+   "key": "switch-violet",
+   "game": "Pokemon Violet",
+   "revision": "3.0.1",
+   "platform": "switch",
+   "generation": 9,
+   "clean_sha1": null,
+   "title_id": "01008F6008C5E000",
+   "base_build_sha1": "017668971b6220e5aaab7641686c3b773570d0f7",
+   "entries": [],
+   "draft": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL",
+    "FACILITY255",
+    "FACILITYHACKMONS",
+    "FACILITYHACKMONS_POOL",
+    "REMATCH",
+    "REMATCH_POOL"
+   ],
+   "detail": {
+    "path": "is2l/addons/switch-violet.json",
+    "size": 27521,
+    "sha256": "beb18e4934c001a9c4cf2aa75a8ac457037df4599664f3c7b2f6a88696278ca9"
+   }
+  }
+ ]
+}

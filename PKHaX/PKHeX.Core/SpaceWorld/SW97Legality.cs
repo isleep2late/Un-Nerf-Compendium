@@ -110,25 +110,74 @@ public static class SW97Legality
 
         bool gold = IsGold(build);
         var native = gold ? NativeGold : NativeSilver;
-        bool speciesNative = native.Contains(species) || (IsUnNerf(build) && (gold ? Route23Gold : Route23Silver).Contains(species));
+        bool route23 = IsUnNerf(build) && (gold ? Route23Gold : Route23Silver).Contains(species); // PKHaX
+        bool speciesNative = native.Contains(species) || route23;
         bool itemNative = SW97Items.IsNativeHeld(heldItem);
         var demoName = gold ? GoldPlayer : SilverPlayer;
-        bool otNative = otName == demoName;
+        bool otNative = otName == demoName || otName == SW97Tables.EnglishPlayer; // PKHaX: the English translation's demo name
+        int floor = NativeLevelFloor(gold, species, native.Contains(species), route23); // PKHaX
+        bool levelNative = level >= Math.Max(2, floor) && level <= 100; // PKHaX
+        var levelUpOnly = MovesOutside(species, level, moves, false); // PKHaX
+        bool movesNative = levelUpOnly.Count == 0; // PKHaX
 
-        if (speciesNative && itemNative && otNative && level is >= 2 and <= 100)
-            return new SW97Verdict(SW97Badge.Native, flags, ["Moves are not checked against the learnset yet."]);
+        if (speciesNative && itemNative && otNative && levelNative && movesNative) // PKHaX
+            return new SW97Verdict(SW97Badge.Native, flags, ["Moves are judged against the level-up learnset the demo engine reads (" + SW97Tables.Source + ")."]); // PKHaX
 
         if (!speciesNative)
             reasons.Add("This species is not found in normal play of this build.");
         if (!itemNative)
             reasons.Add("Held items in normal play are none, Berry or Apple.");
         if (!otNative)
-            reasons.Add("The original trainer in normal play is the build's fixed name, " + demoName + ".");
+            reasons.Add("The original trainer in normal play is the build's fixed name, " + demoName + " (" + SW97Tables.EnglishPlayer + " in the English translation)."); // PKHaX
+        if (speciesNative && !levelNative) // PKHaX
+            reasons.Add("Level " + level + " is below the lowest level this species is met at in this build (" + floor + ")."); // PKHaX
+        if (!movesNative) // PKHaX
+            reasons.Add("Not in its level-up learnset at level " + level + ": " + string.Join(", ", levelUpOnly) + "."); // PKHaX
 
         bool debugSpecies = species <= (IsUnNerf(build) ? 251 : 245);
-        if (IsDebug(build) && debugSpecies)
+        bool debugMoves = MovesOutside(species, level, moves, true).Count == 0; // PKHaX: debug field mode teaches any machine
+        bool debugItem = itemNative || SW97Tables.IsDebugBagItem(heldItem); // PKHaX
+        if (IsDebug(build) && debugSpecies && debugMoves && debugItem) // PKHaX
             return new SW97Verdict(SW97Badge.Debug, flags, reasons);
+        if (IsDebug(build) && debugSpecies && !debugMoves) // PKHaX
+            reasons.Add("A move is neither in its level-up learnset nor a TM/HM move, so not even the debug build teaches it."); // PKHaX
+        if (IsDebug(build) && debugSpecies && !debugItem) // PKHaX
+            reasons.Add("The held item is not in the debug bag or the debug mart."); // PKHaX
 
         return new SW97Verdict(SW97Badge.Hacked, flags, reasons);
+    }
+
+    public static bool IsNativeSpecies(SW97Build build, int species) => (IsGold(build) ? NativeGold : NativeSilver).Contains(species) // PKHaX
+        || (IsUnNerf(build) && (IsGold(build) ? Route23Gold : Route23Silver).Contains(species));
+
+    public const int Route23LevelFloor = 27; // PKHaX: the Un-Nerf Route 23 table's lowest level, used when the base data has no row
+
+    public static int NativeLevelFloor(bool gold, int species, bool nativeSpecies, bool route23) // PKHaX
+    {
+        int floor = 0;
+        if (nativeSpecies)
+            floor = SW97Tables.WildMinLevel(gold, species);
+        if (route23)
+        {
+            int r = SW97Tables.Route23MinLevel(gold, species);
+            if (r == 0)
+                r = Route23LevelFloor;
+            floor = floor == 0 ? r : Math.Min(floor, r);
+        }
+        return floor;
+    }
+
+    public static List<int> MovesOutside(int species, int level, ReadOnlySpan<int> moves, bool allowMachines) // PKHaX
+    {
+        var outside = new List<int>();
+        foreach (var m in moves)
+        {
+            if (m == 0 || SW97Tables.CanLearnByLevel(species, m, level))
+                continue;
+            if (allowMachines && SW97Tables.IsTmHmMove(m))
+                continue;
+            outside.Add(m);
+        }
+        return outside;
     }
 }

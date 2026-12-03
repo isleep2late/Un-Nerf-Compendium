@@ -117,6 +117,8 @@ public partial class Main : Form
         Menu_ShinyHelpers.Click += ClickShinyHelpers; // PKHaX
         Menu_Tools.DropDownOpening += (_, _) => Menu_ShinyHelpers.Enabled = C_SAV.SAV is { State.Exportable: true } and not FakeSaveFile; // PKHaX
 
+        AddUnNerfMenu();
+
         // Add translatable extra menu controls.
         Menu_Tools.DropDownItems.Add(new ToolStripSeparator());
         Troubleshooting.AddTroubleshootingControls(Menu_Tools, Plugins, true);
@@ -803,6 +805,7 @@ public partial class Main : Form
         Menu_Redo.Enabled = false;
 
         GameInfo.FilteredSources = new FilteredGameDataSource(sav, GameInfo.Sources, HaX);
+        BindUnNerf(sav);
         ResetSAVPKMEditors(sav);
         C_SAV.M.Reset();
 
@@ -816,6 +819,7 @@ public partial class Main : Form
         Settings.Startup.LoadSaveFile(path);
         if (Settings.Sounds.PlaySoundSAVLoad)
             SystemSounds.Asterisk.Play();
+        AskUnNerfOnce();
         return true;
     }
 

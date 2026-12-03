@@ -1,0 +1,1 @@
+Patch files the index lists that were not found under the searched folders (the Compendium may already hold them):

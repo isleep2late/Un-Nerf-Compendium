@@ -233,6 +233,11 @@ public abstract class GBPKM : PKM
         stats[3] = GetStat(p.SPE, IV_SPE, EV_SPE, lv);
         stats[4] = GetStat(p.SPA, IV_SPA, EV_SPA, lv);
         stats[5] = GetStat(p.SPD, IV_SPD, EV_SPD, lv);
+        if (lv > Experience.MaxLevel)
+        {
+            foreach (ref var stat in stats)
+                stat = Math.Min(stat, (ushort)999);
+        }
     }
 
     protected static ushort GetStat(int baseStat, int iv, int effort, byte level)

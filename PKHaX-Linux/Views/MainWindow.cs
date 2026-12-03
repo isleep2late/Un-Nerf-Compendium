@@ -30,7 +30,9 @@ public sealed class MainWindow : Window
 	private readonly TextBlock notes = new() { Foreground = DropPanel.Muted, FontSize = 11, TextWrapping = TextWrapping.Wrap };
 	private readonly StackPanel question = new() { Spacing = 6 };
 	private readonly ContentControl host = new();
+	private readonly ContentControl unNerfHost = new();
 	private readonly Button save;
+	private readonly Button unNerf;
 	private LinuxSaveSession? session;
 	private bool discardConfirmed;
 	private bool closeConfirmed;
@@ -62,7 +64,10 @@ public sealed class MainWindow : Window
 				status.Text = $"No save was opened: {ex.Message}";
 			}
 		};
-		var bar = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { open, save } };
+		unNerf = DropPanel.MakeButton("Un-Nerf rules and flags", DropPanel.Blue);
+		unNerf.IsEnabled = false;
+		unNerf.Click += (_, _) => ToggleUnNerf();
+		var bar = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { open, save, unNerf } };
 		var right = new StackPanel { Spacing = 8, Margin = new Thickness(12) };
 		right.Children.Add(bar);
 		right.Children.Add(fileLine);
@@ -70,6 +75,7 @@ public sealed class MainWindow : Window
 		right.Children.Add(writeLine);
 		right.Children.Add(question);
 		right.Children.Add(status);
+		right.Children.Add(unNerfHost);
 		right.Children.Add(host);
 		right.Children.Add(notes);
 		right.Children.Add(new TextBlock { Text = GapLine, Foreground = DropPanel.Muted, FontSize = 11, TextWrapping = TextWrapping.Wrap });
@@ -103,6 +109,7 @@ public sealed class MainWindow : Window
 		{
 			session?.Dispose();
 			session = null;
+			LinuxUnNerf.Bind(null);
 			HackOpen.Close();
 		};
 		if (start is { Length: > 0 } first)
@@ -172,7 +179,9 @@ public sealed class MainWindow : Window
 		discardConfirmed = false;
 		session?.Dispose();
 		session = null;
+		LinuxUnNerf.Bind(null);
 		host.Content = null;
+		unNerfHost.Content = null;
 		status.Text = "";
 		try
 		{
@@ -186,8 +195,10 @@ public sealed class MainWindow : Window
 			question.Children.Clear();
 			notes.Text = "";
 			save.IsEnabled = false;
+			unNerf.IsEnabled = false;
 			return Task.CompletedTask;
 		}
+		LinuxUnNerf.Bind(session);
 		Render();
 		return Task.CompletedTask;
 	}
@@ -214,7 +225,50 @@ public sealed class MainWindow : Window
 			_ => null,
 		};
 		notes.Text = r.Notes.Count == 0 ? "" : "Notes: " + string.Join("; ", r.Notes);
+		if (unNerfHost.Content is not null)
+			unNerfHost.Content = LinuxUnNerf.Bound is null ? null : new UnNerfView(s, UnNerfChanged);
 		Changed();
+	}
+
+	private void ToggleUnNerf()
+	{
+		if (session is not { } s || LinuxUnNerf.Bound is null)
+		{
+			unNerfHost.Content = null;
+			return;
+		}
+		unNerfHost.Content = unNerfHost.Content is null ? new UnNerfView(s, UnNerfChanged) : null;
+	}
+
+	private void UnNerfChanged()
+	{
+		if (session is not { } s)
+			return;
+		Question(s);
+		if (s.Result.Kind == OpenKind.Stock)
+			host.Content = new StockSaveView(s, Changed);
+		Changed();
+	}
+
+	private void AskUnNerf(LinuxSaveSession s)
+	{
+		if (LinuxUnNerf.State is not { Asking: true } state || LinuxUnNerf.Bound is null || !ReferenceEquals(s.Result.Stock, LinuxUnNerf.Bound))
+			return;
+		question.Children.Add(new TextBlock { Text = state.Question(), Foreground = DropPanel.Ink, TextWrapping = TextWrapping.Wrap });
+		question.Children.Add(new TextBlock { Text = state.Why(), Foreground = DropPanel.Muted, FontSize = 11, TextWrapping = TextWrapping.Wrap });
+		var accept = DropPanel.MakeButton("Yes, turn on", DropPanel.Blue);
+		accept.Click += (_, _) =>
+		{
+			LinuxUnNerf.Accept();
+			Render();
+		};
+		var decline = DropPanel.MakeButton("No, keep retail", DropPanel.Blue);
+		decline.Click += (_, _) =>
+		{
+			LinuxUnNerf.Decline();
+			Render();
+		};
+		question.Children.Add(new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6, Children = { accept, decline } });
 	}
 
 	private void AskToLose(string asked, string loseLabel, Action lose)
@@ -265,6 +319,7 @@ public sealed class MainWindow : Window
 			none.Click += async (_, _) => await OpenSaveAsync(s.SavePath, new OpenHint { NoKit = true });
 			question.Children.Add(none);
 		}
+		AskUnNerf(s);
 	}
 
 	private string? ApplyHack(PKHaX.Hacks.Editing.HackMonEditModel edit)
@@ -281,10 +336,12 @@ public sealed class MainWindow : Window
 		if (session is not { } s)
 		{
 			save.IsEnabled = false;
+			unNerf.IsEnabled = false;
 			writeLine.Text = "";
 			return;
 		}
 		save.IsEnabled = s.CanWrite;
+		unNerf.IsEnabled = LinuxUnNerf.Bound is not null && ReferenceEquals(s.Result.Stock, LinuxUnNerf.Bound);
 		writeLine.Text = s.WriteRefusal is { } refusal
 			? $"Read-only: {refusal}"
 			: $"{(s.Dirty ? "Changed, not written yet. " : "")}Save Changes Back first copies the file as opened to {s.FileName}.<date-time>.bak beside it, then writes.";

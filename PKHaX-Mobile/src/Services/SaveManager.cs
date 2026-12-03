@@ -58,6 +58,7 @@ public sealed class SaveManager
 		Handle = null;
 		originalBytes = null;
 		pending = null;
+		UnNerfSession.Bind(null, null);
 	}
 
 	public string? WriteRefusal =>
@@ -190,6 +191,7 @@ public sealed class SaveManager
 				Hack = result.Native;
 				Handle = handle;
 				originalBytes = asOpened;
+				UnNerfSession.Bind(null, null);
 				return null;
 			default:
 				if (result.Stock is not { } stock)
@@ -205,6 +207,7 @@ public sealed class SaveManager
 				Handle = handle;
 				originalBytes = asOpened;
 				stock.State.Edited = false;
+				UnNerfSession.Bind(stock, result.Kit is { } kit ? $"{kit.Kit.Key} {kit.Kit.Name} {handle.DisplayName}" : handle.DisplayName);
 				return null;
 		}
 	}
@@ -225,6 +228,7 @@ public sealed class SaveManager
 			spaceWorldLanguages.Apply(sw97); // PKHaX: a name language chosen by hand for this file is kept
 			Handle = handle;
 			originalBytes = asOpened;
+			UnNerfSession.Bind(null, null);
 			return null;
 		}
 		if (SaveStateAnalysis.TryAnalyze(bytes, handle.DisplayName) is { HasAnything: true } analysis)
@@ -253,6 +257,7 @@ public sealed class SaveManager
 				Save = session.Save;
 				Handle = handle;
 				originalBytes = asOpened; // PKHaX: never the array the SaveFile aliases
+				UnNerfSession.Bind(Save, handle.DisplayName);
 				return null;
 			}
 		}

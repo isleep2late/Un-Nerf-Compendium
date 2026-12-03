@@ -1,0 +1,36 @@
+{
+  "schema": "pkhax-profile/1",
+  "platform": "3ds",
+  "base": "ultra-moon-usa",
+  "headerFamily": "3ds:00040000001B5100",
+  "engine": {
+    "family": "ctr-gen7",
+    "version": "usum-1.0",
+    "ramLayout": "base",
+    "romLayout": "base"
+  },
+  "id": "ultra-moon-usa+unnerf-postgame-q6",
+  "displayName": "Pokemon Ultra Moon (Un-Nerf post-game) - post-game build q6, untested",
+  "kind": "unnerf",
+  "inherits": "ultra-moon-usa",
+  "parent": "ultra-moon-usa",
+  "match": [
+    {
+      "titleId": "00040000001B5100",
+      "codeSha1": "bd9cd40578f909b367ea98778b5d6c7cfd087119",
+      "modSet": "93638bc63595ab6a41e6c7089eef8b24be5ebe626a18258807723d3030b31975",
+      "updateVersion": 0,
+      "label": "mods"
+    }
+  ],
+  "save": {
+    "variant": "vanilla:SAV7USUM"
+  },
+  "sources": [
+    {
+      "kind": "measurement",
+      "path": "tools/games/ctr/ctr-postgame-defs.json",
+      "note": "ultra-moon-usa+unnerf-postgame-q6 (azahar-mods): the mod set of the title's mods folder as the draft ships it (the code patch and 4 RomFS patch files), hashed by ModSetHash, and the SHA-1 of the clean game's code with that code patch applied (.text + .rodata), measured read-only by ProfileGen ctr-rows; untested draft, never run"
+    }
+  ]
+}
