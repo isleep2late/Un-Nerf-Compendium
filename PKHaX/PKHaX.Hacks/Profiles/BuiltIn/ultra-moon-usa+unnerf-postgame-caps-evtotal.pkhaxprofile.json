@@ -1,0 +1,36 @@
+{
+  "schema": "pkhax-profile/1",
+  "platform": "3ds",
+  "base": "ultra-moon-usa",
+  "headerFamily": "3ds:00040000001B5100",
+  "engine": {
+    "family": "ctr-gen7",
+    "version": "usum-1.0",
+    "ramLayout": "base",
+    "romLayout": "base"
+  },
+  "id": "ultra-moon-usa+unnerf-postgame-caps-evtotal",
+  "displayName": "Pokemon Ultra Moon (Un-Nerf post-game, EV total past 510) - post-game, untested",
+  "kind": "unnerf",
+  "inherits": "ultra-moon-usa",
+  "parent": "ultra-moon-usa",
+  "match": [
+    {
+      "titleId": "00040000001B5100",
+      "codeSha1": "f60b507eb8824503f90b87ba9a86dc9fb99996f0",
+      "modSet": "79b3ef0dc0061eace2bfde19f5324d1dbccc33c07d777fd858548bb0f446fcfe",
+      "updateVersion": 0,
+      "label": "mods"
+    }
+  ],
+  "save": {
+    "variant": "vanilla:SAV7USUM"
+  },
+  "sources": [
+    {
+      "kind": "measurement",
+      "path": "tools/games/ctr/ctr-postgame-defs.json",
+      "note": "ultra-moon-usa+unnerf-postgame-caps-evtotal (azahar-mods): the mod set of the title's mods folder as the draft ships it (the code patch and 7 RomFS patch files), hashed by ModSetHash, and the SHA-1 of the clean game's code with that code patch applied (.text + .rodata), measured read-only by ProfileGen ctr-rows; untested draft, never run"
+    }
+  ]
+}

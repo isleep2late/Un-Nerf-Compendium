@@ -114,6 +114,7 @@ public enum LegalityCheckResultCode : ushort
     Effort2Remaining,
     EffortAbove252,
     EffortAbove510,
+    EffortUnNerf,
     EffortAllEqual,
     EffortCap100,
     EffortEgg,
@@ -229,6 +230,7 @@ public enum LegalityCheckResultCode : ushort
     LevelMetGift,
     LevelMetGiftFail,
     LevelMetSane,
+    LevelUnNerf,
 
     // Markings
     MarkValueShouldBeZero,

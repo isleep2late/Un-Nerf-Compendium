@@ -1,0 +1,36 @@
+{
+  "schema": "pkhax-profile/1",
+  "platform": "3ds",
+  "base": "moon-usa",
+  "headerFamily": "3ds:0004000000175E00",
+  "engine": {
+    "family": "ctr-gen7",
+    "version": "sm-1.0",
+    "ramLayout": "base",
+    "romLayout": "base"
+  },
+  "id": "moon-usa+unnerf-postgame",
+  "displayName": "Pokemon Moon (Un-Nerf post-game) - post-game, untested",
+  "kind": "unnerf",
+  "inherits": "moon-usa",
+  "parent": "moon-usa",
+  "match": [
+    {
+      "titleId": "0004000000175E00",
+      "codeSha1": "3e03f7d7515b44e5e5ce8c2c807a9bb26655ef02",
+      "modSet": "347572a8f35dcf9239ee8f8844f40ebdbfa8339a49be601e34dd43e4ec4e287e",
+      "updateVersion": 0,
+      "label": "mods"
+    }
+  ],
+  "save": {
+    "variant": "vanilla:SAV7SM"
+  },
+  "sources": [
+    {
+      "kind": "measurement",
+      "path": "tools/games/ctr/ctr-postgame-defs.json",
+      "note": "moon-usa+unnerf-postgame (azahar-mods): the mod set of the title's mods folder as the draft ships it (the code patch and 5 RomFS patch files), hashed by ModSetHash, and the SHA-1 of the clean game's code with that code patch applied (.text + .rodata), measured read-only by ProfileGen ctr-rows; untested draft, never run"
+    }
+  ]
+}

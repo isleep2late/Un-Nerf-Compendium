@@ -11,6 +11,7 @@ public partial class ExperienceBar : UserControl
     private string? HoverText { get; set; }
     private byte Growth { get; set; }
     private byte Level { get; set; }
+    private byte LevelTop => UnNerfRules.Level255For(UnNerfRules.Generation) ? UnNerfExperience.TopLevel(Growth, UnNerfRules.Generation) : (byte)Experience.MaxLevel;
     public uint EXP { get; private set; }
 
     public ExperienceBar() => InitializeComponent();
@@ -46,7 +47,7 @@ public partial class ExperienceBar : UserControl
 
     private uint GetHoverEXP(int x)
     {
-        if (Level >= Experience.MaxLevel)
+        if (Level >= LevelTop)
             return EXP;
 
         var maxWidth = RealWidth;
@@ -157,7 +158,7 @@ public partial class ExperienceBar : UserControl
 
     private bool TrySetEXPWithinLevel(int newWidth)
     {
-        if (Level >= Experience.MaxLevel)
+        if (Level >= LevelTop)
             return false;
 
         var maxWidth = RealWidth;
@@ -199,7 +200,7 @@ public partial class ExperienceBar : UserControl
             return true;
         }
 
-        if (Level >= Experience.MaxLevel)
+        if (Level >= LevelTop)
             return true;
 
         if (ModifierKeys.HasFlag(Keys.Shift))
@@ -217,7 +218,7 @@ public partial class ExperienceBar : UserControl
 
     private void OnScroll(object? sender, MouseEventArgs e)
     {
-        if ((Level >= Experience.MaxLevel && e.Delta > 0) || (Level <= Experience.MinLevel && e.Delta < 0 && PAN_ExpPercent.Width == 0))
+        if ((Level >= LevelTop && e.Delta > 0) || (Level <= Experience.MinLevel && e.Delta < 0 && PAN_ExpPercent.Width == 0))
             return;
 
         int value = 0;
@@ -287,7 +288,7 @@ public partial class ExperienceBar : UserControl
 
     public void Overflow()
     {
-        if (Level >= Experience.MaxLevel)
+        if (Level >= LevelTop)
             return;
         EXP = Experience.GetEXP((byte)(Level + 1), Growth);
     }
@@ -306,7 +307,7 @@ public partial class ExperienceBar : UserControl
 
     public void EdgeHigh()
     {
-        if (Level >= Experience.MaxLevel)
+        if (Level >= LevelTop)
             return;
         EXP = GetEXPEdgeHigh();
     }
@@ -319,7 +320,7 @@ public partial class ExperienceBar : UserControl
         Growth = growth;
         Level = level;
 
-        if (level >= Experience.MaxLevel)
+        if (level >= LevelTop)
         {
             PAN_ExpPercent.Width = 0;
             return;

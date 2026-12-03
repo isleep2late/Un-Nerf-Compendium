@@ -1,12 +1,12 @@
 pkhax-source/1
-is2l-commit=66da5d190e9c68480019a3a5cc9af4f50d0681b6
+is2l-commit=3efd60e4b5c6d907d40dbb022974ef1d7d1effcd
 state=clean
 pkhex-version=26.10.18
-map-sha256=cf3888df06a0e091222128fb483e16114a9c49f968b162ddd06a0aec762657b7
-files=3801
-tree=PKHaX/PKHaX.Hacks 689f859c5f2d770f4126bfdeb2f3aaa09f0d2860
+map-sha256=8777b1b4fd9044c4da18f4dd6a3a08e6f4e8f5ae8c7aec40af82ce3b76b869af
+files=3869
+tree=PKHaX/PKHaX.Hacks b0300391d95782be3e4ffdab7135c034a8b3d3df
 tree=PKHaX/PKHaX.Hacks.Tests 43ebaf1eb385717d9eece2b36b42ceff4f076c04
-tree=PKHaX/PKHeX.Core 7cba80b13a4e97fbe7b9009a425f8317d845729f
+tree=PKHaX/PKHeX.Core 3333adb839ac3625c8acbcff06351afbc3972a0c
 tree=PKHaX-Linux 2c620d38be09d181c865c68a19be1ba06c10b1cf
 absent=PKHaX-Mobile/Shared/Hacks
 4a4fd1a2fd48196083c15b0e548ac7ae6f0f82d274798b1f80cd8eeb4b37b0f1  100644  PKHaX-Linux/App.axaml
@@ -26,7 +26,7 @@ e4eebebf9bd4e18c11d4541b71ddf1990ff9416b63574229282a65864ea2b1c7  100644  PKHaX-
 795186258c419f175fe9f77c00e10f71772e6bc95865fc96c6ef79a70e1404a5  100644  PKHaX-Linux/packaging/icon.png
 477f269ca7e3a933b1ef138633698bbe7336c574e5e363ac7cbfe829d6348873  100755  PKHaX-Linux/packaging/package.sh
 e4ceeab6de89e8940b83544c24fdee1925f06b73270245de65adcfedc2153892  100644  PKHaX-Linux/packaging/pkhax.desktop
-1e12b8b6944cc6f16932c79c61c9b36a39f79d2e3db102301e6ecf1a386cfdab  100644  PKHaX/PKHAX_HOOKS.txt
+ae47fd528152d9fb19712e072e5f58a23a1ea1e31420281417445b350a125e81  100644  PKHaX/PKHAX_HOOKS.txt
 3f7edd72eac91614fcf49f709dd4e560c74ebef8da68a53a02947e5611cd1869  100644  PKHaX/PKHaX.Hacks.Tests/AssemblyInfo.cs
 9d78d1f9facb2547517cb3f447612d34f1f71a8e3907d95850d751bd5490e092  100644  PKHaX/PKHaX.Hacks.Tests/CapabilitiesTests.cs
 291052f80aeebbf9f1f388413af0ec43f2de422a901d8127e0f0760aa61c087f  100644  PKHaX/PKHaX.Hacks.Tests/CfruBoxTableTests.cs
@@ -148,10 +148,19 @@ ffa3f4d4b3137f3bd8523128828605c6a7bd326f67a463e8d96a350c01fcecc9  100644  PKHaX/
 87e0eca5acec5420be83d7a18a93e5466ee4e9e2b66cf31639ddc45e5491e2e8  100644  PKHaX/PKHaX.Hacks/Overlay/MoveOverlay.cs
 77cc4a47d45400f31368747d5d429fe88f936b31f3b90a6e9e3a4178c42b84e7  100644  PKHaX/PKHaX.Hacks/Overlay/PersonalOverlay.cs
 43ee5d69c773163a5264d00f457a4d8cb3010536d57d72b16f6ac078f52166a0  100644  PKHaX/PKHaX.Hacks/Overlay/StringsOverlay.cs
-c6eb08034c8a1f46aa1988a2f804ac4531f0e914e5d17ad68a687ab37b85e0d1  100644  PKHaX/PKHaX.Hacks/PKHaX.Hacks.csproj
+7b90bdfc88fe029045a987b2086621e5be1e4ca527e971eca4ec7884a310340b  100644  PKHaX/PKHaX.Hacks/PKHaX.Hacks.csproj
 78ba854c4c7f6c742f3e04c814c03b8a7f67d3244f56c17a90645079225daddd  100644  PKHaX/PKHaX.Hacks/PkhaxCapabilities.cs
 b30ea562d220d867ae7a8e35a005ce0abaf091a19e39cb518d9e9d7617caecb6  100644  PKHaX/PKHaX.Hacks/PkhaxModuleAttribute.cs
 dbd76c052dac6ccf9a595dd5be729ae70bb22bddd198391f0293d0c5bcaa82f9  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/alpha-sapphire-r2+unnerf-complete.pkhaxprofile.json
+ba9ea85906b745708f4c526c023ae2900375ff8aa1186a5220ce16bdeac1f3b6  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/alpha-sapphire-r2+unnerf-postgame-caps-evtotal.pkhaxprofile.json
+e2e76cf37dea47022fc98e672fa9289ad4ce5fd03a6ad24dc2b9d67eb9457fd2  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/alpha-sapphire-r2+unnerf-postgame-caps-level255.pkhaxprofile.json
+35eb653c654b6902d7ba00520363151a3335c3d2253202fd66fb8546820bba84  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/alpha-sapphire-r2+unnerf-postgame-caps.pkhaxprofile.json
+c863e3438bc08c3b8cda56dc8965dc9dbed2da8c3060d1a0813559a8536c06b5  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/alpha-sapphire-r2+unnerf-postgame-noforced-q5.pkhaxprofile.json
+4b872afd8c4b201df1b1bc6f6c8f8d1accbac9bf6ed3d02ad3c238a7d1d314c2  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/alpha-sapphire-r2+unnerf-postgame-noforced.pkhaxprofile.json
+c3adc8f8e377081574b3d461cf92cfee926413fef6d730bfa6c0a660a164520c  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/alpha-sapphire-r2+unnerf-postgame-optin-q5.pkhaxprofile.json
+825785679d2974337a8386e149e566338a1c76592343721f9473cd6439a50f31  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/alpha-sapphire-r2+unnerf-postgame-optin.pkhaxprofile.json
+5528303964d8824122be64b33e9174fb23fc35a25ede29fe5c44982cdb5714cc  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/alpha-sapphire-r2+unnerf-postgame-q5.pkhaxprofile.json
+7b6e99dc9e09ad10ee65d3f8ad8121c6d659e7bfc606916145e7b19ee3abf99a  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/alpha-sapphire-r2+unnerf-postgame.pkhaxprofile.json
 e2693a90ca535a7e69588d5eea882eb78264a9a9d7ccc34b7b209187e0963ab6  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/black2-usa-europe+unnerf-nobanlist-live.pkhaxprofile.json
 1082bc888de2bd1eec2541bf8937d528d9bd5ec6c91c3f76a5a9cd58234f44f7  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/black2-usa-europe+unnerf-pokestar.pkhaxprofile.json
 b19d1da1bea2fa2a32a77b1988c20599994fbe266c89b1344094f202f0bb2a7f  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/blue-en+unnerf-blue.pkhaxprofile.json
@@ -162,14 +171,59 @@ e78a3e1de1352d682fe45a0e0cb4a33725150eeb40c1abb327d0a26436417801  100644  PKHaX/
 a7b56a71806ace6bd2a718e02a6fc49c5fd67a90e14e0623bf3321dff279fc11  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/emerald-usa-europe+unnerf-frontier-souldew.pkhaxprofile.json
 700422ca4d80a5549bf6bc64e220d851270f1088db819706c2409f68bf105ed7  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/emerald-usa-europe+unnerf-full.pkhaxprofile.json
 8c7747bfc385c33a778764e92c742894af597b83c325f42fee8e900898156055  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/gold-en+unnerf-gold.pkhaxprofile.json
+a154f8f8ffc5e7b0be89a74f69f6886fefdeb644697c20849ab82191eb276830  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/moon-usa+unnerf-postgame-caps-evtotal.pkhaxprofile.json
+cf728343f52567aa01c0ca527d3346fe592aea0441efc3c90afcfc2269a2c92d  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/moon-usa+unnerf-postgame-caps-level255.pkhaxprofile.json
+d22f43478f157c5da0df29573c577e2f11b16e1b1545a123047d1cb31c857485  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/moon-usa+unnerf-postgame-caps.pkhaxprofile.json
+83570d01f7cfe46c89b45377eac7cc44102bc4cd6db9abae00b1a92f445bdfe0  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/moon-usa+unnerf-postgame-q5.pkhaxprofile.json
+05fa4d86142d83e822206b9f5edf18af12aea803b7fc8cbd329366d9a6eec99a  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/moon-usa+unnerf-postgame-q6.pkhaxprofile.json
+e0a170984874943cdb32fd6bc00726a8c85498bc9f17450ed09630d8541d2eef  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/moon-usa+unnerf-postgame.pkhaxprofile.json
 a78f2ef1a0ab42816ea2321efdecdaab6be5f18fc8dd075e6aca5f89738e06c1  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/omega-ruby-r2+unnerf-complete.pkhaxprofile.json
+f4697901292325636629925de091eb68656d815545f22d600e1cf21aae7849d3  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/omega-ruby-r2+unnerf-postgame-caps-evtotal.pkhaxprofile.json
+ec612636b3e78503eedbd220ae74d57b3c389ebaf1193c436643c6d35bc1e09d  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/omega-ruby-r2+unnerf-postgame-caps-level255.pkhaxprofile.json
+c34cb5978f1665895e4f5b45c35ea218f075d69ac0886341cba0dc7168d5f795  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/omega-ruby-r2+unnerf-postgame-caps.pkhaxprofile.json
+b83bed965dced7e6667845185202b8a6f06c025f2209eafe505dabb7d1d0a498  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/omega-ruby-r2+unnerf-postgame-noforced-q5.pkhaxprofile.json
+6d983763e6c7e3a09e3af43dfe96b042815c86ec6949177af2800b279ca1452f  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/omega-ruby-r2+unnerf-postgame-noforced.pkhaxprofile.json
+8762497120fa37f7abf0981e4d4306358ed88f24339147d35d26222f1e82d4d2  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/omega-ruby-r2+unnerf-postgame-optin-q5.pkhaxprofile.json
+c60c7ad72fc002d7a6b6d4061bd341aa756a0a6c0f0847d0b7040fdc57b0c0d3  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/omega-ruby-r2+unnerf-postgame-optin.pkhaxprofile.json
+31f360c4d5adf956a966e307ee38b4fa2f55c808a4ed308506094dd3faef61fe  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/omega-ruby-r2+unnerf-postgame-q5.pkhaxprofile.json
+45567b8a84fdf19f5e99f5bc994d0f79a77b6f4acf5cd4ed7e7596cc8cf3ac79  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/omega-ruby-r2+unnerf-postgame.pkhaxprofile.json
 b7774fda4e5dbc2935827302393766160c0d550879a748b928cfa255a80fd122  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/platinum-usa-r0+unnerf-full.pkhaxprofile.json
 62498e2853f36849d8e0beaf948a1cf47eeae16a8123e723b3477ef279eb81a7  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/red-en+unnerf-red.pkhaxprofile.json
 72692834e7d9a08a119f197b05f275c6125ff035c1c6bc562085907d1ec8c4c1  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/silver-en+unnerf-silver.pkhaxprofile.json
+3f32729c7211a8150ce96e619ce51bbae949afb845404013c8eed5a36ac9f3b0  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/sun-usa+unnerf-postgame-caps-evtotal.pkhaxprofile.json
+bc83a368e193f61d813fbea2d4ef783eef1bf10d57ddc4a56461f73f23e8f7f2  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/sun-usa+unnerf-postgame-caps-level255.pkhaxprofile.json
+7469323037105f530231c74a2a43f8180285507623de515bbc26f22c9c785bf2  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/sun-usa+unnerf-postgame-caps.pkhaxprofile.json
+4189027019f5938181e28c163f551a836367ee2c3bba615a1b8fe8dc7c63cb90  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/sun-usa+unnerf-postgame-q5.pkhaxprofile.json
+a95986048d41b6b798adf2cb5f6910251ebbc520b5a2a92f5faa055bfa7056e5  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/sun-usa+unnerf-postgame-q6.pkhaxprofile.json
+9f7ebae6e66b12e4a93747c1dbc2bd8990b0151cc61e48f5758563d8cb82d0e5  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/sun-usa+unnerf-postgame.pkhaxprofile.json
 e7938f3b8a32b3f7116fdae33cc6b3dbc523d9e61071869c748b3675a9a611fa  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/ultra-moon-usa+unnerf-complete.pkhaxprofile.json
+a74ff22f286f66cb2391951a948c4bc74b9cd6c980422cf8e003a8bb9d5a8745  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/ultra-moon-usa+unnerf-postgame-caps-evtotal.pkhaxprofile.json
+7fb4ad648de7bb62a2914e5cd077025c15b7194d08e09180f664c8e51fe688e8  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/ultra-moon-usa+unnerf-postgame-caps-level255.pkhaxprofile.json
+f325983072633eecf7aedb9cfc61e357368a008071b6a733e2c042d73312c2c9  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/ultra-moon-usa+unnerf-postgame-caps.pkhaxprofile.json
+7ef757864a54cda3286b1b162a3f414adadefb7b6697ed96184d49254d1bef48  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/ultra-moon-usa+unnerf-postgame-q5.pkhaxprofile.json
+3d97c9855a2a801547b6ac4139537186eed622cf8f2ac13e16e11193db57d6a5  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/ultra-moon-usa+unnerf-postgame-q6.pkhaxprofile.json
+599c7eb86983ed26adb8a39f053863536ee5d380e449d16d794ee74a98220d2e  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/ultra-moon-usa+unnerf-postgame.pkhaxprofile.json
 1c3a69c148b37f04302cd2111c73c7514d2497d5bebc3705dd7c4a782d438099  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/ultra-sun-usa+unnerf-complete.pkhaxprofile.json
+50e68d7bebf3d6aa5b69e128ffe486e90d20f968c57d3747b091721ba8751575  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/ultra-sun-usa+unnerf-postgame-caps-evtotal.pkhaxprofile.json
+1db1024a3a3f82e76e6c20b9ae08ac617740426821512d36a5ddada49b78dab4  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/ultra-sun-usa+unnerf-postgame-caps-level255.pkhaxprofile.json
+3a6c423f8971cc33b0f5239292e752e6f2d8f2329cc36c84110be3060a46df30  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/ultra-sun-usa+unnerf-postgame-caps.pkhaxprofile.json
+010506779bb9dbaf4fae99cb7e809adbe531dec23df4e1413c6be7d355a1db7e  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/ultra-sun-usa+unnerf-postgame-q5.pkhaxprofile.json
+5633e652b501bd6bb1324f4df868d3d6d3edcb2cd27641cdf7103a8822f381e2  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/ultra-sun-usa+unnerf-postgame-q6.pkhaxprofile.json
+88605aed1ba2c8a0b617f3f5061f35c9c1fbf5645f31090b799ada162a9a8bd4  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/ultra-sun-usa+unnerf-postgame.pkhaxprofile.json
 5af10b8e144573013399cd81f0852934c400a04e16efcff43d39b180670e78ba  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/white2-usa-europe+unnerf-nobanlist-live.pkhaxprofile.json
 6b82d82f3c9385d3ac5d6ad05cbdf5b936a42aa60f9a06d9db5ee893daf39a52  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/white2-usa-europe+unnerf-pokestar.pkhaxprofile.json
+c19033a7f8ccd6cf8088c06003ce21ba58b174833aad77c5ea46cd60a6c15e46  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/x-usa+unnerf-postgame-caps-evtotal.pkhaxprofile.json
+a96bcda5c2fab30a97f945a5adc1f2406382e5c608edafdaea0aa082737c0451  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/x-usa+unnerf-postgame-caps-level255.pkhaxprofile.json
+3795b5ea9fa531b27c02c7b625c04b71ab148ddc0e321a25cf1acca00e1369fe  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/x-usa+unnerf-postgame-caps.pkhaxprofile.json
+2c31aad41be5e2ffe7703e98d6b440e8269ac808ec0e6c223d347f40693dcb8f  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/x-usa+unnerf-postgame-q5.pkhaxprofile.json
+a8526b2531f79df469da69c216d0a9ebed33820dca453382dd7fa18c75c4f4fd  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/x-usa+unnerf-postgame-q6.pkhaxprofile.json
+4d262b6f8e5da890cffe114cb975bcc20f121e20a6f60f6e025194c81e3cad3b  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/x-usa+unnerf-postgame.pkhaxprofile.json
+61641e23d87425c953ef38d44fe1d5ee1b4074d29ed268f73d1c473a946402eb  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/y-usa+unnerf-postgame-caps-evtotal.pkhaxprofile.json
+db04cf1fe2ff19b255b403a060e2802df12835c96a1dff46360299bde22b6c18  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/y-usa+unnerf-postgame-caps-level255.pkhaxprofile.json
+3ff353086fe66c43d8ac2245741dd05806451c5683d2e47a62cca450a968dfaf  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/y-usa+unnerf-postgame-caps.pkhaxprofile.json
+538cf796d43bb8d924aa5bc6c9c5bf18fe2b8f3a6e3135f6a32299822172f06b  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/y-usa+unnerf-postgame-q5.pkhaxprofile.json
+2a1297352fc2832d1c0c0f431f0c201cbfe9b3af1b39f30d06f5b5c5de56fb37  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/y-usa+unnerf-postgame-q6.pkhaxprofile.json
+231e165a2fa3ae173a64ec05e67a2c2405f294b236b0369a260a5a21034e1a8d  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/y-usa+unnerf-postgame.pkhaxprofile.json
 e1c68482e0207b8fe9b7f9f8ec4d44b903a22c62dec2deadac39655f431fd3d3  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/yellow-en+unnerf-yellow.pkhaxprofile.json
 f95229fc890491a31993b452fadd09c65d457742c5307cfc205cce7530edde29  100644  PKHaX/PKHaX.Hacks/Profiles/PairingMemory.cs
 d4be57a56c0ee143d5796d0c4ac47f5e45bbf28c771b4ba152d4218b70e043d8  100644  PKHaX/PKHaX.Hacks/Profiles/PkhaxProfile.cs
@@ -219,6 +273,10 @@ fa3b0bfa9d7c1d54813175a73c3a01cda87fd3f4df0feff8db0d3a99cb926589  100644  PKHaX/
 7bffaffa1e1960cf6cf964f52cbffe982d4d72fb93474d4ee14cac9be0e1af3d  100644  PKHaX/PKHaX.Hacks/Saves/HackSaves.cs
 22c565b1047dc33b979a5e100a23777a381d5692ac6a667482fedba5f88e3e68  100644  PKHaX/PKHaX.Hacks/Saves/WriteGate.cs
 8495ab24dcb6a7472eab5716bbe1e238acf141c285673a60880d762a9700446e  100644  PKHaX/PKHaX.Hacks/Saves/WriteSelfCheck.cs
+0eaa0dd7007a6a4f96fdf7675943dd92c3abe0b9c6e12641ecb8bf0df7c9ed63  100644  PKHaX/PKHaX.Hacks/UnNerf/UnNerfFlagAccess.cs
+b5707789893eea055c1aa239bf7a5b3991bcae5485701c381d70fe08be643340  100644  PKHaX/PKHaX.Hacks/UnNerf/UnNerfSaveFlags.cs
+44e160f1898b683e5de08454bf21558175b1e63edd6bfee95181e1192ea52ce8  100644  PKHaX/PKHaX.Hacks/UnNerf/UnNerfSaveRules.cs
+0236963b1b7cb00761b4056066f4e5f2cb3cdccbe1f2a2392953261a8212330d  100644  PKHaX/PKHaX.Hacks/UnNerf/save-flags.json
 b3b277829143cb2bb9b99ccf190d2969dead44ce87f05d6b8a16cbd3af669ad5  100644  PKHaX/PKHaX.Patching/Blake3.cs
 f2411cd033c32b9d352668c22b1c5fedbff805a8f470915aa696d89757dcfb41  100644  PKHaX/PKHaX.Patching/BpsPatch.cs
 82b0a9e66a6817e2b4de061f4aa8801cb78fefa6a387fcd5ff138692f8b2b2f0  100644  PKHaX/PKHaX.Patching/Checksums.cs
@@ -292,7 +350,7 @@ f64fd34553c47fa6b635344e609a8563f6a8745a4285567d5d2ce13172c92e04  100644  PKHaX/
 eb22f5d899151997d825dab4d6e9090591c08e7cfccf3ae5a49d383863405f20  100644  PKHaX/PKHeX.Core/Editing/Bulk/Entity/Suggestion/ISuggestModification.cs
 7feaa6f7b4023960b03f614040849ae21a77b2ec99f3d43612bd8330a63a884c  100644  PKHaX/PKHeX.Core/Editing/Bulk/Entity/Suggestion/TypeSuggestion.cs
 70bfcfd8787888b4d7fbd1c0a4202a59e0dd1f761db870b518875d14565b433a  100644  PKHaX/PKHeX.Core/Editing/Bulk/IPropertyProvider.cs
-d76d7a30a5f457b7cdf3c30adfc5ad06d73a43cf75445d9b5107b97157cdb257  100644  PKHaX/PKHeX.Core/Editing/CommonEdits.cs
+594d2e052c5df359ce0dad34be7035d9cc2407f8e248b706fd392ba14d8a5e52  100644  PKHaX/PKHeX.Core/Editing/CommonEdits.cs
 2f3328260b8176621f6bad6ebae7341311c0a0229381225a2604d820c61a59e4  100644  PKHaX/PKHeX.Core/Editing/Database/TrainerDatabase.cs
 65a56aae3b7a29b0ffe918a68b3e5f758a5672e5fc5be7bec75cf8809db18282  100644  PKHaX/PKHeX.Core/Editing/HiddenPower.cs
 26f67387c9428832f7a067ba07b84222c8a070b83c2590e71ca3adaf923933ba  100644  PKHaX/PKHeX.Core/Editing/IPKMView.cs
@@ -904,8 +962,8 @@ d9ca4c14e2e2d267d0fee6d93d5f6161e01865742214292f506ac2f13e0b42ba  100644  PKHaX/
 893707d4531b622d1925440d408ab784863d31ff38d2b5f7e91ea31f9d58d89b  100644  PKHaX/PKHeX.Core/Legality/LegalityAnalyzers.cs
 a3bab1daef61f33a5c4ec828fe8b6a56d719e10a893bc345bc75e156ea370772  100644  PKHaX/PKHeX.Core/Legality/Localization/EncounterDisplayLocalization.cs
 3c8fa620501ff763c03cd848f64948c0bc51e7ddf3eb9f848c9bba4627c75220  100644  PKHaX/PKHeX.Core/Legality/Localization/GeneralLocalization.cs
-603dbc7680e0255cf339677f6e310369a8fa8529a24a240b5c046b59cd419d2d  100644  PKHaX/PKHeX.Core/Legality/Localization/LegalityCheckLocalization.cs
-aef1064c1b1391b3353f0ac8d24a7025cd82fa5268ad113e3725b6741b07b2ee  100644  PKHaX/PKHeX.Core/Legality/Localization/LegalityCheckResultCodeExtensions.cs
+5facd5780a93d4f9712c239c5249b552b036006d266f73ae09e1269b5080f74f  100644  PKHaX/PKHeX.Core/Legality/Localization/LegalityCheckLocalization.cs
+782c7f9378ffcb8f2b823fc7601590e6c0861c7e95fa4b800a54e9a37656ecc7  100644  PKHaX/PKHeX.Core/Legality/Localization/LegalityCheckResultCodeExtensions.cs
 f7c8c2f75c540b85ad1d484c1dcb3127bb281cbe280201aa0502a3f2a77b9fdd  100644  PKHaX/PKHeX.Core/Legality/Localization/LegalityLocalizationContext.cs
 00e9af0511ca9781a21cfe43af96d5036f51ba96dcf9ac13f42a6747ba8a51cc  100644  PKHaX/PKHeX.Core/Legality/Localization/LegalityLocalizationSet.cs
 0aec82fd9dc30ea581fa1268f2e1d43f1058c7200a243529e66af6631957e223  100644  PKHaX/PKHeX.Core/Legality/Localization/MoveSourceLocalization.cs
@@ -1033,7 +1091,7 @@ efa66034a54abf348e27d270683baee7c33d8ad2ef5edfa5ab9d69c7080f17e6  100644  PKHaX/
 ccafd227e246a95f069fc10155abe1482c37085d17eb9d24dd2a99040826d545  100644  PKHaX/PKHeX.Core/Legality/Structures/CheckIdentifier.cs
 68bd0bd00a4853114ee05f6cd6d5a28ccc2b551c0c8183930e4da4203cb43898  100644  PKHaX/PKHeX.Core/Legality/Structures/CheckResult.cs
 6ee6818067817938fd42636e4615aa7c2e314981685356521cda278c0e363a1e  100644  PKHaX/PKHeX.Core/Legality/Structures/LegalInfo.cs
-343ae0600aa98806066c73fd8ad5f66c70b451915633ad050e7836365d453a93  100644  PKHaX/PKHeX.Core/Legality/Structures/LegalityCheckResultCode.cs
+27fa15b323f22af7f7f2850d28ff6c167ab7865b55705aa88df4e7301a762ff8  100644  PKHaX/PKHeX.Core/Legality/Structures/LegalityCheckResultCode.cs
 6103cab1135b782487bad4c27aa6aff7dad1a9ec29f17d7fdd48a71c6e90125d  100644  PKHaX/PKHeX.Core/Legality/Structures/Severity.cs
 9f3ebd58cd4b72aec4d8931c104ad40ea483a6812bddad196ac0c3cb816e5dae  100644  PKHaX/PKHeX.Core/Legality/Tables/FormChangeUtil.cs
 44070c0c22ce079589aa1f8de4afbafca488b99e2856b088efeeffa016e81aad  100644  PKHaX/PKHeX.Core/Legality/Tables/FormInfo.cs
@@ -1056,7 +1114,7 @@ ff280b587dc0eb6e0226e6faa09067b5d24b57f3ebba1d24a1c4fd342e3d05ff  100644  PKHaX/
 8d0a99a21738b8a1232adb6e7d5c1ea85350a9102cd42dafdc623cc6978b371e  100644  PKHaX/PKHeX.Core/Legality/Verifiers/ConsoleRegionVerifier.cs
 d61c5ba1172739e6fb4bd15fd7c915e62652d04b17f2ea03cebea27280b9537a  100644  PKHaX/PKHeX.Core/Legality/Verifiers/ContestStatVerifier.cs
 9927d07a68a78dc43a6ff858273cd2e7100c672fff224820d135abca6fe6f26c  100644  PKHaX/PKHeX.Core/Legality/Verifiers/EffortExpLegality.cs
-47cdded6905c343776b6f7b6ffb4f0cfe64285b7479209bd118ae9aa5e5bc9c1  100644  PKHaX/PKHeX.Core/Legality/Verifiers/EffortValueVerifier.cs
+556f29d78f021c5066e52f53b29464b810c19b2049c0eae0d69b14e48a48e057  100644  PKHaX/PKHeX.Core/Legality/Verifiers/EffortValueVerifier.cs
 7d791093485257987847ebf3b8959de34cd919ed7a9b33b38093f3e3fe345417  100644  PKHaX/PKHeX.Core/Legality/Verifiers/Egg/EggHatchLegality.cs
 059c10c8d9d26f0036f479fbc9d546754288ce0efc296a50f8eb3bd4d296742d  100644  PKHaX/PKHeX.Core/Legality/Verifiers/Egg/EggStateLegality.cs
 2bd18fba59df6310feb66bce7b03bf2c4b63c283dd82e7f40ac12739fdc2d38a  100644  PKHaX/PKHeX.Core/Legality/Verifiers/Egg/EggVerifier.cs
@@ -1071,7 +1129,7 @@ bfdc452df2114f9d0face16cdac08674cc0cf56c589b9544ac807eddd06b6d2e  100644  PKHaX/
 a926687da944764f46851e6c0ce96575ed0cc3d61d069a28fb96b2dececafbc8  100644  PKHaX/PKHeX.Core/Legality/Verifiers/LanguageVerifier.cs
 9ea697dd61b0a32db01805318f7390fbf710b142e3361060cd03f062b1a471c8  100644  PKHaX/PKHeX.Core/Legality/Verifiers/LegendsArceusVerifier.cs
 004014afa6432bc2e3fd3728123d81a611f078e776b3999709e88de5c3fb3d2c  100644  PKHaX/PKHeX.Core/Legality/Verifiers/LegendsZAVerifier.cs
-4074a203df8a742c6e42040da94b704900ace0eaef9cdccdb8ff666fb74c7e2a  100644  PKHaX/PKHeX.Core/Legality/Verifiers/LevelVerifier.cs
+98f236b48b96294de042d8f294a41affbdb0533360b3e6079949772a62c0172d  100644  PKHaX/PKHeX.Core/Legality/Verifiers/LevelVerifier.cs
 44698f03d9b395846d279d6ecb233acff832d195ce11e195017c7d12ddd54690  100644  PKHaX/PKHeX.Core/Legality/Verifiers/MarkVerifier.cs
 484eb7bfb39bc6d31f9eea9eba40b0a90dd22cd69adc3210facbeeba6c6c5101  100644  PKHaX/PKHeX.Core/Legality/Verifiers/MarkingVerifier.cs
 525d88474e9fc9ececfa65171aeb4fc70bb31049f8b1bcb1e9c7b6430244e0b7  100644  PKHaX/PKHeX.Core/Legality/Verifiers/MedalVerifier.cs
@@ -1169,6 +1227,11 @@ fad2bd1977d24372e98141ebd2dda6c50f3b86a00f50ba443144e1e9d2df33e3  100644  PKHaX/
 65b1a3e08bacce72bd4b808f0c124b1e6700553b43a864629a41529fe4b212aa  100644  PKHaX/PKHeX.Core/MysteryGifts/WC9.cs
 61533832ff19b0dc1662ad5dfe213d17361fefe5926d8007d8dac2421d5331a8  100644  PKHaX/PKHeX.Core/MysteryGifts/WR7.cs
 a9052782cb7ceb6ad3b7daa377e6f20127f7285a883fccc590400ffe498bab69  100644  PKHaX/PKHeX.Core/NoMove1.cs
+55782e94c02f0e2616273948a93b135b23f0acc38a5b5658cb382a1699393d3a  100644  PKHaX/PKHeX.Core/PKHaX/Shiny/CuteCharmStart4.cs
+988a330307f84ab49546b8de572e027e438b7b0edfeb407258fb6015deb3fc23  100644  PKHaX/PKHeX.Core/PKHaX/Shiny/Gen7EggSeedHelper.cs
+b88d16dd23f1328eb5677139781003e0a088ce4e4bfb53f45ea667db1475526b  100644  PKHaX/PKHeX.Core/PKHaX/Shiny/ShinyCharmHelper.cs
+3ec5b56762b38fe4d71cd65996a321062bcd1e3d9467137c8bd351d443928ffe  100644  PKHaX/PKHeX.Core/PKHaX/Shiny/ShinyHelperResult.cs
+90420db27ccf2f20b057e98bc8412786c41f0b8fdfd81bfcb2cdcbb699d363dd  100644  PKHaX/PKHeX.Core/PKHaX/Shiny/ShinyPicker.cs
 9b704fd420b23a70561707de97c54bcfeccd1e943b985e404e0de2f9a03c0021  100644  PKHaX/PKHeX.Core/PKHeX.Core.csproj
 5d9204032897e6504741f078b9ddc44f55901a26e320ca19f7b0e09e656e55b2  100644  PKHaX/PKHeX.Core/PKM/BK4.cs
 2311f92b79842a496e07377fa5345d61784861bfaeedb8ccee43447573be6f55  100644  PKHaX/PKHeX.Core/PKM/CK3.cs
@@ -1195,7 +1258,7 @@ d74ca28b6ebd6bf1f3852e5fe73a764222f0e23d41c0c4e77d97d61539bc73a5  100644  PKHaX/
 b1f8be14ba9d0b5b18abcca45b4653374a403201bdf67457b086d09a053b83b3  100644  PKHaX/PKHeX.Core/PKM/HOME/IGameDataSplitAbility.cs
 d959d6a0876d291eabffc21f60623cff6818efcf539c1ab5a1d4eaaac2e25008  100644  PKHaX/PKHeX.Core/PKM/HOME/IHomeStorage.cs
 35748a7d214fa7ae462331aefc72ef2fb9e337f1030dd679a00afcae8705c75b  100644  PKHaX/PKHeX.Core/PKM/HOME/IPokerusStatus.cs
-548e22923efc040fe6e10dd0a34ad069de1fc83a0910dc1ad1464df14c8ce653  100644  PKHaX/PKHeX.Core/PKM/HOME/PKH.cs
+4a74cd50f8d3b94b76e47202ca66d864f59b20a1fe92b5f14c7a95013f4e8032  100644  PKHaX/PKHeX.Core/PKM/HOME/PKH.cs
 fd620934743eef6cec4f650e095f29bfb010de8e10290dea31187e7f640517fb  100644  PKHaX/PKHeX.Core/PKM/Interfaces/IAffection.cs
 e7e9d52e96e80a35b28797f727d5dcd5c64b338f7d4fa5b6b7192e1931d159e9  100644  PKHaX/PKHeX.Core/PKM/Interfaces/IAlpha.cs
 b5659254f624e34f61aecdc7de95033a101cd2618caab698d50b9312c97c8b23  100644  PKHaX/PKHeX.Core/PKM/Interfaces/IAppliedMarkings.cs
@@ -1269,7 +1332,7 @@ f34a608897d7efb0484223fb77a32bb87175a171478484c3be8b7fb74885afe7  100644  PKHaX/
 f0b6b792b1a64c0b3a26f0b9f5448794a10be05257aead22911df3ccdafb987e  100644  PKHaX/PKHeX.Core/PKM/PK7.cs
 65e553508be9b692ee4e5eb9af084bd45b0d1fd9aa64919e05b2ce2d29745282  100644  PKHaX/PKHeX.Core/PKM/PK8.cs
 be5dcfd984d27a6d437bedfb6059d9f39a5a7279656508954876afea0a093cf3  100644  PKHaX/PKHeX.Core/PKM/PK9.cs
-e62eefe42bb5a12745e017b585bdb54eda0be30b5d266c261a9fe496389bc263  100644  PKHaX/PKHeX.Core/PKM/PKM.cs
+6c83e1d60970d0f9d2d25f265c92d57d541c7fca2a41ede049b318bf1f10d097  100644  PKHaX/PKHeX.Core/PKM/PKM.cs
 41428d5a5e9dffeff0e59cc590969e5bb424ff86439d5270202ac1177767fed0  100644  PKHaX/PKHeX.Core/PKM/RK4.cs
 701de14a1446ab98d976ca37fd3c856ba17646758da934b08b12ea8883dae540  100644  PKHaX/PKHeX.Core/PKM/SK2.cs
 7fcfeaa5fc5064119d14a135c26e925075855bdb2d3feb81968fa70dab98dca2  100644  PKHaX/PKHeX.Core/PKM/Searching/CloneDetectionMethod.cs
@@ -1281,7 +1344,7 @@ e62eefe42bb5a12745e017b585bdb54eda0be30b5d266c261a9fe496389bc263  100644  PKHaX/
 5db0908739d0c7165273663a8943c1a2970ee5d358f55d25fdb4b2717fbfb53d  100644  PKHaX/PKHeX.Core/PKM/Shared/G4PKM.cs
 01ee9297c1dd676c4c9484d7865480c8cac7daae7fe06a6b457a1b0a8bb08859  100644  PKHaX/PKHeX.Core/PKM/Shared/G6PKM.cs
 a41a3177719530fdeed3784c71a37a6e3f19e31338436786ef89e0865c54c5ad  100644  PKHaX/PKHeX.Core/PKM/Shared/G8PKM.cs
-f8cea748b2e930a67aa4eb6f2f9dc1963bc6369a93ee42113804ebf9b7f32b0c  100644  PKHaX/PKHeX.Core/PKM/Shared/GBPKM.cs
+1b053339021c4952b779fa9cf839c83867df8d34a702d1cad34873c9ca0290e5  100644  PKHaX/PKHeX.Core/PKM/Shared/GBPKM.cs
 9b2d9a27baaff1086dbcc58d5cc86f2dd87e3dd7f8bebc55770865630076511b  100644  PKHaX/PKHeX.Core/PKM/Shared/GBPKML.cs
 c8978b8a0e9ecea1781a921384fe2f8774c23bd69a10baeb7d871e6a32b169fd  100644  PKHaX/PKHeX.Core/PKM/Shared/PokeList1.cs
 8f7b622e39f965f7063d9841f84e91482419df2e058fef2c0c1c81d25be736a6  100644  PKHaX/PKHeX.Core/PKM/Shared/PokeList2.cs
@@ -1345,7 +1408,7 @@ f6dd2f3887d30f937fe92a9f23eae2ff923ffdd549e7268db6a47ccd1af62482  100644  PKHaX/
 8a61d28e7dda69f8d91d918832cc3831f60dc116aac89b74aff39af0030d8a89  100644  PKHaX/PKHeX.Core/PKM/Util/EntityGender.cs
 c9c870a3a20367fa434bfbf330f7b3932efcb5d7f0079a71f549d72a54c37802  100644  PKHaX/PKHeX.Core/PKM/Util/EntityPID.cs
 4df9b28ed5b3211d43d9d9168662565b065e7d60e5272f6e43862f60acd462ae  100644  PKHaX/PKHeX.Core/PKM/Util/EntitySorting.cs
-3e0be51db2f2623a083f647bce4b25189166806012107040ec62ed62f3e34b0d  100644  PKHaX/PKHeX.Core/PKM/Util/Experience.cs
+121b30ac3d9c552172619e5d17bef6779d691b90e5a6735d15f2fdb389dd3d04  100644  PKHaX/PKHeX.Core/PKM/Util/Experience.cs
 2f910012fa05a21428bc6eff6b6a58f92d3b59764464320ef524c487a3e97c77  100644  PKHaX/PKHeX.Core/PKM/Util/GameConsole.cs
 25385ff0a7433fdc4b6d93a6841c8ad6b5954d26fb21e9f68ff924c0d28ddf5a  100644  PKHaX/PKHeX.Core/PKM/Util/Language.cs
 835f8addb514ebf8c212dd54e40fa8be47d92e0877e9e287fac044df7960ff86  100644  PKHaX/PKHeX.Core/PKM/Util/Latest.cs
@@ -1353,6 +1416,7 @@ c9c870a3a20367fa434bfbf330f7b3932efcb5d7f0079a71f549d72a54c37802  100644  PKHaX/
 fa7c25d32933e3fffefc6d9c577901d2d1a24d738405087b78a277c9ebeb7d67  100644  PKHaX/PKHeX.Core/PKM/Util/RecentTrainerCache.cs
 66dc07b42b48c6db95d3e47e9145643ab3a0b47d87461dcdfb0c007b20d0d59e  100644  PKHaX/PKHeX.Core/PKM/Util/SpeciesName.cs
 6f5e167229d73e81ff51915f68d88e19fdf20c4936e57b0f65be2be0449b3be7  100644  PKHaX/PKHeX.Core/PKM/Util/TrainerName.cs
+c25e8073a62195d2722fe3663b8aaf4a4c3fa49e291cd9406c7bb3546be27afa  100644  PKHaX/PKHeX.Core/PKM/Util/UnNerfRules.cs
 28283255bf3bb54d2ab933701d410c2cf757d487416676c8c9bfcd8b0eb3ee10  100644  PKHaX/PKHeX.Core/PKM/XK3.cs
 2a322789d122f7522a9d7e36577fbf694aa384890bd7094c8bb5494480b5a1df  100644  PKHaX/PKHeX.Core/PersonalInfo/Enums/EggGroup.cs
 67fe7eefd63fb1f96878847eefab1221a7125426a802baf327abfc68a120a888  100644  PKHaX/PKHeX.Core/PersonalInfo/Enums/PersonalColor.cs
@@ -1725,7 +1789,7 @@ b90bafa0ee4c808be9daa72c9012bdbbc09cbfbcf7ec49017c2454dcf892d006  100644  PKHaX/
 0aed816a2b7c791863fd920be59963c8177b53f845bc3abed3742d3d0d3ca2bc  100644  PKHaX/PKHeX.Core/Resources/localize/general/general_zh-hans.json
 987e01ba7e6eeb2f2072c03bea2438ff5aac22e223eed20e8b7fd37ea80c8027  100644  PKHaX/PKHeX.Core/Resources/localize/general/general_zh-hant.json
 d8ec76e241efac8be9db0791e8f060c4cfe3da3aec688715066b164862fdbf59  100644  PKHaX/PKHeX.Core/Resources/localize/legality/legality_de.json
-d9a50a50fedecaf84c7c9f56730a3043d4a040b69b6149613264032c5d702d90  100644  PKHaX/PKHeX.Core/Resources/localize/legality/legality_en.json
+03e9af39361cb94be7963a0c5de61cfb11dc825077330c71cda92e9e709a4524  100644  PKHaX/PKHeX.Core/Resources/localize/legality/legality_en.json
 90407ff4c92cba112eed2cb4c5d22467d2c6b47b99a9fd4f09bcd4869b919714  100644  PKHaX/PKHeX.Core/Resources/localize/legality/legality_es-419.json
 af9208a491c6c1226d7ee5c0ea15f60b2897201a310495e317cbe6aa7e5cdf84  100644  PKHaX/PKHeX.Core/Resources/localize/legality/legality_es.json
 7bf2aa321a13ea575b86bbe1fcaf79bd115cf2a3e2af7a97bec5a07ad2815bf1  100644  PKHaX/PKHeX.Core/Resources/localize/legality/legality_fr.json
@@ -3264,7 +3328,7 @@ f4948c2534ccc66751f6461978b20110a41b8b4456079e4761decf8b62f22828  100644  PKHaX/
 14b3b6d8409a5bd038d853ea4bef6a01af8dd6efed8056a74987f038e48b3669  100644  PKHaX/PKHeX.Core/Saves/SAV6XY.cs
 2aea34871eeedb03648f7ab4e297153f948bbfce9e4eddc714d2adfb67866d6a  100644  PKHaX/PKHeX.Core/Saves/SAV7.cs
 5dfe0ee454b47f7e7729159a065148e7b9eaa692f781f5e050a0c31acb64ecfd  100644  PKHaX/PKHeX.Core/Saves/SAV7SM.cs
-2e231c544abab840ba1828dae0b47200e1a54ac72a42098389905a9285aaa6e1  100644  PKHaX/PKHeX.Core/Saves/SAV7USUM.cs
+f1d0c8c7e9143cb5a5f954b9145a065d0e132073ef34c04207d143a70ab6357f  100644  PKHaX/PKHeX.Core/Saves/SAV7USUM.cs
 1b778d394c6c1d554b7c44be24917e00cab38eefb28a91a16a61f6fbde651dda  100644  PKHaX/PKHeX.Core/Saves/SAV7b.cs
 3469f7684f7b18bb8e4655910e6a9c927d1ee570c06be371990267f2f52d58df  100644  PKHaX/PKHeX.Core/Saves/SAV8BS.cs
 a7b4110284eca366ebdf5fb19262ef6b5831a7675d8d25ce8ce3f39a4c8b705e  100644  PKHaX/PKHeX.Core/Saves/SAV8LA.cs
@@ -3786,9 +3850,13 @@ d92f995440dc2073b9ba0e703e35f22807b7861e4705f3b1a86703449ee01714  100644  PKHaX/
 6b8ab25265400f0a8b70d88f623470bfc11527f2032396942aa17281125bfe60  100644  PKHaX/PKHeX.Core/Saves/Util/StadiumUtil.cs
 e51a6c79d5fbc5f4345538c847488a5eaca5edcc6d21554b946b761a71c6cb1c  100644  PKHaX/PKHeX.Core/Saves/Util/StorageUtil.cs
 cf42ace2fb865e9b296eda533847e2ce4ef201a16f397871b20eb80e2e5edb10  100644  PKHaX/PKHeX.Core/SpaceWorld/SW97Data.cs
+1455515a77c101c588bee947c72cd0a5067596eafe9404d77df96b62104eb35e  100644  PKHaX/PKHeX.Core/SpaceWorld/SW97Items.cs
 f7d3b16e67181caed5687c5fc0e56d8ab23be6403d9f11c9b4995e322098397f  100644  PKHaX/PKHeX.Core/SpaceWorld/SW97LanguageMemory.cs
-d3266657f6d8f0e591049101a868d7c6570dfaa18aa9a3aef636c8c4dc0142b2  100644  PKHaX/PKHeX.Core/SpaceWorld/SW97Mon.cs
-c864df48ac865a968060b06c4db32383d63027d0b59c49d3fdba128c334b21bc  100644  PKHaX/PKHeX.Core/SpaceWorld/SW97Save.cs
+3150aab3d064d2c9d7ae60e2f66b20e795729fccee076929dc768b0cd4c55b8c  100644  PKHaX/PKHeX.Core/SpaceWorld/SW97Legality.cs
+78ae5459734cb03f73adc7d2306812b2563e8e2c7e8dd1c70067f83850c321df  100644  PKHaX/PKHeX.Core/SpaceWorld/SW97Mon.cs
+091b244319c438f698e00d917a0050ea39c0d94bc1f4516789b2471850a7cd72  100644  PKHaX/PKHeX.Core/SpaceWorld/SW97Save.Extras.cs
+1253c3e70b2073d2ece333c87ba892980237956d02486647401ec4df1d3874f7  100644  PKHaX/PKHeX.Core/SpaceWorld/SW97Save.cs
+4b687170aee078c5f8dc7d0dee5da90dcc0ac690a5866fea679d16c7727ce2ea  100644  PKHaX/PKHeX.Core/SpaceWorld/SW97Tables.cs
 f8c9d46210b13a62295421e6bf01f82c1b34d1c581a027de3cea6cae8f91d905  100644  PKHaX/PKHeX.Core/Util/BinaryCodedDecimal.cs
 a22b9828bf9a8b99f6a06f630549ce73302e5f844020b49dd5c2e88ad58c4eb5  100644  PKHaX/PKHeX.Core/Util/ComboItemUtil.cs
 c99af5debcd486015a64a1787a014584360db0b0367711a22c190996d1c71de3  100644  PKHaX/PKHeX.Core/Util/DateUtil.cs

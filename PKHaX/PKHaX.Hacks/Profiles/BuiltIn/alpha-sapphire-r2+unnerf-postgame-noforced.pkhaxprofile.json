@@ -1,0 +1,36 @@
+{
+  "schema": "pkhax-profile/1",
+  "platform": "3ds",
+  "base": "alpha-sapphire-r2",
+  "headerFamily": "3ds:000400000011C500",
+  "engine": {
+    "family": "ctr-gen6",
+    "version": "oras-1.0-rev2",
+    "ramLayout": "base",
+    "romLayout": "base"
+  },
+  "id": "alpha-sapphire-r2+unnerf-postgame-noforced",
+  "displayName": "Pokemon Alpha Sapphire (Un-Nerf post-game, no forced events) - post-game, untested",
+  "kind": "unnerf",
+  "inherits": "alpha-sapphire-r2",
+  "parent": "alpha-sapphire-r2",
+  "match": [
+    {
+      "titleId": "000400000011C500",
+      "codeSha1": "48f8cf8830754361a96e65589ebec1172f1914cd",
+      "modSet": "89923e05125f6a4d118e672b4cd2395b745340fc27258745e4bc8ab534633634",
+      "updateVersion": 0,
+      "label": "mods"
+    }
+  ],
+  "save": {
+    "variant": "vanilla:SAV6AO"
+  },
+  "sources": [
+    {
+      "kind": "measurement",
+      "path": "tools/games/ctr/ctr-postgame-defs.json",
+      "note": "alpha-sapphire-r2+unnerf-postgame-noforced (azahar-mods): the mod set of the title's mods folder as the draft ships it (the code patch and 3 RomFS patch files), hashed by ModSetHash, and the SHA-1 of the clean game's code with that code patch applied (.text + .rodata), measured read-only by ProfileGen ctr-rows; untested draft, never run"
+    }
+  ]
+}

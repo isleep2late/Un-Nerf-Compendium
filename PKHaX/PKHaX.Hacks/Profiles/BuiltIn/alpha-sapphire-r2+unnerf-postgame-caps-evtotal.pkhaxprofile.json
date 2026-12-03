@@ -1,0 +1,36 @@
+{
+  "schema": "pkhax-profile/1",
+  "platform": "3ds",
+  "base": "alpha-sapphire-r2",
+  "headerFamily": "3ds:000400000011C500",
+  "engine": {
+    "family": "ctr-gen6",
+    "version": "oras-1.0-rev2",
+    "ramLayout": "base",
+    "romLayout": "base"
+  },
+  "id": "alpha-sapphire-r2+unnerf-postgame-caps-evtotal",
+  "displayName": "Pokemon Alpha Sapphire (Un-Nerf post-game, EV total past 510) - post-game, untested",
+  "kind": "unnerf",
+  "inherits": "alpha-sapphire-r2",
+  "parent": "alpha-sapphire-r2",
+  "match": [
+    {
+      "titleId": "000400000011C500",
+      "codeSha1": "98d5a064ca5f4d1108b13f4b1c2d888842e5920e",
+      "modSet": "fc31a13f38a56276222f78c4411f8800ac9a99ceb3afa936216c4667d729a0e7",
+      "updateVersion": 0,
+      "label": "mods"
+    }
+  ],
+  "save": {
+    "variant": "vanilla:SAV6AO"
+  },
+  "sources": [
+    {
+      "kind": "measurement",
+      "path": "tools/games/ctr/ctr-postgame-defs.json",
+      "note": "alpha-sapphire-r2+unnerf-postgame-caps-evtotal (azahar-mods): the mod set of the title's mods folder as the draft ships it (the code patch and 5 RomFS patch files), hashed by ModSetHash, and the SHA-1 of the clean game's code with that code patch applied (.text + .rodata), measured read-only by ProfileGen ctr-rows; untested draft, never run"
+    }
+  ]
+}

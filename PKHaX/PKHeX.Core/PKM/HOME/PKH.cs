@@ -230,7 +230,7 @@ public sealed class PKH : PKM, IHandlerLanguage, IFormArgument, IHomeTrack, IBat
 
     #endregion
 
-    public override byte Stat_Level  { get => CurrentLevel; set => CurrentLevel = value; }
+    public override byte Stat_Level  { get => CurrentLevel; set { } }
     public override int Stat_HPMax  { get => 0; set { } }
     public override int Stat_ATK    { get => 0; set { } }
     public override int Stat_DEF    { get => 0; set { } }

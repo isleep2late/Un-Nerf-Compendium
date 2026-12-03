@@ -20,6 +20,8 @@
     <None Remove="Resources\**" />
     <EmbeddedResource Include="Resources\**" />
     <EmbeddedResource Include="Profiles\BuiltIn\*.pkhaxprofile.json" LogicalName="PKHaX.Hacks.Profiles.BuiltIn.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="UnNerf\save-flags.json" Condition="Exists('UnNerf\save-flags.json')" LogicalName="PKHaX.Hacks.UnNerf.save-flags.json" />
+    <EmbeddedResource Include="..\..\..\..\isleep2late-Files\src\Resources\Raw\unnerf\save-flags.json" Condition="!Exists('UnNerf\save-flags.json') And Exists('..\..\..\..\isleep2late-Files\src\Resources\Raw\unnerf\save-flags.json')" LogicalName="PKHaX.Hacks.UnNerf.save-flags.json" Link="UnNerf\save-flags.json" />
   </ItemGroup>
 
 </Project>

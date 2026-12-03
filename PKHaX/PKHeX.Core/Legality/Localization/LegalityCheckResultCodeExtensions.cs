@@ -127,6 +127,7 @@ public static class LegalityCheckResultCodeExtensions
             Effort2Remaining => localization.Effort2Remaining,
             EffortAbove252 => localization.EffortAbove252,
             EffortAbove510 => localization.EffortAbove510,
+            EffortUnNerf => localization.EffortUnNerf,
             EffortAllEqual => localization.EffortAllEqual,
             EffortCap100 => localization.EffortCap100,
             EffortEgg => localization.EffortEgg,
@@ -275,6 +276,7 @@ public static class LegalityCheckResultCodeExtensions
             LevelMetGift => localization.LevelMetGift,
             LevelMetGiftFail => localization.LevelMetGiftFail,
             LevelMetSane => localization.LevelMetSane,
+            LevelUnNerf => localization.LevelUnNerf,
 
             MemoryArgBadCatch_H => localization.MemoryArgBadCatch_H,
             MemoryArgBadHatch_H => localization.MemoryArgBadHatch_H,
