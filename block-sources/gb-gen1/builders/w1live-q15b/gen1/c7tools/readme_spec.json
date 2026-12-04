@@ -1,0 +1,30 @@
+[
+ {
+  "out": "/home/gyarados/AI/is2l-cloud/unc-gbjp/work/oak/en-rby/c7rematch/out",
+  "title": "Pokemon Red, Blue, Yellow (English)",
+  "switch": "`DEF UNC_REMATCH EQU 1` in data/maps/unnerf_switches.asm of pokered and pokeyellow (next to `DEF UNC_LEVEL255 EQU 1`). Comment a line out to build without that block.",
+  "build": "Trees: en-rby/c7rematch/pokered, pokeyellow (copies of round 6 c1caps). `slot2.sh python3 -B oak/c7tools/c7build.py oak/c7tools/cfg_en.py` builds neither, level, rematch and both into c7rematch/roms/<variant>/ (it toggles the switches), then `python3 -B oak/c7tools/c7pkg.py pkg.json` writes this folder. Source: out/source/*-c7-rematch.diff (against round 6), the block's own files engine/unc_rematch_*.asm and data/unc_rematch_teams_*.inc (generated from rematch/out/red|blue|yellow.json by c7tools/mk_rematch_data.py).",
+  "extra": "Hooks (same size, under IF DEF(UNC_REMATCH)): ReadTrainer (5 bytes), the AI move-choice table load, the end of LoadEnemyMonData, the win-money text in TrainerBattleVictory, CriticalHitTest, and the 13 leaders' text pointers (dw swap to a 17-byte stub in the same map bank). Stubs sit in free space of banks $0E/$0F and the map banks; the main code and the teams (5.9 KB) in a free bank (Red/Blue $33, Yellow $10)."
+ },
+ {
+  "out": "/home/gyarados/AI/is2l-cloud/unc-gbjp/work/oak/rgb-jp/c7rematch/out",
+  "title": "Pocket Monsters Aka, Midori, Ao (English translation pocketrgb-en)",
+  "switch": "`DEF UNC_REMATCH EQU 1` at the end of constants.asm (next to `DEF UNC_LEVEL255 EQU 1`).",
+  "build": "Tree: rgb-jp/c7rematch/en (copy of round 6 c1caps/en). `slot2.sh python3 -B oak/c7tools/c7build.py oak/c7tools/cfg_rgb.py`, then c7pkg.py pkg.json. Teams: Aka and Midori use rematch/out/red.json, Ao uses blue.json (the generator has no Japanese entries; the teams are version-free). all/ also holds patches from the USA Red/Blue dumps, like round 6.",
+  "extra": "The older-style tree names are mapped to the core's names by engine/unc_rematch_compat.inc. Gym texts used for the TM: the gyms' own received / no-room texts (text_far)."
+ },
+ {
+  "out": "/home/gyarados/AI/is2l-cloud/unc-gbjp/work/oak/rgb-jp/c7rematch/formA/out",
+  "title": "Pocket Monsters Midori and Ao (Japanese text, form A byte patch)",
+  "switch": "`DEF UNC_REMATCH EQU 1` in formA/unc_rematch_switch.asm (copied to out/source). Commented out, formA_rematch.py copies its input unchanged. LEVEL255 stays the round 6 line in rgb-jp/c1caps/build.sh; this folder adds its checksum balance (142 bytes in its own bank $21) so the two add-ons are disjoint.",
+  "build": "formA/build.sh (through slot2.sh): neither = round 6 neither; level = round 6 level + balance; rematch and both = formA_rematch.py over those. formA_rematch.py finds every address in the Japanese ROM itself: RAM from the pokered-jp labels L4 carried to Midori/Ao, home routines and map tables from round 6's discover.py, and the battle code by matching the pocketrgb-en code (same Japanese engine) with its 16-bit operands left open (unique matches asserted); then it assembles the shared core into bank $22 with rgblink -O over the input ROM. Teams: Midori red.json, Ao blue.json.",
+  "extra": "Hooks: these ROMs have no free space in banks $0E/$0F or the map banks, so every hook is `rst $28` + nops over one retail instruction (DisplayTextID's `ld a,[hl] / cp $fe`, ReadTrainer's link check, the AI table load, LoadEnemyMonData's last copy, the win-money text, CriticalHitTest's species load). The 14-byte handler in the unused rst $28 vector calls one dispatcher in bank $22, which knows the hook by its return address and returns hl so that the handler's `ld a,[hl] / cp $fe` gives what the replaced instruction would have; ReadTrainer and the AI branch by rewriting the return address. The Gym Leader question hangs on DisplayTextID (map id + the leader's own text address), so no map data is changed. The TM texts are the gyms' own texts copied byte for byte from the ROM (the received sentence, then the no-room text). Japanese Aka has no round 6 base build (no clean dump in the oak folder), so it is not covered."
+ },
+ {
+  "out": "/home/gyarados/AI/is2l-cloud/unc-gbjp/work/oak/yellow-jp/c7rematch/out",
+  "title": "Pocket Monsters Pikachu (Japan) 1.0, 1.1, 1.2, 1.3",
+  "switch": "`DEF UNC_REMATCH EQU 1` in constants/unnerf_constants.asm.",
+  "build": "Tree: yellow-jp/c7rematch/mod (copy of round 6 c1caps/mod). `slot2.sh python3 -B oak/c7tools/c7build.py oak/c7tools/cfg_yjp.py`, then c7pkg.py pkg.json. Teams: rematch/out/yellow.json.",
+  "extra": "Space: revisions 1.0-1.2 keep leftover 'garbage' bytes in the bank tails, 1.3 has free space there. With REMATCH on, engine/unc_rematch_garbage.inc shortens the garbage INCBINs of banks $0E, $12, $16, $17, $1D (tails) and $26 (start, 7 KB for the main code); with LEVEL255 on it gives up $110 bytes at the start of bank $27 for that block's checksum balance. The battle hooks use one 24-byte trampoline in the unused rst $08-$18 vectors and a far-text print in rst $20-$30 (these ROMs keep the gym texts in the map banks; there is no far-text command), and the AI uses Lorelei's retail move-choice entry. In revisions 1.0-1.2 the add-ons therefore overwrite garbage bytes (7.4 KB for REMATCH, 0.6 KB for LEVEL255); nothing used moves."
+ }
+]

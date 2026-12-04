@@ -1,0 +1,6 @@
+kind: git
+upstream: https://github.com/pret/pokecrystal.git
+commit: 9ce4c4e5068ffdf56e23ca3d8dc9178b2465d482
+same_as: ../crystal/pokecrystal
+counts: {'full': 22, 'patch': 0, 'deleted': 0, 'left': 3, 'same': 46}
+work_tree: /home/gyarados/AI/is2l-cloud/unc-gbjp/work/w1live-q15b/gsc/c7variants/default/pokecrystal

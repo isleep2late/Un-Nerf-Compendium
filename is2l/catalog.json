@@ -14099,8 +14099,8 @@
         },
         {
           "path": "gen7_sm/postgame-untested/hack-scripts/NovaSun/0004000000164800/a/0/8/2.bps",
-          "sha256": "9327451055aef59ce4d76a5d498c396a4290257768d42803f8593dac5946f8ed",
-          "size": 74825,
+          "sha256": "ebe485db9fce38821ee4a333043e1aea18ef158ec784f773fa572b990037eeac",
+          "size": 60700,
           "result": {
             "sha1": "c84b7897f4d2cbc6316e8bf6861ea638491f6e64",
             "crc32": "E1C8BFAD",
@@ -14389,8 +14389,8 @@
         },
         {
           "path": "gen7_sm/postgame-untested/hack-scripts/UmbraMoon/0004000000175E00/a/0/8/3.bps",
-          "sha256": "9327451055aef59ce4d76a5d498c396a4290257768d42803f8593dac5946f8ed",
-          "size": 74825,
+          "sha256": "ebe485db9fce38821ee4a333043e1aea18ef158ec784f773fa572b990037eeac",
+          "size": 60700,
           "result": {
             "sha1": "c84b7897f4d2cbc6316e8bf6861ea638491f6e64",
             "crc32": "E1C8BFAD",
@@ -15851,8 +15851,8 @@
         },
         {
           "path": "gen7_sm/postgame-untested/hack-scripts/NovaSun/0004000000164800/a/0/8/2.bps",
-          "sha256": "9327451055aef59ce4d76a5d498c396a4290257768d42803f8593dac5946f8ed",
-          "size": 74825,
+          "sha256": "ebe485db9fce38821ee4a333043e1aea18ef158ec784f773fa572b990037eeac",
+          "size": 60700,
           "result": {
             "sha1": "c84b7897f4d2cbc6316e8bf6861ea638491f6e64",
             "crc32": "E1C8BFAD",
@@ -16141,8 +16141,8 @@
         },
         {
           "path": "gen7_sm/postgame-untested/hack-scripts/UmbraMoon/0004000000175E00/a/0/8/3.bps",
-          "sha256": "9327451055aef59ce4d76a5d498c396a4290257768d42803f8593dac5946f8ed",
-          "size": 74825,
+          "sha256": "ebe485db9fce38821ee4a333043e1aea18ef158ec784f773fa572b990037eeac",
+          "size": 60700,
           "result": {
             "sha1": "c84b7897f4d2cbc6316e8bf6861ea638491f6e64",
             "crc32": "E1C8BFAD",

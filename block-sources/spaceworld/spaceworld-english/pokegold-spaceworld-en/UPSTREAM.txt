@@ -1,0 +1,5 @@
+kind: git
+upstream: https://github.com/pokegold-spaceworld-en/pokegold-spaceworld-en
+commit: f4abc3d4f5fcd7d4b66cde2d0fcae13a5a6566a3
+counts: {'full': 12, 'patch': 2, 'deleted': 0, 'left': 1, 'same': 0}
+work_tree: /home/gyarados/AI/is2l-cloud/unc-gbjp/work/spaceworld-level255-r1/en

@@ -1,0 +1,6 @@
+kind: tree-compare
+upstream: https://github.com/Dracrius/pocketrgb-en
+commit: 5ca726479830da61dc03b86513f7b4411756d848
+note: the work tree is not a git checkout; files that differ from this commit are listed
+counts: {'full': 88, 'patch': 0, 'deleted': 0, 'left': 0, 'same': 0}
+work_tree: /home/gyarados/AI/is2l-cloud/unc-gbjp/work/w1live-q15b/gen1/rgb-en/en

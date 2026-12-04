@@ -1,0 +1,53 @@
+pla blob 17168 B, subsdk9 sha1 90102eebec58b44258fa480a569d508132b0cb08 hooks [('EE_GET', '0xfaac80'), ('EE_A', '0x157cf68'), ('EE_B0', '0x1ddf160'), ('EE_B1', '0x1ddf18c'), ('EE_C', '0x1de0e18')] common 0x32a5900
+scarlet blob 27168 B, subsdk9 sha1 02df4633f79bdb9e9525657c6ea12c0505e715f6 hooks [('SEED', '0x4dba4')] common 0x3147cd0
+violet blob 27168 B, subsdk9 sha1 a563005d93065b98106a80abeec3fdd0cbf4379f hooks [('SEED', '0x4dba4')] common 0x3147cd0
+pla checks 21642 fail 0 []
+scarlet checks 2905 fail 0 []
+violet checks 2905 fail 0 []
+pla LEVEL255 MATCH
+pla LEVEL255+FACILITY255 MATCH
+pla FACILITYHACKMONS MATCH
+pla LEVEL255+FACILITYHACKMONS MATCH
+pla LEVEL255+FACILITY255 MATCH
+pla LEVEL255+FACILITY255+FACILITYHACKMONS MATCH
+pla LEVEL255+FACILITY255+FACILITYHACKMONS MATCH
+inserted main/f6432 at main line 97039 using r55
+inserted main/f6432 at main line 97039 using r55
+inserted main/f6432 at main line 97039 using r55
+inserted main/f6432 at main line 97039 using r55
+inserted main/f6432 at main line 97039 using r55
+inserted main/f6432 at main line 97039 using r55
+inserted main/f6432 at main line 97039 using r55
+scarlet LEVEL255 MATCH
+scarlet EVTOTAL MATCH
+scarlet REMATCH MATCH
+scarlet LEVEL255+FACILITY255 MATCH
+scarlet FACILITYHACKMONS MATCH
+scarlet LEVEL255+REMATCH MATCH
+scarlet EVTOTAL+FACILITYHACKMONS MATCH
+scarlet REMATCH+FACILITYHACKMONS MATCH
+scarlet LEVEL255+EVTOTAL+REMATCH+FACILITY255+FACILITYHACKMONS MATCH
+violet LEVEL255 MATCH
+violet EVTOTAL MATCH
+violet REMATCH MATCH
+violet LEVEL255+FACILITY255 MATCH
+violet FACILITYHACKMONS MATCH
+violet LEVEL255+REMATCH MATCH
+violet EVTOTAL+FACILITYHACKMONS MATCH
+violet REMATCH+FACILITYHACKMONS MATCH
+violet LEVEL255+EVTOTAL+REMATCH+FACILITY255+FACILITYHACKMONS MATCH
+signature rows 338 + 46 Counter({('Legends: Arceus', 'FACILITYHACKMONS'): 13, ('Scarlet', 'REMATCH'): 7, ('Scarlet', 'FACILITYHACKMONS'): 7, ('Violet', 'REMATCH'): 7, ('Violet', 'FACILITYHACKMONS'): 7, ('Scarlet', 'FACILITY255'): 2, ('Violet', 'FACILITY255'): 2, ('Legends: Arceus', 'FACILITY255'): 1})
+../tools/lua-5.4.7/lua: test/mock_sv_native.lua:47: attempt to index a nil value (field '?')
+stack traceback:
+	test/mock_sv_native.lua:47: in main chunk
+	[C]: in ?
+../tools/lua-5.4.7/lua: test/mock_sv_native.lua:47: attempt to index a nil value (field '?')
+stack traceback:
+	test/mock_sv_native.lua:47: in main chunk
+	[C]: in ?
+../tools/lua-5.4.7/lua: test/mock_sv_native.lua:47: attempt to index a nil value (field '?')
+stack traceback:
+	test/mock_sv_native.lua:47: in main chunk
+	[C]: in ?
+RUN-OK
+rc=0

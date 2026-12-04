@@ -1,0 +1,19 @@
+; Round 7 REMATCH: modern pret names used by unc_rematch_core.asm, for the
+; older-style pocketrgb-en tree (same Gen 1 structures, older labels).
+DEF wStatusFlags3 EQUS "wd72d"
+DEF BIT_TALKED_TO_TRAINER EQU 6
+DEF BIT_PRINT_END_BATTLE_TEXT EQU 7
+DEF wCurEnemyLevel EQUS "wCurEnemyLVL"
+DEF wCurPartySpecies EQUS "wcf91"
+DEF wCurSpecies EQUS "wd0b5"
+DEF TRAINER_BATTLE EQU 2
+DEF MON_SPECIES EQU 0
+DEF MON_HP EQU 1
+DEF MON_TYPE1 EQU 5
+DEF MON_CATCH_RATE EQU 7
+DEF MON_MOVES EQU 8
+DEF MON_HP_EXP EQU 17
+DEF MON_DVS EQU 27
+DEF MON_PP EQU 29
+DEF MON_MAXHP EQU 34
+DEF PARTYMON_STRUCT_LENGTH EQU 44

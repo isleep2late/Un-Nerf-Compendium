@@ -86,7 +86,14 @@
         }
       ],
       "draft": true,
-      "published_in": null
+      "published_in": null,
+      "recipe": {
+        "name": "is2l-sword-1.3.1-b3-20261202.recipe.zip",
+        "path": "switch-recipes/b3-20261202/is2l-sword-1.3.1-b3-20261202.recipe.zip",
+        "sha1": "e3df1fb2a649ebed708475a99bc9697c3e6891e1",
+        "sha256": "23704dc9857e20a118f79f57a775774065377403a4e34c6694c9d4dcb96e2ec1",
+        "size": 30398
+      }
     },
     {
       "package": "b3-20261202",
@@ -165,7 +172,14 @@
         }
       ],
       "draft": true,
-      "published_in": null
+      "published_in": null,
+      "recipe": {
+        "name": "is2l-shield-1.3.1-b3-20261202.recipe.zip",
+        "path": "switch-recipes/b3-20261202/is2l-shield-1.3.1-b3-20261202.recipe.zip",
+        "sha1": "832c0d520bfdde8d7ab0032c5d564804373d93eb",
+        "sha256": "91ad91fef2eba32e1da3670dacec38bdb7d1fac5c1314a029e5e7ac1845ff31f",
+        "size": 30398
+      }
     },
     {
       "package": "b3-20261202",
@@ -214,7 +228,14 @@
         }
       ],
       "draft": true,
-      "published_in": null
+      "published_in": null,
+      "recipe": {
+        "name": "is2l-legends-arceus-1.1.1-b3-20261202.recipe.zip",
+        "path": "switch-recipes/b3-20261202/is2l-legends-arceus-1.1.1-b3-20261202.recipe.zip",
+        "sha1": "31d6bc09f8c6fd86f9e30d7ffd98e947e1e984b1",
+        "sha256": "2e251a019a144be19a5779ca10b239bfa4cee6d78bd7cb66a29c5fa31a199fbe",
+        "size": 137880
+      }
     },
     {
       "package": "b3-20261202",
@@ -251,7 +272,14 @@
         }
       ],
       "draft": true,
-      "published_in": null
+      "published_in": null,
+      "recipe": {
+        "name": "is2l-scarlet-3.0.1-b3-20261202.recipe.zip",
+        "path": "switch-recipes/b3-20261202/is2l-scarlet-3.0.1-b3-20261202.recipe.zip",
+        "sha1": "3b6d947c4962dcbdd213c6dfd4a95830d527578a",
+        "sha256": "3fe3f14639570009ba6891e74e73bc0ce95912e5bbe55d0de9aa038c63a3f29a",
+        "size": 8563
+      }
     },
     {
       "package": "b3-20261202",
@@ -288,7 +316,14 @@
         }
       ],
       "draft": true,
-      "published_in": null
+      "published_in": null,
+      "recipe": {
+        "name": "is2l-violet-3.0.1-b3-20261202.recipe.zip",
+        "path": "switch-recipes/b3-20261202/is2l-violet-3.0.1-b3-20261202.recipe.zip",
+        "sha1": "1a25a0cb05bb0eca68172b74e9e585657bd9f73d",
+        "sha256": "a0e100b6ef360fa5983115c7d53d4392ac12fa7527adec8ff95866e3deb4ed6d",
+        "size": 8563
+      }
     },
     {
       "package": "b2-20261202",
@@ -349,7 +384,14 @@
         }
       ],
       "draft": true,
-      "published_in": null
+      "published_in": null,
+      "recipe": {
+        "name": "is2l-sword-1.3.1-b2-20261202.recipe.zip",
+        "path": "switch-recipes/b2-20261202/is2l-sword-1.3.1-b2-20261202.recipe.zip",
+        "sha1": "6b891e41085ece0f41cc55b7569b327846fb1945",
+        "sha256": "fd79838f643bf4894cb2b576a7f5bd4efd64ef87e471bf70c3fcec55400a84ec",
+        "size": 12007
+      }
     },
     {
       "package": "b2-20261202",
@@ -410,7 +452,14 @@
         }
       ],
       "draft": true,
-      "published_in": null
+      "published_in": null,
+      "recipe": {
+        "name": "is2l-shield-1.3.1-b2-20261202.recipe.zip",
+        "path": "switch-recipes/b2-20261202/is2l-shield-1.3.1-b2-20261202.recipe.zip",
+        "sha1": "3bf2edcadae6d9f27240b1add4028295388d08bb",
+        "sha256": "02df2aca98ebaaf5971fb6952f1058c1cf0e9a26943c8fcbe41c098063e57c29",
+        "size": 12007
+      }
     },
     {
       "package": "b2-20261202",
@@ -447,7 +496,14 @@
         }
       ],
       "draft": true,
-      "published_in": null
+      "published_in": null,
+      "recipe": {
+        "name": "is2l-scarlet-3.0.1-b2-20261202.recipe.zip",
+        "path": "switch-recipes/b2-20261202/is2l-scarlet-3.0.1-b2-20261202.recipe.zip",
+        "sha1": "a9e51c9168fa890a27dab30aefb75e7a6f180088",
+        "sha256": "3ee0045f722960dbb8ab4878aa321c5b8eeb055d3db47ffaa242ea9d2d4f6757",
+        "size": 6665
+      }
     },
     {
       "package": "b2-20261202",
@@ -484,7 +540,14 @@
         }
       ],
       "draft": true,
-      "published_in": null
+      "published_in": null,
+      "recipe": {
+        "name": "is2l-violet-3.0.1-b2-20261202.recipe.zip",
+        "path": "switch-recipes/b2-20261202/is2l-violet-3.0.1-b2-20261202.recipe.zip",
+        "sha1": "c1b052ede7caa202c2ca88972a69de8995c4cac5",
+        "sha256": "b406d12ef741ea5308b8426c9e78a38a9e4b27e55eb21328e90721bd55d7e1f7",
+        "size": 6665
+      }
     },
     {
       "package": "add-level255-20261202",

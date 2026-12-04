@@ -1,0 +1,115 @@
+{
+ "ruby_sapphire": {
+  "ids": "flags 0x30-0x34",
+  "files_read": 2306,
+  "named_in_flags_h": [],
+  "nearest_named_below": "0x20",
+  "nearest_named_above": "0x51",
+  "numeric_users": [],
+  "bulk_clears_in_event_data_c": [
+   "memset(gSaveBlock1.flags, 0, sizeof(gSaveBlock1.flags));",
+   "memset(gSaveBlock1.flags, 0, TEMP_FLAGS_SIZE);",
+   "memset(gSaveBlock1.flags + (DAILY_FLAGS_START / 8), 0, DAILY_FLAGS_SIZE);"
+  ],
+  "clash": false
+ },
+ "yellow": {
+  "ids": "event flags 0x5E6, 0x5E7, 0x5E8, 0x5E9 (the four UNNERF_* constants) and object-toggle bits NUM_TOGGLEABLE_OBJECTS..+2",
+  "files_read": 2088,
+  "event_ids": [
+   "0x5E6",
+   "0x5E7",
+   "0x5E8",
+   "0x5E9"
+  ],
+  "named_in_event_constants": [],
+  "inside_a_const_skip_gap": true,
+  "num_toggleable_objects": 239,
+  "toggle_bits_used": [
+   239,
+   240,
+   241
+  ],
+  "toggle_flag_array_bits": 256,
+  "ram_definitions": [
+   "wToggleableObjectFlags:: flag_array $100",
+   "wToggleableObjectFlagsEnd::",
+   "; * the toggleable object index (global, used for wToggleableObjectFlags)",
+   "wEventFlags:: flag_array NUM_EVENTS"
+  ],
+  "direct_offset_users": [
+   "macros/scripts/maps.asm:124: dw wEventFlags + (\\1 - CURRENT_TRAINER_BIT) / 8",
+   "macros/scripts/events.asm:5: ld a, [wEventFlags + event_byte]",
+   "macros/scripts/events.asm:25: ld a, [wEventFlags + event_byte]",
+   "macros/scripts/events.asm:38: ld a, [wEventFlags + event_byte]",
+   "macros/scripts/events.asm:61: ld \\1, wEventFlags + event_byte",
+   "macros/scripts/events.asm:67: ld [wEventFlags + event_byte], a",
+   "macros/scripts/events.asm:72: ld a, [wEventFlags + event_byte]",
+   "macros/scripts/events.asm:78: ld hl, wEventFlags + event_byte",
+   "macros/scripts/events.asm:87: ld hl, wEventFlags + event_byte",
+   "macros/scripts/events.asm:108: ld hl, wEventFlags + event_byte",
+   "macros/scripts/events.asm:118: ld hl, wEventFlags + event_byte",
+   "macros/scripts/events.asm:127: ld hl, wEventFlags + event_byte",
+   "macros/scripts/events.asm:135: ld a, [wEventFlags + ((\\1) / 8)]",
+   "macros/scripts/events.asm:138: ld [wEventFlags + ((\\1) / 8)], a",
+   "macros/scripts/events.asm:144: ld a, [wEventFlags + ((\\1) / 8)]",
+   "macros/scripts/events.asm:147: ld [wEventFlags + ((\\1) / 8)], a",
+   "macros/scripts/events.asm:154: ld hl, wEventFlags + event_byte",
+   "macros/scripts/events.asm:164: ld hl, wEventFlags + event_byte",
+   "macros/scripts/events.asm:175: ld hl, wEventFlags + event_byte",
+   "macros/scripts/events.asm:184: ld hl, wEventFlags + event_byte",
+   "macros/scripts/events.asm:197: ld hl, wEventFlags + event_byte",
+   "macros/scripts/events.asm:227: ld hl, wEventFlags + event_byte",
+   "macros/scripts/events.asm:236: ld hl, wEventFlags + event_byte",
+   "macros/scripts/events.asm:249: ld hl, wEventFlags + event_byte",
+   "macros/scripts/events.asm:287: ld a, [wEventFlags + event_start_byte]",
+   "macros/scripts/events.asm:289: ld [wEventFlags + event_start_byte], a",
+   "macros/scripts/events.asm:298: ld a, [wEventFlags + event_start_byte]",
+   "macros/scripts/events.asm:300: ld [wEventFlags + event_start_byte], a",
+   "macros/scripts/events.asm:308: ld hl, wEventFlags + event_fill_start",
+   "macros/scripts/events.asm:314: ld hl, wEventFlags + event_fill_start",
+   "macros/scripts/events.asm:324: ld hl, wEventFlags + event_end_byte",
+   "macros/scripts/events.asm:328: ld a, [wEventFlags + event_end_byte]",
+   "macros/scripts/events.asm:330: ld [wEventFlags + event_end_byte], a",
+   "macros/scripts/events.asm:349: ld a, [wEventFlags + event_start_byte]",
+   "macros/scripts/events.asm:351: ld [wEventFlags + event_start_byte], a",
+   "macros/scripts/events.asm:360: ld a, [wEventFlags + event_start_byte]",
+   "macros/scripts/events.asm:362: ld [wEventFlags + event_start_byte], a",
+   "macros/scripts/events.asm:370: ld hl, wEventFlags + event_fill_start",
+   "macros/scripts/events.asm:375: ld hl, wEventFlags + event_fill_start",
+   "macros/scripts/events.asm:390: ld hl, wEventFlags + event_end_byte",
+   "macros/scripts/events.asm:394: ld a, [wEventFlags + event_end_byte]",
+   "macros/scripts/events.asm:396: ld [wEventFlags + event_end_byte], a",
+   "macros/scripts/events.asm:413: ld a, [wEventFlags + ((\\1) / 8)]",
+   "macros/scripts/events.asm:421: ld a, [wEventFlags + ((\\1) / 8)]",
+   "macros/scripts/events.asm:422: ld hl, wEventFlags + ((\\2) / 8)",
+   "macros/scripts/events.asm:429: ld a, [wEventFlags + ((\\1) / 8)]",
+   "macros/scripts/events.asm:432: ld a, [wEventFlags + ((\\2) / 8)]",
+   "macros/scripts/events.asm:450: ld a, [wEventFlags + ((\\1) / 8)]",
+   "macros/scripts/events.asm:457: ld a, [wEventFlags + ((\\1) / 8)]",
+   "macros/scripts/events.asm:458: ld hl, wEventFlags + ((\\2) / 8)",
+   "macros/scripts/events.asm:464: ld a, [wEventFlags + ((\\1) / 8)]",
+   "macros/scripts/events.asm:467: ld a, [wEventFlags + ((\\2) / 8)]",
+   "macros/scripts/events.asm:479: ld a, [wEventFlags + event_byte]",
+   "macros/scripts/events.asm:482: ld a, [wEventFlags + ((\\1) / 8)]",
+   "macros/scripts/events.asm:488: ld a, [wEventFlags + ((\\1) / 8)]",
+   "macros/scripts/events.asm:489: ld hl, wEventFlags + ((\\2) / 8)",
+   "macros/scripts/events.asm:495: ld a, [wEventFlags + ((\\1) / 8)]",
+   "macros/scripts/events.asm:498: ld a, [wEventFlags + ((\\2) / 8)]"
+  ],
+  "toggle_flag_users": [
+   "engine/overworld/toggleable_objects.asm",
+   "ram/wram.asm"
+  ],
+  "clash": false
+ },
+ "black2_white2": {
+  "ids": "work 0x415C (16732)",
+  "files_read": 20442,
+  "hits": [
+   "generated/vars.txt:350: EVENT_WORK_0x415c"
+  ],
+  "hits_in_scripts_or_code": [],
+  "clash": false
+ }
+}

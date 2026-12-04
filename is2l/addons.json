@@ -580,7 +580,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-moon-hack-umbramoon.json",
     "size": 23025,
-    "sha256": "9e7b1879e8253d8ec73bda7c24ad08a59db0a953585144613734f31c3e9dbbd3"
+    "sha256": "40104d0ad850e2fbfbdd199c74739ddb13319a53f5aabe49306cf287e9c1d156"
    }
   },
   {
@@ -689,7 +689,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-sun-hack-novasun.json",
     "size": 22932,
-    "sha256": "1c8c6c60bddc1c8e9dcee977fd2856160a5e9fe5307d74ba58ee325defb4a956"
+    "sha256": "a0866ccdcb3567d1725ac07ad4d33604205b438a658d785884e5f129f501d262"
    }
   },
   {
@@ -797,8 +797,8 @@
    ],
    "detail": {
     "path": "is2l/addons/pokemon-ultra-moon-hack-penumbramoon.json",
-    "size": 31352,
-    "sha256": "7296f8ca37a6d74d2ab0295c0033c710f46937f2aca70be5d402b2b98fcfe943"
+    "size": 31278,
+    "sha256": "bea376dcb3f1f504230f1e00fa13a14d956946f85cbfd55bd19aba16f60ad96b"
    }
   },
   {
@@ -906,8 +906,8 @@
    ],
    "detail": {
     "path": "is2l/addons/pokemon-ultra-sun-hack-supernovasun.json",
-    "size": 31326,
-    "sha256": "b88490c9d214b1e9f1fd71c5bc53bc64759c6de22558580e690879d2a862e529"
+    "size": 31182,
+    "sha256": "69745f7a2ed82ad46737455882a98b252811bb5de40ef36d5d19b4bb4f2c91d2"
    }
   },
   {
@@ -1784,6 +1784,58 @@
     "path": "is2l/addons/pokemon-yellow-yellow-unnerf-level255.json",
     "size": 670,
     "sha256": "6de45b9bff9425bc34d58ecba235af0272bb1cf4e788b9b26e1679f53e7be21a"
+   }
+  },
+  {
+   "key": "hack-6930b48af584",
+   "game": "Pokemon Polished Crystal (v3.2.3)",
+   "revision": "hack 6930b48a",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "6930b48af5844d373e3c9130f26d6dd1084cf4ed",
+   "title_id": null,
+   "base_build_sha1": "6930b48af5844d373e3c9130f26d6dd1084cf4ed",
+   "entries": [],
+   "draft": true,
+   "hack": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL"
+   ],
+   "detail": {
+    "path": "is2l/addons/hack-6930b48af584.json",
+    "size": 2028,
+    "sha256": "1f0db19dac4ad8d696f1a6ed8ef2cd6b4cc9dcdce2f51939ab22f90335a75f3e"
+   }
+  },
+  {
+   "key": "hack-c9c6be36f981",
+   "game": "Pokemon Polished Crystal (prebuilt c9c6be36)",
+   "revision": "hack c9c6be36",
+   "platform": "gb",
+   "generation": 2,
+   "clean_sha1": "c9c6be36f981dc7af535321a73c6a4eed410340c",
+   "title_id": null,
+   "base_build_sha1": "c9c6be36f981dc7af535321a73c6a4eed410340c",
+   "entries": [],
+   "draft": true,
+   "hack": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL"
+   ],
+   "detail": {
+    "path": "is2l/addons/hack-c9c6be36f981.json",
+    "size": 2028,
+    "sha256": "8226230368b3a8d8a049d67d7fb66fad985f3bf08b7e16bb7fe74354cc14fd1f"
    }
   },
   {
@@ -3676,7 +3728,7 @@
    "detail": {
     "path": "is2l/addons/hack-79ee6df0869c.json",
     "size": 5647,
-    "sha256": "da1c7dc542fe2a5f01cda96b10b161523d69e1d3d34e8ba26c4e37cde05cdef0"
+    "sha256": "df16fa76511d3494a4046bcdc5c4e04e27727d56054c2a25ef517a759babc556"
    }
   },
   {
@@ -3944,7 +3996,7 @@
    "detail": {
     "path": "is2l/addons/hack-ea5d369cc8a3.json",
     "size": 5632,
-    "sha256": "14c4bd784475f90da00ee8e9e509b1259f3dcb3912a8d12e0dd37e73250e8120"
+    "sha256": "0848d6bfb0969a07ee1880131064152bc4867ef789c9a4b5cfdb396f24fa4a1f"
    }
   },
   {
@@ -4339,8 +4391,8 @@
    ],
    "detail": {
     "path": "is2l/addons/following-renegade-platinum-2-0-hack-frp-pieces-rev-0-10badd2d.json",
-    "size": 7151,
-    "sha256": "13e9556a2a906dd14acc827b18844924e5728d67a5ff1c2e31192cd9f2d87e0d"
+    "size": 8153,
+    "sha256": "35cde038de59c4b7ddfc4b94eb915b018bb08a65ebb38cf8721f38e401036cdf"
    }
   },
   {
@@ -4377,8 +4429,34 @@
    ],
    "detail": {
     "path": "is2l/addons/following-renegade-platinum-2-0-hack-frp-rev-0-688f7b1c.json",
-    "size": 13791,
-    "sha256": "98d512ec57bb908fc32e99ef1ff503de0a2f204ba885a00e76bffabb3e36ecb1"
+    "size": 15739,
+    "sha256": "9ef8055da06b2b9e37319e2907721307158356b43ac9932b830f2000b3961a6a"
+   }
+  },
+  {
+   "key": "origin-heartgold-4-0-3-english-rc8-hack-ohg-rc8-a54a6475",
+   "game": "Origin HeartGold 4.0.3 (English rc8)",
+   "revision": "hack-ohg (rc8)",
+   "platform": "nds",
+   "generation": 4,
+   "clean_sha1": null,
+   "title_id": null,
+   "base_build_sha1": "a54a647599d59ed0060dfc4375c289d6e041318a",
+   "entries": [],
+   "draft": true,
+   "hack": true,
+   "offers": [
+    "LEVEL255",
+    "EVTOTAL"
+   ],
+   "built": [
+    "LEVEL255",
+    "EVTOTAL"
+   ],
+   "detail": {
+    "path": "is2l/addons/origin-heartgold-4-0-3-english-rc8-hack-ohg-rc8-a54a6475.json",
+    "size": 1189,
+    "sha256": "287116fedb4fd1b4c8788d4dc3f9492a4f1de820ea4681ad2e434de91d8fbc15"
    }
   },
   {
@@ -4417,8 +4495,8 @@
    ],
    "detail": {
     "path": "is2l/addons/pokemon-diamond-689221c9.json",
-    "size": 6833,
-    "sha256": "6c5648944a9248e2b25bbe7d8447827ca7d559b2c35248dbf62793124e125e4f"
+    "size": 7727,
+    "sha256": "b276273e7a78a7118bff3152f1afcbdc71394cea2d573dff1a41dec603db6cbd"
    }
   },
   {
@@ -4459,8 +4537,8 @@
    ],
    "detail": {
     "path": "is2l/addons/pokemon-heartgold-082f8093.json",
-    "size": 25014,
-    "sha256": "d0aaf594e3738aa2965e584fb4d85ba6330d9b67063385ea4a49817d9346e45d"
+    "size": 54871,
+    "sha256": "0ff7299fe177fb4c602e7545962e1878346144e1032c99db569d71c39dec3e5f"
    }
   },
   {
@@ -4499,8 +4577,8 @@
    ],
    "detail": {
     "path": "is2l/addons/pokemon-pearl-e32a2f5a.json",
-    "size": 6795,
-    "sha256": "a3cccdd3ad30dce162dd17b3c6a3c0d9f6c06aab36c5853ff6ee5e3ee92f72cc"
+    "size": 7673,
+    "sha256": "25f0ce4a0f10cc7d392b8dab22ccb299924cba7ff1db6d0ae5f66d9b931a8d08"
    }
   },
   {
@@ -4539,8 +4617,8 @@
    ],
    "detail": {
     "path": "is2l/addons/pokemon-platinum-0848fa64.json",
-    "size": 6799,
-    "sha256": "917cea8250df4c3aca7a1e549419b7abc33322b324e9a1eaa4c743ef0dc2e1f7"
+    "size": 7661,
+    "sha256": "4d7c7f330db145444eb8d20143a85ea4be859fbc762618b8066165b3ea448c2d"
    }
   },
   {
@@ -4581,8 +4659,8 @@
    ],
    "detail": {
     "path": "is2l/addons/pokemon-soulsilver-a758ca27.json",
-    "size": 25089,
-    "sha256": "ee05d80836b34da6af9871e58d44eaffb412e42ce72dbf14db8caa69f53d36ef"
+    "size": 55213,
+    "sha256": "71d3a6ed09e2ebf7afead6a768c0d3d359ee03c17de6cd109c42fe1b58b0dcc2"
    }
   },
   {
@@ -4619,8 +4697,8 @@
    ],
    "detail": {
     "path": "is2l/addons/blaze-black-2-redux-1-4-1-hack-bb2r-f29ab681.json",
-    "size": 51597,
-    "sha256": "b182974d3d0f498eb5fd5f1443b4e271d604991b51308c9d128b7f3336f99a8f"
+    "size": 124993,
+    "sha256": "8fedde20d86cc191dd05df98f9d4b1d5dafb0043713cf7d8a54fa6cf50963d83"
    }
   },
   {
@@ -4655,8 +4733,8 @@
    ],
    "detail": {
     "path": "is2l/addons/blaze-black-2-redux-1-4-1-hack-bb2r-pieces-ec79d4a4.json",
-    "size": 26642,
-    "sha256": "df66ac9ef93425c5a3a9cf74e8c8b9cb339826ede36b212139cd7f11c316523e"
+    "size": 64418,
+    "sha256": "be06faf8fd0093c38c6bc39f7805693f67d4b9423612182486e30253f5d439cf"
    }
   },
   {
@@ -4693,8 +4771,8 @@
    ],
    "detail": {
     "path": "is2l/addons/blaze-black-2-redux-evless-1-4-1-hack-bb2r-evless-61bdf9d8.json",
-    "size": 53832,
-    "sha256": "3bf4a8ae14513f870b939656d96b5941bf7a5cf01d6817c2b8a401bf42367655"
+    "size": 133388,
+    "sha256": "c6e444a3c1a1383873c66ce0e7579827e3e8f8daf1dbb28c66f411baefffcbe9"
    }
   },
   {
@@ -4729,8 +4807,8 @@
    ],
    "detail": {
     "path": "is2l/addons/blaze-black-2-redux-evless-1-4-1-hack-bb2r-evless-pieces-589f4543.json",
-    "size": 27756,
-    "sha256": "c5b3e5f5adc960f8130a7c61f5f0faac141a01e8b878c13910555105bcd5b863"
+    "size": 68612,
+    "sha256": "c25cb611925c0cb28b96227c4613bc5c44b1d26245fac196897f4f195ba7d6a9"
    }
   },
   {
@@ -4770,8 +4848,8 @@
    ],
    "detail": {
     "path": "is2l/addons/pokemon-black-2-d3ab3039.json",
-    "size": 25570,
-    "sha256": "932cffdfa92a59f8d5414d29396677ffa57c6f5419f1d31954652497580719d9"
+    "size": 60408,
+    "sha256": "d96e3a22802e42af0ea913eaf9dc0c793c7aafc21e98612bc8f2872719d61e40"
    }
   },
   {
@@ -4811,8 +4889,8 @@
    ],
    "detail": {
     "path": "is2l/addons/pokemon-black-3c1c6220.json",
-    "size": 25403,
-    "sha256": "473e232adc0099cf0309252f6bf464bc96898011979945d06ed05f3276c63a21"
+    "size": 59783,
+    "sha256": "a7d53fe12282a0c579fb8297ba0956e5993770977627641b92d0d5d563eaee2e"
    }
   },
   {
@@ -4852,8 +4930,8 @@
    ],
    "detail": {
     "path": "is2l/addons/pokemon-white-2-390a2450.json",
-    "size": 25570,
-    "sha256": "4f8e7a3b33630243c4775513382bacb143abe7a4510cd481fecb70f2171c3783"
+    "size": 60410,
+    "sha256": "98e7aaae1502a32bc40c8d6b2d1ecef6e2082c6f1d4c56669f55968336768c4a"
    }
   },
   {
@@ -4893,8 +4971,8 @@
    ],
    "detail": {
     "path": "is2l/addons/pokemon-white-41e2801c.json",
-    "size": 25403,
-    "sha256": "fb98aafa31ccf38c6eb285e018ed0bc1a7b9cc5ed8dd3ef15ba87ce02c4aa318"
+    "size": 59784,
+    "sha256": "0e46dec5a320bc6a91dbf045450fdd51653e8564b73233ca348b94c25236393d"
    }
   },
   {
@@ -4931,8 +5009,8 @@
    ],
    "detail": {
     "path": "is2l/addons/volt-white-2-redux-1-4-1-hack-vw2r-5d9898d2.json",
-    "size": 51485,
-    "sha256": "6fb3f80ed20fdfbc0d5391ddaaddd37a8f567a75dbff6a0a0c283c12aafaa081"
+    "size": 124589,
+    "sha256": "71616154ddf95bafac4e3aa675158fc46bc3de77d292e99657056c5bb2dfa720"
    }
   },
   {
@@ -4967,8 +5045,8 @@
    ],
    "detail": {
     "path": "is2l/addons/volt-white-2-redux-1-4-1-hack-vw2r-pieces-9bc2b668.json",
-    "size": 26586,
-    "sha256": "85ca50c92abd91c39bef84dc336d93565e2b2db937f1dac8cc53dd3eec4f379a"
+    "size": 64216,
+    "sha256": "1763775281a32ededad9abdb03e7bd5cfec5548d013c767f0592b7537b5af18a"
    }
   },
   {
@@ -5005,8 +5083,8 @@
    ],
    "detail": {
     "path": "is2l/addons/volt-white-2-redux-evless-1-4-1-hack-vw2r-evless-218ef32b.json",
-    "size": 53720,
-    "sha256": "76007f4a40f61a47f8ec93d50bfa407460c2584e461cbe665746b3392bd5d495"
+    "size": 132984,
+    "sha256": "514b6c5cc78d53bcc1c6dd813a68eb19be9db486f9bbbe4c76755a667477d7fb"
    }
   },
   {
@@ -5041,8 +5119,8 @@
    ],
    "detail": {
     "path": "is2l/addons/volt-white-2-redux-evless-1-4-1-hack-vw2r-evless-pieces-fab2a398.json",
-    "size": 27700,
-    "sha256": "e2c0dda38566e9236db3e28b8b75858bb5ddc9336a4e75842655139e8d505522"
+    "size": 68410,
+    "sha256": "47ca5167f585c8523041a63b87de0c32dd419d0359ddbc38fde96dec2f6d6bce"
    }
   },
   {
@@ -5416,8 +5494,8 @@
    ],
    "detail": {
     "path": "is2l/addons/switch-scarlet.json",
-    "size": 27637,
-    "sha256": "719b9b9af10b17d6d8bf962d6607d7371ba4a62dad36bddd7a3602d3df64c4bc"
+    "size": 27762,
+    "sha256": "b630eb7be250f5c1619c467aa6b72df3761590f880da310ed74377e149e6eee6"
    }
   },
   {
@@ -5451,8 +5529,8 @@
    ],
    "detail": {
     "path": "is2l/addons/switch-violet.json",
-    "size": 27548,
-    "sha256": "0fe28a5ce40ad34be73c5963607f20c851ff6991fa761c3600edb2d3cf91d616"
+    "size": 27673,
+    "sha256": "5f2be4f83a9e1a13ddc9ff5cde177f4eec31a63797a2a3687787948979800bec"
    }
   }
  ]

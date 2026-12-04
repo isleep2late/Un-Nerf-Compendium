@@ -1,0 +1,5 @@
+kind: git
+upstream: https://github.com/pret/pokeyellow.git
+commit: b452f2ab07185075140061c5084ab866d5e4a794
+counts: {'full': 90, 'patch': 0, 'deleted': 0, 'left': 1, 'same': 0}
+work_tree: /home/gyarados/AI/is2l-cloud/unc-gbjp/work/w1live-q15b/gen1/en-rby/pokeyellow
