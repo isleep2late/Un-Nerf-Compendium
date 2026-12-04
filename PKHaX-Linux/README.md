@@ -1,6 +1,6 @@
 # PKHaX for Linux
 
-A small Avalonia window for Linux around PKHeX.Core 26.10.18 and PKHaX.Hacks.
+A small Avalonia window for Linux around PKHeX.Core 26.12.02 and PKHaX.Hacks.
 It is the third PKHaX head beside the Windows (WinForms) and Android (MAUI)
 apps, and uses the same intake and open path as they do (`PKHaX.Hacks.Intake`).
 

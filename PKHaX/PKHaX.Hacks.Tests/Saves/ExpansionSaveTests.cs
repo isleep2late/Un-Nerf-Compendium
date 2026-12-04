@@ -29,8 +29,8 @@ public sealed class ExpansionSaveTests
         mudkip.Stat_Level = 5;
         mudkip.Stat_HPMax = 20;
         mudkip.Stat_HPCurrent = 20;
-        sav.SetPartySlotAtIndex(treecko, 0, EntityImportSettings.None);
-        sav.SetPartySlotAtIndex(mudkip, 1, EntityImportSettings.None);
+        sav.SetPartySlotAtIndex(treecko, 0, EntityImportSettings.SlotTransition);
+        sav.SetPartySlotAtIndex(mudkip, 1, EntityImportSettings.SlotTransition);
         sav.Money = 3000;
         sav.Small[..8].Fill(0xFF);
         StringConverter3.SetString(sav.Small[..8], "PKHAX", 7, (int)LanguageID.English, StringConverterOption.None);

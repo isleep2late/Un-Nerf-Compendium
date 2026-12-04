@@ -10,7 +10,7 @@
 		<LangVersion>14</LangVersion>
 		<Nullable>enable</Nullable>
 		<ImplicitUsings>enable</ImplicitUsings>
-		<Version Condition="'$(Version)' == ''">26.10.18</Version>
+		<Version Condition="'$(Version)' == ''">26.12.02</Version>
 		<BuiltInComInteropSupport>false</BuiltInComInteropSupport>
 		<IsTrimmable>false</IsTrimmable>
 		<SatelliteResourceLanguages>en</SatelliteResourceLanguages>

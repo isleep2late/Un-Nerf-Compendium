@@ -5,7 +5,7 @@ licence texts are those published by each project at the version named.
 
 | Part | Version | Licence | Source |
 |---|---|---|---|
-| PKHeX.Core (with the PKHaX changes) | 26.10.18 | GPL-3.0, the `LICENSE` file beside this one | https://github.com/kwsch/PKHeX |
+| PKHeX.Core (with the PKHaX changes) | 26.12.02 | GPL-3.0, the `LICENSE` file beside this one | https://github.com/kwsch/PKHeX |
 | PKHaX.Hacks (ROM-hack support) | this release | GPL-3.0, as PKHeX.Core | the Un-Nerf Compendium, `PKHaX/PKHaX.Hacks` |
 | PKHaX patch decoders (IPS, UPS, BPS, xdelta) | this release | the `LICENSE` file beside this one | the Un-Nerf Compendium, `PKHaX/PKHaX.Patching` |
 | PKHaX icon | this release | as PKHeX | the Un-Nerf Compendium, `PKHaX/icon.png` |

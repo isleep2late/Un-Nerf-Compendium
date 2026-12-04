@@ -32,7 +32,7 @@ public sealed class GbHackSaveTests
         pk.Move1 = ThunderShock;
         pk.HealPP();
         pk.ResetPartyStats();
-        sav.SetPartySlotAtIndex(pk, 0, EntityImportSettings.None);
+        sav.SetPartySlotAtIndex(pk, 0, EntityImportSettings.SlotTransition);
         return sav.Write().ToArray();
     }
 
