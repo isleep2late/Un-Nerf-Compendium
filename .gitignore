@@ -5,6 +5,7 @@ PKHaX/_pub/
 # .NET build intermediates (in case the source is built locally)
 **/bin/
 **/obj/
+!addons/**/bin/
 **/__pycache__/
 .vs/
 *.pdb
