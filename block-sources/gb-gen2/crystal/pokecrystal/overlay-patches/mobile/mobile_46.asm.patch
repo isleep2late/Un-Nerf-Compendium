@@ -1,0 +1,20 @@
+diff --git a/mobile/mobile_46.asm b/mobile/mobile_46.asm
+index 93bfef0..bf69478 100644
+--- a/mobile/mobile_46.asm
++++ b/mobile/mobile_46.asm
+@@ -1276,5 +1276,7 @@ BattleTowerRoomMenu_UpdatePickLevelMenu:
+ 	and a
+ 	jr nz, .asm_118a30
+-	call BattleTower_LevelCheck
++	nop
++	nop
++	nop
+ 	ret c
+ 	call BattleTower_UbersCheck
+@@ -3939,5 +3941,5 @@ BattleTower_UbersCheck:
+ 	ld a, [wcd4f]
+ 	cp 70 / 10
+-	jr nc, .level_70_or_more
++	jr .level_70_or_more
+ 	ld a, BANK(wPartyMons)
+ 	ldh [rWBK], a

@@ -1,0 +1,15 @@
+diff --git a/engine/dumps/bank03.asm b/engine/dumps/bank03.asm
+index 8cfef3b..d743e8c 100755
+--- a/engine/dumps/bank03.asm
++++ b/engine/dumps/bank03.asm
+@@ -3724,6 +3724,10 @@ Functionee42:
+ 	ld bc, $001f
+ 	add hl, bc
++IF DEF(UNC_LEVEL255)
++	call UnNerfLevelVsCapHL
++ELSE
+ 	ld a, [hl]
+ 	cp $64
++ENDC
+ 	jp nc, Functioneda1
+ 	inc a

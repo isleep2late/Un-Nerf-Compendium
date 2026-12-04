@@ -1,0 +1,257 @@
+{
+ "lane": "K4-gen45-hacks-live-and-ai-fix",
+ "status": "UNTESTED DRAFT (build gate only)",
+ "default": "live",
+ "keys": {
+  "frp+pieces": {
+   "live": {
+    "dir": "out-live/frp+pieces",
+    "full_build": "FRP2.0_UnNerf_Pieces_K4L.live-all.nds",
+    "full_build_sha1": "a5bc403fff5a7ec779cd518cf79113af691f8b7b",
+    "addons": 6,
+    "proofs": 20,
+    "fail": 0,
+    "pad_base_to": null
+   },
+   "pool": {
+    "dir": "out-pool/frp+pieces",
+    "full_build": "FRP2.0_UnNerf_Pieces_K4P.pool-all.nds",
+    "full_build_sha1": "b217aff7c8d25ba2a282acc4f7fc3b7d7e60bf76",
+    "addons": 6,
+    "proofs": 20,
+    "fail": 0,
+    "pad_base_to": null,
+    "equals_h1": {
+     "full": true,
+     "addons": true
+    }
+   },
+   "live_table": "gen4/build/tables/frp+pieces-fdf5f148a2e5.lgt"
+  },
+  "frp": {
+   "live": {
+    "dir": "out-live/frp",
+    "full_build": "FRP2.0_UnNerf_K4L.live-all.nds",
+    "full_build_sha1": "0eba7b47752f9354084d8c67dc79ccf00287d406",
+    "addons": 6,
+    "proofs": 20,
+    "fail": 0,
+    "pad_base_to": null
+   },
+   "pool": {
+    "dir": "out-pool/frp",
+    "full_build": "FRP2.0_UnNerf_K4P.pool-all.nds",
+    "full_build_sha1": "6b3f61c7773f4433d25ab59339c8c58ea20f3bdb",
+    "addons": 6,
+    "proofs": 20,
+    "fail": 0,
+    "pad_base_to": null,
+    "equals_h1": {
+     "full": true,
+     "addons": true
+    }
+   },
+   "live_table": "gen4/build/tables/frp-fdf5f148a2e5.lgt"
+  },
+  "bb2r+pieces": {
+   "live": {
+    "dir": "out-live/bb2r+pieces",
+    "full_build": "BB2Redux1.4.1_UnNerf_Pieces_K4L.live-all.nds",
+    "full_build_sha1": "ef1780baf0c9176668993ad5351844d115b7aca6",
+    "addons": 31,
+    "proofs": 45,
+    "fail": 0,
+    "pad_base_to": 292307968
+   },
+   "pool": {
+    "dir": "out-pool/bb2r+pieces",
+    "full_build": "BB2Redux1.4.1_UnNerf_Pieces_K4P.pool-all.nds",
+    "full_build_sha1": "366950bcdbd1c32b339afbece205a3dd50a6ada5",
+    "addons": 31,
+    "proofs": 45,
+    "fail": 0,
+    "pad_base_to": 292288512,
+    "equals_h1": {
+     "full": true,
+     "addons": true
+    }
+   },
+   "live_table": "gen5/build/tables/bb2r+pieces-835f5e36c041.lgt"
+  },
+  "bb2r": {
+   "live": {
+    "dir": "out-live/bb2r",
+    "full_build": "BB2Redux1.4.1_UnNerf_K4L.live-all.nds",
+    "full_build_sha1": "b452dd9166c0935f878a8ec2ab603a6e955a70e4",
+    "addons": 31,
+    "proofs": 45,
+    "fail": 0,
+    "pad_base_to": 292305408
+   },
+   "pool": {
+    "dir": "out-pool/bb2r",
+    "full_build": "BB2Redux1.4.1_UnNerf_K4P.pool-all.nds",
+    "full_build_sha1": "40da18814c7eb9a52319b4eb096066efd096326e",
+    "addons": 31,
+    "proofs": 45,
+    "fail": 0,
+    "pad_base_to": 292285952,
+    "equals_h1": {
+     "full": true,
+     "addons": true
+    }
+   },
+   "live_table": "gen5/build/tables/bb2r-835f5e36c041.lgt"
+  },
+  "bb2r-evless+pieces": {
+   "live": {
+    "dir": "out-live/bb2r-evless+pieces",
+    "full_build": "BB2ReduxEVless1.4.1_UnNerf_Pieces_K4L.live-all.nds",
+    "full_build_sha1": "a61e571635ac40e7db6bf5afe3d0e9f9bc70701d",
+    "addons": 31,
+    "proofs": 45,
+    "fail": 0,
+    "pad_base_to": 292307968
+   },
+   "pool": {
+    "dir": "out-pool/bb2r-evless+pieces",
+    "full_build": "BB2ReduxEVless1.4.1_UnNerf_Pieces_K4P.pool-all.nds",
+    "full_build_sha1": "5502623dd2458071e6dd37694a2563eac0558caf",
+    "addons": 31,
+    "proofs": 45,
+    "fail": 0,
+    "pad_base_to": 292288512,
+    "equals_h1": {
+     "full": true,
+     "addons": true
+    }
+   },
+   "live_table": "gen5/build/tables/bb2r-evless+pieces-835f5e36c041.lgt"
+  },
+  "bb2r-evless": {
+   "live": {
+    "dir": "out-live/bb2r-evless",
+    "full_build": "BB2ReduxEVless1.4.1_UnNerf_K4L.live-all.nds",
+    "full_build_sha1": "6a3831d7b31d6a0a30842cb33cbc15afe90d5a43",
+    "addons": 31,
+    "proofs": 45,
+    "fail": 0,
+    "pad_base_to": 292305408
+   },
+   "pool": {
+    "dir": "out-pool/bb2r-evless",
+    "full_build": "BB2ReduxEVless1.4.1_UnNerf_K4P.pool-all.nds",
+    "full_build_sha1": "e3231372460b18a11f30b2d84db0b910caffd5d6",
+    "addons": 31,
+    "proofs": 45,
+    "fail": 0,
+    "pad_base_to": 292285952,
+    "equals_h1": {
+     "full": true,
+     "addons": true
+    }
+   },
+   "live_table": "gen5/build/tables/bb2r-evless-835f5e36c041.lgt"
+  },
+  "vw2r+pieces": {
+   "live": {
+    "dir": "out-live/vw2r+pieces",
+    "full_build": "VW2Redux1.4.1_UnNerf_Pieces_K4L.live-all.nds",
+    "full_build_sha1": "f07ce870c70f7ac27ba48a28045e1439331597cd",
+    "addons": 31,
+    "proofs": 45,
+    "fail": 0,
+    "pad_base_to": 291968000
+   },
+   "pool": {
+    "dir": "out-pool/vw2r+pieces",
+    "full_build": "VW2Redux1.4.1_UnNerf_Pieces_K4P.pool-all.nds",
+    "full_build_sha1": "fdec39d7ce69276b5109bb0adfd9f9193d6dad6e",
+    "addons": 31,
+    "proofs": 45,
+    "fail": 0,
+    "pad_base_to": 291948544,
+    "equals_h1": {
+     "full": true,
+     "addons": true
+    }
+   },
+   "live_table": "gen5/build/tables/vw2r+pieces-835f5e36c041.lgt"
+  },
+  "vw2r": {
+   "live": {
+    "dir": "out-live/vw2r",
+    "full_build": "VW2Redux1.4.1_UnNerf_K4L.live-all.nds",
+    "full_build_sha1": "6b022bab6038588b0badaf2ae4ea7681f0d0b4d3",
+    "addons": 31,
+    "proofs": 45,
+    "fail": 0,
+    "pad_base_to": 291965440
+   },
+   "pool": {
+    "dir": "out-pool/vw2r",
+    "full_build": "VW2Redux1.4.1_UnNerf_K4P.pool-all.nds",
+    "full_build_sha1": "7fff247dbe0ef11741096236d99231f8abdffc5f",
+    "addons": 31,
+    "proofs": 45,
+    "fail": 0,
+    "pad_base_to": 291945984,
+    "equals_h1": {
+     "full": true,
+     "addons": true
+    }
+   },
+   "live_table": "gen5/build/tables/vw2r-835f5e36c041.lgt"
+  },
+  "vw2r-evless+pieces": {
+   "live": {
+    "dir": "out-live/vw2r-evless+pieces",
+    "full_build": "VW2ReduxEVless1.4.1_UnNerf_Pieces_K4L.live-all.nds",
+    "full_build_sha1": "22d0839e0ed115c4fc6a6057bfd9d53a5571a871",
+    "addons": 31,
+    "proofs": 45,
+    "fail": 0,
+    "pad_base_to": 291968000
+   },
+   "pool": {
+    "dir": "out-pool/vw2r-evless+pieces",
+    "full_build": "VW2ReduxEVless1.4.1_UnNerf_Pieces_K4P.pool-all.nds",
+    "full_build_sha1": "7b5e751e86a18b29ce07b2615d4f8e4190a88edc",
+    "addons": 31,
+    "proofs": 45,
+    "fail": 0,
+    "pad_base_to": 291948544,
+    "equals_h1": {
+     "full": true,
+     "addons": true
+    }
+   },
+   "live_table": "gen5/build/tables/vw2r-evless+pieces-835f5e36c041.lgt"
+  },
+  "vw2r-evless": {
+   "live": {
+    "dir": "out-live/vw2r-evless",
+    "full_build": "VW2ReduxEVless1.4.1_UnNerf_K4L.live-all.nds",
+    "full_build_sha1": "9f9375397b972ed50c1f1e89844e0c3fda05f0a9",
+    "addons": 31,
+    "proofs": 45,
+    "fail": 0,
+    "pad_base_to": 291965440
+   },
+   "pool": {
+    "dir": "out-pool/vw2r-evless",
+    "full_build": "VW2ReduxEVless1.4.1_UnNerf_K4P.pool-all.nds",
+    "full_build_sha1": "bc5dc86162ef35a8832e0ff65b107e5e98190e3b",
+    "addons": 31,
+    "proofs": 45,
+    "fail": 0,
+    "pad_base_to": 291945984,
+    "equals_h1": {
+     "full": true,
+     "addons": true
+    }
+   },
+   "live_table": "gen5/build/tables/vw2r-evless-835f5e36c041.lgt"
+  }
+ }
+}

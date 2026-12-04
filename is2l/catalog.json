@@ -3369,8 +3369,8 @@
       "files": [
         {
           "path": "gen1_rb/postgame-untested/b16/bps/Red_UnNerf.bps",
-          "sha256": "b6b140a6471de7df21d1afcd092c6eef366017c43b235a52a8e5c4dd8c85f830",
-          "size": 14309,
+          "sha256": "8ca504b6a017ee6fb9caa08c52c7bf25d326defbef75fa48ed9d84c4fdd067eb",
+          "size": 8223,
           "result": {
             "sha1": "ffb93427ff73c42732b4d1b55c5f43a4e2d87658",
             "crc32": "DD77BA59",
@@ -3385,16 +3385,16 @@
           "exclusive_group": "Pokemon Red post-game build 16: one file, not a stack"
         },
         {
-          "path": "gen1_rb/postgame-untested/b16/Red_UnNerf.ips",
-          "sha256": "492bab9c0718224475e79d3a2b1a3d7d4659c9fd23b14171b785b9ea4791a017",
-          "size": 16022,
+          "path": "gen1_rb/postgame-untested/b16/Red_UnNerf.bps",
+          "sha256": "8ca504b6a017ee6fb9caa08c52c7bf25d326defbef75fa48ed9d84c4fdd067eb",
+          "size": 8223,
           "result": {
             "sha1": "ffb93427ff73c42732b4d1b55c5f43a4e2d87658",
             "crc32": "DD77BA59",
             "size": 1048576
           },
           "target": "rom",
-          "format": "ips",
+          "format": "bps",
           "feature": "all",
           "length_preserving": true,
           "description": "Un-Nerf build 16: the post-game, every starter and both fossils of the earlier builds (and CLEFAIRY in Yellow), plus every gift Pokemon, both fossils and the Old Amber given again each time their map is entered after the Hall of Fame",
@@ -3421,8 +3421,8 @@
       "files": [
         {
           "path": "gen1_rb/postgame-untested/b16/bps/Blue_UnNerf.bps",
-          "sha256": "708924dda9fe805f8dac1a471e5af57adca5426da694bb183b1908a58862178a",
-          "size": 14307,
+          "sha256": "68d825be0c7bbdbe8e50c54de09416a4d4492fa03c33cbe7c44ce612b00e49b5",
+          "size": 8221,
           "result": {
             "sha1": "8cf3b30f569de47b7364a0916680ed126d566df3",
             "crc32": "A2D4D52A",
@@ -3437,16 +3437,16 @@
           "exclusive_group": "Pokemon Blue post-game build 16: one file, not a stack"
         },
         {
-          "path": "gen1_rb/postgame-untested/b16/Blue_UnNerf.ips",
-          "sha256": "ab349fccce37015d4f1dd4b617c6d26dd27c67829169a59eaa8f0125b3d9735c",
-          "size": 16020,
+          "path": "gen1_rb/postgame-untested/b16/Blue_UnNerf.bps",
+          "sha256": "68d825be0c7bbdbe8e50c54de09416a4d4492fa03c33cbe7c44ce612b00e49b5",
+          "size": 8221,
           "result": {
             "sha1": "8cf3b30f569de47b7364a0916680ed126d566df3",
             "crc32": "A2D4D52A",
             "size": 1048576
           },
           "target": "rom",
-          "format": "ips",
+          "format": "bps",
           "feature": "all",
           "length_preserving": true,
           "description": "Un-Nerf build 16: the post-game, every starter and both fossils of the earlier builds (and CLEFAIRY in Yellow), plus every gift Pokemon, both fossils and the Old Amber given again each time their map is entered after the Hall of Fame",
@@ -3473,8 +3473,8 @@
       "files": [
         {
           "path": "gen1_yellow/postgame-untested/b16/bps/Yellow_UnNerf.bps",
-          "sha256": "0ec5be5c71c20025a6661e5d65f869a4f2a31ee4ba026514599463a90689953e",
-          "size": 16307,
+          "sha256": "deff30ff365dc8f43b3cd2822a0d03e0aab22e1819a65e6fe792df24abc84ca3",
+          "size": 8860,
           "result": {
             "sha1": "bf24678b7198b9141d67be4252d05c74b52a80b0",
             "crc32": "4B57D6FD",
@@ -3489,16 +3489,16 @@
           "exclusive_group": "Pokemon Yellow post-game build 16: one file, not a stack"
         },
         {
-          "path": "gen1_yellow/postgame-untested/b16/Yellow_UnNerf.ips",
-          "sha256": "b798e85ed7303e2a31dbd74ba8c5682c93b3d2e0269b388404ff8fd5faf591fd",
-          "size": 18895,
+          "path": "gen1_yellow/postgame-untested/b16/Yellow_UnNerf.bps",
+          "sha256": "deff30ff365dc8f43b3cd2822a0d03e0aab22e1819a65e6fe792df24abc84ca3",
+          "size": 8860,
           "result": {
             "sha1": "bf24678b7198b9141d67be4252d05c74b52a80b0",
             "crc32": "4B57D6FD",
             "size": 1048576
           },
           "target": "rom",
-          "format": "ips",
+          "format": "bps",
           "feature": "all",
           "length_preserving": true,
           "description": "Un-Nerf build 16: the post-game, every starter and both fossils of the earlier builds (and CLEFAIRY in Yellow), plus every gift Pokemon, both fossils and the Old Amber given again each time their map is entered after the Hall of Fame",
@@ -3525,8 +3525,8 @@
       "files": [
         {
           "path": "gen1_yellow/postgame-untested/b15/bps/Yellow_UnNerf.bps",
-          "sha256": "ef52956f58d7f0b4f9586aaf8165741b3bbf1834e2efcc4d6b647640591aed62",
-          "size": 16306,
+          "sha256": "6fcd18fdf386ea963a0ec216da8102e5d390caea6a19fea438bb6ad5f8ccb31e",
+          "size": 8791,
           "result": {
             "sha1": "78edcfb1b4756fadf41fc0cd488040aa0a0533fe",
             "crc32": "94D4130B",
@@ -3541,16 +3541,16 @@
           "exclusive_group": "Pokemon Yellow post-game build 15: one file, not a stack"
         },
         {
-          "path": "gen1_yellow/postgame-untested/b15/Yellow_UnNerf.ips",
-          "sha256": "0d531357b527450e00765139d6f0d8bfc68bbb408589fe421169746c235c9304",
-          "size": 18783,
+          "path": "gen1_yellow/postgame-untested/b15/Yellow_UnNerf.bps",
+          "sha256": "6fcd18fdf386ea963a0ec216da8102e5d390caea6a19fea438bb6ad5f8ccb31e",
+          "size": 8791,
           "result": {
             "sha1": "78edcfb1b4756fadf41fc0cd488040aa0a0533fe",
             "crc32": "94D4130B",
             "size": 1048576
           },
           "target": "rom",
-          "format": "ips",
+          "format": "bps",
           "feature": "all",
           "length_preserving": true,
           "description": "Un-Nerf build 15: build 14 plus a third Poke Ball with CLEFAIRY on Oak's table in Yellow, taken with A after PIKACHU",
@@ -3577,8 +3577,8 @@
       "files": [
         {
           "path": "gen1_rb/postgame-untested/b14/bps/Red_UnNerf.bps",
-          "sha256": "b23d82494c69678861fff6da36decc5ec22e1ba6668e8e8d4e05efed86a68d70",
-          "size": 14320,
+          "sha256": "10f2c33c0bf941652907c4598d2309e2754151497a5627b1012e5a605c9505d8",
+          "size": 8165,
           "result": {
             "sha1": "5c9d7e1918a8c54a95441dfecd5491ec40603a36",
             "crc32": "3E1491B6",
@@ -3593,16 +3593,16 @@
           "exclusive_group": "Pokemon Red post-game build 14: one file, not a stack"
         },
         {
-          "path": "gen1_rb/postgame-untested/b14/Red_UnNerf.ips",
-          "sha256": "7b1f071064cf6c75628eb6c74b5949268af5c5c96ee38aa856c3b2e619fd5de3",
-          "size": 15895,
+          "path": "gen1_rb/postgame-untested/b14/Red_UnNerf.bps",
+          "sha256": "10f2c33c0bf941652907c4598d2309e2754151497a5627b1012e5a605c9505d8",
+          "size": 8165,
           "result": {
             "sha1": "5c9d7e1918a8c54a95441dfecd5491ec40603a36",
             "crc32": "3E1491B6",
             "size": 1048576
           },
           "target": "rom",
-          "format": "ips",
+          "format": "bps",
           "feature": "all",
           "length_preserving": true,
           "description": "Un-Nerf build 14: the build 13 post-game plus every starter and both fossils, optional and quiet (the balls the rival leaves, the Mt. Moon fossil the Super Nerd claims and both Fighting Dojo balls stay and can each be taken with A; a full party sends the gift to the box)",
@@ -3629,8 +3629,8 @@
       "files": [
         {
           "path": "gen1_rb/postgame-untested/b14/bps/Blue_UnNerf.bps",
-          "sha256": "b5527938a3dd564a4e23cd1c9a7272b9c769d218331faa2c9efb4545324a6e92",
-          "size": 14318,
+          "sha256": "3936ce73c34d37b7491aa399905ddff07239bb4761d5a6be0dee36a5695184ff",
+          "size": 8163,
           "result": {
             "sha1": "3c5d52350f8a655b4a01388dbbd9c3119994e929",
             "crc32": "9F24B66E",
@@ -3645,16 +3645,16 @@
           "exclusive_group": "Pokemon Blue post-game build 14: one file, not a stack"
         },
         {
-          "path": "gen1_rb/postgame-untested/b14/Blue_UnNerf.ips",
-          "sha256": "a0f4cf469c73dba5ce3e5cf9dedbc38a7c29a7cd941c014169c444bd5fedc7f2",
-          "size": 15893,
+          "path": "gen1_rb/postgame-untested/b14/Blue_UnNerf.bps",
+          "sha256": "3936ce73c34d37b7491aa399905ddff07239bb4761d5a6be0dee36a5695184ff",
+          "size": 8163,
           "result": {
             "sha1": "3c5d52350f8a655b4a01388dbbd9c3119994e929",
             "crc32": "9F24B66E",
             "size": 1048576
           },
           "target": "rom",
-          "format": "ips",
+          "format": "bps",
           "feature": "all",
           "length_preserving": true,
           "description": "Un-Nerf build 14: the build 13 post-game plus every starter and both fossils, optional and quiet (the balls the rival leaves, the Mt. Moon fossil the Super Nerd claims and both Fighting Dojo balls stay and can each be taken with A; a full party sends the gift to the box)",
@@ -3681,8 +3681,8 @@
       "files": [
         {
           "path": "gen1_yellow/postgame-untested/b14/bps/Yellow_UnNerf.bps",
-          "sha256": "ffa4c6689f3acb8c061c5849228d5c17c4802e768d1b1ccb41c9e6da617b0238",
-          "size": 16222,
+          "sha256": "7f816d21c189e363beccdfc4d4768b51723e88636c1edba6303ff4e8fd176fdc",
+          "size": 8474,
           "result": {
             "sha1": "2cf866d55c21782d342f195f2cd775ac885ca229",
             "crc32": "DB7A4219",
@@ -3697,16 +3697,16 @@
           "exclusive_group": "Pokemon Yellow post-game build 14: one file, not a stack"
         },
         {
-          "path": "gen1_yellow/postgame-untested/b14/Yellow_UnNerf.ips",
-          "sha256": "2b161b0c7ab536fbc80e900d8c48df487e2642cc341a30af0f7f5fc069045263",
-          "size": 18665,
+          "path": "gen1_yellow/postgame-untested/b14/Yellow_UnNerf.bps",
+          "sha256": "7f816d21c189e363beccdfc4d4768b51723e88636c1edba6303ff4e8fd176fdc",
+          "size": 8474,
           "result": {
             "sha1": "2cf866d55c21782d342f195f2cd775ac885ca229",
             "crc32": "DB7A4219",
             "size": 1048576
           },
           "target": "rom",
-          "format": "ips",
+          "format": "bps",
           "feature": "all",
           "length_preserving": true,
           "description": "Un-Nerf build 14: the build 13 post-game plus every starter and both fossils, optional and quiet (the balls the rival leaves, the Mt. Moon fossil the Super Nerd claims and both Fighting Dojo balls stay and can each be taken with A; a full party sends the gift to the box)",
@@ -4043,16 +4043,16 @@
           "exclusive_group": "Pocket Monsters Red pocketrgb-en translation post-game build 13 (untested): Japanese or English text, one file, not a stack"
         },
         {
-          "path": "gen1_rgb_jp/postgame-untested/b13/Aka_UnNerf_English_from_translation.ips",
-          "sha256": "7e75922f5aafde6d18bf974ea500a659dc296bb1358990ece394191aed26fea7",
-          "size": 14504,
+          "path": "gen1_rgb_jp/postgame-untested/b13/Aka_UnNerf_English_from_translation.bps",
+          "sha256": "3fd231997555d5a27455a226ab326b1c90da6cd8079459c61512e08b494711de",
+          "size": 8079,
           "result": {
             "sha1": "5c88b7cae150c751c95bb20d73235013bac8d134",
             "crc32": "F146E4C3",
             "size": 1048576
           },
           "target": "rom",
-          "format": "ips",
+          "format": "bps",
           "feature": "all",
           "length_preserving": true,
           "description": "Japanese Gen 1 Un-Nerf build 13 with the post-game (Prof. Oak's battle, recurring legendaries, regenerating hidden items), every starter and both fossils, each taken with A, and every gift given again after the Hall of Fame, English text from pocketrgb-en",
@@ -4095,16 +4095,16 @@
           "exclusive_group": "Pocket Monsters Green pocketrgb-en translation post-game build 13 (untested): Japanese or English text, one file, not a stack"
         },
         {
-          "path": "gen1_rgb_jp/postgame-untested/b13/Midori_UnNerf_English_from_translation.ips",
-          "sha256": "21c5a111cac3014a60d6295c8f2f6cce3ef9a021149dad5eb4e66ef1026841ed",
-          "size": 14504,
+          "path": "gen1_rgb_jp/postgame-untested/b13/Midori_UnNerf_English_from_translation.bps",
+          "sha256": "2f4d8d1ff3fa2705a91cfb0f35ad212a44aab74658311c5fb49f7c3fb1ac8cc9",
+          "size": 8079,
           "result": {
             "sha1": "84fa7c3e8cfa42fdd609c778800c5e0bdec5434a",
             "crc32": "5FC4AA41",
             "size": 1048576
           },
           "target": "rom",
-          "format": "ips",
+          "format": "bps",
           "feature": "all",
           "length_preserving": true,
           "description": "Japanese Gen 1 Un-Nerf build 13 with the post-game (Prof. Oak's battle, recurring legendaries, regenerating hidden items), every starter and both fossils, each taken with A, and every gift given again after the Hall of Fame, English text from pocketrgb-en",
@@ -4147,16 +4147,16 @@
           "exclusive_group": "Pocket Monsters Blue pocketrgb-en translation post-game build 13 (untested): Japanese or English text, one file, not a stack"
         },
         {
-          "path": "gen1_rgb_jp/postgame-untested/b13/Ao_UnNerf_English_from_translation.ips",
-          "sha256": "8e6e400759f9f75d9d0ec073cc3f461ea34e439c62ca24e263dbb3d4ecff3bee",
-          "size": 14508,
+          "path": "gen1_rgb_jp/postgame-untested/b13/Ao_UnNerf_English_from_translation.bps",
+          "sha256": "0f2f3f7dd884e318725790ea1406c5d9c003b58266d38951ced897c7f969b319",
+          "size": 8082,
           "result": {
             "sha1": "752c5aa3e7e72166693abc8593718ca55bd2f890",
             "crc32": "E19B01E2",
             "size": 1048576
           },
           "target": "rom",
-          "format": "ips",
+          "format": "bps",
           "feature": "all",
           "length_preserving": true,
           "description": "Japanese Gen 1 Un-Nerf build 13 with the post-game (Prof. Oak's battle, recurring legendaries, regenerating hidden items), every starter and both fossils, each taken with A, and every gift given again after the Hall of Fame, English text from pocketrgb-en",
@@ -4426,16 +4426,16 @@
           "exclusive_group": "Pocket Monsters Red pocketrgb-en translation post-game build 12 (untested): Japanese or English text, one file, not a stack"
         },
         {
-          "path": "gen1_rgb_jp/postgame-untested/b12/Aka_UnNerf_English_from_translation.ips",
-          "sha256": "24cd713353ef4a483523e3f021cc6ea0f60f65902539c75018e45845639d2077",
-          "size": 14508,
+          "path": "gen1_rgb_jp/postgame-untested/b12/Aka_UnNerf_English_from_translation.bps",
+          "sha256": "6ee0793fea9f6581af4f123c3618b530ca0c9b28d431805f35057cae999d5851",
+          "size": 8036,
           "result": {
             "sha1": "980eae3a9e012ba280905508198d78efec5d839d",
             "crc32": "0F0FE97E",
             "size": 1048576
           },
           "target": "rom",
-          "format": "ips",
+          "format": "bps",
           "feature": "all",
           "length_preserving": true,
           "description": "Japanese Gen 1 Un-Nerf build 12 with the post-game (Prof. Oak's battle, recurring legendaries, regenerating hidden items), every starter and both fossils, each taken with A, English text from pocketrgb-en",
@@ -4478,16 +4478,16 @@
           "exclusive_group": "Pocket Monsters Green pocketrgb-en translation post-game build 12 (untested): Japanese or English text, one file, not a stack"
         },
         {
-          "path": "gen1_rgb_jp/postgame-untested/b12/Midori_UnNerf_English_from_translation.ips",
-          "sha256": "ab7d6a81680f225d21d79332688ae36a23b98fc4bead151933f7b6bcd319cfa6",
-          "size": 14508,
+          "path": "gen1_rgb_jp/postgame-untested/b12/Midori_UnNerf_English_from_translation.bps",
+          "sha256": "e81f9d46384cc5c4210c9dbd0ed446b0fddf31d881e6ed31560dfa4eaf1e6019",
+          "size": 8036,
           "result": {
             "sha1": "6516b4b57bd9b040a41a91a445239efbe9e4dc36",
             "crc32": "E2C053FF",
             "size": 1048576
           },
           "target": "rom",
-          "format": "ips",
+          "format": "bps",
           "feature": "all",
           "length_preserving": true,
           "description": "Japanese Gen 1 Un-Nerf build 12 with the post-game (Prof. Oak's battle, recurring legendaries, regenerating hidden items), every starter and both fossils, each taken with A, English text from pocketrgb-en",
@@ -4530,16 +4530,16 @@
           "exclusive_group": "Pocket Monsters Blue pocketrgb-en translation post-game build 12 (untested): Japanese or English text, one file, not a stack"
         },
         {
-          "path": "gen1_rgb_jp/postgame-untested/b12/Ao_UnNerf_English_from_translation.ips",
-          "sha256": "b7c6d61103f51f60656422ff8e5eec56f9fcf48f41d2da32d71d750af32de069",
-          "size": 14512,
+          "path": "gen1_rgb_jp/postgame-untested/b12/Ao_UnNerf_English_from_translation.bps",
+          "sha256": "5cc042dab6c703e742d2d136a36c9d37a497a257b9081fef93fe60095a279397",
+          "size": 8039,
           "result": {
             "sha1": "aba0f4a6af6e7febe4929039e199d1152df9441b",
             "crc32": "7A194E0F",
             "size": 1048576
           },
           "target": "rom",
-          "format": "ips",
+          "format": "bps",
           "feature": "all",
           "length_preserving": true,
           "description": "Japanese Gen 1 Un-Nerf build 12 with the post-game (Prof. Oak's battle, recurring legendaries, regenerating hidden items), every starter and both fossils, each taken with A, English text from pocketrgb-en",
@@ -10283,16 +10283,16 @@
       },
       "files": [
         {
-          "path": "gen4_platinum/postgame-untested/q4c/Platinum_UnNerf_Postgame.from-clean-rev0.xdelta",
-          "sha256": "2272c6f6e8b51c3f602d21a30aa52bb409d0817b8de0e65944b178a58e42e344",
-          "size": 868412,
+          "path": "gen4_platinum/postgame-untested/q4c/Platinum_UnNerf_Postgame.from-clean-rev0.bps",
+          "sha256": "60fc17047902b87f0fc6b9f59884b97b739eaff32907b17ccfe4201ab9b576a0",
+          "size": 1462208,
           "result": {
             "sha1": "0848fa64efdf2ca848e2b542b4f62b2984d38434",
             "crc32": "57C018C7",
             "size": 134217728
           },
           "target": "rom",
-          "format": "xdelta3-nocomp",
+          "format": "bps",
           "feature": "all",
           "length_preserving": true,
           "description": "Platinum Un-Nerf Full q4c with the post-game, the starters and the Regis back after a defeat, from the clean revision 0 dump",
@@ -10300,16 +10300,16 @@
           "exclusive_group": "Platinum post-game q4c: one variant, one file"
         },
         {
-          "path": "gen4_platinum/postgame-untested/q4c/Platinum_UnNerf_Postgame_NatDexGate.from-clean-rev0.xdelta",
-          "sha256": "7fd24eb49a35054043848a5ebeae0a22e28d8cd7778a7544bbe708a3d9fd1bd1",
-          "size": 868469,
+          "path": "gen4_platinum/postgame-untested/q4c/Platinum_UnNerf_Postgame_NatDexGate.from-clean-rev0.bps",
+          "sha256": "9ed2ffb068edf81620f4e4cfc1451aec2a92f5325ed6b348e5ce81d42ea76cab",
+          "size": 1462093,
           "result": {
             "sha1": "c155e2fe9ba70d02774605252ebadc5c9fd3c8da",
             "crc32": "BB2D6531",
             "size": 134217728
           },
           "target": "rom",
-          "format": "xdelta3-nocomp",
+          "format": "bps",
           "feature": "postgame-natdexgate",
           "length_preserving": true,
           "description": "Platinum Un-Nerf Full q4c with the post-game, the starters and the Regis back after a defeat (National Dex gate variant), from the clean revision 0 dump",
@@ -10389,16 +10389,16 @@
       },
       "files": [
         {
-          "path": "gen4_platinum/postgame-untested/q4c/Platinum_UnNerf_Postgame.from-UnNerfFullq4c.xdelta",
-          "sha256": "b9133688f4514f9acfda285188de50db43c941dafda62bdc4627c1c12bd8ba3c",
-          "size": 133368,
+          "path": "gen4_platinum/postgame-untested/q4c/Platinum_UnNerf_Postgame.from-UnNerfFullq4c.bps",
+          "sha256": "85899d0f2e949a07727612e9d83ff6b00e061e219ab27e04ae361abee9a047a7",
+          "size": 30407,
           "result": {
             "sha1": "0848fa64efdf2ca848e2b542b4f62b2984d38434",
             "crc32": "57C018C7",
             "size": 134217728
           },
           "target": "rom",
-          "format": "xdelta3-nocomp",
+          "format": "bps",
           "feature": "all",
           "length_preserving": true,
           "description": "The post-game, the starters and the Regis on top of Platinum Un-Nerf Full q4c",
@@ -10406,16 +10406,16 @@
           "exclusive_group": "Platinum post-game over Un-Nerf Full q4c: one variant"
         },
         {
-          "path": "gen4_platinum/postgame-untested/q4c/Platinum_UnNerf_Postgame_NatDexGate.from-UnNerfFullq4c.xdelta",
-          "sha256": "8ac185638248c4a57d83e97953422a1402b076f4a8d65f027bf06dc78394a0b4",
-          "size": 133425,
+          "path": "gen4_platinum/postgame-untested/q4c/Platinum_UnNerf_Postgame_NatDexGate.from-UnNerfFullq4c.bps",
+          "sha256": "ee9f518d8b69f0feabceee3eaf76783993171fb06c0ac031bdffc8c39258a6dc",
+          "size": 30303,
           "result": {
             "sha1": "c155e2fe9ba70d02774605252ebadc5c9fd3c8da",
             "crc32": "BB2D6531",
             "size": 134217728
           },
           "target": "rom",
-          "format": "xdelta3-nocomp",
+          "format": "bps",
           "feature": "postgame-natdexgate",
           "length_preserving": true,
           "description": "The post-game, the starters and the Regis on top of Platinum Un-Nerf Full q4c (National Dex gate variant)",
@@ -10733,16 +10733,16 @@
           "exclusive_group": "HeartGold post-game q4: one file, not a stack"
         },
         {
-          "path": "gen4_hgss/postgame-untested/q4/HeartGold_UnNerf_Postgame.from-clean.xdelta",
-          "sha256": "374a22f310f6125da871ae09ab1a69fd3b39c9906ba773b3d03905f9fc9aca8e",
-          "size": 4568886,
+          "path": "gen4_hgss/postgame-untested/q4/HeartGold_UnNerf_Postgame.from-clean.bps",
+          "sha256": "fc2a7006a17344cef6c3d4ad1384cfe7f716737fa52b86de16cd4b5475aa2053",
+          "size": 562559,
           "result": {
             "sha1": "082f809379e4284f5dc6dac10aa72d38e842309c",
             "crc32": "998C759F",
             "size": 134217728
           },
           "target": "rom",
-          "format": "xdelta3-nocomp",
+          "format": "bps",
           "feature": "all",
           "length_preserving": true,
           "description": "HeartGold Un-Nerf with the post-game (build q2) and every starter, optional and quiet (owner answer 18): Elm's machine offers each Johto starter not yet owned, Oak's other two Kanto balls stay after Red, and Steven lists the Hoenn stones not chosen",
@@ -10785,16 +10785,16 @@
           "exclusive_group": "HeartGold post-game q4 over Un-Nerf: one file"
         },
         {
-          "path": "gen4_hgss/postgame-untested/q4/HeartGold_Postgame_over_UnNerf.xdelta",
-          "sha256": "5fc89762daa63705b281f3de74062ab752e098be59178f6c0e18bf09bb267d90",
-          "size": 4145952,
+          "path": "gen4_hgss/postgame-untested/q4/HeartGold_Postgame_over_UnNerf.bps",
+          "sha256": "f360b782451ab4d556f2c7e6d48a121dbba124b8025e16fc047d07c0c35a122c",
+          "size": 126824,
           "result": {
             "sha1": "082f809379e4284f5dc6dac10aa72d38e842309c",
             "crc32": "998C759F",
             "size": 134217728
           },
           "target": "rom",
-          "format": "xdelta3-nocomp",
+          "format": "bps",
           "feature": "all",
           "length_preserving": true,
           "description": "HeartGold Un-Nerf with the post-game (build q2) and every starter, optional and quiet (owner answer 18): Elm's machine offers each Johto starter not yet owned, Oak's other two Kanto balls stay after Red, and Steven lists the Hoenn stones not chosen, on top of the Un-Nerf",
@@ -10836,16 +10836,16 @@
           "exclusive_group": "HeartGold Un-Nerf all starters q4: one file, not a stack"
         },
         {
-          "path": "gen4_hgss/postgame-untested/q4/HeartGold_UnNerf_AllStarters.from-clean.xdelta",
-          "sha256": "22e7ce4bc4a766042d29bcd00210449eb4d81798b55522c65c9a7d595cea96de",
-          "size": 4568940,
+          "path": "gen4_hgss/postgame-untested/q4/HeartGold_UnNerf_AllStarters.from-clean.bps",
+          "sha256": "d907425d8627b3174991f1ff220c7b39738384dc341fedac61910e634bca7cc8",
+          "size": 537243,
           "result": {
             "sha1": "7846cb6962be7b157d39feb41be737fd0ae0e5b0",
             "crc32": "260EAF9E",
             "size": 134217728
           },
           "target": "rom",
-          "format": "xdelta3-nocomp",
+          "format": "bps",
           "feature": "all",
           "length_preserving": true,
           "description": "HeartGold Un-Nerf with every starter, optional and quiet (owner answer 18): Elm's machine offers each Johto starter not yet owned, Oak's other two Kanto balls stay after Red, and Steven lists the Hoenn stones not chosen, without the post-game",
@@ -10888,16 +10888,16 @@
           "exclusive_group": "HeartGold Un-Nerf all starters q4 over Un-Nerf: one file"
         },
         {
-          "path": "gen4_hgss/postgame-untested/q4/HeartGold_AllStarters_over_UnNerf.xdelta",
-          "sha256": "faca6d539385f3ed46218a0d56deb7c8d459799f9dad10dfc212cbaab0fc2886",
-          "size": 4141247,
+          "path": "gen4_hgss/postgame-untested/q4/HeartGold_AllStarters_over_UnNerf.bps",
+          "sha256": "61274f8204389f5c7a1e01b08efe95e715ebe2bf19ac5ef4a91ac693f393bb86",
+          "size": 96604,
           "result": {
             "sha1": "7846cb6962be7b157d39feb41be737fd0ae0e5b0",
             "crc32": "260EAF9E",
             "size": 134217728
           },
           "target": "rom",
-          "format": "xdelta3-nocomp",
+          "format": "bps",
           "feature": "all",
           "length_preserving": true,
           "description": "HeartGold Un-Nerf with every starter, optional and quiet (owner answer 18): Elm's machine offers each Johto starter not yet owned, Oak's other two Kanto balls stay after Red, and Steven lists the Hoenn stones not chosen, without the post-game, on top of the Un-Nerf",
@@ -10939,16 +10939,16 @@
           "exclusive_group": "SoulSilver post-game q4: one file, not a stack"
         },
         {
-          "path": "gen4_hgss/postgame-untested/q4/SoulSilver_UnNerf_Postgame.from-clean.xdelta",
-          "sha256": "0135b8acfcaa889ebb8a3722c89f9254238a21a087eba933c22d28cd0a3f8f83",
-          "size": 4570662,
+          "path": "gen4_hgss/postgame-untested/q4/SoulSilver_UnNerf_Postgame.from-clean.bps",
+          "sha256": "2b91ddb4263c0a8ad5168613fbfdab50042e2ebd17ef219cd6f9ccdd301c1d09",
+          "size": 571679,
           "result": {
             "sha1": "a758ca270114ca4340bcb0cea29b66bd10993a15",
             "crc32": "761F5F9C",
             "size": 134217728
           },
           "target": "rom",
-          "format": "xdelta3-nocomp",
+          "format": "bps",
           "feature": "all",
           "length_preserving": true,
           "description": "SoulSilver Un-Nerf with the post-game (build q2) and every starter, optional and quiet (owner answer 18): Elm's machine offers each Johto starter not yet owned, Oak's other two Kanto balls stay after Red, and Steven lists the Hoenn stones not chosen",
@@ -10991,16 +10991,16 @@
           "exclusive_group": "SoulSilver post-game q4 over Un-Nerf: one file"
         },
         {
-          "path": "gen4_hgss/postgame-untested/q4/SoulSilver_Postgame_over_UnNerf.xdelta",
-          "sha256": "41cc55d7a79dcf6f065203fa0bff7677949b281b20535e2c78d3f808051984ed",
-          "size": 4145900,
+          "path": "gen4_hgss/postgame-untested/q4/SoulSilver_Postgame_over_UnNerf.bps",
+          "sha256": "6bc6ca17683c47cc2b4c44e8cce208ebff068e0a2359617eaa99fc020c5592bd",
+          "size": 349821,
           "result": {
             "sha1": "a758ca270114ca4340bcb0cea29b66bd10993a15",
             "crc32": "761F5F9C",
             "size": 134217728
           },
           "target": "rom",
-          "format": "xdelta3-nocomp",
+          "format": "bps",
           "feature": "all",
           "length_preserving": true,
           "description": "SoulSilver Un-Nerf with the post-game (build q2) and every starter, optional and quiet (owner answer 18): Elm's machine offers each Johto starter not yet owned, Oak's other two Kanto balls stay after Red, and Steven lists the Hoenn stones not chosen, on top of the Un-Nerf",
@@ -11042,16 +11042,16 @@
           "exclusive_group": "SoulSilver Un-Nerf all starters q4: one file, not a stack"
         },
         {
-          "path": "gen4_hgss/postgame-untested/q4/SoulSilver_UnNerf_AllStarters.from-clean.xdelta",
-          "sha256": "78267cedfa78bc004e1ab3ebfd45479f4c3b207044035560353dcd9b4d5d6caa",
-          "size": 4570652,
+          "path": "gen4_hgss/postgame-untested/q4/SoulSilver_UnNerf_AllStarters.from-clean.bps",
+          "sha256": "a3126404f2f4ac8c0fc50d1d86131c6cb3296543ea9ec3175b18877fb0a3c71a",
+          "size": 546357,
           "result": {
             "sha1": "ff05d34f135ea9e3479a1740d5b37b8e0b32383b",
             "crc32": "C5A378CC",
             "size": 134217728
           },
           "target": "rom",
-          "format": "xdelta3-nocomp",
+          "format": "bps",
           "feature": "all",
           "length_preserving": true,
           "description": "SoulSilver Un-Nerf with every starter, optional and quiet (owner answer 18): Elm's machine offers each Johto starter not yet owned, Oak's other two Kanto balls stay after Red, and Steven lists the Hoenn stones not chosen, without the post-game",
@@ -11094,16 +11094,16 @@
           "exclusive_group": "SoulSilver Un-Nerf all starters q4 over Un-Nerf: one file"
         },
         {
-          "path": "gen4_hgss/postgame-untested/q4/SoulSilver_AllStarters_over_UnNerf.xdelta",
-          "sha256": "6da49621958a98fc5caa91c161d65ee790eb4ff6cdd7d4028036e7e5828eaaed",
-          "size": 4141249,
+          "path": "gen4_hgss/postgame-untested/q4/SoulSilver_AllStarters_over_UnNerf.bps",
+          "sha256": "6bba13af66728959f1b324c629aae873e4e4d655d136896df7e8600496e2420d",
+          "size": 319597,
           "result": {
             "sha1": "ff05d34f135ea9e3479a1740d5b37b8e0b32383b",
             "crc32": "C5A378CC",
             "size": 134217728
           },
           "target": "rom",
-          "format": "xdelta3-nocomp",
+          "format": "bps",
           "feature": "all",
           "length_preserving": true,
           "description": "SoulSilver Un-Nerf with every starter, optional and quiet (owner answer 18): Elm's machine offers each Johto starter not yet owned, Oak's other two Kanto balls stay after Red, and Steven lists the Hoenn stones not chosen, without the post-game, on top of the Un-Nerf",
@@ -11283,16 +11283,16 @@
           "exclusive_group": "HeartGold post-game: one file, not a stack"
         },
         {
-          "path": "gen4_hgss/postgame-untested/HeartGold_UnNerf_Postgame.from-clean.xdelta",
-          "sha256": "9eaad4691b29fd76c115ef604d4c2f9d9b5b58778a7cb7da917c102d1f4df7ae",
-          "size": 575143,
+          "path": "gen4_hgss/postgame-untested/HeartGold_UnNerf_Postgame.from-clean.bps",
+          "sha256": "90a24997e2b51fc97ced68bfcb9990334647ef3b5874e5d59905507721656046",
+          "size": 474749,
           "result": {
             "sha1": "e71251b68da853dda5d90d25ceb229881e6013a7",
             "crc32": "8C608DA2",
             "size": 134217728
           },
           "target": "rom",
-          "format": "xdelta3-nocomp",
+          "format": "bps",
           "feature": "all",
           "length_preserving": true,
           "description": "HeartGold Un-Nerf with the post-game (build q2)",
@@ -11335,16 +11335,16 @@
           "exclusive_group": "HeartGold post-game over Un-Nerf: one file"
         },
         {
-          "path": "gen4_hgss/postgame-untested/HeartGold_Postgame_over_UnNerf.xdelta",
-          "sha256": "9c94b3a1969a1ba984bec85832f1493ee27c582f086b4fece10b6d0c3ffddbe6",
-          "size": 152209,
+          "path": "gen4_hgss/postgame-untested/HeartGold_Postgame_over_UnNerf.bps",
+          "sha256": "996438ab0afd9a160d161b2d11808c93ed40954561f2191df8a00a5be3e01db4",
+          "size": 39014,
           "result": {
             "sha1": "e71251b68da853dda5d90d25ceb229881e6013a7",
             "crc32": "8C608DA2",
             "size": 134217728
           },
           "target": "rom",
-          "format": "xdelta3-nocomp",
+          "format": "bps",
           "feature": "all",
           "length_preserving": true,
           "description": "HeartGold Un-Nerf with the post-game (build q2), on top of the Un-Nerf",
@@ -11386,16 +11386,16 @@
           "exclusive_group": "SoulSilver post-game: one file, not a stack"
         },
         {
-          "path": "gen4_hgss/postgame-untested/SoulSilver_UnNerf_Postgame.from-clean.xdelta",
-          "sha256": "3baa3519f4839f4d695b60e103107aefbc042ac080ec98aa76d4112414d17af7",
-          "size": 576918,
+          "path": "gen4_hgss/postgame-untested/SoulSilver_UnNerf_Postgame.from-clean.bps",
+          "sha256": "e73fc3016ce5f9cac6712d65b438f08eacbd3472289f2a8fe90fe56842ac48e7",
+          "size": 477521,
           "result": {
             "sha1": "01682d8f87eda4050aa36f1bc60f5c689b299058",
             "crc32": "63F3A7A1",
             "size": 134217728
           },
           "target": "rom",
-          "format": "xdelta3-nocomp",
+          "format": "bps",
           "feature": "all",
           "length_preserving": true,
           "description": "SoulSilver Un-Nerf with the post-game (build q2)",
@@ -11438,16 +11438,16 @@
           "exclusive_group": "SoulSilver post-game over Un-Nerf: one file"
         },
         {
-          "path": "gen4_hgss/postgame-untested/SoulSilver_Postgame_over_UnNerf.xdelta",
-          "sha256": "468c15e586b3e77bc3720aa663a131aa245532ed33a7b4b23abd0cacf8a23379",
-          "size": 152157,
+          "path": "gen4_hgss/postgame-untested/SoulSilver_Postgame_over_UnNerf.bps",
+          "sha256": "f1533fe628b6e8d7a665f0efedbb070ca1a6fe94496459e09f4af69b7615aaa2",
+          "size": 55638,
           "result": {
             "sha1": "01682d8f87eda4050aa36f1bc60f5c689b299058",
             "crc32": "63F3A7A1",
             "size": 134217728
           },
           "target": "rom",
-          "format": "xdelta3-nocomp",
+          "format": "bps",
           "feature": "all",
           "length_preserving": true,
           "description": "SoulSilver Un-Nerf with the post-game (build q2), on top of the Un-Nerf",
@@ -11472,16 +11472,16 @@
       },
       "files": [
         {
-          "path": "gen4_platinum/postgame-untested/Platinum_UnNerf_Postgame.from-clean-rev0.xdelta",
-          "sha256": "220672a01c0ce1d00e512be6abd06278b9d5768643b3467844ee5365da73d453",
-          "size": 884286,
+          "path": "gen4_platinum/postgame-untested/Platinum_UnNerf_Postgame.from-clean-rev0.bps",
+          "sha256": "7c6dedcaca621eab56b7a5a2e22d33e448b605b82266469d45673f9eaa525f22",
+          "size": 2282818,
           "result": {
             "sha1": "93082982743e73917aa9722a8cf276e9330f8e44",
             "crc32": "2BF5A6D7",
             "size": 134217728
           },
           "target": "rom",
-          "format": "xdelta3-nocomp",
+          "format": "bps",
           "feature": "all",
           "length_preserving": true,
           "description": "Platinum Un-Nerf Full with the post-game, from the clean revision 0 dump",
@@ -11489,16 +11489,16 @@
           "exclusive_group": "Platinum post-game: one variant, one file"
         },
         {
-          "path": "gen4_platinum/postgame-untested/Platinum_UnNerf_Postgame_NatDexGate.from-clean-rev0.xdelta",
-          "sha256": "938dbcf43252bf4e55db18afcdaa07dfdd77f2c6131a02fdb2e24930c2a94a85",
-          "size": 884358,
+          "path": "gen4_platinum/postgame-untested/Platinum_UnNerf_Postgame_NatDexGate.from-clean-rev0.bps",
+          "sha256": "2bfbfe6ddeeb8c882983aa50c797cd43f2265ff679bb172eb1d7f29b427f5bd6",
+          "size": 2282690,
           "result": {
             "sha1": "2cad56c9e144cd3909506fb2416b81320a697cad",
             "crc32": "EB846215",
             "size": 134217728
           },
           "target": "rom",
-          "format": "xdelta3-nocomp",
+          "format": "bps",
           "feature": "postgame-natdexgate",
           "length_preserving": true,
           "description": "Platinum Un-Nerf Full with the post-game (National Dex gate variant), from the clean revision 0 dump",
@@ -11525,16 +11525,16 @@
       },
       "files": [
         {
-          "path": "gen4_platinum/postgame-untested/Platinum_UnNerf_Postgame.from-UnNerfFull.xdelta",
-          "sha256": "f1843b0d3ac9251f76d8f87a9fb8efcada229b2eed23f56cbf77c663a968f70a",
-          "size": 133079,
+          "path": "gen4_platinum/postgame-untested/Platinum_UnNerf_Postgame.from-UnNerfFull.bps",
+          "sha256": "807f227171887c49abca19b35269fb0e84577f5c09dfaaded1b3890a553e90be",
+          "size": 26931,
           "result": {
             "sha1": "93082982743e73917aa9722a8cf276e9330f8e44",
             "crc32": "2BF5A6D7",
             "size": 134217728
           },
           "target": "rom",
-          "format": "xdelta3-nocomp",
+          "format": "bps",
           "feature": "all",
           "length_preserving": true,
           "description": "The post-game on top of Platinum Un-Nerf Full",
@@ -11542,16 +11542,16 @@
           "exclusive_group": "Platinum post-game over Un-Nerf Full: one variant"
         },
         {
-          "path": "gen4_platinum/postgame-untested/Platinum_UnNerf_Postgame_NatDexGate.from-UnNerfFull.xdelta",
-          "sha256": "f2494fda3df34c42b41f9fc10421ff0bdcc21ec837c005fb8c202af403c3053d",
-          "size": 133155,
+          "path": "gen4_platinum/postgame-untested/Platinum_UnNerf_Postgame_NatDexGate.from-UnNerfFull.bps",
+          "sha256": "7f774c52c05ddca1ff567d1e259be99e6715597833a2e9e8dd29fb8a5da4b642",
+          "size": 26803,
           "result": {
             "sha1": "2cad56c9e144cd3909506fb2416b81320a697cad",
             "crc32": "EB846215",
             "size": 134217728
           },
           "target": "rom",
-          "format": "xdelta3-nocomp",
+          "format": "bps",
           "feature": "postgame-natdexgate",
           "length_preserving": true,
           "description": "The post-game on top of Platinum Un-Nerf Full (National Dex gate variant)",
@@ -12039,8 +12039,8 @@
       "files": [
         {
           "path": "gen5_bw2/postgame-untested/q5/bps/Black2_UnNerf_Postgame.bps",
-          "sha256": "30107c4b07b159ce3e74370eafdda4e57729dde7ae319e683706345055d5bc35",
-          "size": 1040271,
+          "sha256": "c12400d6c099c9a943d3102970907a661cc975dc350a03602056755a4f958dd1",
+          "size": 2003467,
           "result": {
             "sha1": "d3ab3039b9622f5166d918124de052319da3dbd9",
             "crc32": "37E208EC",
@@ -12074,8 +12074,8 @@
       "files": [
         {
           "path": "gen5_bw2/postgame-untested/q5/bps/Black2_UnNerf_AllChoices.bps",
-          "sha256": "1f73f5d2f1843ea76adf04913b0b734924e1f5311d8b22c2abff7b6602441a06",
-          "size": 965893,
+          "sha256": "5af8c8878dbf433ac7b951e3ce1777bf0df5fe82d620a97f3167f31a8c89635e",
+          "size": 1956897,
           "result": {
             "sha1": "13b1350a902150fb1eadf6bb08babef45d0096a6",
             "crc32": "BA0C41F6",
@@ -12210,8 +12210,8 @@
       "files": [
         {
           "path": "gen5_bw2/postgame-untested/q5/bps/White2_UnNerf_Postgame.bps",
-          "sha256": "5ea4355b1a95247c4d9dc5374931a4ef813c827a636a4b3084f88361d5017351",
-          "size": 1039377,
+          "sha256": "f37464ef653b363e9a7d8c270607d2057bb2084dc4a91f68d6082a72c106039f",
+          "size": 2003656,
           "result": {
             "sha1": "390a2450346dcd0a720670a5e52e52a77ae7427a",
             "crc32": "F711D9F5",
@@ -12245,8 +12245,8 @@
       "files": [
         {
           "path": "gen5_bw2/postgame-untested/q5/bps/White2_UnNerf_AllChoices.bps",
-          "sha256": "25d6f088f4690e9d058c5a9aec41f48e451bf4c4f60f01c57b5a8a7650cfedcd",
-          "size": 965007,
+          "sha256": "3aa82a114e41b0538b59fe737930d2a04032b0e577b7a775a020b2865df31c6d",
+          "size": 1957050,
           "result": {
             "sha1": "c4dce4f9afc6787fd8df72a033884c9d107d963d",
             "crc32": "31CF3B3E",
@@ -12519,8 +12519,8 @@
       "files": [
         {
           "path": "gen5_bw2/postgame-untested/bps/Black2_UnNerf_Postgame.bps",
-          "sha256": "8b0e73c97d289f25874a661e27dee3bbffeba0802a2b24d07f2aa838165db498",
-          "size": 1040160,
+          "sha256": "1eb2918414fd209fbb8a1ad826857431722dc7b6cb5d4024cce29b969eebd5c3",
+          "size": 2001656,
           "result": {
             "sha1": "ca4bc8efa373167aa5f98d285dffadeeb81e2f18",
             "crc32": "DD0B8FDC",
@@ -12588,8 +12588,8 @@
       "files": [
         {
           "path": "gen5_bw2/postgame-untested/bps/White2_UnNerf_Postgame.bps",
-          "sha256": "d1fba8564f311c445e15c0c22f00aa60b930ae52c09d75bb8650cbd9d69224ee",
-          "size": 1039266,
+          "sha256": "91ee63cb30e7e9471dd617ecd0dc8d29ac6b28970a9dbf2a0a40fd20d5b322a0",
+          "size": 2001845,
           "result": {
             "sha1": "f1a36b68d8351f2b834b202dd5d4f9dd5010e05b",
             "crc32": "08532A59",
@@ -12719,8 +12719,8 @@
         },
         {
           "path": "gen6_xy/postgame-untested/azahar-mods/all/v1.0/0004000000055D00/romfs_ext/a/0/1/2.bps",
-          "sha256": "d171d9cd022ab11c5d87d16d19f0555c6ecec48e5451b9161ad9e2379f70b532",
-          "size": 36117,
+          "sha256": "7fc2e3b04c9498d6d55f018b1fe840f89cd1fe8be4d7331222e400f8a34a529a",
+          "size": 34031,
           "result": {
             "sha1": "6eef4686e902991631341ced0d0e6c2e1987bc38",
             "crc32": "DF90DCC8",
@@ -12734,8 +12734,8 @@
         },
         {
           "path": "gen6_xy/postgame-untested/q6/azahar-mods/all/v1.0/0004000000055D00/romfs_ext/a/0/1/2.bps",
-          "sha256": "50e608f733d44beee73f193c55be55ae26a74718826401d6d798e13f3bc95e5e",
-          "size": 29088,
+          "sha256": "957cbe2e00060147c9209258ba5a919218bd95562531e35b22c07f884f3d9860",
+          "size": 27066,
           "result": {
             "sha1": "d946436fea187fff751e809106c862534e975d1b",
             "crc32": "0EEBD961",
@@ -12749,8 +12749,8 @@
         },
         {
           "path": "gen6_xy/postgame-untested/q5/azahar-mods/all/v1.0/0004000000055D00/romfs_ext/a/0/1/2.bps",
-          "sha256": "a9d5ae31b7f5fa1360986a887af47ca887c7da3442af01d8419ae5c3b583ec16",
-          "size": 21867,
+          "sha256": "0418be90ef898e541b119d8dc8589ef32683537260a86a2ec364c1d5c1ca710d",
+          "size": 19869,
           "result": {
             "sha1": "47c7feeb6a860fae2400096559d4195dcb771ebf",
             "crc32": "FEA6A8A8",
@@ -12840,8 +12840,8 @@
         },
         {
           "path": "gen6_xy/postgame-untested/caps/c5/azahar-mods/both/v1.0/0004000000055D00/romfs_ext/a/2/1/7.bps",
-          "sha256": "8c74495489627c586f558a51f84e2c6e73ce0c7804d3949d1c6077c16ef25863",
-          "size": 8440,
+          "sha256": "3396bcd0c26d323399b71db64fd409188481d1be698364c470f569823194e4e6",
+          "size": 5161,
           "result": {
             "sha1": null,
             "crc32": "D3E9A79A",
@@ -12999,8 +12999,8 @@
         },
         {
           "path": "gen6_xy/postgame-untested/azahar-mods/all/v1.0/0004000000055E00/romfs_ext/a/0/1/2.bps",
-          "sha256": "7e2330f406f2147da7f1fe3c5c0dedf17e71af2614aa493eb36113c5b151c844",
-          "size": 36106,
+          "sha256": "94c1515df279ac9e67c0c0b9afbbf199d11c1f3bda3a43910779c0ccca9626a4",
+          "size": 34025,
           "result": {
             "sha1": "544641b49355576f4908d3b8d04b885029ab9e3a",
             "crc32": "DC6165D8",
@@ -13014,8 +13014,8 @@
         },
         {
           "path": "gen6_xy/postgame-untested/q6/azahar-mods/all/v1.0/0004000000055E00/romfs_ext/a/0/1/2.bps",
-          "sha256": "18c19aa1fd6df65d0f73d066d2b8d3c5b97debdbc01cb70cc76723696e9e3dda",
-          "size": 29077,
+          "sha256": "030c3afdf5e3a6c0140d9717761d329fb0e6e9a521f9bd219cdb80cc5052f23b",
+          "size": 27064,
           "result": {
             "sha1": "4361b3f989217cff6a9d2e24f49f104867ada2ac",
             "crc32": "7437BFBE",
@@ -13029,8 +13029,8 @@
         },
         {
           "path": "gen6_xy/postgame-untested/q5/azahar-mods/all/v1.0/0004000000055E00/romfs_ext/a/0/1/2.bps",
-          "sha256": "df892658f6878f3944bffc2741c12701e2d25f47114673f933b6ee6898a9336c",
-          "size": 21856,
+          "sha256": "008c4fe582930a54bc8afbc9080e1ddbdc5dd83c34c4a1479235a6e6c9804c84",
+          "size": 19842,
           "result": {
             "sha1": "932edf9710298848f7f5b30a08012c92282d1242",
             "crc32": "F88845AA",
@@ -13120,8 +13120,8 @@
         },
         {
           "path": "gen6_xy/postgame-untested/caps/c5/azahar-mods/both/v1.0/0004000000055E00/romfs_ext/a/2/1/7.bps",
-          "sha256": "8c74495489627c586f558a51f84e2c6e73ce0c7804d3949d1c6077c16ef25863",
-          "size": 8440,
+          "sha256": "3396bcd0c26d323399b71db64fd409188481d1be698364c470f569823194e4e6",
+          "size": 5161,
           "result": {
             "sha1": null,
             "crc32": "D3E9A79A",
@@ -13289,8 +13289,8 @@
         },
         {
           "path": "gen6_oras/postgame-untested/azahar-mods/all/v1.0/000400000011C400/romfs_ext/a/0/1/3.bps",
-          "sha256": "9f2ed988f1b6694bebff10727b638d9fb8daef8c706d0a0f1f5d1c171fe8a8f2",
-          "size": 25920,
+          "sha256": "80e3b4b5d7038b8fb2f604ea4dec7f7a177c28582bcc94cae3ae85893cc5aa9b",
+          "size": 25975,
           "result": {
             "sha1": "d6d7cc70754fa77a382f69fea17a1674dfab0823",
             "crc32": "E7EAC97A",
@@ -13304,8 +13304,8 @@
         },
         {
           "path": "gen6_oras/postgame-untested/q6/azahar-mods/all/v1.0/000400000011C400/romfs_ext/a/0/1/3.bps",
-          "sha256": "219b73a7cc4406dccd500be59874b7f2b6775c9bcaf0087542b2d4c4180137f8",
-          "size": 22986,
+          "sha256": "760693c3263d8c12f7fd1b3afdad84d04c6943418ecc5cdabe90b43d231de9bc",
+          "size": 21939,
           "result": {
             "sha1": "2c9ed7b5e240e9002a58e7d94eb5288f7ee60546",
             "crc32": "98B490ED",
@@ -13506,8 +13506,8 @@
         },
         {
           "path": "gen6_oras/postgame-untested/caps/c5/azahar-mods/both/v1.0/000400000011C400/romfs_ext/a/1/9/4.bps",
-          "sha256": "8c74495489627c586f558a51f84e2c6e73ce0c7804d3949d1c6077c16ef25863",
-          "size": 8440,
+          "sha256": "3396bcd0c26d323399b71db64fd409188481d1be698364c470f569823194e4e6",
+          "size": 5161,
           "result": {
             "sha1": null,
             "crc32": "D3E9A79A",
@@ -13675,8 +13675,8 @@
         },
         {
           "path": "gen6_oras/postgame-untested/azahar-mods/all/v1.0/000400000011C500/romfs_ext/a/0/1/3.bps",
-          "sha256": "ac82772a8ded41c5c2809729e1139f36a2655125f8a56e4bedfcd705f6e03525",
-          "size": 25922,
+          "sha256": "03413b43fa480ff4fa7ebc4c003aa280fb9be488f8505900661684bca31ff784",
+          "size": 26041,
           "result": {
             "sha1": "73dccc7165d08212f2ac7f7c41bc1182235e8b19",
             "crc32": "DFF9EAB2",
@@ -13690,8 +13690,8 @@
         },
         {
           "path": "gen6_oras/postgame-untested/q6/azahar-mods/all/v1.0/000400000011C500/romfs_ext/a/0/1/3.bps",
-          "sha256": "04c124cc0b20742ecf899cd28137ce0e5e419edfa7eb64dc174170859a33edf7",
-          "size": 22988,
+          "sha256": "8038df7a99d58f89dac46fc53351000d293e1296805bfc8220c7864f73802933",
+          "size": 21916,
           "result": {
             "sha1": "6c4986f2c76a55b5215d96a37c6e92411042418b",
             "crc32": "2045E06B",
@@ -13892,8 +13892,8 @@
         },
         {
           "path": "gen6_oras/postgame-untested/caps/c5/azahar-mods/both/v1.0/000400000011C500/romfs_ext/a/1/9/4.bps",
-          "sha256": "8c74495489627c586f558a51f84e2c6e73ce0c7804d3949d1c6077c16ef25863",
-          "size": 8440,
+          "sha256": "3396bcd0c26d323399b71db64fd409188481d1be698364c470f569823194e4e6",
+          "size": 5161,
           "result": {
             "sha1": null,
             "crc32": "D3E9A79A",
@@ -14024,8 +14024,8 @@
         },
         {
           "path": "gen7_sm/postgame-untested/azahar-mods/all/v1.0/0004000000164800/romfs_ext/a/0/9/2.bps",
-          "sha256": "3a65b8b82f4a4ab47911a109f45dd88d9cc86304ec64bd8ca50480bcc3ae9149",
-          "size": 55026,
+          "sha256": "23973a03369a434da3e34f5df20ec2b779f49973c0ccc39fb0746baa20a8c6c2",
+          "size": 12120,
           "result": {
             "sha1": "b5e2a382e3b65cabe803b342573a88170fea0bd1",
             "crc32": "F9E9B05E",
@@ -14039,8 +14039,8 @@
         },
         {
           "path": "gen7_sm/postgame-untested/azahar-mods/all/v1.0/0004000000164800/romfs_ext/a/0/8/2.bps",
-          "sha256": "8310b09771ac79283202facbf758b40e6ce94fea0448ceab8013c5d0c54d9c5d",
-          "size": 272071,
+          "sha256": "8c7de9a16f8f80d870e2d06bdb156017f1813c6da456f3b4c1b6a077f27a9252",
+          "size": 261494,
           "result": {
             "sha1": "bdd7101564496333a886314372833d1846cc36a0",
             "crc32": "463A13C9",
@@ -14099,8 +14099,8 @@
         },
         {
           "path": "gen7_sm/postgame-untested/hack-scripts/NovaSun/0004000000164800/a/0/8/2.bps",
-          "sha256": "9327451055aef59ce4d76a5d498c396a4290257768d42803f8593dac5946f8ed",
-          "size": 74825,
+          "sha256": "ebe485db9fce38821ee4a333043e1aea18ef158ec784f773fa572b990037eeac",
+          "size": 60700,
           "result": {
             "sha1": "c84b7897f4d2cbc6316e8bf6861ea638491f6e64",
             "crc32": "E1C8BFAD",
@@ -14181,8 +14181,8 @@
         },
         {
           "path": "gen7_sm/postgame-untested/caps/c5/azahar-mods/both/v1.0/0004000000164800/romfs_ext/a/0/1/6.bps",
-          "sha256": "d4fa7559b5deb21c33ab989d3cab9b221b63d3d67ad6af7855ce21ed0467cbce",
-          "size": 8448,
+          "sha256": "4057816825f0cb395754caf208c95919f96b9decf36e9b9dbfaa75e9feced1fa",
+          "size": 5164,
           "result": {
             "sha1": null,
             "crc32": "F93151E3",
@@ -14314,8 +14314,8 @@
         },
         {
           "path": "gen7_sm/postgame-untested/azahar-mods/all/v1.0/0004000000175E00/romfs_ext/a/0/9/2.bps",
-          "sha256": "3a65b8b82f4a4ab47911a109f45dd88d9cc86304ec64bd8ca50480bcc3ae9149",
-          "size": 55026,
+          "sha256": "23973a03369a434da3e34f5df20ec2b779f49973c0ccc39fb0746baa20a8c6c2",
+          "size": 12120,
           "result": {
             "sha1": "b5e2a382e3b65cabe803b342573a88170fea0bd1",
             "crc32": "F9E9B05E",
@@ -14329,8 +14329,8 @@
         },
         {
           "path": "gen7_sm/postgame-untested/azahar-mods/all/v1.0/0004000000175E00/romfs_ext/a/0/8/3.bps",
-          "sha256": "3e08d9ffee57a7d982d265914456d122d7578a2df2f5366e41d877293a56d860",
-          "size": 272070,
+          "sha256": "22aaea46f8f0fd3c895cdb8118593604c0e3b8beec138a8053cbc4bf5860f3c1",
+          "size": 261493,
           "result": {
             "sha1": "9fc61a21ae7745eb6ebfcd53f59e4d68be9d0b01",
             "crc32": "A394F8F8",
@@ -14389,8 +14389,8 @@
         },
         {
           "path": "gen7_sm/postgame-untested/hack-scripts/UmbraMoon/0004000000175E00/a/0/8/3.bps",
-          "sha256": "9327451055aef59ce4d76a5d498c396a4290257768d42803f8593dac5946f8ed",
-          "size": 74825,
+          "sha256": "ebe485db9fce38821ee4a333043e1aea18ef158ec784f773fa572b990037eeac",
+          "size": 60700,
           "result": {
             "sha1": "c84b7897f4d2cbc6316e8bf6861ea638491f6e64",
             "crc32": "E1C8BFAD",
@@ -14471,8 +14471,8 @@
         },
         {
           "path": "gen7_sm/postgame-untested/caps/c5/azahar-mods/both/v1.0/0004000000175E00/romfs_ext/a/0/1/6.bps",
-          "sha256": "d4fa7559b5deb21c33ab989d3cab9b221b63d3d67ad6af7855ce21ed0467cbce",
-          "size": 8448,
+          "sha256": "4057816825f0cb395754caf208c95919f96b9decf36e9b9dbfaa75e9feced1fa",
+          "size": 5164,
           "result": {
             "sha1": null,
             "crc32": "F93151E3",
@@ -14635,8 +14635,8 @@
         },
         {
           "path": "gen7_usum/postgame-untested/azahar-mods/all/v1.0/00040000001B5000/romfs_ext/a/0/9/2.bps",
-          "sha256": "bc8b3875448b812c008c54c01a137dd7912a94fb26e271721f1e4747517c1d2b",
-          "size": 70469,
+          "sha256": "07ded65fa57daffb4dd50cbad47a4fa96c416459d27462a57dc4b20d704ffbea",
+          "size": 18360,
           "result": {
             "sha1": "c70f693562063e9a30e92329e661f86704488d70",
             "crc32": "0A8F8619",
@@ -14650,8 +14650,8 @@
         },
         {
           "path": "gen7_usum/postgame-untested/azahar-mods/all/v1.0/00040000001B5000/romfs_ext/a/0/8/2.bps",
-          "sha256": "084884e5f230a0e35160c9e12f6b42574c90f219f6b13f64946e6a2d52b63d39",
-          "size": 360191,
+          "sha256": "1eea5641b568cc80c0a3d5f8cbc9c5b4917c0fb9aeea20a5a1c1fe868bcb9020",
+          "size": 355206,
           "result": {
             "sha1": "37e5e7629958293bb255bf1c1696ae2bafd37d29",
             "crc32": "48207BB2",
@@ -14694,24 +14694,24 @@
           "published_in": null
         },
         {
-          "path": "gen7_usum/postgame-untested/azahar-mods/all/v1.0/00040000001B5000/romfs_ext/a/0/3/2.ips",
-          "sha256": "62ce893725209cb844708a470688e3e64512c2868340f798b75af32b464477c2",
-          "size": 1974956,
+          "path": "gen7_usum/postgame-untested/azahar-mods/all/v1.0/00040000001B5000/romfs_ext/a/0/3/2.bps",
+          "sha256": "e1ae24210d34295e66cb8cf0893b0eeec214ab870eeaec4055d3bdd6d1ff2521",
+          "size": 9688,
           "result": {
             "sha1": "23dbebfbf935c4a4c5d069918eb17fb92dd84b94",
             "crc32": "5749BA1F",
             "bytes_changed": 1872633
           },
           "target": "romfs_ext/a/0/3/2",
-          "format": "ips",
+          "format": "bps",
           "feature": "all",
           "description": "The plain Un-Nerf's RomFS patch for a/0/3/2, carried unchanged",
           "published_in": null
         },
         {
           "path": "gen7_usum/postgame-untested/hack-scripts/SupernovaSun/00040000001B5000/a/0/8/2.bps",
-          "sha256": "afdf6fc51e9d68fa605a19a851ad197d321d9956d5a61cdd97ddff6b788f5c9d",
-          "size": 99724,
+          "sha256": "aab758853c9130bfab5eaadacce639dd3bb772567262643ba4da5129785fdc6b",
+          "size": 86283,
           "result": {
             "sha1": "f7d4d90a239b523d04b6a329c1c1e8c87523a0fa",
             "crc32": "9B778A3B",
@@ -14792,8 +14792,8 @@
         },
         {
           "path": "gen7_usum/postgame-untested/caps/c5/azahar-mods/both/v1.0/00040000001B5000/romfs_ext/a/0/1/6.bps",
-          "sha256": "d4fa7559b5deb21c33ab989d3cab9b221b63d3d67ad6af7855ce21ed0467cbce",
-          "size": 8448,
+          "sha256": "4057816825f0cb395754caf208c95919f96b9decf36e9b9dbfaa75e9feced1fa",
+          "size": 5164,
           "result": {
             "sha1": null,
             "crc32": "F93151E3",
@@ -14956,8 +14956,8 @@
         },
         {
           "path": "gen7_usum/postgame-untested/azahar-mods/all/v1.0/00040000001B5100/romfs_ext/a/0/9/2.bps",
-          "sha256": "bc8b3875448b812c008c54c01a137dd7912a94fb26e271721f1e4747517c1d2b",
-          "size": 70469,
+          "sha256": "07ded65fa57daffb4dd50cbad47a4fa96c416459d27462a57dc4b20d704ffbea",
+          "size": 18360,
           "result": {
             "sha1": "c70f693562063e9a30e92329e661f86704488d70",
             "crc32": "0A8F8619",
@@ -14971,8 +14971,8 @@
         },
         {
           "path": "gen7_usum/postgame-untested/azahar-mods/all/v1.0/00040000001B5100/romfs_ext/a/0/8/3.bps",
-          "sha256": "73d9e0ed53917c699978ce4fe4233b7b689c8fd11251a3db6748d32d1d93bc8b",
-          "size": 360197,
+          "sha256": "f8b900551ad2379d42f5e5a759332351c756b1c4da6023e7f2611f558d7d9e4a",
+          "size": 355212,
           "result": {
             "sha1": "056f780f64a3fc7e2eaa22aa898566c47720806d",
             "crc32": "66DE3049",
@@ -15015,24 +15015,24 @@
           "published_in": null
         },
         {
-          "path": "gen7_usum/postgame-untested/azahar-mods/all/v1.0/00040000001B5100/romfs_ext/a/0/3/2.ips",
-          "sha256": "62ce893725209cb844708a470688e3e64512c2868340f798b75af32b464477c2",
-          "size": 1974956,
+          "path": "gen7_usum/postgame-untested/azahar-mods/all/v1.0/00040000001B5100/romfs_ext/a/0/3/2.bps",
+          "sha256": "e1ae24210d34295e66cb8cf0893b0eeec214ab870eeaec4055d3bdd6d1ff2521",
+          "size": 9688,
           "result": {
             "sha1": "23dbebfbf935c4a4c5d069918eb17fb92dd84b94",
             "crc32": "5749BA1F",
             "bytes_changed": 1872633
           },
           "target": "romfs_ext/a/0/3/2",
-          "format": "ips",
+          "format": "bps",
           "feature": "all",
           "description": "The plain Un-Nerf's RomFS patch for a/0/3/2, carried unchanged",
           "published_in": null
         },
         {
           "path": "gen7_usum/postgame-untested/hack-scripts/PenumbraMoon/00040000001B5100/a/0/8/3.bps",
-          "sha256": "afdf6fc51e9d68fa605a19a851ad197d321d9956d5a61cdd97ddff6b788f5c9d",
-          "size": 99724,
+          "sha256": "aab758853c9130bfab5eaadacce639dd3bb772567262643ba4da5129785fdc6b",
+          "size": 86283,
           "result": {
             "sha1": "f7d4d90a239b523d04b6a329c1c1e8c87523a0fa",
             "crc32": "9B778A3B",
@@ -15113,8 +15113,8 @@
         },
         {
           "path": "gen7_usum/postgame-untested/caps/c5/azahar-mods/both/v1.0/00040000001B5100/romfs_ext/a/0/1/6.bps",
-          "sha256": "d4fa7559b5deb21c33ab989d3cab9b221b63d3d67ad6af7855ce21ed0467cbce",
-          "size": 8448,
+          "sha256": "4057816825f0cb395754caf208c95919f96b9decf36e9b9dbfaa75e9feced1fa",
+          "size": 5164,
           "result": {
             "sha1": null,
             "crc32": "F93151E3",
@@ -15273,8 +15273,8 @@
         },
         {
           "path": "gen6_xy/postgame-untested/azahar-mods/all/v1.5/0004000000055D00/romfs_ext/a/0/1/2.bps",
-          "sha256": "4b479e509e5601214e920cc2378434eb3b6dc979549dc0d525cfe5374309f4e9",
-          "size": 36113,
+          "sha256": "42346b854faab768e508e2f2d9379209dc209eb57d0b9869f5369ffcaf41567a",
+          "size": 34025,
           "result": {
             "sha1": "f5bb3e96908f65d751f4054d6e3f3cde3d1ea853",
             "crc32": "7116D535",
@@ -15288,8 +15288,8 @@
         },
         {
           "path": "gen6_xy/postgame-untested/q6/azahar-mods/all/v1.5/0004000000055D00/romfs_ext/a/0/1/2.bps",
-          "sha256": "ba27dc908918094ac491879840e6184e20f3e26a3720f1eb85d84ef052239a10",
-          "size": 29084,
+          "sha256": "14c61252be021489cd9981b36648afe03ab187be2a3cb258cbec10cd7c103851",
+          "size": 27060,
           "result": {
             "sha1": "ec7fa1f435cba4a2576d231108149c774fa178ec",
             "crc32": "0B0B5156",
@@ -15303,8 +15303,8 @@
         },
         {
           "path": "gen6_xy/postgame-untested/q5/azahar-mods/all/v1.5/0004000000055D00/romfs_ext/a/0/1/2.bps",
-          "sha256": "d9073991cfd9b97ef36067f56836dae83c0a561d8a5612c2101878becc61f9b4",
-          "size": 21863,
+          "sha256": "473a9d44a77c281f90f7ad1e1e1c04bf2ab50abda4f4a2b363ec957ffa627772",
+          "size": 19863,
           "result": {
             "sha1": "8e762793944b6ea0e40cb822feb1cdf18321c013",
             "crc32": "C19A0F0B",
@@ -15379,8 +15379,8 @@
         },
         {
           "path": "gen6_xy/postgame-untested/caps/c5/azahar-mods/both/v1.5/0004000000055D00/romfs_ext/a/2/1/7.bps",
-          "sha256": "8c74495489627c586f558a51f84e2c6e73ce0c7804d3949d1c6077c16ef25863",
-          "size": 8440,
+          "sha256": "3396bcd0c26d323399b71db64fd409188481d1be698364c470f569823194e4e6",
+          "size": 5161,
           "result": {
             "sha1": null,
             "crc32": "D3E9A79A",
@@ -15538,8 +15538,8 @@
         },
         {
           "path": "gen6_xy/postgame-untested/azahar-mods/all/v1.5/0004000000055E00/romfs_ext/a/0/1/2.bps",
-          "sha256": "c157aaffe661b2050110f031991963a93f3189f18723768def1f1344a03db38f",
-          "size": 36102,
+          "sha256": "afb8f1ffc69d219cdc51d548923b3a32f7fc2ddfd91a3ff43a9862880b1bbb9c",
+          "size": 34019,
           "result": {
             "sha1": "611e6a2e739061fedeb82abdea4e458dc10e2329",
             "crc32": "3ABE36B2",
@@ -15553,8 +15553,8 @@
         },
         {
           "path": "gen6_xy/postgame-untested/q6/azahar-mods/all/v1.5/0004000000055E00/romfs_ext/a/0/1/2.bps",
-          "sha256": "12f4708407c1c8bfe6b45d1f1e428e30d4ff846c7ae4e1d6ca199c80bc79271f",
-          "size": 29073,
+          "sha256": "45c351ea73476a5c9cd70922cb6c4f68cf330bf7ee4cc6930ac19ddcdabc5441",
+          "size": 27058,
           "result": {
             "sha1": "703fc321e9660bd6bc1ffbe1ce68efab94fbfab8",
             "crc32": "B96E544C",
@@ -15568,8 +15568,8 @@
         },
         {
           "path": "gen6_xy/postgame-untested/q5/azahar-mods/all/v1.5/0004000000055E00/romfs_ext/a/0/1/2.bps",
-          "sha256": "7b86fe98c28ad3e8cc694f2c21c166b97ab1431603a905053024ea765f13a824",
-          "size": 21852,
+          "sha256": "a2cb981aaad4042a280ad26dc56a630d4e18cf62bd5b012d5722c6195c19a0bb",
+          "size": 19836,
           "result": {
             "sha1": "4ba84a49b7b0c9907cc2575346fa0c400cd31f43",
             "crc32": "ED568647",
@@ -15644,8 +15644,8 @@
         },
         {
           "path": "gen6_xy/postgame-untested/caps/c5/azahar-mods/both/v1.5/0004000000055E00/romfs_ext/a/2/1/7.bps",
-          "sha256": "8c74495489627c586f558a51f84e2c6e73ce0c7804d3949d1c6077c16ef25863",
-          "size": 8440,
+          "sha256": "3396bcd0c26d323399b71db64fd409188481d1be698364c470f569823194e4e6",
+          "size": 5161,
           "result": {
             "sha1": null,
             "crc32": "D3E9A79A",
@@ -15776,8 +15776,8 @@
         },
         {
           "path": "gen7_sm/postgame-untested/azahar-mods/all/v1.2/0004000000164800/romfs_ext/a/0/9/2.bps",
-          "sha256": "3a65b8b82f4a4ab47911a109f45dd88d9cc86304ec64bd8ca50480bcc3ae9149",
-          "size": 55026,
+          "sha256": "23973a03369a434da3e34f5df20ec2b779f49973c0ccc39fb0746baa20a8c6c2",
+          "size": 12120,
           "result": {
             "sha1": "b5e2a382e3b65cabe803b342573a88170fea0bd1",
             "crc32": "F9E9B05E",
@@ -15791,8 +15791,8 @@
         },
         {
           "path": "gen7_sm/postgame-untested/azahar-mods/all/v1.2/0004000000164800/romfs_ext/a/0/8/2.bps",
-          "sha256": "8310b09771ac79283202facbf758b40e6ce94fea0448ceab8013c5d0c54d9c5d",
-          "size": 272071,
+          "sha256": "8c7de9a16f8f80d870e2d06bdb156017f1813c6da456f3b4c1b6a077f27a9252",
+          "size": 261494,
           "result": {
             "sha1": "bdd7101564496333a886314372833d1846cc36a0",
             "crc32": "463A13C9",
@@ -15851,8 +15851,8 @@
         },
         {
           "path": "gen7_sm/postgame-untested/hack-scripts/NovaSun/0004000000164800/a/0/8/2.bps",
-          "sha256": "9327451055aef59ce4d76a5d498c396a4290257768d42803f8593dac5946f8ed",
-          "size": 74825,
+          "sha256": "ebe485db9fce38821ee4a333043e1aea18ef158ec784f773fa572b990037eeac",
+          "size": 60700,
           "result": {
             "sha1": "c84b7897f4d2cbc6316e8bf6861ea638491f6e64",
             "crc32": "E1C8BFAD",
@@ -15933,8 +15933,8 @@
         },
         {
           "path": "gen7_sm/postgame-untested/caps/c5/azahar-mods/both/v1.2/0004000000164800/romfs_ext/a/0/1/6.bps",
-          "sha256": "d4fa7559b5deb21c33ab989d3cab9b221b63d3d67ad6af7855ce21ed0467cbce",
-          "size": 8448,
+          "sha256": "4057816825f0cb395754caf208c95919f96b9decf36e9b9dbfaa75e9feced1fa",
+          "size": 5164,
           "result": {
             "sha1": null,
             "crc32": "F93151E3",
@@ -16066,8 +16066,8 @@
         },
         {
           "path": "gen7_sm/postgame-untested/azahar-mods/all/v1.2/0004000000175E00/romfs_ext/a/0/9/2.bps",
-          "sha256": "3a65b8b82f4a4ab47911a109f45dd88d9cc86304ec64bd8ca50480bcc3ae9149",
-          "size": 55026,
+          "sha256": "23973a03369a434da3e34f5df20ec2b779f49973c0ccc39fb0746baa20a8c6c2",
+          "size": 12120,
           "result": {
             "sha1": "b5e2a382e3b65cabe803b342573a88170fea0bd1",
             "crc32": "F9E9B05E",
@@ -16081,8 +16081,8 @@
         },
         {
           "path": "gen7_sm/postgame-untested/azahar-mods/all/v1.2/0004000000175E00/romfs_ext/a/0/8/3.bps",
-          "sha256": "3e08d9ffee57a7d982d265914456d122d7578a2df2f5366e41d877293a56d860",
-          "size": 272070,
+          "sha256": "22aaea46f8f0fd3c895cdb8118593604c0e3b8beec138a8053cbc4bf5860f3c1",
+          "size": 261493,
           "result": {
             "sha1": "9fc61a21ae7745eb6ebfcd53f59e4d68be9d0b01",
             "crc32": "A394F8F8",
@@ -16141,8 +16141,8 @@
         },
         {
           "path": "gen7_sm/postgame-untested/hack-scripts/UmbraMoon/0004000000175E00/a/0/8/3.bps",
-          "sha256": "9327451055aef59ce4d76a5d498c396a4290257768d42803f8593dac5946f8ed",
-          "size": 74825,
+          "sha256": "ebe485db9fce38821ee4a333043e1aea18ef158ec784f773fa572b990037eeac",
+          "size": 60700,
           "result": {
             "sha1": "c84b7897f4d2cbc6316e8bf6861ea638491f6e64",
             "crc32": "E1C8BFAD",
@@ -16223,8 +16223,8 @@
         },
         {
           "path": "gen7_sm/postgame-untested/caps/c5/azahar-mods/both/v1.2/0004000000175E00/romfs_ext/a/0/1/6.bps",
-          "sha256": "d4fa7559b5deb21c33ab989d3cab9b221b63d3d67ad6af7855ce21ed0467cbce",
-          "size": 8448,
+          "sha256": "4057816825f0cb395754caf208c95919f96b9decf36e9b9dbfaa75e9feced1fa",
+          "size": 5164,
           "result": {
             "sha1": null,
             "crc32": "F93151E3",
@@ -16383,8 +16383,8 @@
         },
         {
           "path": "gen6_oras/postgame-untested/azahar-mods/all/v1.4/000400000011C400/romfs_ext/a/0/1/3.bps",
-          "sha256": "9f2ed988f1b6694bebff10727b638d9fb8daef8c706d0a0f1f5d1c171fe8a8f2",
-          "size": 25920,
+          "sha256": "80e3b4b5d7038b8fb2f604ea4dec7f7a177c28582bcc94cae3ae85893cc5aa9b",
+          "size": 25975,
           "result": {
             "sha1": "d6d7cc70754fa77a382f69fea17a1674dfab0823",
             "crc32": "E7EAC97A",
@@ -16398,8 +16398,8 @@
         },
         {
           "path": "gen6_oras/postgame-untested/q6/azahar-mods/all/v1.4/000400000011C400/romfs_ext/a/0/1/3.bps",
-          "sha256": "219b73a7cc4406dccd500be59874b7f2b6775c9bcaf0087542b2d4c4180137f8",
-          "size": 22986,
+          "sha256": "760693c3263d8c12f7fd1b3afdad84d04c6943418ecc5cdabe90b43d231de9bc",
+          "size": 21939,
           "result": {
             "sha1": "2c9ed7b5e240e9002a58e7d94eb5288f7ee60546",
             "crc32": "98B490ED",
@@ -16570,8 +16570,8 @@
         },
         {
           "path": "gen6_oras/postgame-untested/caps/c5/azahar-mods/both/v1.4/000400000011C400/romfs_ext/a/1/9/4.bps",
-          "sha256": "8c74495489627c586f558a51f84e2c6e73ce0c7804d3949d1c6077c16ef25863",
-          "size": 8440,
+          "sha256": "3396bcd0c26d323399b71db64fd409188481d1be698364c470f569823194e4e6",
+          "size": 5161,
           "result": {
             "sha1": null,
             "crc32": "D3E9A79A",
@@ -16729,8 +16729,8 @@
         },
         {
           "path": "gen6_oras/postgame-untested/azahar-mods/all/v1.4/000400000011C500/romfs_ext/a/0/1/3.bps",
-          "sha256": "ac82772a8ded41c5c2809729e1139f36a2655125f8a56e4bedfcd705f6e03525",
-          "size": 25922,
+          "sha256": "03413b43fa480ff4fa7ebc4c003aa280fb9be488f8505900661684bca31ff784",
+          "size": 26041,
           "result": {
             "sha1": "73dccc7165d08212f2ac7f7c41bc1182235e8b19",
             "crc32": "DFF9EAB2",
@@ -16744,8 +16744,8 @@
         },
         {
           "path": "gen6_oras/postgame-untested/q6/azahar-mods/all/v1.4/000400000011C500/romfs_ext/a/0/1/3.bps",
-          "sha256": "04c124cc0b20742ecf899cd28137ce0e5e419edfa7eb64dc174170859a33edf7",
-          "size": 22988,
+          "sha256": "8038df7a99d58f89dac46fc53351000d293e1296805bfc8220c7864f73802933",
+          "size": 21916,
           "result": {
             "sha1": "6c4986f2c76a55b5215d96a37c6e92411042418b",
             "crc32": "2045E06B",
@@ -16916,8 +16916,8 @@
         },
         {
           "path": "gen6_oras/postgame-untested/caps/c5/azahar-mods/both/v1.4/000400000011C500/romfs_ext/a/1/9/4.bps",
-          "sha256": "8c74495489627c586f558a51f84e2c6e73ce0c7804d3949d1c6077c16ef25863",
-          "size": 8440,
+          "sha256": "3396bcd0c26d323399b71db64fd409188481d1be698364c470f569823194e4e6",
+          "size": 5161,
           "result": {
             "sha1": null,
             "crc32": "D3E9A79A",
@@ -17064,8 +17064,8 @@
         },
         {
           "path": "gen7_usum/postgame-untested/azahar-mods/all/v1.2/00040000001B5000/romfs_ext/a/0/9/2.bps",
-          "sha256": "1e84eab4ff8a5abc24d845cfd988e69a7608049841430a902e159a70f3442cac",
-          "size": 70469,
+          "sha256": "550e3f1b780ca754f665906b1f48d5a33b43f10a8eb69d8bda1414f1ebddac3d",
+          "size": 18359,
           "result": {
             "sha1": "d680a0e206e9688c2b3e95342c8b3586323d5d25",
             "crc32": "F12D11E7",
@@ -17079,8 +17079,8 @@
         },
         {
           "path": "gen7_usum/postgame-untested/azahar-mods/all/v1.2/00040000001B5000/romfs_ext/a/0/8/2.bps",
-          "sha256": "084884e5f230a0e35160c9e12f6b42574c90f219f6b13f64946e6a2d52b63d39",
-          "size": 360191,
+          "sha256": "1eea5641b568cc80c0a3d5f8cbc9c5b4917c0fb9aeea20a5a1c1fe868bcb9020",
+          "size": 355206,
           "result": {
             "sha1": "37e5e7629958293bb255bf1c1696ae2bafd37d29",
             "crc32": "48207BB2",
@@ -17094,8 +17094,8 @@
         },
         {
           "path": "gen7_usum/postgame-untested/hack-scripts/SupernovaSun/00040000001B5000/a/0/8/2.bps",
-          "sha256": "afdf6fc51e9d68fa605a19a851ad197d321d9956d5a61cdd97ddff6b788f5c9d",
-          "size": 99724,
+          "sha256": "aab758853c9130bfab5eaadacce639dd3bb772567262643ba4da5129785fdc6b",
+          "size": 86283,
           "result": {
             "sha1": "f7d4d90a239b523d04b6a329c1c1e8c87523a0fa",
             "crc32": "9B778A3B",
@@ -17176,8 +17176,8 @@
         },
         {
           "path": "gen7_usum/postgame-untested/caps/c5/azahar-mods/both/v1.2/00040000001B5000/romfs_ext/a/0/1/6.bps",
-          "sha256": "d4fa7559b5deb21c33ab989d3cab9b221b63d3d67ad6af7855ce21ed0467cbce",
-          "size": 8448,
+          "sha256": "4057816825f0cb395754caf208c95919f96b9decf36e9b9dbfaa75e9feced1fa",
+          "size": 5164,
           "result": {
             "sha1": null,
             "crc32": "F93151E3",
@@ -17325,8 +17325,8 @@
         },
         {
           "path": "gen7_usum/postgame-untested/azahar-mods/all/v1.2/00040000001B5100/romfs_ext/a/0/9/2.bps",
-          "sha256": "1e84eab4ff8a5abc24d845cfd988e69a7608049841430a902e159a70f3442cac",
-          "size": 70469,
+          "sha256": "550e3f1b780ca754f665906b1f48d5a33b43f10a8eb69d8bda1414f1ebddac3d",
+          "size": 18359,
           "result": {
             "sha1": "d680a0e206e9688c2b3e95342c8b3586323d5d25",
             "crc32": "F12D11E7",
@@ -17340,8 +17340,8 @@
         },
         {
           "path": "gen7_usum/postgame-untested/azahar-mods/all/v1.2/00040000001B5100/romfs_ext/a/0/8/3.bps",
-          "sha256": "73d9e0ed53917c699978ce4fe4233b7b689c8fd11251a3db6748d32d1d93bc8b",
-          "size": 360197,
+          "sha256": "f8b900551ad2379d42f5e5a759332351c756b1c4da6023e7f2611f558d7d9e4a",
+          "size": 355212,
           "result": {
             "sha1": "056f780f64a3fc7e2eaa22aa898566c47720806d",
             "crc32": "66DE3049",
@@ -17355,8 +17355,8 @@
         },
         {
           "path": "gen7_usum/postgame-untested/hack-scripts/PenumbraMoon/00040000001B5100/a/0/8/3.bps",
-          "sha256": "afdf6fc51e9d68fa605a19a851ad197d321d9956d5a61cdd97ddff6b788f5c9d",
-          "size": 99724,
+          "sha256": "aab758853c9130bfab5eaadacce639dd3bb772567262643ba4da5129785fdc6b",
+          "size": 86283,
           "result": {
             "sha1": "f7d4d90a239b523d04b6a329c1c1e8c87523a0fa",
             "crc32": "9B778A3B",
@@ -17437,8 +17437,8 @@
         },
         {
           "path": "gen7_usum/postgame-untested/caps/c5/azahar-mods/both/v1.2/00040000001B5100/romfs_ext/a/0/1/6.bps",
-          "sha256": "d4fa7559b5deb21c33ab989d3cab9b221b63d3d67ad6af7855ce21ed0467cbce",
-          "size": 8448,
+          "sha256": "4057816825f0cb395754caf208c95919f96b9decf36e9b9dbfaa75e9feced1fa",
+          "size": 5164,
           "result": {
             "sha1": null,
             "crc32": "F93151E3",
@@ -17586,8 +17586,8 @@
         },
         {
           "path": "gen6_xy/postgame-untested/hack-scripts/XtremeYangX/0004000000055D00/a/0/1/2.bps",
-          "sha256": "f415ec53b40cdb46d33d9b0d415f2657357848a82e034f5bcfa0c35337e1e45a",
-          "size": 36106,
+          "sha256": "5e37dd57243c899e553b21a76f4f6c0eb473cbef225c1480593ddcd345c13a84",
+          "size": 34010,
           "result": {
             "sha1": "287b061818f073e738278abf2641f35bb493b616",
             "crc32": "4AB7DD2F",
@@ -17607,8 +17607,8 @@
         },
         {
           "path": "gen6_xy/postgame-untested/q6/hack-scripts/XtremeYangX/0004000000055D00/a/0/1/2.bps",
-          "sha256": "7007bc52ca2de0f5799f8b739dc836c052591a19ba6a6e9f09ee688d2bb68f0c",
-          "size": 29077,
+          "sha256": "c4680308736b5ccf3c12faa32a9254334f009684dba4ec62d101ef45ff30af0f",
+          "size": 27049,
           "result": {
             "sha1": "beb17a6a92ff02943ca5d78e72ffdf9960196645",
             "crc32": "0DFF153C",
@@ -17699,8 +17699,8 @@
         },
         {
           "path": "gen6_xy/postgame-untested/hack-scripts/RavYinY/0004000000055E00/a/0/1/2.bps",
-          "sha256": "855562106d400db20ffa11f01cba187deb6486611ae6852b591e240c72fd6b83",
-          "size": 36093,
+          "sha256": "be6cc03e0a80066f2df4ffc10faf9a292e91fd303bde4e5c28781e54e58ae499",
+          "size": 33990,
           "result": {
             "sha1": "6432f0d7acd29d816a88e573ecd6061a2b362f44",
             "crc32": "03441FFB",
@@ -17720,8 +17720,8 @@
         },
         {
           "path": "gen6_xy/postgame-untested/q6/hack-scripts/RavYinY/0004000000055E00/a/0/1/2.bps",
-          "sha256": "fabe0a769577ded35b7cdd9cda2467acf7ff35128990bce2ff710398d0178938",
-          "size": 29064,
+          "sha256": "3d43b46efc26481369a975e7c38d4e2ab5736fc8106abe17df39a432b014e703",
+          "size": 27029,
           "result": {
             "sha1": "3e9f6349aad98474552393d707835ec23e2a3d94",
             "crc32": "0D77A1D5",
@@ -17812,8 +17812,8 @@
         },
         {
           "path": "gen6_oras/postgame-untested/hack-scripts/RutileRuby/000400000011C400/a/0/1/3.bps",
-          "sha256": "3c2e923778ee6170dff2aed6a98d8f1a49c5ebc31ef12072948ce8db4452fbb2",
-          "size": 25921,
+          "sha256": "84dfa45ba6b5d207aa29bf69d4a929e770fc87d4b3e59e614f6f53d87e2ba42e",
+          "size": 25624,
           "result": {
             "sha1": "f2971107f69f90aac0290147c187bf74f2f4fbe8",
             "crc32": "E5B3DB71",
@@ -17833,8 +17833,8 @@
         },
         {
           "path": "gen6_oras/postgame-untested/q6/hack-scripts/RutileRuby/000400000011C400/a/0/1/3.bps",
-          "sha256": "93af07fe36570675f34d23c781603ec3b3013a596bb5c9cd92ec107b739bbbcc",
-          "size": 22987,
+          "sha256": "0986cf5a73e790a899197b5e2e222f0f342285de3fe9a23d31ed2779b9e9c1cf",
+          "size": 22054,
           "result": {
             "sha1": "a55930f91087e9198b63606904fdf2e58552365f",
             "crc32": "BFA954E5",
@@ -18021,8 +18021,8 @@
         },
         {
           "path": "gen6_oras/postgame-untested/hack-scripts/StarSapphire/000400000011C500/a/0/1/3.bps",
-          "sha256": "3c2e923778ee6170dff2aed6a98d8f1a49c5ebc31ef12072948ce8db4452fbb2",
-          "size": 25921,
+          "sha256": "84dfa45ba6b5d207aa29bf69d4a929e770fc87d4b3e59e614f6f53d87e2ba42e",
+          "size": 25624,
           "result": {
             "sha1": "f2971107f69f90aac0290147c187bf74f2f4fbe8",
             "crc32": "E5B3DB71",
@@ -18042,8 +18042,8 @@
         },
         {
           "path": "gen6_oras/postgame-untested/q6/hack-scripts/StarSapphire/000400000011C500/a/0/1/3.bps",
-          "sha256": "93af07fe36570675f34d23c781603ec3b3013a596bb5c9cd92ec107b739bbbcc",
-          "size": 22987,
+          "sha256": "0986cf5a73e790a899197b5e2e222f0f342285de3fe9a23d31ed2779b9e9c1cf",
+          "size": 22054,
           "result": {
             "sha1": "a55930f91087e9198b63606904fdf2e58552365f",
             "crc32": "BFA954E5",
@@ -18230,8 +18230,8 @@
         },
         {
           "path": "gen6_oras/postgame-untested/hack-scripts/RisingRuby/000400000011C400/a/0/1/3.bps",
-          "sha256": "1f4f3997086ea4df03b63f016534aeea98e33bd4187f05e84d7d527912518929",
-          "size": 25920,
+          "sha256": "41e8e5b6bbea4fb058f68f24a740b8e1ed43f22189c3326b751afe28b60f9c1d",
+          "size": 25978,
           "result": {
             "sha1": "764083b43b95b26b40644e3e5244ab43a00d9ae1",
             "crc32": "CAF02619",
@@ -18251,8 +18251,8 @@
         },
         {
           "path": "gen6_oras/postgame-untested/q6/hack-scripts/RisingRuby/000400000011C400/a/0/1/3.bps",
-          "sha256": "b8685709b4d1fabd0391761c405507a6995046c8e81c39365371f2b8979cfce6",
-          "size": 22986,
+          "sha256": "2a02bf21f9007c97b9deced2d038d9da62ae3205497598485cb6123a569d21f9",
+          "size": 22304,
           "result": {
             "sha1": "f6a914887f8438850765e0f26fb1ca52de224613",
             "crc32": "E603C060",
@@ -18439,8 +18439,8 @@
         },
         {
           "path": "gen6_oras/postgame-untested/hack-scripts/SinkingSapphire/000400000011C500/a/0/1/3.bps",
-          "sha256": "1f4f3997086ea4df03b63f016534aeea98e33bd4187f05e84d7d527912518929",
-          "size": 25920,
+          "sha256": "41e8e5b6bbea4fb058f68f24a740b8e1ed43f22189c3326b751afe28b60f9c1d",
+          "size": 25978,
           "result": {
             "sha1": "764083b43b95b26b40644e3e5244ab43a00d9ae1",
             "crc32": "CAF02619",
@@ -18460,8 +18460,8 @@
         },
         {
           "path": "gen6_oras/postgame-untested/q6/hack-scripts/SinkingSapphire/000400000011C500/a/0/1/3.bps",
-          "sha256": "b8685709b4d1fabd0391761c405507a6995046c8e81c39365371f2b8979cfce6",
-          "size": 22986,
+          "sha256": "2a02bf21f9007c97b9deced2d038d9da62ae3205497598485cb6123a569d21f9",
+          "size": 22304,
           "result": {
             "sha1": "f6a914887f8438850765e0f26fb1ca52de224613",
             "crc32": "E603C060",
@@ -18597,8 +18597,8 @@
       "files": [
         {
           "path": "gen1_rb/postgame-untested/caps/c1/bps/Red_UnNerf_Level255.bps",
-          "sha256": "34f157c0d4f21d689181e6f96947240c824a5c30d38cb72a2cc655b714e2d0e4",
-          "size": 14700,
+          "sha256": "1bbc78848f7b8b0849b0eb7856413d26f585df37a06c780515a89026c25c1015",
+          "size": 8518,
           "result": {
             "sha1": "1e859f331a1a16d7e0d449d503d4b6f8616df66e",
             "crc32": "8722250D",
@@ -18613,16 +18613,16 @@
           "exclusive_group": "Pokemon Red level 255: one file, not a stack"
         },
         {
-          "path": "gen1_rb/postgame-untested/caps/c1/Red_UnNerf_Level255.ips",
-          "sha256": "d85afc80673f69c104bab5e398bdfe0bac85603b74dc8004bb5ee9c2e6474804",
-          "size": 16474,
+          "path": "gen1_rb/postgame-untested/caps/c1/Red_UnNerf_Level255.bps",
+          "sha256": "7d0d0c3a37cd7e8d4e03f0513863282c6d16fffb3658204d5d8a5ab7d63c73eb",
+          "size": 8614,
           "result": {
             "sha1": "1e859f331a1a16d7e0d449d503d4b6f8616df66e",
             "crc32": "8722250D",
             "size": 1048576
           },
           "target": "rom",
-          "format": "ips",
+          "format": "bps",
           "feature": "all",
           "length_preserving": true,
           "description": "Un-Nerf build 16 (post-game, every starter and both fossils) with levels to 255",
@@ -18652,8 +18652,8 @@
       "files": [
         {
           "path": "gen1_rb/postgame-untested/caps/c1/bps/Blue_UnNerf_Level255.bps",
-          "sha256": "ade6359e337a98b43c6e915113a5c1bd458191be31c6a76cddc1c5bd5dd20215",
-          "size": 14698,
+          "sha256": "83fc957d9e7d2d3dd78344f6cc71e6c48fec45a932c143fa79e3ead2d1bb9c08",
+          "size": 8516,
           "result": {
             "sha1": "84ea83f6e33af010c538bfb0c71145bc9412e0a3",
             "crc32": "F7BA806B",
@@ -18668,16 +18668,16 @@
           "exclusive_group": "Pokemon Blue level 255: one file, not a stack"
         },
         {
-          "path": "gen1_rb/postgame-untested/caps/c1/Blue_UnNerf_Level255.ips",
-          "sha256": "820e8c27ca548d87847d82557e4dca5d22336f8df103ad0c483b2bb2bc605103",
-          "size": 16472,
+          "path": "gen1_rb/postgame-untested/caps/c1/Blue_UnNerf_Level255.bps",
+          "sha256": "5bf6e7723cce3e5013145c7c3117b9423e33e8173f1bcad853f17b9372488760",
+          "size": 8612,
           "result": {
             "sha1": "84ea83f6e33af010c538bfb0c71145bc9412e0a3",
             "crc32": "F7BA806B",
             "size": 1048576
           },
           "target": "rom",
-          "format": "ips",
+          "format": "bps",
           "feature": "all",
           "length_preserving": true,
           "description": "Un-Nerf build 16 (post-game, every starter and both fossils) with levels to 255",
@@ -18723,16 +18723,16 @@
           "exclusive_group": "Pokemon Yellow level 255: one file, not a stack"
         },
         {
-          "path": "gen1_yellow/postgame-untested/caps/c1/Yellow_UnNerf_Level255.ips",
-          "sha256": "dd355a6b81b9ed8e2b01cbb7c3bb937efc83aa537c4eea1749de711cf2726f07",
-          "size": 19347,
+          "path": "gen1_yellow/postgame-untested/caps/c1/Yellow_UnNerf_Level255.bps",
+          "sha256": "c70d40f3b78748a59f1543ef055f52fefca3dec72512c619023f082490b9b34e",
+          "size": 9253,
           "result": {
             "sha1": "8d7c2cfe44c508f4c3c4cff41f3fef4c60648cc3",
             "crc32": "83F97CA4",
             "size": 1048576
           },
           "target": "rom",
-          "format": "ips",
+          "format": "bps",
           "feature": "all",
           "length_preserving": true,
           "description": "Un-Nerf build 16 (post-game, every starter and both fossils) with levels to 255",
@@ -18938,8 +18938,8 @@
       "files": [
         {
           "path": "gen1_rgb_jp/postgame-untested/caps/c1/bps/Aka_English_from_translation_UnNerf_Level255.bps",
-          "sha256": "8b36a4f652b58169b1d99d4f9066e724f76ddb516733b3abdd62df3d0325edae",
-          "size": 14638,
+          "sha256": "039e3b8a873396890fa5e03311a30c83c12309bb0af73629aeef07e727772c6c",
+          "size": 8359,
           "result": {
             "sha1": "db46591f623667c358f5cb295c43510e4b889815",
             "crc32": "16455D50",
@@ -18992,8 +18992,8 @@
       "files": [
         {
           "path": "gen1_rgb_jp/postgame-untested/caps/c1/bps/Midori_English_from_translation_UnNerf_Level255.bps",
-          "sha256": "8cdb4290da54aac0abaa29ce120fb0b0e72f44e2541290bec2284721a1bd5bfb",
-          "size": 14638,
+          "sha256": "7d7fbf976b7d99264cb091579b5b9cc570a875bb275122434022857d72b475de",
+          "size": 8359,
           "result": {
             "sha1": "469086be87e65465b7f5842f710ac46392556feb",
             "crc32": "2FD6C483",
@@ -19046,8 +19046,8 @@
       "files": [
         {
           "path": "gen1_rgb_jp/postgame-untested/caps/c1/bps/Ao_English_from_translation_UnNerf_Level255.bps",
-          "sha256": "bc44b223b320f273c6fead6807ede953cd70f6b0e78fb65e634e90212ae39b45",
-          "size": 14641,
+          "sha256": "4ccd23487020159785476a800a4ee8600c3a297588d9b2080d972a4b26c8161d",
+          "size": 8362,
           "result": {
             "sha1": "95c72732dd7b2a612ad1aa01925fa2c70be40b7b",
             "crc32": "3BE729BA",
@@ -19680,8 +19680,8 @@
       "files": [
         {
           "path": "gen3_frlg/postgame-untested/caps/c1/bps/FireRed_UnNerf_AllChoices_Caps.bps",
-          "sha256": "4555144a43ed69e924ef47b58d165cf0866f3efd4f8ee79d0f8030dbc0990c47",
-          "size": 7292,
+          "sha256": "9c134d8b3efa26e997ef7ec77d7580b2b6018a892d2ec9c0781529552c2983be",
+          "size": 4886,
           "result": {
             "sha1": "d5c209961dea4d6d48f38e8936c5dc881db62b15",
             "crc32": "B4C8A65E",
@@ -19696,16 +19696,16 @@
           "exclusive_group": "FireRed level 255 and EV total: one file, not a stack"
         },
         {
-          "path": "gen3_frlg/postgame-untested/caps/c1/FireRed_UnNerf_AllChoices_Caps.ips",
-          "sha256": "50d801a68ecf104a99fae8cd55e70f593da7099d93d39fee9d49ce8aedc37ea5",
-          "size": 7552,
+          "path": "gen3_frlg/postgame-untested/caps/c1/FireRed_UnNerf_AllChoices_Caps.bps",
+          "sha256": "9c134d8b3efa26e997ef7ec77d7580b2b6018a892d2ec9c0781529552c2983be",
+          "size": 4886,
           "result": {
             "sha1": "d5c209961dea4d6d48f38e8936c5dc881db62b15",
             "crc32": "B4C8A65E",
             "size": 16777216
           },
           "target": "rom",
-          "format": "ips",
+          "format": "bps",
           "feature": "all",
           "length_preserving": true,
           "description": "FireRed Un-Nerf with every choice (the newest main build, without the post-game) and level 255 and the lifted EV total (both blocks)",
@@ -19714,8 +19714,8 @@
         },
         {
           "path": "gen3_frlg/postgame-untested/caps/c1/bps/FireRed_UnNerf_AllChoices_Level255.bps",
-          "sha256": "6e1d35151346932e6a632300425c5b6faa6b04525b2a0a9bcbe05a33dedbf95a",
-          "size": 7252,
+          "sha256": "49e85687d82d7673255ea257eba42320920feabde1d8741a05c9043ab96e4a80",
+          "size": 4830,
           "result": {
             "sha1": "40232135980af4966d9ea3b4f03b82e3914d3eea",
             "crc32": "7619A303",
@@ -19730,16 +19730,16 @@
           "exclusive_group": "FireRed level 255 and EV total: one file, not a stack"
         },
         {
-          "path": "gen3_frlg/postgame-untested/caps/c1/FireRed_UnNerf_AllChoices_Level255.ips",
-          "sha256": "3e04dbcb6b83bdf5173001d29a8bbc9996476c76f50af0c8b12c9b3bfc344a7a",
-          "size": 7481,
+          "path": "gen3_frlg/postgame-untested/caps/c1/FireRed_UnNerf_AllChoices_Level255.bps",
+          "sha256": "49e85687d82d7673255ea257eba42320920feabde1d8741a05c9043ab96e4a80",
+          "size": 4830,
           "result": {
             "sha1": "40232135980af4966d9ea3b4f03b82e3914d3eea",
             "crc32": "7619A303",
             "size": 16777216
           },
           "target": "rom",
-          "format": "ips",
+          "format": "bps",
           "feature": "caps-level255",
           "length_preserving": true,
           "description": "FireRed Un-Nerf with every choice (the newest main build, without the post-game) and level 255 only (the LEVEL255 block)",
@@ -19802,16 +19802,16 @@
       },
       "files": [
         {
-          "path": "gen3_frlg/postgame-untested/caps/c1/FireRed_Caps_over_UnNerf_AllChoices.ips",
-          "sha256": "db37823f20eb90d5a3cf07f873818e3f6ad7f9eefeb3484e18c5245a2eba4dcb",
-          "size": 6724,
+          "path": "gen3_frlg/postgame-untested/caps/c1/FireRed_Caps_over_UnNerf_AllChoices.bps",
+          "sha256": "85bb15098042851892681b1b548ec2c64736006d97130847ea2d52d731564c92",
+          "size": 4142,
           "result": {
             "sha1": "d5c209961dea4d6d48f38e8936c5dc881db62b15",
             "crc32": "B4C8A65E",
             "size": 16777216
           },
           "target": "rom",
-          "format": "ips",
+          "format": "bps",
           "feature": "all",
           "length_preserving": true,
           "description": "Level 255 and the lifted EV total (both blocks), on top of a FireRed already patched with the Un-Nerf and its choices",
@@ -19819,16 +19819,16 @@
           "exclusive_group": "FireRed level 255 and EV total over the choices: one file"
         },
         {
-          "path": "gen3_frlg/postgame-untested/caps/c1/FireRed_Level255_over_UnNerf_AllChoices.ips",
-          "sha256": "c85b2c7a1d44393b683165033b0dc7832542219a954e17d4c3f78929af11cca4",
-          "size": 6653,
+          "path": "gen3_frlg/postgame-untested/caps/c1/FireRed_Level255_over_UnNerf_AllChoices.bps",
+          "sha256": "9c37ae495b9cbd38fb9f5746a1665944c6c6afdc579f4fea23eef04e660bc716",
+          "size": 4086,
           "result": {
             "sha1": "40232135980af4966d9ea3b4f03b82e3914d3eea",
             "crc32": "7619A303",
             "size": 16777216
           },
           "target": "rom",
-          "format": "ips",
+          "format": "bps",
           "feature": "caps-level255",
           "length_preserving": true,
           "description": "Level 255 only (the LEVEL255 block), on top of a FireRed already patched with the Un-Nerf and its choices",
@@ -19872,8 +19872,8 @@
       "files": [
         {
           "path": "gen3_frlg/postgame-untested/caps/c1/bps/LeafGreen_UnNerf_AllChoices_Caps.bps",
-          "sha256": "7d9d6a7cabe80efa4654929bbd6af4e7d3a74e3ed22f9c67271a67004e4626be",
-          "size": 7292,
+          "sha256": "c8aeac2c4159f322d401d9eafe501925561859c96620fedd2cc77684c70a0c4c",
+          "size": 4884,
           "result": {
             "sha1": "b91c69475c4c9e82d8984df1feda2ef71c8b6d16",
             "crc32": "090F7525",
@@ -19888,16 +19888,16 @@
           "exclusive_group": "LeafGreen level 255 and EV total: one file, not a stack"
         },
         {
-          "path": "gen3_frlg/postgame-untested/caps/c1/LeafGreen_UnNerf_AllChoices_Caps.ips",
-          "sha256": "2ea536042b2ec1f854d92a473d2cd9615dc4177720088aed785415136085c5c2",
-          "size": 7552,
+          "path": "gen3_frlg/postgame-untested/caps/c1/LeafGreen_UnNerf_AllChoices_Caps.bps",
+          "sha256": "c8aeac2c4159f322d401d9eafe501925561859c96620fedd2cc77684c70a0c4c",
+          "size": 4884,
           "result": {
             "sha1": "b91c69475c4c9e82d8984df1feda2ef71c8b6d16",
             "crc32": "090F7525",
             "size": 16777216
           },
           "target": "rom",
-          "format": "ips",
+          "format": "bps",
           "feature": "all",
           "length_preserving": true,
           "description": "LeafGreen Un-Nerf with every choice (the newest main build, without the post-game) and level 255 and the lifted EV total (both blocks)",
@@ -19906,8 +19906,8 @@
         },
         {
           "path": "gen3_frlg/postgame-untested/caps/c1/bps/LeafGreen_UnNerf_AllChoices_Level255.bps",
-          "sha256": "efc28002aa4387a5cb597692441be3aea932a75db6473bd97e338337ca0c09ea",
-          "size": 7252,
+          "sha256": "df7139c4b4fc6f788442bd1787beaa69699650d86be92baee9f934d2605d6d05",
+          "size": 4828,
           "result": {
             "sha1": "cad88d6f248a89ac8118af883980d0151db77509",
             "crc32": "CBDE7078",
@@ -19922,16 +19922,16 @@
           "exclusive_group": "LeafGreen level 255 and EV total: one file, not a stack"
         },
         {
-          "path": "gen3_frlg/postgame-untested/caps/c1/LeafGreen_UnNerf_AllChoices_Level255.ips",
-          "sha256": "52b1cb3606157a5d512e7ed92110dfce0bf0b18405140377eb6ffc3e915ff6f0",
-          "size": 7481,
+          "path": "gen3_frlg/postgame-untested/caps/c1/LeafGreen_UnNerf_AllChoices_Level255.bps",
+          "sha256": "df7139c4b4fc6f788442bd1787beaa69699650d86be92baee9f934d2605d6d05",
+          "size": 4828,
           "result": {
             "sha1": "cad88d6f248a89ac8118af883980d0151db77509",
             "crc32": "CBDE7078",
             "size": 16777216
           },
           "target": "rom",
-          "format": "ips",
+          "format": "bps",
           "feature": "caps-level255",
           "length_preserving": true,
           "description": "LeafGreen Un-Nerf with every choice (the newest main build, without the post-game) and level 255 only (the LEVEL255 block)",
@@ -19994,16 +19994,16 @@
       },
       "files": [
         {
-          "path": "gen3_frlg/postgame-untested/caps/c1/LeafGreen_Caps_over_UnNerf_AllChoices.ips",
-          "sha256": "575d9154c46b34eddea678f1f08666233b3ef118d0b2802c1e6476fcaafd7710",
-          "size": 6724,
+          "path": "gen3_frlg/postgame-untested/caps/c1/LeafGreen_Caps_over_UnNerf_AllChoices.bps",
+          "sha256": "a11c4b7ffbc7031cded242eb7632f8898b762610cc2088e6c5b2282e3d8a235d",
+          "size": 4141,
           "result": {
             "sha1": "b91c69475c4c9e82d8984df1feda2ef71c8b6d16",
             "crc32": "090F7525",
             "size": 16777216
           },
           "target": "rom",
-          "format": "ips",
+          "format": "bps",
           "feature": "all",
           "length_preserving": true,
           "description": "Level 255 and the lifted EV total (both blocks), on top of a LeafGreen already patched with the Un-Nerf and its choices",
@@ -20011,16 +20011,16 @@
           "exclusive_group": "LeafGreen level 255 and EV total over the choices: one file"
         },
         {
-          "path": "gen3_frlg/postgame-untested/caps/c1/LeafGreen_Level255_over_UnNerf_AllChoices.ips",
-          "sha256": "19cdbd612bbbb78bc95e7d67b25dc0cb520b4990693514d2f9590a09726605af",
-          "size": 6653,
+          "path": "gen3_frlg/postgame-untested/caps/c1/LeafGreen_Level255_over_UnNerf_AllChoices.bps",
+          "sha256": "fbc9e05dd97f9693f80daae37ea8f0237d988fcbf6bb9a6faa6d6a8ec098936c",
+          "size": 4085,
           "result": {
             "sha1": "cad88d6f248a89ac8118af883980d0151db77509",
             "crc32": "CBDE7078",
             "size": 16777216
           },
           "target": "rom",
-          "format": "ips",
+          "format": "bps",
           "feature": "caps-level255",
           "length_preserving": true,
           "description": "Level 255 only (the LEVEL255 block), on top of a LeafGreen already patched with the Un-Nerf and its choices",
@@ -20063,16 +20063,16 @@
       },
       "files": [
         {
-          "path": "gen3_rs/postgame-untested/caps/c1/Ruby_UnNerf_AllChoices_Caps.ips",
-          "sha256": "c7a55a7130918b247729bcaa18f07cf209827ef7664ace718a89efa5c274e05b",
-          "size": 7804,
+          "path": "gen3_rs/postgame-untested/caps/c1/Ruby_UnNerf_AllChoices_Caps.bps",
+          "sha256": "2e9dd6def4275ff106116c41037f209d14c1f2ad241ac0bb3c0b7798686680c5",
+          "size": 5222,
           "result": {
             "sha1": "a8e6922306d5606af5ef009898d9ae3546a30379",
             "crc32": "11955AA9",
             "size": 16777216
           },
           "target": "rom",
-          "format": "ips",
+          "format": "bps",
           "feature": "all",
           "length_preserving": true,
           "description": "Ruby Un-Nerf with every choice (the newest main build, without the post-game) and level 255 and the lifted EV total (both blocks)",
@@ -20080,16 +20080,16 @@
           "exclusive_group": "Ruby level 255 and EV total: one file, not a stack"
         },
         {
-          "path": "gen3_rs/postgame-untested/caps/c1/Ruby_UnNerf_AllChoices_Level255.ips",
-          "sha256": "b56a190e3d0052765b44ea1a2bafda0569d40de91a5f5f0529971a1cc70f6329",
-          "size": 7747,
+          "path": "gen3_rs/postgame-untested/caps/c1/Ruby_UnNerf_AllChoices_Level255.bps",
+          "sha256": "a28a9d947d5e675fed30499898374e78e80d565ce84c45319f6efe43c7598d3a",
+          "size": 5175,
           "result": {
             "sha1": "0f1f42c0871e7878f0f81c7b5056f3f07717f052",
             "crc32": "613CD9DA",
             "size": 16777216
           },
           "target": "rom",
-          "format": "ips",
+          "format": "bps",
           "feature": "caps-level255",
           "length_preserving": true,
           "description": "Ruby Un-Nerf with every choice (the newest main build, without the post-game) and level 255 only (the LEVEL255 block)",
@@ -20115,8 +20115,8 @@
         },
         {
           "path": "gen3_rs/postgame-untested/caps/c1/bps/Ruby_UnNerf_AllChoices_Caps_pipeline.bps",
-          "sha256": "3c5b3eb2a87a99a386c899684e3181311a50f79b99814273f9871b12109971d2",
-          "size": 7511,
+          "sha256": "1f4ffb098b5924213446ff3d70719adc815360ea159cd85c385e2c980675a585",
+          "size": 5208,
           "result": {
             "sha1": "e80dabe058e7d365533604ad8fdf9e3e27e4d2d1",
             "crc32": "CEEB9DA2",
@@ -20131,16 +20131,16 @@
           "exclusive_group": "Ruby level 255 and EV total: one file, not a stack"
         },
         {
-          "path": "gen3_rs/postgame-untested/caps/c1/Ruby_UnNerf_AllChoices_Caps_pipeline.ips",
-          "sha256": "cba662d245f96e5b10af15f3e7840a60d190d6cd8c06edf26b2f58749e45d455",
-          "size": 7757,
+          "path": "gen3_rs/postgame-untested/caps/c1/Ruby_UnNerf_AllChoices_Caps_pipeline.bps",
+          "sha256": "1f4ffb098b5924213446ff3d70719adc815360ea159cd85c385e2c980675a585",
+          "size": 5208,
           "result": {
             "sha1": "e80dabe058e7d365533604ad8fdf9e3e27e4d2d1",
             "crc32": "CEEB9DA2",
             "size": 16777216
           },
           "target": "rom",
-          "format": "ips",
+          "format": "bps",
           "feature": "caps-pipeline",
           "length_preserving": true,
           "description": "Ruby Un-Nerf with every choice (the newest main build, without the post-game) and level 255 and the lifted EV total (both blocks)",
@@ -20149,8 +20149,8 @@
         },
         {
           "path": "gen3_rs/postgame-untested/caps/c1/bps/Ruby_UnNerf_AllChoices_Level255_pipeline.bps",
-          "sha256": "4dfa5c92f24fbc36c0645bcc17b1ec3a6d02aa791d3c4021da698e4ead66a7b8",
-          "size": 7480,
+          "sha256": "2c999caf8a1119e20e1bba5078c5f1df22d4a2821b5c29d417ea1dce90a4e93a",
+          "size": 5161,
           "result": {
             "sha1": "fa483c6eccb9a55922d820e3afc4965387473e7e",
             "crc32": "BE421ED1",
@@ -20165,16 +20165,16 @@
           "exclusive_group": "Ruby level 255 and EV total: one file, not a stack"
         },
         {
-          "path": "gen3_rs/postgame-untested/caps/c1/Ruby_UnNerf_AllChoices_Level255_pipeline.ips",
-          "sha256": "64fa9fe719edfabf79d1f7d4a02d1538e8613094156cf7b3d8ba534977949bf3",
-          "size": 7700,
+          "path": "gen3_rs/postgame-untested/caps/c1/Ruby_UnNerf_AllChoices_Level255_pipeline.bps",
+          "sha256": "2c999caf8a1119e20e1bba5078c5f1df22d4a2821b5c29d417ea1dce90a4e93a",
+          "size": 5161,
           "result": {
             "sha1": "fa483c6eccb9a55922d820e3afc4965387473e7e",
             "crc32": "BE421ED1",
             "size": 16777216
           },
           "target": "rom",
-          "format": "ips",
+          "format": "bps",
           "feature": "caps-level255-pipeline",
           "length_preserving": true,
           "description": "Ruby Un-Nerf with every choice (the newest main build, without the post-game) and level 255 only (the LEVEL255 block)",
@@ -20237,16 +20237,16 @@
       },
       "files": [
         {
-          "path": "gen3_rs/postgame-untested/caps/c1/Ruby_Caps_over_UnNerf_AllChoices.ips",
-          "sha256": "ae25401c4de9c19ea96d4da6c9395b0075cf8183dee7016353ef120634b87245",
-          "size": 6524,
+          "path": "gen3_rs/postgame-untested/caps/c1/Ruby_Caps_over_UnNerf_AllChoices.bps",
+          "sha256": "c2ca1eac0730e0b4735791c4bd7094291fe2dd5aeadcb0b320652f180a0009d1",
+          "size": 4035,
           "result": {
             "sha1": "a8e6922306d5606af5ef009898d9ae3546a30379",
             "crc32": "11955AA9",
             "size": 16777216
           },
           "target": "rom",
-          "format": "ips",
+          "format": "bps",
           "feature": "all",
           "length_preserving": true,
           "description": "Level 255 and the lifted EV total (both blocks), on top of a Ruby already patched with the Un-Nerf and its choices",
@@ -20254,16 +20254,16 @@
           "exclusive_group": "Ruby level 255 and EV total over the choices: one file"
         },
         {
-          "path": "gen3_rs/postgame-untested/caps/c1/Ruby_Level255_over_UnNerf_AllChoices.ips",
-          "sha256": "72d6013e44ddbec496f6749dc5b26546d2d049d27c48834a5c27e84d2b34904e",
-          "size": 6467,
+          "path": "gen3_rs/postgame-untested/caps/c1/Ruby_Level255_over_UnNerf_AllChoices.bps",
+          "sha256": "56e722dc976b8e6085312478bf4b1394a14b810fc0fb16ecfcb38e33dab67a6b",
+          "size": 3988,
           "result": {
             "sha1": "0f1f42c0871e7878f0f81c7b5056f3f07717f052",
             "crc32": "613CD9DA",
             "size": 16777216
           },
           "target": "rom",
-          "format": "ips",
+          "format": "bps",
           "feature": "caps-level255",
           "length_preserving": true,
           "description": "Level 255 only (the LEVEL255 block), on top of a Ruby already patched with the Un-Nerf and its choices",
@@ -20306,16 +20306,16 @@
       },
       "files": [
         {
-          "path": "gen3_rs/postgame-untested/caps/c1/Ruby_Caps_pipeline_over_UnNerf_AllChoices.ips",
-          "sha256": "ae25401c4de9c19ea96d4da6c9395b0075cf8183dee7016353ef120634b87245",
-          "size": 6524,
+          "path": "gen3_rs/postgame-untested/caps/c1/Ruby_Caps_pipeline_over_UnNerf_AllChoices.bps",
+          "sha256": "05919ea0ffaf64a954fd3547f1c7c311e62df37225e6d868385a77b221ff5ef4",
+          "size": 4035,
           "result": {
             "sha1": "e80dabe058e7d365533604ad8fdf9e3e27e4d2d1",
             "crc32": "CEEB9DA2",
             "size": 16777216
           },
           "target": "rom",
-          "format": "ips",
+          "format": "bps",
           "feature": "all",
           "length_preserving": true,
           "description": "Level 255 and the lifted EV total (both blocks), on top of a Ruby already patched with the Un-Nerf and its choices",
@@ -20323,16 +20323,16 @@
           "exclusive_group": "Ruby level 255 and EV total over the choices: one file"
         },
         {
-          "path": "gen3_rs/postgame-untested/caps/c1/Ruby_Level255_pipeline_over_UnNerf_AllChoices.ips",
-          "sha256": "72d6013e44ddbec496f6749dc5b26546d2d049d27c48834a5c27e84d2b34904e",
-          "size": 6467,
+          "path": "gen3_rs/postgame-untested/caps/c1/Ruby_Level255_pipeline_over_UnNerf_AllChoices.bps",
+          "sha256": "281ce2520728b2e249119b1cbcd5444bb2f6ccda80e200a261dd36c2fc622ff7",
+          "size": 3988,
           "result": {
             "sha1": "fa483c6eccb9a55922d820e3afc4965387473e7e",
             "crc32": "BE421ED1",
             "size": 16777216
           },
           "target": "rom",
-          "format": "ips",
+          "format": "bps",
           "feature": "caps-level255",
           "length_preserving": true,
           "description": "Level 255 only (the LEVEL255 block), on top of a Ruby already patched with the Un-Nerf and its choices",
@@ -20375,16 +20375,16 @@
       },
       "files": [
         {
-          "path": "gen3_rs/postgame-untested/caps/c1/Sapphire_UnNerf_AllChoices_Caps.ips",
-          "sha256": "d5299678d71f3c75a385dfc95a2c477d3f06c5dd22129f8f4bfaa6819bf3331b",
-          "size": 7808,
+          "path": "gen3_rs/postgame-untested/caps/c1/Sapphire_UnNerf_AllChoices_Caps.bps",
+          "sha256": "b06c764f03290472592e7fc88ebf3e7fb430f0445d83bcffeff21b71670bce3c",
+          "size": 5222,
           "result": {
             "sha1": "776b869f0e1f0b934712434fa3f1fb9ca149efa4",
             "crc32": "1C87170B",
             "size": 16777216
           },
           "target": "rom",
-          "format": "ips",
+          "format": "bps",
           "feature": "all",
           "length_preserving": true,
           "description": "Sapphire Un-Nerf with every choice (the newest main build, without the post-game) and level 255 and the lifted EV total (both blocks)",
@@ -20392,16 +20392,16 @@
           "exclusive_group": "Sapphire level 255 and EV total: one file, not a stack"
         },
         {
-          "path": "gen3_rs/postgame-untested/caps/c1/Sapphire_UnNerf_AllChoices_Level255.ips",
-          "sha256": "c64fd8861de733d968f6c29fc39b71324dc4aa9082e4d68eb9bfa05a1c8ae17d",
-          "size": 7751,
+          "path": "gen3_rs/postgame-untested/caps/c1/Sapphire_UnNerf_AllChoices_Level255.bps",
+          "sha256": "6b74b37ffc6cf1615fac9dd29b9c552dc46255a10fb5fbc5bee35d4821050c6b",
+          "size": 5175,
           "result": {
             "sha1": "29a93e2578ae9246731cfbf385654ff8fe48c0d9",
             "crc32": "6C2E9478",
             "size": 16777216
           },
           "target": "rom",
-          "format": "ips",
+          "format": "bps",
           "feature": "caps-level255",
           "length_preserving": true,
           "description": "Sapphire Un-Nerf with every choice (the newest main build, without the post-game) and level 255 only (the LEVEL255 block)",
@@ -20427,8 +20427,8 @@
         },
         {
           "path": "gen3_rs/postgame-untested/caps/c1/bps/Sapphire_UnNerf_AllChoices_Caps_pipeline.bps",
-          "sha256": "8627eebd9e87db3768d48d9c6cbc0e31e2c55674a23e6c0623acb541db955ea8",
-          "size": 7511,
+          "sha256": "9a80d4fa27e8a35d3733d1ce40d4c88df5c62d00cb7640edbd97e39866e6acef",
+          "size": 5208,
           "result": {
             "sha1": "db67d1f9131b419188949c1eedbac7480059a99c",
             "crc32": "253A5C83",
@@ -20443,16 +20443,16 @@
           "exclusive_group": "Sapphire level 255 and EV total: one file, not a stack"
         },
         {
-          "path": "gen3_rs/postgame-untested/caps/c1/Sapphire_UnNerf_AllChoices_Caps_pipeline.ips",
-          "sha256": "07238f060f54ee540284a28e8f3e7c5016bc08e24709de4e97df13c78c946bc7",
-          "size": 7761,
+          "path": "gen3_rs/postgame-untested/caps/c1/Sapphire_UnNerf_AllChoices_Caps_pipeline.bps",
+          "sha256": "9a80d4fa27e8a35d3733d1ce40d4c88df5c62d00cb7640edbd97e39866e6acef",
+          "size": 5208,
           "result": {
             "sha1": "db67d1f9131b419188949c1eedbac7480059a99c",
             "crc32": "253A5C83",
             "size": 16777216
           },
           "target": "rom",
-          "format": "ips",
+          "format": "bps",
           "feature": "caps-pipeline",
           "length_preserving": true,
           "description": "Sapphire Un-Nerf with every choice (the newest main build, without the post-game) and level 255 and the lifted EV total (both blocks)",
@@ -20461,8 +20461,8 @@
         },
         {
           "path": "gen3_rs/postgame-untested/caps/c1/bps/Sapphire_UnNerf_AllChoices_Level255_pipeline.bps",
-          "sha256": "0066fb3c4db0c10bcf66615ebcd02b14cf5856069b567c4bce84d64ac0220967",
-          "size": 7480,
+          "sha256": "fef4dd4cbe57b3a9f8643d0927bebaa52f942b7716ba8b5b0dd02548ebf0c569",
+          "size": 5161,
           "result": {
             "sha1": "bc0de1b7e54b025461387d5c67e66f47cd196c19",
             "crc32": "5593DFF0",
@@ -20477,16 +20477,16 @@
           "exclusive_group": "Sapphire level 255 and EV total: one file, not a stack"
         },
         {
-          "path": "gen3_rs/postgame-untested/caps/c1/Sapphire_UnNerf_AllChoices_Level255_pipeline.ips",
-          "sha256": "a74b77ca610f61d99290a6472e1c54d121324b5a38a57da60a847756b371fa7e",
-          "size": 7704,
+          "path": "gen3_rs/postgame-untested/caps/c1/Sapphire_UnNerf_AllChoices_Level255_pipeline.bps",
+          "sha256": "fef4dd4cbe57b3a9f8643d0927bebaa52f942b7716ba8b5b0dd02548ebf0c569",
+          "size": 5161,
           "result": {
             "sha1": "bc0de1b7e54b025461387d5c67e66f47cd196c19",
             "crc32": "5593DFF0",
             "size": 16777216
           },
           "target": "rom",
-          "format": "ips",
+          "format": "bps",
           "feature": "caps-level255-pipeline",
           "length_preserving": true,
           "description": "Sapphire Un-Nerf with every choice (the newest main build, without the post-game) and level 255 only (the LEVEL255 block)",
@@ -20549,16 +20549,16 @@
       },
       "files": [
         {
-          "path": "gen3_rs/postgame-untested/caps/c1/Sapphire_Caps_over_UnNerf_AllChoices.ips",
-          "sha256": "d8d5b4ea6338b4adfe641ace02e754b989a5442ce247eb1a2315e1a70bbcb0c8",
-          "size": 6524,
+          "path": "gen3_rs/postgame-untested/caps/c1/Sapphire_Caps_over_UnNerf_AllChoices.bps",
+          "sha256": "ae10db083dc0fba1c88aa361601a34bafb3ebd5b4d53ddca36a389ead057aad9",
+          "size": 4035,
           "result": {
             "sha1": "776b869f0e1f0b934712434fa3f1fb9ca149efa4",
             "crc32": "1C87170B",
             "size": 16777216
           },
           "target": "rom",
-          "format": "ips",
+          "format": "bps",
           "feature": "all",
           "length_preserving": true,
           "description": "Level 255 and the lifted EV total (both blocks), on top of a Sapphire already patched with the Un-Nerf and its choices",
@@ -20566,16 +20566,16 @@
           "exclusive_group": "Sapphire level 255 and EV total over the choices: one file"
         },
         {
-          "path": "gen3_rs/postgame-untested/caps/c1/Sapphire_Level255_over_UnNerf_AllChoices.ips",
-          "sha256": "7aff0eb0fe5431bc6ed6e4da9a89e178419811f3b701b2103c2e5192d5d78702",
-          "size": 6467,
+          "path": "gen3_rs/postgame-untested/caps/c1/Sapphire_Level255_over_UnNerf_AllChoices.bps",
+          "sha256": "e22913ab90fda24957065bd02a3418059f3aaa19964e44e144a09690395db4d4",
+          "size": 3988,
           "result": {
             "sha1": "29a93e2578ae9246731cfbf385654ff8fe48c0d9",
             "crc32": "6C2E9478",
             "size": 16777216
           },
           "target": "rom",
-          "format": "ips",
+          "format": "bps",
           "feature": "caps-level255",
           "length_preserving": true,
           "description": "Level 255 only (the LEVEL255 block), on top of a Sapphire already patched with the Un-Nerf and its choices",
@@ -20618,16 +20618,16 @@
       },
       "files": [
         {
-          "path": "gen3_rs/postgame-untested/caps/c1/Sapphire_Caps_pipeline_over_UnNerf_AllChoices.ips",
-          "sha256": "d8d5b4ea6338b4adfe641ace02e754b989a5442ce247eb1a2315e1a70bbcb0c8",
-          "size": 6524,
+          "path": "gen3_rs/postgame-untested/caps/c1/Sapphire_Caps_pipeline_over_UnNerf_AllChoices.bps",
+          "sha256": "6e40013381dfe43f86af19f1ae5622467d11cbc1f7a93d39c8f43dd692f290ff",
+          "size": 4035,
           "result": {
             "sha1": "db67d1f9131b419188949c1eedbac7480059a99c",
             "crc32": "253A5C83",
             "size": 16777216
           },
           "target": "rom",
-          "format": "ips",
+          "format": "bps",
           "feature": "all",
           "length_preserving": true,
           "description": "Level 255 and the lifted EV total (both blocks), on top of a Sapphire already patched with the Un-Nerf and its choices",
@@ -20635,16 +20635,16 @@
           "exclusive_group": "Sapphire level 255 and EV total over the choices: one file"
         },
         {
-          "path": "gen3_rs/postgame-untested/caps/c1/Sapphire_Level255_pipeline_over_UnNerf_AllChoices.ips",
-          "sha256": "7aff0eb0fe5431bc6ed6e4da9a89e178419811f3b701b2103c2e5192d5d78702",
-          "size": 6467,
+          "path": "gen3_rs/postgame-untested/caps/c1/Sapphire_Level255_pipeline_over_UnNerf_AllChoices.bps",
+          "sha256": "a1328c5058e7d27b79df92d44cdebb054cdd4429ed7ce20934b51b9ad13ee9ad",
+          "size": 3988,
           "result": {
             "sha1": "bc0de1b7e54b025461387d5c67e66f47cd196c19",
             "crc32": "5593DFF0",
             "size": 16777216
           },
           "target": "rom",
-          "format": "ips",
+          "format": "bps",
           "feature": "caps-level255",
           "length_preserving": true,
           "description": "Level 255 only (the LEVEL255 block), on top of a Sapphire already patched with the Un-Nerf and its choices",
@@ -20687,16 +20687,16 @@
       },
       "files": [
         {
-          "path": "gen3_emerald/postgame-untested/caps/c1/Emerald_UnNerf_AllChoices_Caps.ips",
-          "sha256": "d5265b5b6a9519460de73cf26f241ba53ab610c3d8096fdfe50c9c26b061384e",
-          "size": 7977,
+          "path": "gen3_emerald/postgame-untested/caps/c1/Emerald_UnNerf_AllChoices_Caps.bps",
+          "sha256": "87575a7b2414702afc0e87f450dd5109270497bd24feb178c6cdbccaa6bec508",
+          "size": 5296,
           "result": {
             "sha1": "69fb1992d4956c084e64decc2db64dc0cde10407",
             "crc32": "92BC6040",
             "size": 16777216
           },
           "target": "rom",
-          "format": "ips",
+          "format": "bps",
           "feature": "all",
           "length_preserving": true,
           "description": "Emerald Un-Nerf with every choice (the newest main build, without the post-game) and level 255 and the lifted EV total (both blocks)",
@@ -20704,16 +20704,16 @@
           "exclusive_group": "Emerald level 255 and EV total: one file, not a stack"
         },
         {
-          "path": "gen3_emerald/postgame-untested/caps/c1/Emerald_UnNerf_AllChoices_Level255.ips",
-          "sha256": "f1011ff8395a593e5da5853c8fd894806dbb99eab6adc8d4709dce09526ea60f",
-          "size": 7920,
+          "path": "gen3_emerald/postgame-untested/caps/c1/Emerald_UnNerf_AllChoices_Level255.bps",
+          "sha256": "a8bf2acb36169b88387f7d713ccfa69619d81303f8597701b720ae7ddd5fc55b",
+          "size": 5257,
           "result": {
             "sha1": "74329fbb29c40ea8bcb875b3557467bf3dfbf491",
             "crc32": "4CE6F930",
             "size": 16777216
           },
           "target": "rom",
-          "format": "ips",
+          "format": "bps",
           "feature": "caps-level255",
           "length_preserving": true,
           "description": "Emerald Un-Nerf with every choice (the newest main build, without the post-game) and level 255 only (the LEVEL255 block)",
@@ -20759,16 +20759,16 @@
       },
       "files": [
         {
-          "path": "gen3_emerald/postgame-untested/caps/c1/Emerald_Caps_over_UnNerf_AllChoices.ips",
-          "sha256": "e472ef7061e588aecc6040db92316ba50aa23aa0fc33e5458fc0fcc7a8a85e51",
-          "size": 6704,
+          "path": "gen3_emerald/postgame-untested/caps/c1/Emerald_Caps_over_UnNerf_AllChoices.bps",
+          "sha256": "5d3e035a4c6f68d229aa0e21f4d1079c3ba35d6d05cb1471caaa17759995c5b8",
+          "size": 4121,
           "result": {
             "sha1": "69fb1992d4956c084e64decc2db64dc0cde10407",
             "crc32": "92BC6040",
             "size": 16777216
           },
           "target": "rom",
-          "format": "ips",
+          "format": "bps",
           "feature": "all",
           "length_preserving": true,
           "description": "Level 255 and the lifted EV total (both blocks), on top of a Emerald already patched with the Un-Nerf and its choices",
@@ -20776,16 +20776,16 @@
           "exclusive_group": "Emerald level 255 and EV total over the choices: one file"
         },
         {
-          "path": "gen3_emerald/postgame-untested/caps/c1/Emerald_Level255_over_UnNerf_AllChoices.ips",
-          "sha256": "796ebd21eadc390a8bf7473c22367956f9942e5414f1e651339ee3da48af5a97",
-          "size": 6647,
+          "path": "gen3_emerald/postgame-untested/caps/c1/Emerald_Level255_over_UnNerf_AllChoices.bps",
+          "sha256": "881c2c8c95079cfe78bb59f1277c7686ae0418615372a1f8156b42ff40d00ee2",
+          "size": 4082,
           "result": {
             "sha1": "74329fbb29c40ea8bcb875b3557467bf3dfbf491",
             "crc32": "4CE6F930",
             "size": 16777216
           },
           "target": "rom",
-          "format": "ips",
+          "format": "bps",
           "feature": "caps-level255",
           "length_preserving": true,
           "description": "Level 255 only (the LEVEL255 block), on top of a Emerald already patched with the Un-Nerf and its choices",
@@ -20900,8 +20900,8 @@
       "files": [
         {
           "path": "gen4_dp/postgame-untested/caps/c1/bps/Diamond_Caps_over_UnNerf_Postgame.bps",
-          "sha256": "e44787f433666cfe75853d5edb8ea91d9a285fadcb220fbc1252302cbdf4b603",
-          "size": 11940,
+          "sha256": "1d170cadbff7bbde0522b265db9fb9f84e2cecbb361f11ddedadc33495f19268",
+          "size": 5426,
           "result": {
             "sha1": "00d9f2b70e7aaa3f8311f3e0b4066cf8bdbbab0a",
             "crc32": "03384511",
@@ -20917,8 +20917,8 @@
         },
         {
           "path": "gen4_dp/postgame-untested/caps/c1/bps/Diamond_Level255_over_UnNerf_Postgame.bps",
-          "sha256": "141abd79dd8c993c00cd246454ab09a604b1be3f02902312afafc2a1a2f93ca3",
-          "size": 11925,
+          "sha256": "e2fa5d9c29fd0f6f6fc565aff42514e349b83184a98b5ab4dde9908bb9f83915",
+          "size": 5411,
           "result": {
             "sha1": "ada2ad995a6b480fbc1707d3eea8daa059fdae95",
             "crc32": "92222A92",
@@ -21040,8 +21040,8 @@
       "files": [
         {
           "path": "gen4_dp/postgame-untested/caps/c1/bps/Pearl_Caps_over_UnNerf_Postgame.bps",
-          "sha256": "c19b69631817fe20ab60b8dae115e7977f51dd360c27a165a2e6f2851fad483e",
-          "size": 11940,
+          "sha256": "8ee8480f5279fbbd3a270e12b9fae0d7c2c9865cfed58dce0e8ea6fcf499fc22",
+          "size": 5426,
           "result": {
             "sha1": "33cf86bcd914324a35e6db2be5e5e2ddbda7abab",
             "crc32": "57596892",
@@ -21057,8 +21057,8 @@
         },
         {
           "path": "gen4_dp/postgame-untested/caps/c1/bps/Pearl_Level255_over_UnNerf_Postgame.bps",
-          "sha256": "38ebdfb1796e75daadcfd71774b8333acf8cfe30f2774287c3dd76bb51ece4e5",
-          "size": 11925,
+          "sha256": "bf6823c748cbc62ce0ea7c6bbf85be49b1beda7d038e721eee8e802f7c3c8879",
+          "size": 5411,
           "result": {
             "sha1": "25330d5fbd34d72743ae025d8ed16b38290a475f",
             "crc32": "C6430711",
@@ -21180,8 +21180,8 @@
       "files": [
         {
           "path": "gen4_platinum/postgame-untested/caps/c1/bps/Platinum_Caps_over_UnNerf_Postgame.bps",
-          "sha256": "b5e4f89c2b5eee5299cdd1a44b1ae4a9dea4f3151e63ed039de70a8301572800",
-          "size": 11941,
+          "sha256": "a3260d786e8dfc40b897009f4eefb4f653cba8dafff6549ea778fb178b0814d5",
+          "size": 5414,
           "result": {
             "sha1": "33288dc8b12dbf1714b2225f7fa58906ea1317d8",
             "crc32": "DE78B297",
@@ -21197,8 +21197,8 @@
         },
         {
           "path": "gen4_platinum/postgame-untested/caps/c1/bps/Platinum_Level255_over_UnNerf_Postgame.bps",
-          "sha256": "b1185955e6bc6b7a0f98249196dc39aca241e61a243e5e7c8b1a99a6e4c4319a",
-          "size": 11926,
+          "sha256": "8d6fc4e6ab97396dbb08a968d3ea12423bb8d8083f79b83c0c844bafa351369a",
+          "size": 5399,
           "result": {
             "sha1": "1dfa25b39960978bce6c274f5dc4e8b0586a6650",
             "crc32": "44AAC540",
@@ -21843,8 +21843,8 @@
         },
         {
           "path": "gen5_bw2/postgame-untested/caps/c1/bps/Black2_UnNerf_Postgame_EvTotal.bps",
-          "sha256": "a41623a192ed44aedf79c343a7175f72c3dfbbcf8fd1d6ca4d88e1313d8b6773",
-          "size": 1577770,
+          "sha256": "90fe3fffe7a1253f29ed942d6953e24b9068ce031dbfba07c318da67ca9535f2",
+          "size": 2429332,
           "result": {
             "sha1": "a93130b96908ad0d4868b06ae9e06ba5c98ab2a2",
             "crc32": "9A83CE07",
@@ -21983,8 +21983,8 @@
         },
         {
           "path": "gen5_bw2/postgame-untested/caps/c1/bps/White2_UnNerf_Postgame_EvTotal.bps",
-          "sha256": "b05ac777d237db1faf4c5da92aac532bc338113a2fed7ae7951da3238b345848",
-          "size": 1577584,
+          "sha256": "0560cf179bc97ad27413eb34a111cfe4e1fdf79dd34e594ec45307695e492acf",
+          "size": 2414471,
           "result": {
             "sha1": "78e9fbf3c1f74430230f54fc60abe6d2140f5814",
             "crc32": "0835E3ED",
@@ -22080,5 +22080,5 @@
   ],
   "published_main": "00fffb470ee3",
   "rows_note": "2026-10-24 (S8-27-c): the FireRed and LeafGreen rev 0 rows (3 files each) added from the hack-unnerf patch files; they are not on compendium main, so published_in is null and the app lists them as waiting for GIGA (no switch) until the compendium is published and mark-published.py runs again.",
-  "draft_note": "2026-12-02 (v104 quant6 merge 6): 218 post-game and draft entries (868 files) from the unc-gbjp work folders, all published_in null; the newest build of each game comes first and every earlier build stays, so an image patched with it is still recognised; the level 255 and EV total builds (48 entries in folders named postgame-untested/caps, and 144 files with a caps feature inside the Gens 6-7 entries) come after every other draft and are never the recommended pick, so the pick for a clean game is unchanged; the Space World files live under gen2_spaceworld/postgame-untested. Left out: SupernovaSun q7 event scripts (azahar-mods/all/hack-SupernovaSun/00040000001B5000/romfs_ext-for-v1.0/a/0/9/2.bps): an alternate folder for a game with no update installed, not one the emulator loads as it is; PenumbraMoon q7 event scripts (azahar-mods/all/hack-PenumbraMoon/00040000001B5100/romfs_ext-for-v1.0/a/0/9/2.bps): an alternate folder for a game with no update installed, not one the emulator loads as it is; NovaSun q7 (azahar-mods/all/hack-NovaSun/0004000000164800): the hack ships the clean game's code (S v1.0), so it gets no entry of its own and the clean game's entries describe its files byte for byte: exefs/code.ips is a row of Pokemon Sun post-game v1.0 (untested); romfs_ext/a/0/9/2.bps is a row of Pokemon Sun post-game v1.0 (untested); UmbraMoon q7 (azahar-mods/all/hack-UmbraMoon/0004000000175E00): the hack ships the clean game's code (M v1.0), so it gets no entry of its own and the clean game's entries describe its files byte for byte: exefs/code.ips is a row of Pokemon Moon post-game v1.0 (untested); romfs_ext/a/0/9/2.bps is a row of Pokemon Moon post-game v1.0 (untested); SupernovaSun q7 (azahar-mods/all/hack-SupernovaSun/00040000001B5000): the hack ships the clean game's code (US v1.0), so it gets no entry of its own and the clean game's entries describe its files byte for byte: exefs/code.ips is a row of Pokemon Ultra Sun post-game v1.0 (untested); romfs_ext-for-v1.0/a/0/9/2.bps is a row of Pokemon Ultra Sun post-game v1.0 (untested); romfs_ext/a/0/9/2.bps is a row of Pokemon Ultra Sun post-game v1.2 (untested); PenumbraMoon q7 (azahar-mods/all/hack-PenumbraMoon/00040000001B5100): the hack ships the clean game's code (UM v1.0), so it gets no entry of its own and the clean game's entries describe its files byte for byte: exefs/code.ips is a row of Pokemon Ultra Moon post-game v1.0 (untested); romfs_ext-for-v1.0/a/0/9/2.bps is a row of Pokemon Ultra Moon post-game v1.0 (untested); romfs_ext/a/0/9/2.bps is a row of Pokemon Ultra Moon post-game v1.2 (untested)"
+  "draft_note": "2026-12-02 (v104 quant6 merge 6): 218 post-game and draft entries (868 files) from the unc-gbjp work folders, all published_in null; the newest build of each game comes first and every earlier build stays, so an image patched with it is still recognised; the level 255 and EV total builds (48 entries in folders named postgame-untested/caps, and 144 files with a caps feature inside the Gens 6-7 entries) come after every other draft and are never the recommended pick, so the pick for a clean game is unchanged; the Space World files live under gen2_spaceworld/postgame-untested. Left out: NovaSun q7 (azahar-mods/all/hack-NovaSun/0004000000164800): the hack ships the clean game's code (S v1.0), so it gets no entry of its own and the clean game's entries describe its files byte for byte: exefs/code.ips is a row of Pokemon Sun post-game v1.0 (untested); romfs_ext/a/0/9/2.bps is a row of Pokemon Sun post-game v1.0 (untested); UmbraMoon q7 (azahar-mods/all/hack-UmbraMoon/0004000000175E00): the hack ships the clean game's code (M v1.0), so it gets no entry of its own and the clean game's entries describe its files byte for byte: exefs/code.ips is a row of Pokemon Moon post-game v1.0 (untested); romfs_ext/a/0/9/2.bps is a row of Pokemon Moon post-game v1.0 (untested); SupernovaSun q7 (azahar-mods/all/hack-SupernovaSun/00040000001B5000): the hack ships the clean game's code (US v1.0), so it gets no entry of its own and the clean game's entries describe its files byte for byte: exefs/code.ips is a row of Pokemon Ultra Sun post-game v1.0 (untested); romfs_ext-for-v1.0/a/0/9/2.bps is a row of Pokemon Ultra Sun post-game v1.0 (untested); romfs_ext/a/0/9/2.bps is a row of Pokemon Ultra Sun post-game v1.2 (untested); PenumbraMoon q7 (azahar-mods/all/hack-PenumbraMoon/00040000001B5100): the hack ships the clean game's code (UM v1.0), so it gets no entry of its own and the clean game's entries describe its files byte for byte: exefs/code.ips is a row of Pokemon Ultra Moon post-game v1.0 (untested); romfs_ext-for-v1.0/a/0/9/2.bps is a row of Pokemon Ultra Moon post-game v1.0 (untested); romfs_ext/a/0/9/2.bps is a row of Pokemon Ultra Moon post-game v1.2 (untested)"
 }

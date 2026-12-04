@@ -1,0 +1,6 @@
+kind: git
+upstream: https://github.com/pret/pokegold.git
+commit: 2bbfba60051acfbed96d68fb5e40173a06df67d8
+same_as: ../gold-silver/pokegold
+counts: {'full': 21, 'patch': 0, 'deleted': 0, 'left': 3, 'same': 35}
+work_tree: /home/gyarados/AI/is2l-cloud/unc-gbjp/work/w1live-q15b/gsc/c7variants/elm_everstone/pokegold

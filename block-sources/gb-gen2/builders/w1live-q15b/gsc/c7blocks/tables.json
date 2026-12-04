@@ -1,0 +1,936 @@
+{
+ "crystal": [
+  8,
+  [
+   {
+    "key": "falkner",
+    "idx": 0,
+    "mode": 0,
+    "item": "TM_MUD_SLAP",
+    "cls": "FALKNER",
+    "tid": "FALKNER1",
+    "label": "VioletGymFalknerScript",
+    "event": "EVENT_BEAT_FALKNER",
+    "winloss": "FalknerWinLossText",
+    "map": "VioletGym.asm",
+    "gives": [
+     "TM_MUD_SLAP"
+    ]
+   },
+   {
+    "key": "bugsy",
+    "idx": 1,
+    "mode": 0,
+    "item": "TM_FURY_CUTTER",
+    "cls": "BUGSY",
+    "tid": "BUGSY1",
+    "label": "AzaleaGymBugsyScript",
+    "event": "EVENT_BEAT_BUGSY",
+    "winloss": "BugsyText_ResearchIncomplete",
+    "map": "AzaleaGym.asm",
+    "gives": [
+     "TM_FURY_CUTTER"
+    ]
+   },
+   {
+    "key": "whitney",
+    "idx": 2,
+    "mode": 0,
+    "item": "TM_ATTRACT",
+    "cls": "WHITNEY",
+    "tid": "WHITNEY1",
+    "label": "GoldenrodGymWhitneyScript",
+    "event": "EVENT_BEAT_WHITNEY",
+    "winloss": "WhitneyShouldntBeSoSeriousText",
+    "map": "GoldenrodGym.asm",
+    "gives": [
+     "TM_ATTRACT"
+    ]
+   },
+   {
+    "key": "morty",
+    "idx": 3,
+    "mode": 0,
+    "item": "TM_SHADOW_BALL",
+    "cls": "MORTY",
+    "tid": "MORTY1",
+    "label": "EcruteakGymMortyScript",
+    "event": "EVENT_BEAT_MORTY",
+    "winloss": "MortyWinLossText",
+    "map": "EcruteakGym.asm",
+    "gives": [
+     "TM_SHADOW_BALL"
+    ]
+   },
+   {
+    "key": "chuck",
+    "idx": 4,
+    "mode": 0,
+    "item": "TM_DYNAMICPUNCH",
+    "cls": "CHUCK",
+    "tid": "CHUCK1",
+    "label": "CianwoodGymChuckScript",
+    "event": "EVENT_BEAT_CHUCK",
+    "winloss": "ChuckLossText",
+    "map": "CianwoodGym.asm",
+    "gives": [
+     "TM_DYNAMICPUNCH"
+    ]
+   },
+   {
+    "key": "jasmine",
+    "idx": 5,
+    "mode": 0,
+    "item": "TM_IRON_TAIL",
+    "cls": "JASMINE",
+    "tid": "JASMINE1",
+    "label": "OlivineGymJasmineScript",
+    "event": "EVENT_BEAT_JASMINE",
+    "winloss": "Jasmine_BetterTrainer",
+    "map": "OlivineGym.asm",
+    "gives": [
+     "TM_IRON_TAIL"
+    ]
+   },
+   {
+    "key": "pryce",
+    "idx": 6,
+    "mode": 0,
+    "item": "TM_ICY_WIND",
+    "cls": "PRYCE",
+    "tid": "PRYCE1",
+    "label": "MahoganyGymPryceScript",
+    "event": "EVENT_BEAT_PRYCE",
+    "winloss": "PryceText_Impressed",
+    "map": "MahoganyGym.asm",
+    "gives": [
+     "TM_ICY_WIND"
+    ]
+   },
+   {
+    "key": "clair",
+    "idx": 7,
+    "mode": 0,
+    "item": "TM_DRAGONBREATH",
+    "cls": "CLAIR",
+    "tid": "CLAIR1",
+    "label": "BlackthornGymClairScript",
+    "event": "EVENT_BEAT_CLAIR",
+    "winloss": "ClairWinText",
+    "map": "BlackthornGym1F.asm",
+    "gives": [
+     "TM_DRAGONBREATH"
+    ]
+   },
+   {
+    "key": "will",
+    "idx": 8,
+    "mode": 1,
+    "item": "NO_ITEM",
+    "cls": "WILL",
+    "tid": "WILL1",
+    "label": "WillScript_Battle",
+    "event": "EVENT_BEAT_ELITE_4_WILL",
+    "winloss": "WillScript_WillBeatenText",
+    "map": "WillsRoom.asm",
+    "gives": []
+   },
+   {
+    "key": "koga",
+    "idx": 9,
+    "mode": 1,
+    "item": "NO_ITEM",
+    "cls": "KOGA",
+    "tid": "KOGA1",
+    "label": "KogaScript_Battle",
+    "event": "EVENT_BEAT_ELITE_4_KOGA",
+    "winloss": "KogaScript_KogaBeatenText",
+    "map": "KogasRoom.asm",
+    "gives": []
+   },
+   {
+    "key": "bruno",
+    "idx": 10,
+    "mode": 1,
+    "item": "NO_ITEM",
+    "cls": "BRUNO",
+    "tid": "BRUNO1",
+    "label": "BrunoScript_Battle",
+    "event": "EVENT_BEAT_ELITE_4_BRUNO",
+    "winloss": "BrunoScript_BrunoBeatenText",
+    "map": "BrunosRoom.asm",
+    "gives": []
+   },
+   {
+    "key": "karen",
+    "idx": 11,
+    "mode": 1,
+    "item": "NO_ITEM",
+    "cls": "KAREN",
+    "tid": "KAREN1",
+    "label": "KarenScript_Battle",
+    "event": "EVENT_BEAT_ELITE_4_KAREN",
+    "winloss": "KarenScript_KarenBeatenText",
+    "map": "KarensRoom.asm",
+    "gives": []
+   },
+   {
+    "key": "champion",
+    "idx": 12,
+    "mode": 1,
+    "item": "NO_ITEM",
+    "cls": "CHAMPION",
+    "tid": "LANCE",
+    "label": "LancesRoomLanceScript",
+    "event": "EVENT_BEAT_CHAMPION_LANCE",
+    "winloss": "LanceBattleWinText",
+    "map": "LancesRoom.asm",
+    "gives": []
+   },
+   {
+    "key": "lt_surge",
+    "idx": 13,
+    "mode": 0,
+    "item": "NO_ITEM",
+    "cls": "LT_SURGE",
+    "tid": "LT_SURGE1",
+    "label": "VermilionGymSurgeScript",
+    "event": "EVENT_BEAT_LTSURGE",
+    "winloss": "LtSurgeWinLossText",
+    "map": "VermilionGym.asm",
+    "gives": []
+   },
+   {
+    "key": "sabrina",
+    "idx": 14,
+    "mode": 0,
+    "item": "NO_ITEM",
+    "cls": "SABRINA",
+    "tid": "SABRINA1",
+    "label": "SaffronGymSabrinaScript",
+    "event": "EVENT_BEAT_SABRINA",
+    "winloss": "SabrinaWinLossText",
+    "map": "SaffronGym.asm",
+    "gives": []
+   },
+   {
+    "key": "erika",
+    "idx": 15,
+    "mode": 0,
+    "item": "NO_ITEM",
+    "cls": "ERIKA",
+    "tid": "ERIKA1",
+    "label": "CeladonGymErikaScript",
+    "event": "EVENT_BEAT_ERIKA",
+    "winloss": "ErikaBeatenText",
+    "map": "CeladonGym.asm",
+    "gives": [
+     "TM_GIGA_DRAIN"
+    ]
+   },
+   {
+    "key": "janine",
+    "idx": 16,
+    "mode": 0,
+    "item": "NO_ITEM",
+    "cls": "JANINE",
+    "tid": "JANINE1",
+    "label": "FuchsiaGymJanineScript",
+    "event": "EVENT_BEAT_JANINE",
+    "winloss": "JanineText_ToughOne",
+    "map": "FuchsiaGym.asm",
+    "gives": [
+     "TM_TOXIC"
+    ]
+   },
+   {
+    "key": "misty",
+    "idx": 17,
+    "mode": 0,
+    "item": "NO_ITEM",
+    "cls": "MISTY",
+    "tid": "MISTY1",
+    "label": "CeruleanGymMistyScript",
+    "event": "EVENT_BEAT_MISTY",
+    "winloss": "MistyWinLossText",
+    "map": "CeruleanGym.asm",
+    "gives": []
+   },
+   {
+    "key": "brock",
+    "idx": 18,
+    "mode": 0,
+    "item": "NO_ITEM",
+    "cls": "BROCK",
+    "tid": "BROCK1",
+    "label": "PewterGymBrockScript",
+    "event": "EVENT_BEAT_BROCK",
+    "winloss": "BrockWinLossText",
+    "map": "PewterGym.asm",
+    "gives": []
+   },
+   {
+    "key": "blaine",
+    "idx": 19,
+    "mode": 0,
+    "item": "NO_ITEM",
+    "cls": "BLAINE",
+    "tid": "BLAINE1",
+    "label": "SeafoamGymBlaineScript",
+    "event": "EVENT_BEAT_BLAINE",
+    "winloss": "BlaineWinLossText",
+    "map": "SeafoamGym.asm",
+    "gives": []
+   },
+   {
+    "key": "blue",
+    "idx": 20,
+    "mode": 0,
+    "item": "NO_ITEM",
+    "cls": "BLUE",
+    "tid": "BLUE1",
+    "label": "ViridianGymBlueScript",
+    "event": "EVENT_BEAT_BLUE",
+    "winloss": "LeaderBlueWinText",
+    "map": "ViridianGym.asm",
+    "gives": []
+   },
+   {
+    "key": "red",
+    "idx": 21,
+    "mode": 1,
+    "item": "NO_ITEM",
+    "cls": "RED",
+    "tid": "RED1",
+    "label": "Red",
+    "event": null,
+    "winloss": "RedWinLossText",
+    "map": "SilverCaveRoom3.asm",
+    "gives": []
+   }
+  ]
+ ],
+ "gold": [
+  8,
+  [
+   {
+    "key": "falkner",
+    "idx": 0,
+    "mode": 0,
+    "item": "TM_MUD_SLAP",
+    "cls": "FALKNER",
+    "tid": "FALKNER1",
+    "label": "VioletGymFalknerScript",
+    "event": "EVENT_BEAT_FALKNER",
+    "winloss": "FalknerWinLossText",
+    "map": "VioletGym.asm",
+    "gives": [
+     "TM_MUD_SLAP"
+    ]
+   },
+   {
+    "key": "bugsy",
+    "idx": 1,
+    "mode": 0,
+    "item": "TM_FURY_CUTTER",
+    "cls": "BUGSY",
+    "tid": "BUGSY1",
+    "label": "AzaleaGymBugsyScript",
+    "event": "EVENT_BEAT_BUGSY",
+    "winloss": "BugsyText_ResearchIncomplete",
+    "map": "AzaleaGym.asm",
+    "gives": [
+     "TM_FURY_CUTTER"
+    ]
+   },
+   {
+    "key": "whitney",
+    "idx": 2,
+    "mode": 0,
+    "item": "TM_ATTRACT",
+    "cls": "WHITNEY",
+    "tid": "WHITNEY1",
+    "label": "GoldenrodGymWhitneyScript",
+    "event": "EVENT_BEAT_WHITNEY",
+    "winloss": "WhitneyShouldntBeSoSeriousText",
+    "map": "GoldenrodGym.asm",
+    "gives": [
+     "TM_ATTRACT"
+    ]
+   },
+   {
+    "key": "morty",
+    "idx": 3,
+    "mode": 0,
+    "item": "TM_SHADOW_BALL",
+    "cls": "MORTY",
+    "tid": "MORTY1",
+    "label": "EcruteakGymMortyScript",
+    "event": "EVENT_BEAT_MORTY",
+    "winloss": "MortyWinLossText",
+    "map": "EcruteakGym.asm",
+    "gives": [
+     "TM_SHADOW_BALL"
+    ]
+   },
+   {
+    "key": "chuck",
+    "idx": 4,
+    "mode": 0,
+    "item": "TM_DYNAMICPUNCH",
+    "cls": "CHUCK",
+    "tid": "CHUCK1",
+    "label": "CianwoodGymChuckScript",
+    "event": "EVENT_BEAT_CHUCK",
+    "winloss": "ChuckLossText",
+    "map": "CianwoodGym.asm",
+    "gives": [
+     "TM_DYNAMICPUNCH"
+    ]
+   },
+   {
+    "key": "jasmine",
+    "idx": 5,
+    "mode": 0,
+    "item": "TM_IRON_TAIL",
+    "cls": "JASMINE",
+    "tid": "JASMINE1",
+    "label": "OlivineGymJasmineScript",
+    "event": "EVENT_BEAT_JASMINE",
+    "winloss": "Jasmine_BetterTrainer",
+    "map": "OlivineGym.asm",
+    "gives": [
+     "TM_IRON_TAIL"
+    ]
+   },
+   {
+    "key": "pryce",
+    "idx": 6,
+    "mode": 0,
+    "item": "TM_ICY_WIND",
+    "cls": "PRYCE",
+    "tid": "PRYCE1",
+    "label": "MahoganyGymPryceScript",
+    "event": "EVENT_BEAT_PRYCE",
+    "winloss": "PryceText_Impressed",
+    "map": "MahoganyGym.asm",
+    "gives": [
+     "TM_ICY_WIND"
+    ]
+   },
+   {
+    "key": "clair",
+    "idx": 7,
+    "mode": 0,
+    "item": "TM_DRAGONBREATH",
+    "cls": "CLAIR",
+    "tid": "CLAIR1",
+    "label": "BlackthornGymClairScript",
+    "event": "EVENT_BEAT_CLAIR",
+    "winloss": "ClairWinText",
+    "map": "BlackthornGym1F.asm",
+    "gives": [
+     "TM_DRAGONBREATH"
+    ]
+   },
+   {
+    "key": "will",
+    "idx": 8,
+    "mode": 1,
+    "item": "NO_ITEM",
+    "cls": "WILL",
+    "tid": "WILL1",
+    "label": "WillScript_Battle",
+    "event": "EVENT_BEAT_ELITE_4_WILL",
+    "winloss": "WillScript_WillBeatenText",
+    "map": "WillsRoom.asm",
+    "gives": []
+   },
+   {
+    "key": "koga",
+    "idx": 9,
+    "mode": 1,
+    "item": "NO_ITEM",
+    "cls": "KOGA",
+    "tid": "KOGA1",
+    "label": "KogaScript_Battle",
+    "event": "EVENT_BEAT_ELITE_4_KOGA",
+    "winloss": "KogaScript_KogaBeatenText",
+    "map": "KogasRoom.asm",
+    "gives": []
+   },
+   {
+    "key": "bruno",
+    "idx": 10,
+    "mode": 1,
+    "item": "NO_ITEM",
+    "cls": "BRUNO",
+    "tid": "BRUNO1",
+    "label": "BrunoScript_Battle",
+    "event": "EVENT_BEAT_ELITE_4_BRUNO",
+    "winloss": "BrunoScript_BrunoBeatenText",
+    "map": "BrunosRoom.asm",
+    "gives": []
+   },
+   {
+    "key": "karen",
+    "idx": 11,
+    "mode": 1,
+    "item": "NO_ITEM",
+    "cls": "KAREN",
+    "tid": "KAREN1",
+    "label": "KarenScript_Battle",
+    "event": "EVENT_BEAT_ELITE_4_KAREN",
+    "winloss": "KarenScript_KarenBeatenText",
+    "map": "KarensRoom.asm",
+    "gives": []
+   },
+   {
+    "key": "champion",
+    "idx": 12,
+    "mode": 1,
+    "item": "NO_ITEM",
+    "cls": "CHAMPION",
+    "tid": "LANCE",
+    "label": "LancesRoomLanceScript",
+    "event": "EVENT_BEAT_CHAMPION_LANCE",
+    "winloss": "LanceBattleWinText",
+    "map": "LancesRoom.asm",
+    "gives": []
+   },
+   {
+    "key": "lt_surge",
+    "idx": 13,
+    "mode": 0,
+    "item": "NO_ITEM",
+    "cls": "LT_SURGE",
+    "tid": "LT_SURGE1",
+    "label": "VermilionGymSurgeScript",
+    "event": "EVENT_BEAT_LTSURGE",
+    "winloss": "LtSurgeWinLossText",
+    "map": "VermilionGym.asm",
+    "gives": []
+   },
+   {
+    "key": "sabrina",
+    "idx": 14,
+    "mode": 0,
+    "item": "NO_ITEM",
+    "cls": "SABRINA",
+    "tid": "SABRINA1",
+    "label": "SaffronGymSabrinaScript",
+    "event": "EVENT_BEAT_SABRINA",
+    "winloss": "SabrinaWinLossText",
+    "map": "SaffronGym.asm",
+    "gives": []
+   },
+   {
+    "key": "erika",
+    "idx": 15,
+    "mode": 0,
+    "item": "NO_ITEM",
+    "cls": "ERIKA",
+    "tid": "ERIKA1",
+    "label": "CeladonGymErikaScript",
+    "event": "EVENT_BEAT_ERIKA",
+    "winloss": "ErikaBeatenText",
+    "map": "CeladonGym.asm",
+    "gives": [
+     "TM_GIGA_DRAIN"
+    ]
+   },
+   {
+    "key": "janine",
+    "idx": 16,
+    "mode": 0,
+    "item": "NO_ITEM",
+    "cls": "JANINE",
+    "tid": "JANINE1",
+    "label": "FuchsiaGymJanineScript",
+    "event": "EVENT_BEAT_JANINE",
+    "winloss": "JanineText_ToughOne",
+    "map": "FuchsiaGym.asm",
+    "gives": [
+     "TM_TOXIC"
+    ]
+   },
+   {
+    "key": "misty",
+    "idx": 17,
+    "mode": 0,
+    "item": "NO_ITEM",
+    "cls": "MISTY",
+    "tid": "MISTY1",
+    "label": "CeruleanGymMistyScript",
+    "event": "EVENT_BEAT_MISTY",
+    "winloss": "MistyWinLossText",
+    "map": "CeruleanGym.asm",
+    "gives": []
+   },
+   {
+    "key": "brock",
+    "idx": 18,
+    "mode": 0,
+    "item": "NO_ITEM",
+    "cls": "BROCK",
+    "tid": "BROCK1",
+    "label": "PewterGymBrockScript",
+    "event": "EVENT_BEAT_BROCK",
+    "winloss": "BrockWinLossText",
+    "map": "PewterGym.asm",
+    "gives": []
+   },
+   {
+    "key": "blaine",
+    "idx": 19,
+    "mode": 0,
+    "item": "NO_ITEM",
+    "cls": "BLAINE",
+    "tid": "BLAINE1",
+    "label": "SeafoamGymBlaineScript",
+    "event": "EVENT_BEAT_BLAINE",
+    "winloss": "BlaineWinLossText",
+    "map": "SeafoamGym.asm",
+    "gives": []
+   },
+   {
+    "key": "blue",
+    "idx": 20,
+    "mode": 0,
+    "item": "NO_ITEM",
+    "cls": "BLUE",
+    "tid": "BLUE1",
+    "label": "ViridianGymBlueScript",
+    "event": "EVENT_BEAT_BLUE",
+    "winloss": "LeaderBlueWinText",
+    "map": "ViridianGym.asm",
+    "gives": []
+   },
+   {
+    "key": "red",
+    "idx": 21,
+    "mode": 1,
+    "item": "NO_ITEM",
+    "cls": "RED",
+    "tid": "RED1",
+    "label": "Red",
+    "event": null,
+    "winloss": "RedWinLossText",
+    "map": "SilverCaveRoom3.asm",
+    "gives": []
+   }
+  ]
+ ],
+ "silver": [
+  8,
+  [
+   {
+    "key": "falkner",
+    "idx": 0,
+    "mode": 0,
+    "item": "TM_MUD_SLAP",
+    "cls": "FALKNER",
+    "tid": "FALKNER1",
+    "label": "VioletGymFalknerScript",
+    "event": "EVENT_BEAT_FALKNER",
+    "winloss": "FalknerWinLossText",
+    "map": "VioletGym.asm",
+    "gives": [
+     "TM_MUD_SLAP"
+    ]
+   },
+   {
+    "key": "bugsy",
+    "idx": 1,
+    "mode": 0,
+    "item": "TM_FURY_CUTTER",
+    "cls": "BUGSY",
+    "tid": "BUGSY1",
+    "label": "AzaleaGymBugsyScript",
+    "event": "EVENT_BEAT_BUGSY",
+    "winloss": "BugsyText_ResearchIncomplete",
+    "map": "AzaleaGym.asm",
+    "gives": [
+     "TM_FURY_CUTTER"
+    ]
+   },
+   {
+    "key": "whitney",
+    "idx": 2,
+    "mode": 0,
+    "item": "TM_ATTRACT",
+    "cls": "WHITNEY",
+    "tid": "WHITNEY1",
+    "label": "GoldenrodGymWhitneyScript",
+    "event": "EVENT_BEAT_WHITNEY",
+    "winloss": "WhitneyShouldntBeSoSeriousText",
+    "map": "GoldenrodGym.asm",
+    "gives": [
+     "TM_ATTRACT"
+    ]
+   },
+   {
+    "key": "morty",
+    "idx": 3,
+    "mode": 0,
+    "item": "TM_SHADOW_BALL",
+    "cls": "MORTY",
+    "tid": "MORTY1",
+    "label": "EcruteakGymMortyScript",
+    "event": "EVENT_BEAT_MORTY",
+    "winloss": "MortyWinLossText",
+    "map": "EcruteakGym.asm",
+    "gives": [
+     "TM_SHADOW_BALL"
+    ]
+   },
+   {
+    "key": "chuck",
+    "idx": 4,
+    "mode": 0,
+    "item": "TM_DYNAMICPUNCH",
+    "cls": "CHUCK",
+    "tid": "CHUCK1",
+    "label": "CianwoodGymChuckScript",
+    "event": "EVENT_BEAT_CHUCK",
+    "winloss": "ChuckLossText",
+    "map": "CianwoodGym.asm",
+    "gives": [
+     "TM_DYNAMICPUNCH"
+    ]
+   },
+   {
+    "key": "jasmine",
+    "idx": 5,
+    "mode": 0,
+    "item": "TM_IRON_TAIL",
+    "cls": "JASMINE",
+    "tid": "JASMINE1",
+    "label": "OlivineGymJasmineScript",
+    "event": "EVENT_BEAT_JASMINE",
+    "winloss": "Jasmine_BetterTrainer",
+    "map": "OlivineGym.asm",
+    "gives": [
+     "TM_IRON_TAIL"
+    ]
+   },
+   {
+    "key": "pryce",
+    "idx": 6,
+    "mode": 0,
+    "item": "TM_ICY_WIND",
+    "cls": "PRYCE",
+    "tid": "PRYCE1",
+    "label": "MahoganyGymPryceScript",
+    "event": "EVENT_BEAT_PRYCE",
+    "winloss": "PryceText_Impressed",
+    "map": "MahoganyGym.asm",
+    "gives": [
+     "TM_ICY_WIND"
+    ]
+   },
+   {
+    "key": "clair",
+    "idx": 7,
+    "mode": 0,
+    "item": "TM_DRAGONBREATH",
+    "cls": "CLAIR",
+    "tid": "CLAIR1",
+    "label": "BlackthornGymClairScript",
+    "event": "EVENT_BEAT_CLAIR",
+    "winloss": "ClairWinText",
+    "map": "BlackthornGym1F.asm",
+    "gives": [
+     "TM_DRAGONBREATH"
+    ]
+   },
+   {
+    "key": "will",
+    "idx": 8,
+    "mode": 1,
+    "item": "NO_ITEM",
+    "cls": "WILL",
+    "tid": "WILL1",
+    "label": "WillScript_Battle",
+    "event": "EVENT_BEAT_ELITE_4_WILL",
+    "winloss": "WillScript_WillBeatenText",
+    "map": "WillsRoom.asm",
+    "gives": []
+   },
+   {
+    "key": "koga",
+    "idx": 9,
+    "mode": 1,
+    "item": "NO_ITEM",
+    "cls": "KOGA",
+    "tid": "KOGA1",
+    "label": "KogaScript_Battle",
+    "event": "EVENT_BEAT_ELITE_4_KOGA",
+    "winloss": "KogaScript_KogaBeatenText",
+    "map": "KogasRoom.asm",
+    "gives": []
+   },
+   {
+    "key": "bruno",
+    "idx": 10,
+    "mode": 1,
+    "item": "NO_ITEM",
+    "cls": "BRUNO",
+    "tid": "BRUNO1",
+    "label": "BrunoScript_Battle",
+    "event": "EVENT_BEAT_ELITE_4_BRUNO",
+    "winloss": "BrunoScript_BrunoBeatenText",
+    "map": "BrunosRoom.asm",
+    "gives": []
+   },
+   {
+    "key": "karen",
+    "idx": 11,
+    "mode": 1,
+    "item": "NO_ITEM",
+    "cls": "KAREN",
+    "tid": "KAREN1",
+    "label": "KarenScript_Battle",
+    "event": "EVENT_BEAT_ELITE_4_KAREN",
+    "winloss": "KarenScript_KarenBeatenText",
+    "map": "KarensRoom.asm",
+    "gives": []
+   },
+   {
+    "key": "champion",
+    "idx": 12,
+    "mode": 1,
+    "item": "NO_ITEM",
+    "cls": "CHAMPION",
+    "tid": "LANCE",
+    "label": "LancesRoomLanceScript",
+    "event": "EVENT_BEAT_CHAMPION_LANCE",
+    "winloss": "LanceBattleWinText",
+    "map": "LancesRoom.asm",
+    "gives": []
+   },
+   {
+    "key": "lt_surge",
+    "idx": 13,
+    "mode": 0,
+    "item": "NO_ITEM",
+    "cls": "LT_SURGE",
+    "tid": "LT_SURGE1",
+    "label": "VermilionGymSurgeScript",
+    "event": "EVENT_BEAT_LTSURGE",
+    "winloss": "LtSurgeWinLossText",
+    "map": "VermilionGym.asm",
+    "gives": []
+   },
+   {
+    "key": "sabrina",
+    "idx": 14,
+    "mode": 0,
+    "item": "NO_ITEM",
+    "cls": "SABRINA",
+    "tid": "SABRINA1",
+    "label": "SaffronGymSabrinaScript",
+    "event": "EVENT_BEAT_SABRINA",
+    "winloss": "SabrinaWinLossText",
+    "map": "SaffronGym.asm",
+    "gives": []
+   },
+   {
+    "key": "erika",
+    "idx": 15,
+    "mode": 0,
+    "item": "NO_ITEM",
+    "cls": "ERIKA",
+    "tid": "ERIKA1",
+    "label": "CeladonGymErikaScript",
+    "event": "EVENT_BEAT_ERIKA",
+    "winloss": "ErikaBeatenText",
+    "map": "CeladonGym.asm",
+    "gives": [
+     "TM_GIGA_DRAIN"
+    ]
+   },
+   {
+    "key": "janine",
+    "idx": 16,
+    "mode": 0,
+    "item": "NO_ITEM",
+    "cls": "JANINE",
+    "tid": "JANINE1",
+    "label": "FuchsiaGymJanineScript",
+    "event": "EVENT_BEAT_JANINE",
+    "winloss": "JanineText_ToughOne",
+    "map": "FuchsiaGym.asm",
+    "gives": [
+     "TM_TOXIC"
+    ]
+   },
+   {
+    "key": "misty",
+    "idx": 17,
+    "mode": 0,
+    "item": "NO_ITEM",
+    "cls": "MISTY",
+    "tid": "MISTY1",
+    "label": "CeruleanGymMistyScript",
+    "event": "EVENT_BEAT_MISTY",
+    "winloss": "MistyWinLossText",
+    "map": "CeruleanGym.asm",
+    "gives": []
+   },
+   {
+    "key": "brock",
+    "idx": 18,
+    "mode": 0,
+    "item": "NO_ITEM",
+    "cls": "BROCK",
+    "tid": "BROCK1",
+    "label": "PewterGymBrockScript",
+    "event": "EVENT_BEAT_BROCK",
+    "winloss": "BrockWinLossText",
+    "map": "PewterGym.asm",
+    "gives": []
+   },
+   {
+    "key": "blaine",
+    "idx": 19,
+    "mode": 0,
+    "item": "NO_ITEM",
+    "cls": "BLAINE",
+    "tid": "BLAINE1",
+    "label": "SeafoamGymBlaineScript",
+    "event": "EVENT_BEAT_BLAINE",
+    "winloss": "BlaineWinLossText",
+    "map": "SeafoamGym.asm",
+    "gives": []
+   },
+   {
+    "key": "blue",
+    "idx": 20,
+    "mode": 0,
+    "item": "NO_ITEM",
+    "cls": "BLUE",
+    "tid": "BLUE1",
+    "label": "ViridianGymBlueScript",
+    "event": "EVENT_BEAT_BLUE",
+    "winloss": "LeaderBlueWinText",
+    "map": "ViridianGym.asm",
+    "gives": []
+   },
+   {
+    "key": "red",
+    "idx": 21,
+    "mode": 1,
+    "item": "NO_ITEM",
+    "cls": "RED",
+    "tid": "RED1",
+    "label": "Red",
+    "event": null,
+    "winloss": "RedWinLossText",
+    "map": "SilverCaveRoom3.asm",
+    "gives": []
+   }
+  ]
+ ],
+ "pool": 300
+}
