@@ -361,8 +361,10 @@ public partial class Main : Form
 
         PKME_Tabs_UpdatePreviewSprite(sender, e);
         if (C_SAV.SAV.HasBox)
-            C_SAV.ReloadSlots();
+            ReloadSlots();
     }
+
+    public void ReloadSlots() => C_SAV.ReloadSlots();
 
     private void ReloadProgramSettings(PKHeXSettings settings, bool skipCore = false)
     {
@@ -374,7 +376,7 @@ public partial class Main : Form
         SpriteName.AllowShinySprite = settings.Sprite.ShinySprites;
         SpriteBuilderUtil.SpriterPreference = settings.Sprite.SpritePreference;
 
-        C_SAV.ModifyPKM = PKME_Tabs.ModifyPKM = settings.SlotWrite.SetUpdatePKM;
+        C_SAV.ModifyPKM = PKME_Tabs.ModifyPKM = !settings.SlotWrite.WriteVerbatim && settings.SlotWrite.SetUpdatePKM;
         SlotInfoBox.AllowBattleTeamWrites = settings.SlotWrite.AllowBattleTeamEdits; // PKHaX: battle team slot editing toggle
         C_SAV.FlagIllegal = settings.Display.FlagIllegal;
         C_SAV.M.Hover.GlowHover = settings.Hover.HoverSlotGlowEdges;

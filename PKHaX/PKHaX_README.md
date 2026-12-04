@@ -31,8 +31,8 @@ PKHeX, rebuilt as **PKHaX**, with these hackmons features for this compendium's 
 - **Enigma Berry editor (Gen 3):** `Enigma Berry (e-Reader berry record)...` in the Gen 3 Misc editor.
   The form has not been seen on a screen yet: NOT VERIFIED. See the main README, [Enigma Berry editor (Gen 3)](../README.md#enigma-berry-editor-gen-3).
 
-Built on **upstream PKHeX release `26.10.18` @ `bfe89c74a` (2026-10-18)** (the commit hash is NOT VERIFIED
-against upstream). The older PKHaX edits are tagged with a `// PKHaX` comment, so `grep -r "// PKHaX"` lists
+Built on **upstream PKHeX release `26.12.02` @ `2a98ea6c4` (2026-12-02)** (the tag's commit as fetched from
+github.com/kwsch/PKHeX on 2026-12-04). The older PKHaX edits are tagged with a `// PKHaX` comment, so `grep -r "// PKHaX"` lists
 those. The edits made to `PKHeX.Core` for the ROM hack library carry no tag: they are listed in
 `PKHAX_HOOKS.txt`. The new folders (`PKHaX.Hacks`, `PKHaX.Patching`, `../PKHaX-Linux`) are PKHaX's own code
 and carry no tag either.
@@ -277,7 +277,7 @@ above 100 or an EV total above 510 as "allowed by Un-Nerf" (a warning, not an er
 ## Re-basing onto a newer upstream PKHeX
 **The re-base is now done in isleep2late Files, then exported here.** `PKHeX.Core` and the ROM hack folders
 come from there, so a re-base done in this tree makes `check-pkhax.sh` fail, and `export-pkhax.sh` (both in `tools/compendium/` of isleep2late Files) refuses any
-PKHeX version other than the one its map names (26.10.18 today). The method and the traps below still apply
+PKHeX version other than the one its map names (26.12.02 today). The method and the traps below still apply
 to that copy.
 
 This tree carries `upstream` → `https://github.com/kwsch/PKHeX`, but it shares no git history with
