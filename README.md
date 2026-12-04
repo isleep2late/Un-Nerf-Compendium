@@ -130,7 +130,7 @@ included; byte-identical to the standalone `corrupt-save-gen1.py`); a Gen-3 any-
 Emerald); **Space World '97 save-state (RAM) editing** (party, disguises, battle typing — desktop and mobile); Deoxys form box icons; status-condition editing in every generation (a dropdown for Gen 1/2,
 a lower-left clickable icon for Gen 3+ — see "Status condition editing" below); and loosened legality
 where the un-nerf ROMs make otherwise-"illegal" mons valid. New: **ROM hack saves** and a Gen 3
-**Enigma Berry editor** (both below). It is built on PKHeX 26.10.18. Source is in `PKHaX/`; how to
+**Enigma Berry editor** (both below). It is built on PKHeX 26.12.02. Source is in `PKHaX/`; how to
 build each version is in `PKHaX/PKHaX_README.md`.
 
 ### Where to get PKHaX

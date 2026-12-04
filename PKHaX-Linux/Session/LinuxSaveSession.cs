@@ -436,9 +436,9 @@ public sealed class LinuxSaveSession : IDisposable
 				pk.ResetPartyStats();
 			pk.RefreshChecksum();
 			if (!ProofApplyIgnored && where.InParty)
-				sav.SetPartySlotAtIndex(pk, where.Slot, EntityImportSettings.None);
+				sav.SetPartySlotAtIndex(pk, where.Slot, EntityImportSettings.SlotTransition);
 			else if (!ProofApplyIgnored)
-				sav.SetBoxSlotAtIndex(pk, where.Box, where.Slot, EntityImportSettings.None);
+				sav.SetBoxSlotAtIndex(pk, where.Box, where.Slot, EntityImportSettings.SlotTransition);
 		}
 		catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or IndexOutOfRangeException)
 		{

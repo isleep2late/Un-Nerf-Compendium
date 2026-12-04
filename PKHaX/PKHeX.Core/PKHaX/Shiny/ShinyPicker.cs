@@ -142,9 +142,9 @@ public static class ShinyPicker
         if (now.Species != slot.Entity.Species || now.PID != slot.Entity.PID)
             return ShinyHelperResult.Refused(Changed);
         if (slot.Party)
-            sav.SetPartySlotAtIndex(made, slot.Index, EntityImportSettings.None);
+            sav.SetPartySlotAtIndex(made, slot.Index, EntityImportSettings.SlotTransition);
         else
-            sav.SetBoxSlotAtIndex(made, slot.Index, EntityImportSettings.None);
+            sav.SetBoxSlotAtIndex(made, slot.Index, EntityImportSettings.SlotTransition);
         return new ShinyHelperResult(true, slot.Where + " is now shiny.", []);
     }
 }

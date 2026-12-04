@@ -332,7 +332,7 @@ public static class CuteCharmStart4
             if (!IsOwn(pk, sav, oldId))
                 continue;
             Retag(pk, newId, flipped, "party " + Num(i + 1));
-            sav.SetPartySlotAtIndex(pk, i, EntityImportSettings.None);
+            sav.SetPartySlotAtIndex(pk, i, EntityImportSettings.SlotTransition);
             moved++;
         }
         for (int i = 0; i < sav.SlotCount; i++)
@@ -341,7 +341,7 @@ public static class CuteCharmStart4
             if (!IsOwn(pk, sav, oldId))
                 continue;
             Retag(pk, newId, flipped, "box " + Num((i / sav.BoxSlotCount) + 1) + " slot " + Num((i % sav.BoxSlotCount) + 1));
-            sav.SetBoxSlotAtIndex(pk, i, EntityImportSettings.None);
+            sav.SetBoxSlotAtIndex(pk, i, EntityImportSettings.SlotTransition);
             moved++;
         }
         return moved;
@@ -379,7 +379,7 @@ public static class CuteCharmStart4
         {
             int count = sav.PartyCount;
             for (int i = count; i > 0; i--)
-                sav.SetPartySlotAtIndex(sav.GetPartySlotAtIndex(i - 1), i, EntityImportSettings.None);
+                sav.SetPartySlotAtIndex(sav.GetPartySlotAtIndex(i - 1), i, EntityImportSettings.SlotTransition);
             sav.SetPartySlotAtIndex(lead, 0);
         }
         else

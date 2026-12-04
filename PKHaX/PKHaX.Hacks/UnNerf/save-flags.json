@@ -472,8 +472,9 @@
    "index": 243,
    "max": 255,
    "japanese": false,
-   "variant": "pocketrgb-en",
-   "note": "wUncRematchCounts + 0 (UNC_RM_WRAM + 11), saved main data"
+   "variant": "-jp-en",
+   "note": "wUncRematchCounts + 0 (UNC_RM_WRAM + 11), saved main data",
+   "hack": "pocketrgb-en"
   },
   {
    "versions": [
@@ -492,8 +493,9 @@
    "index": 244,
    "max": 255,
    "japanese": false,
-   "variant": "pocketrgb-en",
-   "note": "wUncRematchCounts + 1 (UNC_RM_WRAM + 11), saved main data"
+   "variant": "-jp-en",
+   "note": "wUncRematchCounts + 1 (UNC_RM_WRAM + 11), saved main data",
+   "hack": "pocketrgb-en"
   },
   {
    "versions": [
@@ -512,8 +514,9 @@
    "index": 245,
    "max": 255,
    "japanese": false,
-   "variant": "pocketrgb-en",
-   "note": "wUncRematchCounts + 2 (UNC_RM_WRAM + 11), saved main data"
+   "variant": "-jp-en",
+   "note": "wUncRematchCounts + 2 (UNC_RM_WRAM + 11), saved main data",
+   "hack": "pocketrgb-en"
   },
   {
    "versions": [
@@ -532,8 +535,9 @@
    "index": 246,
    "max": 255,
    "japanese": false,
-   "variant": "pocketrgb-en",
-   "note": "wUncRematchCounts + 3 (UNC_RM_WRAM + 11), saved main data"
+   "variant": "-jp-en",
+   "note": "wUncRematchCounts + 3 (UNC_RM_WRAM + 11), saved main data",
+   "hack": "pocketrgb-en"
   },
   {
    "versions": [
@@ -552,8 +556,9 @@
    "index": 247,
    "max": 255,
    "japanese": false,
-   "variant": "pocketrgb-en",
-   "note": "wUncRematchCounts + 4 (UNC_RM_WRAM + 11), saved main data"
+   "variant": "-jp-en",
+   "note": "wUncRematchCounts + 4 (UNC_RM_WRAM + 11), saved main data",
+   "hack": "pocketrgb-en"
   },
   {
    "versions": [
@@ -572,8 +577,9 @@
    "index": 248,
    "max": 255,
    "japanese": false,
-   "variant": "pocketrgb-en",
-   "note": "wUncRematchCounts + 5 (UNC_RM_WRAM + 11), saved main data"
+   "variant": "-jp-en",
+   "note": "wUncRematchCounts + 5 (UNC_RM_WRAM + 11), saved main data",
+   "hack": "pocketrgb-en"
   },
   {
    "versions": [
@@ -592,8 +598,9 @@
    "index": 249,
    "max": 255,
    "japanese": false,
-   "variant": "pocketrgb-en",
-   "note": "wUncRematchCounts + 6 (UNC_RM_WRAM + 11), saved main data"
+   "variant": "-jp-en",
+   "note": "wUncRematchCounts + 6 (UNC_RM_WRAM + 11), saved main data",
+   "hack": "pocketrgb-en"
   },
   {
    "versions": [
@@ -612,8 +619,9 @@
    "index": 250,
    "max": 255,
    "japanese": false,
-   "variant": "pocketrgb-en",
-   "note": "wUncRematchCounts + 7 (UNC_RM_WRAM + 11), saved main data"
+   "variant": "-jp-en",
+   "note": "wUncRematchCounts + 7 (UNC_RM_WRAM + 11), saved main data",
+   "hack": "pocketrgb-en"
   },
   {
    "versions": [
@@ -632,8 +640,9 @@
    "index": 251,
    "max": 255,
    "japanese": false,
-   "variant": "pocketrgb-en",
-   "note": "wUncRematchCounts + 8 (UNC_RM_WRAM + 11), saved main data"
+   "variant": "-jp-en",
+   "note": "wUncRematchCounts + 8 (UNC_RM_WRAM + 11), saved main data",
+   "hack": "pocketrgb-en"
   },
   {
    "versions": [
@@ -652,8 +661,9 @@
    "index": 252,
    "max": 255,
    "japanese": false,
-   "variant": "pocketrgb-en",
-   "note": "wUncRematchCounts + 9 (UNC_RM_WRAM + 11), saved main data"
+   "variant": "-jp-en",
+   "note": "wUncRematchCounts + 9 (UNC_RM_WRAM + 11), saved main data",
+   "hack": "pocketrgb-en"
   },
   {
    "versions": [
@@ -672,8 +682,9 @@
    "index": 253,
    "max": 255,
    "japanese": false,
-   "variant": "pocketrgb-en",
-   "note": "wUncRematchCounts + 10 (UNC_RM_WRAM + 11), saved main data"
+   "variant": "-jp-en",
+   "note": "wUncRematchCounts + 10 (UNC_RM_WRAM + 11), saved main data",
+   "hack": "pocketrgb-en"
   },
   {
    "versions": [
@@ -692,8 +703,9 @@
    "index": 254,
    "max": 255,
    "japanese": false,
-   "variant": "pocketrgb-en",
-   "note": "wUncRematchCounts + 11 (UNC_RM_WRAM + 11), saved main data"
+   "variant": "-jp-en",
+   "note": "wUncRematchCounts + 11 (UNC_RM_WRAM + 11), saved main data",
+   "hack": "pocketrgb-en"
   },
   {
    "versions": [
@@ -712,8 +724,9 @@
    "index": 255,
    "max": 255,
    "japanese": false,
-   "variant": "pocketrgb-en",
-   "note": "wUncRematchCounts + 12 (UNC_RM_WRAM + 11), saved main data"
+   "variant": "-jp-en",
+   "note": "wUncRematchCounts + 12 (UNC_RM_WRAM + 11), saved main data",
+   "hack": "pocketrgb-en"
   },
   {
    "versions": [
@@ -3574,8 +3587,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "gaia",
-   "note": "gaia build; var 0x40EA bits 0-2"
+   "variant": "gaia-3.2",
+   "note": "gaia build; var 0x40EA bits 0-2",
+   "hack": "gaia"
   },
   {
    "versions": [
@@ -3593,8 +3607,9 @@
    "shift": 3,
    "width": 3,
    "max": 7,
-   "variant": "gaia",
-   "note": "gaia build; var 0x40EA bits 3-5"
+   "variant": "gaia-3.2",
+   "note": "gaia build; var 0x40EA bits 3-5",
+   "hack": "gaia"
   },
   {
    "versions": [
@@ -3612,8 +3627,9 @@
    "shift": 6,
    "width": 3,
    "max": 7,
-   "variant": "gaia",
-   "note": "gaia build; var 0x40EA bits 6-8"
+   "variant": "gaia-3.2",
+   "note": "gaia build; var 0x40EA bits 6-8",
+   "hack": "gaia"
   },
   {
    "versions": [
@@ -3631,8 +3647,9 @@
    "shift": 9,
    "width": 3,
    "max": 7,
-   "variant": "gaia",
-   "note": "gaia build; var 0x40EA bits 9-11"
+   "variant": "gaia-3.2",
+   "note": "gaia build; var 0x40EA bits 9-11",
+   "hack": "gaia"
   },
   {
    "versions": [
@@ -3650,8 +3667,9 @@
    "shift": 12,
    "width": 3,
    "max": 7,
-   "variant": "gaia",
-   "note": "gaia build; var 0x40EA bits 12-14"
+   "variant": "gaia-3.2",
+   "note": "gaia build; var 0x40EA bits 12-14",
+   "hack": "gaia"
   },
   {
    "versions": [
@@ -3669,8 +3687,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "gaia",
-   "note": "gaia build; var 0x40EC bits 0-2"
+   "variant": "gaia-3.2",
+   "note": "gaia build; var 0x40EC bits 0-2",
+   "hack": "gaia"
   },
   {
    "versions": [
@@ -3688,8 +3707,9 @@
    "shift": 3,
    "width": 3,
    "max": 7,
-   "variant": "gaia",
-   "note": "gaia build; var 0x40EC bits 3-5"
+   "variant": "gaia-3.2",
+   "note": "gaia build; var 0x40EC bits 3-5",
+   "hack": "gaia"
   },
   {
    "versions": [
@@ -3707,8 +3727,9 @@
    "shift": 6,
    "width": 3,
    "max": 7,
-   "variant": "gaia",
-   "note": "gaia build; var 0x40EC bits 6-8"
+   "variant": "gaia-3.2",
+   "note": "gaia build; var 0x40EC bits 6-8",
+   "hack": "gaia"
   },
   {
    "versions": [
@@ -3726,8 +3747,9 @@
    "shift": 9,
    "width": 3,
    "max": 7,
-   "variant": "gaia",
-   "note": "gaia build; var 0x40EC bits 9-11"
+   "variant": "gaia-3.2",
+   "note": "gaia build; var 0x40EC bits 9-11",
+   "hack": "gaia"
   },
   {
    "versions": [
@@ -3745,8 +3767,9 @@
    "shift": 12,
    "width": 3,
    "max": 7,
-   "variant": "gaia",
-   "note": "gaia build; var 0x40EC bits 12-14"
+   "variant": "gaia-3.2",
+   "note": "gaia build; var 0x40EC bits 12-14",
+   "hack": "gaia"
   },
   {
    "versions": [
@@ -3764,8 +3787,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "gaia",
-   "note": "gaia build; var 0x40ED bits 0-2"
+   "variant": "gaia-3.2",
+   "note": "gaia build; var 0x40ED bits 0-2",
+   "hack": "gaia"
   },
   {
    "versions": [
@@ -3783,8 +3807,9 @@
    "shift": 3,
    "width": 3,
    "max": 7,
-   "variant": "gaia",
-   "note": "gaia build; var 0x40ED bits 3-5"
+   "variant": "gaia-3.2",
+   "note": "gaia build; var 0x40ED bits 3-5",
+   "hack": "gaia"
   },
   {
    "versions": [
@@ -3802,8 +3827,9 @@
    "shift": 6,
    "width": 3,
    "max": 7,
-   "variant": "gaia",
-   "note": "gaia build; var 0x40ED bits 6-8"
+   "variant": "gaia-3.2",
+   "note": "gaia build; var 0x40ED bits 6-8",
+   "hack": "gaia"
   },
   {
    "versions": [
@@ -3821,8 +3847,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "ghost-grey",
-   "note": "ghost-grey build; var 0x40E9 bits 0-2"
+   "variant": "ghost-grey-1.03",
+   "note": "ghost-grey build; var 0x40E9 bits 0-2",
+   "hack": "ghost-grey"
   },
   {
    "versions": [
@@ -3840,8 +3867,9 @@
    "shift": 3,
    "width": 3,
    "max": 7,
-   "variant": "ghost-grey",
-   "note": "ghost-grey build; var 0x40E9 bits 3-5"
+   "variant": "ghost-grey-1.03",
+   "note": "ghost-grey build; var 0x40E9 bits 3-5",
+   "hack": "ghost-grey"
   },
   {
    "versions": [
@@ -3859,8 +3887,9 @@
    "shift": 6,
    "width": 3,
    "max": 7,
-   "variant": "ghost-grey",
-   "note": "ghost-grey build; var 0x40E9 bits 6-8"
+   "variant": "ghost-grey-1.03",
+   "note": "ghost-grey build; var 0x40E9 bits 6-8",
+   "hack": "ghost-grey"
   },
   {
    "versions": [
@@ -3878,8 +3907,9 @@
    "shift": 9,
    "width": 3,
    "max": 7,
-   "variant": "ghost-grey",
-   "note": "ghost-grey build; var 0x40E9 bits 9-11"
+   "variant": "ghost-grey-1.03",
+   "note": "ghost-grey build; var 0x40E9 bits 9-11",
+   "hack": "ghost-grey"
   },
   {
    "versions": [
@@ -3897,8 +3927,9 @@
    "shift": 12,
    "width": 3,
    "max": 7,
-   "variant": "ghost-grey",
-   "note": "ghost-grey build; var 0x40E9 bits 12-14"
+   "variant": "ghost-grey-1.03",
+   "note": "ghost-grey build; var 0x40E9 bits 12-14",
+   "hack": "ghost-grey"
   },
   {
    "versions": [
@@ -3916,8 +3947,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "ghost-grey",
-   "note": "ghost-grey build; var 0x40EA bits 0-2"
+   "variant": "ghost-grey-1.03",
+   "note": "ghost-grey build; var 0x40EA bits 0-2",
+   "hack": "ghost-grey"
   },
   {
    "versions": [
@@ -3935,8 +3967,9 @@
    "shift": 3,
    "width": 3,
    "max": 7,
-   "variant": "ghost-grey",
-   "note": "ghost-grey build; var 0x40EA bits 3-5"
+   "variant": "ghost-grey-1.03",
+   "note": "ghost-grey build; var 0x40EA bits 3-5",
+   "hack": "ghost-grey"
   },
   {
    "versions": [
@@ -3954,8 +3987,9 @@
    "shift": 6,
    "width": 3,
    "max": 7,
-   "variant": "ghost-grey",
-   "note": "ghost-grey build; var 0x40EA bits 6-8"
+   "variant": "ghost-grey-1.03",
+   "note": "ghost-grey build; var 0x40EA bits 6-8",
+   "hack": "ghost-grey"
   },
   {
    "versions": [
@@ -3973,8 +4007,9 @@
    "shift": 9,
    "width": 3,
    "max": 7,
-   "variant": "ghost-grey",
-   "note": "ghost-grey build; var 0x40EA bits 9-11"
+   "variant": "ghost-grey-1.03",
+   "note": "ghost-grey build; var 0x40EA bits 9-11",
+   "hack": "ghost-grey"
   },
   {
    "versions": [
@@ -3992,8 +4027,9 @@
    "shift": 12,
    "width": 3,
    "max": 7,
-   "variant": "ghost-grey",
-   "note": "ghost-grey build; var 0x40EA bits 12-14"
+   "variant": "ghost-grey-1.03",
+   "note": "ghost-grey build; var 0x40EA bits 12-14",
+   "hack": "ghost-grey"
   },
   {
    "versions": [
@@ -4011,8 +4047,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "ghost-grey",
-   "note": "ghost-grey build; var 0x40F3 bits 0-2"
+   "variant": "ghost-grey-1.03",
+   "note": "ghost-grey build; var 0x40F3 bits 0-2",
+   "hack": "ghost-grey"
   },
   {
    "versions": [
@@ -4030,8 +4067,9 @@
    "shift": 3,
    "width": 3,
    "max": 7,
-   "variant": "ghost-grey",
-   "note": "ghost-grey build; var 0x40F3 bits 3-5"
+   "variant": "ghost-grey-1.03",
+   "note": "ghost-grey build; var 0x40F3 bits 3-5",
+   "hack": "ghost-grey"
   },
   {
    "versions": [
@@ -4049,8 +4087,9 @@
    "shift": 6,
    "width": 3,
    "max": 7,
-   "variant": "ghost-grey",
-   "note": "ghost-grey build; var 0x40F3 bits 6-8"
+   "variant": "ghost-grey-1.03",
+   "note": "ghost-grey build; var 0x40F3 bits 6-8",
+   "hack": "ghost-grey"
   },
   {
    "versions": [
@@ -4068,8 +4107,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "odyssey",
-   "note": "odyssey build; var 0x40EA bits 0-2"
+   "variant": "odyssey-4.1",
+   "note": "odyssey build; var 0x40EA bits 0-2",
+   "hack": "odyssey"
   },
   {
    "versions": [
@@ -4087,8 +4127,9 @@
    "shift": 3,
    "width": 3,
    "max": 7,
-   "variant": "odyssey",
-   "note": "odyssey build; var 0x40EA bits 3-5"
+   "variant": "odyssey-4.1",
+   "note": "odyssey build; var 0x40EA bits 3-5",
+   "hack": "odyssey"
   },
   {
    "versions": [
@@ -4106,8 +4147,9 @@
    "shift": 6,
    "width": 3,
    "max": 7,
-   "variant": "odyssey",
-   "note": "odyssey build; var 0x40EA bits 6-8"
+   "variant": "odyssey-4.1",
+   "note": "odyssey build; var 0x40EA bits 6-8",
+   "hack": "odyssey"
   },
   {
    "versions": [
@@ -4125,8 +4167,9 @@
    "shift": 9,
    "width": 3,
    "max": 7,
-   "variant": "odyssey",
-   "note": "odyssey build; var 0x40EA bits 9-11"
+   "variant": "odyssey-4.1",
+   "note": "odyssey build; var 0x40EA bits 9-11",
+   "hack": "odyssey"
   },
   {
    "versions": [
@@ -4144,8 +4187,9 @@
    "shift": 12,
    "width": 3,
    "max": 7,
-   "variant": "odyssey",
-   "note": "odyssey build; var 0x40EA bits 12-14"
+   "variant": "odyssey-4.1",
+   "note": "odyssey build; var 0x40EA bits 12-14",
+   "hack": "odyssey"
   },
   {
    "versions": [
@@ -4163,8 +4207,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "odyssey",
-   "note": "odyssey build; var 0x40EC bits 0-2"
+   "variant": "odyssey-4.1",
+   "note": "odyssey build; var 0x40EC bits 0-2",
+   "hack": "odyssey"
   },
   {
    "versions": [
@@ -4182,8 +4227,9 @@
    "shift": 3,
    "width": 3,
    "max": 7,
-   "variant": "odyssey",
-   "note": "odyssey build; var 0x40EC bits 3-5"
+   "variant": "odyssey-4.1",
+   "note": "odyssey build; var 0x40EC bits 3-5",
+   "hack": "odyssey"
   },
   {
    "versions": [
@@ -4201,8 +4247,9 @@
    "shift": 6,
    "width": 3,
    "max": 7,
-   "variant": "odyssey",
-   "note": "odyssey build; var 0x40EC bits 6-8"
+   "variant": "odyssey-4.1",
+   "note": "odyssey build; var 0x40EC bits 6-8",
+   "hack": "odyssey"
   },
   {
    "versions": [
@@ -4220,8 +4267,9 @@
    "shift": 9,
    "width": 3,
    "max": 7,
-   "variant": "odyssey",
-   "note": "odyssey build; var 0x40EC bits 9-11"
+   "variant": "odyssey-4.1",
+   "note": "odyssey build; var 0x40EC bits 9-11",
+   "hack": "odyssey"
   },
   {
    "versions": [
@@ -4239,8 +4287,9 @@
    "shift": 12,
    "width": 3,
    "max": 7,
-   "variant": "odyssey",
-   "note": "odyssey build; var 0x40EC bits 12-14"
+   "variant": "odyssey-4.1",
+   "note": "odyssey build; var 0x40EC bits 12-14",
+   "hack": "odyssey"
   },
   {
    "versions": [
@@ -4258,8 +4307,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "odyssey",
-   "note": "odyssey build; var 0x40EE bits 0-2"
+   "variant": "odyssey-4.1",
+   "note": "odyssey build; var 0x40EE bits 0-2",
+   "hack": "odyssey"
   },
   {
    "versions": [
@@ -4277,8 +4327,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "radical-red",
-   "note": "radical-red build; var 0x40F1 bits 0-2"
+   "variant": "radical-red-4.1",
+   "note": "radical-red build; var 0x40F1 bits 0-2",
+   "hack": "radical-red"
   },
   {
    "versions": [
@@ -4296,8 +4347,9 @@
    "shift": 3,
    "width": 3,
    "max": 7,
-   "variant": "radical-red",
-   "note": "radical-red build; var 0x40F1 bits 3-5"
+   "variant": "radical-red-4.1",
+   "note": "radical-red build; var 0x40F1 bits 3-5",
+   "hack": "radical-red"
   },
   {
    "versions": [
@@ -4315,8 +4367,9 @@
    "shift": 6,
    "width": 3,
    "max": 7,
-   "variant": "radical-red",
-   "note": "radical-red build; var 0x40F1 bits 6-8"
+   "variant": "radical-red-4.1",
+   "note": "radical-red build; var 0x40F1 bits 6-8",
+   "hack": "radical-red"
   },
   {
    "versions": [
@@ -4334,8 +4387,9 @@
    "shift": 9,
    "width": 3,
    "max": 7,
-   "variant": "radical-red",
-   "note": "radical-red build; var 0x40F1 bits 9-11"
+   "variant": "radical-red-4.1",
+   "note": "radical-red build; var 0x40F1 bits 9-11",
+   "hack": "radical-red"
   },
   {
    "versions": [
@@ -4353,8 +4407,9 @@
    "shift": 12,
    "width": 3,
    "max": 7,
-   "variant": "radical-red",
-   "note": "radical-red build; var 0x40F1 bits 12-14"
+   "variant": "radical-red-4.1",
+   "note": "radical-red build; var 0x40F1 bits 12-14",
+   "hack": "radical-red"
   },
   {
    "versions": [
@@ -4372,8 +4427,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "radical-red",
-   "note": "radical-red build; var 0x40F2 bits 0-2"
+   "variant": "radical-red-4.1",
+   "note": "radical-red build; var 0x40F2 bits 0-2",
+   "hack": "radical-red"
   },
   {
    "versions": [
@@ -4391,8 +4447,9 @@
    "shift": 3,
    "width": 3,
    "max": 7,
-   "variant": "radical-red",
-   "note": "radical-red build; var 0x40F2 bits 3-5"
+   "variant": "radical-red-4.1",
+   "note": "radical-red build; var 0x40F2 bits 3-5",
+   "hack": "radical-red"
   },
   {
    "versions": [
@@ -4410,8 +4467,9 @@
    "shift": 6,
    "width": 3,
    "max": 7,
-   "variant": "radical-red",
-   "note": "radical-red build; var 0x40F2 bits 6-8"
+   "variant": "radical-red-4.1",
+   "note": "radical-red build; var 0x40F2 bits 6-8",
+   "hack": "radical-red"
   },
   {
    "versions": [
@@ -4429,8 +4487,9 @@
    "shift": 9,
    "width": 3,
    "max": 7,
-   "variant": "radical-red",
-   "note": "radical-red build; var 0x40F2 bits 9-11"
+   "variant": "radical-red-4.1",
+   "note": "radical-red build; var 0x40F2 bits 9-11",
+   "hack": "radical-red"
   },
   {
    "versions": [
@@ -4448,8 +4507,9 @@
    "shift": 12,
    "width": 3,
    "max": 7,
-   "variant": "radical-red",
-   "note": "radical-red build; var 0x40F2 bits 12-14"
+   "variant": "radical-red-4.1",
+   "note": "radical-red build; var 0x40F2 bits 12-14",
+   "hack": "radical-red"
   },
   {
    "versions": [
@@ -4467,8 +4527,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "radical-red",
-   "note": "radical-red build; var 0x40F3 bits 0-2"
+   "variant": "radical-red-4.1",
+   "note": "radical-red build; var 0x40F3 bits 0-2",
+   "hack": "radical-red"
   },
   {
    "versions": [
@@ -4486,8 +4547,9 @@
    "shift": 3,
    "width": 3,
    "max": 7,
-   "variant": "radical-red",
-   "note": "radical-red build; var 0x40F3 bits 3-5"
+   "variant": "radical-red-4.1",
+   "note": "radical-red build; var 0x40F3 bits 3-5",
+   "hack": "radical-red"
   },
   {
    "versions": [
@@ -4505,8 +4567,9 @@
    "shift": 6,
    "width": 3,
    "max": 7,
-   "variant": "radical-red",
-   "note": "radical-red build; var 0x40F3 bits 6-8"
+   "variant": "radical-red-4.1",
+   "note": "radical-red build; var 0x40F3 bits 6-8",
+   "hack": "radical-red"
   },
   {
    "versions": [
@@ -4524,8 +4587,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "unbound",
-   "note": "unbound build; var 0x40EA bits 0-2"
+   "variant": "unbound-2.1.1.1",
+   "note": "unbound build; var 0x40EA bits 0-2",
+   "hack": "unbound, unbound-za"
   },
   {
    "versions": [
@@ -4543,8 +4607,9 @@
    "shift": 3,
    "width": 3,
    "max": 7,
-   "variant": "unbound",
-   "note": "unbound build; var 0x40EA bits 3-5"
+   "variant": "unbound-2.1.1.1",
+   "note": "unbound build; var 0x40EA bits 3-5",
+   "hack": "unbound, unbound-za"
   },
   {
    "versions": [
@@ -4562,8 +4627,9 @@
    "shift": 6,
    "width": 3,
    "max": 7,
-   "variant": "unbound",
-   "note": "unbound build; var 0x40EA bits 6-8"
+   "variant": "unbound-2.1.1.1",
+   "note": "unbound build; var 0x40EA bits 6-8",
+   "hack": "unbound, unbound-za"
   },
   {
    "versions": [
@@ -4581,8 +4647,9 @@
    "shift": 9,
    "width": 3,
    "max": 7,
-   "variant": "unbound",
-   "note": "unbound build; var 0x40EA bits 9-11"
+   "variant": "unbound-2.1.1.1",
+   "note": "unbound build; var 0x40EA bits 9-11",
+   "hack": "unbound, unbound-za"
   },
   {
    "versions": [
@@ -4600,8 +4667,9 @@
    "shift": 12,
    "width": 3,
    "max": 7,
-   "variant": "unbound",
-   "note": "unbound build; var 0x40EA bits 12-14"
+   "variant": "unbound-2.1.1.1",
+   "note": "unbound build; var 0x40EA bits 12-14",
+   "hack": "unbound, unbound-za"
   },
   {
    "versions": [
@@ -4619,8 +4687,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "unbound",
-   "note": "unbound build; var 0x40EC bits 0-2"
+   "variant": "unbound-2.1.1.1",
+   "note": "unbound build; var 0x40EC bits 0-2",
+   "hack": "unbound, unbound-za"
   },
   {
    "versions": [
@@ -4638,8 +4707,9 @@
    "shift": 3,
    "width": 3,
    "max": 7,
-   "variant": "unbound",
-   "note": "unbound build; var 0x40EC bits 3-5"
+   "variant": "unbound-2.1.1.1",
+   "note": "unbound build; var 0x40EC bits 3-5",
+   "hack": "unbound, unbound-za"
   },
   {
    "versions": [
@@ -4657,8 +4727,9 @@
    "shift": 6,
    "width": 3,
    "max": 7,
-   "variant": "unbound",
-   "note": "unbound build; var 0x40EC bits 6-8"
+   "variant": "unbound-2.1.1.1",
+   "note": "unbound build; var 0x40EC bits 6-8",
+   "hack": "unbound, unbound-za"
   },
   {
    "versions": [
@@ -4676,8 +4747,9 @@
    "shift": 9,
    "width": 3,
    "max": 7,
-   "variant": "unbound",
-   "note": "unbound build; var 0x40EC bits 9-11"
+   "variant": "unbound-2.1.1.1",
+   "note": "unbound build; var 0x40EC bits 9-11",
+   "hack": "unbound, unbound-za"
   },
   {
    "versions": [
@@ -4695,8 +4767,9 @@
    "shift": 12,
    "width": 3,
    "max": 7,
-   "variant": "unbound",
-   "note": "unbound build; var 0x40EC bits 12-14"
+   "variant": "unbound-2.1.1.1",
+   "note": "unbound build; var 0x40EC bits 12-14",
+   "hack": "unbound, unbound-za"
   },
   {
    "versions": [
@@ -4714,8 +4787,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "unbound",
-   "note": "unbound build; var 0x40ED bits 0-2"
+   "variant": "unbound-2.1.1.1",
+   "note": "unbound build; var 0x40ED bits 0-2",
+   "hack": "unbound, unbound-za"
   },
   {
    "versions": [
@@ -4733,8 +4807,9 @@
    "shift": 3,
    "width": 3,
    "max": 7,
-   "variant": "unbound",
-   "note": "unbound build; var 0x40ED bits 3-5"
+   "variant": "unbound-2.1.1.1",
+   "note": "unbound build; var 0x40ED bits 3-5",
+   "hack": "unbound, unbound-za"
   },
   {
    "versions": [
@@ -4752,255 +4827,9 @@
    "shift": 6,
    "width": 3,
    "max": 7,
-   "variant": "unbound",
-   "note": "unbound build; var 0x40ED bits 6-8"
-  },
-  {
-   "versions": [
-    "FR",
-    "LG"
-   ],
-   "group": "Rematch wins",
-   "name": "Mirskle: won rematches",
-   "kind": "work16bits",
-   "block": "REMATCH",
-   "lane": "K3",
-   "source": "postgame/gen3-hacks-live/fr/out/source/PIECES+REMATCH+FACILITY255+FACILITYHACKMONS+CHOICES@REMATCH-LIVE,FACILITYHACKMONS-LIVE/unbound-za/build.json",
-   "verified": false,
-   "index": 234,
-   "shift": 0,
-   "width": 3,
-   "max": 7,
-   "variant": "unbound-za",
-   "note": "unbound-za build; var 0x40EA bits 0-2"
-  },
-  {
-   "versions": [
-    "FR",
-    "LG"
-   ],
-   "group": "Rematch wins",
-   "name": "Véga: won rematches",
-   "kind": "work16bits",
-   "block": "REMATCH",
-   "lane": "K3",
-   "source": "postgame/gen3-hacks-live/fr/out/source/PIECES+REMATCH+FACILITY255+FACILITYHACKMONS+CHOICES@REMATCH-LIVE,FACILITYHACKMONS-LIVE/unbound-za/build.json",
-   "verified": false,
-   "index": 234,
-   "shift": 3,
-   "width": 3,
-   "max": 7,
-   "variant": "unbound-za",
-   "note": "unbound-za build; var 0x40EA bits 3-5"
-  },
-  {
-   "versions": [
-    "FR",
-    "LG"
-   ],
-   "group": "Rematch wins",
-   "name": "Alice: won rematches",
-   "kind": "work16bits",
-   "block": "REMATCH",
-   "lane": "K3",
-   "source": "postgame/gen3-hacks-live/fr/out/source/PIECES+REMATCH+FACILITY255+FACILITYHACKMONS+CHOICES@REMATCH-LIVE,FACILITYHACKMONS-LIVE/unbound-za/build.json",
-   "verified": false,
-   "index": 234,
-   "shift": 6,
-   "width": 3,
-   "max": 7,
-   "variant": "unbound-za",
-   "note": "unbound-za build; var 0x40EA bits 6-8"
-  },
-  {
-   "versions": [
-    "FR",
-    "LG"
-   ],
-   "group": "Rematch wins",
-   "name": "Mel: won rematches",
-   "kind": "work16bits",
-   "block": "REMATCH",
-   "lane": "K3",
-   "source": "postgame/gen3-hacks-live/fr/out/source/PIECES+REMATCH+FACILITY255+FACILITYHACKMONS+CHOICES@REMATCH-LIVE,FACILITYHACKMONS-LIVE/unbound-za/build.json",
-   "verified": false,
-   "index": 234,
-   "shift": 9,
-   "width": 3,
-   "max": 7,
-   "variant": "unbound-za",
-   "note": "unbound-za build; var 0x40EA bits 9-11"
-  },
-  {
-   "versions": [
-    "FR",
-    "LG"
-   ],
-   "group": "Rematch wins",
-   "name": "Galavan: won rematches",
-   "kind": "work16bits",
-   "block": "REMATCH",
-   "lane": "K3",
-   "source": "postgame/gen3-hacks-live/fr/out/source/PIECES+REMATCH+FACILITY255+FACILITYHACKMONS+CHOICES@REMATCH-LIVE,FACILITYHACKMONS-LIVE/unbound-za/build.json",
-   "verified": false,
-   "index": 234,
-   "shift": 12,
-   "width": 3,
-   "max": 7,
-   "variant": "unbound-za",
-   "note": "unbound-za build; var 0x40EA bits 12-14"
-  },
-  {
-   "versions": [
-    "FR",
-    "LG"
-   ],
-   "group": "Rematch wins",
-   "name": "Tessy: won rematches",
-   "kind": "work16bits",
-   "block": "REMATCH",
-   "lane": "K3",
-   "source": "postgame/gen3-hacks-live/fr/out/source/PIECES+REMATCH+FACILITY255+FACILITYHACKMONS+CHOICES@REMATCH-LIVE,FACILITYHACKMONS-LIVE/unbound-za/build.json",
-   "verified": false,
-   "index": 236,
-   "shift": 0,
-   "width": 3,
-   "max": 7,
-   "variant": "unbound-za",
-   "note": "unbound-za build; var 0x40EC bits 0-2"
-  },
-  {
-   "versions": [
-    "FR",
-    "LG"
-   ],
-   "group": "Rematch wins",
-   "name": "Big Mo: won rematches",
-   "kind": "work16bits",
-   "block": "REMATCH",
-   "lane": "K3",
-   "source": "postgame/gen3-hacks-live/fr/out/source/PIECES+REMATCH+FACILITY255+FACILITYHACKMONS+CHOICES@REMATCH-LIVE,FACILITYHACKMONS-LIVE/unbound-za/build.json",
-   "verified": false,
-   "index": 236,
-   "shift": 3,
-   "width": 3,
-   "max": 7,
-   "variant": "unbound-za",
-   "note": "unbound-za build; var 0x40EC bits 3-5"
-  },
-  {
-   "versions": [
-    "FR",
-    "LG"
-   ],
-   "group": "Rematch wins",
-   "name": "Benjamin: won rematches",
-   "kind": "work16bits",
-   "block": "REMATCH",
-   "lane": "K3",
-   "source": "postgame/gen3-hacks-live/fr/out/source/PIECES+REMATCH+FACILITY255+FACILITYHACKMONS+CHOICES@REMATCH-LIVE,FACILITYHACKMONS-LIVE/unbound-za/build.json",
-   "verified": false,
-   "index": 236,
-   "shift": 6,
-   "width": 3,
-   "max": 7,
-   "variant": "unbound-za",
-   "note": "unbound-za build; var 0x40EC bits 6-8"
-  },
-  {
-   "versions": [
-    "FR",
-    "LG"
-   ],
-   "group": "Rematch wins",
-   "name": "Moleman: won rematches",
-   "kind": "work16bits",
-   "block": "REMATCH",
-   "lane": "K3",
-   "source": "postgame/gen3-hacks-live/fr/out/source/PIECES+REMATCH+FACILITY255+FACILITYHACKMONS+CHOICES@REMATCH-LIVE,FACILITYHACKMONS-LIVE/unbound-za/build.json",
-   "verified": false,
-   "index": 236,
-   "shift": 9,
-   "width": 3,
-   "max": 7,
-   "variant": "unbound-za",
-   "note": "unbound-za build; var 0x40EC bits 9-11"
-  },
-  {
-   "versions": [
-    "FR",
-    "LG"
-   ],
-   "group": "Rematch wins",
-   "name": "Elias: won rematches",
-   "kind": "work16bits",
-   "block": "REMATCH",
-   "lane": "K3",
-   "source": "postgame/gen3-hacks-live/fr/out/source/PIECES+REMATCH+FACILITY255+FACILITYHACKMONS+CHOICES@REMATCH-LIVE,FACILITYHACKMONS-LIVE/unbound-za/build.json",
-   "verified": false,
-   "index": 236,
-   "shift": 12,
-   "width": 3,
-   "max": 7,
-   "variant": "unbound-za",
-   "note": "unbound-za build; var 0x40EC bits 12-14"
-  },
-  {
-   "versions": [
-    "FR",
-    "LG"
-   ],
-   "group": "Rematch wins",
-   "name": "Arabella: won rematches",
-   "kind": "work16bits",
-   "block": "REMATCH",
-   "lane": "K3",
-   "source": "postgame/gen3-hacks-live/fr/out/source/PIECES+REMATCH+FACILITY255+FACILITYHACKMONS+CHOICES@REMATCH-LIVE,FACILITYHACKMONS-LIVE/unbound-za/build.json",
-   "verified": false,
-   "index": 237,
-   "shift": 0,
-   "width": 3,
-   "max": 7,
-   "variant": "unbound-za",
-   "note": "unbound-za build; var 0x40ED bits 0-2"
-  },
-  {
-   "versions": [
-    "FR",
-    "LG"
-   ],
-   "group": "Rematch wins",
-   "name": "Penny: won rematches",
-   "kind": "work16bits",
-   "block": "REMATCH",
-   "lane": "K3",
-   "source": "postgame/gen3-hacks-live/fr/out/source/PIECES+REMATCH+FACILITY255+FACILITYHACKMONS+CHOICES@REMATCH-LIVE,FACILITYHACKMONS-LIVE/unbound-za/build.json",
-   "verified": false,
-   "index": 237,
-   "shift": 3,
-   "width": 3,
-   "max": 7,
-   "variant": "unbound-za",
-   "note": "unbound-za build; var 0x40ED bits 3-5"
-  },
-  {
-   "versions": [
-    "FR",
-    "LG"
-   ],
-   "group": "Rematch wins",
-   "name": "Champion: won rematches",
-   "kind": "work16bits",
-   "block": "REMATCH",
-   "lane": "K3",
-   "source": "postgame/gen3-hacks-live/fr/out/source/PIECES+REMATCH+FACILITY255+FACILITYHACKMONS+CHOICES@REMATCH-LIVE,FACILITYHACKMONS-LIVE/unbound-za/build.json",
-   "verified": false,
-   "index": 237,
-   "shift": 6,
-   "width": 3,
-   "max": 7,
-   "variant": "unbound-za",
-   "note": "unbound-za build; var 0x40ED bits 6-8"
+   "variant": "unbound-2.1.1.1",
+   "note": "unbound build; var 0x40ED bits 6-8",
+   "hack": "unbound, unbound-za"
   },
   {
    "versions": [
@@ -5018,8 +4847,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "vega",
-   "note": "vega build; var 0x40EC bits 0-2"
+   "variant": "vega-fe-ex-1.4",
+   "note": "vega build; var 0x40EC bits 0-2",
+   "hack": "vega"
   },
   {
    "versions": [
@@ -5037,8 +4867,9 @@
    "shift": 3,
    "width": 3,
    "max": 7,
-   "variant": "vega",
-   "note": "vega build; var 0x40EC bits 3-5"
+   "variant": "vega-fe-ex-1.4",
+   "note": "vega build; var 0x40EC bits 3-5",
+   "hack": "vega"
   },
   {
    "versions": [
@@ -5056,8 +4887,9 @@
    "shift": 6,
    "width": 3,
    "max": 7,
-   "variant": "vega",
-   "note": "vega build; var 0x40EC bits 6-8"
+   "variant": "vega-fe-ex-1.4",
+   "note": "vega build; var 0x40EC bits 6-8",
+   "hack": "vega"
   },
   {
    "versions": [
@@ -5075,8 +4907,9 @@
    "shift": 9,
    "width": 3,
    "max": 7,
-   "variant": "vega",
-   "note": "vega build; var 0x40EC bits 9-11"
+   "variant": "vega-fe-ex-1.4",
+   "note": "vega build; var 0x40EC bits 9-11",
+   "hack": "vega"
   },
   {
    "versions": [
@@ -5094,8 +4927,9 @@
    "shift": 12,
    "width": 3,
    "max": 7,
-   "variant": "vega",
-   "note": "vega build; var 0x40EC bits 12-14"
+   "variant": "vega-fe-ex-1.4",
+   "note": "vega build; var 0x40EC bits 12-14",
+   "hack": "vega"
   },
   {
    "versions": [
@@ -5113,8 +4947,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "vega",
-   "note": "vega build; var 0x40ED bits 0-2"
+   "variant": "vega-fe-ex-1.4",
+   "note": "vega build; var 0x40ED bits 0-2",
+   "hack": "vega"
   },
   {
    "versions": [
@@ -5132,8 +4967,9 @@
    "shift": 3,
    "width": 3,
    "max": 7,
-   "variant": "vega",
-   "note": "vega build; var 0x40ED bits 3-5"
+   "variant": "vega-fe-ex-1.4",
+   "note": "vega build; var 0x40ED bits 3-5",
+   "hack": "vega"
   },
   {
    "versions": [
@@ -5151,8 +4987,9 @@
    "shift": 6,
    "width": 3,
    "max": 7,
-   "variant": "vega",
-   "note": "vega build; var 0x40ED bits 6-8"
+   "variant": "vega-fe-ex-1.4",
+   "note": "vega build; var 0x40ED bits 6-8",
+   "hack": "vega"
   },
   {
    "versions": [
@@ -5170,8 +5007,9 @@
    "shift": 9,
    "width": 3,
    "max": 7,
-   "variant": "vega",
-   "note": "vega build; var 0x40ED bits 9-11"
+   "variant": "vega-fe-ex-1.4",
+   "note": "vega build; var 0x40ED bits 9-11",
+   "hack": "vega"
   },
   {
    "versions": [
@@ -5189,8 +5027,9 @@
    "shift": 12,
    "width": 3,
    "max": 7,
-   "variant": "vega",
-   "note": "vega build; var 0x40ED bits 12-14"
+   "variant": "vega-fe-ex-1.4",
+   "note": "vega build; var 0x40ED bits 12-14",
+   "hack": "vega"
   },
   {
    "versions": [
@@ -5208,8 +5047,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "vega",
-   "note": "vega build; var 0x40EE bits 0-2"
+   "variant": "vega-fe-ex-1.4",
+   "note": "vega build; var 0x40EE bits 0-2",
+   "hack": "vega"
   },
   {
    "versions": [
@@ -5227,8 +5067,9 @@
    "shift": 3,
    "width": 3,
    "max": 7,
-   "variant": "vega",
-   "note": "vega build; var 0x40EE bits 3-5"
+   "variant": "vega-fe-ex-1.4",
+   "note": "vega build; var 0x40EE bits 3-5",
+   "hack": "vega"
   },
   {
    "versions": [
@@ -5246,8 +5087,9 @@
    "shift": 6,
    "width": 3,
    "max": 7,
-   "variant": "vega",
-   "note": "vega build; var 0x40EE bits 6-8"
+   "variant": "vega-fe-ex-1.4",
+   "note": "vega build; var 0x40EE bits 6-8",
+   "hack": "vega"
   },
   {
    "versions": [
@@ -5264,8 +5106,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "inclement",
-   "note": "inclement build; var 0x40F9 bits 0-2"
+   "variant": "inclement-emerald-1.13-c1.5",
+   "note": "inclement build; var 0x40F9 bits 0-2",
+   "hack": "inclement"
   },
   {
    "versions": [
@@ -5282,8 +5125,9 @@
    "shift": 3,
    "width": 3,
    "max": 7,
-   "variant": "inclement",
-   "note": "inclement build; var 0x40F9 bits 3-5"
+   "variant": "inclement-emerald-1.13-c1.5",
+   "note": "inclement build; var 0x40F9 bits 3-5",
+   "hack": "inclement"
   },
   {
    "versions": [
@@ -5300,8 +5144,9 @@
    "shift": 6,
    "width": 3,
    "max": 7,
-   "variant": "inclement",
-   "note": "inclement build; var 0x40F9 bits 6-8"
+   "variant": "inclement-emerald-1.13-c1.5",
+   "note": "inclement build; var 0x40F9 bits 6-8",
+   "hack": "inclement"
   },
   {
    "versions": [
@@ -5318,8 +5163,9 @@
    "shift": 9,
    "width": 3,
    "max": 7,
-   "variant": "inclement",
-   "note": "inclement build; var 0x40F9 bits 9-11"
+   "variant": "inclement-emerald-1.13-c1.5",
+   "note": "inclement build; var 0x40F9 bits 9-11",
+   "hack": "inclement"
   },
   {
    "versions": [
@@ -5336,8 +5182,9 @@
    "shift": 12,
    "width": 3,
    "max": 7,
-   "variant": "inclement",
-   "note": "inclement build; var 0x40F9 bits 12-14"
+   "variant": "inclement-emerald-1.13-c1.5",
+   "note": "inclement build; var 0x40F9 bits 12-14",
+   "hack": "inclement"
   },
   {
    "versions": [
@@ -5354,8 +5201,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "inclement",
-   "note": "inclement build; var 0x40FA bits 0-2"
+   "variant": "inclement-emerald-1.13-c1.5",
+   "note": "inclement build; var 0x40FA bits 0-2",
+   "hack": "inclement"
   },
   {
    "versions": [
@@ -5372,8 +5220,9 @@
    "shift": 3,
    "width": 3,
    "max": 7,
-   "variant": "inclement",
-   "note": "inclement build; var 0x40FA bits 3-5"
+   "variant": "inclement-emerald-1.13-c1.5",
+   "note": "inclement build; var 0x40FA bits 3-5",
+   "hack": "inclement"
   },
   {
    "versions": [
@@ -5390,8 +5239,9 @@
    "shift": 6,
    "width": 3,
    "max": 7,
-   "variant": "inclement",
-   "note": "inclement build; var 0x40FA bits 6-8"
+   "variant": "inclement-emerald-1.13-c1.5",
+   "note": "inclement build; var 0x40FA bits 6-8",
+   "hack": "inclement"
   },
   {
    "versions": [
@@ -5408,8 +5258,9 @@
    "shift": 9,
    "width": 3,
    "max": 7,
-   "variant": "inclement",
-   "note": "inclement build; var 0x40FA bits 9-11"
+   "variant": "inclement-emerald-1.13-c1.5",
+   "note": "inclement build; var 0x40FA bits 9-11",
+   "hack": "inclement"
   },
   {
    "versions": [
@@ -5426,8 +5277,9 @@
    "shift": 12,
    "width": 3,
    "max": 7,
-   "variant": "inclement",
-   "note": "inclement build; var 0x40FA bits 12-14"
+   "variant": "inclement-emerald-1.13-c1.5",
+   "note": "inclement build; var 0x40FA bits 12-14",
+   "hack": "inclement"
   },
   {
    "versions": [
@@ -5444,8 +5296,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "inclement",
-   "note": "inclement build; var 0x40FB bits 0-2"
+   "variant": "inclement-emerald-1.13-c1.5",
+   "note": "inclement build; var 0x40FB bits 0-2",
+   "hack": "inclement"
   },
   {
    "versions": [
@@ -5462,8 +5315,9 @@
    "shift": 3,
    "width": 3,
    "max": 7,
-   "variant": "inclement",
-   "note": "inclement build; var 0x40FB bits 3-5"
+   "variant": "inclement-emerald-1.13-c1.5",
+   "note": "inclement build; var 0x40FB bits 3-5",
+   "hack": "inclement"
   },
   {
    "versions": [
@@ -5480,8 +5334,9 @@
    "shift": 6,
    "width": 3,
    "max": 7,
-   "variant": "inclement",
-   "note": "inclement build; var 0x40FB bits 6-8"
+   "variant": "inclement-emerald-1.13-c1.5",
+   "note": "inclement build; var 0x40FB bits 6-8",
+   "hack": "inclement"
   },
   {
    "versions": [
@@ -5496,8 +5351,9 @@
    "verified": false,
    "index": 252,
    "max": 13,
-   "variant": "inclement",
-   "note": "inclement build; var 0x40FC"
+   "variant": "inclement-emerald-1.13-c1.5",
+   "note": "inclement build; var 0x40FC",
+   "hack": "inclement"
   },
   {
    "versions": [
@@ -5514,8 +5370,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "lazarus",
-   "note": "lazarus build; var 0x40F8 bits 0-2"
+   "variant": "lazarus-2",
+   "note": "lazarus build; var 0x40F8 bits 0-2",
+   "hack": "lazarus"
   },
   {
    "versions": [
@@ -5532,8 +5389,9 @@
    "shift": 3,
    "width": 3,
    "max": 7,
-   "variant": "lazarus",
-   "note": "lazarus build; var 0x40F8 bits 3-5"
+   "variant": "lazarus-2",
+   "note": "lazarus build; var 0x40F8 bits 3-5",
+   "hack": "lazarus"
   },
   {
    "versions": [
@@ -5550,8 +5408,9 @@
    "shift": 6,
    "width": 3,
    "max": 7,
-   "variant": "lazarus",
-   "note": "lazarus build; var 0x40F8 bits 6-8"
+   "variant": "lazarus-2",
+   "note": "lazarus build; var 0x40F8 bits 6-8",
+   "hack": "lazarus"
   },
   {
    "versions": [
@@ -5568,8 +5427,9 @@
    "shift": 9,
    "width": 3,
    "max": 7,
-   "variant": "lazarus",
-   "note": "lazarus build; var 0x40F8 bits 9-11"
+   "variant": "lazarus-2",
+   "note": "lazarus build; var 0x40F8 bits 9-11",
+   "hack": "lazarus"
   },
   {
    "versions": [
@@ -5586,8 +5446,9 @@
    "shift": 12,
    "width": 3,
    "max": 7,
-   "variant": "lazarus",
-   "note": "lazarus build; var 0x40F8 bits 12-14"
+   "variant": "lazarus-2",
+   "note": "lazarus build; var 0x40F8 bits 12-14",
+   "hack": "lazarus"
   },
   {
    "versions": [
@@ -5604,8 +5465,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "lazarus",
-   "note": "lazarus build; var 0x40F9 bits 0-2"
+   "variant": "lazarus-2",
+   "note": "lazarus build; var 0x40F9 bits 0-2",
+   "hack": "lazarus"
   },
   {
    "versions": [
@@ -5622,8 +5484,9 @@
    "shift": 3,
    "width": 3,
    "max": 7,
-   "variant": "lazarus",
-   "note": "lazarus build; var 0x40F9 bits 3-5"
+   "variant": "lazarus-2",
+   "note": "lazarus build; var 0x40F9 bits 3-5",
+   "hack": "lazarus"
   },
   {
    "versions": [
@@ -5640,8 +5503,9 @@
    "shift": 6,
    "width": 3,
    "max": 7,
-   "variant": "lazarus",
-   "note": "lazarus build; var 0x40F9 bits 6-8"
+   "variant": "lazarus-2",
+   "note": "lazarus build; var 0x40F9 bits 6-8",
+   "hack": "lazarus"
   },
   {
    "versions": [
@@ -5658,8 +5522,9 @@
    "shift": 9,
    "width": 3,
    "max": 7,
-   "variant": "lazarus",
-   "note": "lazarus build; var 0x40F9 bits 9-11"
+   "variant": "lazarus-2",
+   "note": "lazarus build; var 0x40F9 bits 9-11",
+   "hack": "lazarus"
   },
   {
    "versions": [
@@ -5676,8 +5541,9 @@
    "shift": 12,
    "width": 3,
    "max": 7,
-   "variant": "lazarus",
-   "note": "lazarus build; var 0x40F9 bits 12-14"
+   "variant": "lazarus-2",
+   "note": "lazarus build; var 0x40F9 bits 12-14",
+   "hack": "lazarus"
   },
   {
    "versions": [
@@ -5694,8 +5560,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "lazarus",
-   "note": "lazarus build; var 0x40FA bits 0-2"
+   "variant": "lazarus-2",
+   "note": "lazarus build; var 0x40FA bits 0-2",
+   "hack": "lazarus"
   },
   {
    "versions": [
@@ -5712,8 +5579,9 @@
    "shift": 3,
    "width": 3,
    "max": 7,
-   "variant": "lazarus",
-   "note": "lazarus build; var 0x40FA bits 3-5"
+   "variant": "lazarus-2",
+   "note": "lazarus build; var 0x40FA bits 3-5",
+   "hack": "lazarus"
   },
   {
    "versions": [
@@ -5730,8 +5598,9 @@
    "shift": 6,
    "width": 3,
    "max": 7,
-   "variant": "lazarus",
-   "note": "lazarus build; var 0x40FA bits 6-8"
+   "variant": "lazarus-2",
+   "note": "lazarus build; var 0x40FA bits 6-8",
+   "hack": "lazarus"
   },
   {
    "versions": [
@@ -5748,8 +5617,9 @@
    "shift": 9,
    "width": 3,
    "max": 7,
-   "variant": "lazarus",
-   "note": "lazarus build; var 0x40FA bits 9-11"
+   "variant": "lazarus-2",
+   "note": "lazarus build; var 0x40FA bits 9-11",
+   "hack": "lazarus"
   },
   {
    "versions": [
@@ -5766,8 +5636,9 @@
    "shift": 12,
    "width": 3,
    "max": 7,
-   "variant": "lazarus",
-   "note": "lazarus build; var 0x40FA bits 12-14"
+   "variant": "lazarus-2",
+   "note": "lazarus build; var 0x40FA bits 12-14",
+   "hack": "lazarus"
   },
   {
    "versions": [
@@ -5784,8 +5655,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "lazarus",
-   "note": "lazarus build; var 0x40FB bits 0-2"
+   "variant": "lazarus-2",
+   "note": "lazarus build; var 0x40FB bits 0-2",
+   "hack": "lazarus"
   },
   {
    "versions": [
@@ -5802,8 +5674,9 @@
    "shift": 3,
    "width": 3,
    "max": 7,
-   "variant": "lazarus",
-   "note": "lazarus build; var 0x40FB bits 3-5"
+   "variant": "lazarus-2",
+   "note": "lazarus build; var 0x40FB bits 3-5",
+   "hack": "lazarus"
   },
   {
    "versions": [
@@ -5820,8 +5693,9 @@
    "shift": 6,
    "width": 3,
    "max": 7,
-   "variant": "lazarus",
-   "note": "lazarus build; var 0x40FB bits 6-8"
+   "variant": "lazarus-2",
+   "note": "lazarus build; var 0x40FB bits 6-8",
+   "hack": "lazarus"
   },
   {
    "versions": [
@@ -5838,8 +5712,9 @@
    "shift": 9,
    "width": 3,
    "max": 7,
-   "variant": "lazarus",
-   "note": "lazarus build; var 0x40FB bits 9-11"
+   "variant": "lazarus-2",
+   "note": "lazarus build; var 0x40FB bits 9-11",
+   "hack": "lazarus"
   },
   {
    "versions": [
@@ -5856,8 +5731,9 @@
    "shift": 12,
    "width": 3,
    "max": 7,
-   "variant": "lazarus",
-   "note": "lazarus build; var 0x40FB bits 12-14"
+   "variant": "lazarus-2",
+   "note": "lazarus build; var 0x40FB bits 12-14",
+   "hack": "lazarus"
   },
   {
    "versions": [
@@ -5874,8 +5750,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "lazarus",
-   "note": "lazarus build; var 0x40FC bits 0-2"
+   "variant": "lazarus-2",
+   "note": "lazarus build; var 0x40FC bits 0-2",
+   "hack": "lazarus"
   },
   {
    "versions": [
@@ -5890,8 +5767,9 @@
    "verified": false,
    "index": 253,
    "max": 21,
-   "variant": "lazarus",
-   "note": "lazarus build; var 0x40FD"
+   "variant": "lazarus-2",
+   "note": "lazarus build; var 0x40FD",
+   "hack": "lazarus"
   },
   {
    "versions": [
@@ -5908,8 +5786,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "scorched-silver",
-   "note": "scorched-silver build; var 0x40FA bits 0-2"
+   "variant": "scorched-silver-1.3",
+   "note": "scorched-silver build; var 0x40FA bits 0-2",
+   "hack": "scorched-silver"
   },
   {
    "versions": [
@@ -5926,8 +5805,9 @@
    "shift": 3,
    "width": 3,
    "max": 7,
-   "variant": "scorched-silver",
-   "note": "scorched-silver build; var 0x40FA bits 3-5"
+   "variant": "scorched-silver-1.3",
+   "note": "scorched-silver build; var 0x40FA bits 3-5",
+   "hack": "scorched-silver"
   },
   {
    "versions": [
@@ -5944,8 +5824,9 @@
    "shift": 6,
    "width": 3,
    "max": 7,
-   "variant": "scorched-silver",
-   "note": "scorched-silver build; var 0x40FA bits 6-8"
+   "variant": "scorched-silver-1.3",
+   "note": "scorched-silver build; var 0x40FA bits 6-8",
+   "hack": "scorched-silver"
   },
   {
    "versions": [
@@ -5962,8 +5843,9 @@
    "shift": 9,
    "width": 3,
    "max": 7,
-   "variant": "scorched-silver",
-   "note": "scorched-silver build; var 0x40FA bits 9-11"
+   "variant": "scorched-silver-1.3",
+   "note": "scorched-silver build; var 0x40FA bits 9-11",
+   "hack": "scorched-silver"
   },
   {
    "versions": [
@@ -5980,8 +5862,9 @@
    "shift": 12,
    "width": 3,
    "max": 7,
-   "variant": "scorched-silver",
-   "note": "scorched-silver build; var 0x40FA bits 12-14"
+   "variant": "scorched-silver-1.3",
+   "note": "scorched-silver build; var 0x40FA bits 12-14",
+   "hack": "scorched-silver"
   },
   {
    "versions": [
@@ -5998,8 +5881,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "scorched-silver",
-   "note": "scorched-silver build; var 0x40FB bits 0-2"
+   "variant": "scorched-silver-1.3",
+   "note": "scorched-silver build; var 0x40FB bits 0-2",
+   "hack": "scorched-silver"
   },
   {
    "versions": [
@@ -6016,8 +5900,9 @@
    "shift": 3,
    "width": 3,
    "max": 7,
-   "variant": "scorched-silver",
-   "note": "scorched-silver build; var 0x40FB bits 3-5"
+   "variant": "scorched-silver-1.3",
+   "note": "scorched-silver build; var 0x40FB bits 3-5",
+   "hack": "scorched-silver"
   },
   {
    "versions": [
@@ -6034,8 +5919,9 @@
    "shift": 6,
    "width": 3,
    "max": 7,
-   "variant": "scorched-silver",
-   "note": "scorched-silver build; var 0x40FB bits 6-8"
+   "variant": "scorched-silver-1.3",
+   "note": "scorched-silver build; var 0x40FB bits 6-8",
+   "hack": "scorched-silver"
   },
   {
    "versions": [
@@ -6052,8 +5938,9 @@
    "shift": 9,
    "width": 3,
    "max": 7,
-   "variant": "scorched-silver",
-   "note": "scorched-silver build; var 0x40FB bits 9-11"
+   "variant": "scorched-silver-1.3",
+   "note": "scorched-silver build; var 0x40FB bits 9-11",
+   "hack": "scorched-silver"
   },
   {
    "versions": [
@@ -6070,8 +5957,9 @@
    "shift": 12,
    "width": 3,
    "max": 7,
-   "variant": "scorched-silver",
-   "note": "scorched-silver build; var 0x40FB bits 12-14"
+   "variant": "scorched-silver-1.3",
+   "note": "scorched-silver build; var 0x40FB bits 12-14",
+   "hack": "scorched-silver"
   },
   {
    "versions": [
@@ -6088,8 +5976,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "scorched-silver",
-   "note": "scorched-silver build; var 0x40FC bits 0-2"
+   "variant": "scorched-silver-1.3",
+   "note": "scorched-silver build; var 0x40FC bits 0-2",
+   "hack": "scorched-silver"
   },
   {
    "versions": [
@@ -6106,8 +5995,9 @@
    "shift": 3,
    "width": 3,
    "max": 7,
-   "variant": "scorched-silver",
-   "note": "scorched-silver build; var 0x40FC bits 3-5"
+   "variant": "scorched-silver-1.3",
+   "note": "scorched-silver build; var 0x40FC bits 3-5",
+   "hack": "scorched-silver"
   },
   {
    "versions": [
@@ -6124,8 +6014,9 @@
    "shift": 6,
    "width": 3,
    "max": 7,
-   "variant": "scorched-silver",
-   "note": "scorched-silver build; var 0x40FC bits 6-8"
+   "variant": "scorched-silver-1.3",
+   "note": "scorched-silver build; var 0x40FC bits 6-8",
+   "hack": "scorched-silver"
   },
   {
    "versions": [
@@ -6142,8 +6033,9 @@
    "shift": 9,
    "width": 3,
    "max": 7,
-   "variant": "scorched-silver",
-   "note": "scorched-silver build; var 0x40FC bits 9-11"
+   "variant": "scorched-silver-1.3",
+   "note": "scorched-silver build; var 0x40FC bits 9-11",
+   "hack": "scorched-silver"
   },
   {
    "versions": [
@@ -6158,8 +6050,9 @@
    "verified": false,
    "index": 253,
    "max": 14,
-   "variant": "scorched-silver",
-   "note": "scorched-silver build; var 0x40FD"
+   "variant": "scorched-silver-1.3",
+   "note": "scorched-silver build; var 0x40FD",
+   "hack": "scorched-silver"
   },
   {
    "versions": [
@@ -6176,8 +6069,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "seaglass",
-   "note": "seaglass build; var 0x40F7 bits 0-2"
+   "variant": "seaglass-3.0",
+   "note": "seaglass build; var 0x40F7 bits 0-2",
+   "hack": "seaglass"
   },
   {
    "versions": [
@@ -6194,8 +6088,9 @@
    "shift": 3,
    "width": 3,
    "max": 7,
-   "variant": "seaglass",
-   "note": "seaglass build; var 0x40F7 bits 3-5"
+   "variant": "seaglass-3.0",
+   "note": "seaglass build; var 0x40F7 bits 3-5",
+   "hack": "seaglass"
   },
   {
    "versions": [
@@ -6212,8 +6107,9 @@
    "shift": 6,
    "width": 3,
    "max": 7,
-   "variant": "seaglass",
-   "note": "seaglass build; var 0x40F7 bits 6-8"
+   "variant": "seaglass-3.0",
+   "note": "seaglass build; var 0x40F7 bits 6-8",
+   "hack": "seaglass"
   },
   {
    "versions": [
@@ -6230,8 +6126,9 @@
    "shift": 9,
    "width": 3,
    "max": 7,
-   "variant": "seaglass",
-   "note": "seaglass build; var 0x40F7 bits 9-11"
+   "variant": "seaglass-3.0",
+   "note": "seaglass build; var 0x40F7 bits 9-11",
+   "hack": "seaglass"
   },
   {
    "versions": [
@@ -6248,8 +6145,9 @@
    "shift": 12,
    "width": 3,
    "max": 7,
-   "variant": "seaglass",
-   "note": "seaglass build; var 0x40F7 bits 12-14"
+   "variant": "seaglass-3.0",
+   "note": "seaglass build; var 0x40F7 bits 12-14",
+   "hack": "seaglass"
   },
   {
    "versions": [
@@ -6266,8 +6164,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "seaglass",
-   "note": "seaglass build; var 0x40F8 bits 0-2"
+   "variant": "seaglass-3.0",
+   "note": "seaglass build; var 0x40F8 bits 0-2",
+   "hack": "seaglass"
   },
   {
    "versions": [
@@ -6284,8 +6183,9 @@
    "shift": 3,
    "width": 3,
    "max": 7,
-   "variant": "seaglass",
-   "note": "seaglass build; var 0x40F8 bits 3-5"
+   "variant": "seaglass-3.0",
+   "note": "seaglass build; var 0x40F8 bits 3-5",
+   "hack": "seaglass"
   },
   {
    "versions": [
@@ -6302,8 +6202,9 @@
    "shift": 6,
    "width": 3,
    "max": 7,
-   "variant": "seaglass",
-   "note": "seaglass build; var 0x40F8 bits 6-8"
+   "variant": "seaglass-3.0",
+   "note": "seaglass build; var 0x40F8 bits 6-8",
+   "hack": "seaglass"
   },
   {
    "versions": [
@@ -6320,8 +6221,9 @@
    "shift": 9,
    "width": 3,
    "max": 7,
-   "variant": "seaglass",
-   "note": "seaglass build; var 0x40F8 bits 9-11"
+   "variant": "seaglass-3.0",
+   "note": "seaglass build; var 0x40F8 bits 9-11",
+   "hack": "seaglass"
   },
   {
    "versions": [
@@ -6338,8 +6240,9 @@
    "shift": 12,
    "width": 3,
    "max": 7,
-   "variant": "seaglass",
-   "note": "seaglass build; var 0x40F8 bits 12-14"
+   "variant": "seaglass-3.0",
+   "note": "seaglass build; var 0x40F8 bits 12-14",
+   "hack": "seaglass"
   },
   {
    "versions": [
@@ -6356,8 +6259,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "seaglass",
-   "note": "seaglass build; var 0x40F9 bits 0-2"
+   "variant": "seaglass-3.0",
+   "note": "seaglass build; var 0x40F9 bits 0-2",
+   "hack": "seaglass"
   },
   {
    "versions": [
@@ -6374,8 +6278,9 @@
    "shift": 3,
    "width": 3,
    "max": 7,
-   "variant": "seaglass",
-   "note": "seaglass build; var 0x40F9 bits 3-5"
+   "variant": "seaglass-3.0",
+   "note": "seaglass build; var 0x40F9 bits 3-5",
+   "hack": "seaglass"
   },
   {
    "versions": [
@@ -6392,8 +6297,9 @@
    "shift": 6,
    "width": 3,
    "max": 7,
-   "variant": "seaglass",
-   "note": "seaglass build; var 0x40F9 bits 6-8"
+   "variant": "seaglass-3.0",
+   "note": "seaglass build; var 0x40F9 bits 6-8",
+   "hack": "seaglass"
   },
   {
    "versions": [
@@ -6408,8 +6314,9 @@
    "verified": false,
    "index": 250,
    "max": 13,
-   "variant": "seaglass",
-   "note": "seaglass build; var 0x40FA"
+   "variant": "seaglass-3.0",
+   "note": "seaglass build; var 0x40FA",
+   "hack": "seaglass"
   },
   {
    "versions": [
@@ -6426,8 +6333,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "super-mariomon",
-   "note": "super-mariomon build; var 0x40FA bits 0-2"
+   "variant": "super-mariomon-1.5.1",
+   "note": "super-mariomon build; var 0x40FA bits 0-2",
+   "hack": "super-mariomon"
   },
   {
    "versions": [
@@ -6444,8 +6352,9 @@
    "shift": 3,
    "width": 3,
    "max": 7,
-   "variant": "super-mariomon",
-   "note": "super-mariomon build; var 0x40FA bits 3-5"
+   "variant": "super-mariomon-1.5.1",
+   "note": "super-mariomon build; var 0x40FA bits 3-5",
+   "hack": "super-mariomon"
   },
   {
    "versions": [
@@ -6462,8 +6371,9 @@
    "shift": 6,
    "width": 3,
    "max": 7,
-   "variant": "super-mariomon",
-   "note": "super-mariomon build; var 0x40FA bits 6-8"
+   "variant": "super-mariomon-1.5.1",
+   "note": "super-mariomon build; var 0x40FA bits 6-8",
+   "hack": "super-mariomon"
   },
   {
    "versions": [
@@ -6480,8 +6390,9 @@
    "shift": 9,
    "width": 3,
    "max": 7,
-   "variant": "super-mariomon",
-   "note": "super-mariomon build; var 0x40FA bits 9-11"
+   "variant": "super-mariomon-1.5.1",
+   "note": "super-mariomon build; var 0x40FA bits 9-11",
+   "hack": "super-mariomon"
   },
   {
    "versions": [
@@ -6498,8 +6409,9 @@
    "shift": 12,
    "width": 3,
    "max": 7,
-   "variant": "super-mariomon",
-   "note": "super-mariomon build; var 0x40FA bits 12-14"
+   "variant": "super-mariomon-1.5.1",
+   "note": "super-mariomon build; var 0x40FA bits 12-14",
+   "hack": "super-mariomon"
   },
   {
    "versions": [
@@ -6516,8 +6428,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "super-mariomon",
-   "note": "super-mariomon build; var 0x40FB bits 0-2"
+   "variant": "super-mariomon-1.5.1",
+   "note": "super-mariomon build; var 0x40FB bits 0-2",
+   "hack": "super-mariomon"
   },
   {
    "versions": [
@@ -6534,8 +6447,9 @@
    "shift": 3,
    "width": 3,
    "max": 7,
-   "variant": "super-mariomon",
-   "note": "super-mariomon build; var 0x40FB bits 3-5"
+   "variant": "super-mariomon-1.5.1",
+   "note": "super-mariomon build; var 0x40FB bits 3-5",
+   "hack": "super-mariomon"
   },
   {
    "versions": [
@@ -6552,8 +6466,9 @@
    "shift": 6,
    "width": 3,
    "max": 7,
-   "variant": "super-mariomon",
-   "note": "super-mariomon build; var 0x40FB bits 6-8"
+   "variant": "super-mariomon-1.5.1",
+   "note": "super-mariomon build; var 0x40FB bits 6-8",
+   "hack": "super-mariomon"
   },
   {
    "versions": [
@@ -6570,8 +6485,9 @@
    "shift": 9,
    "width": 3,
    "max": 7,
-   "variant": "super-mariomon",
-   "note": "super-mariomon build; var 0x40FB bits 9-11"
+   "variant": "super-mariomon-1.5.1",
+   "note": "super-mariomon build; var 0x40FB bits 9-11",
+   "hack": "super-mariomon"
   },
   {
    "versions": [
@@ -6588,8 +6504,9 @@
    "shift": 12,
    "width": 3,
    "max": 7,
-   "variant": "super-mariomon",
-   "note": "super-mariomon build; var 0x40FB bits 12-14"
+   "variant": "super-mariomon-1.5.1",
+   "note": "super-mariomon build; var 0x40FB bits 12-14",
+   "hack": "super-mariomon"
   },
   {
    "versions": [
@@ -6606,8 +6523,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "super-mariomon",
-   "note": "super-mariomon build; var 0x40FC bits 0-2"
+   "variant": "super-mariomon-1.5.1",
+   "note": "super-mariomon build; var 0x40FC bits 0-2",
+   "hack": "super-mariomon"
   },
   {
    "versions": [
@@ -6624,8 +6542,9 @@
    "shift": 3,
    "width": 3,
    "max": 7,
-   "variant": "super-mariomon",
-   "note": "super-mariomon build; var 0x40FC bits 3-5"
+   "variant": "super-mariomon-1.5.1",
+   "note": "super-mariomon build; var 0x40FC bits 3-5",
+   "hack": "super-mariomon"
   },
   {
    "versions": [
@@ -6642,8 +6561,9 @@
    "shift": 6,
    "width": 3,
    "max": 7,
-   "variant": "super-mariomon",
-   "note": "super-mariomon build; var 0x40FC bits 6-8"
+   "variant": "super-mariomon-1.5.1",
+   "note": "super-mariomon build; var 0x40FC bits 6-8",
+   "hack": "super-mariomon"
   },
   {
    "versions": [
@@ -6660,8 +6580,9 @@
    "shift": 9,
    "width": 3,
    "max": 7,
-   "variant": "super-mariomon",
-   "note": "super-mariomon build; var 0x40FC bits 9-11"
+   "variant": "super-mariomon-1.5.1",
+   "note": "super-mariomon build; var 0x40FC bits 9-11",
+   "hack": "super-mariomon"
   },
   {
    "versions": [
@@ -6676,8 +6597,9 @@
    "verified": false,
    "index": 253,
    "max": 14,
-   "variant": "super-mariomon",
-   "note": "super-mariomon build; var 0x40FD"
+   "variant": "super-mariomon-1.5.1",
+   "note": "super-mariomon build; var 0x40FD",
+   "hack": "super-mariomon"
   },
   {
    "versions": [
@@ -6694,8 +6616,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "tre-johto",
-   "note": "tre-johto build; var 0x40F9 bits 0-2"
+   "variant": "tre-johto-2025-04-30",
+   "note": "tre-johto build; var 0x40F9 bits 0-2",
+   "hack": "tre-johto"
   },
   {
    "versions": [
@@ -6712,8 +6635,9 @@
    "shift": 3,
    "width": 3,
    "max": 7,
-   "variant": "tre-johto",
-   "note": "tre-johto build; var 0x40F9 bits 3-5"
+   "variant": "tre-johto-2025-04-30",
+   "note": "tre-johto build; var 0x40F9 bits 3-5",
+   "hack": "tre-johto"
   },
   {
    "versions": [
@@ -6730,8 +6654,9 @@
    "shift": 6,
    "width": 3,
    "max": 7,
-   "variant": "tre-johto",
-   "note": "tre-johto build; var 0x40F9 bits 6-8"
+   "variant": "tre-johto-2025-04-30",
+   "note": "tre-johto build; var 0x40F9 bits 6-8",
+   "hack": "tre-johto"
   },
   {
    "versions": [
@@ -6748,8 +6673,9 @@
    "shift": 9,
    "width": 3,
    "max": 7,
-   "variant": "tre-johto",
-   "note": "tre-johto build; var 0x40F9 bits 9-11"
+   "variant": "tre-johto-2025-04-30",
+   "note": "tre-johto build; var 0x40F9 bits 9-11",
+   "hack": "tre-johto"
   },
   {
    "versions": [
@@ -6766,8 +6692,9 @@
    "shift": 12,
    "width": 3,
    "max": 7,
-   "variant": "tre-johto",
-   "note": "tre-johto build; var 0x40F9 bits 12-14"
+   "variant": "tre-johto-2025-04-30",
+   "note": "tre-johto build; var 0x40F9 bits 12-14",
+   "hack": "tre-johto"
   },
   {
    "versions": [
@@ -6784,8 +6711,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "tre-johto",
-   "note": "tre-johto build; var 0x40FA bits 0-2"
+   "variant": "tre-johto-2025-04-30",
+   "note": "tre-johto build; var 0x40FA bits 0-2",
+   "hack": "tre-johto"
   },
   {
    "versions": [
@@ -6802,8 +6730,9 @@
    "shift": 3,
    "width": 3,
    "max": 7,
-   "variant": "tre-johto",
-   "note": "tre-johto build; var 0x40FA bits 3-5"
+   "variant": "tre-johto-2025-04-30",
+   "note": "tre-johto build; var 0x40FA bits 3-5",
+   "hack": "tre-johto"
   },
   {
    "versions": [
@@ -6820,8 +6749,9 @@
    "shift": 6,
    "width": 3,
    "max": 7,
-   "variant": "tre-johto",
-   "note": "tre-johto build; var 0x40FA bits 6-8"
+   "variant": "tre-johto-2025-04-30",
+   "note": "tre-johto build; var 0x40FA bits 6-8",
+   "hack": "tre-johto"
   },
   {
    "versions": [
@@ -6838,8 +6768,9 @@
    "shift": 9,
    "width": 3,
    "max": 7,
-   "variant": "tre-johto",
-   "note": "tre-johto build; var 0x40FA bits 9-11"
+   "variant": "tre-johto-2025-04-30",
+   "note": "tre-johto build; var 0x40FA bits 9-11",
+   "hack": "tre-johto"
   },
   {
    "versions": [
@@ -6856,8 +6787,9 @@
    "shift": 12,
    "width": 3,
    "max": 7,
-   "variant": "tre-johto",
-   "note": "tre-johto build; var 0x40FA bits 12-14"
+   "variant": "tre-johto-2025-04-30",
+   "note": "tre-johto build; var 0x40FA bits 12-14",
+   "hack": "tre-johto"
   },
   {
    "versions": [
@@ -6874,8 +6806,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "tre-johto",
-   "note": "tre-johto build; var 0x40FB bits 0-2"
+   "variant": "tre-johto-2025-04-30",
+   "note": "tre-johto build; var 0x40FB bits 0-2",
+   "hack": "tre-johto"
   },
   {
    "versions": [
@@ -6892,8 +6825,9 @@
    "shift": 3,
    "width": 3,
    "max": 7,
-   "variant": "tre-johto",
-   "note": "tre-johto build; var 0x40FB bits 3-5"
+   "variant": "tre-johto-2025-04-30",
+   "note": "tre-johto build; var 0x40FB bits 3-5",
+   "hack": "tre-johto"
   },
   {
    "versions": [
@@ -6910,8 +6844,9 @@
    "shift": 6,
    "width": 3,
    "max": 7,
-   "variant": "tre-johto",
-   "note": "tre-johto build; var 0x40FB bits 6-8"
+   "variant": "tre-johto-2025-04-30",
+   "note": "tre-johto build; var 0x40FB bits 6-8",
+   "hack": "tre-johto"
   },
   {
    "versions": [
@@ -6928,8 +6863,9 @@
    "shift": 9,
    "width": 3,
    "max": 7,
-   "variant": "tre-johto",
-   "note": "tre-johto build; var 0x40FB bits 9-11"
+   "variant": "tre-johto-2025-04-30",
+   "note": "tre-johto build; var 0x40FB bits 9-11",
+   "hack": "tre-johto"
   },
   {
    "versions": [
@@ -6946,8 +6882,9 @@
    "shift": 12,
    "width": 3,
    "max": 7,
-   "variant": "tre-johto",
-   "note": "tre-johto build; var 0x40FB bits 12-14"
+   "variant": "tre-johto-2025-04-30",
+   "note": "tre-johto build; var 0x40FB bits 12-14",
+   "hack": "tre-johto"
   },
   {
    "versions": [
@@ -6962,8 +6899,9 @@
    "verified": false,
    "index": 252,
    "max": 15,
-   "variant": "tre-johto",
-   "note": "tre-johto build; var 0x40FC"
+   "variant": "tre-johto-2025-04-30",
+   "note": "tre-johto build; var 0x40FC",
+   "hack": "tre-johto"
   },
   {
    "versions": [
@@ -7230,8 +7168,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "heart-and-soul",
-   "note": "heart-and-soul build; var 0x4098 bits 0-2"
+   "variant": "heart-and-soul-2.0.6",
+   "note": "heart-and-soul build; var 0x4098 bits 0-2",
+   "hack": "heart-and-soul"
   },
   {
    "versions": [
@@ -7248,8 +7187,9 @@
    "shift": 3,
    "width": 3,
    "max": 7,
-   "variant": "heart-and-soul",
-   "note": "heart-and-soul build; var 0x4098 bits 3-5"
+   "variant": "heart-and-soul-2.0.6",
+   "note": "heart-and-soul build; var 0x4098 bits 3-5",
+   "hack": "heart-and-soul"
   },
   {
    "versions": [
@@ -7266,8 +7206,9 @@
    "shift": 6,
    "width": 3,
    "max": 7,
-   "variant": "heart-and-soul",
-   "note": "heart-and-soul build; var 0x4098 bits 6-8"
+   "variant": "heart-and-soul-2.0.6",
+   "note": "heart-and-soul build; var 0x4098 bits 6-8",
+   "hack": "heart-and-soul"
   },
   {
    "versions": [
@@ -7284,8 +7225,9 @@
    "shift": 9,
    "width": 3,
    "max": 7,
-   "variant": "heart-and-soul",
-   "note": "heart-and-soul build; var 0x4098 bits 9-11"
+   "variant": "heart-and-soul-2.0.6",
+   "note": "heart-and-soul build; var 0x4098 bits 9-11",
+   "hack": "heart-and-soul"
   },
   {
    "versions": [
@@ -7302,8 +7244,9 @@
    "shift": 12,
    "width": 3,
    "max": 7,
-   "variant": "heart-and-soul",
-   "note": "heart-and-soul build; var 0x4098 bits 12-14"
+   "variant": "heart-and-soul-2.0.6",
+   "note": "heart-and-soul build; var 0x4098 bits 12-14",
+   "hack": "heart-and-soul"
   },
   {
    "versions": [
@@ -7320,8 +7263,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "heart-and-soul",
-   "note": "heart-and-soul build; var 0x40B8 bits 0-2"
+   "variant": "heart-and-soul-2.0.6",
+   "note": "heart-and-soul build; var 0x40B8 bits 0-2",
+   "hack": "heart-and-soul"
   },
   {
    "versions": [
@@ -7338,8 +7282,9 @@
    "shift": 3,
    "width": 3,
    "max": 7,
-   "variant": "heart-and-soul",
-   "note": "heart-and-soul build; var 0x40B8 bits 3-5"
+   "variant": "heart-and-soul-2.0.6",
+   "note": "heart-and-soul build; var 0x40B8 bits 3-5",
+   "hack": "heart-and-soul"
   },
   {
    "versions": [
@@ -7356,8 +7301,9 @@
    "shift": 6,
    "width": 3,
    "max": 7,
-   "variant": "heart-and-soul",
-   "note": "heart-and-soul build; var 0x40B8 bits 6-8"
+   "variant": "heart-and-soul-2.0.6",
+   "note": "heart-and-soul build; var 0x40B8 bits 6-8",
+   "hack": "heart-and-soul"
   },
   {
    "versions": [
@@ -7374,8 +7320,9 @@
    "shift": 9,
    "width": 3,
    "max": 7,
-   "variant": "heart-and-soul",
-   "note": "heart-and-soul build; var 0x40B8 bits 9-11"
+   "variant": "heart-and-soul-2.0.6",
+   "note": "heart-and-soul build; var 0x40B8 bits 9-11",
+   "hack": "heart-and-soul"
   },
   {
    "versions": [
@@ -7392,8 +7339,9 @@
    "shift": 12,
    "width": 3,
    "max": 7,
-   "variant": "heart-and-soul",
-   "note": "heart-and-soul build; var 0x40B8 bits 12-14"
+   "variant": "heart-and-soul-2.0.6",
+   "note": "heart-and-soul build; var 0x40B8 bits 12-14",
+   "hack": "heart-and-soul"
   },
   {
    "versions": [
@@ -7410,8 +7358,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "heart-and-soul",
-   "note": "heart-and-soul build; var 0x40C9 bits 0-2"
+   "variant": "heart-and-soul-2.0.6",
+   "note": "heart-and-soul build; var 0x40C9 bits 0-2",
+   "hack": "heart-and-soul"
   },
   {
    "versions": [
@@ -7428,8 +7377,9 @@
    "shift": 3,
    "width": 3,
    "max": 7,
-   "variant": "heart-and-soul",
-   "note": "heart-and-soul build; var 0x40C9 bits 3-5"
+   "variant": "heart-and-soul-2.0.6",
+   "note": "heart-and-soul build; var 0x40C9 bits 3-5",
+   "hack": "heart-and-soul"
   },
   {
    "versions": [
@@ -7446,8 +7396,9 @@
    "shift": 6,
    "width": 3,
    "max": 7,
-   "variant": "heart-and-soul",
-   "note": "heart-and-soul build; var 0x40C9 bits 6-8"
+   "variant": "heart-and-soul-2.0.6",
+   "note": "heart-and-soul build; var 0x40C9 bits 6-8",
+   "hack": "heart-and-soul"
   },
   {
    "versions": [
@@ -7464,8 +7415,9 @@
    "shift": 9,
    "width": 3,
    "max": 7,
-   "variant": "heart-and-soul",
-   "note": "heart-and-soul build; var 0x40C9 bits 9-11"
+   "variant": "heart-and-soul-2.0.6",
+   "note": "heart-and-soul build; var 0x40C9 bits 9-11",
+   "hack": "heart-and-soul"
   },
   {
    "versions": [
@@ -7482,8 +7434,9 @@
    "shift": 12,
    "width": 3,
    "max": 7,
-   "variant": "heart-and-soul",
-   "note": "heart-and-soul build; var 0x40C9 bits 12-14"
+   "variant": "heart-and-soul-2.0.6",
+   "note": "heart-and-soul build; var 0x40C9 bits 12-14",
+   "hack": "heart-and-soul"
   },
   {
    "versions": [
@@ -7500,8 +7453,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "heart-and-soul",
-   "note": "heart-and-soul build; var 0x40E5 bits 0-2"
+   "variant": "heart-and-soul-2.0.6",
+   "note": "heart-and-soul build; var 0x40E5 bits 0-2",
+   "hack": "heart-and-soul"
   },
   {
    "versions": [
@@ -7518,8 +7472,9 @@
    "shift": 3,
    "width": 3,
    "max": 7,
-   "variant": "heart-and-soul",
-   "note": "heart-and-soul build; var 0x40E5 bits 3-5"
+   "variant": "heart-and-soul-2.0.6",
+   "note": "heart-and-soul build; var 0x40E5 bits 3-5",
+   "hack": "heart-and-soul"
   },
   {
    "versions": [
@@ -7536,8 +7491,9 @@
    "shift": 6,
    "width": 3,
    "max": 7,
-   "variant": "heart-and-soul",
-   "note": "heart-and-soul build; var 0x40E5 bits 6-8"
+   "variant": "heart-and-soul-2.0.6",
+   "note": "heart-and-soul build; var 0x40E5 bits 6-8",
+   "hack": "heart-and-soul"
   },
   {
    "versions": [
@@ -7554,8 +7510,9 @@
    "shift": 9,
    "width": 3,
    "max": 7,
-   "variant": "heart-and-soul",
-   "note": "heart-and-soul build; var 0x40E5 bits 9-11"
+   "variant": "heart-and-soul-2.0.6",
+   "note": "heart-and-soul build; var 0x40E5 bits 9-11",
+   "hack": "heart-and-soul"
   },
   {
    "versions": [
@@ -7572,8 +7529,9 @@
    "shift": 12,
    "width": 3,
    "max": 7,
-   "variant": "heart-and-soul",
-   "note": "heart-and-soul build; var 0x40E5 bits 12-14"
+   "variant": "heart-and-soul-2.0.6",
+   "note": "heart-and-soul build; var 0x40E5 bits 12-14",
+   "hack": "heart-and-soul"
   },
   {
    "versions": [
@@ -7590,8 +7548,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "heart-and-soul",
-   "note": "heart-and-soul build; var 0x40E8 bits 0-2"
+   "variant": "heart-and-soul-2.0.6",
+   "note": "heart-and-soul build; var 0x40E8 bits 0-2",
+   "hack": "heart-and-soul"
   },
   {
    "versions": [
@@ -7606,8 +7565,9 @@
    "verified": false,
    "index": 248,
    "max": 21,
-   "variant": "heart-and-soul",
-   "note": "heart-and-soul build; var 0x40F8"
+   "variant": "heart-and-soul-2.0.6",
+   "note": "heart-and-soul build; var 0x40F8",
+   "hack": "heart-and-soul"
   },
   {
    "versions": [
@@ -7624,8 +7584,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "soulgold-gba",
-   "note": "soulgold-gba build; var 0x4095 bits 0-2"
+   "variant": "soulgold-gba-1.1.4",
+   "note": "soulgold-gba build; var 0x4095 bits 0-2",
+   "hack": "soulgold-gba"
   },
   {
    "versions": [
@@ -7642,8 +7603,9 @@
    "shift": 3,
    "width": 3,
    "max": 7,
-   "variant": "soulgold-gba",
-   "note": "soulgold-gba build; var 0x4095 bits 3-5"
+   "variant": "soulgold-gba-1.1.4",
+   "note": "soulgold-gba build; var 0x4095 bits 3-5",
+   "hack": "soulgold-gba"
   },
   {
    "versions": [
@@ -7660,8 +7622,9 @@
    "shift": 6,
    "width": 3,
    "max": 7,
-   "variant": "soulgold-gba",
-   "note": "soulgold-gba build; var 0x4095 bits 6-8"
+   "variant": "soulgold-gba-1.1.4",
+   "note": "soulgold-gba build; var 0x4095 bits 6-8",
+   "hack": "soulgold-gba"
   },
   {
    "versions": [
@@ -7678,8 +7641,9 @@
    "shift": 9,
    "width": 3,
    "max": 7,
-   "variant": "soulgold-gba",
-   "note": "soulgold-gba build; var 0x4095 bits 9-11"
+   "variant": "soulgold-gba-1.1.4",
+   "note": "soulgold-gba build; var 0x4095 bits 9-11",
+   "hack": "soulgold-gba"
   },
   {
    "versions": [
@@ -7696,8 +7660,9 @@
    "shift": 12,
    "width": 3,
    "max": 7,
-   "variant": "soulgold-gba",
-   "note": "soulgold-gba build; var 0x4095 bits 12-14"
+   "variant": "soulgold-gba-1.1.4",
+   "note": "soulgold-gba build; var 0x4095 bits 12-14",
+   "hack": "soulgold-gba"
   },
   {
    "versions": [
@@ -7714,8 +7679,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "soulgold-gba",
-   "note": "soulgold-gba build; var 0x409E bits 0-2"
+   "variant": "soulgold-gba-1.1.4",
+   "note": "soulgold-gba build; var 0x409E bits 0-2",
+   "hack": "soulgold-gba"
   },
   {
    "versions": [
@@ -7732,8 +7698,9 @@
    "shift": 3,
    "width": 3,
    "max": 7,
-   "variant": "soulgold-gba",
-   "note": "soulgold-gba build; var 0x409E bits 3-5"
+   "variant": "soulgold-gba-1.1.4",
+   "note": "soulgold-gba build; var 0x409E bits 3-5",
+   "hack": "soulgold-gba"
   },
   {
    "versions": [
@@ -7750,8 +7717,9 @@
    "shift": 6,
    "width": 3,
    "max": 7,
-   "variant": "soulgold-gba",
-   "note": "soulgold-gba build; var 0x409E bits 6-8"
+   "variant": "soulgold-gba-1.1.4",
+   "note": "soulgold-gba build; var 0x409E bits 6-8",
+   "hack": "soulgold-gba"
   },
   {
    "versions": [
@@ -7768,8 +7736,9 @@
    "shift": 9,
    "width": 3,
    "max": 7,
-   "variant": "soulgold-gba",
-   "note": "soulgold-gba build; var 0x409E bits 9-11"
+   "variant": "soulgold-gba-1.1.4",
+   "note": "soulgold-gba build; var 0x409E bits 9-11",
+   "hack": "soulgold-gba"
   },
   {
    "versions": [
@@ -7786,8 +7755,9 @@
    "shift": 12,
    "width": 3,
    "max": 7,
-   "variant": "soulgold-gba",
-   "note": "soulgold-gba build; var 0x409E bits 12-14"
+   "variant": "soulgold-gba-1.1.4",
+   "note": "soulgold-gba build; var 0x409E bits 12-14",
+   "hack": "soulgold-gba"
   },
   {
    "versions": [
@@ -7804,8 +7774,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "soulgold-gba",
-   "note": "soulgold-gba build; var 0x409F bits 0-2"
+   "variant": "soulgold-gba-1.1.4",
+   "note": "soulgold-gba build; var 0x409F bits 0-2",
+   "hack": "soulgold-gba"
   },
   {
    "versions": [
@@ -7822,8 +7793,9 @@
    "shift": 3,
    "width": 3,
    "max": 7,
-   "variant": "soulgold-gba",
-   "note": "soulgold-gba build; var 0x409F bits 3-5"
+   "variant": "soulgold-gba-1.1.4",
+   "note": "soulgold-gba build; var 0x409F bits 3-5",
+   "hack": "soulgold-gba"
   },
   {
    "versions": [
@@ -7840,8 +7812,9 @@
    "shift": 6,
    "width": 3,
    "max": 7,
-   "variant": "soulgold-gba",
-   "note": "soulgold-gba build; var 0x409F bits 6-8"
+   "variant": "soulgold-gba-1.1.4",
+   "note": "soulgold-gba build; var 0x409F bits 6-8",
+   "hack": "soulgold-gba"
   },
   {
    "versions": [
@@ -7858,8 +7831,9 @@
    "shift": 9,
    "width": 3,
    "max": 7,
-   "variant": "soulgold-gba",
-   "note": "soulgold-gba build; var 0x409F bits 9-11"
+   "variant": "soulgold-gba-1.1.4",
+   "note": "soulgold-gba build; var 0x409F bits 9-11",
+   "hack": "soulgold-gba"
   },
   {
    "versions": [
@@ -7876,8 +7850,9 @@
    "shift": 12,
    "width": 3,
    "max": 7,
-   "variant": "soulgold-gba",
-   "note": "soulgold-gba build; var 0x409F bits 12-14"
+   "variant": "soulgold-gba-1.1.4",
+   "note": "soulgold-gba build; var 0x409F bits 12-14",
+   "hack": "soulgold-gba"
   },
   {
    "versions": [
@@ -7894,8 +7869,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "soulgold-gba",
-   "note": "soulgold-gba build; var 0x40A0 bits 0-2"
+   "variant": "soulgold-gba-1.1.4",
+   "note": "soulgold-gba build; var 0x40A0 bits 0-2",
+   "hack": "soulgold-gba"
   },
   {
    "versions": [
@@ -7912,8 +7888,9 @@
    "shift": 3,
    "width": 3,
    "max": 7,
-   "variant": "soulgold-gba",
-   "note": "soulgold-gba build; var 0x40A0 bits 3-5"
+   "variant": "soulgold-gba-1.1.4",
+   "note": "soulgold-gba build; var 0x40A0 bits 3-5",
+   "hack": "soulgold-gba"
   },
   {
    "versions": [
@@ -7930,8 +7907,9 @@
    "shift": 6,
    "width": 3,
    "max": 7,
-   "variant": "soulgold-gba",
-   "note": "soulgold-gba build; var 0x40A0 bits 6-8"
+   "variant": "soulgold-gba-1.1.4",
+   "note": "soulgold-gba build; var 0x40A0 bits 6-8",
+   "hack": "soulgold-gba"
   },
   {
    "versions": [
@@ -7948,8 +7926,9 @@
    "shift": 9,
    "width": 3,
    "max": 7,
-   "variant": "soulgold-gba",
-   "note": "soulgold-gba build; var 0x40A0 bits 9-11"
+   "variant": "soulgold-gba-1.1.4",
+   "note": "soulgold-gba build; var 0x40A0 bits 9-11",
+   "hack": "soulgold-gba"
   },
   {
    "versions": [
@@ -7966,8 +7945,9 @@
    "shift": 12,
    "width": 3,
    "max": 7,
-   "variant": "soulgold-gba",
-   "note": "soulgold-gba build; var 0x40A0 bits 12-14"
+   "variant": "soulgold-gba-1.1.4",
+   "note": "soulgold-gba build; var 0x40A0 bits 12-14",
+   "hack": "soulgold-gba"
   },
   {
    "versions": [
@@ -7984,8 +7964,9 @@
    "shift": 0,
    "width": 3,
    "max": 7,
-   "variant": "soulgold-gba",
-   "note": "soulgold-gba build; var 0x40B8 bits 0-2"
+   "variant": "soulgold-gba-1.1.4",
+   "note": "soulgold-gba build; var 0x40B8 bits 0-2",
+   "hack": "soulgold-gba"
   },
   {
    "versions": [
@@ -8002,8 +7983,9 @@
    "shift": 3,
    "width": 3,
    "max": 7,
-   "variant": "soulgold-gba",
-   "note": "soulgold-gba build; var 0x40B8 bits 3-5"
+   "variant": "soulgold-gba-1.1.4",
+   "note": "soulgold-gba build; var 0x40B8 bits 3-5",
+   "hack": "soulgold-gba"
   },
   {
    "versions": [
@@ -8018,8 +8000,9 @@
    "verified": false,
    "index": 187,
    "max": 22,
-   "variant": "soulgold-gba",
-   "note": "soulgold-gba build; var 0x40BB"
+   "variant": "soulgold-gba-1.1.4",
+   "note": "soulgold-gba build; var 0x40BB",
+   "hack": "soulgold-gba"
   },
   {
    "versions": [
@@ -10119,8 +10102,9 @@
    "verified": false,
    "index": 176,
    "max": 5,
-   "variant": "frp+pieces",
-   "note": "Following/FRP Platinum hack build; var 0x40B0"
+   "variant": "following-renegade-platinum-2.0",
+   "note": "Following/FRP Platinum hack build; var 0x40B0",
+   "hack": "frp+pieces, frp"
   },
   {
    "versions": [
@@ -10135,8 +10119,9 @@
    "verified": false,
    "index": 192,
    "max": 5,
-   "variant": "frp+pieces",
-   "note": "Following/FRP Platinum hack build; var 0x40C0"
+   "variant": "following-renegade-platinum-2.0",
+   "note": "Following/FRP Platinum hack build; var 0x40C0",
+   "hack": "frp+pieces, frp"
   },
   {
    "versions": [
@@ -10151,8 +10136,9 @@
    "verified": false,
    "index": 238,
    "max": 5,
-   "variant": "frp+pieces",
-   "note": "Following/FRP Platinum hack build; var 0x40EE"
+   "variant": "following-renegade-platinum-2.0",
+   "note": "Following/FRP Platinum hack build; var 0x40EE",
+   "hack": "frp+pieces, frp"
   },
   {
    "versions": [
@@ -10167,8 +10153,9 @@
    "verified": false,
    "index": 250,
    "max": 5,
-   "variant": "frp+pieces",
-   "note": "Following/FRP Platinum hack build; var 0x40FA"
+   "variant": "following-renegade-platinum-2.0",
+   "note": "Following/FRP Platinum hack build; var 0x40FA",
+   "hack": "frp+pieces, frp"
   },
   {
    "versions": [
@@ -10183,8 +10170,9 @@
    "verified": false,
    "index": 265,
    "max": 5,
-   "variant": "frp+pieces",
-   "note": "Following/FRP Platinum hack build; var 0x4109"
+   "variant": "following-renegade-platinum-2.0",
+   "note": "Following/FRP Platinum hack build; var 0x4109",
+   "hack": "frp+pieces, frp"
   },
   {
    "versions": [
@@ -10199,8 +10187,9 @@
    "verified": false,
    "index": 284,
    "max": 5,
-   "variant": "frp+pieces",
-   "note": "Following/FRP Platinum hack build; var 0x411C"
+   "variant": "following-renegade-platinum-2.0",
+   "note": "Following/FRP Platinum hack build; var 0x411C",
+   "hack": "frp+pieces, frp"
   },
   {
    "versions": [
@@ -10215,8 +10204,9 @@
    "verified": false,
    "index": 39,
    "max": 5,
-   "variant": "frp+pieces",
-   "note": "Following/FRP Platinum hack build; var 0x4027"
+   "variant": "following-renegade-platinum-2.0",
+   "note": "Following/FRP Platinum hack build; var 0x4027",
+   "hack": "frp+pieces, frp"
   },
   {
    "versions": [
@@ -10231,8 +10221,9 @@
    "verified": false,
    "index": 40,
    "max": 5,
-   "variant": "frp+pieces",
-   "note": "Following/FRP Platinum hack build; var 0x4028"
+   "variant": "following-renegade-platinum-2.0",
+   "note": "Following/FRP Platinum hack build; var 0x4028",
+   "hack": "frp+pieces, frp"
   },
   {
    "versions": [
@@ -10247,8 +10238,9 @@
    "verified": false,
    "index": 41,
    "max": 5,
-   "variant": "frp+pieces",
-   "note": "Following/FRP Platinum hack build; var 0x4029"
+   "variant": "following-renegade-platinum-2.0",
+   "note": "Following/FRP Platinum hack build; var 0x4029",
+   "hack": "frp+pieces, frp"
   },
   {
    "versions": [
@@ -10263,8 +10255,9 @@
    "verified": false,
    "index": 44,
    "max": 5,
-   "variant": "frp+pieces",
-   "note": "Following/FRP Platinum hack build; var 0x402C"
+   "variant": "following-renegade-platinum-2.0",
+   "note": "Following/FRP Platinum hack build; var 0x402C",
+   "hack": "frp+pieces, frp"
   },
   {
    "versions": [
@@ -10279,8 +10272,9 @@
    "verified": false,
    "index": 45,
    "max": 5,
-   "variant": "frp+pieces",
-   "note": "Following/FRP Platinum hack build; var 0x402D"
+   "variant": "following-renegade-platinum-2.0",
+   "note": "Following/FRP Platinum hack build; var 0x402D",
+   "hack": "frp+pieces, frp"
   },
   {
    "versions": [
@@ -10295,8 +10289,9 @@
    "verified": false,
    "index": 46,
    "max": 5,
-   "variant": "frp+pieces",
-   "note": "Following/FRP Platinum hack build; var 0x402E"
+   "variant": "following-renegade-platinum-2.0",
+   "note": "Following/FRP Platinum hack build; var 0x402E",
+   "hack": "frp+pieces, frp"
   },
   {
    "versions": [
@@ -10311,216 +10306,9 @@
    "verified": false,
    "index": 47,
    "max": 5,
-   "variant": "frp+pieces",
-   "note": "Following/FRP Platinum hack build; var 0x402F"
-  },
-  {
-   "versions": [
-    "Pt"
-   ],
-   "group": "Rematch wins",
-   "name": "Roark: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/frp/README.md",
-   "verified": false,
-   "index": 176,
-   "max": 5,
-   "variant": "frp",
-   "note": "Following/FRP Platinum hack build; var 0x40B0"
-  },
-  {
-   "versions": [
-    "Pt"
-   ],
-   "group": "Rematch wins",
-   "name": "Gardenia: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/frp/README.md",
-   "verified": false,
-   "index": 192,
-   "max": 5,
-   "variant": "frp",
-   "note": "Following/FRP Platinum hack build; var 0x40C0"
-  },
-  {
-   "versions": [
-    "Pt"
-   ],
-   "group": "Rematch wins",
-   "name": "Maylene: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/frp/README.md",
-   "verified": false,
-   "index": 238,
-   "max": 5,
-   "variant": "frp",
-   "note": "Following/FRP Platinum hack build; var 0x40EE"
-  },
-  {
-   "versions": [
-    "Pt"
-   ],
-   "group": "Rematch wins",
-   "name": "Crasher Wake: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/frp/README.md",
-   "verified": false,
-   "index": 250,
-   "max": 5,
-   "variant": "frp",
-   "note": "Following/FRP Platinum hack build; var 0x40FA"
-  },
-  {
-   "versions": [
-    "Pt"
-   ],
-   "group": "Rematch wins",
-   "name": "Fantina: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/frp/README.md",
-   "verified": false,
-   "index": 265,
-   "max": 5,
-   "variant": "frp",
-   "note": "Following/FRP Platinum hack build; var 0x4109"
-  },
-  {
-   "versions": [
-    "Pt"
-   ],
-   "group": "Rematch wins",
-   "name": "Byron: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/frp/README.md",
-   "verified": false,
-   "index": 284,
-   "max": 5,
-   "variant": "frp",
-   "note": "Following/FRP Platinum hack build; var 0x411C"
-  },
-  {
-   "versions": [
-    "Pt"
-   ],
-   "group": "Rematch wins",
-   "name": "Candice: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/frp/README.md",
-   "verified": false,
-   "index": 39,
-   "max": 5,
-   "variant": "frp",
-   "note": "Following/FRP Platinum hack build; var 0x4027"
-  },
-  {
-   "versions": [
-    "Pt"
-   ],
-   "group": "Rematch wins",
-   "name": "Volkner: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/frp/README.md",
-   "verified": false,
-   "index": 40,
-   "max": 5,
-   "variant": "frp",
-   "note": "Following/FRP Platinum hack build; var 0x4028"
-  },
-  {
-   "versions": [
-    "Pt"
-   ],
-   "group": "Rematch wins",
-   "name": "Aaron: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/frp/README.md",
-   "verified": false,
-   "index": 41,
-   "max": 5,
-   "variant": "frp",
-   "note": "Following/FRP Platinum hack build; var 0x4029"
-  },
-  {
-   "versions": [
-    "Pt"
-   ],
-   "group": "Rematch wins",
-   "name": "Bertha: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/frp/README.md",
-   "verified": false,
-   "index": 44,
-   "max": 5,
-   "variant": "frp",
-   "note": "Following/FRP Platinum hack build; var 0x402C"
-  },
-  {
-   "versions": [
-    "Pt"
-   ],
-   "group": "Rematch wins",
-   "name": "Flint: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/frp/README.md",
-   "verified": false,
-   "index": 45,
-   "max": 5,
-   "variant": "frp",
-   "note": "Following/FRP Platinum hack build; var 0x402D"
-  },
-  {
-   "versions": [
-    "Pt"
-   ],
-   "group": "Rematch wins",
-   "name": "Lucian: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/frp/README.md",
-   "verified": false,
-   "index": 46,
-   "max": 5,
-   "variant": "frp",
-   "note": "Following/FRP Platinum hack build; var 0x402E"
-  },
-  {
-   "versions": [
-    "Pt"
-   ],
-   "group": "Rematch wins",
-   "name": "Cynthia (Champion): won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/frp/README.md",
-   "verified": false,
-   "index": 47,
-   "max": 5,
-   "variant": "frp",
-   "note": "Following/FRP Platinum hack build; var 0x402F"
+   "variant": "following-renegade-platinum-2.0",
+   "note": "Following/FRP Platinum hack build; var 0x402F",
+   "hack": "frp+pieces, frp"
   },
   {
    "versions": [
@@ -10535,8 +10323,9 @@
    "verified": false,
    "index": 199,
    "max": 5,
-   "variant": "bb2r+pieces",
-   "note": "Blaze Black 2 Redux build; var 0x40C7"
+   "variant": "blaze-black-2-redux-1.4.1",
+   "note": "Blaze Black 2 Redux build; var 0x40C7",
+   "hack": "bb2r+pieces, bb2r"
   },
   {
    "versions": [
@@ -10551,8 +10340,9 @@
    "verified": false,
    "index": 183,
    "max": 5,
-   "variant": "bb2r+pieces",
-   "note": "Blaze Black 2 Redux build; var 0x40B7"
+   "variant": "blaze-black-2-redux-1.4.1",
+   "note": "Blaze Black 2 Redux build; var 0x40B7",
+   "hack": "bb2r+pieces, bb2r"
   },
   {
    "versions": [
@@ -10567,8 +10357,9 @@
    "verified": false,
    "index": 181,
    "max": 5,
-   "variant": "bb2r+pieces",
-   "note": "Blaze Black 2 Redux build; var 0x40B5"
+   "variant": "blaze-black-2-redux-1.4.1",
+   "note": "Blaze Black 2 Redux build; var 0x40B5",
+   "hack": "bb2r+pieces, bb2r"
   },
   {
    "versions": [
@@ -10583,8 +10374,9 @@
    "verified": false,
    "index": 176,
    "max": 5,
-   "variant": "bb2r+pieces",
-   "note": "Blaze Black 2 Redux build; var 0x40B0"
+   "variant": "blaze-black-2-redux-1.4.1",
+   "note": "Blaze Black 2 Redux build; var 0x40B0",
+   "hack": "bb2r+pieces, bb2r"
   },
   {
    "versions": [
@@ -10599,8 +10391,9 @@
    "verified": false,
    "index": 162,
    "max": 5,
-   "variant": "bb2r+pieces",
-   "note": "Blaze Black 2 Redux build; var 0x40A2"
+   "variant": "blaze-black-2-redux-1.4.1",
+   "note": "Blaze Black 2 Redux build; var 0x40A2",
+   "hack": "bb2r+pieces, bb2r"
   },
   {
    "versions": [
@@ -10615,8 +10408,9 @@
    "verified": false,
    "index": 154,
    "max": 5,
-   "variant": "bb2r+pieces",
-   "note": "Blaze Black 2 Redux build; var 0x409A"
+   "variant": "blaze-black-2-redux-1.4.1",
+   "note": "Blaze Black 2 Redux build; var 0x409A",
+   "hack": "bb2r+pieces, bb2r"
   },
   {
    "versions": [
@@ -10631,8 +10425,9 @@
    "verified": false,
    "index": 147,
    "max": 5,
-   "variant": "bb2r+pieces",
-   "note": "Blaze Black 2 Redux build; var 0x4093"
+   "variant": "blaze-black-2-redux-1.4.1",
+   "note": "Blaze Black 2 Redux build; var 0x4093",
+   "hack": "bb2r+pieces, bb2r"
   },
   {
    "versions": [
@@ -10647,8 +10442,9 @@
    "verified": false,
    "index": 146,
    "max": 5,
-   "variant": "bb2r+pieces",
-   "note": "Blaze Black 2 Redux build; var 0x4092"
+   "variant": "blaze-black-2-redux-1.4.1",
+   "note": "Blaze Black 2 Redux build; var 0x4092",
+   "hack": "bb2r+pieces, bb2r"
   },
   {
    "versions": [
@@ -10663,8 +10459,9 @@
    "verified": false,
    "index": 145,
    "max": 5,
-   "variant": "bb2r+pieces",
-   "note": "Blaze Black 2 Redux build; var 0x4091"
+   "variant": "blaze-black-2-redux-1.4.1",
+   "note": "Blaze Black 2 Redux build; var 0x4091",
+   "hack": "bb2r+pieces, bb2r"
   },
   {
    "versions": [
@@ -10679,8 +10476,9 @@
    "verified": false,
    "index": 144,
    "max": 5,
-   "variant": "bb2r+pieces",
-   "note": "Blaze Black 2 Redux build; var 0x4090"
+   "variant": "blaze-black-2-redux-1.4.1",
+   "note": "Blaze Black 2 Redux build; var 0x4090",
+   "hack": "bb2r+pieces, bb2r"
   },
   {
    "versions": [
@@ -10695,8 +10493,9 @@
    "verified": false,
    "index": 140,
    "max": 5,
-   "variant": "bb2r+pieces",
-   "note": "Blaze Black 2 Redux build; var 0x408C"
+   "variant": "blaze-black-2-redux-1.4.1",
+   "note": "Blaze Black 2 Redux build; var 0x408C",
+   "hack": "bb2r+pieces, bb2r"
   },
   {
    "versions": [
@@ -10711,8 +10510,9 @@
    "verified": false,
    "index": 139,
    "max": 5,
-   "variant": "bb2r+pieces",
-   "note": "Blaze Black 2 Redux build; var 0x408B"
+   "variant": "blaze-black-2-redux-1.4.1",
+   "note": "Blaze Black 2 Redux build; var 0x408B",
+   "hack": "bb2r+pieces, bb2r"
   },
   {
    "versions": [
@@ -10727,8 +10527,9 @@
    "verified": false,
    "index": 137,
    "max": 5,
-   "variant": "bb2r+pieces",
-   "note": "Blaze Black 2 Redux build; var 0x4089"
+   "variant": "blaze-black-2-redux-1.4.1",
+   "note": "Blaze Black 2 Redux build; var 0x4089",
+   "hack": "bb2r+pieces, bb2r"
   },
   {
    "versions": [
@@ -10743,8 +10544,9 @@
    "verified": false,
    "index": 199,
    "max": 5,
-   "variant": "bb2r-evless+pieces",
-   "note": "Blaze Black 2 Redux build; var 0x40C7"
+   "variant": "blaze-black-2-redux-evless-1.4.1",
+   "note": "Blaze Black 2 Redux build; var 0x40C7",
+   "hack": "bb2r-evless+pieces, bb2r-evless"
   },
   {
    "versions": [
@@ -10759,8 +10561,9 @@
    "verified": false,
    "index": 183,
    "max": 5,
-   "variant": "bb2r-evless+pieces",
-   "note": "Blaze Black 2 Redux build; var 0x40B7"
+   "variant": "blaze-black-2-redux-evless-1.4.1",
+   "note": "Blaze Black 2 Redux build; var 0x40B7",
+   "hack": "bb2r-evless+pieces, bb2r-evless"
   },
   {
    "versions": [
@@ -10775,8 +10578,9 @@
    "verified": false,
    "index": 181,
    "max": 5,
-   "variant": "bb2r-evless+pieces",
-   "note": "Blaze Black 2 Redux build; var 0x40B5"
+   "variant": "blaze-black-2-redux-evless-1.4.1",
+   "note": "Blaze Black 2 Redux build; var 0x40B5",
+   "hack": "bb2r-evless+pieces, bb2r-evless"
   },
   {
    "versions": [
@@ -10791,8 +10595,9 @@
    "verified": false,
    "index": 176,
    "max": 5,
-   "variant": "bb2r-evless+pieces",
-   "note": "Blaze Black 2 Redux build; var 0x40B0"
+   "variant": "blaze-black-2-redux-evless-1.4.1",
+   "note": "Blaze Black 2 Redux build; var 0x40B0",
+   "hack": "bb2r-evless+pieces, bb2r-evless"
   },
   {
    "versions": [
@@ -10807,8 +10612,9 @@
    "verified": false,
    "index": 162,
    "max": 5,
-   "variant": "bb2r-evless+pieces",
-   "note": "Blaze Black 2 Redux build; var 0x40A2"
+   "variant": "blaze-black-2-redux-evless-1.4.1",
+   "note": "Blaze Black 2 Redux build; var 0x40A2",
+   "hack": "bb2r-evless+pieces, bb2r-evless"
   },
   {
    "versions": [
@@ -10823,8 +10629,9 @@
    "verified": false,
    "index": 154,
    "max": 5,
-   "variant": "bb2r-evless+pieces",
-   "note": "Blaze Black 2 Redux build; var 0x409A"
+   "variant": "blaze-black-2-redux-evless-1.4.1",
+   "note": "Blaze Black 2 Redux build; var 0x409A",
+   "hack": "bb2r-evless+pieces, bb2r-evless"
   },
   {
    "versions": [
@@ -10839,8 +10646,9 @@
    "verified": false,
    "index": 147,
    "max": 5,
-   "variant": "bb2r-evless+pieces",
-   "note": "Blaze Black 2 Redux build; var 0x4093"
+   "variant": "blaze-black-2-redux-evless-1.4.1",
+   "note": "Blaze Black 2 Redux build; var 0x4093",
+   "hack": "bb2r-evless+pieces, bb2r-evless"
   },
   {
    "versions": [
@@ -10855,8 +10663,9 @@
    "verified": false,
    "index": 146,
    "max": 5,
-   "variant": "bb2r-evless+pieces",
-   "note": "Blaze Black 2 Redux build; var 0x4092"
+   "variant": "blaze-black-2-redux-evless-1.4.1",
+   "note": "Blaze Black 2 Redux build; var 0x4092",
+   "hack": "bb2r-evless+pieces, bb2r-evless"
   },
   {
    "versions": [
@@ -10871,8 +10680,9 @@
    "verified": false,
    "index": 145,
    "max": 5,
-   "variant": "bb2r-evless+pieces",
-   "note": "Blaze Black 2 Redux build; var 0x4091"
+   "variant": "blaze-black-2-redux-evless-1.4.1",
+   "note": "Blaze Black 2 Redux build; var 0x4091",
+   "hack": "bb2r-evless+pieces, bb2r-evless"
   },
   {
    "versions": [
@@ -10887,8 +10697,9 @@
    "verified": false,
    "index": 144,
    "max": 5,
-   "variant": "bb2r-evless+pieces",
-   "note": "Blaze Black 2 Redux build; var 0x4090"
+   "variant": "blaze-black-2-redux-evless-1.4.1",
+   "note": "Blaze Black 2 Redux build; var 0x4090",
+   "hack": "bb2r-evless+pieces, bb2r-evless"
   },
   {
    "versions": [
@@ -10903,8 +10714,9 @@
    "verified": false,
    "index": 140,
    "max": 5,
-   "variant": "bb2r-evless+pieces",
-   "note": "Blaze Black 2 Redux build; var 0x408C"
+   "variant": "blaze-black-2-redux-evless-1.4.1",
+   "note": "Blaze Black 2 Redux build; var 0x408C",
+   "hack": "bb2r-evless+pieces, bb2r-evless"
   },
   {
    "versions": [
@@ -10919,8 +10731,9 @@
    "verified": false,
    "index": 139,
    "max": 5,
-   "variant": "bb2r-evless+pieces",
-   "note": "Blaze Black 2 Redux build; var 0x408B"
+   "variant": "blaze-black-2-redux-evless-1.4.1",
+   "note": "Blaze Black 2 Redux build; var 0x408B",
+   "hack": "bb2r-evless+pieces, bb2r-evless"
   },
   {
    "versions": [
@@ -10935,424 +10748,9 @@
    "verified": false,
    "index": 137,
    "max": 5,
-   "variant": "bb2r-evless+pieces",
-   "note": "Blaze Black 2 Redux build; var 0x4089"
-  },
-  {
-   "versions": [
-    "B2"
-   ],
-   "group": "Rematch wins",
-   "name": "Cheren: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/bb2r-evless/README.md",
-   "verified": false,
-   "index": 199,
-   "max": 5,
-   "variant": "bb2r-evless",
-   "note": "Blaze Black 2 Redux build; var 0x40C7"
-  },
-  {
-   "versions": [
-    "B2"
-   ],
-   "group": "Rematch wins",
-   "name": "Roxie: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/bb2r-evless/README.md",
-   "verified": false,
-   "index": 183,
-   "max": 5,
-   "variant": "bb2r-evless",
-   "note": "Blaze Black 2 Redux build; var 0x40B7"
-  },
-  {
-   "versions": [
-    "B2"
-   ],
-   "group": "Rematch wins",
-   "name": "Burgh: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/bb2r-evless/README.md",
-   "verified": false,
-   "index": 181,
-   "max": 5,
-   "variant": "bb2r-evless",
-   "note": "Blaze Black 2 Redux build; var 0x40B5"
-  },
-  {
-   "versions": [
-    "B2"
-   ],
-   "group": "Rematch wins",
-   "name": "Elesa: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/bb2r-evless/README.md",
-   "verified": false,
-   "index": 176,
-   "max": 5,
-   "variant": "bb2r-evless",
-   "note": "Blaze Black 2 Redux build; var 0x40B0"
-  },
-  {
-   "versions": [
-    "B2"
-   ],
-   "group": "Rematch wins",
-   "name": "Clay: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/bb2r-evless/README.md",
-   "verified": false,
-   "index": 162,
-   "max": 5,
-   "variant": "bb2r-evless",
-   "note": "Blaze Black 2 Redux build; var 0x40A2"
-  },
-  {
-   "versions": [
-    "B2"
-   ],
-   "group": "Rematch wins",
-   "name": "Skyla: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/bb2r-evless/README.md",
-   "verified": false,
-   "index": 154,
-   "max": 5,
-   "variant": "bb2r-evless",
-   "note": "Blaze Black 2 Redux build; var 0x409A"
-  },
-  {
-   "versions": [
-    "B2"
-   ],
-   "group": "Rematch wins",
-   "name": "Drayden: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/bb2r-evless/README.md",
-   "verified": false,
-   "index": 147,
-   "max": 5,
-   "variant": "bb2r-evless",
-   "note": "Blaze Black 2 Redux build; var 0x4093"
-  },
-  {
-   "versions": [
-    "B2"
-   ],
-   "group": "Rematch wins",
-   "name": "Marlon: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/bb2r-evless/README.md",
-   "verified": false,
-   "index": 146,
-   "max": 5,
-   "variant": "bb2r-evless",
-   "note": "Blaze Black 2 Redux build; var 0x4092"
-  },
-  {
-   "versions": [
-    "B2"
-   ],
-   "group": "Rematch wins",
-   "name": "Shauntal: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/bb2r-evless/README.md",
-   "verified": false,
-   "index": 145,
-   "max": 5,
-   "variant": "bb2r-evless",
-   "note": "Blaze Black 2 Redux build; var 0x4091"
-  },
-  {
-   "versions": [
-    "B2"
-   ],
-   "group": "Rematch wins",
-   "name": "Marshal: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/bb2r-evless/README.md",
-   "verified": false,
-   "index": 144,
-   "max": 5,
-   "variant": "bb2r-evless",
-   "note": "Blaze Black 2 Redux build; var 0x4090"
-  },
-  {
-   "versions": [
-    "B2"
-   ],
-   "group": "Rematch wins",
-   "name": "Grimsley: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/bb2r-evless/README.md",
-   "verified": false,
-   "index": 140,
-   "max": 5,
-   "variant": "bb2r-evless",
-   "note": "Blaze Black 2 Redux build; var 0x408C"
-  },
-  {
-   "versions": [
-    "B2"
-   ],
-   "group": "Rematch wins",
-   "name": "Caitlin: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/bb2r-evless/README.md",
-   "verified": false,
-   "index": 139,
-   "max": 5,
-   "variant": "bb2r-evless",
-   "note": "Blaze Black 2 Redux build; var 0x408B"
-  },
-  {
-   "versions": [
-    "B2"
-   ],
-   "group": "Rematch wins",
-   "name": "Iris (Champion): won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/bb2r-evless/README.md",
-   "verified": false,
-   "index": 137,
-   "max": 5,
-   "variant": "bb2r-evless",
-   "note": "Blaze Black 2 Redux build; var 0x4089"
-  },
-  {
-   "versions": [
-    "B2"
-   ],
-   "group": "Rematch wins",
-   "name": "Cheren: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/bb2r/README.md",
-   "verified": false,
-   "index": 199,
-   "max": 5,
-   "variant": "bb2r",
-   "note": "Blaze Black 2 Redux build; var 0x40C7"
-  },
-  {
-   "versions": [
-    "B2"
-   ],
-   "group": "Rematch wins",
-   "name": "Roxie: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/bb2r/README.md",
-   "verified": false,
-   "index": 183,
-   "max": 5,
-   "variant": "bb2r",
-   "note": "Blaze Black 2 Redux build; var 0x40B7"
-  },
-  {
-   "versions": [
-    "B2"
-   ],
-   "group": "Rematch wins",
-   "name": "Burgh: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/bb2r/README.md",
-   "verified": false,
-   "index": 181,
-   "max": 5,
-   "variant": "bb2r",
-   "note": "Blaze Black 2 Redux build; var 0x40B5"
-  },
-  {
-   "versions": [
-    "B2"
-   ],
-   "group": "Rematch wins",
-   "name": "Elesa: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/bb2r/README.md",
-   "verified": false,
-   "index": 176,
-   "max": 5,
-   "variant": "bb2r",
-   "note": "Blaze Black 2 Redux build; var 0x40B0"
-  },
-  {
-   "versions": [
-    "B2"
-   ],
-   "group": "Rematch wins",
-   "name": "Clay: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/bb2r/README.md",
-   "verified": false,
-   "index": 162,
-   "max": 5,
-   "variant": "bb2r",
-   "note": "Blaze Black 2 Redux build; var 0x40A2"
-  },
-  {
-   "versions": [
-    "B2"
-   ],
-   "group": "Rematch wins",
-   "name": "Skyla: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/bb2r/README.md",
-   "verified": false,
-   "index": 154,
-   "max": 5,
-   "variant": "bb2r",
-   "note": "Blaze Black 2 Redux build; var 0x409A"
-  },
-  {
-   "versions": [
-    "B2"
-   ],
-   "group": "Rematch wins",
-   "name": "Drayden: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/bb2r/README.md",
-   "verified": false,
-   "index": 147,
-   "max": 5,
-   "variant": "bb2r",
-   "note": "Blaze Black 2 Redux build; var 0x4093"
-  },
-  {
-   "versions": [
-    "B2"
-   ],
-   "group": "Rematch wins",
-   "name": "Marlon: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/bb2r/README.md",
-   "verified": false,
-   "index": 146,
-   "max": 5,
-   "variant": "bb2r",
-   "note": "Blaze Black 2 Redux build; var 0x4092"
-  },
-  {
-   "versions": [
-    "B2"
-   ],
-   "group": "Rematch wins",
-   "name": "Shauntal: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/bb2r/README.md",
-   "verified": false,
-   "index": 145,
-   "max": 5,
-   "variant": "bb2r",
-   "note": "Blaze Black 2 Redux build; var 0x4091"
-  },
-  {
-   "versions": [
-    "B2"
-   ],
-   "group": "Rematch wins",
-   "name": "Marshal: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/bb2r/README.md",
-   "verified": false,
-   "index": 144,
-   "max": 5,
-   "variant": "bb2r",
-   "note": "Blaze Black 2 Redux build; var 0x4090"
-  },
-  {
-   "versions": [
-    "B2"
-   ],
-   "group": "Rematch wins",
-   "name": "Grimsley: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/bb2r/README.md",
-   "verified": false,
-   "index": 140,
-   "max": 5,
-   "variant": "bb2r",
-   "note": "Blaze Black 2 Redux build; var 0x408C"
-  },
-  {
-   "versions": [
-    "B2"
-   ],
-   "group": "Rematch wins",
-   "name": "Caitlin: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/bb2r/README.md",
-   "verified": false,
-   "index": 139,
-   "max": 5,
-   "variant": "bb2r",
-   "note": "Blaze Black 2 Redux build; var 0x408B"
-  },
-  {
-   "versions": [
-    "B2"
-   ],
-   "group": "Rematch wins",
-   "name": "Iris (Champion): won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/bb2r/README.md",
-   "verified": false,
-   "index": 137,
-   "max": 5,
-   "variant": "bb2r",
-   "note": "Blaze Black 2 Redux build; var 0x4089"
+   "variant": "blaze-black-2-redux-evless-1.4.1",
+   "note": "Blaze Black 2 Redux build; var 0x4089",
+   "hack": "bb2r-evless+pieces, bb2r-evless"
   },
   {
    "versions": [
@@ -11367,8 +10765,9 @@
    "verified": false,
    "index": 199,
    "max": 5,
-   "variant": "vw2r+pieces",
-   "note": "Volt White 2 Redux build; var 0x40C7"
+   "variant": "volt-white-2-redux-1.4.1",
+   "note": "Volt White 2 Redux build; var 0x40C7",
+   "hack": "vw2r+pieces, vw2r"
   },
   {
    "versions": [
@@ -11383,8 +10782,9 @@
    "verified": false,
    "index": 183,
    "max": 5,
-   "variant": "vw2r+pieces",
-   "note": "Volt White 2 Redux build; var 0x40B7"
+   "variant": "volt-white-2-redux-1.4.1",
+   "note": "Volt White 2 Redux build; var 0x40B7",
+   "hack": "vw2r+pieces, vw2r"
   },
   {
    "versions": [
@@ -11399,8 +10799,9 @@
    "verified": false,
    "index": 181,
    "max": 5,
-   "variant": "vw2r+pieces",
-   "note": "Volt White 2 Redux build; var 0x40B5"
+   "variant": "volt-white-2-redux-1.4.1",
+   "note": "Volt White 2 Redux build; var 0x40B5",
+   "hack": "vw2r+pieces, vw2r"
   },
   {
    "versions": [
@@ -11415,8 +10816,9 @@
    "verified": false,
    "index": 176,
    "max": 5,
-   "variant": "vw2r+pieces",
-   "note": "Volt White 2 Redux build; var 0x40B0"
+   "variant": "volt-white-2-redux-1.4.1",
+   "note": "Volt White 2 Redux build; var 0x40B0",
+   "hack": "vw2r+pieces, vw2r"
   },
   {
    "versions": [
@@ -11431,8 +10833,9 @@
    "verified": false,
    "index": 162,
    "max": 5,
-   "variant": "vw2r+pieces",
-   "note": "Volt White 2 Redux build; var 0x40A2"
+   "variant": "volt-white-2-redux-1.4.1",
+   "note": "Volt White 2 Redux build; var 0x40A2",
+   "hack": "vw2r+pieces, vw2r"
   },
   {
    "versions": [
@@ -11447,8 +10850,9 @@
    "verified": false,
    "index": 154,
    "max": 5,
-   "variant": "vw2r+pieces",
-   "note": "Volt White 2 Redux build; var 0x409A"
+   "variant": "volt-white-2-redux-1.4.1",
+   "note": "Volt White 2 Redux build; var 0x409A",
+   "hack": "vw2r+pieces, vw2r"
   },
   {
    "versions": [
@@ -11463,8 +10867,9 @@
    "verified": false,
    "index": 147,
    "max": 5,
-   "variant": "vw2r+pieces",
-   "note": "Volt White 2 Redux build; var 0x4093"
+   "variant": "volt-white-2-redux-1.4.1",
+   "note": "Volt White 2 Redux build; var 0x4093",
+   "hack": "vw2r+pieces, vw2r"
   },
   {
    "versions": [
@@ -11479,8 +10884,9 @@
    "verified": false,
    "index": 146,
    "max": 5,
-   "variant": "vw2r+pieces",
-   "note": "Volt White 2 Redux build; var 0x4092"
+   "variant": "volt-white-2-redux-1.4.1",
+   "note": "Volt White 2 Redux build; var 0x4092",
+   "hack": "vw2r+pieces, vw2r"
   },
   {
    "versions": [
@@ -11495,8 +10901,9 @@
    "verified": false,
    "index": 145,
    "max": 5,
-   "variant": "vw2r+pieces",
-   "note": "Volt White 2 Redux build; var 0x4091"
+   "variant": "volt-white-2-redux-1.4.1",
+   "note": "Volt White 2 Redux build; var 0x4091",
+   "hack": "vw2r+pieces, vw2r"
   },
   {
    "versions": [
@@ -11511,8 +10918,9 @@
    "verified": false,
    "index": 144,
    "max": 5,
-   "variant": "vw2r+pieces",
-   "note": "Volt White 2 Redux build; var 0x4090"
+   "variant": "volt-white-2-redux-1.4.1",
+   "note": "Volt White 2 Redux build; var 0x4090",
+   "hack": "vw2r+pieces, vw2r"
   },
   {
    "versions": [
@@ -11527,8 +10935,9 @@
    "verified": false,
    "index": 140,
    "max": 5,
-   "variant": "vw2r+pieces",
-   "note": "Volt White 2 Redux build; var 0x408C"
+   "variant": "volt-white-2-redux-1.4.1",
+   "note": "Volt White 2 Redux build; var 0x408C",
+   "hack": "vw2r+pieces, vw2r"
   },
   {
    "versions": [
@@ -11543,8 +10952,9 @@
    "verified": false,
    "index": 139,
    "max": 5,
-   "variant": "vw2r+pieces",
-   "note": "Volt White 2 Redux build; var 0x408B"
+   "variant": "volt-white-2-redux-1.4.1",
+   "note": "Volt White 2 Redux build; var 0x408B",
+   "hack": "vw2r+pieces, vw2r"
   },
   {
    "versions": [
@@ -11559,8 +10969,9 @@
    "verified": false,
    "index": 137,
    "max": 5,
-   "variant": "vw2r+pieces",
-   "note": "Volt White 2 Redux build; var 0x4089"
+   "variant": "volt-white-2-redux-1.4.1",
+   "note": "Volt White 2 Redux build; var 0x4089",
+   "hack": "vw2r+pieces, vw2r"
   },
   {
    "versions": [
@@ -11575,8 +10986,9 @@
    "verified": false,
    "index": 199,
    "max": 5,
-   "variant": "vw2r-evless+pieces",
-   "note": "Volt White 2 Redux build; var 0x40C7"
+   "variant": "volt-white-2-redux-evless-1.4.1",
+   "note": "Volt White 2 Redux build; var 0x40C7",
+   "hack": "vw2r-evless+pieces, vw2r-evless"
   },
   {
    "versions": [
@@ -11591,8 +11003,9 @@
    "verified": false,
    "index": 183,
    "max": 5,
-   "variant": "vw2r-evless+pieces",
-   "note": "Volt White 2 Redux build; var 0x40B7"
+   "variant": "volt-white-2-redux-evless-1.4.1",
+   "note": "Volt White 2 Redux build; var 0x40B7",
+   "hack": "vw2r-evless+pieces, vw2r-evless"
   },
   {
    "versions": [
@@ -11607,8 +11020,9 @@
    "verified": false,
    "index": 181,
    "max": 5,
-   "variant": "vw2r-evless+pieces",
-   "note": "Volt White 2 Redux build; var 0x40B5"
+   "variant": "volt-white-2-redux-evless-1.4.1",
+   "note": "Volt White 2 Redux build; var 0x40B5",
+   "hack": "vw2r-evless+pieces, vw2r-evless"
   },
   {
    "versions": [
@@ -11623,8 +11037,9 @@
    "verified": false,
    "index": 176,
    "max": 5,
-   "variant": "vw2r-evless+pieces",
-   "note": "Volt White 2 Redux build; var 0x40B0"
+   "variant": "volt-white-2-redux-evless-1.4.1",
+   "note": "Volt White 2 Redux build; var 0x40B0",
+   "hack": "vw2r-evless+pieces, vw2r-evless"
   },
   {
    "versions": [
@@ -11639,8 +11054,9 @@
    "verified": false,
    "index": 162,
    "max": 5,
-   "variant": "vw2r-evless+pieces",
-   "note": "Volt White 2 Redux build; var 0x40A2"
+   "variant": "volt-white-2-redux-evless-1.4.1",
+   "note": "Volt White 2 Redux build; var 0x40A2",
+   "hack": "vw2r-evless+pieces, vw2r-evless"
   },
   {
    "versions": [
@@ -11655,8 +11071,9 @@
    "verified": false,
    "index": 154,
    "max": 5,
-   "variant": "vw2r-evless+pieces",
-   "note": "Volt White 2 Redux build; var 0x409A"
+   "variant": "volt-white-2-redux-evless-1.4.1",
+   "note": "Volt White 2 Redux build; var 0x409A",
+   "hack": "vw2r-evless+pieces, vw2r-evless"
   },
   {
    "versions": [
@@ -11671,8 +11088,9 @@
    "verified": false,
    "index": 147,
    "max": 5,
-   "variant": "vw2r-evless+pieces",
-   "note": "Volt White 2 Redux build; var 0x4093"
+   "variant": "volt-white-2-redux-evless-1.4.1",
+   "note": "Volt White 2 Redux build; var 0x4093",
+   "hack": "vw2r-evless+pieces, vw2r-evless"
   },
   {
    "versions": [
@@ -11687,8 +11105,9 @@
    "verified": false,
    "index": 146,
    "max": 5,
-   "variant": "vw2r-evless+pieces",
-   "note": "Volt White 2 Redux build; var 0x4092"
+   "variant": "volt-white-2-redux-evless-1.4.1",
+   "note": "Volt White 2 Redux build; var 0x4092",
+   "hack": "vw2r-evless+pieces, vw2r-evless"
   },
   {
    "versions": [
@@ -11703,8 +11122,9 @@
    "verified": false,
    "index": 145,
    "max": 5,
-   "variant": "vw2r-evless+pieces",
-   "note": "Volt White 2 Redux build; var 0x4091"
+   "variant": "volt-white-2-redux-evless-1.4.1",
+   "note": "Volt White 2 Redux build; var 0x4091",
+   "hack": "vw2r-evless+pieces, vw2r-evless"
   },
   {
    "versions": [
@@ -11719,8 +11139,9 @@
    "verified": false,
    "index": 144,
    "max": 5,
-   "variant": "vw2r-evless+pieces",
-   "note": "Volt White 2 Redux build; var 0x4090"
+   "variant": "volt-white-2-redux-evless-1.4.1",
+   "note": "Volt White 2 Redux build; var 0x4090",
+   "hack": "vw2r-evless+pieces, vw2r-evless"
   },
   {
    "versions": [
@@ -11735,8 +11156,9 @@
    "verified": false,
    "index": 140,
    "max": 5,
-   "variant": "vw2r-evless+pieces",
-   "note": "Volt White 2 Redux build; var 0x408C"
+   "variant": "volt-white-2-redux-evless-1.4.1",
+   "note": "Volt White 2 Redux build; var 0x408C",
+   "hack": "vw2r-evless+pieces, vw2r-evless"
   },
   {
    "versions": [
@@ -11751,8 +11173,9 @@
    "verified": false,
    "index": 139,
    "max": 5,
-   "variant": "vw2r-evless+pieces",
-   "note": "Volt White 2 Redux build; var 0x408B"
+   "variant": "volt-white-2-redux-evless-1.4.1",
+   "note": "Volt White 2 Redux build; var 0x408B",
+   "hack": "vw2r-evless+pieces, vw2r-evless"
   },
   {
    "versions": [
@@ -11767,424 +11190,9 @@
    "verified": false,
    "index": 137,
    "max": 5,
-   "variant": "vw2r-evless+pieces",
-   "note": "Volt White 2 Redux build; var 0x4089"
-  },
-  {
-   "versions": [
-    "W2"
-   ],
-   "group": "Rematch wins",
-   "name": "Cheren: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/vw2r-evless/README.md",
-   "verified": false,
-   "index": 199,
-   "max": 5,
-   "variant": "vw2r-evless",
-   "note": "Volt White 2 Redux build; var 0x40C7"
-  },
-  {
-   "versions": [
-    "W2"
-   ],
-   "group": "Rematch wins",
-   "name": "Roxie: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/vw2r-evless/README.md",
-   "verified": false,
-   "index": 183,
-   "max": 5,
-   "variant": "vw2r-evless",
-   "note": "Volt White 2 Redux build; var 0x40B7"
-  },
-  {
-   "versions": [
-    "W2"
-   ],
-   "group": "Rematch wins",
-   "name": "Burgh: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/vw2r-evless/README.md",
-   "verified": false,
-   "index": 181,
-   "max": 5,
-   "variant": "vw2r-evless",
-   "note": "Volt White 2 Redux build; var 0x40B5"
-  },
-  {
-   "versions": [
-    "W2"
-   ],
-   "group": "Rematch wins",
-   "name": "Elesa: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/vw2r-evless/README.md",
-   "verified": false,
-   "index": 176,
-   "max": 5,
-   "variant": "vw2r-evless",
-   "note": "Volt White 2 Redux build; var 0x40B0"
-  },
-  {
-   "versions": [
-    "W2"
-   ],
-   "group": "Rematch wins",
-   "name": "Clay: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/vw2r-evless/README.md",
-   "verified": false,
-   "index": 162,
-   "max": 5,
-   "variant": "vw2r-evless",
-   "note": "Volt White 2 Redux build; var 0x40A2"
-  },
-  {
-   "versions": [
-    "W2"
-   ],
-   "group": "Rematch wins",
-   "name": "Skyla: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/vw2r-evless/README.md",
-   "verified": false,
-   "index": 154,
-   "max": 5,
-   "variant": "vw2r-evless",
-   "note": "Volt White 2 Redux build; var 0x409A"
-  },
-  {
-   "versions": [
-    "W2"
-   ],
-   "group": "Rematch wins",
-   "name": "Drayden: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/vw2r-evless/README.md",
-   "verified": false,
-   "index": 147,
-   "max": 5,
-   "variant": "vw2r-evless",
-   "note": "Volt White 2 Redux build; var 0x4093"
-  },
-  {
-   "versions": [
-    "W2"
-   ],
-   "group": "Rematch wins",
-   "name": "Marlon: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/vw2r-evless/README.md",
-   "verified": false,
-   "index": 146,
-   "max": 5,
-   "variant": "vw2r-evless",
-   "note": "Volt White 2 Redux build; var 0x4092"
-  },
-  {
-   "versions": [
-    "W2"
-   ],
-   "group": "Rematch wins",
-   "name": "Shauntal: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/vw2r-evless/README.md",
-   "verified": false,
-   "index": 145,
-   "max": 5,
-   "variant": "vw2r-evless",
-   "note": "Volt White 2 Redux build; var 0x4091"
-  },
-  {
-   "versions": [
-    "W2"
-   ],
-   "group": "Rematch wins",
-   "name": "Marshal: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/vw2r-evless/README.md",
-   "verified": false,
-   "index": 144,
-   "max": 5,
-   "variant": "vw2r-evless",
-   "note": "Volt White 2 Redux build; var 0x4090"
-  },
-  {
-   "versions": [
-    "W2"
-   ],
-   "group": "Rematch wins",
-   "name": "Grimsley: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/vw2r-evless/README.md",
-   "verified": false,
-   "index": 140,
-   "max": 5,
-   "variant": "vw2r-evless",
-   "note": "Volt White 2 Redux build; var 0x408C"
-  },
-  {
-   "versions": [
-    "W2"
-   ],
-   "group": "Rematch wins",
-   "name": "Caitlin: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/vw2r-evless/README.md",
-   "verified": false,
-   "index": 139,
-   "max": 5,
-   "variant": "vw2r-evless",
-   "note": "Volt White 2 Redux build; var 0x408B"
-  },
-  {
-   "versions": [
-    "W2"
-   ],
-   "group": "Rematch wins",
-   "name": "Iris (Champion): won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/vw2r-evless/README.md",
-   "verified": false,
-   "index": 137,
-   "max": 5,
-   "variant": "vw2r-evless",
-   "note": "Volt White 2 Redux build; var 0x4089"
-  },
-  {
-   "versions": [
-    "W2"
-   ],
-   "group": "Rematch wins",
-   "name": "Cheren: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/vw2r/README.md",
-   "verified": false,
-   "index": 199,
-   "max": 5,
-   "variant": "vw2r",
-   "note": "Volt White 2 Redux build; var 0x40C7"
-  },
-  {
-   "versions": [
-    "W2"
-   ],
-   "group": "Rematch wins",
-   "name": "Roxie: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/vw2r/README.md",
-   "verified": false,
-   "index": 183,
-   "max": 5,
-   "variant": "vw2r",
-   "note": "Volt White 2 Redux build; var 0x40B7"
-  },
-  {
-   "versions": [
-    "W2"
-   ],
-   "group": "Rematch wins",
-   "name": "Burgh: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/vw2r/README.md",
-   "verified": false,
-   "index": 181,
-   "max": 5,
-   "variant": "vw2r",
-   "note": "Volt White 2 Redux build; var 0x40B5"
-  },
-  {
-   "versions": [
-    "W2"
-   ],
-   "group": "Rematch wins",
-   "name": "Elesa: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/vw2r/README.md",
-   "verified": false,
-   "index": 176,
-   "max": 5,
-   "variant": "vw2r",
-   "note": "Volt White 2 Redux build; var 0x40B0"
-  },
-  {
-   "versions": [
-    "W2"
-   ],
-   "group": "Rematch wins",
-   "name": "Clay: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/vw2r/README.md",
-   "verified": false,
-   "index": 162,
-   "max": 5,
-   "variant": "vw2r",
-   "note": "Volt White 2 Redux build; var 0x40A2"
-  },
-  {
-   "versions": [
-    "W2"
-   ],
-   "group": "Rematch wins",
-   "name": "Skyla: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/vw2r/README.md",
-   "verified": false,
-   "index": 154,
-   "max": 5,
-   "variant": "vw2r",
-   "note": "Volt White 2 Redux build; var 0x409A"
-  },
-  {
-   "versions": [
-    "W2"
-   ],
-   "group": "Rematch wins",
-   "name": "Drayden: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/vw2r/README.md",
-   "verified": false,
-   "index": 147,
-   "max": 5,
-   "variant": "vw2r",
-   "note": "Volt White 2 Redux build; var 0x4093"
-  },
-  {
-   "versions": [
-    "W2"
-   ],
-   "group": "Rematch wins",
-   "name": "Marlon: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/vw2r/README.md",
-   "verified": false,
-   "index": 146,
-   "max": 5,
-   "variant": "vw2r",
-   "note": "Volt White 2 Redux build; var 0x4092"
-  },
-  {
-   "versions": [
-    "W2"
-   ],
-   "group": "Rematch wins",
-   "name": "Shauntal: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/vw2r/README.md",
-   "verified": false,
-   "index": 145,
-   "max": 5,
-   "variant": "vw2r",
-   "note": "Volt White 2 Redux build; var 0x4091"
-  },
-  {
-   "versions": [
-    "W2"
-   ],
-   "group": "Rematch wins",
-   "name": "Marshal: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/vw2r/README.md",
-   "verified": false,
-   "index": 144,
-   "max": 5,
-   "variant": "vw2r",
-   "note": "Volt White 2 Redux build; var 0x4090"
-  },
-  {
-   "versions": [
-    "W2"
-   ],
-   "group": "Rematch wins",
-   "name": "Grimsley: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/vw2r/README.md",
-   "verified": false,
-   "index": 140,
-   "max": 5,
-   "variant": "vw2r",
-   "note": "Volt White 2 Redux build; var 0x408C"
-  },
-  {
-   "versions": [
-    "W2"
-   ],
-   "group": "Rematch wins",
-   "name": "Caitlin: won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/vw2r/README.md",
-   "verified": false,
-   "index": 139,
-   "max": 5,
-   "variant": "vw2r",
-   "note": "Volt White 2 Redux build; var 0x408B"
-  },
-  {
-   "versions": [
-    "W2"
-   ],
-   "group": "Rematch wins",
-   "name": "Iris (Champion): won rematches",
-   "kind": "work16",
-   "block": "REMATCH",
-   "lane": "R8c",
-   "source": "postgame/r8c-hacks45/out-r8c/vw2r/README.md",
-   "verified": false,
-   "index": 137,
-   "max": 5,
-   "variant": "vw2r",
-   "note": "Volt White 2 Redux build; var 0x4089"
+   "variant": "volt-white-2-redux-evless-1.4.1",
+   "note": "Volt White 2 Redux build; var 0x4089",
+   "hack": "vw2r-evless+pieces, vw2r-evless"
   },
   {
    "versions": [
@@ -14115,7 +13123,7 @@
    "kind": "work32",
    "block": "REMATCH",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 470,
    "max": 255,
@@ -14130,7 +13138,7 @@
    "kind": "work32",
    "block": "REMATCH",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 471,
    "max": 255,
@@ -14145,7 +13153,7 @@
    "kind": "work32",
    "block": "REMATCH",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 472,
    "max": 255,
@@ -14160,7 +13168,7 @@
    "kind": "work32",
    "block": "REMATCH",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 473,
    "max": 255,
@@ -14175,7 +13183,7 @@
    "kind": "work32",
    "block": "REMATCH",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 474,
    "max": 255,
@@ -14190,7 +13198,7 @@
    "kind": "work32",
    "block": "REMATCH",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 475,
    "max": 255,
@@ -14205,7 +13213,7 @@
    "kind": "work32",
    "block": "REMATCH",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 476,
    "max": 255,
@@ -14220,7 +13228,7 @@
    "kind": "work32",
    "block": "REMATCH",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 477,
    "max": 255,
@@ -14235,7 +13243,7 @@
    "kind": "work32",
    "block": "REMATCH",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 478,
    "max": 255,
@@ -14250,7 +13258,7 @@
    "kind": "work32",
    "block": "REMATCH",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 479,
    "max": 255,
@@ -14265,7 +13273,7 @@
    "kind": "work32",
    "block": "REMATCH",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 480,
    "max": 255,
@@ -14280,7 +13288,7 @@
    "kind": "work32",
    "block": "REMATCH",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 481,
    "max": 255,
@@ -14295,7 +13303,7 @@
    "kind": "work32",
    "block": "REMATCH",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 482,
    "max": 255,
@@ -14310,7 +13318,7 @@
    "kind": "flag",
    "block": "STARTERS",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 3901,
    "note": "flag 3901 (off: the briefcase is shown)"
@@ -14324,7 +13332,7 @@
    "kind": "flag",
    "block": "STARTERS",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 3902,
    "note": "flag 3902"
@@ -14338,7 +13346,7 @@
    "kind": "flag",
    "block": "STARTERS",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 3903,
    "note": "flag 3903"
@@ -14352,7 +13360,7 @@
    "kind": "flag",
    "block": "STARTERS",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 3904,
    "note": "flag 3904"
@@ -14366,7 +13374,7 @@
    "kind": "flag",
    "block": "LEGENDS",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 3910,
    "note": "flag 3910, set at the Hall of Fame for a legendary caught before, cleared at its battle"
@@ -14380,7 +13388,7 @@
    "kind": "flag",
    "block": "LEGENDS",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 3911,
    "note": "flag 3911, set at the Hall of Fame for a legendary caught before, cleared at its battle"
@@ -14394,7 +13402,7 @@
    "kind": "flag",
    "block": "LEGENDS",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 3912,
    "note": "flag 3912, set at the Hall of Fame for a legendary caught before, cleared at its battle"
@@ -14408,7 +13416,7 @@
    "kind": "flag",
    "block": "LEGENDS",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 3913,
    "note": "flag 3913, set at the Hall of Fame for a legendary caught before, cleared at its battle"
@@ -14422,7 +13430,7 @@
    "kind": "flag",
    "block": "LEGENDS",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 3915,
    "note": "flag 3915, set at the Hall of Fame for a legendary caught before, cleared at its battle"
@@ -14436,7 +13444,7 @@
    "kind": "flag",
    "block": "LEGENDS",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 3916,
    "note": "flag 3916, set at the Hall of Fame for a legendary caught before, cleared at its battle"
@@ -14450,7 +13458,7 @@
    "kind": "flag",
    "block": "LEGENDS",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 3917,
    "note": "flag 3917, set at the Hall of Fame for a legendary caught before, cleared at its battle"
@@ -14464,10 +13472,24 @@
    "kind": "flag",
    "block": "LEGENDS",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 3918,
    "note": "flag 3918, set at the Hall of Fame for a legendary caught before, cleared at its battle"
+  },
+  {
+   "versions": [
+    "BD"
+   ],
+   "group": "Legendary respawns",
+   "name": "Arceus respawn pending (Hall of Origin)",
+   "kind": "flag",
+   "block": "ARCEUS",
+   "lane": "R4",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
+   "verified": false,
+   "index": 3919,
+   "note": "flag 3919, set at the Hall of Fame when Arceus was caught, cleared when it is caught again"
   },
   {
    "versions": [
@@ -14478,7 +13500,7 @@
    "kind": "work32",
    "block": "REMATCH",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 470,
    "max": 255,
@@ -14493,7 +13515,7 @@
    "kind": "work32",
    "block": "REMATCH",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 471,
    "max": 255,
@@ -14508,7 +13530,7 @@
    "kind": "work32",
    "block": "REMATCH",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 472,
    "max": 255,
@@ -14523,7 +13545,7 @@
    "kind": "work32",
    "block": "REMATCH",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 473,
    "max": 255,
@@ -14538,7 +13560,7 @@
    "kind": "work32",
    "block": "REMATCH",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 474,
    "max": 255,
@@ -14553,7 +13575,7 @@
    "kind": "work32",
    "block": "REMATCH",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 475,
    "max": 255,
@@ -14568,7 +13590,7 @@
    "kind": "work32",
    "block": "REMATCH",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 476,
    "max": 255,
@@ -14583,7 +13605,7 @@
    "kind": "work32",
    "block": "REMATCH",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 477,
    "max": 255,
@@ -14598,7 +13620,7 @@
    "kind": "work32",
    "block": "REMATCH",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 478,
    "max": 255,
@@ -14613,7 +13635,7 @@
    "kind": "work32",
    "block": "REMATCH",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 479,
    "max": 255,
@@ -14628,7 +13650,7 @@
    "kind": "work32",
    "block": "REMATCH",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 480,
    "max": 255,
@@ -14643,7 +13665,7 @@
    "kind": "work32",
    "block": "REMATCH",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 481,
    "max": 255,
@@ -14658,7 +13680,7 @@
    "kind": "work32",
    "block": "REMATCH",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 482,
    "max": 255,
@@ -14673,7 +13695,7 @@
    "kind": "flag",
    "block": "STARTERS",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 3901,
    "note": "flag 3901 (off: the briefcase is shown)"
@@ -14687,7 +13709,7 @@
    "kind": "flag",
    "block": "STARTERS",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 3902,
    "note": "flag 3902"
@@ -14701,7 +13723,7 @@
    "kind": "flag",
    "block": "STARTERS",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 3903,
    "note": "flag 3903"
@@ -14715,7 +13737,7 @@
    "kind": "flag",
    "block": "STARTERS",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 3904,
    "note": "flag 3904"
@@ -14729,7 +13751,7 @@
    "kind": "flag",
    "block": "LEGENDS",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 3910,
    "note": "flag 3910, set at the Hall of Fame for a legendary caught before, cleared at its battle"
@@ -14743,7 +13765,7 @@
    "kind": "flag",
    "block": "LEGENDS",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 3911,
    "note": "flag 3911, set at the Hall of Fame for a legendary caught before, cleared at its battle"
@@ -14757,7 +13779,7 @@
    "kind": "flag",
    "block": "LEGENDS",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 3912,
    "note": "flag 3912, set at the Hall of Fame for a legendary caught before, cleared at its battle"
@@ -14771,7 +13793,7 @@
    "kind": "flag",
    "block": "LEGENDS",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 3913,
    "note": "flag 3913, set at the Hall of Fame for a legendary caught before, cleared at its battle"
@@ -14785,7 +13807,7 @@
    "kind": "flag",
    "block": "LEGENDS",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 3915,
    "note": "flag 3915, set at the Hall of Fame for a legendary caught before, cleared at its battle"
@@ -14799,7 +13821,7 @@
    "kind": "flag",
    "block": "LEGENDS",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 3916,
    "note": "flag 3916, set at the Hall of Fame for a legendary caught before, cleared at its battle"
@@ -14813,7 +13835,7 @@
    "kind": "flag",
    "block": "LEGENDS",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 3917,
    "note": "flag 3917, set at the Hall of Fame for a legendary caught before, cleared at its battle"
@@ -14827,10 +13849,24 @@
    "kind": "flag",
    "block": "LEGENDS",
    "lane": "S1",
-   "source": "postgame/switch-gen89/bdsp-q8/src/bdsp_blocks.py",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
    "verified": false,
    "index": 3918,
    "note": "flag 3918, set at the Hall of Fame for a legendary caught before, cleared at its battle"
+  },
+  {
+   "versions": [
+    "SP"
+   ],
+   "group": "Legendary respawns",
+   "name": "Arceus respawn pending (Hall of Origin)",
+   "kind": "flag",
+   "block": "ARCEUS",
+   "lane": "R4",
+   "source": "postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py",
+   "verified": false,
+   "index": 3919,
+   "note": "flag 3919, set at the Hall of Fame when Arceus was caught, cleared when it is caught again"
   },
   {
    "versions": [

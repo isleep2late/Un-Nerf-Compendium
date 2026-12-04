@@ -1,7 +1,7 @@
 PKHaX for Linux
 ===============
 
-PKHaX is the Un-Nerf Compendium's save editor (PKHeX 26.10.18 with the PKHaX
+PKHaX is the Un-Nerf Compendium's save editor (PKHeX 26.12.02 with the PKHaX
 changes). This build is a small Linux window around the same hack support the
 Windows and Android PKHaX use.
 

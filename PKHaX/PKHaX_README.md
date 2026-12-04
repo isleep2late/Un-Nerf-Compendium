@@ -31,8 +31,8 @@ PKHeX, rebuilt as **PKHaX**, with these hackmons features for this compendium's 
 - **Enigma Berry editor (Gen 3):** `Enigma Berry (e-Reader berry record)...` in the Gen 3 Misc editor.
   The form has not been seen on a screen yet: NOT VERIFIED. See the main README, [Enigma Berry editor (Gen 3)](../README.md#enigma-berry-editor-gen-3).
 
-Built on **upstream PKHeX release `26.10.18` @ `bfe89c74a` (2026-10-18)** (the commit hash is NOT VERIFIED
-against upstream). The older PKHaX edits are tagged with a `// PKHaX` comment, so `grep -r "// PKHaX"` lists
+Built on **upstream PKHeX release `26.12.02` @ `2a98ea6c4` (2026-12-02)** (the tag's commit as fetched from
+github.com/kwsch/PKHeX on 2026-12-04). The older PKHaX edits are tagged with a `// PKHaX` comment, so `grep -r "// PKHaX"` lists
 those. The edits made to `PKHeX.Core` for the ROM hack library carry no tag: they are listed in
 `PKHAX_HOOKS.txt`. The new folders (`PKHaX.Hacks`, `PKHaX.Patching`, `../PKHaX-Linux`) are PKHaX's own code
 and carry no tag either.
@@ -193,20 +193,91 @@ Ported from the is2l v1.0.4 helpers.
   `PKHeX.WinForms/Subforms/SAV_ShinyHelpers.cs`, `SAV_SpaceWorldMore.cs`, `PKHaXUntested.cs`. Mobile and Linux build
   against the same PKHeX.Core but have no screens for these yet.
 
-## Un-Nerf rules on patched saves (UNTESTED, 2026-12-03)
+## Un-Nerf rules and flags (UNTESTED, 2026-12-03)
+**UNTESTED: none of this has been tried on a real save, a phone or a Linux desktop.** All three versions (Windows,
+Linux, Android) compile; that is all.
 
-- Library: `PKHaX.Hacks` (`UnNerfSaveRules`, `UnNerfRulesStore`, `UnNerfSaveFlags`, `UnNerfFlagAccess`,
-  `UnNerfHackCurves`), shared by all three heads.
-- Per save: the first time a save looks patched, PKHaX asks once whether to use the Un-Nerf rules; the answer is kept
-  for that save. Three switches: levels to 255, EV total past 510 (Gens 6-9 keep 252 per stat), Un-Nerf flags.
-- Editor: the level box goes to 255 and the EV limits follow the save's rules; experience follows each growth curve,
-  and five Gen 3 hacks use their own scaled 21-bit curve, picked from the hack kit, the folder or the file name.
-- Built with 0 errors for WinForms, Mobile and Linux. Not yet tested on a real save or device.
+A save made in an Un-Nerf patched game can hold things a retail game cannot: levels above 100, more than 510 EVs in
+total, and the flags and counters the Un-Nerf blocks write. PKHaX keeps the retail limits for a save until you allow
+more for that save. Nothing about this is written into the save: the choice for each save is kept in PKHaX's own data
+in `unnerf-save-rules.json`, next to `PKHaX.exe` on Windows, in `~/.local/share/pkhax/` on Linux and in the app's own
+data on Android. A save is recognised by its game, generation, Trainer ID, Secret ID and trainer name, so two files of
+the same trainer in the same game share one choice.
+
+**Where it is.** Windows: `Tools > Un-Nerf rules and flags...` (enabled once a save is open). Linux: the
+**Un-Nerf rules and flags** button in the top bar, which shows or hides the panel (enabled for a normal game save).
+Android: the **Un-Nerf rules and flags** button on the main page, shown when a save is open.
+Which saves get the rules: Windows, every save that opens in the main editor (save states included); Android, normal
+game saves and saves read out of an emulator save state; Linux, normal game saves only. A ROM hack's own save format
+and Space World '97 saves have none.
+
+**The question, asked once per save.** When a save is opened, PKHaX looks at it. If nothing in it needs a patched
+game, the retail limits apply and nothing is asked. If it finds a Pokémon with experience past level 100, a Pokémon
+with an EV total above 510 (Gen 3 and later), or an Un-Nerf flag or counter that is set, it asks:
+"This save looks like it comes from an Un-Nerf patched game, but a hacked retail save can look the same. Turn on ...
+for this save? The answer is remembered for this save." with what it found underneath. Until you answer, the retail
+limits stay.
+- Windows: a Yes/No message box right after the save opens.
+- Android: a pop-up "Un-Nerf patched save?" with **Yes, turn on** and **No, keep retail**, after the save opens (also
+  after you answer which ROM hack a save belongs to).
+- Linux: no pop-up; the question and the **Yes, turn on** / **No, keep retail** buttons sit in the question area under
+  the file name, until you answer.
+
+**Yes, turn on** turns on exactly the switches for what was found (level 255, the lifted EV total, the Un-Nerf events)
+and stores that for this save. **No, keep retail** stores "keep the retail limits" for this save. Either way the save is
+not asked about again. **Back to automatic** forgets the stored answer, so the question comes back (in the window
+straight away, and on the next open).
+
+**The window.** It shows the save's game and generation, the rules now in force, why (what was found, or "Set by
+hand"), the same question with the same two buttons while it is unanswered, and three switches:
+- **Level 255:** the level can go past 100. In Gen 3 and later the top is 255; in Gens 1-2 it stops where the game's
+  three-byte experience runs out, which depends on the growth rate. Above 100 the experience follows the patched
+  game's table. For the Gen 3 hacks Heart & Soul, Lazarus, Seaglass, SoulGold GBA and Elite Redux, a different
+  experience table is used when the hack is recognised by name (see "Which hack" below).
+- **EV total lifted** (Gen 3 and later; greyed out for Gens 1-2, which have no EV total): each stat can go to 255 in
+  Gens 3-5 or 252 in Gens 6-9, and the total to six times that.
+- **Un-Nerf events:** whether the save is treated as having the Un-Nerf events. It changes no editor limit; the flag
+  list below can be read and set whether it is on or off.
+Changing any switch stores your own setting for this save in place of the question's answer. With all three off the
+editor behaves exactly as for a retail game. On Android **Back to automatic** is enabled only when something is stored;
+on Windows and Linux it is enabled whenever a save is open.
+
+**The Un-Nerf flag group.** Below the switches: the flags and counters the Un-Nerf blocks write that this save's game
+keeps, grouped, each with its value (`SET`/`CLEAR`, a number, or `-` when it cannot be read in this save) and a detail
+line (its number, "unverified" when it comes from the patch sources and was never read back from a real game, the
+block and lane, and a note). A flag has **Set / clear** (on Windows a double-click also toggles it); a counter has a
+number and **Set value** (Windows) or **Set** (Linux, Android), kept between 0 and the counter's largest value. A write
+changes the save in PKHaX only: save the file to keep it (`File > Export SAV...` on Windows, **Save changes to file** on
+Android, **Save Changes Back** on Linux). On Linux a write is refused when the file cannot be written back.
+
+**Which hack.** Some rows exist only in one hack's build (Radical Red, Unbound, Heart & Soul and others), and five Gen 3
+hacks use their own experience table. PKHaX picks them from a text made of:
+- Windows: the ROM hack added under `File > ROM hacks...` that this save was opened with (its key and name), then the
+  save's folder name and file name;
+- Linux: the same: the hack it was opened with, then the folder name and file name;
+- Android: the hack it was opened with, then the file's name as the picker shows it (no folder).
+A hack-only row is shown when that text contains the hack's short key (for example `radical-red`, `unbound`,
+`heart-and-soul`). So for a save of a hack you have not added, put the hack's key in the save's file or folder name, or
+add the hack first. A save that matches no hack shows the rows every version has.
+
+**What the editor does with the rules.** The level box accepts 1 up to the top above (100 with Level 255 off). In
+`PKHaX.exe` (illegal-edit mode) and on Android with **Illegal edits (HaX)** on (the default) the level box still takes up to 255. The EV
+boxes and total follow the switch: on Windows the EV total turns invalid past the current limit and its tooltip gives
+what remains; Android shows "EVs — max N each, T total" over the EV boxes; Linux shows a line under the fields with the
+level range, the EV limits and the current total, and refuses a level or a single EV outside them. The legality check reports a level
+above 100 or an EV total above 510 as "allowed by Un-Nerf" (a warning, not an error) while that switch is on.
+
+- Open questions: nothing above was seen on a screen; the reading of the flag rows, the levels 101-255 and the EV limits
+  have not been checked against a save from a patched game in any of the three versions.
+- Code: `PKHeX.Core/PKM/Util/UnNerfRules.cs`, `PKHaX.Hacks/UnNerf/` (`UnNerfSaveRules.cs`, `UnNerfFlagAccess.cs`,
+  `UnNerfSaveFlags.cs`, `save-flags.json`), `PKHeX.WinForms/Misc/UnNerfSession.cs`, `MainWindow/Main.UnNerf.cs`,
+  `Subforms/SAV_UnNerf.cs`; `../PKHaX-Linux/Session/LinuxUnNerf.cs`, `Views/UnNerfView.cs`, `Views/MainWindow.cs`;
+  `../PKHaX-Mobile/src/Services/UnNerfSession.cs`, `Views/UnNerfPage.cs`, `Views/MainPage.xaml.cs`.
 
 ## Re-basing onto a newer upstream PKHeX
 **The re-base is now done in isleep2late Files, then exported here.** `PKHeX.Core` and the ROM hack folders
 come from there, so a re-base done in this tree makes `check-pkhax.sh` fail, and `export-pkhax.sh` (both in `tools/compendium/` of isleep2late Files) refuses any
-PKHeX version other than the one its map names (26.10.18 today). The method and the traps below still apply
+PKHeX version other than the one its map names (26.12.02 today). The method and the traps below still apply
 to that copy.
 
 This tree carries `upstream` → `https://github.com/kwsch/PKHeX`, but it shares no git history with
