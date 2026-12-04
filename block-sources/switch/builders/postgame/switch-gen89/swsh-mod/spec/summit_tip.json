@@ -1,0 +1,49 @@
+{
+ "zone": "fnv:z_d0602",
+ "list": "TrainerTips",
+ "add": [
+  {
+   "Field00": {
+    "Field00": {
+     "LocationX": 8138.0,
+     "LocationY": 0.0,
+     "LocationZ": 9300.0,
+     "RotationX": 0,
+     "RotationY": 0,
+     "RotationZ": 0,
+     "ScaleX": 1,
+     "ScaleY": 1,
+     "ScaleZ": 1,
+     "HashObjectName": 9610960938249472699,
+     "Hash10": 14695981039346656837,
+     "Hash11": 14123666987960989515
+    },
+    "Field01": 70,
+    "Field02": 70,
+    "Field03": 80,
+    "Field04": 200,
+    "Field05": 14695981039346656837,
+    "Field06": {
+     "Field00": 2,
+     "Field01": 0,
+     "Field02": 0,
+     "Field03": 0,
+     "Field04": 0,
+     "Field05": 0,
+     "Field06": 0,
+     "Field07": 0,
+     "Field08": 0,
+     "Field09": 0,
+     "Field10": 0
+    },
+    "Field07": {
+     "Field00": 0,
+     "Field01": {
+      "Field00": 0,
+      "Field01": 0
+     }
+    }
+   }
+  }
+ ]
+}

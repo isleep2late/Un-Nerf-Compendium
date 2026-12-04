@@ -1,0 +1,5 @@
+kind: git
+upstream: https://github.com/pret/pokered.git
+commit: ba9c0568f64ae602fadda577a08c66639f93082a
+counts: {'full': 86, 'patch': 0, 'deleted': 0, 'left': 2, 'same': 0}
+work_tree: /home/gyarados/AI/is2l-cloud/unc-gbjp/work/w1live-q15b/gen1/en-rby/pokered

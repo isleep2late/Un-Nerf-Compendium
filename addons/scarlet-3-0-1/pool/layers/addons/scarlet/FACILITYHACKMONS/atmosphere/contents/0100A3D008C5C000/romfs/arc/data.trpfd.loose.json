@@ -1,0 +1,19 @@
+{
+ "loose": [
+  "AFB44A97ABCB6477",
+  "BE21E65463B9A98F",
+  "C9BA95BBE9B76E05"
+ ],
+ "result": {
+  "sha1": "4a6838bf85b6fc9ebb27c022126ed57589b90583",
+  "sha256": "4367e687b33f06937613750685550daad0453eef65aec59a4b6b4485ca3197e5",
+  "size": 20266296
+ },
+ "rule": "trpfd-loose",
+ "source": {
+  "crc32": "e3449413",
+  "sha1": "4718cc9523efba1293c39b0f496e95bca965df27",
+  "size": 20266112
+ },
+ "target": "romfs/arc/data.trpfd"
+}

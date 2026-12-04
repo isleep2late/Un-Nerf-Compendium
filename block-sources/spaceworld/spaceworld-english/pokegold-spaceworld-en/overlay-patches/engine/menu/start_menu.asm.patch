@@ -1,0 +1,11 @@
+diff --git a/engine/menu/start_menu.asm b/engine/menu/start_menu.asm
+index bcf87a3..3c113c0 100644
+--- a/engine/menu/start_menu.asm
++++ b/engine/menu/start_menu.asm
+@@ -147,5 +147,5 @@ GetStartMenuState:
+ ; 4 = debug, 3 = starting, 2 = rival beat in lab
+ ; 1 = pokedex recieved, 0 = chose starter
+-	ld b, 4
++	ld b, 3
+ 	ld hl, wDebugFlags
+ 	bit DEBUG_FIELD_F, [hl]

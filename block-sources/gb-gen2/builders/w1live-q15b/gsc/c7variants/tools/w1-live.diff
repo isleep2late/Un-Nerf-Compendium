@@ -1,0 +1,774 @@
+--- a/pokecrystal/engine/unc/rematch.asm
++++ b/pokecrystal/engine/unc/rematch.asm
+@@ -269,6 +269,9 @@
+ 	ld a, UNC_RM_LEVEL_NO255
+ 	ld [wUNCRematchLevel], a
+ .level_ok
++IF DEF(UNC_REMATCH_LIVE)
++	jp UNCRematch_LiveBuffer
++ELSE
+ 	call Random
+ .mod
+ 	cp UNC_RM_TEAMS
+@@ -288,6 +291,12 @@
+ 	ld b, PARTY_LENGTH
+ .mon
+ 	ld a, [wUNCRematchLevel]
++IF !DEF(UNC_RM_D2_COMPAT)
++	cp 255
++	jr c, .lv
++	dec a ; 254 here: TrainerType4 reads $ff as the end; FixStats writes 255
++.lv
++ENDC
+ 	ld [de], a
+ 	inc de
+ 	ld c, UNC_RM_MON_BYTES
+@@ -302,6 +311,226 @@
+ 	ld a, -1
+ 	ld [de], a
+ 	ret
++ENDC
++
++IF DEF(UNC_REMATCH_LIVE)
++; ---- LIVE (default, lane W1): the team is generated now, at battle start (after
++; the battle transition, with the battle music playing), by the on-the-fly
++; generator (rematch/livegen, livegen.asm as instance LGR, same bank as its
++; table), seeded with four bytes of the game's Random. Request: the leader's
++; theme type (mixed for Lance, Blue and Red), 6 members. The members go into
++; wUNCRematchBuffer in the TrainerType4 format the POOL path writes. The
++; generator's RAM lies over the "Overworld Map" union (the map blocks are
++; reloaded after every battle by MAPSETUP_RELOADMAP).
++; c = leader index; wUNCRematchLevel is set.
++UNCRematch_LiveBuffer:
++	ld b, 0
++	ld hl, UNCRematchLiveThemes
++	add hl, bc
++	ld a, [hl]
++	push af
++	ld hl, wUNCLGReq
++	ld b, 36
++	xor a
++.clr
++	ld [hli], a
++	dec b
++	jr nz, .clr
++	pop af
++	ld [wUNCLGReq + 1], a ; theme (game type id, $ff mixed)
++	ld a, $ff
++	ld [wUNCLGReq + 2], a ; no partner type
++	ld a, PARTY_LENGTH
++	ld [wUNCLGReq + 3], a
++	ld hl, wUNCLGReq + 8
++	ld b, 4
++.seed
++	push hl
++	push bc
++	call Random
++	pop bc
++	pop hl
++	ld [hli], a
++	dec b
++	jr nz, .seed
++	ld hl, UNCRematchLGTable
++	ld de, wUNCLGReq
++	call LGR_LG_Generate
++	and a
++	jr z, .fail
++	cp PARTY_LENGTH + 1
++	jr nc, .fail
++	ld c, a
++	ld hl, LGR_wLGOut
++	ld de, wUNCRematchBuffer
++.mon
++	push bc
++	ld a, [wUNCRematchLevel]
++	cp 255
++	jr c, .lv
++	dec a ; 254 here: TrainerType4 reads $ff as the end; FixStats writes 255
++.lv
++	ld [de], a
++	inc de
++	ld a, [hl] ; species
++	ld [de], a
++	inc de
++	push hl
++	ld bc, 14
++	add hl, bc
++	ld a, [hl] ; item
++	ld [de], a
++	inc de
++	pop hl
++	push hl
++	ld bc, 6
++	add hl, bc
++	ld b, NUM_MOVES
++.mv
++	ld a, [hli] ; move (low byte)
++	inc hl
++	ld [de], a
++	inc de
++	dec b
++	jr nz, .mv
++	pop hl
++	ld bc, 40
++	add hl, bc
++	pop bc
++	dec c
++	jr nz, .mon
++	ld a, -1
++	ld [de], a
++	ret
++.fail ; not reached with the shipped table; an empty buffer keeps the game alive
++	ld a, -1
++	ld [wUNCRematchBuffer], a
++	ret
++
++; LIVE: the six stats at de from wBaseStats (GetBaseData just ran) and
++; wCurPartyLevel, with DVs 15 and Stat Exp 65535 (square-root term 63), the
++; Gen 2 formula of CalcMonStatC and its 999 cap; computed directly (Gold and
++; Silver's CalcMonStatC finds the square root with a multiply loop, about
++; 0.9 s per member with Stat Exp 65535).
++UNCRematch_LiveStats:
++	ld hl, wBaseStats
++	xor a
++	ld [wUNCLGStatI], a
++.stat
++	ld a, [hli]
++	push hl
++	push de
++	ld l, a
++	ld h, 0
++	ld bc, 15
++	add hl, bc
++	add hl, hl
++	ld bc, 63
++	add hl, bc
++	ld a, [wCurPartyLevel]
++	call UNCRematch_Mul8
++	call UNCRematch_Div100
++	ld a, [wUNCLGStatI]
++	and a
++	ld bc, 5
++	jr nz, .add
++	ld a, [wCurPartyLevel]
++	add 10
++	ld c, a
++	ld a, 0
++	adc 0
++	ld b, a
++.add
++	add hl, bc
++	ld a, h
++	cp HIGH(MAX_STAT_VALUE)
++	jr c, .ok
++	jr nz, .cap
++	ld a, l
++	cp LOW(MAX_STAT_VALUE) + 1
++	jr c, .ok
++.cap
++	ld hl, MAX_STAT_VALUE
++.ok
++	pop de
++	ld a, h
++	ld [de], a
++	inc de
++	ld a, l
++	ld [de], a
++	inc de
++	pop hl
++	ld a, [wUNCLGStatI]
++	inc a
++	ld [wUNCLGStatI], a
++	cp NUM_STATS
++	jr nz, .stat
++	ret
++
++; hl = x, a = multiplier -> c:h:l = x * a (24-bit)
++UNCRematch_Mul8:
++	ld d, h
++	ld e, l
++	ld hl, 0
++	ld c, 0
++	ld b, 8
++.m
++	add hl, hl
++	rl c
++	rla
++	jr nc, .s
++	add hl, de
++	jr nc, .s
++	inc c
++.s
++	dec b
++	jr nz, .m
++	ret
++
++; c:h:l = dividend -> c:h:l = dividend / 100 (b = remainder)
++UNCRematch_Div100:
++	ld b, 0
++	ld e, 24
++.d
++	add hl, hl
++	rl c
++	rl b
++	ld a, b
++	cp 100
++	jr c, .n
++	sub 100
++	ld b, a
++	inc l
++.n
++	dec e
++	jr nz, .d
++	ret
++
++; theme type per leader (order of UNCRematchLeaders; rematch/rosters.py GEN2_JOHTO + GEN2_KANTO)
++UNCRematchLiveThemes:
++	db FLYING, BUG, NORMAL, GHOST, FIGHTING, STEEL, ICE, DRAGON ; Johto Gym Leaders
++	db PSYCHIC_TYPE, POISON, FIGHTING, DARK, $ff ; Will, Koga, Bruno, Karen, Lance
++	db ELECTRIC, PSYCHIC_TYPE, GRASS, POISON, WATER, ROCK, FIRE, $ff, $ff ; Kanto, Blue, Red
++ASSERT UNC_RM_NUM_LEADERS == 22
++
++INCLUDE "engine/unc/livegen_lgr.inc"
++UNCRematchLGTable:
++IF DEF(_GOLD)
++	INCBIN "data/unc/livegen_gold.lgt"
++ELIF DEF(_SILVER)
++	INCBIN "data/unc/livegen_silver.lgt"
++ELSE
++	INCBIN "data/unc/livegen_crystal.lgt"
++ENDC
++
++PUSHS
++SECTION UNION "Overworld Map", WRAM0
++	ds 917 ; LGR (livegen) RAM
++wUNCLGReq:: ds 36
++wUNCLGStatI:: db
++POPS
++ASSERT LGR_wLGEnd <= wUNCLGReq
++ENDC
+ 
+ ; DVs 15 / Stat Exp 65535 on every enemy mon, stats recomputed, HP full.
+ UNCRematch_FixStats:
+@@ -330,6 +559,10 @@
+ 	push hl
+ 	ld de, MON_LEVEL
+ 	add hl, de
++IF !DEF(UNC_RM_D2_COMPAT)
++	ld a, [wUNCRematchLevel] ; the ladder level (255 included; the buffer holds 254 for 255)
++	ld [hl], a
++ENDC
+ 	ld a, [hl]
+ 	ld [wCurPartyLevel], a
+ 	pop hl
+@@ -343,7 +576,11 @@
+ 	ld bc, MON_STAT_EXP - 1
+ 	add hl, bc
+ 	ld b, TRUE
++IF DEF(UNC_REMATCH_LIVE)
++	call UNCRematch_LiveStats
++ELSE
+ 	predef CalcMonStats
++ENDC
+ 	pop hl
+ 	push hl
+ 	ld de, MON_MAXHP
+--- a/pokegold/engine/unc/rematch.asm
++++ b/pokegold/engine/unc/rematch.asm
+@@ -269,6 +269,9 @@
+ 	ld a, UNC_RM_LEVEL_NO255
+ 	ld [wUNCRematchLevel], a
+ .level_ok
++IF DEF(UNC_REMATCH_LIVE)
++	jp UNCRematch_LiveBuffer
++ELSE
+ 	call Random
+ .mod
+ 	cp UNC_RM_TEAMS
+@@ -288,6 +291,12 @@
+ 	ld b, PARTY_LENGTH
+ .mon
+ 	ld a, [wUNCRematchLevel]
++IF !DEF(UNC_RM_D2_COMPAT)
++	cp 255
++	jr c, .lv
++	dec a ; 254 here: TrainerType4 reads $ff as the end; FixStats writes 255
++.lv
++ENDC
+ 	ld [de], a
+ 	inc de
+ 	ld c, UNC_RM_MON_BYTES
+@@ -302,6 +311,226 @@
+ 	ld a, -1
+ 	ld [de], a
+ 	ret
++ENDC
++
++IF DEF(UNC_REMATCH_LIVE)
++; ---- LIVE (default, lane W1): the team is generated now, at battle start (after
++; the battle transition, with the battle music playing), by the on-the-fly
++; generator (rematch/livegen, livegen.asm as instance LGR, same bank as its
++; table), seeded with four bytes of the game's Random. Request: the leader's
++; theme type (mixed for Lance, Blue and Red), 6 members. The members go into
++; wUNCRematchBuffer in the TrainerType4 format the POOL path writes. The
++; generator's RAM lies over the "Overworld Map" union (the map blocks are
++; reloaded after every battle by MAPSETUP_RELOADMAP).
++; c = leader index; wUNCRematchLevel is set.
++UNCRematch_LiveBuffer:
++	ld b, 0
++	ld hl, UNCRematchLiveThemes
++	add hl, bc
++	ld a, [hl]
++	push af
++	ld hl, wUNCLGReq
++	ld b, 36
++	xor a
++.clr
++	ld [hli], a
++	dec b
++	jr nz, .clr
++	pop af
++	ld [wUNCLGReq + 1], a ; theme (game type id, $ff mixed)
++	ld a, $ff
++	ld [wUNCLGReq + 2], a ; no partner type
++	ld a, PARTY_LENGTH
++	ld [wUNCLGReq + 3], a
++	ld hl, wUNCLGReq + 8
++	ld b, 4
++.seed
++	push hl
++	push bc
++	call Random
++	pop bc
++	pop hl
++	ld [hli], a
++	dec b
++	jr nz, .seed
++	ld hl, UNCRematchLGTable
++	ld de, wUNCLGReq
++	call LGR_LG_Generate
++	and a
++	jr z, .fail
++	cp PARTY_LENGTH + 1
++	jr nc, .fail
++	ld c, a
++	ld hl, LGR_wLGOut
++	ld de, wUNCRematchBuffer
++.mon
++	push bc
++	ld a, [wUNCRematchLevel]
++	cp 255
++	jr c, .lv
++	dec a ; 254 here: TrainerType4 reads $ff as the end; FixStats writes 255
++.lv
++	ld [de], a
++	inc de
++	ld a, [hl] ; species
++	ld [de], a
++	inc de
++	push hl
++	ld bc, 14
++	add hl, bc
++	ld a, [hl] ; item
++	ld [de], a
++	inc de
++	pop hl
++	push hl
++	ld bc, 6
++	add hl, bc
++	ld b, NUM_MOVES
++.mv
++	ld a, [hli] ; move (low byte)
++	inc hl
++	ld [de], a
++	inc de
++	dec b
++	jr nz, .mv
++	pop hl
++	ld bc, 40
++	add hl, bc
++	pop bc
++	dec c
++	jr nz, .mon
++	ld a, -1
++	ld [de], a
++	ret
++.fail ; not reached with the shipped table; an empty buffer keeps the game alive
++	ld a, -1
++	ld [wUNCRematchBuffer], a
++	ret
++
++; LIVE: the six stats at de from wBaseStats (GetBaseData just ran) and
++; wCurPartyLevel, with DVs 15 and Stat Exp 65535 (square-root term 63), the
++; Gen 2 formula of CalcMonStatC and its 999 cap; computed directly (Gold and
++; Silver's CalcMonStatC finds the square root with a multiply loop, about
++; 0.9 s per member with Stat Exp 65535).
++UNCRematch_LiveStats:
++	ld hl, wBaseStats
++	xor a
++	ld [wUNCLGStatI], a
++.stat
++	ld a, [hli]
++	push hl
++	push de
++	ld l, a
++	ld h, 0
++	ld bc, 15
++	add hl, bc
++	add hl, hl
++	ld bc, 63
++	add hl, bc
++	ld a, [wCurPartyLevel]
++	call UNCRematch_Mul8
++	call UNCRematch_Div100
++	ld a, [wUNCLGStatI]
++	and a
++	ld bc, 5
++	jr nz, .add
++	ld a, [wCurPartyLevel]
++	add 10
++	ld c, a
++	ld a, 0
++	adc 0
++	ld b, a
++.add
++	add hl, bc
++	ld a, h
++	cp HIGH(MAX_STAT_VALUE)
++	jr c, .ok
++	jr nz, .cap
++	ld a, l
++	cp LOW(MAX_STAT_VALUE) + 1
++	jr c, .ok
++.cap
++	ld hl, MAX_STAT_VALUE
++.ok
++	pop de
++	ld a, h
++	ld [de], a
++	inc de
++	ld a, l
++	ld [de], a
++	inc de
++	pop hl
++	ld a, [wUNCLGStatI]
++	inc a
++	ld [wUNCLGStatI], a
++	cp NUM_STATS
++	jr nz, .stat
++	ret
++
++; hl = x, a = multiplier -> c:h:l = x * a (24-bit)
++UNCRematch_Mul8:
++	ld d, h
++	ld e, l
++	ld hl, 0
++	ld c, 0
++	ld b, 8
++.m
++	add hl, hl
++	rl c
++	rla
++	jr nc, .s
++	add hl, de
++	jr nc, .s
++	inc c
++.s
++	dec b
++	jr nz, .m
++	ret
++
++; c:h:l = dividend -> c:h:l = dividend / 100 (b = remainder)
++UNCRematch_Div100:
++	ld b, 0
++	ld e, 24
++.d
++	add hl, hl
++	rl c
++	rl b
++	ld a, b
++	cp 100
++	jr c, .n
++	sub 100
++	ld b, a
++	inc l
++.n
++	dec e
++	jr nz, .d
++	ret
++
++; theme type per leader (order of UNCRematchLeaders; rematch/rosters.py GEN2_JOHTO + GEN2_KANTO)
++UNCRematchLiveThemes:
++	db FLYING, BUG, NORMAL, GHOST, FIGHTING, STEEL, ICE, DRAGON ; Johto Gym Leaders
++	db PSYCHIC_TYPE, POISON, FIGHTING, DARK, $ff ; Will, Koga, Bruno, Karen, Lance
++	db ELECTRIC, PSYCHIC_TYPE, GRASS, POISON, WATER, ROCK, FIRE, $ff, $ff ; Kanto, Blue, Red
++ASSERT UNC_RM_NUM_LEADERS == 22
++
++INCLUDE "engine/unc/livegen_lgr.inc"
++UNCRematchLGTable:
++IF DEF(_GOLD)
++	INCBIN "data/unc/livegen_gold.lgt"
++ELIF DEF(_SILVER)
++	INCBIN "data/unc/livegen_silver.lgt"
++ELSE
++	INCBIN "data/unc/livegen_crystal.lgt"
++ENDC
++
++PUSHS
++SECTION UNION "Overworld Map", WRAM0
++	ds 917 ; LGR (livegen) RAM
++wUNCLGReq:: ds 36
++wUNCLGStatI:: db
++POPS
++ASSERT LGR_wLGEnd <= wUNCLGReq
++ENDC
+ 
+ ; DVs 15 / Stat Exp 65535 on every enemy mon, stats recomputed, HP full.
+ UNCRematch_FixStats:
+@@ -330,6 +559,10 @@
+ 	push hl
+ 	ld de, MON_LEVEL
+ 	add hl, de
++IF !DEF(UNC_RM_D2_COMPAT)
++	ld a, [wUNCRematchLevel] ; the ladder level (255 included; the buffer holds 254 for 255)
++	ld [hl], a
++ENDC
+ 	ld a, [hl]
+ 	ld [wCurPartyLevel], a
+ 	pop hl
+@@ -343,7 +576,11 @@
+ 	ld bc, MON_STAT_EXP - 1
+ 	add hl, bc
+ 	ld b, TRUE
++IF DEF(UNC_REMATCH_LIVE)
++	call UNCRematch_LiveStats
++ELSE
+ 	predef CalcMonStats
++ENDC
+ 	pop hl
+ 	push hl
+ 	ld de, MON_MAXHP
+--- a/pokecrystal/engine/unc/facility_hackmons.asm
++++ b/pokecrystal/engine/unc/facility_hackmons.asm
+@@ -16,6 +16,9 @@
+ 
+ ; de = wBT_OTMon1 (WRAM bank of wBT_OTTrainer active). Returns de past the 3 mons.
+ UNCBTH_LoadMons:
++IF DEF(UNC_FACILITYHACKMONS_LIVE)
++	jp UNCBTH_LiveLoadMons
++ELSE
+ 	ld a, [wBTChoiceOfLvlGroup]
+ 	ld b, a
+ 	add a
+@@ -59,6 +62,8 @@
+ 	jr nz, .mon
+ 	ret
+ 
++ENDC
++
+ ; hl (WRAM bank 1) -> de (tower bank), c bytes; leaves the tower bank active
+ UNCBTH_CopyOut:
+ 	ld a, BANK(wOTPartyMons)
+@@ -74,6 +79,7 @@
+ 	jr nz, UNCBTH_CopyOut
+ 	ret
+ 
++IF !DEF(UNC_FACILITYHACKMONS_LIVE)
+ ; hl = random pool entry, a = its species
+ UNCBTH_Random:
+ 	call Random
+@@ -99,6 +105,8 @@
+ 	ld a, [hl]
+ 	ret
+ 
++ENDC
++
+ ; a = level, hl = pool entry; builds wOTPartyMon1 and the name in wStringBuffer1 (WRAM bank 1 active)
+ UNCBTH_Build:
+ 	push af
+@@ -111,6 +119,7 @@
+ 	ld de, wOTPartyMon1
+ 	ld bc, UNC_BTH_MON_BYTES
+ 	call CopyBytes
++.copied
+ 	ld hl, wOTPartyMon1 + MON_STAT_EXP
+ 	ld a, $ff
+ 	ld b, NUM_EXP_STATS * 2 + 2 ; Stat Exp, then the two DV bytes
+@@ -160,8 +169,158 @@
+ 	ld [wNamedObjectIndex], a
+ 	jp GetPokemonName
+ 
++IF DEF(UNC_FACILITYHACKMONS_LIVE)
++; ---- LIVE (default, lane W1): the three sets of each tower trainer are generated
++; now by the on-the-fly generator (rematch/livegen, livegen.asm as instance LGF,
++; same bank as its table), in facility mode (single sets, no duplicate species,
++; no duplicate items), seeded with four bytes of the game's Random. Its RAM is
++; WRAM bank 2 free space (the game leaves $d191-$dfff of that bank unused).
++; Each set (species, item, moves) is then built by the same code as POOL.
++; de = wBT_OTMon1 (WRAM bank of wBT_OTTrainer active). Returns de past the 3 mons.
++UNCBTH_LiveLoadMons:
++	ldh a, [rWBK]
++	push af
++	push de
++	ld a, BANK(wUNCLGFReq)
++	ldh [rWBK], a
++	ld hl, wUNCLGFReq
++	ld b, 36
++	xor a
++.clr
++	ld [hli], a
++	dec b
++	jr nz, .clr
++	ld a, 1
++	ld [wUNCLGFReq + 0], a ; mode: facility single sets
++	ld a, $ff
++	ld [wUNCLGFReq + 1], a ; mixed
++	ld [wUNCLGFReq + 2], a
++	ld a, BATTLETOWER_PARTY_LENGTH
++	ld [wUNCLGFReq + 3], a
++	ld a, 2
++	ld [wUNCLGFReq + 4], a ; item clause
++	ld hl, wUNCLGFReq + 8
++	ld b, 4
++.seed
++	push hl
++	push bc
++	call Random
++	pop bc
++	pop hl
++	ld [hli], a
++	dec b
++	jr nz, .seed
++	ld hl, UNCBTHLGTable
++	ld de, wUNCLGFReq
++	call LGF_LG_Generate
++	ld [wUNCLGFCount], a
++	pop de
++	pop af
++	ldh [rWBK], a
++	ld a, [wBTChoiceOfLvlGroup]
++	ld b, a
++	add a
++	add a
++	add b
++	add a
++	ld b, a ; level = group * 10
++	ld c, 0
++.mon
++	push bc
++	push de
++	ld a, BANK(wOTPartyMons)
++	ldh [rWBK], a
++	ld a, b
++	call UNCBTH_LiveBuild
++	pop de
++	ld hl, wOTPartyMon1
++	ld c, PARTYMON_STRUCT_LENGTH
++	call UNCBTH_CopyOut
++	ld hl, wStringBuffer1
++	ld c, MON_NAME_LENGTH
++	call UNCBTH_CopyOut
++	pop bc
++	inc c
++	ld a, c
++	cp BATTLETOWER_PARTY_LENGTH
++	jr nz, .mon
++	ret
++
++; a = level, c = set index; WRAM bank 1 active. Copies the generated set's
++; species, item and moves into wOTPartyMon1 (reading WRAM bank 2), then the
++; POOL build goes on from its copy step.
++UNCBTH_LiveBuild:
++	push af
++	push bc
++	ld hl, wOTPartyMon1
++	ld bc, PARTYMON_STRUCT_LENGTH
++	xor a
++	call ByteFill
++	pop bc
++	ld a, BANK(wUNCLGFCount)
++	ldh [rWBK], a
++	ld a, [wUNCLGFCount]
++	dec a
++	cp c
++	jr nc, .have
++	ld c, a ; fewer sets than slots (not reached): repeat the last one
++.have
++	ld hl, LGF_wLGOut
++	ld a, c
++	and a
++	jr z, .at
++	ld de, 40
++.add
++	add hl, de
++	dec a
++	jr nz, .add
++.at
++	ld de, wOTPartyMon1
++	ld bc, UNCBTHLiveFields
++.field
++	ld a, [bc]
++	cp -1
++	jr z, .done
++	push hl
++	add l
++	ld l, a
++	adc h
++	sub l
++	ld h, a
++	ld a, BANK(LGF_wLGOut)
++	ldh [rWBK], a
++	ld a, [hl]
++	push af
++	ld a, BANK(wOTPartyMons)
++	ldh [rWBK], a
++	pop af
++	ld [de], a
++	inc de
++	inc bc
++	pop hl
++	jr .field
++.done
++	ld a, BANK(wOTPartyMons)
++	ldh [rWBK], a
++	jp UNCBTH_Build.copied ; the level is on the stack, as there
++
++UNCBTHLiveFields: ; member record offsets -> species, item, move 1-4 (MON_SPECIES ... MON_MOVES + 3)
++	db 0, 14, 6, 8, 10, 12, -1
++	ASSERT MON_ITEM == 1 && MON_MOVES == 2
++
++INCLUDE "engine/unc/livegen_lgf.inc"
++UNCBTHLGTable:
++	INCBIN "data/unc/livegen_crystal.lgt"
++
++PUSHS
++SECTION "UNC LGF Request", WRAMX, BANK[2]
++wUNCLGFReq:: ds 36
++wUNCLGFCount:: db
++POPS
++ELSE
+ INCLUDE "data/unc/bth_pool.asm"
+ ASSERT UNC_BTH_POOL_SIZE <= 512
++ENDC
+ 
+ 
+ SECTION "UNC Facility Hackmons Hooks 7e", ROMX[$7F00], BANK[$7e]
+--- a/pokecrystal/includes.asm
++++ b/pokecrystal/includes.asm
+@@ -75,5 +75,8 @@
+ DEF UNC_LEVEL255 EQU 1
+ ; --- round 7 blocks (lane D2-gen2): comment a line out to drop that block ---
+ DEF UNC_REMATCH EQU 1
++DEF UNC_REMATCH_LIVE EQU 1 ; LIVE (lane W1): teams generated in the game at battle start; comment out = POOL (baked teams)
++;DEF UNC_RM_D2_COMPAT EQU 1 ; build check only (lane W1): on = the round 7 bytes without the level-255 party fix
+ DEF UNC_FACILITY255 EQU 1
+ DEF UNC_FACILITYHACKMONS EQU 1
++DEF UNC_FACILITYHACKMONS_LIVE EQU 1 ; LIVE (lane W1): sets generated in the game; comment out = POOL (300-set pool)
+--- a/pokegold/includes.asm
++++ b/pokegold/includes.asm
+@@ -76,3 +76,5 @@
+ DEF UNC_LEVEL255 EQU 1
+ ; --- round 7 blocks (lane D2-gen2): comment a line out to drop that block ---
+ DEF UNC_REMATCH EQU 1
++DEF UNC_REMATCH_LIVE EQU 1 ; LIVE (lane W1): teams generated in the game at battle start; comment out = POOL (baked teams)
++;DEF UNC_RM_D2_COMPAT EQU 1 ; build check only (lane W1): on = the round 7 bytes without the level-255 party fix

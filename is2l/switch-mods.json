@@ -1,0 +1,778 @@
+{
+  "note": "UNTESTED DRAFT: the Switch in-game mods (LayeredFS) of the unc-gbjp work folder postgame/switch-gen89/package, newest package first, every earlier one kept; an add-<block> package is one optional Un-Nerf block (level 255, EV total past 510) as an ExeFS patch named by the game's build id, which goes beside the newest package and can be left out on its own; each file's SHA-1 is checked against the package's SHA1SUMS and manifest.json, the mod set is what ModSetHash gives for the zip installed as one mod; not on the Un-Nerf Compendium (published_in null); written by tools/unnerf/postgame-rows.py",
+  "left_out": [
+    "b2-20261202 legends-arceus: byte for byte the zip of b3-20261202 (only the name differs), so that row describes it",
+    "b1-20261202 sword: byte for byte the zip of b2-20261202 (only the name differs), so that row describes it",
+    "b1-20261202 shield: byte for byte the zip of b2-20261202 (only the name differs), so that row describes it",
+    "b1-20261202 scarlet: byte for byte the zip of b2-20261202 (only the name differs), so that row describes it",
+    "b1-20261202 violet: byte for byte the zip of b2-20261202 (only the name differs), so that row describes it",
+    "b1-20261202 legends-arceus: title id 01001F5010DFA800 is not a game the app knows (it is the update's id; a LayeredFS folder is named by the game's own id 01001F5010DFA000)"
+  ],
+  "entries": [
+    {
+      "package": "b3-20261202",
+      "key": "sword",
+      "game": "Pokemon Sword",
+      "platform": "switch",
+      "titleId": "0100ABF008968000",
+      "baseUpdate": "1.3.1",
+      "zip": {
+        "name": "is2l-sword-1.3.1-b3-20261202.zip",
+        "sha1": "afbbb210519587bf48df49eefc1bc5030795a45e",
+        "sha256": "2f556124e796425909fe2a9053ed6d4b86e31a77a907634099239c761afccc6e",
+        "size": 1172347
+      },
+      "modSet": "01568339bb4ec1a97d9c309fc5b4e57845912ff2893de0494ccb4c4694ba2a94",
+      "files": [
+        {
+          "path": "romfs/bin/archive/field/resident/placement.gfpak",
+          "sha1": "99478bb1220ac3c44ce246aa1abe8f49afad1b21",
+          "sha256": "aaeb3328759f4d400ea329223b4be098a7ee591c0e818548c8ad1fd483cfad5c",
+          "size": 1532288
+        },
+        {
+          "path": "romfs/bin/script/amx/init_z_d0811.amx",
+          "sha1": "cd5bcb89bc23b0d0f55966bded357ca92a945b7b",
+          "sha256": "5c8136ede0e9fac5cb4f4299d029912f81b932c12069e1837ba46c5871977a74",
+          "size": 2369
+        },
+        {
+          "path": "romfs/bin/script/amx/rigel01_main_event_0080.amx",
+          "sha1": "1c73810a0a7aba00a1f94e789c1566cea06c565b",
+          "sha256": "cae02ad536333ca2e80905187134a4e4cd6cc47495426038ab45bf0b05c1142d",
+          "size": 40245
+        },
+        {
+          "path": "romfs/bin/script/amx/rigel1_sub_event_006.amx",
+          "sha1": "230af2bc6f2d213598340e9ba204f8aa73eec6c2",
+          "sha256": "0137357d4e3e0c08dd85726ec1bd4c1064dca4552f27a9a393bad85d29616275",
+          "size": 57424
+        },
+        {
+          "path": "romfs/bin/script/amx/rigel1_sub_event_023.amx",
+          "sha1": "929dbb703fd366f4bebbabe928c70dbcd4a8b020",
+          "sha256": "ffb4e59b3f9ef8384817a775b4056ccf6835c0e3ba89fb7b292e35e0a4353c00",
+          "size": 8823
+        },
+        {
+          "path": "romfs/bin/script/amx/z_d0102.amx",
+          "sha1": "9128269acc7b0103c9d4e782ac6e021ccbba9296",
+          "sha256": "a22683655fc31e3fbccff02c783db2a1fd52605b1671211c4bafafb38c04a540",
+          "size": 8674
+        },
+        {
+          "path": "romfs/bin/script/amx/z_d0602.amx",
+          "sha1": "d065f5351f33ea2a1aa708c5b2e9a3c63d1ac750",
+          "sha256": "fce87c6793594cd6f420f5d7e279ca62bf98977c11ffed14c3c9cc8d12a95652",
+          "size": 1737
+        },
+        {
+          "path": "romfs/bin/script/amx/z_d0701.amx",
+          "sha1": "1450ffd2d71a2581869cb3a80191ba7d27a07b7f",
+          "sha256": "c29ce3cb7f1775746d5005302abfe8e700c83f5860f14d473675a8a40d1528c0",
+          "size": 3590
+        },
+        {
+          "path": "romfs/bin/script/amx/z_t0101_i0101.amx",
+          "sha1": "737fc202a1c660dab55e1a8ceee9ae7c34c54172",
+          "sha256": "c4db9bbefcd11f1d3547938c6059a53452747c216d4f1c9fbc969a89e92b0be6",
+          "size": 19192
+        },
+        {
+          "path": "romfs/bin/script_event_data/event_encount_data.bin",
+          "sha1": "625cb001cedb7c628f1bd1597a26b420b13f0507",
+          "sha256": "9972faa2d6f6c269e036faaf64241491639b6ba1d350e9b5c220daaaf8c8f88d",
+          "size": 38619
+        }
+      ],
+      "draft": true,
+      "published_in": null,
+      "recipe": {
+        "name": "is2l-sword-1.3.1-b3-20261202.recipe.zip",
+        "path": "switch-recipes/b3-20261202/is2l-sword-1.3.1-b3-20261202.recipe.zip",
+        "sha1": "e3df1fb2a649ebed708475a99bc9697c3e6891e1",
+        "sha256": "23704dc9857e20a118f79f57a775774065377403a4e34c6694c9d4dcb96e2ec1",
+        "size": 30398
+      }
+    },
+    {
+      "package": "b3-20261202",
+      "key": "shield",
+      "game": "Pokemon Shield",
+      "platform": "switch",
+      "titleId": "01008DB008C2C000",
+      "baseUpdate": "1.3.1",
+      "zip": {
+        "name": "is2l-shield-1.3.1-b3-20261202.zip",
+        "sha1": "3cec1f5b87de0452363ed0c0a858d8f7e79a7c7d",
+        "sha256": "20ed9c1c1a07e14682e3db78bfb940b0cd66b8286ea3fbd9570ea1ed7b5b1eb7",
+        "size": 1172347
+      },
+      "modSet": "01568339bb4ec1a97d9c309fc5b4e57845912ff2893de0494ccb4c4694ba2a94",
+      "files": [
+        {
+          "path": "romfs/bin/archive/field/resident/placement.gfpak",
+          "sha1": "99478bb1220ac3c44ce246aa1abe8f49afad1b21",
+          "sha256": "aaeb3328759f4d400ea329223b4be098a7ee591c0e818548c8ad1fd483cfad5c",
+          "size": 1532288
+        },
+        {
+          "path": "romfs/bin/script/amx/init_z_d0811.amx",
+          "sha1": "cd5bcb89bc23b0d0f55966bded357ca92a945b7b",
+          "sha256": "5c8136ede0e9fac5cb4f4299d029912f81b932c12069e1837ba46c5871977a74",
+          "size": 2369
+        },
+        {
+          "path": "romfs/bin/script/amx/rigel01_main_event_0080.amx",
+          "sha1": "1c73810a0a7aba00a1f94e789c1566cea06c565b",
+          "sha256": "cae02ad536333ca2e80905187134a4e4cd6cc47495426038ab45bf0b05c1142d",
+          "size": 40245
+        },
+        {
+          "path": "romfs/bin/script/amx/rigel1_sub_event_006.amx",
+          "sha1": "230af2bc6f2d213598340e9ba204f8aa73eec6c2",
+          "sha256": "0137357d4e3e0c08dd85726ec1bd4c1064dca4552f27a9a393bad85d29616275",
+          "size": 57424
+        },
+        {
+          "path": "romfs/bin/script/amx/rigel1_sub_event_023.amx",
+          "sha1": "929dbb703fd366f4bebbabe928c70dbcd4a8b020",
+          "sha256": "ffb4e59b3f9ef8384817a775b4056ccf6835c0e3ba89fb7b292e35e0a4353c00",
+          "size": 8823
+        },
+        {
+          "path": "romfs/bin/script/amx/z_d0102.amx",
+          "sha1": "9128269acc7b0103c9d4e782ac6e021ccbba9296",
+          "sha256": "a22683655fc31e3fbccff02c783db2a1fd52605b1671211c4bafafb38c04a540",
+          "size": 8674
+        },
+        {
+          "path": "romfs/bin/script/amx/z_d0602.amx",
+          "sha1": "d065f5351f33ea2a1aa708c5b2e9a3c63d1ac750",
+          "sha256": "fce87c6793594cd6f420f5d7e279ca62bf98977c11ffed14c3c9cc8d12a95652",
+          "size": 1737
+        },
+        {
+          "path": "romfs/bin/script/amx/z_d0701.amx",
+          "sha1": "1450ffd2d71a2581869cb3a80191ba7d27a07b7f",
+          "sha256": "c29ce3cb7f1775746d5005302abfe8e700c83f5860f14d473675a8a40d1528c0",
+          "size": 3590
+        },
+        {
+          "path": "romfs/bin/script/amx/z_t0101_i0101.amx",
+          "sha1": "737fc202a1c660dab55e1a8ceee9ae7c34c54172",
+          "sha256": "c4db9bbefcd11f1d3547938c6059a53452747c216d4f1c9fbc969a89e92b0be6",
+          "size": 19192
+        },
+        {
+          "path": "romfs/bin/script_event_data/event_encount_data.bin",
+          "sha1": "625cb001cedb7c628f1bd1597a26b420b13f0507",
+          "sha256": "9972faa2d6f6c269e036faaf64241491639b6ba1d350e9b5c220daaaf8c8f88d",
+          "size": 38619
+        }
+      ],
+      "draft": true,
+      "published_in": null,
+      "recipe": {
+        "name": "is2l-shield-1.3.1-b3-20261202.recipe.zip",
+        "path": "switch-recipes/b3-20261202/is2l-shield-1.3.1-b3-20261202.recipe.zip",
+        "sha1": "832c0d520bfdde8d7ab0032c5d564804373d93eb",
+        "sha256": "91ad91fef2eba32e1da3670dacec38bdb7d1fac5c1314a029e5e7ac1845ff31f",
+        "size": 30398
+      }
+    },
+    {
+      "package": "b3-20261202",
+      "key": "legends-arceus",
+      "game": "Pokemon Legends: Arceus",
+      "platform": "switch",
+      "titleId": "01001F5010DFA000",
+      "baseUpdate": "1.1.1",
+      "zip": {
+        "name": "is2l-legends-arceus-1.1.1-b3-20261202.zip",
+        "sha1": "817b67e397c408a62c024ea54c7e1846424cbb07",
+        "sha256": "1a24e1d6378f64abb31a3ffa8a0dc6904558e0cc45f4f097f399b732e74d5076",
+        "size": 4085138
+      },
+      "modSet": "09ea7fcae965aee59e130c288b162bb002dde6852b2acf0ed07295380facdff3",
+      "files": [
+        {
+          "path": "romfs/bin/archive/field/resident_release.gfpak",
+          "sha1": "aeea6d88e70c7f7d1f60127ee7b363db1f5dceaf",
+          "sha256": "8003719ba7e96b17e03d9343e0e986a7c44bd087532ec244b58bb350fa596d19",
+          "size": 4247328
+        },
+        {
+          "path": "romfs/bin/event/event_progress/trigger/trigger_chap10d.bin",
+          "sha1": "1d71c3b6bbca6e0dfc45ea315df00d2b53b13972",
+          "sha256": "827f1b7c38fa54e97bd3c11a4abaa180f31f975edfb7515a295c1944bfaf2657",
+          "size": 5100
+        },
+        {
+          "path": "romfs/bin/event/event_progress/trigger/trigger_global.bin",
+          "sha1": "a902191d6f043488cb02bbaffc7e4bc97d73041a",
+          "sha256": "7caa90dda043e1f7af333daa33dce89ffcecd26e51f685aba6be23d8abef1c95",
+          "size": 54304
+        },
+        {
+          "path": "romfs/bin/event/event_progress/trigger/trigger_quest_sub199.bin",
+          "sha1": "81da8652a3c2fbce7eb1dbfeaf89be1eaaf31c7c",
+          "sha256": "e36fdb519a09b1e8c0b49e22d593a12ae594dea580e9c29b3ccd9869b1cef4c3",
+          "size": 5279
+        },
+        {
+          "path": "romfs/bin/haxe/release/event/ev_sub199_0000.blua",
+          "sha1": "a96a7b8e33b794f2de87b736efb8ef72bc78a24c",
+          "sha256": "f9cfcba996d529bc0084b4396b4f64595bdd9e6e2c9c2cfe5c7f62658d151ff2",
+          "size": 119051
+        }
+      ],
+      "draft": true,
+      "published_in": null,
+      "recipe": {
+        "name": "is2l-legends-arceus-1.1.1-b3-20261202.recipe.zip",
+        "path": "switch-recipes/b3-20261202/is2l-legends-arceus-1.1.1-b3-20261202.recipe.zip",
+        "sha1": "31d6bc09f8c6fd86f9e30d7ffd98e947e1e984b1",
+        "sha256": "2e251a019a144be19a5779ca10b239bfa4cee6d78bd7cb66a29c5fa31a199fbe",
+        "size": 137880
+      }
+    },
+    {
+      "package": "b3-20261202",
+      "key": "scarlet",
+      "game": "Pokemon Scarlet",
+      "platform": "switch",
+      "titleId": "0100A3D008C5C000",
+      "baseUpdate": "3.0.1",
+      "zip": {
+        "name": "is2l-scarlet-3.0.1-b3-20261202.zip",
+        "sha1": "1d69eb6e4c9769ee2e5b3990514d003a379af458",
+        "sha256": "6cf0dcb267652fcd7e00ce1e16f7898a76ce84be328979c7803293131e87b94d",
+        "size": 13605226
+      },
+      "modSet": "5c1b7cacfabcc3f7f8402e5cdc2d601ab245fe6ea29019fa7ff10368006be20c",
+      "files": [
+        {
+          "path": "romfs/arc/data.trpfd",
+          "sha1": "75275536bf5d0746f73461bb958a5af367c10d47",
+          "sha256": "0cebe96d8ec3512cac1eb63f8f09f143f4231d8a8c58ff0787bbd490dc27ebf3",
+          "size": 17135648
+        },
+        {
+          "path": "romfs/script/lua/bin/release/main/main.blua",
+          "sha1": "5745b0d25baec1a365e4911bd5e95cacdde65308",
+          "sha256": "0233f083c63559071aa0ba076ab82a94c1f2aae10be569e71dfb271070a1b5d7",
+          "size": 12915297
+        },
+        {
+          "path": "romfs/script/lua/bin/release/main_dynamic/main_dynamic.blua",
+          "sha1": "dddac0224f34a0b2fad123d956d509afdda85fa8",
+          "sha256": "da758803b779c146c627c9e1426921c2a81a627f587b54a59b5d5f9bf5c22e82",
+          "size": 5343650
+        }
+      ],
+      "draft": true,
+      "published_in": null,
+      "recipe": {
+        "name": "is2l-scarlet-3.0.1-b3-20261202.recipe.zip",
+        "path": "switch-recipes/b3-20261202/is2l-scarlet-3.0.1-b3-20261202.recipe.zip",
+        "sha1": "3b6d947c4962dcbdd213c6dfd4a95830d527578a",
+        "sha256": "3fe3f14639570009ba6891e74e73bc0ce95912e5bbe55d0de9aa038c63a3f29a",
+        "size": 8563
+      }
+    },
+    {
+      "package": "b3-20261202",
+      "key": "violet",
+      "game": "Pokemon Violet",
+      "platform": "switch",
+      "titleId": "01008F6008C5E000",
+      "baseUpdate": "3.0.1",
+      "zip": {
+        "name": "is2l-violet-3.0.1-b3-20261202.zip",
+        "sha1": "017668971b6220e5aaab7641686c3b773570d0f7",
+        "sha256": "fb7032e7a4cc5402922734ffda3f57e3284da0f9b38af96c0215d2fd7b12fd9b",
+        "size": 13605226
+      },
+      "modSet": "5c1b7cacfabcc3f7f8402e5cdc2d601ab245fe6ea29019fa7ff10368006be20c",
+      "files": [
+        {
+          "path": "romfs/arc/data.trpfd",
+          "sha1": "75275536bf5d0746f73461bb958a5af367c10d47",
+          "sha256": "0cebe96d8ec3512cac1eb63f8f09f143f4231d8a8c58ff0787bbd490dc27ebf3",
+          "size": 17135648
+        },
+        {
+          "path": "romfs/script/lua/bin/release/main/main.blua",
+          "sha1": "5745b0d25baec1a365e4911bd5e95cacdde65308",
+          "sha256": "0233f083c63559071aa0ba076ab82a94c1f2aae10be569e71dfb271070a1b5d7",
+          "size": 12915297
+        },
+        {
+          "path": "romfs/script/lua/bin/release/main_dynamic/main_dynamic.blua",
+          "sha1": "dddac0224f34a0b2fad123d956d509afdda85fa8",
+          "sha256": "da758803b779c146c627c9e1426921c2a81a627f587b54a59b5d5f9bf5c22e82",
+          "size": 5343650
+        }
+      ],
+      "draft": true,
+      "published_in": null,
+      "recipe": {
+        "name": "is2l-violet-3.0.1-b3-20261202.recipe.zip",
+        "path": "switch-recipes/b3-20261202/is2l-violet-3.0.1-b3-20261202.recipe.zip",
+        "sha1": "1a25a0cb05bb0eca68172b74e9e585657bd9f73d",
+        "sha256": "a0e100b6ef360fa5983115c7d53d4392ac12fa7527adec8ff95866e3deb4ed6d",
+        "size": 8563
+      }
+    },
+    {
+      "package": "b2-20261202",
+      "key": "sword",
+      "game": "Pokemon Sword",
+      "platform": "switch",
+      "titleId": "0100ABF008968000",
+      "baseUpdate": "1.3.1",
+      "zip": {
+        "name": "is2l-sword-1.3.1-b2-20261202.zip",
+        "sha1": "2b0ce10c56c236d479639c5684e8ef5ef4c10302",
+        "sha256": "eef077a93b19bc580de588831fcd6a4ab81f5d18501c31cc45f4afe56414a55d",
+        "size": 49427
+      },
+      "modSet": "69d67a1b35b9286cda48b61fb1578675d9a01c12fb6d18501c14ed291fed2cb8",
+      "files": [
+        {
+          "path": "romfs/bin/script/amx/init_z_d0811.amx",
+          "sha1": "cd5bcb89bc23b0d0f55966bded357ca92a945b7b",
+          "sha256": "5c8136ede0e9fac5cb4f4299d029912f81b932c12069e1837ba46c5871977a74",
+          "size": 2369
+        },
+        {
+          "path": "romfs/bin/script/amx/rigel01_main_event_0080.amx",
+          "sha1": "1c73810a0a7aba00a1f94e789c1566cea06c565b",
+          "sha256": "cae02ad536333ca2e80905187134a4e4cd6cc47495426038ab45bf0b05c1142d",
+          "size": 40245
+        },
+        {
+          "path": "romfs/bin/script/amx/rigel1_sub_event_006.amx",
+          "sha1": "230af2bc6f2d213598340e9ba204f8aa73eec6c2",
+          "sha256": "0137357d4e3e0c08dd85726ec1bd4c1064dca4552f27a9a393bad85d29616275",
+          "size": 57424
+        },
+        {
+          "path": "romfs/bin/script/amx/rigel1_sub_event_023.amx",
+          "sha1": "929dbb703fd366f4bebbabe928c70dbcd4a8b020",
+          "sha256": "ffb4e59b3f9ef8384817a775b4056ccf6835c0e3ba89fb7b292e35e0a4353c00",
+          "size": 8823
+        },
+        {
+          "path": "romfs/bin/script/amx/z_d0102.amx",
+          "sha1": "9128269acc7b0103c9d4e782ac6e021ccbba9296",
+          "sha256": "a22683655fc31e3fbccff02c783db2a1fd52605b1671211c4bafafb38c04a540",
+          "size": 8674
+        },
+        {
+          "path": "romfs/bin/script/amx/z_d0701.amx",
+          "sha1": "1450ffd2d71a2581869cb3a80191ba7d27a07b7f",
+          "sha256": "c29ce3cb7f1775746d5005302abfe8e700c83f5860f14d473675a8a40d1528c0",
+          "size": 3590
+        },
+        {
+          "path": "romfs/bin/script/amx/z_t0101_i0101.amx",
+          "sha1": "737fc202a1c660dab55e1a8ceee9ae7c34c54172",
+          "sha256": "c4db9bbefcd11f1d3547938c6059a53452747c216d4f1c9fbc969a89e92b0be6",
+          "size": 19192
+        }
+      ],
+      "draft": true,
+      "published_in": null,
+      "recipe": {
+        "name": "is2l-sword-1.3.1-b2-20261202.recipe.zip",
+        "path": "switch-recipes/b2-20261202/is2l-sword-1.3.1-b2-20261202.recipe.zip",
+        "sha1": "6b891e41085ece0f41cc55b7569b327846fb1945",
+        "sha256": "fd79838f643bf4894cb2b576a7f5bd4efd64ef87e471bf70c3fcec55400a84ec",
+        "size": 12007
+      }
+    },
+    {
+      "package": "b2-20261202",
+      "key": "shield",
+      "game": "Pokemon Shield",
+      "platform": "switch",
+      "titleId": "01008DB008C2C000",
+      "baseUpdate": "1.3.1",
+      "zip": {
+        "name": "is2l-shield-1.3.1-b2-20261202.zip",
+        "sha1": "87e7c8187ca3551e9481751f1547f921f3a7f6ee",
+        "sha256": "266330a0db89cd318599de0a19b9904b198793c274d2a024b2e72e5ac11637a4",
+        "size": 49427
+      },
+      "modSet": "69d67a1b35b9286cda48b61fb1578675d9a01c12fb6d18501c14ed291fed2cb8",
+      "files": [
+        {
+          "path": "romfs/bin/script/amx/init_z_d0811.amx",
+          "sha1": "cd5bcb89bc23b0d0f55966bded357ca92a945b7b",
+          "sha256": "5c8136ede0e9fac5cb4f4299d029912f81b932c12069e1837ba46c5871977a74",
+          "size": 2369
+        },
+        {
+          "path": "romfs/bin/script/amx/rigel01_main_event_0080.amx",
+          "sha1": "1c73810a0a7aba00a1f94e789c1566cea06c565b",
+          "sha256": "cae02ad536333ca2e80905187134a4e4cd6cc47495426038ab45bf0b05c1142d",
+          "size": 40245
+        },
+        {
+          "path": "romfs/bin/script/amx/rigel1_sub_event_006.amx",
+          "sha1": "230af2bc6f2d213598340e9ba204f8aa73eec6c2",
+          "sha256": "0137357d4e3e0c08dd85726ec1bd4c1064dca4552f27a9a393bad85d29616275",
+          "size": 57424
+        },
+        {
+          "path": "romfs/bin/script/amx/rigel1_sub_event_023.amx",
+          "sha1": "929dbb703fd366f4bebbabe928c70dbcd4a8b020",
+          "sha256": "ffb4e59b3f9ef8384817a775b4056ccf6835c0e3ba89fb7b292e35e0a4353c00",
+          "size": 8823
+        },
+        {
+          "path": "romfs/bin/script/amx/z_d0102.amx",
+          "sha1": "9128269acc7b0103c9d4e782ac6e021ccbba9296",
+          "sha256": "a22683655fc31e3fbccff02c783db2a1fd52605b1671211c4bafafb38c04a540",
+          "size": 8674
+        },
+        {
+          "path": "romfs/bin/script/amx/z_d0701.amx",
+          "sha1": "1450ffd2d71a2581869cb3a80191ba7d27a07b7f",
+          "sha256": "c29ce3cb7f1775746d5005302abfe8e700c83f5860f14d473675a8a40d1528c0",
+          "size": 3590
+        },
+        {
+          "path": "romfs/bin/script/amx/z_t0101_i0101.amx",
+          "sha1": "737fc202a1c660dab55e1a8ceee9ae7c34c54172",
+          "sha256": "c4db9bbefcd11f1d3547938c6059a53452747c216d4f1c9fbc969a89e92b0be6",
+          "size": 19192
+        }
+      ],
+      "draft": true,
+      "published_in": null,
+      "recipe": {
+        "name": "is2l-shield-1.3.1-b2-20261202.recipe.zip",
+        "path": "switch-recipes/b2-20261202/is2l-shield-1.3.1-b2-20261202.recipe.zip",
+        "sha1": "3bf2edcadae6d9f27240b1add4028295388d08bb",
+        "sha256": "02df2aca98ebaaf5971fb6952f1058c1cf0e9a26943c8fcbe41c098063e57c29",
+        "size": 12007
+      }
+    },
+    {
+      "package": "b2-20261202",
+      "key": "scarlet",
+      "game": "Pokemon Scarlet",
+      "platform": "switch",
+      "titleId": "0100A3D008C5C000",
+      "baseUpdate": "3.0.1",
+      "zip": {
+        "name": "is2l-scarlet-3.0.1-b2-20261202.zip",
+        "sha1": "a14037cf1a792f5d41052c947fd1d2f6f9dde688",
+        "sha256": "8a16e89f586b2204368a3fbacf085f4a79f47f5adb541039cd5119de5175f070",
+        "size": 13603395
+      },
+      "modSet": "6afeabd7f5743cc7e5981e283a0ad0aafc78bf4aa5013c18e2768122bd57ed5f",
+      "files": [
+        {
+          "path": "romfs/arc/data.trpfd",
+          "sha1": "75275536bf5d0746f73461bb958a5af367c10d47",
+          "sha256": "0cebe96d8ec3512cac1eb63f8f09f143f4231d8a8c58ff0787bbd490dc27ebf3",
+          "size": 17135648
+        },
+        {
+          "path": "romfs/script/lua/bin/release/main/main.blua",
+          "sha1": "6fbca6f40d5b8a9f27d82303401237d3357d9721",
+          "sha256": "4969f8e9b32f27fad2824e0a26cabcae58f556cf1bf72dc386434d91f4be087c",
+          "size": 12913838
+        },
+        {
+          "path": "romfs/script/lua/bin/release/main_dynamic/main_dynamic.blua",
+          "sha1": "dddac0224f34a0b2fad123d956d509afdda85fa8",
+          "sha256": "da758803b779c146c627c9e1426921c2a81a627f587b54a59b5d5f9bf5c22e82",
+          "size": 5343650
+        }
+      ],
+      "draft": true,
+      "published_in": null,
+      "recipe": {
+        "name": "is2l-scarlet-3.0.1-b2-20261202.recipe.zip",
+        "path": "switch-recipes/b2-20261202/is2l-scarlet-3.0.1-b2-20261202.recipe.zip",
+        "sha1": "a9e51c9168fa890a27dab30aefb75e7a6f180088",
+        "sha256": "3ee0045f722960dbb8ab4878aa321c5b8eeb055d3db47ffaa242ea9d2d4f6757",
+        "size": 6665
+      }
+    },
+    {
+      "package": "b2-20261202",
+      "key": "violet",
+      "game": "Pokemon Violet",
+      "platform": "switch",
+      "titleId": "01008F6008C5E000",
+      "baseUpdate": "3.0.1",
+      "zip": {
+        "name": "is2l-violet-3.0.1-b2-20261202.zip",
+        "sha1": "1333ab83f3636de8d8177bcd1314821e02a1dece",
+        "sha256": "22870ea9d0e6d45876c7fe7e74258c64b5034d94076fd69f2b0787ba2827d787",
+        "size": 13603395
+      },
+      "modSet": "6afeabd7f5743cc7e5981e283a0ad0aafc78bf4aa5013c18e2768122bd57ed5f",
+      "files": [
+        {
+          "path": "romfs/arc/data.trpfd",
+          "sha1": "75275536bf5d0746f73461bb958a5af367c10d47",
+          "sha256": "0cebe96d8ec3512cac1eb63f8f09f143f4231d8a8c58ff0787bbd490dc27ebf3",
+          "size": 17135648
+        },
+        {
+          "path": "romfs/script/lua/bin/release/main/main.blua",
+          "sha1": "6fbca6f40d5b8a9f27d82303401237d3357d9721",
+          "sha256": "4969f8e9b32f27fad2824e0a26cabcae58f556cf1bf72dc386434d91f4be087c",
+          "size": 12913838
+        },
+        {
+          "path": "romfs/script/lua/bin/release/main_dynamic/main_dynamic.blua",
+          "sha1": "dddac0224f34a0b2fad123d956d509afdda85fa8",
+          "sha256": "da758803b779c146c627c9e1426921c2a81a627f587b54a59b5d5f9bf5c22e82",
+          "size": 5343650
+        }
+      ],
+      "draft": true,
+      "published_in": null,
+      "recipe": {
+        "name": "is2l-violet-3.0.1-b2-20261202.recipe.zip",
+        "path": "switch-recipes/b2-20261202/is2l-violet-3.0.1-b2-20261202.recipe.zip",
+        "sha1": "c1b052ede7caa202c2ca88972a69de8995c4cac5",
+        "sha256": "b406d12ef741ea5308b8426c9e78a38a9e4b27e55eb21328e90721bd55d7e1f7",
+        "size": 6665
+      }
+    },
+    {
+      "package": "add-level255-20261202",
+      "key": "sword",
+      "game": "Pokemon Sword",
+      "platform": "switch",
+      "titleId": "0100ABF008968000",
+      "baseUpdate": "1.3.1",
+      "zip": {
+        "name": "is2l-sword-1.3.1-add-level255-20261202.zip",
+        "sha1": "6886a2f16f816bb69bb59b96c5aa62a559213bbb",
+        "sha256": "ec3ac4151a6185e59a0a9a91de4cf59daca605474e3e64298b9c6ffe6029123c",
+        "size": 1144
+      },
+      "modSet": "f704d8cf42c3de6235010b68751c7c327d8edd44e63d013b1d00b390d79a0298",
+      "files": [
+        {
+          "path": "exefs/4628A512B1D93D37EB7984406770F38F9291C09C.pchtxt",
+          "sha1": "37ea2f1f180cdea2be8fa56df3c74ae68a30a4d6",
+          "sha256": "ab01866898dba1abbb1d1744bc8d4d0f40091f9200b8e9ba9b669a5529ebddb9",
+          "size": 1166
+        }
+      ],
+      "draft": true,
+      "published_in": null
+    },
+    {
+      "package": "add-level255-20261202",
+      "key": "shield",
+      "game": "Pokemon Shield",
+      "platform": "switch",
+      "titleId": "01008DB008C2C000",
+      "baseUpdate": "1.3.1",
+      "zip": {
+        "name": "is2l-shield-1.3.1-add-level255-20261202.zip",
+        "sha1": "23ed300ad05e2a60aa28ee1e5e6ff91ad48706c7",
+        "sha256": "8d1e766038129f2c65b0c860d8f1eb5bb9dfd2563b1f56ec8bb74252b977d0c1",
+        "size": 1145
+      },
+      "modSet": "c0ba281ae0a3b051445968e9d09efce033ecad43b9678cf1ad7b29306c52d2ca",
+      "files": [
+        {
+          "path": "exefs/DBDDD13845ACD2BD3FEA87F717ED7FA86C34178B.pchtxt",
+          "sha1": "3a5a073a80209e17c18f4ec92770824035c5f6bb",
+          "sha256": "d578f8d28651175cda01664760ff916368f7812d94a0f976befe44ec76591c65",
+          "size": 1166
+        }
+      ],
+      "draft": true,
+      "published_in": null
+    },
+    {
+      "package": "add-level255-20261202",
+      "key": "legends-arceus",
+      "game": "Pokemon Legends: Arceus",
+      "platform": "switch",
+      "titleId": "01001F5010DFA000",
+      "baseUpdate": "1.1.1",
+      "zip": {
+        "name": "is2l-legends-arceus-1.1.1-add-level255-20261202.zip",
+        "sha1": "a92a283bbaf1a74d737eb4af5fb70cbe5b5986f9",
+        "sha256": "dd01817d20e55016538a81ce208bc05c14e89e7a50765da9fd791ab38e1cb015",
+        "size": 1426
+      },
+      "modSet": "b267b0b157bef8981ff810edf3feb1fd0074772eca502d9bed7fef0b28b92acf",
+      "files": [
+        {
+          "path": "exefs/AEE8F150DDA1B5A838806E1A5EA6827AD9F3C51E.pchtxt",
+          "sha1": "d41af502807886037469f82bbf362e9ce6e80b91",
+          "sha256": "830ec6dd109cc21e519b78dd254e05e55630d668c4c3523045f3e4525890c670",
+          "size": 2258
+        }
+      ],
+      "draft": true,
+      "published_in": null
+    },
+    {
+      "package": "add-level255-20261202",
+      "key": "scarlet",
+      "game": "Pokemon Scarlet",
+      "platform": "switch",
+      "titleId": "0100A3D008C5C000",
+      "baseUpdate": "3.0.1",
+      "zip": {
+        "name": "is2l-scarlet-3.0.1-add-level255-20261202.zip",
+        "sha1": "727887aafee867f40ead9e39192a11c2cc09b368",
+        "sha256": "eea720d46ed49f14e1c482dea59c4d76b75852c33117c831e75a6a9ce785f1ab",
+        "size": 1525
+      },
+      "modSet": "dc2de647f54f388c430054fe4ae65b8e2870c76bf11f1dd0edac9e3ccdcca9fa",
+      "files": [
+        {
+          "path": "exefs/421C5411B487EB4D049DD065FEC9547773E8E598.pchtxt",
+          "sha1": "78379b75fe74fce8a75d6baabfd7df65890c9401",
+          "sha256": "07f2c8b4c368c7da3100f865f85688b4833221427356a95b6d7072e9d254ff0a",
+          "size": 2732
+        }
+      ],
+      "draft": true,
+      "published_in": null
+    },
+    {
+      "package": "add-level255-20261202",
+      "key": "violet",
+      "game": "Pokemon Violet",
+      "platform": "switch",
+      "titleId": "01008F6008C5E000",
+      "baseUpdate": "3.0.1",
+      "zip": {
+        "name": "is2l-violet-3.0.1-add-level255-20261202.zip",
+        "sha1": "f4540c3d788b69472ef4bcca2e55f458e9984ab9",
+        "sha256": "3ef21b806922813ac152ccc2cc90bf6eb5211892d05cc0c513057ab762d93c6e",
+        "size": 1524
+      },
+      "modSet": "4b019a790a7ba9b5174804ccd9744e1b121a7c5af539cd81afb705d37aa8ed69",
+      "files": [
+        {
+          "path": "exefs/709BFD66115298640155FCC4979DBA151C7CC79A.pchtxt",
+          "sha1": "0bd1a5e56b3956e8b588f5d0e9627e9b6eb81dad",
+          "sha256": "8056c1c49d6479a1be1f6533f59ac5768cf74e1cd0c80cbf02421cdda725e0ab",
+          "size": 2732
+        }
+      ],
+      "draft": true,
+      "published_in": null
+    },
+    {
+      "package": "add-evtotal-20261202",
+      "key": "sword",
+      "game": "Pokemon Sword",
+      "platform": "switch",
+      "titleId": "0100ABF008968000",
+      "baseUpdate": "1.3.1",
+      "zip": {
+        "name": "is2l-sword-1.3.1-add-evtotal-20261202.zip",
+        "sha1": "fbeb491620bf4419b19ad6abdf7d149462930699",
+        "sha256": "5d07126c07ffc9b0e47ed7dd57b3e6820e35307ef0a38ef166cd9deca90efc70",
+        "size": 926
+      },
+      "modSet": "fdec622960e8762e4fa0d61be46da8c0447d88f53478c15f1e6688f4979faa5f",
+      "files": [
+        {
+          "path": "exefs/4628A512B1D93D37EB7984406770F38F9291C09C.pchtxt",
+          "sha1": "9ff8a6b6398aa4511b368c0009124aa46c2b9da1",
+          "sha256": "77a5eba25a36270cfb80d4e4090bdc2d2d39e3151917fd6d33206228244e9897",
+          "size": 630
+        }
+      ],
+      "draft": true,
+      "published_in": null
+    },
+    {
+      "package": "add-evtotal-20261202",
+      "key": "shield",
+      "game": "Pokemon Shield",
+      "platform": "switch",
+      "titleId": "01008DB008C2C000",
+      "baseUpdate": "1.3.1",
+      "zip": {
+        "name": "is2l-shield-1.3.1-add-evtotal-20261202.zip",
+        "sha1": "c217b199815ae66a24207ca7935cdde2e12232f4",
+        "sha256": "ab5919c2eab26495622992a9e0398326298f79239519d8b88310ac910d356ce9",
+        "size": 927
+      },
+      "modSet": "2429d436a968082a95bb61738a6043486c59be0892204ad49ff0395602371e92",
+      "files": [
+        {
+          "path": "exefs/DBDDD13845ACD2BD3FEA87F717ED7FA86C34178B.pchtxt",
+          "sha1": "51cb06978fb38ddc422b66cde0f24f1d2fb7e7c3",
+          "sha256": "81d83fd7e2e48b4737416c3ad44a4c160107280c2b44f74d35fd60d9d1f773f7",
+          "size": 630
+        }
+      ],
+      "draft": true,
+      "published_in": null
+    },
+    {
+      "package": "add-evtotal-20261202",
+      "key": "scarlet",
+      "game": "Pokemon Scarlet",
+      "platform": "switch",
+      "titleId": "0100A3D008C5C000",
+      "baseUpdate": "3.0.1",
+      "zip": {
+        "name": "is2l-scarlet-3.0.1-add-evtotal-20261202.zip",
+        "sha1": "8d722f716f6761d41835b0c37ddc67706d57182b",
+        "sha256": "1fe90efb49e24af06a45cdbb0cc08f6e053de04aa4e74a1d0a875526e15acd88",
+        "size": 822
+      },
+      "modSet": "b375ec8282488c76415e226da6029b1981bbbf7be5e82314e4616d82072fedc0",
+      "files": [
+        {
+          "path": "exefs/421C5411B487EB4D049DD065FEC9547773E8E598.pchtxt",
+          "sha1": "1a37d22a8ce32e5493f7cdb773ee2bf1e74ab14f",
+          "sha256": "62350a3d3d28bba312e5d5d71176c6ec2f5e210541b274a8f7a11579a389a627",
+          "size": 162
+        }
+      ],
+      "draft": true,
+      "published_in": null
+    },
+    {
+      "package": "add-evtotal-20261202",
+      "key": "violet",
+      "game": "Pokemon Violet",
+      "platform": "switch",
+      "titleId": "01008F6008C5E000",
+      "baseUpdate": "3.0.1",
+      "zip": {
+        "name": "is2l-violet-3.0.1-add-evtotal-20261202.zip",
+        "sha1": "957ee4ebcf06fde4bfdc361a382252c7787bba25",
+        "sha256": "33a052b083bdeb97bcf8a02892d43ec47e2e4317ec79280738cd68b2067fe9c0",
+        "size": 822
+      },
+      "modSet": "ba753f4d02858095db03f34973b8d5b42ee8e2577d3a000026408da8160bb7a2",
+      "files": [
+        {
+          "path": "exefs/709BFD66115298640155FCC4979DBA151C7CC79A.pchtxt",
+          "sha1": "282870dec454047e6555e283cd1857dc6c38d53f",
+          "sha256": "05a72d644d8f126edd975f8b337d4bb782e016296d215356c1fd14c887a58c7f",
+          "size": 162
+        }
+      ],
+      "draft": true,
+      "published_in": null
+    }
+  ]
+}

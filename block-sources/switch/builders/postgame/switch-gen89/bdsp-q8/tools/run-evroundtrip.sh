@@ -1,0 +1,2 @@
+#!/bin/bash
+for g in bd sp; do /home/gyarados/AI/is2l-cloud/unc-gbjp/work/postgame/switch-gen89/bdsp-q8/tools/venv/bin/python /home/gyarados/AI/is2l-cloud/unc-gbjp/work/postgame/switch-gen89/bdsp-q8/tools/evtool.py roundtrip /home/gyarados/AI/is2l-cloud/unc-gbjp/work/postgame/switch-gen89/bdsp-q8/extract/$g/romfs/Data/StreamingAssets/AssetAssistant/Dpr/ev_script /home/gyarados/AI/is2l-cloud/unc-gbjp/work/postgame/switch-gen89/bdsp-q8/evparsed/$g 2>&1 | tail -5; done

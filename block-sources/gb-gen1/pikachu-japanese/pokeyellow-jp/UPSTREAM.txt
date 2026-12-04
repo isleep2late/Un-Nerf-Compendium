@@ -1,0 +1,5 @@
+kind: git
+upstream: https://github.com/Narishma-gb/pokeyellow-jp
+commit: f282e72ae26232790fdb780aa5a5db7ec8ebf572
+counts: {'full': 95, 'patch': 0, 'deleted': 0, 'left': 2, 'same': 0}
+work_tree: /home/gyarados/AI/is2l-cloud/unc-gbjp/work/w1live-q15b/gen1/yellow-jp/mod

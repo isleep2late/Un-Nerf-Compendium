@@ -1,0 +1,55 @@
+DEF UNNERF_SSANNEB1FROOMS_BALL EQU SSANNEB1FROOMS_MAX_POTION + 1
+EXPORT UNNERF_SSANNEB1FROOMS_BALL
+
+SSAnneB1F_Object:
+	db $c
+
+	def_warp_events
+	warp_event 23,  3, SS_ANNE_B1F_ROOMS, 9
+	warp_event 19,  3, SS_ANNE_B1F_ROOMS, 7
+	warp_event 15,  3, SS_ANNE_B1F_ROOMS, 5
+	warp_event 11,  3, SS_ANNE_B1F_ROOMS, 3
+	warp_event  7,  3, SS_ANNE_B1F_ROOMS, 1
+	warp_event 27,  5, SS_ANNE_1F, 10
+	warp_event 27,  3, SS_ANNE_B1F_ROOMS, 11
+
+	def_bg_events
+
+	def_object_events
+
+	def_warps_to SS_ANNE_B1F
+
+SSAnneB1FRooms_Object:
+	db $c
+
+	def_warp_events
+	warp_event  2,  5, SS_ANNE_B1F, 5
+	warp_event  3,  5, SS_ANNE_B1F, 5
+	warp_event 12,  5, SS_ANNE_B1F, 4
+	warp_event 13,  5, SS_ANNE_B1F, 4
+	warp_event 22,  5, SS_ANNE_B1F, 3
+	warp_event 23,  5, SS_ANNE_B1F, 3
+	warp_event  2, 15, SS_ANNE_B1F, 2
+	warp_event  3, 15, SS_ANNE_B1F, 2
+	warp_event 12, 15, SS_ANNE_B1F, 1
+	warp_event 13, 15, SS_ANNE_B1F, 1
+	warp_event 22, 15, SS_ANNE_B1F, 7
+	warp_event 23, 15, SS_ANNE_B1F, 7
+
+	def_bg_events
+
+	def_object_events
+	object_event  0, 13, SPRITE_SAILOR, STAY, DOWN, TEXT_SSANNEB1FROOMS_SAILOR1, OPP_SAILOR, 3
+	object_event  2, 11, SPRITE_SAILOR, STAY, DOWN, TEXT_SSANNEB1FROOMS_SAILOR2, OPP_SAILOR, 4
+	object_event 12,  3, SPRITE_SAILOR, STAY, LEFT, TEXT_SSANNEB1FROOMS_SAILOR3, OPP_SAILOR, 5
+	object_event 22,  2, SPRITE_SAILOR, STAY, DOWN, TEXT_SSANNEB1FROOMS_SAILOR4, OPP_SAILOR, 6
+	object_event  0,  2, SPRITE_SAILOR, STAY, RIGHT, TEXT_SSANNEB1FROOMS_SAILOR5, OPP_SAILOR, 7
+	object_event  0,  4, SPRITE_FISHER, STAY, RIGHT, TEXT_SSANNEB1FROOMS_FISHER, OPP_FISHER, 2
+	object_event 10, 13, SPRITE_SUPER_NERD, STAY, RIGHT, TEXT_SSANNEB1FROOMS_SUPER_NERD
+	object_event 11, 12, SPRITE_MONSTER, STAY, NONE, TEXT_SSANNEB1FROOMS_MACHOKE
+	object_event 20,  2, SPRITE_POKE_BALL, STAY, NONE, TEXT_SSANNEB1FROOMS_ETHER, ETHER
+	object_event 10,  2, SPRITE_POKE_BALL, STAY, NONE, TEXT_SSANNEB1FROOMS_TM_REST, TM_REST
+	object_event 12, 11, SPRITE_POKE_BALL, STAY, NONE, TEXT_SSANNEB1FROOMS_MAX_POTION, MAX_POTION
+	object_event 22, 11, SPRITE_POKE_BALL, STAY, NONE, TEXT_SSANNEB1FROOMS_ETHER, PP_UP
+
+	def_warps_to SS_ANNE_B1F_ROOMS

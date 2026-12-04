@@ -1,0 +1,282 @@
+UnNerfWildHook::
+	call UnNerfAreaLookupTile
+	jr nc, .repel
+	ld de, UNNERF_AREA_KIND
+	add hl, de
+	bit UNNERF_LIST_GLITCH_BIT, [hl]
+	jp nz, UnNerfGlitchPick
+.pick
+	call Random
+	ld hl, 0
+	call .scale
+	ld l, h
+	ld h, 0
+	ldh a, [hRandomSub]
+	call .scale
+	ld c, h
+	ld b, 0
+	ld h, b
+	ld l, c
+	add hl, hl
+	add hl, hl
+	add hl, bc
+	ld bc, UnNerfBayTable
+	add hl, bc
+	ld a, [hl]
+	ld [wCurPartySpecies], a
+	ld [wEnemyMonSpecies2], a
+	ld a, UNNERF_BAY_LEVEL
+	ld [wCurEnemyLevel], a
+.repel
+	ld a, [wRepelRemainingSteps]
+	and a
+	ret z
+	ld a, [wPartyMon1Level]
+	ld b, a
+	ld a, [wCurEnemyLevel]
+	cp b
+	ret
+
+.scale
+	ld e, a
+	ld d, 0
+	ld b, (UnNerfBayTableEnd - UnNerfBayTable) / UNNERF_BAY_ENTRY_SIZE
+.scaleLoop
+	add hl, de
+	dec b
+	jr nz, .scaleLoop
+	ret
+
+UnNerfBayMoves:
+	ld c, a
+	ld hl, UnNerfBayTable
+.find
+	ld a, [hli]
+	cp -1
+	jr z, .none
+	cp c
+	jr z, .found
+	inc hl
+	inc hl
+	inc hl
+	inc hl
+	jr .find
+.found
+	ld b, NUM_MOVES
+.copy
+	ld a, [hli]
+	ld [de], a
+	inc de
+	dec b
+	jr nz, .copy
+	and a
+	ret
+.none
+	scf
+	ret
+
+UnNerfBattleHook::
+	call UnNerfTableBattle
+	jp nz, UnNerfBattleMovesBody
+	ld a, [wEnemyMonLevel]
+	cp UNNERF_BAY_LEVEL
+	jp nz, UnNerfBattleMovesBody
+	ld a, [wEnemyMonSpecies]
+	ld de, wEnemyMonMoves
+	call UnNerfBayMoves
+	call c, UnNerfGlitchMoves
+	jp c, UnNerfBattleMovesBody
+	ld a, [wEnemyBattleStatus3]
+	bit TRANSFORMED, a
+	jr nz, .gotDVs
+	ld hl, wEnemyMonDVs
+	ld a, [hl]
+	rra
+	ld a, HIGH(UNNERF_DVS_MAX)
+	ld b, LOW(UNNERF_DVS_MAX)
+	jr c, .storeDVs
+	ld a, HIGH(UNNERF_DVS_SHINY)
+	ld b, LOW(UNNERF_DVS_SHINY)
+.storeDVs
+	ld [hli], a
+	ld [hl], b
+.gotDVs
+	ld a, [wEnemyMonDVs]
+	cp HIGH(UNNERF_DVS_MAX)
+	ld hl, UnNerfMaxSpread
+	jr z, .calc
+	ld hl, UnNerfShinySpread
+.calc
+	ld de, wMonHBaseStats
+	ld bc, wEnemyMonMaxHP
+.statLoop
+	ld a, [de]
+	inc de
+	push de
+	ld e, a
+	ld d, 0
+	ld a, [hli]
+	add e
+	ld e, a
+	jr nc, .noCarry1
+	inc d
+.noCarry1
+	sla e
+	rl d
+	ld a, [hli]
+	add e
+	ld e, a
+	jr nc, .noCarry2
+	inc d
+.noCarry2
+	ld a, d
+	ld [bc], a
+	inc bc
+	ld a, e
+	ld [bc], a
+	inc bc
+	pop de
+	ld a, c
+	cp LOW(wEnemyMonMaxHP + NUM_STATS * 2)
+	jr nz, .statLoop
+	ld a, [wEnemyBattleStatus3]
+	bit TRANSFORMED, a
+	ret nz
+	ld hl, wEnemyMonMaxHP
+	ld a, [hli]
+	ld [wEnemyMonHP], a
+	ld a, [hl]
+	ld [wEnemyMonHP + 1], a
+	ret
+
+UnNerfAddMonBay::
+	call UnNerfTableBattle
+	jr nz, .no
+	ld a, [wCurPartySpecies]
+	push de
+	call UnNerfBayMoves
+	pop de
+	call c, UnNerfGlitchCatchMoves
+	ccf
+	ret
+.no
+	and a
+	ret
+
+UnNerfStatExpByte:
+	call UnNerfTableBattle
+	ld a, 0
+	ret nz
+	dec a
+	ret
+
+UnNerfPartyStatExp::
+	call UnNerfStatExpByte
+	ld b, NUM_STATS * 2
+.loop
+	inc de
+	ld [de], a
+	dec b
+	jr nz, .loop
+	ret
+
+UnNerfBoxStatExp::
+	call UnNerfStatExpByte
+	ld b, NUM_STATS * 2
+.loop
+	ld [de], a
+	inc de
+	dec b
+	jr nz, .loop
+	ret
+
+UnNerfMaxSpread:
+	unnerf_stat_spread UNNERF_DVS_MAX
+
+UnNerfShinySpread:
+	unnerf_stat_spread UNNERF_DVS_SHINY
+
+UnNerfBayTable:
+	db RHYDON, EARTHQUAKE, ROCK_SLIDE, BODY_SLAM, SUBSTITUTE
+	db NIDOKING, EARTHQUAKE, BLIZZARD, THUNDERBOLT, BODY_SLAM
+	db SLOWBRO, AMNESIA, SURF, THUNDER_WAVE, REST
+	db EXEGGUTOR, SLEEP_POWDER, PSYCHIC_M, STUN_SPORE, EXPLOSION
+	db GENGAR, HYPNOSIS, THUNDERBOLT, NIGHT_SHADE, EXPLOSION
+	db NIDOQUEEN, EARTHQUAKE, BLIZZARD, THUNDERBOLT, BODY_SLAM
+	db ARCANINE, FIRE_BLAST, BODY_SLAM, HYPER_BEAM, AGILITY
+	db GYARADOS, BLIZZARD, THUNDERBOLT, BODY_SLAM, HYPER_BEAM
+	db BLASTOISE, SURF, BLIZZARD, BODY_SLAM, REST
+	db FEAROW, DRILL_PECK, DOUBLE_EDGE, HYPER_BEAM, AGILITY
+	db ARBOK, GLARE, EARTHQUAKE, BODY_SLAM, HYPER_BEAM
+	db PARASECT, SPORE, SLASH, SWORDS_DANCE, HYPER_BEAM
+	db GOLEM, EARTHQUAKE, ROCK_SLIDE, BODY_SLAM, EXPLOSION
+	db MAGNETON, THUNDERBOLT, THUNDER_WAVE, HYPER_BEAM, REST
+	db DRAGONITE, AGILITY, WRAP, BLIZZARD, HYPER_BEAM
+	db NINETALES, FIRE_BLAST, BODY_SLAM, CONFUSE_RAY, HYPER_BEAM
+	db RAICHU, THUNDERBOLT, THUNDER_WAVE, BODY_SLAM, SEISMIC_TOSS
+	db KABUTOPS, SWORDS_DANCE, SLASH, SURF, HYPER_BEAM
+	db SEADRA, SURF, BLIZZARD, AGILITY, HYPER_BEAM
+	db SANDSLASH, SWORDS_DANCE, EARTHQUAKE, ROCK_SLIDE, BODY_SLAM
+	db OMASTAR, SURF, BLIZZARD, SEISMIC_TOSS, REST
+	db WIGGLYTUFF, SING, BODY_SLAM, BLIZZARD, THUNDER_WAVE
+	db FLAREON, FIRE_BLAST, BODY_SLAM, QUICK_ATTACK, HYPER_BEAM
+	db JOLTEON, THUNDERBOLT, THUNDER_WAVE, DOUBLE_KICK, PIN_MISSILE
+	db VAPOREON, SURF, BLIZZARD, ACID_ARMOR, REST
+	db POLIWRATH, AMNESIA, HYPNOSIS, SURF, PSYCHIC_M
+	db BEEDRILL, SWORDS_DANCE, TWINEEDLE, AGILITY, HYPER_BEAM
+	db DODRIO, DRILL_PECK, BODY_SLAM, AGILITY, HYPER_BEAM
+	db PRIMEAPE, SUBMISSION, ROCK_SLIDE, BODY_SLAM, HYPER_BEAM
+	db DUGTRIO, EARTHQUAKE, SLASH, ROCK_SLIDE, SUBSTITUTE
+	db VENOMOTH, PSYCHIC_M, SLEEP_POWDER, STUN_SPORE, MEGA_DRAIN
+	db DEWGONG, SURF, BLIZZARD, BODY_SLAM, REST
+	db BUTTERFREE, PSYCHIC_M, SLEEP_POWDER, STUN_SPORE, MEGA_DRAIN
+	db MACHAMP, SUBMISSION, EARTHQUAKE, ROCK_SLIDE, BODY_SLAM
+	db GOLDUCK, SURF, BLIZZARD, SEISMIC_TOSS, REST
+	db HYPNO, PSYCHIC_M, HYPNOSIS, THUNDER_WAVE, REST
+	db GOLBAT, CONFUSE_RAY, DOUBLE_EDGE, MEGA_DRAIN, HYPER_BEAM
+	db MUK, SLUDGE, BODY_SLAM, THUNDERBOLT, EXPLOSION
+	db KINGLER, CRABHAMMER, SWORDS_DANCE, BODY_SLAM, HYPER_BEAM
+	db CLOYSTER, CLAMP, BLIZZARD, EXPLOSION, HYPER_BEAM
+	db ELECTRODE, THUNDERBOLT, THUNDER_WAVE, SCREECH, EXPLOSION
+	db CLEFABLE, BLIZZARD, THUNDERBOLT, BODY_SLAM, THUNDER_WAVE
+	db WEEZING, SLUDGE, THUNDERBOLT, FIRE_BLAST, EXPLOSION
+	db PERSIAN, SLASH, BUBBLEBEAM, THUNDERBOLT, HYPER_BEAM
+	db MAROWAK, EARTHQUAKE, BLIZZARD, BODY_SLAM, SEISMIC_TOSS
+	db ALAKAZAM, PSYCHIC_M, SEISMIC_TOSS, THUNDER_WAVE, RECOVER
+	db PIDGEOT, DOUBLE_EDGE, HYPER_BEAM, AGILITY, SKY_ATTACK
+	db STARMIE, PSYCHIC_M, BLIZZARD, THUNDER_WAVE, RECOVER
+	db VENUSAUR, RAZOR_LEAF, SLEEP_POWDER, BODY_SLAM, SWORDS_DANCE
+	db TENTACRUEL, WRAP, SWORDS_DANCE, BLIZZARD, HYPER_BEAM
+	db SEAKING, SURF, BLIZZARD, AGILITY, DOUBLE_EDGE
+	db RAPIDASH, FIRE_BLAST, BODY_SLAM, AGILITY, HYPER_BEAM
+	db RATICATE, SUPER_FANG, BODY_SLAM, BLIZZARD, HYPER_BEAM
+	db CHARIZARD, FIRE_BLAST, EARTHQUAKE, SWORDS_DANCE, HYPER_BEAM
+	db VILEPLUME, SLEEP_POWDER, STUN_SPORE, MEGA_DRAIN, SWORDS_DANCE
+	db VICTREEBEL, RAZOR_LEAF, WRAP, SLEEP_POWDER, HYPER_BEAM
+	db KANGASKHAN, BODY_SLAM, HYPER_BEAM, EARTHQUAKE, ROCK_SLIDE
+	db LICKITUNG, SWORDS_DANCE, BODY_SLAM, HYPER_BEAM, EARTHQUAKE
+	db LAPRAS, BLIZZARD, THUNDERBOLT, BODY_SLAM, CONFUSE_RAY
+	db SCYTHER, SWORDS_DANCE, SLASH, AGILITY, HYPER_BEAM
+	db PINSIR, SWORDS_DANCE, BODY_SLAM, HYPER_BEAM, SEISMIC_TOSS
+	db TANGELA, SLEEP_POWDER, SWORDS_DANCE, BODY_SLAM, HYPER_BEAM
+	db ONIX, EARTHQUAKE, ROCK_SLIDE, EXPLOSION, BODY_SLAM
+	db CHANSEY, ICE_BEAM, THUNDERBOLT, THUNDER_WAVE, SOFTBOILED
+	db MR_MIME, PSYCHIC_M, THUNDERBOLT, THUNDER_WAVE, SEISMIC_TOSS
+	db HITMONLEE, HI_JUMP_KICK, BODY_SLAM, SEISMIC_TOSS, MEDITATE
+	db HITMONCHAN, SUBMISSION, BODY_SLAM, SEISMIC_TOSS, AGILITY
+	db MAGMAR, FIRE_BLAST, PSYCHIC_M, CONFUSE_RAY, HYPER_BEAM
+	db ELECTABUZZ, THUNDERBOLT, PSYCHIC_M, THUNDER_WAVE, SEISMIC_TOSS
+	db TAUROS, BODY_SLAM, HYPER_BEAM, BLIZZARD, EARTHQUAKE
+	db FARFETCHD, SWORDS_DANCE, SLASH, AGILITY, BODY_SLAM
+	db JYNX, LOVELY_KISS, BLIZZARD, PSYCHIC_M, REST
+	db DITTO, TRANSFORM, NO_MOVE, NO_MOVE, NO_MOVE
+	db SNORLAX, BODY_SLAM, HYPER_BEAM, EARTHQUAKE, SELFDESTRUCT
+	db PORYGON, PSYCHIC_M, ICE_BEAM, THUNDER_WAVE, RECOVER
+	db AERODACTYL, DOUBLE_EDGE, FIRE_BLAST, AGILITY, HYPER_BEAM
+	db MEW, PSYCHIC_M, BLIZZARD, THUNDER_WAVE, SOFTBOILED
+	db MOLTRES, FIRE_BLAST, FIRE_SPIN, AGILITY, HYPER_BEAM
+	db ARTICUNO, BLIZZARD, AGILITY, REST, HYPER_BEAM
+	db ZAPDOS, THUNDERBOLT, DRILL_PECK, THUNDER_WAVE, AGILITY
+	db MEWTWO, PSYCHIC_M, AMNESIA, RECOVER, BLIZZARD
+UnNerfBayTableEnd:
+	db -1

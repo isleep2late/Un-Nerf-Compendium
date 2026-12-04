@@ -1,0 +1,176 @@
+#!/usr/bin/env python3
+"""Package the D2-gen2 blocks: add-on IPS per block over the base Un-Nerf build,
+trailer patches per block mix, all-blocks patches from the clean dump, proofs,
+addons.json, caps-signatures.json, SHA1SUMS. Never overwrites: refuses an existing out dir."""
+import hashlib, itertools, json, os, shutil, subprocess, sys, tempfile
+sys.path.insert(0, '/home/gyarados/AI/is2l-cloud/v103/hack-unnerf/tools')
+import romio, bps
+C7 = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = sys.argv[1] if len(sys.argv) > 1 else f'{C7}/out'
+assert not os.path.exists(OUT), 'refusing to overwrite ' + OUT
+R = f'{C7}/roms'
+CLEAN = '/home/gyarados/AI/is2l-cloud/unc-gbjp/work/oak/en-rby/b16/base'
+NAMES = {'L': 'LEVEL255', 'R': 'REMATCH', 'F': 'FACILITY255', 'H': 'FACILITYHACKMONS'}
+REQ = {'L': [], 'R': [], 'F': ['LEVEL255'], 'H': []}
+GAMES = [
+    dict(name='Crystal', rom='pokecrystal.gbc', tree='pokecrystal', title='Pokemon Crystal (USA, Europe)', rev='1.0',
+         clean='pokecrystal.gbc', blocks='LRFH', builds=['L', 'R', 'F', 'H', 'LR', 'RF', 'FH', 'LRFH']),
+    dict(name='Crystal11', rom='pokecrystal11.gbc', tree='pokecrystal', title='Pokemon Crystal (USA, Europe)', rev='1.1',
+         clean='pokecrystal11.gbc', blocks='LRFH', builds=['L', 'R', 'F', 'H', 'LR', 'RF', 'FH', 'LRFH']),
+    dict(name='Gold', rom='pokegold.gbc', tree='pokegold', title='Pokemon Gold (USA, Europe)', rev='1.0',
+         clean='pokegold.gbc', blocks='LR', builds=['L', 'R', 'LR']),
+    dict(name='Silver', rom='pokesilver.gbc', tree='pokegold', title='Pokemon Silver (USA, Europe)', rev='1.0',
+         clean='pokesilver.gbc', blocks='LR', builds=['L', 'R', 'LR']),
+]
+sha = lambda b: hashlib.sha1(b).hexdigest()
+rd = lambda p: open(p, 'rb').read()
+
+def syms(path):
+    d = {}
+    for line in open(path):
+        t = line.split()
+        if len(t) == 2 and ':' in t[0] and not line.startswith(';'):
+            b, a = t[0].split(':')
+            d[t[1]] = int(b, 16) * 0x4000 + (int(a, 16) - (0x4000 if int(b, 16) else 0))
+    return d
+
+def trailer_region(g):
+    s = syms(f'{R}/n/{g["rom"].replace(".gbc", ".sym")}')
+    # the Stadium 2 checksum section is the last section of bank $7F (tools/stadium)
+    start = 0x1FFDE0 if g['tree'] == 'pokecrystal' else 0x1FFDF8
+    return [(0x14E, 2), (start, 0x200000 - start)]
+
+def in_trailer(o, tr):
+    return any(a <= o < a + n for a, n in tr)
+
+def stadium(g, data):
+    with tempfile.TemporaryDirectory() as td:
+        p = os.path.join(td, 'x.gbc')
+        open(p, 'wb').write(data)
+        subprocess.run([f'{C7}/{g["tree"]}/tools/stadium', p], check=True)
+        return rd(p)
+
+def ips_from(records):
+    return romio.ips_encode(records)
+
+def addon_records(base, x, tr):
+    recs, cur = [], None
+    for o in range(len(base)):
+        if base[o] != x[o] and not in_trailer(o, tr):
+            if cur and o == cur[0] + len(cur[1]) and len(cur[1]) < 0xFFFF:
+                cur[1].append(x[o])
+            else:
+                cur = [o, bytearray([x[o]])]; recs.append(cur)
+    return [(o, bytes(b)) for o, b in recs]
+
+def apply(data, patch):
+    return bytes(romio.ips_apply(data, patch))
+
+os.makedirs(OUT)
+log, allsums, sigrows = [], [], []
+old = json.load(open('/home/gyarados/AI/is2l-cloud/unc-gbjp/work/caps-c1/caps-signatures.json'))
+summary = {}
+for g in GAMES:
+    base = rd(f'{R}/n/{g["rom"]}')
+    tr = trailer_region(g)
+    gd = f'{OUT}/addons/{g["name"]}'
+    os.makedirs(f'{gd}/trailer')
+    single = {k: rd(f'{R}/{k}/{g["rom"]}') for k in g['blocks']}
+    addons, recsets, entries = {}, {}, []
+    for k in g['blocks']:
+        recs = addon_records(base, single[k], tr)
+        recsets[k] = set(o + i for o, b in recs for i in range(len(b)))
+        p = ips_from(recs)
+        fn = f'{NAMES[k]}.ips'
+        open(f'{gd}/{fn}', 'wb').write(p)
+        addons[k] = p
+        entries.append(dict(block=NAMES[k], file=f'{fn}', sha1=sha(p), bytes_changed=len(recsets[k]),
+                            requires=REQ[k], conflicts=[],
+                            note={'L': 'round 6 LEVEL255 block, re-cut as an add-on over the base Un-Nerf build',
+                                  'R': 'post-Champion Gym Leader / Elite Four / Champion / Red rematches',
+                                  'F': 'Battle Tower opponents and the player auto-level at 255 (acts only when LEVEL255 is in)',
+                                  'H': 'Battle Tower opponents from the generated hackmons pool'}[k]))
+    for a, b in itertools.combinations(g['blocks'], 2):
+        ov = recsets[a] & recsets[b]
+        assert not ov, (g['name'], a, b, sorted(ov)[:5])
+    log.append(f'{g["name"]}: add-ons {", ".join(NAMES[k] for k in g["blocks"])} touch disjoint bytes (outside the derived trailer)')
+    # trailer patch for every mix
+    trailers = {}
+    for n in range(len(g['blocks']) + 1):
+        for combo in itertools.combinations(g['blocks'], n):
+            d = base
+            for k in combo:
+                d = apply(d, addons[k])
+            fixed = stadium(g, d)
+            recs = [(a, fixed[a:a + ln]) for a, ln in tr]
+            tag = ''.join(combo) or 'none'
+            name = '+'.join(NAMES[k] for k in combo) or 'none'
+            p = ips_from(recs)
+            open(f'{gd}/trailer/{name}.ips', 'wb').write(p)
+            trailers[tag] = (name, p, fixed)
+    # proofs against source builds, in forward and reverse order
+    proofs = []
+    for cfg in g['builds']:
+        src = rd(f'{R}/{cfg}/{g["rom"]}')
+        res = []
+        for order in (list(cfg), list(reversed(cfg))):
+            d = base
+            for k in order:
+                d = apply(d, addons[k])
+            d = apply(d, trailers[cfg][1])
+            res.append(sha(d))
+        ok = res[0] == res[1] == sha(src) == sha(trailers[cfg][2])
+        proofs.append(dict(blocks=[NAMES[k] for k in cfg], source_build_sha1=sha(src), applied_sha1=res[0],
+                           applied_reverse_sha1=res[1], match=ok))
+        log.append(f'{g["name"]} {"+".join(NAMES[k] for k in cfg)}: source {sha(src)} applied {res[0]} reverse {res[1]} {"MATCH" if ok else "MISMATCH"}')
+        assert ok
+    # all-blocks patch from the clean dump, and the base check
+    clean = rd(f'{CLEAN}/{g["clean"]}')
+    full = rd(f'{R}/{g["blocks"]}/{g["rom"]}')
+    fd = f'{OUT}/allblocks'
+    os.makedirs(fd, exist_ok=True)
+    ips, bp = romio.ips_make(clean, full), romio.bps_make(clean, full)
+    open(f'{fd}/{g["name"]}_UnNerf_allblocks.ips', 'wb').write(ips)
+    open(f'{fd}/{g["name"]}_UnNerf_allblocks.bps', 'wb').write(bp)
+    r1 = sha(apply(clean, ips))
+    r2 = bps.apply(clean, bp); r2 = sha(bytes(r2[0] if isinstance(r2, tuple) else r2))
+    assert r1 == r2 == sha(full)
+    log.append(f'{g["name"]} all blocks from clean {sha(clean)}: IPS and BPS re-applied -> {sha(full)} MATCH')
+    meta = dict(game=g['title'], revision=g['rev'], rom=g['name'], base_build='postgame/gsc/q4/unnerf (Un-Nerf q4) = c1caps neither',
+                base_build_sha1=sha(base), clean_sha1=sha(clean), allblocks_sha1=sha(full),
+                apply='Apply any mix of the add-ons below to the base build, in any order, then the trailer patch named after that mix '
+                      '(trailer/<BLOCK+BLOCK>.ips, blocks in the order LEVEL255, REMATCH, FACILITY255, FACILITYHACKMONS). '
+                      'The trailer is the header global checksum and the Stadium 2 checksum area, which every block changes; '
+                      'it is derived data (tools/stadium) and is shipped per mix as the combined add-on.',
+                not_applicable=['EVTOTAL: Generations 1-2 use Stat Experience; there is no 510 total'] +
+                               ([] if 'F' in g['blocks'] else ['FACILITY255, FACILITYHACKMONS: Gold and Silver have no battle facility (the Battle Tower is new in Crystal)']),
+                addons=entries,
+                trailers=[dict(mix=v[0], file=f'trailer/{v[0]}.ips', sha1=sha(v[1])) for v in trailers.values()],
+                proofs=proofs)
+    json.dump(meta, open(f'{gd}/addons.json', 'w'), indent=1)
+    summary[g['name']] = meta
+    # signature rows for the three new blocks
+    s = syms(f'{R}/{g["blocks"]}/{g["rom"]}'.replace('.gbc', '.sym'))
+    def row(block, label, where, n=16):
+        o = s[label]
+        x = single[{'REMATCH': 'R', 'FACILITY255': 'F', 'FACILITYHACKMONS': 'H'}[block]]
+        bank, addr = o // 0x4000, o % 0x4000 + (0x4000 if o >= 0x4000 else 0)
+        sigrows.append(dict(game=g['title'], revision=g['rev'], block=block,
+                            where=f'ROM {bank:02X}:{addr:04X} ({where}); running memory bank {bank:02X} address ${addr:04X}',
+                            offset=f'0x{o:06X}', retail_hex=base[o:o + n].hex(), patched_hex=x[o:o + n].hex()))
+    row('REMATCH', 'ReadTrainerParty', 'ReadTrainerParty first instruction: call UNCRematchReadPartyStub', 3)
+    row('REMATCH', 'UNCRematchLadder', 'UNCRematchLadder, bank $75 (the level ladder table)', 6)
+    if 'F' in g['blocks']:
+        row('FACILITY255', 'UNCF255PlayerStub', 'UNCF255PlayerStub, Battle Tower auto-level hook stub')
+        row('FACILITY255', 'UNCF255_Present', 'UNCF255_Present, bank $76 block code')
+        row('FACILITYHACKMONS', 'UNCBTHStub', 'UNCBTHStub, Battle Tower opponent loader hook stub', 7)
+        row('FACILITYHACKMONS', 'UNCBTHPool', 'UNCBTHPool, bank $7A hackmons pool (first 16 bytes)')
+json.dump(old + sigrows, open(f'{OUT}/caps-signatures.json', 'w'), indent=1)
+open(f'{OUT}/proof.log', 'w').write('\n'.join(log) + '\n')
+for root, _, files in os.walk(OUT):
+    for f in sorted(files):
+        p = os.path.join(root, f)
+        if f != 'SHA1SUMS':
+            allsums.append(f'{sha(rd(p))}  {os.path.relpath(p, OUT)}')
+open(f'{OUT}/SHA1SUMS', 'w').write('\n'.join(sorted(allsums, key=lambda l: l.split('  ')[1])) + '\n')
+print('\n'.join(log)); print(len(sigrows), 'new signature rows')
