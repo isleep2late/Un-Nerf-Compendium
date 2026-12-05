@@ -15,6 +15,7 @@ public static class LinuxUnNerf
 	private static UnNerfSaveFlags? catalog;
 	private static UnNerfRulesStore? store;
 	private static string[] curveNames = [];
+	private static bool hack;
 
 	public static SaveFile? Bound { get; private set; }
 
@@ -68,6 +69,7 @@ public static class LinuxUnNerf
 		{
 			Variant = null;
 			curveNames = [];
+			hack = false;
 			State = null;
 			UnNerfRules.Set(null);
 			return null;
@@ -76,6 +78,7 @@ public static class LinuxUnNerf
 		var kit = session.Result.Kit?.Kit;
 		Variant = kit is { } k ? $"{k.Key} {k.Name} {fromFile}".Trim().ToLowerInvariant() : fromFile;
 		curveNames = new[] { kit?.Key, kit?.Name, fromFile }.OfType<string>().ToArray();
+		hack = session.Result.Kit is { IsHack: true };
 		return Refresh();
 	}
 
@@ -83,16 +86,17 @@ public static class LinuxUnNerf
 	{
 		if (Bound is not { } sav)
 			return null;
-		UnNerfSaveRulesState state;
+		var manual = Store.Get(UnNerfSaveRules.KeyOf(sav));
+		UnNerfEvidence evidence;
 		try
 		{
-			var evidence = UnNerfSaveScan.Scan(sav, Catalog, Variant);
-			state = UnNerfSaveRules.Resolve(sav, Store.Get(UnNerfSaveRules.KeyOf(sav)), evidence);
+			evidence = UnNerfSaveScan.Scan(sav, Catalog, Variant, hack);
 		}
 		catch (Exception ex) when (ex is ArgumentException or IndexOutOfRangeException or InvalidOperationException or NotSupportedException)
 		{
-			state = UnNerfSaveRules.Resolve(sav, null, UnNerfEvidence.None);
+			evidence = UnNerfEvidence.None;
 		}
+		var state = UnNerfSaveRules.Resolve(sav, manual, evidence);
 		State = state;
 		UnNerfRules.Set(sav.Generation == 3 ? UnNerfHackCurves.Apply(state.Rules, curveNames) : state.Rules);
 		return state;
@@ -102,22 +106,23 @@ public static class LinuxUnNerf
 	{
 		if (Bound is not { } sav)
 			return null;
-		Store.Set(UnNerfSaveRules.KeyOf(sav), new UnNerfManualRules(level255, evTotal, events));
+		Store.Set(UnNerfSaveRules.KeyOf(sav), UnNerfSaveRules.ByHand(State, level255, evTotal, events));
 		return Refresh();
 	}
 
 	public static UnNerfSaveRulesState? Accept()
 	{
-		if (Bound is null || State?.Offer is not { } offer)
+		if (Bound is not { } sav || State is not { Offer: not null } state)
 			return State;
-		return SetManual(offer.Level255, offer.EvTotalLifted, offer.Events);
+		Store.Set(UnNerfSaveRules.KeyOf(sav), UnNerfSaveRules.Accepted(state));
+		return Refresh();
 	}
 
 	public static UnNerfSaveRulesState? Decline()
 	{
 		if (Bound is not { } sav)
 			return null;
-		Store.Set(UnNerfSaveRules.KeyOf(sav), UnNerfManualRules.KeepRetail);
+		Store.Set(UnNerfSaveRules.KeyOf(sav), UnNerfSaveRules.Refused(State));
 		return Refresh();
 	}
 
@@ -133,13 +138,17 @@ public static class LinuxUnNerf
 		? UnNerfExperience.TopLevel(pk.PersonalInfo.EXPGrowth, pk.Format)
 		: Experience.MaxLevel;
 
+	public static bool HeldAt100(PKM pk) => !UnNerfRules.Level255For(pk.Format) && UnNerfSaveScan.ExpPast100(pk);
+
+	public const string HeldAt100Why = "this Pokemon is above level 100; answer the Un-Nerf question or turn on Level 255 under Un-Nerf rules and flags, then edit it";
+
 	public static int EvPerStat(PKM pk) => pk.Format >= 3 ? Math.Max(pk.MaxEV, UnNerfRules.EvPerStatForEdit(pk.Format)) : pk.MaxEV;
 
 	public static string EvLimitLine(PKM pk) => pk.Format >= 3
 		? string.Create(CultureInfo.InvariantCulture, $"EVs: up to {UnNerfRules.EvPerStatForEdit(pk.Format)} each, {UnNerfRules.EvTotal(pk.Format)} in total for this save's rules (now {pk.EVTotal}).")
 		: string.Create(CultureInfo.InvariantCulture, $"Stat experience: up to {pk.MaxEV} each.");
 
-	public static IReadOnlyList<UnNerfFlagRow> Rows() => Bound is { } sav ? Catalog.For(sav, Variant) : [];
+	public static IReadOnlyList<UnNerfFlagRow> Rows() => Bound is { } sav ? Catalog.For(sav, Variant, hack) : [];
 
 	public static string ValueText(UnNerfFlagRow row)
 	{

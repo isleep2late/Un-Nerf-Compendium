@@ -387,6 +387,8 @@ public sealed class LinuxSaveSession : IDisposable
 			return "This save is not open in the stock editor.";
 		if (Slot(where) is not { } pk || pk.Species == 0)
 			return $"{where}: empty; filling an empty slot is not supported";
+		if (LinuxUnNerf.HeldAt100(pk) && (where.InParty || edit.Level is not null || (edit.Species is { } changed && changed != pk.Species)))
+			return $"{where} is not changed: {LinuxUnNerf.HeldAt100Why}";
 		if (CheckEdit(sav, pk, edit) is { } bad)
 			return $"{where} is not changed: {bad}";
 		try
@@ -410,6 +412,8 @@ public sealed class LinuxSaveSession : IDisposable
 			return "This save is not open in the stock editor.";
 		if (Slot(where) is not { } pk || pk.Species == 0)
 			return $"{where}: empty; filling an empty slot is not supported";
+		if (LinuxUnNerf.HeldAt100(pk))
+			return $"{where} is not changed: {LinuxUnNerf.HeldAt100Why}";
 		if (string.IsNullOrWhiteSpace(text))
 			return "Paste a Showdown set first.";
 		var set = new ShowdownSet(text);
@@ -435,10 +439,8 @@ public sealed class LinuxSaveSession : IDisposable
 			if (where.InParty)
 				pk.ResetPartyStats();
 			pk.RefreshChecksum();
-			if (!ProofApplyIgnored && where.InParty)
-				sav.SetPartySlotAtIndex(pk, where.Slot, EntityImportSettings.SlotTransition);
-			else if (!ProofApplyIgnored)
-				sav.SetBoxSlotAtIndex(pk, where.Box, where.Slot, EntityImportSettings.SlotTransition);
+			if (!ProofApplyIgnored)
+				Kept(sav, where, pk);
 		}
 		catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or IndexOutOfRangeException)
 		{
@@ -446,6 +448,47 @@ public sealed class LinuxSaveSession : IDisposable
 		}
 		Dirty = true;
 		return null;
+	}
+
+	internal static bool ProofConditions;
+
+	private static EntityWriteChanges PutSlot(SaveFile sav, LinuxSlotRef where, PKM pk, EntityImportFlags flags)
+	{
+		var settings = EntityImportSettings.FromFlags(flags);
+		return where.InParty ? sav.SetPartySlotAtIndex(pk, where.Slot, settings) : sav.SetBoxSlotAtIndex(pk, where.Box, where.Slot, settings);
+	}
+
+	private static void Kept(SaveFile sav, LinuxSlotRef where, PKM pk)
+	{
+		if (ProofConditions || pk.Species == 0)
+		{
+			PutSlot(sav, where, pk, EntityImportFlags.SlotTransition);
+			return;
+		}
+		if (pk is IShadowCapture)
+		{
+			PutSlot(sav, where, pk, EntityImportFlags.Checksum);
+			return;
+		}
+		var shaped = pk.Clone();
+		var changes = PutSlot(sav, where, shaped, EntityImportFlags.SlotTransition);
+		var healed = (changes & EntityWriteChanges.PPHealed) != 0;
+		var reset = (changes & EntityWriteChanges.FormOrMoodReset) != 0;
+		if (!healed && !reset)
+		{
+			PutSlot(sav, where, pk, EntityImportFlags.SlotTransition);
+			return;
+		}
+		if (!reset)
+		{
+			shaped.Move1_PP = pk.Move1_PP;
+			shaped.Move2_PP = pk.Move2_PP;
+			shaped.Move3_PP = pk.Move3_PP;
+			shaped.Move4_PP = pk.Move4_PP;
+			PutSlot(sav, where, shaped, EntityImportFlags.Checksum);
+			return;
+		}
+		PutSlot(sav, where, pk, (changes & EntityWriteChanges.SlotFormatAdjusted) != 0 ? EntityImportFlags.SlotTransition : EntityImportFlags.Checksum);
 	}
 
 	public string? SetMoney(uint money)

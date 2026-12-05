@@ -68,6 +68,8 @@ public static class Experience
     {
         if (level <= MinLevel)
             return 0;
+        if (UnNerfRules.Level255For(generation) && UnNerfExperience.CurveFor(generation) != UnNerfExpCurve.Formula)
+            return UnNerfExperience.GetEXP(level, growth, generation);
         if (level > MaxLevel && UnNerfRules.Level255For(generation))
             return UnNerfExperience.GetEXP(level, growth, generation);
         if (level > MaxLevel)
