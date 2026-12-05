@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Text;
 using System.Text.Json;
 using PKHeX.Core;
 
@@ -149,30 +150,81 @@ public sealed class UnNerfSaveFlags
         return uint.TryParse(t, NumberStyles.Integer, CultureInfo.InvariantCulture, out var d) ? d : null;
     }
 
-    public IReadOnlyList<UnNerfFlagRow> For(SaveFile sav, string? variant = null)
+    public IReadOnlyList<UnNerfFlagRow> For(SaveFile sav, string? variant = null, bool hack = false)
     {
         ArgumentNullException.ThrowIfNull(sav);
         var japanese = sav is ILangDeviantSave lang ? lang.Japanese : (bool?)null;
         var picked = new List<UnNerfFlagRow>();
         var seen = new HashSet<string>(StringComparer.Ordinal);
+        var squeezed = variant is null ? "" : Squeeze(variant);
         foreach (var exact in new[] { true, false })
         {
+            var specific = new List<UnNerfFlagRow>();
+            var generic = new List<UnNerfFlagRow>();
             foreach (var row in Rows)
             {
                 if (!Matches(row, sav.Version, exact))
                     continue;
                 if (row.Japanese is { } jp && japanese is { } sj && jp != sj)
                     continue;
-                if (row.Variant is { } rv && (variant is null || !variant.Contains(rv, StringComparison.OrdinalIgnoreCase)) && rv != "form A")
-                    continue;
+                if (row.Variant is not { } rv || rv == "form A")
+                    generic.Add(row);
+                else if (variant is not null && Named(variant, squeezed, rv))
+                    specific.Add(row);
+            }
+            var use = specific.Count > 0 ? specific : hack ? new List<UnNerfFlagRow>() : generic;
+            foreach (var row in use)
+            {
                 var id = $"{row.Kind}|{row.Index}|{row.Shift}|{row.Key}|{row.Label}";
                 if (seen.Add(id))
                     picked.Add(row);
             }
-            if (picked.Count > 0)
+            if (picked.Count > 0 || (hack && generic.Count > 0))
                 break;
         }
         return picked;
+    }
+
+    public bool NamesHack(string? text)
+    {
+        if (string.IsNullOrWhiteSpace(text))
+            return false;
+        var squeezed = Squeeze(text);
+        foreach (var variant in Rows.Select(r => r.Variant).OfType<string>().Distinct(StringComparer.Ordinal))
+        {
+            if (variant == "form A" || variant.StartsWith('-'))
+                continue;
+            var parts = variant.Split('-').ToList();
+            while (parts.Count > 1 && parts[^1].Any(char.IsDigit))
+                parts.RemoveAt(parts.Count - 1);
+            var lead = Squeeze(string.Join('-', parts));
+            if (lead.Length >= 4 && squeezed.Contains(lead, StringComparison.Ordinal))
+                return true;
+        }
+        return false;
+    }
+
+    private static bool Named(string variant, string squeezed, string rowVariant)
+    {
+        if (variant.Contains(rowVariant, StringComparison.OrdinalIgnoreCase))
+            return true;
+        var key = Squeeze(rowVariant);
+        return key.Length >= 5 && squeezed.Contains(key, StringComparison.Ordinal);
+    }
+
+    private static string Squeeze(string text)
+    {
+        var sb = new StringBuilder(text.Length);
+        for (var i = 0; i < text.Length; i++)
+        {
+            var c = char.ToLowerInvariant(text[i]);
+            if (!char.IsLetterOrDigit(c))
+                continue;
+            if (c == 'v' && i + 1 < text.Length && char.IsDigit(text[i + 1]) && (i == 0 || !char.IsLetter(text[i - 1])))
+                continue;
+            sb.Append(c);
+        }
+        return sb.ToString();
     }
 
     private static bool Matches(UnNerfFlagRow row, GameVersion version, bool exact)

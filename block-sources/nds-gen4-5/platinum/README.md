@@ -40,3 +40,19 @@ The builders are in `../builders/` (paths there mirror the work folders under un
 - CHOICES: `postgame/r8c-hacks45/r8c_base5.py`
 - PIECES: `postgame/r8c-hacks45/r8c_base5.py`, `postgame/r8c-hacks45/r8c_base4.py`
 - STARTERS: `postgame/r8c-hacks45/r8c_base4.py`
+
+## Route 201 all-starters script (Un-Nerf Full q4c and every build on it)
+
+The q4c build adds two hooks to the Route 201 script file (script archive member 427): the briefcase stays after the first pick and gives each starter you do not have yet, and the map's on-entry script shows the briefcase again while a starter is left. The on-entry part must not use the script-local variables (`VAR_0x8000` and up): they live in the running script task, and an on-entry script runs with no script task, so the write lands in unrelated memory. The 2026-12-02 build used `VAR_0x8004` there and the game froze one step onto Route 201 (found 2026-12-04, repaired 2026-12-05). The repaired source of that part, as it is assembled into the builds here:
+
+```
+UncStarters_Reveal:
+    GetPlayerStarterSpecies VAR_MAP_LOCAL_0x00
+    GoToIfEq VAR_MAP_LOCAL_0x00, 0, UncStarters_RevealEnd
+    GoToIfUnset FLAG_UNUSED_0x0169, UncStarters_RevealShow
+    GoToIfUnset FLAG_UNUSED_0x016A, UncStarters_RevealShow
+    GoToIfUnset FLAG_UNUSED_0x016B, UncStarters_RevealShow
+    Return
+```
+
+`VAR_MAP_LOCAL_0x00` is a saved map-local variable; the original on-entry script sets it again right after this call, so nothing else reads the value. The file size and every offset are unchanged (two 16-bit operands differ). Any on-entry (`OnTransition`, `OnResume`, `OnLoad`) script added to a Gen 4 build must keep to flags and saved variables for the same reason.

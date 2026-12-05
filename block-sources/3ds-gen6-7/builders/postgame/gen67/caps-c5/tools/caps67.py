@@ -59,6 +59,7 @@ CODE_RULES = {
             ("party level change clamp", 0x34F0A8, "imm", 0x64, 0xFF, (6, 6)),
             ("party level change clamp value", 0x34F0AC, "imm", 0x64, 0xFF, (6, 6)),
             ("Rare Candy usable below the maximum", 0x43ECCC, "imm", 0x64, 0xFF, (6, 6)),
+            ("Rare Candy level gain gate", 0x43DFB8, "imm", 0x64, 0xFF, (6, 6)),
         ],
         "EVTOTAL": [
             ("EV set total", 0x39CF6C, "lit", EV_TOTAL_RETAIL, EV_TOTAL_PATCHED, (6, 6)),
@@ -89,6 +90,7 @@ CODE_RULES = {
             ("party level change clamp", 0x313C94, "imm", 0x64, 0xFF, (6, 6)),
             ("party level change clamp value", 0x313C98, "imm", 0x64, 0xFF, (6, 6)),
             ("Rare Candy usable below the maximum", 0x42D520, "imm", 0x64, 0xFF, (6, 6)),
+            ("Rare Candy level gain gate", 0x431A44, "imm", 0x64, 0xFF, (6, 6)),
         ],
         "EVTOTAL": [
             ("EV set total", 0x31CAB8, "lit", EV_TOTAL_RETAIL, EV_TOTAL_PATCHED, (6, 6)),

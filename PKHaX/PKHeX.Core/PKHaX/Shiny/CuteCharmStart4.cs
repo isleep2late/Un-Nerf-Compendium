@@ -341,7 +341,10 @@ public static class CuteCharmStart4
             if (!IsOwn(pk, sav, oldId))
                 continue;
             Retag(pk, newId, flipped, "box " + Num((i / sav.BoxSlotCount) + 1) + " slot " + Num((i % sav.BoxSlotCount) + 1));
-            sav.SetBoxSlotAtIndex(pk, i, EntityImportSettings.SlotTransition);
+            var kept = pk.Clone();
+            var changes = sav.SetBoxSlotAtIndex(pk, i, EntityImportSettings.SlotTransition);
+            if ((changes & (EntityWriteChanges.PPHealed | EntityWriteChanges.FormOrMoodReset)) != 0)
+                sav.SetBoxSlotAtIndex(kept, i, EntityImportSettings.FromFlags(EntityImportFlags.Checksum));
             moved++;
         }
         return moved;

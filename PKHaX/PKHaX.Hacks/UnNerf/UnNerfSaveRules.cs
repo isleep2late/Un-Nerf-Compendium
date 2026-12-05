@@ -14,7 +14,7 @@ public sealed record UnNerfEvidence(string? OverLevel, string? OverEvTotal, stri
     public bool Any => OverLevel is not null || OverEvTotal is not null || Events is not null;
 }
 
-public sealed record UnNerfManualRules(bool Level255, bool EvTotalLifted, bool Events, bool Declined = false)
+public sealed record UnNerfManualRules(bool Level255, bool EvTotalLifted, bool Events, bool Declined = false, bool AskedLevel = false, bool AskedEv = false, bool AskedEvents = false)
 {
     public static UnNerfManualRules KeepRetail { get; } = new(false, false, false, true);
 }
@@ -65,8 +65,6 @@ public sealed record UnNerfSaveRulesState(
 
     public string Why()
     {
-        if (IsManual)
-            return "Set by hand for this save (stored in the app's own data, never inside the save).";
         var why = new List<string>();
         if (Evidence.OverLevel is { } l)
             why.Add(l);
@@ -79,12 +77,14 @@ public sealed record UnNerfSaveRulesState(
             why.Add("the running game carries the Un-Nerf blocks (signature rows)");
         if (KnownPatched && why.Count > 0)
             why.Add("the save's game profile is an Un-Nerf patched game");
+        if (Asking)
+            return "Found: " + string.Join("; ", why) + ". The retail limits stay until you answer.";
+        if (IsManual)
+            return "Set by hand for this save (stored in the app's own data, never inside the save).";
         if (Declined)
             return running
                 ? "You chose to keep the retail limits for what this save holds; the running game still lifts its own limits ('Back to automatic' asks again)."
                 : "You chose to keep the retail limits for this save (stored in the app's own data). 'Back to automatic' asks again.";
-        if (Asking)
-            return "Found: " + string.Join("; ", why) + ". The retail limits stay until you answer.";
         return why.Count == 0
             ? "Automatic: nothing in this save needs a patched game, so the retail limits apply."
             : "Automatic: " + string.Join("; ", why) + ".";
@@ -93,7 +93,7 @@ public sealed record UnNerfSaveRulesState(
 
 public static class UnNerfSaveScan
 {
-    public static UnNerfEvidence Scan(SaveFile sav, UnNerfSaveFlags? flags = null, string? variant = null)
+    public static UnNerfEvidence Scan(SaveFile sav, UnNerfSaveFlags? flags = null, string? variant = null, bool hack = false)
     {
         ArgumentNullException.ThrowIfNull(sav);
         string? level = null;
@@ -112,7 +112,7 @@ public static class UnNerfSaveScan
         string? events = null;
         if (flags is not null)
         {
-            foreach (var row in flags.For(sav, variant))
+            foreach (var row in flags.For(sav, variant, hack))
             {
                 if (row.Retail || row.Group == "Rematch state")
                     continue;
@@ -198,7 +198,7 @@ public static class UnNerfSaveRules
         if (manual is { Declined: false } m)
         {
             var set = new UnNerfRuleSet(m.Level255, m.EvTotalLifted && generation >= 3, m.Events, generation);
-            return new UnNerfSaveRulesState(KeyOf(sav), set, manual, evidence, runningLevel, runningEv, runningEvents, knownPatched);
+            return new UnNerfSaveRulesState(KeyOf(sav), set, manual, evidence, runningLevel, runningEv, runningEvents, knownPatched, More(set, m, evidence, generation));
         }
         var trust = knownPatched && manual is null;
         var rules = new UnNerfRuleSet(runningLevel || (trust && evidence.OverLevel is not null),
@@ -213,8 +213,38 @@ public static class UnNerfSaveRules
             if (found != rules)
                 offer = found;
         }
+        else if (manual is not null)
+        {
+            offer = More(rules, manual, evidence, generation);
+        }
         return new UnNerfSaveRulesState(KeyOf(sav), rules, manual, evidence, runningLevel, runningEv, runningEvents, knownPatched, offer);
     }
+
+    private static UnNerfRuleSet? More(UnNerfRuleSet set, UnNerfManualRules m, UnNerfEvidence e, byte generation)
+    {
+        var more = new UnNerfRuleSet(set.Level255 || (e.OverLevel is not null && !m.AskedLevel),
+            set.EvTotalLifted || (generation >= 3 && e.OverEvTotal is not null && !m.AskedEv),
+            set.Events || (e.Events is not null && !m.AskedEvents), generation);
+        return more != set ? more : null;
+    }
+
+    private static UnNerfManualRules Stamp(UnNerfSaveRulesState? state, bool level255, bool evTotal, bool events, bool declined) => new(level255, evTotal, events, declined,
+        (state?.Manual?.AskedLevel ?? false) || state?.Evidence.OverLevel is not null,
+        (state?.Manual?.AskedEv ?? false) || state?.Evidence.OverEvTotal is not null,
+        (state?.Manual?.AskedEvents ?? false) || state?.Evidence.Events is not null);
+
+    public static UnNerfManualRules Accepted(UnNerfSaveRulesState state)
+    {
+        ArgumentNullException.ThrowIfNull(state);
+        var r = state.Offer ?? state.Rules;
+        return Stamp(state, r.Level255, r.EvTotalLifted, r.Events, false);
+    }
+
+    public static UnNerfManualRules Refused(UnNerfSaveRulesState? state) => state?.Manual is { Declined: false } m
+        ? Stamp(state, m.Level255, m.EvTotalLifted, m.Events, false)
+        : Stamp(state, false, false, false, true);
+
+    public static UnNerfManualRules ByHand(UnNerfSaveRulesState? state, bool level255, bool evTotal, bool events) => Stamp(state, level255, evTotal, events, false);
 }
 
 public sealed class UnNerfRulesStore
@@ -274,7 +304,8 @@ public sealed class UnNerfRulesStore
             {
                 if (p.Value.ValueKind != JsonValueKind.Object)
                     continue;
-                map[p.Name] = new UnNerfManualRules(Bool(p.Value, "level255"), Bool(p.Value, "evTotal"), Bool(p.Value, "events"), Bool(p.Value, "declined"));
+                map[p.Name] = new UnNerfManualRules(Bool(p.Value, "level255"), Bool(p.Value, "evTotal"), Bool(p.Value, "events"), Bool(p.Value, "declined"),
+                    Bool(p.Value, "askedLevel"), Bool(p.Value, "askedEv"), Bool(p.Value, "askedEvents"));
             }
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
@@ -307,6 +338,12 @@ public sealed class UnNerfRulesStore
                     w.WriteBoolean("events", m.Events);
                     if (m.Declined)
                         w.WriteBoolean("declined", true);
+                    if (m.AskedLevel)
+                        w.WriteBoolean("askedLevel", true);
+                    if (m.AskedEv)
+                        w.WriteBoolean("askedEv", true);
+                    if (m.AskedEvents)
+                        w.WriteBoolean("askedEvents", true);
                     w.WriteEndObject();
                 }
                 w.WriteEndObject();

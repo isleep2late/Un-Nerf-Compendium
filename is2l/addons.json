@@ -74,7 +74,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-alpha-sapphire-hack-sinkingsapphire.json",
     "size": 21815,
-    "sha256": "df5939936e2635fb66a7e86816154ef4315815676d5d63172e8be5e567238752"
+    "sha256": "01d85b815631ad3d22640b607f87ee082d4f56e4c4a50e60a99bf5790c05aa4f"
    }
   },
   {
@@ -109,7 +109,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-alpha-sapphire-hack-starsapphire.json",
     "size": 21679,
-    "sha256": "11bf2844ca9d4ddd1c417eff29f67f98d1bfe8526afca809493b465b007d59df"
+    "sha256": "e767b137a2921620c24c5402a745b742e5d0f43c1a36d5645d2f849ab17c5005"
    }
   },
   {
@@ -120,7 +120,7 @@
    "generation": 6,
    "clean_sha1": "8819d013d63a184d01954eed2f30eea68b9582c5",
    "title_id": "000400000011C500",
-   "base_build_sha1": "93ec9aa259154d15cb6c4d95fab4b232807a2c42",
+   "base_build_sha1": "405f4cab40b915ceb520345eb15b781507663e52",
    "entries": [
     "Pokemon Alpha Sapphire post-game v1.0 (untested)"
    ],
@@ -146,7 +146,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-alpha-sapphire-v1.0.json",
     "size": 20998,
-    "sha256": "6bb9a5e2d7536cb343323b97578d6b665cfd33a317e5adf19fdd6ffbadc565a2"
+    "sha256": "31440ef34a91c6f21cc6bd65e33f5653225751ed57dffa9aa39b3a6e2f08a285"
    }
   },
   {
@@ -157,7 +157,7 @@
    "generation": 6,
    "clean_sha1": "d339151d46ce0d16b66a135329f6167553364e41",
    "title_id": "000400000011C500",
-   "base_build_sha1": "9facd32aa9531eb9add77a3829c8559a1e86af30",
+   "base_build_sha1": "cdfa1468b1db1ff063bb807939d81a48074083ae",
    "entries": [
     "Pokemon Alpha Sapphire post-game v1.4 (untested)"
    ],
@@ -183,7 +183,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-alpha-sapphire-v1.4.json",
     "size": 19777,
-    "sha256": "62fb25f7052fac15163c6021f47b5c8ae3d6b9d92157a631082d4d200b00bb73"
+    "sha256": "0168a55ea760d0c56c7f3604721079ac066fa44620f9c0d6b30c6ae453290ec9"
    }
   },
   {
@@ -218,7 +218,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-omega-ruby-hack-risingruby.json",
     "size": 21470,
-    "sha256": "f0ad5e1a103e1ed85c56aec719704ca408cf0949d20ba7af3c04d4ddb0c30367"
+    "sha256": "5d09922a7c029b84f6018494744046a48139b695eea40613886cc05ece0a74a7"
    }
   },
   {
@@ -253,7 +253,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-omega-ruby-hack-rutileruby.json",
     "size": 21365,
-    "sha256": "c63b92901e93eba1f4a6ac00477acd07523a3f74e73495ab5b0e584c057c5f2c"
+    "sha256": "38b39f9f15305280989bdc71876674c96a51e35e40f5553febdca08ae336b29f"
    }
   },
   {
@@ -264,7 +264,7 @@
    "generation": 6,
    "clean_sha1": "f0a007360be0e6ea096bb0518cef52c93cf4e165",
    "title_id": "000400000011C400",
-   "base_build_sha1": "57f7c49ed19ce12f89ad8924000d810766d2286a",
+   "base_build_sha1": "abc9d2399ac8b8032eff6d7826f94e26ff8f472c",
    "entries": [
     "Pokemon Omega Ruby post-game v1.0 (untested)"
    ],
@@ -290,7 +290,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-omega-ruby-v1.0.json",
     "size": 20742,
-    "sha256": "04ce96f44f6f5a18fc401550cc81414f72e3c2806065f78eb692404d82c48cf4"
+    "sha256": "c1f8e001608ef00303bc964156535034624b0b3509e02e2cddbbb8c101014045"
    }
   },
   {
@@ -301,7 +301,7 @@
    "generation": 6,
    "clean_sha1": "a3772033a12353b7a598bdabd02d0632301e3c20",
    "title_id": "000400000011C400",
-   "base_build_sha1": "14d1a0c7698f1541480d963a5335b539b6406c94",
+   "base_build_sha1": "5633aa3458b2d99a92f91687de931012ca6d99e0",
    "entries": [
     "Pokemon Omega Ruby post-game v1.4 (untested)"
    ],
@@ -327,7 +327,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-omega-ruby-v1.4.json",
     "size": 19581,
-    "sha256": "30f6e76906dc516c268f11475d2772617574fff0b60a01409cc01656b4b73a9c"
+    "sha256": "d0fdbbb00e075e195623e394949e9eb376de46ca89795eab6013af39ed4fc967"
    }
   },
   {
@@ -362,7 +362,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-x-hack-xtremeyangx.json",
     "size": 20346,
-    "sha256": "a4aa421e39826f442aeed921c809545ef14fd5615a7a1372381c977d567f6732"
+    "sha256": "a4b5de78ae67fb4afe5bfbd900e3af15c757ccdab3fb889502fb9b664ab59b5b"
    }
   },
   {
@@ -399,7 +399,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-x-v1.0.json",
     "size": 19764,
-    "sha256": "88d7b8e656740a23492fe8225dc8a3f0ad62cc87d0465277beeb3510fe9bfd39"
+    "sha256": "60fe21942869c5461d4782f02efa36aaeb0ecf2d2411c1e5eac5d6359f2e14a0"
    }
   },
   {
@@ -436,7 +436,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-x-v1.5.json",
     "size": 18732,
-    "sha256": "e8cb09fd8a1a6617c32f4e63a7c90342d3bf98d2d28cdc67aa0d2d18f11d3152"
+    "sha256": "d1be1a5858515dcc0d33bf562dab15aad4f054cfe2e710caa9695d64c76f6bed"
    }
   },
   {
@@ -471,7 +471,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-y-hack-ravyiny.json",
     "size": 20110,
-    "sha256": "a49ae90110a4a6e65fb850d9c9666248b8e4089605be068c09b35ab64513c7f5"
+    "sha256": "a14c3ac72270471d5b8821801c93351341a21dee769dd909531f5b244c0465e2"
    }
   },
   {
@@ -508,7 +508,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-y-v1.0.json",
     "size": 19700,
-    "sha256": "79cd4fcdda2f23baf2c000cb9508f7039e0e2b7d324f0baadc5a5ec58f43fcb5"
+    "sha256": "25f2ca0d26b5a8e303365d9369061f038b8a2385ec07a77f78df6a1f969bfcad"
    }
   },
   {
@@ -545,7 +545,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-y-v1.5.json",
     "size": 18676,
-    "sha256": "21a9cce677c923deea6c9aa386a3086366835ec145bcf23c9ea0706da93b7fb8"
+    "sha256": "93e6ab70b10e36506ccf834f9175aae28738178d5dcd7c1c12ee242d043fe21e"
    }
   },
   {
@@ -580,7 +580,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-moon-hack-umbramoon.json",
     "size": 23025,
-    "sha256": "40104d0ad850e2fbfbdd199c74739ddb13319a53f5aabe49306cf287e9c1d156"
+    "sha256": "8bf50f7967a83f9cb17f2e2e08c802a2537ff7f9f053a5b7e9a1db4265ba5858"
    }
   },
   {
@@ -617,7 +617,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-moon-v1.0.json",
     "size": 22479,
-    "sha256": "49e6d63c579d1c5597800ec886de86094a0a49cc441ea691f840e242fdd794e8"
+    "sha256": "bb47ac67042069e6fb23cd5049462dd86467ca366edaf48c229539fe14c31d69"
    }
   },
   {
@@ -654,7 +654,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-moon-v1.2.json",
     "size": 21479,
-    "sha256": "748e300009d83a86ae91cad26b8364604dd97bbb32d9fa2556e803a3ca0bfdad"
+    "sha256": "6b71d444355f489880087e5d7e2b11ff9963c60ea734ff5fc3dfb4d7caf7c3a5"
    }
   },
   {
@@ -689,7 +689,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-sun-hack-novasun.json",
     "size": 22932,
-    "sha256": "a0866ccdcb3567d1725ac07ad4d33604205b438a658d785884e5f129f501d262"
+    "sha256": "e9c72e330b7287897f793748f3b640c892d385e71248611b5cf53ff4cbe780ca"
    }
   },
   {
@@ -726,7 +726,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-sun-v1.0.json",
     "size": 22424,
-    "sha256": "36e04b29fa2dd51074224e04e70bbf3048984de391c95fe744cc8f8ff6c154dc"
+    "sha256": "59af78e175b61848c484aae0388441809bf21ec8ce0348c859d5563038717ecf"
    }
   },
   {
@@ -763,7 +763,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-sun-v1.2.json",
     "size": 21440,
-    "sha256": "6d9333388555ce10b01b840bc87b9f393f7d0a0cceb89e1d9cdb051a13f4d345"
+    "sha256": "256a716e8be87f3354266f850a528d0eabfdbcd4536b63b2aed190ea108224e1"
    }
   },
   {
@@ -798,7 +798,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-ultra-moon-hack-penumbramoon.json",
     "size": 31278,
-    "sha256": "bea376dcb3f1f504230f1e00fa13a14d956946f85cbfd55bd19aba16f60ad96b"
+    "sha256": "fc27b309846f524f7d55aac9eab7231b112b1dd4dd68dde586e5886b54e40168"
    }
   },
   {
@@ -835,7 +835,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-ultra-moon-v1.0.json",
     "size": 22857,
-    "sha256": "27ddf9498c6af4aa9c5ac75682695005d6e0d57c72567e26b09daef269ee05ef"
+    "sha256": "b13ff8a5087b2b997a4be343f9265adefa7f9beb3b04cc53f92766624da965be"
    }
   },
   {
@@ -872,7 +872,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-ultra-moon-v1.2.json",
     "size": 22557,
-    "sha256": "d2b32e6d882d7ecafd632aa35627feeb5bb3b841ab3c54786eb012b0fc016bf3"
+    "sha256": "8643b0a6378a1e232b1922a00171486d3ca516ad11f6805d079edd97dea99a03"
    }
   },
   {
@@ -907,7 +907,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-ultra-sun-hack-supernovasun.json",
     "size": 31182,
-    "sha256": "69745f7a2ed82ad46737455882a98b252811bb5de40ef36d5d19b4bb4f2c91d2"
+    "sha256": "dbd80949d7a68dbe9263666c632303242662988b2e0129d6a28d189d162e1a46"
    }
   },
   {
@@ -944,7 +944,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-ultra-sun-v1.0.json",
     "size": 22827,
-    "sha256": "bf4ec8c4c87d4060e247856cd31e4414b85708966c753862f330cd582c8b7457"
+    "sha256": "f3b28fb5b4f32253416d1cc175854218aed6c8f624c87fa801cccee5099137a2"
    }
   },
   {
@@ -981,7 +981,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-ultra-sun-v1.2.json",
     "size": 22527,
-    "sha256": "685e5815a0bff667f8532ce55564a5ab60382037554ef4109c01d13b100a2775"
+    "sha256": "a7805417b1814e04537934f4d1268df9e904ba8df8b97a7e47ff80830d9f740f"
    }
   },
   {
@@ -1809,7 +1809,7 @@
    "detail": {
     "path": "is2l/addons/hack-6930b48af584.json",
     "size": 2028,
-    "sha256": "1f0db19dac4ad8d696f1a6ed8ef2cd6b4cc9dcdce2f51939ab22f90335a75f3e"
+    "sha256": "71fa80f349749de936aaa44b9ee757c4dfea07afd7116d7c0667ecd9b03efa82"
    }
   },
   {
@@ -1835,7 +1835,7 @@
    "detail": {
     "path": "is2l/addons/hack-c9c6be36f981.json",
     "size": 2028,
-    "sha256": "8226230368b3a8d8a049d67d7fb66fad985f3bf08b7e16bb7fe74354cc14fd1f"
+    "sha256": "b17638a55c4be7ed24b8f0b3a6ae08f228ea9333c7f1aad7f9ad01f57046c9d0"
    }
   },
   {
@@ -1861,7 +1861,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-crystal-1-1-un-nerf-all-starters-q4-crystal11-unnerf-level255.json",
     "size": 995,
-    "sha256": "9217aff79a5a2675e4afa07bbdd93b99caf5f8bab723f841d6de2332c96af047"
+    "sha256": "bffe206ec878f2b0443fe146cdc45b528b8849e65d10c0e5b75d8c5581c10423"
    }
   },
   {
@@ -1887,7 +1887,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-crystal-un-nerf-all-starters-q4-crystal-unnerf-level255.json",
     "size": 987,
-    "sha256": "bff2841bbef85c97abde48489499207a81e80b4e46b579a37e9b202358120636"
+    "sha256": "13fdf5f94c3b60687e1e44302c1fb882e3bbcb62222b97c95698e4239947c756"
    }
   },
   {
@@ -1923,7 +1923,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-crystal-usa-europe-1-0-04ab47a3.json",
     "size": 14726,
-    "sha256": "c3d8bfa68c4d3d4fe2adb8704f5ce5dcb49d7961161e532c2a2c52d10eaf21f5"
+    "sha256": "06fcb3da06ecbab33b72b091253ed60f81124bd863aa5282a26298662e1ae4ac"
    }
   },
   {
@@ -1959,7 +1959,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-crystal-usa-europe-1-0-2f0cf69e.json",
     "size": 14726,
-    "sha256": "e27f2656d3097a27212939519a3c3d9399ab17b766e5db86c1826deeb4efc5a8"
+    "sha256": "b8326f4acd71062dc4356182d79c95fb34c1807d0ab74f7baf565af0d8c19c4a"
    }
   },
   {
@@ -1995,7 +1995,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-crystal-usa-europe-1-0-3c0bfa74.json",
     "size": 14726,
-    "sha256": "a94e772ca026eb7f06c92f802264743ccef9724cb9796d4876cb8f952ce0854a"
+    "sha256": "d4fe90656c130e850a8cdb865d43e07e579754cfb03ed7ef2004df660b5e4163"
    }
   },
   {
@@ -2031,7 +2031,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-crystal-usa-europe-1-0-652460de.json",
     "size": 14726,
-    "sha256": "8e39d5ac5bb34fc7f6ad3eba2f38c86ef6fd3a3c692574aac0b3993722df8a88"
+    "sha256": "c0b678aa4b81250f4d2466618f5ded0190208238c8da7702a9ab1feb8ffe5faa"
    }
   },
   {
@@ -2067,7 +2067,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-crystal-usa-europe-1-0-96aa7f78.json",
     "size": 14726,
-    "sha256": "40cf55553ad845d466f47ef4d60c2ebe19471420aa8b79b84fa2b48962154379"
+    "sha256": "e75ffe5a12db4cbf8d08472d6cd15303e86feb475e3f532fe6efae59fae50e93"
    }
   },
   {
@@ -2103,7 +2103,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-crystal-usa-europe-1-0-98fa7f12.json",
     "size": 14726,
-    "sha256": "a5887dec3aec30c973cab7b46608f11de5dca6319ab018bacb86d302d9c64f6a"
+    "sha256": "58b335bcf90e5b0bb9c47452879186ac004eabcd6ff4317805049ab7722be973"
    }
   },
   {
@@ -2139,7 +2139,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-crystal-usa-europe-1-0-a4e0d166.json",
     "size": 14726,
-    "sha256": "96beba70ee3222b8083999641a4ec06e3f2d454b439dbde4b56164bd24dba999"
+    "sha256": "f34c1aaa54b0d226bbad37068f62cae2b1dedef0928b90067cc7723f7ed09fef"
    }
   },
   {
@@ -2175,7 +2175,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-crystal-usa-europe-1-0-ac9eb081.json",
     "size": 14726,
-    "sha256": "c7496169bc43c255e305d5d462388085458ba50190d9b25e52b9d71e7c55e8b9"
+    "sha256": "96672ccd361ceca6fd15970e0110bd50a66d14f18a8b5bf0212ec6a33bc8f4f4"
    }
   },
   {
@@ -2211,7 +2211,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-crystal-usa-europe-1-0-c125bd96.json",
     "size": 14726,
-    "sha256": "2ae29cc29cba409e5b7b47047405e6b5019df2687dd755ceacc80c8d42442562"
+    "sha256": "f17f01ab5994e9745c117f94ff4cff80e8669e943a3fa9fc0c71bbf3d63fe989"
    }
   },
   {
@@ -2247,7 +2247,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-crystal-usa-europe-1-0-dd896d08.json",
     "size": 14726,
-    "sha256": "87f74fe96c62d2322b595538f6e6a6b4b435f92be45d04f60c3c42baf379c8ed"
+    "sha256": "66a0e7f84949d60b883fcc46ac6fc2968afc7eefc02da82146884a076d42fcc5"
    }
   },
   {
@@ -2283,7 +2283,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-crystal-usa-europe-1-0-e4087e70.json",
     "size": 14726,
-    "sha256": "16ac3484bcda64a05bb30fcb8da4049ffa90b6868a510f63829caab4eae9a996"
+    "sha256": "993b908f9247ad7b03a5bb713cf1f8fd83237fd57204a4a589f5702e5bdf264b"
    }
   },
   {
@@ -2319,7 +2319,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-crystal-usa-europe-1-1-680e9ba0.json",
     "size": 14726,
-    "sha256": "88953e7b093b9d62d4eba2dd47382bd602a312c1764fc619cf5fdd7f89d8f545"
+    "sha256": "d6faf31f2f8ae0f754740f102585043b1dab24032be366b70415d179da120a32"
    }
   },
   {
@@ -2355,7 +2355,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-crystal-usa-europe-1-1-86088888.json",
     "size": 14726,
-    "sha256": "938b1d5b67c9baed198004d4d4855167a181f1f8b04bfec3a6733efdab142133"
+    "sha256": "c183c1ff22973c6046b04d0ad60c9eadf46cb804bc4c74f4188ee20daf95b953"
    }
   },
   {
@@ -2391,7 +2391,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-crystal-usa-europe-1-1-a4b8a02d.json",
     "size": 14726,
-    "sha256": "8ea91b01ae15b1b6bd99ed92a8f491cf71c808904710244a81bbdeca529c52e0"
+    "sha256": "58ba51e7c37cefc7ba6549f5dafc0d1fdda9048956e4afc88cbde18675bbdebb"
    }
   },
   {
@@ -2427,7 +2427,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-crystal-usa-europe-1-1-b6e2cd7a.json",
     "size": 14726,
-    "sha256": "78fcf5815a757447932301756d36a70091d65afeaf47cf1cfc2278804bdbc50c"
+    "sha256": "e05dc7fdaae948725347c0a22eb405abe132634e3abe68ec1f5fb73c356f941e"
    }
   },
   {
@@ -2463,7 +2463,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-crystal-usa-europe-1-1-b7daaa7c.json",
     "size": 14726,
-    "sha256": "703c3af1bf8233e9ca71a1bf0485a4acce1f24cc5a45dfa291739baccfcf1924"
+    "sha256": "f3483081e412179db75ed576d9ae539029b698a3b2bf811c9f14ed0eab5442fe"
    }
   },
   {
@@ -2499,7 +2499,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-crystal-usa-europe-1-1-c9eb0e8d.json",
     "size": 14726,
-    "sha256": "71fc11fa38fff2851fbc6f0222707e3c002a034e3a87b80190ba9d36449c6301"
+    "sha256": "05a6df8cd55e9b6e603ccfcd4aaeaa38aa79d3ca41873e432a19b2f6521f6473"
    }
   },
   {
@@ -2535,7 +2535,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-crystal-usa-europe-1-1-d3b3598a.json",
     "size": 14726,
-    "sha256": "352e62f53f856a4cdc6a5de8e2356e003a55711e8f15bcc17f4174aa6eb7243d"
+    "sha256": "b49a91673ddaf74d4da4fc797b1b0b989aa04aac15187a623f963b3682cb156f"
    }
   },
   {
@@ -2571,7 +2571,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-crystal-usa-europe-1-1-e0ed0a6a.json",
     "size": 14726,
-    "sha256": "d24891ba4f55cf80fbd17fa4fa3e181785214abffa1e5b04b95f0d4a37541ca5"
+    "sha256": "d2b072f1ef60e34c1401c5764799b6763497bb7ae3d588d7819b54b70fc61013"
    }
   },
   {
@@ -2607,7 +2607,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-crystal-usa-europe-1-1-e76c481c.json",
     "size": 14726,
-    "sha256": "28ac6968c2d9c67e1eae1cda5520545db7dcc5510ab3fc3a7446b7d428de5952"
+    "sha256": "441959492c3cc58e6d15dcec67c1924398870e2fda46cc06937cd0dbcd6a7ca7"
    }
   },
   {
@@ -2643,7 +2643,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-crystal-usa-europe-1-1-f52c9372.json",
     "size": 14726,
-    "sha256": "9457156f8ef3e6889abefaf0cc9e3087b32cf3f110993daa6de0de15e599a88b"
+    "sha256": "c5e403deb61b490e6591421eb0d69aacbd473faf9846cff47a2904ff780e61b3"
    }
   },
   {
@@ -2679,7 +2679,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-crystal-usa-europe-1-1-fc96afd7.json",
     "size": 14726,
-    "sha256": "b7865dd7e020e609872b8d8ec08e9f00a539c35373b862786b1caafdd4263dd6"
+    "sha256": "d55f605cfdbfb3f565614fb3d23e1bf0a87edea5ec76d9250755bc745d4cecb7"
    }
   },
   {
@@ -2785,8 +2785,8 @@
    "built": [],
    "detail": {
     "path": "is2l/addons/pokemon-gold-un-nerf-all-starters-q4-gold-unnerf-level255.json",
-    "size": 683,
-    "sha256": "6631e5420c8ad083cc2031948ba4ce87c4d6029e4cdc3c5ed48578a17ac8a035"
+    "size": 684,
+    "sha256": "5249b352feb8f9dff3a4eb180aea56bb26bc2352c432246d106317cbeabf42b5"
    }
   },
   {
@@ -2816,7 +2816,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-gold-usa-europe-1-0-2bcac4a3.json",
     "size": 3329,
-    "sha256": "efefa507e9f745e4a24224b6e0dad7ae165b0caee8e5d5700ea69b45f4c8a32a"
+    "sha256": "f37b84c6a0d32ff56c5953b35c2d9b07b301b22164af98d4fb5f0c78796bf548"
    }
   },
   {
@@ -2846,7 +2846,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-gold-usa-europe-1-0-30ac35c0.json",
     "size": 3329,
-    "sha256": "67d4ff2b82dced2c515e2048abcc24f973b3d5c93a1a84c39e1cd549e2987c0f"
+    "sha256": "696249ae52967f6ca993955f2049b02111ae3c1f8addfa0e08efa5d24881695d"
    }
   },
   {
@@ -2876,7 +2876,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-gold-usa-europe-1-0-34667484.json",
     "size": 3329,
-    "sha256": "f55444cdd9537f851a6f9238d69be01641796c2ca3117802028a0f8cdfbea059"
+    "sha256": "3fc93f2ab5c8fc12aa3b8b83d67417c8d18f263a61cdff87ec5fa50ff64117f0"
    }
   },
   {
@@ -2906,7 +2906,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-gold-usa-europe-1-0-75887a2a.json",
     "size": 3329,
-    "sha256": "e4d0eaf88f8de81fa616b557e2d3b54e37901e887e1abab96da6d907831871c5"
+    "sha256": "66222cb95308389d06bcbc2231691e0152b81e9ad056894c5c65b5d4cd25751d"
    }
   },
   {
@@ -2936,7 +2936,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-gold-usa-europe-1-0-8d6c21bd.json",
     "size": 3329,
-    "sha256": "9a0f827bdf161ba40ebda78c8272ec0caaa9d7b3dbdd818fcde5e2670417c851"
+    "sha256": "c869d63038db77fbbf32bac182106e9d1458d98abc08330c134ef56dc1daf694"
    }
   },
   {
@@ -2966,7 +2966,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-gold-usa-europe-1-0-a4446eb4.json",
     "size": 3329,
-    "sha256": "d54ed4daa928dddbdaf1077b5dd58a0edc2574de264a3cce310058b9ce250bb2"
+    "sha256": "a6d964aaed870d354552f47efbbd15fa40b62411cea1aba4819785b76c127911"
    }
   },
   {
@@ -2996,7 +2996,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-gold-usa-europe-1-0-a4bbcca0.json",
     "size": 3329,
-    "sha256": "842ec49259a4e96e2ac629f5f498046ef0386b8d068960311095c78fab160921"
+    "sha256": "0c68541c90f8f82609cc5074339b89a0cc5faf55b149fe9cbcf5c4e435d25e88"
    }
   },
   {
@@ -3026,7 +3026,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-gold-usa-europe-1-0-c6496d60.json",
     "size": 3329,
-    "sha256": "068fdbe213e53719f79076405c2faf485f0f5245a10ed6293044108d6844201a"
+    "sha256": "90ba711b8df30770fd144c5155c5256829051d3433f27044c7b4517fe3fdb0ae"
    }
   },
   {
@@ -3056,7 +3056,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-gold-usa-europe-1-0-d8bd8801.json",
     "size": 3329,
-    "sha256": "a6e8b6dd78235eb82ea9a24f9a0aa9e8fc2fac4319993e2415115b8ef58ee6b4"
+    "sha256": "cff8ed3c843a65a72da92422abae0dff5bc5cce26c20f6fd94e27ded65813f90"
    }
   },
   {
@@ -3086,7 +3086,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-gold-usa-europe-1-0-f428aae7.json",
     "size": 4766,
-    "sha256": "3998e43f647f674fe8085d1f037aabd16c70d3367241222adf8b91176afb1c94"
+    "sha256": "787f291aa0b098a2ef7d64203543dabdeabcb927f1f51b63824ef1528c3a7658"
    }
   },
   {
@@ -3163,8 +3163,8 @@
    "built": [],
    "detail": {
     "path": "is2l/addons/pokemon-silver-un-nerf-all-starters-q4-silver-unnerf-level255.json",
-    "size": 689,
-    "sha256": "e1ec451d870fcd8dfe8465135d92600dbc381b4e93c67053f5ca773357794e47"
+    "size": 690,
+    "sha256": "ce91e5c86251dddf7e12acdd1057fdc774290662e499b29ab691a5b85f6f01d4"
    }
   },
   {
@@ -3194,7 +3194,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-silver-usa-europe-1-0-1e5e9798.json",
     "size": 3345,
-    "sha256": "b158eee6e78080934929c0a64954361a815c05c4cd32e9309faaf92dcc34cc37"
+    "sha256": "5f9fa3971cdef3a2aec10de3dd87641d5d07a71f9c3cebdf7e52f464e23ef9bd"
    }
   },
   {
@@ -3224,7 +3224,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-silver-usa-europe-1-0-57ef9211.json",
     "size": 3345,
-    "sha256": "c480319d5220ba943889804e9f2758ab720e8accf1de34407b17a7dba86bf441"
+    "sha256": "633b83dc7e3e1eb4ef7a19b1e69c49694ac4a37a293fd38a0eb881ddb27dd192"
    }
   },
   {
@@ -3254,7 +3254,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-silver-usa-europe-1-0-61126e41.json",
     "size": 3345,
-    "sha256": "0daf1dc3db06d32cfc43110624c7f4adfc3ef55725be7369a46a572b7c56e6ba"
+    "sha256": "7ce1d12039330208369e47cae4b7c42febd9814e9fc8508d4bd207a8057c1630"
    }
   },
   {
@@ -3284,7 +3284,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-silver-usa-europe-1-0-867ffc64.json",
     "size": 3345,
-    "sha256": "d13b642079dab49cc2ff58a2f3618513bf812384eb2bec7a9cc4a7bd1bd72197"
+    "sha256": "9cd774eb97af176fe15fe10d3596e7488a199ca33484329c7fe642b02d495eec"
    }
   },
   {
@@ -3314,7 +3314,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-silver-usa-europe-1-0-9ed3c424.json",
     "size": 3345,
-    "sha256": "c62bac9fa896bb6dc84eec0c53c8d04fb7f29b772a5f07d3f9ed8980b0f83b88"
+    "sha256": "69511485000f2c2f5a43d308c950d9fe8f83105e069ea4962de0afd64389d1e2"
    }
   },
   {
@@ -3344,7 +3344,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-silver-usa-europe-1-0-abedbcdc.json",
     "size": 3345,
-    "sha256": "a6c2334a7844936a0a97a0e5cae8fefd9a53899fd25b72ee4b9d397e5d935e9a"
+    "sha256": "491bc1d8ceb9ebc4e17c19ae7301e3dff35bdcd5ecc75b5f72d6c1208238048e"
    }
   },
   {
@@ -3374,7 +3374,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-silver-usa-europe-1-0-aec2221b.json",
     "size": 3345,
-    "sha256": "a156898cbaafd50831281a321435815ed8c9d302f242eaecc43e8376db1a07aa"
+    "sha256": "0f86297c786033aaecd0efe4f6454ac809c09cd5ca5b43e5c807e885e27f8594"
    }
   },
   {
@@ -3404,7 +3404,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-silver-usa-europe-1-0-aedbb0e8.json",
     "size": 4792,
-    "sha256": "b5e94f265b7e2c96ab8a708c8402b5f5d2eef8344b9b20a7555f0c4bdc7e8f91"
+    "sha256": "15ffaa71c2e2e9d099a3d0dd5f2a074ebcf827adb413b014a7ea63290de9442c"
    }
   },
   {
@@ -3434,7 +3434,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-silver-usa-europe-1-0-f733c0b6.json",
     "size": 3345,
-    "sha256": "6bae9f31d1324ba5f6b8dbbf4944c839bbbc0a0c5f3f0351c8d6ba8b3ac416df"
+    "sha256": "97b5db3ef59bb9d8f6bbbb4a3dcb1b6d6db269879b9839f917926a53f8d68dc6"
    }
   },
   {
@@ -3464,7 +3464,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-silver-usa-europe-1-0-ff0ddbe5.json",
     "size": 3345,
-    "sha256": "e2c4414365d2f5b0018d56085a6f781d59242b4b1b579e1a437b115202fae6a9"
+    "sha256": "a7aeb03a252d64bf8b01116cb5732158d70c4747ef6360cbf7646b09497db180"
    }
   },
   {
@@ -4367,7 +4367,7 @@
    "generation": 4,
    "clean_sha1": null,
    "title_id": null,
-   "base_build_sha1": "10badd2ddabf8acd3de10155ef7acbc5ed29f113",
+   "base_build_sha1": "8d7d2ad129ded5b7e8434502b7f406fadbed33d4",
    "entries": [],
    "draft": true,
    "hack": true,
@@ -4392,7 +4392,7 @@
    "detail": {
     "path": "is2l/addons/following-renegade-platinum-2-0-hack-frp-pieces-rev-0-10badd2d.json",
     "size": 8153,
-    "sha256": "35cde038de59c4b7ddfc4b94eb915b018bb08a65ebb38cf8721f38e401036cdf"
+    "sha256": "109bf3a80d48b1b5b033594e7d06d956f221357dfa08203a91d2dfd752c1cbd3"
    }
   },
   {
@@ -4430,7 +4430,7 @@
    "detail": {
     "path": "is2l/addons/following-renegade-platinum-2-0-hack-frp-rev-0-688f7b1c.json",
     "size": 15739,
-    "sha256": "9ef8055da06b2b9e37319e2907721307158356b43ac9932b830f2000b3961a6a"
+    "sha256": "c698169ed9fee117988f7c0d8cf219d0fa1473c2ca2d58a210e5f0aa38135649"
    }
   },
   {
@@ -4456,7 +4456,7 @@
    "detail": {
     "path": "is2l/addons/origin-heartgold-4-0-3-english-rc8-hack-ohg-rc8-a54a6475.json",
     "size": 1189,
-    "sha256": "287116fedb4fd1b4c8788d4dc3f9492a4f1de820ea4681ad2e434de91d8fbc15"
+    "sha256": "c884b2e7e43fa5cae9c9bf25f3c85fd1a673c409e81f3ff91c7d7b358db6793a"
    }
   },
   {
@@ -4537,8 +4537,8 @@
    ],
    "detail": {
     "path": "is2l/addons/pokemon-heartgold-082f8093.json",
-    "size": 54871,
-    "sha256": "0ff7299fe177fb4c602e7545962e1878346144e1032c99db569d71c39dec3e5f"
+    "size": 54875,
+    "sha256": "bea457a09c68e1f365139b2547ec547827a5a517bf0c3015ea78c77bbd40fe69"
    }
   },
   {
@@ -4589,7 +4589,7 @@
    "generation": 4,
    "clean_sha1": "ce81046eda7d232513069519cb2085349896dec7",
    "title_id": null,
-   "base_build_sha1": "0848fa64efdf2ca848e2b542b4f62b2984d38434",
+   "base_build_sha1": "092e2aff0d7ba034ec65e4f96061a1afb8e686d7",
    "entries": [
     "Pokemon Platinum post-game q4c plus level 255 and EV total (untested)",
     "Pokemon Platinum post-game q4c with level 255 and EV total (untested)",
@@ -4618,7 +4618,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-platinum-0848fa64.json",
     "size": 7661,
-    "sha256": "4d7c7f330db145444eb8d20143a85ea4be859fbc762618b8066165b3ea448c2d"
+    "sha256": "911f8c0f1dbc27bace2455d641eb4dc4c247bf304ffae96ccc0ef3cd0cb6471a"
    }
   },
   {
@@ -4659,8 +4659,8 @@
    ],
    "detail": {
     "path": "is2l/addons/pokemon-soulsilver-a758ca27.json",
-    "size": 55213,
-    "sha256": "71d3a6ed09e2ebf7afead6a768c0d3d359ee03c17de6cd109c42fe1b58b0dcc2"
+    "size": 55219,
+    "sha256": "8d15dd3bea0f87b10433b294508aa841bea162685ba6224fbdeb96efc5bec711"
    }
   },
   {

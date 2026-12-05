@@ -636,10 +636,23 @@ LoadPinkPage:
 	call PlaceString
 	hlcoord 17, 14
 	call .PrintNextLevel
+IF DEF(UNC_LEVEL255)
+	call UnNerfPrintExp8
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+ELSE
 	hlcoord 13, 10
 	lb bc, 3, 7
 	ld de, wTempMonExp
 	call PrintNum
+ENDC
 	call .CalcExpToNextLevel
 	hlcoord 13, 13
 	lb bc, 3, 7

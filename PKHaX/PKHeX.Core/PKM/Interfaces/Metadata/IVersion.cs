@@ -46,15 +46,17 @@ public static partial class Extensions
         if (lump is GameVersion.Invalid || !Enum.IsDefined(lump))
             return default;
         const int max = (int)GameUtil.HighestGameID;
-        var rnd = Util.Rand;
-        while (true) // this isn't optimal, but is low maintenance
+        Span<GameVersion> pool = stackalloc GameVersion[max];
+        int count = 0;
+        for (int i = 1; i < max; i++)
         {
-            var game = (GameVersion)rnd.Next(1, max);
-            if (!lump.Contains(game))
+            var game = (GameVersion)i;
+            if (game == GameVersion.BU || !lump.Contains(game))
                 continue;
-            if (game == GameVersion.BU)
-                continue; // Ignore this one; only can be Japanese language.
-            return game;
+            pool[count++] = game;
         }
+        if (count == 0)
+            return default;
+        return pool[Util.Rand.Next(count)];
     }
 }

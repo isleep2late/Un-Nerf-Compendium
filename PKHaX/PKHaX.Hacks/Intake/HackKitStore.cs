@@ -6,12 +6,35 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using PKHaX.Hacks.Analysis;
 using PKHaX.Hacks.Profiles;
+using PKHaX.Hacks.UnNerf;
 
 namespace PKHaX.Hacks.Intake;
 
 public sealed record StoredKit(HackKit Kit, HackData? Data, SaveShape? Shape, PkhaxProfile? Profile)
 {
+    private static readonly Lazy<ProfileStore> BuiltIn = new(() => ProfileStore.Create(ProfileStore.BuiltIns()));
+
+    private static readonly Lazy<UnNerfSaveFlags> Flags = new(() => UnNerfSaveFlags.Embedded() ?? UnNerfSaveFlags.Empty);
+
     public bool Usable => !Kit.Stale && Data is not null;
+
+    public bool IsHack
+    {
+        get
+        {
+            if (Kit.NativeFamily)
+                return true;
+            var known = BuiltIn.Value.ForImage(Kit.Key);
+            if (known.Count > 0)
+                return known.Any(p => p.IsHack);
+            if (Flags.Value.NamesHack(Kit.Name) || Flags.Value.NamesHack(Kit.Source.FileName))
+                return true;
+            return !NamesUnNerf(Kit.Name) && !NamesUnNerf(Kit.Source.FileName);
+        }
+    }
+
+    private static bool NamesUnNerf(string? text) =>
+        text is not null && new string(text.Where(char.IsLetterOrDigit).Select(char.ToLowerInvariant).ToArray()).Contains("unnerf", StringComparison.Ordinal);
 
     public string? Problem => Kit.Stale ? IntakeText.StaleKit
         : Data is null ? $"its tables ({HackDataCache.FileName}) are missing or were made by an older reader: drop the ROM again"
