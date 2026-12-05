@@ -123,4 +123,39 @@ UnNerfPsywaveLevel::
 	ret
 UnNerfLevel255HomeEnd::
 	ASSERT UnNerfLevel255HomeEnd <= $0100
+
+SECTION "UnNerf Exp Eight Digits", ROMX, BANK[$14], ALIGN[4]
+
+UnNerfPrintExp8::
+	ld hl, wTempMonExp
+	ld a, [hli]
+	ld b, a
+	ld a, [hli]
+	ld c, a
+	ld a, [hl]
+	sub LOW(10000000)
+	ld e, a
+	ld a, c
+	sbc HIGH(10000000)
+	ld d, a
+	ld a, b
+	sbc LOW(10000000 >> 16)
+	jr c, .seven_digits
+	ld [wExpToNextLevel], a
+	ld a, d
+	ld [wExpToNextLevel + 1], a
+	ld a, e
+	ld [wExpToNextLevel + 2], a
+	hlcoord 12, 10
+	ld [hl], "1"
+	inc hl
+	ld de, wExpToNextLevel
+	lb bc, PRINTNUM_LEADINGZEROS | 3, 7
+	jp PrintNum
+.seven_digits
+	hlcoord 13, 10
+	ld de, wTempMonExp
+	lb bc, 3, 7
+	jp PrintNum
+	ASSERT BANK(UnNerfPrintExp8) == BANK(StatsScreenInit)
 ENDC

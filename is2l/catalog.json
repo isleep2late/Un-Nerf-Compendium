@@ -21116,11 +21116,11 @@
       "files": [
         {
           "path": "gen2_crystal/postgame-untested/caps/c1/bps/Crystal_UnNerf_Level255.bps",
-          "sha256": "88f989bfbe31cf7d5a054c2d301a5d5447aca1e42e4f556bc8b91776882dce72",
-          "size": 1127,
+          "sha256": "0a97896e75f23231137f7aee174a8323fbe3c33619afdb3daec8cd5ac6dcf397",
+          "size": 1205,
           "result": {
-            "sha1": "a3deed70a372aff856428eb4af6bae01fcc97111",
-            "crc32": "78BED068",
+            "sha1": "a368aa964dd2deb0b501635959c398d2d62a07ac",
+            "crc32": "81BFBC8D",
             "size": 2097152
           },
           "target": "rom",
@@ -21133,11 +21133,11 @@
         },
         {
           "path": "gen2_crystal/postgame-untested/caps/c1/Crystal_UnNerf_Level255.ips",
-          "sha256": "b3c153735608bef9c8ef3fe572f9b8f9f4d75001bedf903d8cec52ffe75cd3b4",
-          "size": 1327,
+          "sha256": "a844c17373c1f49bb3a2e226813e26717f039e0d150466ee69c4fd4889dee8dd",
+          "size": 1407,
           "result": {
-            "sha1": "a3deed70a372aff856428eb4af6bae01fcc97111",
-            "crc32": "78BED068",
+            "sha1": "a368aa964dd2deb0b501635959c398d2d62a07ac",
+            "crc32": "81BFBC8D",
             "size": 2097152
           },
           "target": "rom",
@@ -21178,11 +21178,11 @@
       "files": [
         {
           "path": "gen2_crystal/postgame-untested/caps/c1/bps/Crystal11_UnNerf_Level255.bps",
-          "sha256": "4a420c05d61bb517240af28536b17be1c0ad7f4e8f7cd7dd03256de545212900",
-          "size": 1127,
+          "sha256": "ff4bf89ce1a6cc6408095e36cbfc0dd3a5cdec74e79973a1a0afe762de5538b3",
+          "size": 1205,
           "result": {
-            "sha1": "cf6468dd132de437616130e064e45f58b5134d43",
-            "crc32": "CFD38DD2",
+            "sha1": "8b5b23026695a6dd947532bcfeb32b82a30f7bf5",
+            "crc32": "28015485",
             "size": 2097152
           },
           "target": "rom",
@@ -21195,11 +21195,11 @@
         },
         {
           "path": "gen2_crystal/postgame-untested/caps/c1/Crystal11_UnNerf_Level255.ips",
-          "sha256": "eaa7f783db3d6e7655f8f751f6972efee86346fc819b9a26796c1be15f5517a1",
-          "size": 1327,
+          "sha256": "6d3da5409b342dde83412e339972da73be2a7cb664976aeb9bf595cdaee9796d",
+          "size": 1407,
           "result": {
-            "sha1": "cf6468dd132de437616130e064e45f58b5134d43",
-            "crc32": "CFD38DD2",
+            "sha1": "8b5b23026695a6dd947532bcfeb32b82a30f7bf5",
+            "crc32": "28015485",
             "size": 2097152
           },
           "target": "rom",
@@ -21240,11 +21240,11 @@
       "files": [
         {
           "path": "gen2_gs/postgame-untested/caps/c1/bps/Gold_UnNerf_Level255.bps",
-          "sha256": "55717eb582f2bf4e0834144520e3d02c224036899e2b832f2bf87b13936d9de8",
-          "size": 986,
+          "sha256": "f85f2648b35738371a53a32afb0048cb8276dbbf7afed63cf1b2cbba99cf52b8",
+          "size": 1065,
           "result": {
-            "sha1": "52fd27dc83aaa7793e604a4e8a9f5de23d392d4c",
-            "crc32": "CBFC7454",
+            "sha1": "3dce1ce02f6afbecc976e348dab5dc367dc1663a",
+            "crc32": "67231348",
             "size": 2097152
           },
           "target": "rom",
@@ -21257,11 +21257,11 @@
         },
         {
           "path": "gen2_gs/postgame-untested/caps/c1/Gold_UnNerf_Level255.ips",
-          "sha256": "523c0d1f419a61755e85215c03bfd1230dde18325cf34da8c98273c9c820f9bb",
-          "size": 1155,
+          "sha256": "5b70a4dbf0836a6c260beff46cc7be186545bcfa11d5746b65e0ad364b04fa5f",
+          "size": 1237,
           "result": {
-            "sha1": "52fd27dc83aaa7793e604a4e8a9f5de23d392d4c",
-            "crc32": "CBFC7454",
+            "sha1": "3dce1ce02f6afbecc976e348dab5dc367dc1663a",
+            "crc32": "67231348",
             "size": 2097152
           },
           "target": "rom",
@@ -21302,11 +21302,11 @@
       "files": [
         {
           "path": "gen2_gs/postgame-untested/caps/c1/bps/Silver_UnNerf_Level255.bps",
-          "sha256": "26247e52b9b810c77d47c60be436e2e626faa913e9f91ed8f462cc79c6469193",
-          "size": 985,
+          "sha256": "3ac259371fc0c5ab2a286ce124f64448911d8846a466ae1d256f35eba4ea6aee",
+          "size": 1064,
           "result": {
-            "sha1": "3d771c86d96e6a3fdb8c77eb46df94a36622a660",
-            "crc32": "C01A511E",
+            "sha1": "112f606066ee28776f76f078751e535c52b18384",
+            "crc32": "8039E594",
             "size": 2097152
           },
           "target": "rom",
@@ -21319,11 +21319,11 @@
         },
         {
           "path": "gen2_gs/postgame-untested/caps/c1/Silver_UnNerf_Level255.ips",
-          "sha256": "3b73ecb16d732b2a7440843359b4460bc6ccb21ac905753ad083f01bb0083a73",
-          "size": 1154,
+          "sha256": "29d1e0c39692225e4ef4193e2ae3c58d6f6bb7bae1948f84353f1031421d6c68",
+          "size": 1236,
           "result": {
-            "sha1": "3d771c86d96e6a3fdb8c77eb46df94a36622a660",
-            "crc32": "C01A511E",
+            "sha1": "112f606066ee28776f76f078751e535c52b18384",
+            "crc32": "8039E594",
             "size": 2097152
           },
           "target": "rom",

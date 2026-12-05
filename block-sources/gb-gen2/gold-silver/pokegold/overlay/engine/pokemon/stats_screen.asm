@@ -435,10 +435,23 @@ ENDC
 	call PrintLevel
 	pop af
 	ld [wTempMonLevel], a
+IF DEF(UNC_LEVEL255)
+	call UnNerfPrintExp8
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+ELSE
 	ld de, wTempMonExp
 	hlcoord 13, 10
 	lb bc, 3, 7
 	call PrintNum
+ENDC
 ; level-up graphics and strings
 	call .CalcExpToNextLevel
 	ld de, wExpToNextLevel
