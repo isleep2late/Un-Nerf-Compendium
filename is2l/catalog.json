@@ -11080,11 +11080,11 @@
       "files": [
         {
           "path": "gen4_platinum/postgame-untested/q4c/Platinum_UnNerf_Postgame.from-clean-rev0.bps",
-          "sha256": "60fc17047902b87f0fc6b9f59884b97b739eaff32907b17ccfe4201ab9b576a0",
+          "sha256": "a64e8bf04e0e2d539f7dc1252f1eaf522a69454b64564be647a5b7f570a00930",
           "size": 1462208,
           "result": {
-            "sha1": "0848fa64efdf2ca848e2b542b4f62b2984d38434",
-            "crc32": "57C018C7",
+            "sha1": "092e2aff0d7ba034ec65e4f96061a1afb8e686d7",
+            "crc32": "0F2FCFA4",
             "size": 134217728
           },
           "target": "rom",
@@ -11097,11 +11097,11 @@
         },
         {
           "path": "gen4_platinum/postgame-untested/q4c/Platinum_UnNerf_Postgame_NatDexGate.from-clean-rev0.bps",
-          "sha256": "9ed2ffb068edf81620f4e4cfc1451aec2a92f5325ed6b348e5ce81d42ea76cab",
+          "sha256": "68d169455f59b60910e361c0a5440aaf8ee78435d91c0a59cb3cb65e5c7de513",
           "size": 1462093,
           "result": {
-            "sha1": "c155e2fe9ba70d02774605252ebadc5c9fd3c8da",
-            "crc32": "BB2D6531",
+            "sha1": "f082a8f2b1cc2c86a7eaf652c0b8a5568c01f605",
+            "crc32": "666DF990",
             "size": 134217728
           },
           "target": "rom",
@@ -11140,11 +11140,11 @@
       "files": [
         {
           "path": "gen4_platinum/unnerf-c-untested/q4c/bps/Platinum_UnNerf_Full.q4c.from-clean-rev0.bps",
-          "sha256": "b11099a824ed87b2b3c5ee5b90d8a740bf0758b0ee2103552d026656bd70895c",
+          "sha256": "0f54040b17752b17256d5fa24565e506af06db5ab5df96407da23e264628c63f",
           "size": 1442245,
           "result": {
-            "sha1": "abbd562c22bb6f6b1ec8ddacd441c064ac855aab",
-            "crc32": "506B0A13",
+            "sha1": "59745357b52e47a0dc52deb22ed7e4bff3450510",
+            "crc32": "96E8CC9F",
             "size": 134217728
           },
           "target": "rom",
@@ -11157,11 +11157,11 @@
         },
         {
           "path": "gen4_platinum/unnerf-c-untested/q4c/Platinum_UnNerf_Full.q4c.from-clean-rev0.xdelta",
-          "sha256": "bd02a97e4edcb2abe805e8f464b21218b00613c7f9cc4d1c51c2721f1c015fe4",
-          "size": 738794,
+          "sha256": "524116e656d755e6622f209b52270a28caef52964733306a575ebb0c97e5228d",
+          "size": 738793,
           "result": {
-            "sha1": "abbd562c22bb6f6b1ec8ddacd441c064ac855aab",
-            "crc32": "506B0A13",
+            "sha1": "59745357b52e47a0dc52deb22ed7e4bff3450510",
+            "crc32": "96E8CC9F",
             "size": 134217728
           },
           "target": "rom",
@@ -11193,18 +11193,18 @@
       "platform": "nds",
       "base": {
         "name": "Pokemon Platinum + Un-Nerf Full q4c",
-        "sha1": "abbd562c22bb6f6b1ec8ddacd441c064ac855aab",
-        "crc32": "506B0A13",
+        "sha1": "59745357b52e47a0dc52deb22ed7e4bff3450510",
+        "crc32": "96E8CC9F",
         "size": 134217728
       },
       "files": [
         {
           "path": "gen4_platinum/postgame-untested/q4c/Platinum_UnNerf_Postgame.from-UnNerfFullq4c.bps",
-          "sha256": "85899d0f2e949a07727612e9d83ff6b00e061e219ab27e04ae361abee9a047a7",
+          "sha256": "d541d1372209034dec9609a056dfea3255135a89b9877231cfabd1f8c001952b",
           "size": 30407,
           "result": {
-            "sha1": "0848fa64efdf2ca848e2b542b4f62b2984d38434",
-            "crc32": "57C018C7",
+            "sha1": "092e2aff0d7ba034ec65e4f96061a1afb8e686d7",
+            "crc32": "0F2FCFA4",
             "size": 134217728
           },
           "target": "rom",
@@ -11217,11 +11217,11 @@
         },
         {
           "path": "gen4_platinum/postgame-untested/q4c/Platinum_UnNerf_Postgame_NatDexGate.from-UnNerfFullq4c.bps",
-          "sha256": "ee9f518d8b69f0feabceee3eaf76783993171fb06c0ac031bdffc8c39258a6dc",
+          "sha256": "b485afff86a7a283639216c2945540695f7dc82084a6c8fd8f928236599cf494",
           "size": 30303,
           "result": {
-            "sha1": "c155e2fe9ba70d02774605252ebadc5c9fd3c8da",
-            "crc32": "BB2D6531",
+            "sha1": "f082a8f2b1cc2c86a7eaf652c0b8a5568c01f605",
+            "crc32": "666DF990",
             "size": 134217728
           },
           "target": "rom",
@@ -22905,11 +22905,11 @@
       "files": [
         {
           "path": "gen4_platinum/postgame-untested/caps/c1/bps/Platinum_UnNerf_Postgame_Caps.bps",
-          "sha256": "aaed4e33fed178a57e0d439ca936d61a82e77287451057dbd0400e0d4bffedf9",
+          "sha256": "c7a457be22ff36c0a9f0216da336d487e857f00d5f2eafca5e4f71683110d475",
           "size": 1467631,
           "result": {
-            "sha1": "33288dc8b12dbf1714b2225f7fa58906ea1317d8",
-            "crc32": "DE78B297",
+            "sha1": "97e69b3fa29a2c63e1543be1a8b75a245024ccdd",
+            "crc32": "869765F4",
             "size": 134217728
           },
           "target": "rom",
@@ -22922,11 +22922,11 @@
         },
         {
           "path": "gen4_platinum/postgame-untested/caps/c1/bps/Platinum_UnNerf_Postgame_Level255.bps",
-          "sha256": "d3bcaf01f769f10645c830829de83be5ed4d72a2f7747d8e129d0e835ab7d85f",
+          "sha256": "4ec24e44b873112bdb272b56fea7ee71f22a4d316b66debe38433fdf53492c15",
           "size": 1467610,
           "result": {
-            "sha1": "1dfa25b39960978bce6c274f5dc4e8b0586a6650",
-            "crc32": "44AAC540",
+            "sha1": "dd0db60b1000e7d85ff2fc32a7afd624ca84ef71",
+            "crc32": "1C451223",
             "size": 134217728
           },
           "target": "rom",
@@ -22939,11 +22939,11 @@
         },
         {
           "path": "gen4_platinum/postgame-untested/caps/c1/bps/Platinum_UnNerf_Postgame_EvTotal.bps",
-          "sha256": "e1c2ff247ff202dfc4f74c1cfb0f2f438e3c0467dfa1caf29c9a0dd40adb9aff",
+          "sha256": "d4352a468438357836d0dc50fec5bc418a7f1cbb33a38a0cd7cce123bc5d26fb",
           "size": 1462229,
           "result": {
-            "sha1": "118ff387738001fe6be08962ee91b2a88ba7d3c7",
-            "crc32": "CD126F10",
+            "sha1": "34a0658ff51218684c555b08da8fb422dc258e84",
+            "crc32": "95FDB873",
             "size": 134217728
           },
           "target": "rom",
@@ -22976,18 +22976,18 @@
       "platform": "nds",
       "base": {
         "name": "Pokemon Platinum + Un-Nerf with the post-game (q4c)",
-        "sha1": "0848fa64efdf2ca848e2b542b4f62b2984d38434",
-        "crc32": "57C018C7",
+        "sha1": "092e2aff0d7ba034ec65e4f96061a1afb8e686d7",
+        "crc32": "0F2FCFA4",
         "size": 134217728
       },
       "files": [
         {
           "path": "gen4_platinum/postgame-untested/caps/c1/bps/Platinum_Caps_over_UnNerf_Postgame.bps",
-          "sha256": "a3260d786e8dfc40b897009f4eefb4f653cba8dafff6549ea778fb178b0814d5",
+          "sha256": "962ba32cbce1b5352693388bbd4ccf396b66d81f169e5bd2e1f4bfcba66dfe69",
           "size": 5414,
           "result": {
-            "sha1": "33288dc8b12dbf1714b2225f7fa58906ea1317d8",
-            "crc32": "DE78B297",
+            "sha1": "97e69b3fa29a2c63e1543be1a8b75a245024ccdd",
+            "crc32": "869765F4",
             "size": 134217728
           },
           "target": "rom",
@@ -23000,11 +23000,11 @@
         },
         {
           "path": "gen4_platinum/postgame-untested/caps/c1/bps/Platinum_Level255_over_UnNerf_Postgame.bps",
-          "sha256": "8d6fc4e6ab97396dbb08a968d3ea12423bb8d8083f79b83c0c844bafa351369a",
+          "sha256": "c3f7264c1e0530e69ab77a8ebf4fe74a1be14c807dd5ec98ae01694f68b8bba1",
           "size": 5399,
           "result": {
-            "sha1": "1dfa25b39960978bce6c274f5dc4e8b0586a6650",
-            "crc32": "44AAC540",
+            "sha1": "dd0db60b1000e7d85ff2fc32a7afd624ca84ef71",
+            "crc32": "1C451223",
             "size": 134217728
           },
           "target": "rom",
@@ -23017,11 +23017,11 @@
         },
         {
           "path": "gen4_platinum/postgame-untested/caps/c1/bps/Platinum_EvTotal_over_UnNerf_Postgame.bps",
-          "sha256": "2937b4dcd53d3ba08df3059767e470b5413d5288596b2105f7dfb81148cad319",
+          "sha256": "f1efabc5f27f63bd6748b1c85634c41671056fa7adab632eb567ffedf6bcac31",
           "size": 49,
           "result": {
-            "sha1": "118ff387738001fe6be08962ee91b2a88ba7d3c7",
-            "crc32": "CD126F10",
+            "sha1": "34a0658ff51218684c555b08da8fb422dc258e84",
+            "crc32": "95FDB873",
             "size": 134217728
           },
           "target": "rom",

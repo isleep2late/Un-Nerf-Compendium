@@ -40,6 +40,7 @@ Q4A = os.path.join(PG, 'platinum', 'base', 'unnerf-full-q4a.nds')     # the same
 SCR, MSG = 'fielddata/script/scr_seq.narc', 'msgdata/pl_msg.narc'
 ROUTE201_SCR, ROUTE201_MSG = 427, 466
 STARTER_FLAGS = (0x169, 0x16A, 0x16B)          # FLAG_UNUSED_0x0169..016B, the flags q4c uses
+REVEAL_VAR = 0x4000
 
 
 def entries(f):
@@ -97,6 +98,13 @@ def starters(d, rep):
         raise SystemExit('q4c briefcase hook does not jump to the chunk')
     if not 0 < reveal < len(chunk):
         raise SystemExit('reveal label outside the chunk')
+    if bytes(chunk[reveal:reveal + 2]) != b'\xde\x00' or bytes(chunk[reveal + 4:reveal + 6]) != b'\x11\x00' or chunk[reveal + 2:reveal + 4] != chunk[reveal + 6:reveal + 8]:
+        raise SystemExit('q4c reveal does not start with GetPlayerStarterSpecies var, CompareVarToValue var')
+    if u16(chunk, reveal + 2) >= 0x8000:
+        struct.pack_into('<H', chunk, reveal + 2, REVEAL_VAR)
+        struct.pack_into('<H', chunk, reveal + 6, REVEAL_VAR)
+    if not 0x4000 <= u16(chunk, reveal + 2) < 0x8000:
+        raise SystemExit('the on-entry reveal must use a saved variable')
     # internal jumps of the chunk must stay inside it (every GoTo/Call/GoToIf/CallIf the chunk holds, at the
     # positions listed in JUMPS, which were read once from the q4c source order and are checked here by opcode)
     for pos in jump_positions(chunk):

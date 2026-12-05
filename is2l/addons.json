@@ -4367,7 +4367,7 @@
    "generation": 4,
    "clean_sha1": null,
    "title_id": null,
-   "base_build_sha1": "10badd2ddabf8acd3de10155ef7acbc5ed29f113",
+   "base_build_sha1": "8d7d2ad129ded5b7e8434502b7f406fadbed33d4",
    "entries": [],
    "draft": true,
    "hack": true,
@@ -4392,7 +4392,7 @@
    "detail": {
     "path": "is2l/addons/following-renegade-platinum-2-0-hack-frp-pieces-rev-0-10badd2d.json",
     "size": 8153,
-    "sha256": "35cde038de59c4b7ddfc4b94eb915b018bb08a65ebb38cf8721f38e401036cdf"
+    "sha256": "109bf3a80d48b1b5b033594e7d06d956f221357dfa08203a91d2dfd752c1cbd3"
    }
   },
   {
@@ -4430,7 +4430,7 @@
    "detail": {
     "path": "is2l/addons/following-renegade-platinum-2-0-hack-frp-rev-0-688f7b1c.json",
     "size": 15739,
-    "sha256": "9ef8055da06b2b9e37319e2907721307158356b43ac9932b830f2000b3961a6a"
+    "sha256": "c698169ed9fee117988f7c0d8cf219d0fa1473c2ca2d58a210e5f0aa38135649"
    }
   },
   {
@@ -4589,7 +4589,7 @@
    "generation": 4,
    "clean_sha1": "ce81046eda7d232513069519cb2085349896dec7",
    "title_id": null,
-   "base_build_sha1": "0848fa64efdf2ca848e2b542b4f62b2984d38434",
+   "base_build_sha1": "092e2aff0d7ba034ec65e4f96061a1afb8e686d7",
    "entries": [
     "Pokemon Platinum post-game q4c plus level 255 and EV total (untested)",
     "Pokemon Platinum post-game q4c with level 255 and EV total (untested)",
@@ -4618,7 +4618,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-platinum-0848fa64.json",
     "size": 7661,
-    "sha256": "f932934b68fb350242466c89825e29a8ada0b512fd285b6f30a032fb6f0f3353"
+    "sha256": "911f8c0f1dbc27bace2455d641eb4dc4c247bf304ffae96ccc0ef3cd0cb6471a"
    }
   },
   {
