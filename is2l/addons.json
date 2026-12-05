@@ -74,7 +74,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-alpha-sapphire-hack-sinkingsapphire.json",
     "size": 21815,
-    "sha256": "df5939936e2635fb66a7e86816154ef4315815676d5d63172e8be5e567238752"
+    "sha256": "01d85b815631ad3d22640b607f87ee082d4f56e4c4a50e60a99bf5790c05aa4f"
    }
   },
   {
@@ -109,7 +109,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-alpha-sapphire-hack-starsapphire.json",
     "size": 21679,
-    "sha256": "11bf2844ca9d4ddd1c417eff29f67f98d1bfe8526afca809493b465b007d59df"
+    "sha256": "e767b137a2921620c24c5402a745b742e5d0f43c1a36d5645d2f849ab17c5005"
    }
   },
   {
@@ -120,7 +120,7 @@
    "generation": 6,
    "clean_sha1": "8819d013d63a184d01954eed2f30eea68b9582c5",
    "title_id": "000400000011C500",
-   "base_build_sha1": "93ec9aa259154d15cb6c4d95fab4b232807a2c42",
+   "base_build_sha1": "405f4cab40b915ceb520345eb15b781507663e52",
    "entries": [
     "Pokemon Alpha Sapphire post-game v1.0 (untested)"
    ],
@@ -146,7 +146,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-alpha-sapphire-v1.0.json",
     "size": 20998,
-    "sha256": "6bb9a5e2d7536cb343323b97578d6b665cfd33a317e5adf19fdd6ffbadc565a2"
+    "sha256": "31440ef34a91c6f21cc6bd65e33f5653225751ed57dffa9aa39b3a6e2f08a285"
    }
   },
   {
@@ -157,7 +157,7 @@
    "generation": 6,
    "clean_sha1": "d339151d46ce0d16b66a135329f6167553364e41",
    "title_id": "000400000011C500",
-   "base_build_sha1": "9facd32aa9531eb9add77a3829c8559a1e86af30",
+   "base_build_sha1": "cdfa1468b1db1ff063bb807939d81a48074083ae",
    "entries": [
     "Pokemon Alpha Sapphire post-game v1.4 (untested)"
    ],
@@ -183,7 +183,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-alpha-sapphire-v1.4.json",
     "size": 19777,
-    "sha256": "62fb25f7052fac15163c6021f47b5c8ae3d6b9d92157a631082d4d200b00bb73"
+    "sha256": "0168a55ea760d0c56c7f3604721079ac066fa44620f9c0d6b30c6ae453290ec9"
    }
   },
   {
@@ -218,7 +218,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-omega-ruby-hack-risingruby.json",
     "size": 21470,
-    "sha256": "f0ad5e1a103e1ed85c56aec719704ca408cf0949d20ba7af3c04d4ddb0c30367"
+    "sha256": "5d09922a7c029b84f6018494744046a48139b695eea40613886cc05ece0a74a7"
    }
   },
   {
@@ -253,7 +253,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-omega-ruby-hack-rutileruby.json",
     "size": 21365,
-    "sha256": "c63b92901e93eba1f4a6ac00477acd07523a3f74e73495ab5b0e584c057c5f2c"
+    "sha256": "38b39f9f15305280989bdc71876674c96a51e35e40f5553febdca08ae336b29f"
    }
   },
   {
@@ -264,7 +264,7 @@
    "generation": 6,
    "clean_sha1": "f0a007360be0e6ea096bb0518cef52c93cf4e165",
    "title_id": "000400000011C400",
-   "base_build_sha1": "57f7c49ed19ce12f89ad8924000d810766d2286a",
+   "base_build_sha1": "abc9d2399ac8b8032eff6d7826f94e26ff8f472c",
    "entries": [
     "Pokemon Omega Ruby post-game v1.0 (untested)"
    ],
@@ -290,7 +290,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-omega-ruby-v1.0.json",
     "size": 20742,
-    "sha256": "04ce96f44f6f5a18fc401550cc81414f72e3c2806065f78eb692404d82c48cf4"
+    "sha256": "c1f8e001608ef00303bc964156535034624b0b3509e02e2cddbbb8c101014045"
    }
   },
   {
@@ -301,7 +301,7 @@
    "generation": 6,
    "clean_sha1": "a3772033a12353b7a598bdabd02d0632301e3c20",
    "title_id": "000400000011C400",
-   "base_build_sha1": "14d1a0c7698f1541480d963a5335b539b6406c94",
+   "base_build_sha1": "5633aa3458b2d99a92f91687de931012ca6d99e0",
    "entries": [
     "Pokemon Omega Ruby post-game v1.4 (untested)"
    ],
@@ -327,7 +327,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-omega-ruby-v1.4.json",
     "size": 19581,
-    "sha256": "30f6e76906dc516c268f11475d2772617574fff0b60a01409cc01656b4b73a9c"
+    "sha256": "d0fdbbb00e075e195623e394949e9eb376de46ca89795eab6013af39ed4fc967"
    }
   },
   {
@@ -362,7 +362,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-x-hack-xtremeyangx.json",
     "size": 20346,
-    "sha256": "a4aa421e39826f442aeed921c809545ef14fd5615a7a1372381c977d567f6732"
+    "sha256": "a4b5de78ae67fb4afe5bfbd900e3af15c757ccdab3fb889502fb9b664ab59b5b"
    }
   },
   {
@@ -399,7 +399,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-x-v1.0.json",
     "size": 19764,
-    "sha256": "88d7b8e656740a23492fe8225dc8a3f0ad62cc87d0465277beeb3510fe9bfd39"
+    "sha256": "60fe21942869c5461d4782f02efa36aaeb0ecf2d2411c1e5eac5d6359f2e14a0"
    }
   },
   {
@@ -436,7 +436,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-x-v1.5.json",
     "size": 18732,
-    "sha256": "e8cb09fd8a1a6617c32f4e63a7c90342d3bf98d2d28cdc67aa0d2d18f11d3152"
+    "sha256": "d1be1a5858515dcc0d33bf562dab15aad4f054cfe2e710caa9695d64c76f6bed"
    }
   },
   {
@@ -471,7 +471,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-y-hack-ravyiny.json",
     "size": 20110,
-    "sha256": "a49ae90110a4a6e65fb850d9c9666248b8e4089605be068c09b35ab64513c7f5"
+    "sha256": "a14c3ac72270471d5b8821801c93351341a21dee769dd909531f5b244c0465e2"
    }
   },
   {
@@ -508,7 +508,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-y-v1.0.json",
     "size": 19700,
-    "sha256": "79cd4fcdda2f23baf2c000cb9508f7039e0e2b7d324f0baadc5a5ec58f43fcb5"
+    "sha256": "25f2ca0d26b5a8e303365d9369061f038b8a2385ec07a77f78df6a1f969bfcad"
    }
   },
   {
@@ -545,7 +545,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-y-v1.5.json",
     "size": 18676,
-    "sha256": "21a9cce677c923deea6c9aa386a3086366835ec145bcf23c9ea0706da93b7fb8"
+    "sha256": "93e6ab70b10e36506ccf834f9175aae28738178d5dcd7c1c12ee242d043fe21e"
    }
   },
   {
@@ -580,7 +580,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-moon-hack-umbramoon.json",
     "size": 23025,
-    "sha256": "40104d0ad850e2fbfbdd199c74739ddb13319a53f5aabe49306cf287e9c1d156"
+    "sha256": "8bf50f7967a83f9cb17f2e2e08c802a2537ff7f9f053a5b7e9a1db4265ba5858"
    }
   },
   {
@@ -617,7 +617,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-moon-v1.0.json",
     "size": 22479,
-    "sha256": "49e6d63c579d1c5597800ec886de86094a0a49cc441ea691f840e242fdd794e8"
+    "sha256": "bb47ac67042069e6fb23cd5049462dd86467ca366edaf48c229539fe14c31d69"
    }
   },
   {
@@ -654,7 +654,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-moon-v1.2.json",
     "size": 21479,
-    "sha256": "748e300009d83a86ae91cad26b8364604dd97bbb32d9fa2556e803a3ca0bfdad"
+    "sha256": "6b71d444355f489880087e5d7e2b11ff9963c60ea734ff5fc3dfb4d7caf7c3a5"
    }
   },
   {
@@ -689,7 +689,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-sun-hack-novasun.json",
     "size": 22932,
-    "sha256": "a0866ccdcb3567d1725ac07ad4d33604205b438a658d785884e5f129f501d262"
+    "sha256": "e9c72e330b7287897f793748f3b640c892d385e71248611b5cf53ff4cbe780ca"
    }
   },
   {
@@ -726,7 +726,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-sun-v1.0.json",
     "size": 22424,
-    "sha256": "36e04b29fa2dd51074224e04e70bbf3048984de391c95fe744cc8f8ff6c154dc"
+    "sha256": "59af78e175b61848c484aae0388441809bf21ec8ce0348c859d5563038717ecf"
    }
   },
   {
@@ -763,7 +763,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-sun-v1.2.json",
     "size": 21440,
-    "sha256": "6d9333388555ce10b01b840bc87b9f393f7d0a0cceb89e1d9cdb051a13f4d345"
+    "sha256": "256a716e8be87f3354266f850a528d0eabfdbcd4536b63b2aed190ea108224e1"
    }
   },
   {
@@ -798,7 +798,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-ultra-moon-hack-penumbramoon.json",
     "size": 31278,
-    "sha256": "bea376dcb3f1f504230f1e00fa13a14d956946f85cbfd55bd19aba16f60ad96b"
+    "sha256": "fc27b309846f524f7d55aac9eab7231b112b1dd4dd68dde586e5886b54e40168"
    }
   },
   {
@@ -835,7 +835,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-ultra-moon-v1.0.json",
     "size": 22857,
-    "sha256": "27ddf9498c6af4aa9c5ac75682695005d6e0d57c72567e26b09daef269ee05ef"
+    "sha256": "b13ff8a5087b2b997a4be343f9265adefa7f9beb3b04cc53f92766624da965be"
    }
   },
   {
@@ -872,7 +872,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-ultra-moon-v1.2.json",
     "size": 22557,
-    "sha256": "d2b32e6d882d7ecafd632aa35627feeb5bb3b841ab3c54786eb012b0fc016bf3"
+    "sha256": "8643b0a6378a1e232b1922a00171486d3ca516ad11f6805d079edd97dea99a03"
    }
   },
   {
@@ -907,7 +907,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-ultra-sun-hack-supernovasun.json",
     "size": 31182,
-    "sha256": "69745f7a2ed82ad46737455882a98b252811bb5de40ef36d5d19b4bb4f2c91d2"
+    "sha256": "dbd80949d7a68dbe9263666c632303242662988b2e0129d6a28d189d162e1a46"
    }
   },
   {
@@ -944,7 +944,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-ultra-sun-v1.0.json",
     "size": 22827,
-    "sha256": "bf4ec8c4c87d4060e247856cd31e4414b85708966c753862f330cd582c8b7457"
+    "sha256": "f3b28fb5b4f32253416d1cc175854218aed6c8f624c87fa801cccee5099137a2"
    }
   },
   {
@@ -981,7 +981,7 @@
    "detail": {
     "path": "is2l/addons/pokemon-ultra-sun-v1.2.json",
     "size": 22527,
-    "sha256": "685e5815a0bff667f8532ce55564a5ab60382037554ef4109c01d13b100a2775"
+    "sha256": "a7805417b1814e04537934f4d1268df9e904ba8df8b97a7e47ff80830d9f740f"
    }
   },
   {

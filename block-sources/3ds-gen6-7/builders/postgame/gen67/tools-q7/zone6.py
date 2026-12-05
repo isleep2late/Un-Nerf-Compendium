@@ -64,6 +64,7 @@ class Asm:
         self.S = script
         self.P = Prog(script.code())
         self.cip = self.P.at.get(u32(script.header, 0x1C))
+        self.pubs = [(o, self.P.at.get(u32(script.header, o))) for o in range(u32(script.header, 0x20), u32(script.header, 0x24), 8)]
 
     def nat(self, name, *args):
         h = name if isinstance(name, int) else fnv(name)
@@ -95,5 +96,13 @@ class Asm:
         if self.cip is not None:
             hd = bytearray(self.S.header)
             struct.pack_into("<I", hd, 0x1C, self.cip.pos)
+            self.S.header = bytes(hd)
+        if self.pubs:
+            hd = bytearray(self.S.header)
+            base = u32(hd, 0x20)
+            for o, x in self.pubs:
+                if x is None:
+                    raise ValueError("public at header %#x does not start an instruction" % o)
+                struct.pack_into("<I", hd, base + (o - self.pubs[0][0]), x.pos)
             self.S.header = bytes(hd)
         return self.S.build(code, self.S.data())
