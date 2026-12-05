@@ -1,10 +1,10 @@
 pkhax-source/1
-is2l-commit=4a2ff4d5065dc91c8fbac5f21e5b1335c9f26ed3
+is2l-commit=5db83604fc2c3bfb1eb3ee96a3740c03f8a070b7
 state=clean
 pkhex-version=26.12.02
 map-sha256=53032eac448c179f5ebfd377bb4edfb0f07de1df686e527190a1744911920204
-files=3891
-tree=PKHaX/PKHaX.Hacks 4d6f597c518a6f3d41b1ee3bdd1b2dbdd77c0d61
+files=3897
+tree=PKHaX/PKHaX.Hacks be1dfabff334f8a45e53c1c0091c55bd126654db
 tree=PKHaX/PKHaX.Hacks.Tests 47b7defe74c00e61b830e14369071c930e4dddac
 tree=PKHaX/PKHeX.Core aa4692581eb867fe79f1bc20a6b04ae6a1c64ca5
 tree=PKHaX-Linux c7c330f17de74a242a2f30212288e8dd338cc710
@@ -154,15 +154,18 @@ ffa3f4d4b3137f3bd8523128828605c6a7bd326f67a463e8d96a350c01fcecc9  100644  PKHaX/
 78ba854c4c7f6c742f3e04c814c03b8a7f67d3244f56c17a90645079225daddd  100644  PKHaX/PKHaX.Hacks/PkhaxCapabilities.cs
 b30ea562d220d867ae7a8e35a005ce0abaf091a19e39cb518d9e9d7617caecb6  100644  PKHaX/PKHaX.Hacks/PkhaxModuleAttribute.cs
 dbd76c052dac6ccf9a595dd5be729ae70bb22bddd198391f0293d0c5bcaa82f9  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/alpha-sapphire-r2+unnerf-complete.pkhaxprofile.json
-ba9ea85906b745708f4c526c023ae2900375ff8aa1186a5220ce16bdeac1f3b6  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/alpha-sapphire-r2+unnerf-postgame-caps-evtotal.pkhaxprofile.json
-e2e76cf37dea47022fc98e672fa9289ad4ce5fd03a6ad24dc2b9d67eb9457fd2  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/alpha-sapphire-r2+unnerf-postgame-caps-level255.pkhaxprofile.json
-35eb653c654b6902d7ba00520363151a3335c3d2253202fd66fb8546820bba84  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/alpha-sapphire-r2+unnerf-postgame-caps.pkhaxprofile.json
+15fea40cc591815c7e95913510f3dcbe7e72136910bbb3eea0bc1719e8fcdda4  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/alpha-sapphire-r2+unnerf-postgame-caps-evtotal.pkhaxprofile.json
+690ef16370e96d0b634afdcf7a221e95335d0d1d6221507aaa1c69da20a0575a  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/alpha-sapphire-r2+unnerf-postgame-caps-level255.pkhaxprofile.json
+727bf0d1540ffffad4defb6db1aec43c72bbca8e6c1fdbbc49f15212b5ca6b0e  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/alpha-sapphire-r2+unnerf-postgame-caps.pkhaxprofile.json
 c863e3438bc08c3b8cda56dc8965dc9dbed2da8c3060d1a0813559a8536c06b5  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/alpha-sapphire-r2+unnerf-postgame-noforced-q5.pkhaxprofile.json
-4b872afd8c4b201df1b1bc6f6c8f8d1accbac9bf6ed3d02ad3c238a7d1d314c2  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/alpha-sapphire-r2+unnerf-postgame-noforced.pkhaxprofile.json
+3979932e02750422822905bc947523058631e0c28e30ca51f3bba723f53fc1b8  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/alpha-sapphire-r2+unnerf-postgame-noforced-q6.pkhaxprofile.json
+24ac6838923b19d7461c8f1dafc2ed93f01c8783ab2001a1de6be68cd1957cb0  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/alpha-sapphire-r2+unnerf-postgame-noforced.pkhaxprofile.json
 c3adc8f8e377081574b3d461cf92cfee926413fef6d730bfa6c0a660a164520c  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/alpha-sapphire-r2+unnerf-postgame-optin-q5.pkhaxprofile.json
-825785679d2974337a8386e149e566338a1c76592343721f9473cd6439a50f31  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/alpha-sapphire-r2+unnerf-postgame-optin.pkhaxprofile.json
+70c70e066343a308176d39bdb719a45f7a87cd6d347910228a7867caae7adc7c  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/alpha-sapphire-r2+unnerf-postgame-optin-q6.pkhaxprofile.json
+f5c323c91d67d6e5636577189f51e873801354b53275b514f84c0145a5957220  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/alpha-sapphire-r2+unnerf-postgame-optin.pkhaxprofile.json
 5528303964d8824122be64b33e9174fb23fc35a25ede29fe5c44982cdb5714cc  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/alpha-sapphire-r2+unnerf-postgame-q5.pkhaxprofile.json
-7b6e99dc9e09ad10ee65d3f8ad8121c6d659e7bfc606916145e7b19ee3abf99a  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/alpha-sapphire-r2+unnerf-postgame.pkhaxprofile.json
+56c6f00d10810055b06880f9b27dec0c2823f541109908bbb8c77e9d65fec04a  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/alpha-sapphire-r2+unnerf-postgame-q6.pkhaxprofile.json
+916e193b06f1d13ed80ab5f7b100977249ba2ecd24e0f7d2c8b97087e1c150ee  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/alpha-sapphire-r2+unnerf-postgame.pkhaxprofile.json
 e2693a90ca535a7e69588d5eea882eb78264a9a9d7ccc34b7b209187e0963ab6  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/black2-usa-europe+unnerf-nobanlist-live.pkhaxprofile.json
 1082bc888de2bd1eec2541bf8937d528d9bd5ec6c91c3f76a5a9cd58234f44f7  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/black2-usa-europe+unnerf-pokestar.pkhaxprofile.json
 b19d1da1bea2fa2a32a77b1988c20599994fbe266c89b1344094f202f0bb2a7f  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/blue-en+unnerf-blue.pkhaxprofile.json
@@ -174,55 +177,58 @@ a7b56a71806ace6bd2a718e02a6fc49c5fd67a90e14e0623bf3321dff279fc11  100644  PKHaX/
 700422ca4d80a5549bf6bc64e220d851270f1088db819706c2409f68bf105ed7  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/emerald-usa-europe+unnerf-full.pkhaxprofile.json
 8c7747bfc385c33a778764e92c742894af597b83c325f42fee8e900898156055  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/gold-en+unnerf-gold.pkhaxprofile.json
 a154f8f8ffc5e7b0be89a74f69f6886fefdeb644697c20849ab82191eb276830  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/moon-usa+unnerf-postgame-caps-evtotal.pkhaxprofile.json
-cf728343f52567aa01c0ca527d3346fe592aea0441efc3c90afcfc2269a2c92d  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/moon-usa+unnerf-postgame-caps-level255.pkhaxprofile.json
-d22f43478f157c5da0df29573c577e2f11b16e1b1545a123047d1cb31c857485  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/moon-usa+unnerf-postgame-caps.pkhaxprofile.json
+fea66323a2e69f877a3c9acd0f09a971479a5195746e2d3f65af2d8ed498b900  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/moon-usa+unnerf-postgame-caps-level255.pkhaxprofile.json
+34344de3d609bbd1729150d064dbb1a99d11cc88116d768fb16be0219fd92cc6  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/moon-usa+unnerf-postgame-caps.pkhaxprofile.json
 83570d01f7cfe46c89b45377eac7cc44102bc4cd6db9abae00b1a92f445bdfe0  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/moon-usa+unnerf-postgame-q5.pkhaxprofile.json
 05fa4d86142d83e822206b9f5edf18af12aea803b7fc8cbd329366d9a6eec99a  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/moon-usa+unnerf-postgame-q6.pkhaxprofile.json
 e0a170984874943cdb32fd6bc00726a8c85498bc9f17450ed09630d8541d2eef  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/moon-usa+unnerf-postgame.pkhaxprofile.json
 a78f2ef1a0ab42816ea2321efdecdaab6be5f18fc8dd075e6aca5f89738e06c1  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/omega-ruby-r2+unnerf-complete.pkhaxprofile.json
-f4697901292325636629925de091eb68656d815545f22d600e1cf21aae7849d3  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/omega-ruby-r2+unnerf-postgame-caps-evtotal.pkhaxprofile.json
-ec612636b3e78503eedbd220ae74d57b3c389ebaf1193c436643c6d35bc1e09d  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/omega-ruby-r2+unnerf-postgame-caps-level255.pkhaxprofile.json
-c34cb5978f1665895e4f5b45c35ea218f075d69ac0886341cba0dc7168d5f795  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/omega-ruby-r2+unnerf-postgame-caps.pkhaxprofile.json
+3378c7a47bd444cfc50780e818ecd18af55ec976b29513a403460675058c0173  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/omega-ruby-r2+unnerf-postgame-caps-evtotal.pkhaxprofile.json
+ec9425a2cdac219a02d88e10a41a5808aa84528ceca8876d8a915bba3c2c804b  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/omega-ruby-r2+unnerf-postgame-caps-level255.pkhaxprofile.json
+5da63773d4ba4d27df3c8251d78c1306136de38bebefbdc834ad1a14fd068846  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/omega-ruby-r2+unnerf-postgame-caps.pkhaxprofile.json
 b83bed965dced7e6667845185202b8a6f06c025f2209eafe505dabb7d1d0a498  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/omega-ruby-r2+unnerf-postgame-noforced-q5.pkhaxprofile.json
-6d983763e6c7e3a09e3af43dfe96b042815c86ec6949177af2800b279ca1452f  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/omega-ruby-r2+unnerf-postgame-noforced.pkhaxprofile.json
+9682c57763d942982b9751994b294fc2c904edc63f32108a0c211af9a813f8b3  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/omega-ruby-r2+unnerf-postgame-noforced-q6.pkhaxprofile.json
+8747c37bd3db254a3176e447dcd1282d1a3899ab92a1d98fd90cf38b01c77548  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/omega-ruby-r2+unnerf-postgame-noforced.pkhaxprofile.json
 8762497120fa37f7abf0981e4d4306358ed88f24339147d35d26222f1e82d4d2  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/omega-ruby-r2+unnerf-postgame-optin-q5.pkhaxprofile.json
-c60c7ad72fc002d7a6b6d4061bd341aa756a0a6c0f0847d0b7040fdc57b0c0d3  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/omega-ruby-r2+unnerf-postgame-optin.pkhaxprofile.json
+9fb38126a2a7ce03ca8a1c77019c9522e801336805257702ee4a890fe793bc66  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/omega-ruby-r2+unnerf-postgame-optin-q6.pkhaxprofile.json
+f349a7d7ff8279795321843c9d79a191ad08d451f781cf572594448558b79cc8  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/omega-ruby-r2+unnerf-postgame-optin.pkhaxprofile.json
 31f360c4d5adf956a966e307ee38b4fa2f55c808a4ed308506094dd3faef61fe  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/omega-ruby-r2+unnerf-postgame-q5.pkhaxprofile.json
-45567b8a84fdf19f5e99f5bc994d0f79a77b6f4acf5cd4ed7e7596cc8cf3ac79  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/omega-ruby-r2+unnerf-postgame.pkhaxprofile.json
+c11fe867bf7b047cd258451c9b0a38e9f12f9cdc22c62dfa9ef5ed3aab175cc5  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/omega-ruby-r2+unnerf-postgame-q6.pkhaxprofile.json
+76fed17e63b6e43fae133efea6dcf640a7eb7284d9b66f55be0c53e4bdf4856d  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/omega-ruby-r2+unnerf-postgame.pkhaxprofile.json
 b7774fda4e5dbc2935827302393766160c0d550879a748b928cfa255a80fd122  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/platinum-usa-r0+unnerf-full.pkhaxprofile.json
 62498e2853f36849d8e0beaf948a1cf47eeae16a8123e723b3477ef279eb81a7  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/red-en+unnerf-red.pkhaxprofile.json
 72692834e7d9a08a119f197b05f275c6125ff035c1c6bc562085907d1ec8c4c1  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/silver-en+unnerf-silver.pkhaxprofile.json
 3f32729c7211a8150ce96e619ce51bbae949afb845404013c8eed5a36ac9f3b0  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/sun-usa+unnerf-postgame-caps-evtotal.pkhaxprofile.json
-bc83a368e193f61d813fbea2d4ef783eef1bf10d57ddc4a56461f73f23e8f7f2  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/sun-usa+unnerf-postgame-caps-level255.pkhaxprofile.json
-7469323037105f530231c74a2a43f8180285507623de515bbc26f22c9c785bf2  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/sun-usa+unnerf-postgame-caps.pkhaxprofile.json
+69f4c8c4cb61e8be77c868d6a7c7aefff003703e59b08fdc2e2cde84eb44dc67  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/sun-usa+unnerf-postgame-caps-level255.pkhaxprofile.json
+8a55859f3ddfa9cd7b0d6cecb5d54dc7dbf4b03a07d1b8bf96de18e17be568f9  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/sun-usa+unnerf-postgame-caps.pkhaxprofile.json
 4189027019f5938181e28c163f551a836367ee2c3bba615a1b8fe8dc7c63cb90  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/sun-usa+unnerf-postgame-q5.pkhaxprofile.json
 a95986048d41b6b798adf2cb5f6910251ebbc520b5a2a92f5faa055bfa7056e5  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/sun-usa+unnerf-postgame-q6.pkhaxprofile.json
 9f7ebae6e66b12e4a93747c1dbc2bd8990b0151cc61e48f5758563d8cb82d0e5  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/sun-usa+unnerf-postgame.pkhaxprofile.json
 e7938f3b8a32b3f7116fdae33cc6b3dbc523d9e61071869c748b3675a9a611fa  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/ultra-moon-usa+unnerf-complete.pkhaxprofile.json
 a74ff22f286f66cb2391951a948c4bc74b9cd6c980422cf8e003a8bb9d5a8745  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/ultra-moon-usa+unnerf-postgame-caps-evtotal.pkhaxprofile.json
-7fb4ad648de7bb62a2914e5cd077025c15b7194d08e09180f664c8e51fe688e8  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/ultra-moon-usa+unnerf-postgame-caps-level255.pkhaxprofile.json
-f325983072633eecf7aedb9cfc61e357368a008071b6a733e2c042d73312c2c9  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/ultra-moon-usa+unnerf-postgame-caps.pkhaxprofile.json
+0435a1016e469426197a729e73d0875b83bd0f9fa95469f889aac824c6e816ee  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/ultra-moon-usa+unnerf-postgame-caps-level255.pkhaxprofile.json
+490f7e4c63c5147775c4eaa71775d8ec0ad4d68d188e57f0476d01bab150a951  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/ultra-moon-usa+unnerf-postgame-caps.pkhaxprofile.json
 7ef757864a54cda3286b1b162a3f414adadefb7b6697ed96184d49254d1bef48  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/ultra-moon-usa+unnerf-postgame-q5.pkhaxprofile.json
 3d97c9855a2a801547b6ac4139537186eed622cf8f2ac13e16e11193db57d6a5  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/ultra-moon-usa+unnerf-postgame-q6.pkhaxprofile.json
 599c7eb86983ed26adb8a39f053863536ee5d380e449d16d794ee74a98220d2e  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/ultra-moon-usa+unnerf-postgame.pkhaxprofile.json
 1c3a69c148b37f04302cd2111c73c7514d2497d5bebc3705dd7c4a782d438099  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/ultra-sun-usa+unnerf-complete.pkhaxprofile.json
 50e68d7bebf3d6aa5b69e128ffe486e90d20f968c57d3747b091721ba8751575  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/ultra-sun-usa+unnerf-postgame-caps-evtotal.pkhaxprofile.json
-1db1024a3a3f82e76e6c20b9ae08ac617740426821512d36a5ddada49b78dab4  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/ultra-sun-usa+unnerf-postgame-caps-level255.pkhaxprofile.json
-3a6c423f8971cc33b0f5239292e752e6f2d8f2329cc36c84110be3060a46df30  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/ultra-sun-usa+unnerf-postgame-caps.pkhaxprofile.json
+27dd8399d2dc0e464cc92e670fd6e069f10284c124a469555292371bdd38a25f  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/ultra-sun-usa+unnerf-postgame-caps-level255.pkhaxprofile.json
+fbe04bd4998112b790f2c919775c234f2a149ef17d496b3c0bedb5aae5d1fadf  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/ultra-sun-usa+unnerf-postgame-caps.pkhaxprofile.json
 010506779bb9dbaf4fae99cb7e809adbe531dec23df4e1413c6be7d355a1db7e  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/ultra-sun-usa+unnerf-postgame-q5.pkhaxprofile.json
 5633e652b501bd6bb1324f4df868d3d6d3edcb2cd27641cdf7103a8822f381e2  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/ultra-sun-usa+unnerf-postgame-q6.pkhaxprofile.json
 88605aed1ba2c8a0b617f3f5061f35c9c1fbf5645f31090b799ada162a9a8bd4  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/ultra-sun-usa+unnerf-postgame.pkhaxprofile.json
 5af10b8e144573013399cd81f0852934c400a04e16efcff43d39b180670e78ba  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/white2-usa-europe+unnerf-nobanlist-live.pkhaxprofile.json
 6b82d82f3c9385d3ac5d6ad05cbdf5b936a42aa60f9a06d9db5ee893daf39a52  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/white2-usa-europe+unnerf-pokestar.pkhaxprofile.json
 c19033a7f8ccd6cf8088c06003ce21ba58b174833aad77c5ea46cd60a6c15e46  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/x-usa+unnerf-postgame-caps-evtotal.pkhaxprofile.json
-a96bcda5c2fab30a97f945a5adc1f2406382e5c608edafdaea0aa082737c0451  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/x-usa+unnerf-postgame-caps-level255.pkhaxprofile.json
-3795b5ea9fa531b27c02c7b625c04b71ab148ddc0e321a25cf1acca00e1369fe  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/x-usa+unnerf-postgame-caps.pkhaxprofile.json
+f3b9bf81b5d8b55a5347f31d2f57dad5edeb633959ea26409908fb6cae1c2c4a  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/x-usa+unnerf-postgame-caps-level255.pkhaxprofile.json
+bf598134b4422ca44c6d9a4d4053341a516e437ade3357aa1d14ccb3e85f5b11  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/x-usa+unnerf-postgame-caps.pkhaxprofile.json
 2c31aad41be5e2ffe7703e98d6b440e8269ac808ec0e6c223d347f40693dcb8f  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/x-usa+unnerf-postgame-q5.pkhaxprofile.json
 a8526b2531f79df469da69c216d0a9ebed33820dca453382dd7fa18c75c4f4fd  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/x-usa+unnerf-postgame-q6.pkhaxprofile.json
 4d262b6f8e5da890cffe114cb975bcc20f121e20a6f60f6e025194c81e3cad3b  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/x-usa+unnerf-postgame.pkhaxprofile.json
 61641e23d87425c953ef38d44fe1d5ee1b4074d29ed268f73d1c473a946402eb  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/y-usa+unnerf-postgame-caps-evtotal.pkhaxprofile.json
-db04cf1fe2ff19b255b403a060e2802df12835c96a1dff46360299bde22b6c18  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/y-usa+unnerf-postgame-caps-level255.pkhaxprofile.json
-3ff353086fe66c43d8ac2245741dd05806451c5683d2e47a62cca450a968dfaf  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/y-usa+unnerf-postgame-caps.pkhaxprofile.json
+4f801fd7c6c0c97c32de85164d0593ec44512d7fd7a8b1350ae1c4764cfca449  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/y-usa+unnerf-postgame-caps-level255.pkhaxprofile.json
+56b36cacf7b13e81dcd1576fd6b041539eb8c5c2010134f4f7cfc28652c84c7d  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/y-usa+unnerf-postgame-caps.pkhaxprofile.json
 538cf796d43bb8d924aa5bc6c9c5bf18fe2b8f3a6e3135f6a32299822172f06b  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/y-usa+unnerf-postgame-q5.pkhaxprofile.json
 2a1297352fc2832d1c0c0f431f0c201cbfe9b3af1b39f30d06f5b5c5de56fb37  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/y-usa+unnerf-postgame-q6.pkhaxprofile.json
 231e165a2fa3ae173a64ec05e67a2c2405f294b236b0369a260a5a21034e1a8d  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/y-usa+unnerf-postgame.pkhaxprofile.json
