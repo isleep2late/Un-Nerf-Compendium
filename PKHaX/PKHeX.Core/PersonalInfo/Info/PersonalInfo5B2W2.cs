@@ -40,9 +40,17 @@ public sealed class PersonalInfo5B2W2(Memory<byte> Raw) : PersonalInfo, IPersona
     public override byte EXPGrowth { get => Data[0x15]; set => Data[0x15] = value; }
     public override int EggGroup1 { get => Data[0x16]; set => Data[0x16] = (byte)value; }
     public override int EggGroup2 { get => Data[0x17]; set => Data[0x17] = (byte)value; }
-    public int Ability1 { get => Data[0x18]; set => Data[0x18] = (byte)value; }
-    public int Ability2 { get => Data[0x19]; set => Data[0x19] = (byte)value; }
-    public int AbilityH { get => Data[0x1A]; set => Data[0x1A] = (byte)value; }
+    public int Ability1 { get => GetAbility(0); set => SetAbility(0, value); } // PKHaX
+    public int Ability2 { get => GetAbility(1); set => SetAbility(1, value); } // PKHaX
+    public int AbilityH { get => GetAbility(2); set => SetAbility(2, value); } // PKHaX
+    private bool WideAbilities => Data[0x39] == 'B' && Data[0x3A] == '2' && Data[0x3B] == 1; // PKHaX
+    private int GetAbility(int slot) => Data[0x18 + slot] | (WideAbilities ? Data[0x35 + slot] << 8 : 0); // PKHaX
+    private void SetAbility(int slot, int value) // PKHaX
+    {
+        Data[0x18 + slot] = (byte)value;
+        if (WideAbilities)
+            Data[0x35 + slot] = (byte)(value >> 8);
+    }
 
     public override int EscapeRate { get => Data[0x1B]; set => Data[0x1B] = (byte)value; }
     public override int FormStatsIndex { get => ReadUInt16LittleEndian(Data[0x1C..]); set => WriteUInt16LittleEndian(Data[0x1C..], (ushort)value); }

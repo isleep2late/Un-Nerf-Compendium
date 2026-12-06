@@ -71,7 +71,7 @@ public static class EntityFormat
             return FormatBK4; // BK4 non-zero sanity
         if (data[0x5F] < 0x10 && ReadUInt16LittleEndian(data[0x80..]) < 0x3333)
             return data.Length == SIZE_5PARTY ? FormatBK4 : FormatPK4; // Gen3/4 version origin, not Transporter
-        if (ReadUInt16LittleEndian(data[0x46..]) != 0)
+        if (ReadUInt16LittleEndian(data[0x46..]) != 0 && ReadUInt32LittleEndian(data[0x44..]) != PK5.WideAbilityTag) // PKHaX
             return data.Length == SIZE_5PARTY ? FormatBK4 : FormatPK4; // PK4.MetLocationExtended (unused in PK5)
         return FormatPK5;
     }

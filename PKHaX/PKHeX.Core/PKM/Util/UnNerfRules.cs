@@ -8,6 +8,7 @@ public enum UnNerfExpCurve : byte
     Formula,
     Scaled21,
     Scaled21Slow,
+    Linear100, // PKHaX
 }
 
 public sealed record UnNerfRuleSet(bool Level255, bool EvTotalLifted, bool Events, byte Generation = 0)
@@ -82,7 +83,17 @@ public static class UnNerfExperience
     public const byte SlowGrowth = 5;
 
     public static UnNerfExpCurve CurveFor(byte generation) =>
-        generation is 0 or 3 && UnNerfRules.Current is { Level255: true } r && r.AppliesTo(generation) ? r.Curve : UnNerfExpCurve.Formula;
+        UnNerfRules.Current is { Level255: true } r && r.AppliesTo(generation) && (generation is 0 or 3 || r.Curve == UnNerfExpCurve.Linear100) ? r.Curve : UnNerfExpCurve.Formula; // PKHaX
+
+    public static uint Linear100(int level, byte growth) // PKHaX
+    {
+        var t = Experience.GetTable(growth);
+        if (level <= UnNerfRules.RetailLevel)
+            return Experience.GetEXP((byte)Math.Max(1, level), t);
+        long top = t[^1];
+        long step = top - t[^2];
+        return (uint)Math.Min(top + ((Math.Min(level, UnNerfRules.UnNerfLevel) - UnNerfRules.RetailLevel) * step), uint.MaxValue);
+    }
 
     public static uint Scaled21(int level, byte growth, bool slowOnly)
     {
@@ -152,6 +163,8 @@ public static class UnNerfExperience
     public static uint GetEXP(byte level, byte growth, byte generation)
     {
         var curve = CurveFor(generation);
+        if (curve == UnNerfExpCurve.Linear100) // PKHaX
+            return Linear100(level, growth);
         if (curve != UnNerfExpCurve.Formula)
             return Scaled21(level, growth, curve == UnNerfExpCurve.Scaled21Slow);
         var top = TopLevel(growth, generation);
@@ -165,6 +178,14 @@ public static class UnNerfExperience
     public static byte GetLevel(uint exp, byte growth, byte generation)
     {
         var curve = CurveFor(generation);
+        if (curve == UnNerfExpCurve.Linear100) // PKHaX
+        {
+            var lt = Experience.GetTable(growth);
+            if (exp < lt[^1])
+                return Experience.GetLevel(exp, lt);
+            var steps = (exp - lt[^1]) / (lt[^1] - lt[^2]);
+            return (byte)Math.Min(UnNerfRules.UnNerfLevel, UnNerfRules.RetailLevel + steps);
+        }
         if (curve != UnNerfExpCurve.Formula)
         {
             var slow = curve == UnNerfExpCurve.Scaled21Slow;

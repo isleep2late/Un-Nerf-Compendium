@@ -24,7 +24,7 @@ public static class NdsHackData
         "CPU" => Platinum,
         "IPK" or "IPG" => HeartGoldSoulSilver,
         "IRB" or "IRA" => BlackWhite,
-        "IRE" or "IRD" => Black2White2,
+        "IRE" or "IRD" or "IMW" => Black2White2,
         _ => null,
     };
 

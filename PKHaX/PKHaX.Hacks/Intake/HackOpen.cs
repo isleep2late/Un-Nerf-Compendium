@@ -230,6 +230,8 @@ public static class HackOpen
     private static OpenResult Decide(byte[] bytes, string? savePath, HackKitStore store, SaveProfileResolver? resolver, OpenHint hint)
     {
         var notes = new List<string>();
+        if (BoundlessOpen.Claims(bytes))
+            return BoundlessOpen.Open(bytes, store, hint, notes);
         var cfru = CfruContainer(bytes);
         StoredKit? kit = null;
         ResolveHow? how = null;

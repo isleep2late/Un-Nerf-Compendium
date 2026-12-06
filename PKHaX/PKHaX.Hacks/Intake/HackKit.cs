@@ -94,7 +94,7 @@ public sealed record HackKit
                 "IPG" => GameVersion.SS,
                 "IRB" => GameVersion.B,
                 "IRA" => GameVersion.W,
-                "IRE" => GameVersion.B2,
+                "IRE" or "IMW" => GameVersion.B2,
                 "IRD" => GameVersion.W2,
                 _ => null,
             },

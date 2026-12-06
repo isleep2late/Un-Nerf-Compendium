@@ -98,7 +98,7 @@ public static class LinuxUnNerf
 		}
 		var state = UnNerfSaveRules.Resolve(sav, manual, evidence);
 		State = state;
-		UnNerfRules.Set(sav.Generation == 3 ? UnNerfHackCurves.Apply(state.Rules, curveNames) : state.Rules);
+		UnNerfRules.Set(UnNerfHackCurves.For(sav, state.Rules, curveNames));
 		return state;
 	}
 

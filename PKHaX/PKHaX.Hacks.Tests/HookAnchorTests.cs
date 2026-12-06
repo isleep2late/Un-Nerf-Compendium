@@ -23,7 +23,7 @@ public class HookAnchorTests
     public void EveryHookIsListed()
     {
         var hooks = Rows.Skip(1).Select(r => r[0]).Distinct().Order().ToArray();
-        Assert.Equal(["H1", "H2", "H3", "H4", "H5", "H6", "H7"], hooks);
+        Assert.Equal(["H1", "H2", "H3", "H4", "H5", "H6", "H7", "H8"], hooks);
     }
 
     [Fact]
