@@ -98,3 +98,14 @@ H7|PKHeX.Core/PKM/Shared/GBPKM.cs|GBPKM.LoadStats|stat = Math.Min(stat, (ushort)
 H7|PKHeX.Core/Legality/Verifiers/LevelVerifier.cs|LevelVerifier.Verify|data.AddLine(Get(Severity.Fishy, LevelUnNerf));
 H7|PKHeX.Core/Legality/Verifiers/EffortValueVerifier.cs|EffortValueVerifier.Verify|data.AddLine(Get(Severity.Fishy, EffortUnNerf));
 H7|PKHeX.Core/Editing/CommonEdits.cs|CommonEdits.GetMaximumEV|int remaining = UnNerfRules.EvTotal(pk.Format) - sum;
+H8|PKHeX.Core/PKM/PK5.cs|PK5.Ability|(HasWideAbility ? Data[0x43] << 8 : 0);
+H8|PKHeX.Core/PKM/PK5.cs|PK5.WideAbilityTag|public const uint WideAbilityTag = 0x01413242;
+H8|PKHeX.Core/PKM/Util/EntityFormat.cs|EntityFormat.GetFormat45|ReadUInt32LittleEndian(data[0x44..]) != PK5.WideAbilityTag
+H8|PKHeX.Core/PersonalInfo/Info/PersonalInfo5B2W2.cs|PersonalInfo5B2W2.GetAbility|(WideAbilities ? Data[0x35 + slot] << 8 : 0);
+H8|PKHeX.Core/PersonalInfo/Table/PersonalTable5B2W2.cs|PersonalTable5B2W2(Memory<byte>, ushort)|public PersonalTable5B2W2(Memory<byte> data, ushort maxSpecies) : this(data) => MaxSpecies = maxSpecies;
+H8|PKHeX.Core/Saves/SAV5B2W2.cs|SAV5B2W2|public class SAV5B2W2 : SAV5, ISaveBlock5B2W2
+H8|PKHeX.Core/PKM/Util/UnNerfRules.cs|UnNerfExperience.Linear100|public static uint Linear100(int level, byte growth)
+H8|PKHeX.Core/PKM/Util/UnNerfRules.cs|UnNerfExperience.CurveFor|r.Curve == UnNerfExpCurve.Linear100) ? r.Curve : UnNerfExpCurve.Formula;
+H8|PKHeX.Core/Game/GameStrings/FilteredGameDataSource.cs|FilteredGameDataSource.GetAbilityItem|(uint)value < (uint)names.Length ? names[value] : $"Ability {value}"
+H8|PKHeX.Core/Editing/BattleTemplate/Showdown/ShowdownSet.cs|ShowdownSet.GetSetLines|(uint)Ability < (uint)strings.Ability.Count ? strings.Ability[Ability] : $"Ability {Ability}"
+H8|PKHeX.Core/Saves/Util/SaveExtensions.cs|SaveExtensions.GetSaveFileErrata|if (pk.Ability > strings.Ability.Count && pk.Ability > sav.MaxAbilityID)

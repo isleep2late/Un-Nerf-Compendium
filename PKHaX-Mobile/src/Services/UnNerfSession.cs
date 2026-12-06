@@ -94,7 +94,7 @@ public static class UnNerfSession
 			state = UnNerfSaveRules.Resolve(sav, null, UnNerfEvidence.None);
 		}
 		State = state;
-		UnNerfRules.Set(sav.Generation == 3 ? UnNerfHackCurves.Apply(state.Rules, Variant) : state.Rules);
+		UnNerfRules.Set(UnNerfHackCurves.For(sav, state.Rules, Variant)); // PKHaX
 		return state;
 	}
 

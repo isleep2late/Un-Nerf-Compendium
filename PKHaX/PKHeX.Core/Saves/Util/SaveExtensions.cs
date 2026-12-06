@@ -76,7 +76,7 @@ public static class SaveExtensions
                     errata.Add($"{MsgIndexMoveGame} {movestr[move]}");
             }
 
-            if (pk.Ability > strings.Ability.Count)
+            if (pk.Ability > strings.Ability.Count && pk.Ability > sav.MaxAbilityID) // PKHaX
                 errata.Add($"{MsgIndexAbilityRange} {pk.Ability}");
             else if (pk.Ability > sav.MaxAbilityID)
                 errata.Add($"{MsgIndexAbilityGame} {strings.Ability[pk.Ability]}");

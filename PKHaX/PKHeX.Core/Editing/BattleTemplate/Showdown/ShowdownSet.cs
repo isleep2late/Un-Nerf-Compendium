@@ -559,7 +559,7 @@ public sealed class ShowdownSet : IBattleTemplate
                 result.Add(GetStringFirstLine(FormName, settings));
                 break;
             case BattleTemplateToken.Ability when (uint)Ability < strings.Ability.Count:
-                result.Add(cfg.Push(BattleTemplateToken.Ability, strings.Ability[Ability]));
+                result.Add(cfg.Push(BattleTemplateToken.Ability, (uint)Ability < (uint)strings.Ability.Count ? strings.Ability[Ability] : $"Ability {Ability}")); // PKHaX
                 break;
             case BattleTemplateToken.Nature when (uint)Nature < strings.Natures.Count:
                 result.Add(cfg.Push(token, strings.Natures[(byte)Nature]));

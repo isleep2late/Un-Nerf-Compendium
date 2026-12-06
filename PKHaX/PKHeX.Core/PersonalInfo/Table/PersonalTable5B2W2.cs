@@ -10,9 +10,11 @@ public sealed class PersonalTable5B2W2 : IPersonalTable, IPersonalTable<Personal
 {
     private readonly PersonalInfo5B2W2[] Table;
     private const int SIZE = PersonalInfo5B2W2.SIZE;
-    private const ushort MaxSpecies = Legal.MaxSpeciesID_5;
+    private readonly ushort MaxSpecies = Legal.MaxSpeciesID_5; // PKHaX
     public ushort MaxSpeciesID => MaxSpecies;
     public int Count => Table.Length;
+
+    public PersonalTable5B2W2(Memory<byte> data, ushort maxSpecies) : this(data) => MaxSpecies = maxSpecies; // PKHaX
 
     public PersonalTable5B2W2(Memory<byte> data)
     {

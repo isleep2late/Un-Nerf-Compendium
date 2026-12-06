@@ -384,6 +384,15 @@ public static class UnNerfHackCurves
         return UnNerfExpCurve.Formula;
     }
 
+    public static UnNerfRuleSet For(SaveFile sav, UnNerfRuleSet rules, params string?[] names)
+    {
+        ArgumentNullException.ThrowIfNull(sav);
+        ArgumentNullException.ThrowIfNull(rules);
+        if (sav is PKHaX.Hacks.Saves.Boundless.BoundlessSave)
+            return rules.Level255 ? rules with { Curve = UnNerfExpCurve.Linear100 } : rules;
+        return sav.Generation == 3 ? Apply(rules, names) : rules;
+    }
+
     public static UnNerfRuleSet Apply(UnNerfRuleSet rules, params string?[] names)
     {
         ArgumentNullException.ThrowIfNull(rules);

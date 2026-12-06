@@ -148,7 +148,7 @@ public sealed class FilteredGameDataSource
     }
 
     public static ComboItem GetAbilityItem(ReadOnlySpan<string> names, int value, char suffix)
-        => GetAbilityItem(names[value], suffix, value);
+        => GetAbilityItem((uint)value < (uint)names.Length ? names[value] : $"Ability {value}", suffix, value); // PKHaX
 
     public static ComboItem GetAbilityItem(string name, char suffix, int value)
     {
