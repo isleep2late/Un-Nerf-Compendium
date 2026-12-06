@@ -138,16 +138,17 @@ build each version is in `PKHaX/PKHaX_README.md`.
 There are three versions: Windows, Linux, and the phone app (Android and iOS). They use the same save code and
 the same ROM hack library, but not every version has every page (see the notes).
 
-| Version | Release file (to be attached, see below) | Notes |
+| Version | Release file | Notes |
 |---|---|---|
 | Windows (x64) | `PKHaX_win-x64_net10.zip` | Unzip and run `PKHaX.exe`. Needs the .NET 10 Desktop Runtime. **NOT VERIFIED:** this version has not been run on Windows. |
 | Linux (x64) | `PKHaX-linux-x64.tar.gz` | The program inside is one self-contained file, no runtime needed: `tar -xzf PKHaX-linux-x64.tar.gz`, then `./PKHaX-linux-x64/PKHaX`. A smaller window: no event flags, mystery gifts, batch editor, box layout tools, legality panel, Enigma Berry page or Export profile. Run only with Unbound, on an earlier build of this version. |
 | Android | `PKHaX.apk` | See "PKHaX Mobile" below. Run in an Android emulator only, not yet on a phone. |
 | iOS | `PKHaX-unsigned.ipa` | See "PKHaX Mobile" below. **NOT VERIFIED:** no iOS build with ROM hack support has been made or run yet. |
 
-The builds with ROM hack support will be attached to the rolling **PKHaX** release:
-https://github.com/isleep2late/Un-Nerf-Compendium/releases/tag/PKHaX. Files on that release dated before
-2026-11-22 are older builds without ROM hack support.
+All four are on the rolling **PKHaX** release:
+https://github.com/isleep2late/Un-Nerf-Compendium/releases/tag/PKHaX. The Windows and Linux files there
+are built on PKHeX 26.12.02. `PKHaX.apk` and `PKHaX-unsigned.ipa` there are still the 2026-11-22 builds until new
+ones are attached.
 
 The Windows exe does not work under Wine 9.0 (any menu stops it), so it is not a way to run PKHaX on Linux; use
 the Linux version.
@@ -375,8 +376,8 @@ tap a Pokemon to edit species, level, ability (the full list, so Gen-3 any-abili
 desktop), shiny and moves. **Illegal-edit mode is on by default**, which is the whole point of the `HaX`
 spelling; a legality read-out is shown but never blocks a write.
 
-Grab `PKHaX.apk` (Android) or `PKHaX-unsigned.ipa` (iOS) from the release assets (the copies there dated
-2026-10-05 have no ROM hack support; the new APK will be attached there, and no new iOS build exists yet). Android installs
+Grab `PKHaX.apk` (Android) or `PKHaX-unsigned.ipa` (iOS) from the release assets (the copies there are
+the 2026-11-22 builds until new ones are attached). Android installs
 directly — enable "install unknown apps" for your browser or file manager. The iOS build is unsigned, so
 sideload it with **AltStore**, **Sideloadly** or **iMazing**, which re-sign it with your own Apple ID; if
 you have a paid Apple Developer account you can instead build an ad-hoc signed copy yourself (see

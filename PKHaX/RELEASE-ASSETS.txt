@@ -3,6 +3,6 @@ One row per asset on the rolling PKHaX release: the asset name, then its sha256 
 A row whose second field is - has no proven build yet. tools/compendium/check-release.sh --assets reads the first two fields only.
 
 PKHaX_win-x64_net10.zip ea71c5d75b94f0cc5b5552c612504ad8d0855650ea0df92cec90277d6bb506ff PKHaX/build_pkhax.sh on gyarados from the landing commit; the workflow uploads it and the PKHaX.exe inside it
-PKHaX-linux-x64.tar.gz fb3f46dc868b3e167bc4b33ab77ad3c7decc1013f1a81c76962a62003f61b713 ./build.sh pkhax-linux on gyarados, the build the Xvfb check ran; attached by hand with gh release upload PKHaX --clobber
+PKHaX-linux-x64.tar.gz c050ed11a2e136e1329f16e54916da51eb56bce6adbc0d663e8f72d3895bad5c ./build.sh pkhax-linux on gyarados, the build the Xvfb check ran; attached by hand with gh release upload PKHaX --clobber
 PKHaX.apk ae590cd63765a969b1e2fa43ee0ae5ff036d316732d555fa4b9fe33680780c1e the owner's publish script with the existing key; attached by hand
 PKHaX-unsigned.ipa 68e79324eebfa4c527774325d295fde678229af8cb40338e87805e83bf611625 build-mobile.yml artifact, collected by hand
