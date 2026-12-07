@@ -39,6 +39,12 @@
    "description": "Removes the Eternal Battle Reverie's limits on which Pokemon you may bring.",
    "requires": [],
    "conflicts": []
+  },
+  {
+   "block": "PCEVENTS",
+   "description": "Every time you enter a Pokemon Center, a Mystery Gift delivery hands over one real event Pokemon you have not received yet, picked at random; each comes once, and with a full party it waits.",
+   "requires": [],
+   "conflicts": []
   }
  ],
  "games": [
@@ -4100,7 +4106,8 @@
     "FACILITYHACKMONS",
     "FACILITYHACKMONS_POOL",
     "REMATCH",
-    "REMATCH_POOL"
+    "REMATCH_POOL",
+    "PCEVENTS"
    ],
    "built": [
     "LEVEL255",
@@ -4109,12 +4116,13 @@
     "FACILITYHACKMONS",
     "FACILITYHACKMONS_POOL",
     "REMATCH",
-    "REMATCH_POOL"
+    "REMATCH_POOL",
+    "PCEVENTS"
    ],
    "detail": {
     "path": "is2l/addons/pokemon-emerald-fd40ba24.json",
-    "size": 3965,
-    "sha256": "de056a382a0043145d972252d32be6b31c046f56d50423345c586905ea82e60d"
+    "size": 4555,
+    "sha256": "4e4223eff944ba1080753944299cec7c68d7374c7ec095c00eddc90d994a9bed"
    }
   },
   {

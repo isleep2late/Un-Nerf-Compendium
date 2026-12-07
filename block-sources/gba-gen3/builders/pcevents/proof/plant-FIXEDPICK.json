@@ -1,0 +1,29 @@
+{
+ "rom": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/emerald/roms/plant-FIXEDPICK.gba",
+ "romSha1": "4dc114bce672ab2490288079bb0c6cc123fdd9d6",
+ "checks": {
+  "P5_choice_varies_with_rng": {
+   "picks": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "species": [
+    "Metang",
+    "Metang",
+    "Metang",
+    "Metang",
+    "Metang",
+    "Metang",
+    "Metang",
+    "Metang"
+   ],
+   "result": "FAIL"
+  }
+ }
+}

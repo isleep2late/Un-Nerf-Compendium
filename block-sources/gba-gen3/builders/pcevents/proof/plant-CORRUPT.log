@@ -1,0 +1,4 @@
+P1_entry_gives_one_gift PASS {"walkFrames": 94, "settle": 449, "scriptRan": true, "result": 1, "countBefore": 2, "countAfter": 3, "bitsBefore": 0, "bitsAfter": 256, "new": [8]}
+P2_gift_matches_template_and_pkhex_legal FAIL {"slot": 8, "eventKey": "emerald-0051", "species": "Pikachu", "ot": "10ANNIV", "tid": 6227, "moves": ["Thunderbolt", "Agility", "Thunder", "Light Screen"], "ribbons": [], "pidiv": "BACD", "encounter": "Invalid", "valid": false, "diff": {"isEgg": [false, true]}}
+P3_next_entry_gives_a_different_one PASS {"first": 8, "second": [55], "result": 1, "countBefore": 3, "countAfter": 4}
+SUMMARY FAIL P2_gift_matches_template_and_pkhex_legal
