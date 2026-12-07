@@ -4149,7 +4149,8 @@
     "FACILITYHACKMONS",
     "FACILITYHACKMONS_POOL",
     "REMATCH",
-    "REMATCH_POOL"
+    "REMATCH_POOL",
+    "PCEVENTS"
    ],
    "built": [
     "LEVEL255",
@@ -4158,12 +4159,13 @@
     "FACILITYHACKMONS",
     "FACILITYHACKMONS_POOL",
     "REMATCH",
-    "REMATCH_POOL"
+    "REMATCH_POOL",
+    "PCEVENTS"
    ],
    "detail": {
     "path": "is2l/addons/pokemon-firered-62d3676e.json",
-    "size": 3985,
-    "sha256": "1fbb0e204b62fc63ece3d62a29d629726b2c223c2671d073e54b40d98b480200"
+    "size": 4578,
+    "sha256": "76ea445692f9ac0f43003c6b5cfdbb28c322ed20e8ff9ddf19a3517b2ed914fe"
    }
   },
   {
@@ -4190,7 +4192,8 @@
     "FACILITYHACKMONS",
     "FACILITYHACKMONS_POOL",
     "REMATCH",
-    "REMATCH_POOL"
+    "REMATCH_POOL",
+    "PCEVENTS"
    ],
    "built": [
     "LEVEL255",
@@ -4199,12 +4202,13 @@
     "FACILITYHACKMONS",
     "FACILITYHACKMONS_POOL",
     "REMATCH",
-    "REMATCH_POOL"
+    "REMATCH_POOL",
+    "PCEVENTS"
    ],
    "detail": {
     "path": "is2l/addons/pokemon-leafgreen-43b26fa1.json",
-    "size": 4011,
-    "sha256": "61a2231158dbabb7fb833561517df15b609c6c37a8941f112eaa10f13885124b"
+    "size": 4608,
+    "sha256": "3f8c8c966bd7ba25221160f8174033b4a62712f87e70b1bba8d4d8a7c1f967a7"
    }
   },
   {

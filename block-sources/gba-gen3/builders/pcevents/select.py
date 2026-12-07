@@ -19,7 +19,13 @@ def lang_rank(row, lang):
     return None
 
 
-def select(path, lang):
+def version_ok(row, version):
+    if not version or row.get("versions", "all") == "all":
+        return True
+    return version in [v.strip() for v in row["versions"].split(",")]
+
+
+def select(path, lang, version=None):
     rows = list(csv.DictReader(open(path, encoding="utf-8"), delimiter="\t"))
     out = []
     skipped = []
@@ -34,6 +40,8 @@ def select(path, lang):
             why = "pkhex_legal is not yes (question 11)"
         elif r["regions"].startswith("single region"):
             why = "single region (question 2)"
+        elif not version_ok(r, version):
+            why = "not on this version: " + r["versions"]
         elif r["kind"] not in GIFT_KINDS:
             why = "not a Pokemon gift (questions 4 and 7): " + r["kind"]
         elif not r["pkhex_ref"]:
@@ -52,8 +60,9 @@ def main(argv):
     ap.add_argument("--lang", default="ENG")
     ap.add_argument("--out", required=True)
     ap.add_argument("--skipped")
+    ap.add_argument("--version")
     a = ap.parse_args(argv)
-    rows, skipped = select(a.tsv, a.lang)
+    rows, skipped = select(a.tsv, a.lang, a.version)
     with open(a.out, "w", encoding="utf-8") as f:
         f.write("slot\tevent_key\tspecies\tlevel\tegg\tot\ttid\tmoves\tpkhex_ref\torder_by_language\n")
         for i, r in enumerate(rows):

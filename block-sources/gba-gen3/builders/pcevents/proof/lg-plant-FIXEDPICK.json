@@ -1,0 +1,29 @@
+{
+ "rom": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/frlg/roms/lg-plant-FIXEDPICK.gba",
+ "romSha1": "5304858010f9d1c7defdd54198d806f7bfbca931",
+ "checks": {
+  "P5_choice_varies_with_rng": {
+   "picks": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "species": [
+    "Chansey",
+    "Chansey",
+    "Chansey",
+    "Chansey",
+    "Chansey",
+    "Chansey",
+    "Chansey",
+    "Chansey"
+   ],
+   "result": "FAIL"
+  }
+ }
+}

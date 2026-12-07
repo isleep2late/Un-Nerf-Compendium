@@ -45,6 +45,9 @@ extern u8 gMapHeader[];
 extern u8 gStringVar1[];
 extern const u8 gSpeciesNames[][11];
 extern const u8 gText_EggNickname[];
+#ifdef PCE_QUESTLOG
+extern u8 gQuestLogState;
+#endif
 
 static int pce_received(u32 i)
 {
@@ -94,12 +97,21 @@ static int pce_should_offer(void)
 
 u8 pce_TryRunOnFrameMapScript(void)
 {
-    u8 *ptr = MapHeaderCheckScriptTable(pce_table.frameTag);
+    u8 *ptr;
+#ifdef PCE_QUESTLOG
+    if (gQuestLogState == 3)
+        return 0;
+#endif
+    ptr = MapHeaderCheckScriptTable(pce_table.frameTag);
     if (ptr)
     {
         ScriptContext_SetupScript(ptr);
         return 1;
     }
+#ifdef PCE_QUESTLOG
+    if (gQuestLogState >= 2)
+        return 0;
+#endif
     if (pce_should_offer())
     {
         ScriptContext_SetupScript(pce_script);

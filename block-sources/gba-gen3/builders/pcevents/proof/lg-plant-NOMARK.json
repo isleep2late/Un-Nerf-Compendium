@@ -1,0 +1,438 @@
+{
+ "rom": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/frlg/roms/lg-plant-NOMARK.gba",
+ "romSha1": "e79e1e597f868fc545825682edbd59d8677de8a6",
+ "checks": {
+  "P1_entry_gives_one_gift": {
+   "walkFrames": 94,
+   "settle": 385,
+   "scriptRan": true,
+   "result": "FAIL",
+   "countBefore": 1,
+   "countAfter": 2,
+   "bitsBefore": 0,
+   "bitsAfter": 0,
+   "new": []
+  },
+  "P7_all_gifts_once_each_no_repeat_then_nothing": {
+   "delivered": 0,
+   "distinct": 0,
+   "order": [],
+   "lastEntry": [
+    {
+     "entry": 0,
+     "result": 1,
+     "new": [],
+     "count": 2
+    },
+    {
+     "entry": 1,
+     "result": 1,
+     "new": [],
+     "count": 3
+    },
+    {
+     "entry": 2,
+     "result": 1,
+     "new": [],
+     "count": 4
+    },
+    {
+     "entry": 3,
+     "result": 1,
+     "new": [],
+     "count": 5
+    },
+    {
+     "entry": 4,
+     "result": 1,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 5,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 6,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 7,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 8,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 9,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 10,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 11,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 12,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 13,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 14,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 15,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 16,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 17,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 18,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 19,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 20,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 21,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 22,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 23,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 24,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 25,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 26,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 27,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 28,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 29,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 30,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 31,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 32,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 33,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 34,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 35,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 36,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 37,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 38,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 39,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 40,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 41,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 42,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 43,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 44,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 45,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 46,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 47,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 48,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 49,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 50,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 51,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 52,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 53,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 54,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 55,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 56,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 57,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 58,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 59,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 60,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 61,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 62,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 63,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 64,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 65,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 66,
+     "result": 2,
+     "new": [],
+     "count": 6
+    },
+    {
+     "entry": 67,
+     "result": 2,
+     "new": [],
+     "count": 6
+    }
+   ],
+   "result": "FAIL"
+  },
+  "P8_every_delivered_gift_pkhex_legal_and_matches_template": {
+   "checked": 0,
+   "bad": [],
+   "result": "FAIL"
+  }
+ }
+}

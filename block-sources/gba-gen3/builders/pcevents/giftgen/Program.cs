@@ -89,7 +89,7 @@ static class GiftGen
         return o.ToArray();
     }
 
-    static int Gen(string selected, string outPath, int lang, int tries)
+    static int Gen(string selected, string outPath, int lang, int tries, GameVersion version, string game)
     {
         var lines = File.ReadAllLines(selected);
         var head = lines[0].Split('\t');
@@ -122,7 +122,7 @@ static class GiftGen
             LegalityAnalysis la = null;
             for (int i = 0; i < tries; i++)
             {
-                pk = (PK3)pick.ConvertToPKM(Trainer(GameVersion.E, lang), EncounterCriteria.Unrestricted);
+                pk = (PK3)pick.ConvertToPKM(Trainer(version, lang), EncounterCriteria.Unrestricted);
                 pk.RefreshChecksum();
                 la = new LegalityAnalysis(pk);
                 if (la.Valid) break;
@@ -148,7 +148,7 @@ static class GiftGen
                 pkm = Describe(pk, la),
             });
         }
-        var doc = new { schema = "is2l/gen3-pc-events@1", game = "emerald", language = lang, source = Path.GetFileName(selected), gifts };
+        var doc = new { schema = "is2l/gen3-pc-events@1", game, language = lang, source = Path.GetFileName(selected), gifts };
         File.WriteAllText(outPath, JsonSerializer.Serialize(doc, new JsonSerializerOptions { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }));
         Console.WriteLine($"gifts={gifts.Count} invalid={bad}");
         return bad == 0 ? 0 : 1;
@@ -171,12 +171,13 @@ static class GiftGen
     static int Main(string[] args)
     {
         if (args.Length >= 3 && args[0] == "gen")
-            return Gen(args[1], args[2], args.Length > 3 ? int.Parse(args[3]) : 2, 50);
+            return Gen(args[1], args[2], args.Length > 3 ? int.Parse(args[3]) : 2, 50,
+                args.Length > 4 ? Enum.Parse<GameVersion>(args[4]) : GameVersion.E, args.Length > 5 ? args[5] : "emerald");
         if (args.Length >= 2 && args[0] == "check")
             return Check(args.Skip(1).ToArray());
         if (args.Length >= 2 && args[0] == "checkfile")
             return Check(File.ReadAllLines(args[1]).Where(l => l.Trim().Length > 0).ToArray());
-        Console.Error.WriteLine("usage: gen <selected.tsv> <out.json> [language] | check <hex...> | checkfile <file>");
+        Console.Error.WriteLine("usage: gen <selected.tsv> <out.json> [language] [version] [game] | check <hex...> | checkfile <file>");
         return 2;
     }
 }

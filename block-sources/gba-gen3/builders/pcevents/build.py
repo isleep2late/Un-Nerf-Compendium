@@ -25,9 +25,29 @@ GAMES = {
         "entryLayouts": [61, 71, 270],
         "stayLayouts": [62],
         "hook": "TryRunOnFrameMapScript",
+        "hookHead": "00b50220fff7aeff",
+        "tagAt": 2,
         "fanfare": 370,
+        "defines": [],
     },
 }
+FRLG = {
+    "region": 0xF00000,
+    "regionLen": 0x8000,
+    "visitRam": 0x0203FF00,
+    "ramEnd": 0x0203FB8C,
+    "vars": [0x40C0, 0x40C1, 0x40C2, 0x40C3, 0x40C4],
+    "entryLayouts": [8, 212, 271],
+    "stayLayouts": [9, 316],
+    "hook": "TryRunOnFrameMapScript",
+    "hookHead": "00b50648007803280ad00220fff7aaff",
+    "tagAt": 10,
+    "fanfare": 258,
+    "defines": ["PCE_QUESTLOG"],
+}
+PRET_FRLG = "/home/gyarados/AI/is2l-cloud/cache/pret-frlg-build/pokefirered/"
+GAMES["firered"] = dict(FRLG, elf=PRET_FRLG + "pokefirered.elf", cleanSha1="41cb23d8dccc8ebd7c649cd8fbb58eeace6e2fdc")
+GAMES["leafgreen"] = dict(FRLG, elf=PRET_FRLG + "pokeleafgreen.elf", cleanSha1="574fa542ffebb14be69902d1d36f1ec0a4afd71e")
 
 SYMS = ["MapHeaderCheckScriptTable", "ScriptContext_SetupScript", "GetVarPointer", "Random", "SetMonData",
         "GetMonData2", "GetSetPokedexFlag", "SpeciesToNationalPokedexNum", "CompactPartySlots",
@@ -92,11 +112,12 @@ def asm_bytes(b):
     return "\n".join("    .byte " + ",".join("0x%02x" % x for x in b[i:i + 16]) for i in range(0, len(b), 16))
 
 
-def frame_tag(rom, addr):
-    head = struct.unpack_from("<HH", rom, addr - GBA)
-    if head[0] != 0xB500 or head[1] & 0xFF00 != 0x2000:
-        raise BuildError("%s does not start push {lr}; movs r0, #tag" % hex(addr))
-    return head[1] & 0xFF
+def frame_tag(rom, addr, at=2):
+    head = struct.unpack_from("<H", rom, addr - GBA)[0]
+    mov = struct.unpack_from("<H", rom, addr - GBA + at)[0]
+    if head != 0xB500 or mov & 0xFF00 != 0x2000:
+        raise BuildError("%s does not hold push {lr} and movs r0, #tag at +%d" % (hex(addr), at))
+    return mov & 0xFF
 
 
 def make_data_s(g, gifts):
@@ -150,7 +171,7 @@ def compile_blob(g, gifts, bdir, defines=()):
     syms = symbols(g["elf"])
     base = GBA + g["region"]
     defs = []
-    for n in SYMS:
+    for n in SYMS + (["gQuestLogState"] if "PCE_QUESTLOG" in defines else []):
         if n not in syms:
             raise BuildError("symbol %s missing" % n)
         v = syms[n] | (1 if n in FUNCS else 0)
@@ -191,15 +212,15 @@ def hook_bytes(addr, target):
 def patch(base_rom, g, gifts, bdir, defines=()):
     rom = bytearray(base_rom)
     g = dict(g)
-    g["frameTag"] = frame_tag(rom, symbols(g["elf"])[g["hook"]])
-    blob, own, syms = compile_blob(g, gifts, bdir, defines)
+    g["frameTag"] = frame_tag(rom, symbols(g["elf"])[g["hook"]], g["tagAt"])
+    blob, own, syms = compile_blob(g, gifts, bdir, list(g["defines"]) + list(defines))
     off = g["region"]
     if rom[off:off + g["regionLen"]] != b"\xff" * g["regionLen"]:
         raise BuildError("region 0x%X is not free in the base ROM" % off)
     hook = syms[g["hook"]] - GBA
-    clean_head = bytes.fromhex("00b50220fff7aeff")
-    if bytes(rom[hook:hook + 8]) != clean_head:
-        raise BuildError("hook site %s holds %s, not the retail bytes" % (g["hook"], rom[hook:hook + 8].hex()))
+    clean_head = bytes.fromhex(g["hookHead"])
+    if bytes(rom[hook:hook + len(clean_head)]) != clean_head:
+        raise BuildError("hook site %s holds %s, not the retail bytes" % (g["hook"], rom[hook:hook + len(clean_head)].hex()))
     rom[off:off + len(blob)] = blob
     rom[hook:hook + 8] = hook_bytes(hook + GBA, own["pce_TryRunOnFrameMapScript"])
     script = own["pce_script"] - GBA

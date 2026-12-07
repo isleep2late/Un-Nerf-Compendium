@@ -10,8 +10,8 @@
   },
   "addons": {
    "path": "is2l/addons.json",
-   "size": 144755,
-   "sha256": "42681eb47ac65d6ca792123d16f7edba9994202e29da5c8357dfb40f0aa96f07"
+   "size": 144819,
+   "sha256": "0217ac380e5521288b9b42898b0f67087e0a9cc451ccbab34fe6f1c46152a270"
   },
   "signatures": {
    "path": "is2l/caps-signatures.json",
@@ -30,7 +30,7 @@
   }
  },
  "counts": {
-  "patch_files": 3824,
+  "patch_files": 3826,
   "addon_games": 164
  }
 }
