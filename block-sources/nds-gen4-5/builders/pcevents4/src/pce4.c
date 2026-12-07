@@ -27,7 +27,7 @@ extern void pce4_FreePgtSlotOrig(int slot);
 
 static u8 *mg(void) { return *pce4_sMysteryGift; }
 static u8 *pgt(int s) { return mg() + 256 + s * PGT_SIZE; }
-static int received(int id) { return (mg()[id >> 3] >> (id & 7)) & 1; }
+static int received(int id) { return id < 0 || id > 2047 || ((mg()[id >> 3] >> (id & 7)) & 1); }
 static struct pce4_entry *ent(int i) { return (struct pce4_entry *)((u8 *)&pce4_tab + sizeof(struct pce4_table)) + i; }
 
 static int tag_of(int s)
