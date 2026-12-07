@@ -24,7 +24,9 @@ struct PceTable
 
 extern const struct PceTable pce_table;
 extern const u8 pce_script[];
+#ifdef PCE_ONENTRY
 extern volatile u32 pce_visit;
+#endif
 
 extern u8 *MapHeaderCheckScriptTable(u8 tag);
 extern void ScriptContext_SetupScript(const u8 *script);
@@ -70,6 +72,7 @@ static u32 pce_left(void)
     return n;
 }
 
+#ifdef PCE_ONENTRY
 static int pce_layout_in(u32 n)
 {
     u16 id = *(u16 *)(gMapHeader + 0x12);
@@ -119,6 +122,8 @@ u8 pce_TryRunOnFrameMapScript(void)
     }
     return 0;
 }
+
+#endif
 
 void pce_deliver(void)
 {

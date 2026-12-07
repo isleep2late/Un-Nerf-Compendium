@@ -1,0 +1,25 @@
+{
+ "rom": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/emerald/roms/plant-BLOCKPATH.gba",
+ "romSha1": "cf74fd9a07d78f0694261e4413da6c026e054c7b",
+ "checks": {
+  "P12_counter_pc_stairs_door_still_work": {
+   "entry": [
+    7,
+    8
+   ],
+   "counter": [
+    7,
+    7
+   ],
+   "nurseScriptRan": true,
+   "pc": [
+    10,
+    7
+   ],
+   "pcScriptRan": true,
+   "reached2F": false,
+   "outThroughDoor": 82,
+   "result": "FAIL"
+  }
+ }
+}

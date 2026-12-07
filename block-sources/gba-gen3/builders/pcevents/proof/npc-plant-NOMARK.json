@@ -1,0 +1,462 @@
+{
+ "rom": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/emerald/roms/plant-NOMARK.gba",
+ "romSha1": "2e0382b2b4bff9be7443b5b662d1dfd95699144a",
+ "checks": {
+  "P1_talk_gives_exactly_one_gift": {
+   "settle": 321,
+   "scriptRan": true,
+   "result": "FAIL",
+   "countBefore": 2,
+   "countAfter": 3,
+   "bitsBefore": 0,
+   "bitsAfter": 0,
+   "new": []
+  },
+  "P7_all_gifts_once_each_then_short_nothing_line": {
+   "delivered": 0,
+   "distinct": 0,
+   "lastTalk": [
+    {
+     "talk": 0,
+     "result": 1,
+     "new": [],
+     "count": 3,
+     "scriptRan": true
+    },
+    {
+     "talk": 1,
+     "result": 1,
+     "new": [],
+     "count": 4,
+     "scriptRan": true
+    },
+    {
+     "talk": 2,
+     "result": 1,
+     "new": [],
+     "count": 5,
+     "scriptRan": true
+    },
+    {
+     "talk": 3,
+     "result": 1,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 4,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 5,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 6,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 7,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 8,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 9,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 10,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 11,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 12,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 13,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 14,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 15,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 16,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 17,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 18,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 19,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 20,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 21,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 22,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 23,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 24,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 25,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 26,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 27,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 28,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 29,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 30,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 31,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 32,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 33,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 34,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 35,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 36,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 37,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 38,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 39,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 40,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 41,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 42,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 43,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 44,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 45,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 46,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 47,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 48,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 49,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 50,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 51,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 52,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 53,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 54,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 55,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 56,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 57,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 58,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 59,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 60,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 61,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    }
+   ],
+   "result": "FAIL"
+  },
+  "P8_every_delivered_gift_pkhex_legal_and_matches_template": {
+   "checked": 0,
+   "bad": [],
+   "result": "FAIL"
+  }
+ }
+}
