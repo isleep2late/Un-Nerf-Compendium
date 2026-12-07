@@ -1,0 +1,901 @@
+{
+ "npc": {
+  "rejected": {
+   "5.4": {
+    "11,9": [
+     "not walkable",
+     "not reachable from the door"
+    ]
+   },
+   "6.5": {
+    "11,9": [
+     "not walkable",
+     "not reachable from the door"
+    ],
+    "10,8": [
+     "inside an NPC's spot or walk range"
+    ],
+    "11,8": [
+     "inside an NPC's spot or walk range"
+    ]
+   },
+   "7.3": {
+    "11,9": [
+     "not walkable",
+     "not reachable from the door"
+    ]
+   },
+   "8.0": {
+    "11,9": [
+     "not walkable",
+     "not reachable from the door"
+    ]
+   },
+   "9.1": {
+    "11,9": [
+     "not walkable",
+     "not reachable from the door"
+    ]
+   },
+   "10.12": {
+    "11,9": [
+     "not walkable",
+     "not reachable from the door"
+    ]
+   },
+   "11.5": {
+    "11,9": [
+     "not walkable",
+     "not reachable from the door"
+    ]
+   },
+   "12.5": {
+    "11,9": [
+     "not walkable",
+     "not reachable from the door"
+    ],
+    "10,8": [
+     "inside an NPC's spot or walk range"
+    ]
+   },
+   "13.0": {
+    "11,9": [
+     "not walkable",
+     "not reachable from the door"
+    ],
+    "10,8": [
+     "not walkable",
+     "not reachable from the door"
+    ],
+    "11,8": [
+     "not walkable",
+     "not reachable from the door"
+    ],
+    "12,8": [
+     "not walkable",
+     "not reachable from the door"
+    ]
+   },
+   "14.6": {
+    "11,9": [
+     "not walkable",
+     "not reachable from the door"
+    ]
+   },
+   "16.0": {
+    "11,9": [
+     "not walkable",
+     "not reachable from the door"
+    ]
+   },
+   "21.0": {
+    "11,9": [
+     "not walkable",
+     "not reachable from the door"
+    ]
+   },
+   "31.3": {
+    "11,9": [
+     "not walkable",
+     "not reachable from the door"
+    ]
+   },
+   "33.2": {
+    "11,9": [
+     "not walkable",
+     "not reachable from the door"
+    ]
+   },
+   "34.1": {
+    "11,9": [
+     "not walkable",
+     "not reachable from the door"
+    ]
+   },
+   "35.1": {
+    "11,9": [
+     "not walkable",
+     "not reachable from the door"
+    ]
+   },
+   "36.0": {
+    "11,9": [
+     "not walkable",
+     "not reachable from the door"
+    ]
+   },
+   "37.0": {
+    "11,9": [
+     "not walkable",
+     "not reachable from the door"
+    ]
+   }
+  },
+  "gfx": 69,
+  "maps": [
+   {
+    "map": "5.4",
+    "tile": [
+     10,
+     8
+    ],
+    "header": "0x08350E30",
+    "events": "0x08F02038",
+    "localId": 5,
+    "elevation": 3
+   },
+   {
+    "map": "6.5",
+    "tile": [
+     12,
+     8
+    ],
+    "header": "0x08350EF4",
+    "events": "0x08F0210C",
+    "localId": 8,
+    "elevation": 3
+   },
+   {
+    "map": "7.3",
+    "tile": [
+     10,
+     8
+    ],
+    "header": "0x08350F9C",
+    "events": "0x08F021E0",
+    "localId": 8,
+    "elevation": 3
+   },
+   {
+    "map": "8.0",
+    "tile": [
+     10,
+     8
+    ],
+    "header": "0x08351060",
+    "events": "0x08F02284",
+    "localId": 6,
+    "elevation": 3
+   },
+   {
+    "map": "9.1",
+    "tile": [
+     10,
+     8
+    ],
+    "header": "0x08351124",
+    "events": "0x08F02358",
+    "localId": 8,
+    "elevation": 3
+   },
+   {
+    "map": "10.12",
+    "tile": [
+     10,
+     8
+    ],
+    "header": "0x08351338",
+    "events": "0x08F023E4",
+    "localId": 5,
+    "elevation": 3
+   },
+   {
+    "map": "11.5",
+    "tile": [
+     10,
+     8
+    ],
+    "header": "0x083514A4",
+    "events": "0x08F02470",
+    "localId": 5,
+    "elevation": 3
+   },
+   {
+    "map": "12.5",
+    "tile": [
+     11,
+     8
+    ],
+    "header": "0x083515BC",
+    "events": "0x08F02544",
+    "localId": 8,
+    "elevation": 3
+   },
+   {
+    "map": "13.0",
+    "tile": [
+     13,
+     16
+    ],
+    "header": "0x08351610",
+    "events": "0x08F02630",
+    "localId": 9,
+    "elevation": 3
+   },
+   {
+    "map": "14.6",
+    "tile": [
+     10,
+     8
+    ],
+    "header": "0x083516F0",
+    "events": "0x08F026EC",
+    "localId": 7,
+    "elevation": 3
+   },
+   {
+    "map": "16.0",
+    "tile": [
+     10,
+     8
+    ],
+    "header": "0x083517D0",
+    "events": "0x08F027A8",
+    "localId": 7,
+    "elevation": 3
+   },
+   {
+    "map": "21.0",
+    "tile": [
+     10,
+     8
+    ],
+    "header": "0x083518B0",
+    "events": "0x08F0284C",
+    "localId": 6,
+    "elevation": 3
+   },
+   {
+    "map": "31.3",
+    "tile": [
+     10,
+     8
+    ],
+    "header": "0x08351AFC",
+    "events": "0x08F02908",
+    "localId": 7,
+    "elevation": 3
+   },
+   {
+    "map": "32.0",
+    "tile": [
+     11,
+     9
+    ],
+    "header": "0x08351B6C",
+    "events": "0x08F029C4",
+    "localId": 7,
+    "elevation": 3
+   },
+   {
+    "map": "33.2",
+    "tile": [
+     10,
+     8
+    ],
+    "header": "0x08351C30",
+    "events": "0x08F02A38",
+    "localId": 4,
+    "elevation": 3
+   },
+   {
+    "map": "34.1",
+    "tile": [
+     10,
+     8
+    ],
+    "header": "0x08351CA0",
+    "events": "0x08F02AC4",
+    "localId": 5,
+    "elevation": 3
+   },
+   {
+    "map": "35.1",
+    "tile": [
+     10,
+     8
+    ],
+    "header": "0x08351D80",
+    "events": "0x08F02B50",
+    "localId": 5,
+    "elevation": 3
+   },
+   {
+    "map": "36.0",
+    "tile": [
+     10,
+     8
+    ],
+    "header": "0x08351E44",
+    "events": "0x08F02BF4",
+    "localId": 6,
+    "elevation": 3
+   },
+   {
+    "map": "37.0",
+    "tile": [
+     10,
+     8
+    ],
+    "header": "0x08351ED0",
+    "events": "0x08F02C80",
+    "localId": 5,
+    "elevation": 3
+   }
+  ],
+  "script": "0x08F00044"
+ },
+ "region": "0xF00000",
+ "blobLen": 11412,
+ "table": "0x08F00230",
+ "script": "0x08F00010",
+ "deliver": "0x08F01D9C",
+ "vars": [
+  "0x40C0",
+  "0x40C1",
+  "0x40C2",
+  "0x40C3",
+  "0x40C4"
+ ],
+ "gifts": 67,
+ "baseSha1": "62d3676e5ec824aa83b53b27544a7265dee8d466",
+ "outSha1": "acf658885118aeedde65a0c22c0e9de10a6ef05b",
+ "slots": [
+  {
+   "slot": 0,
+   "eventKey": "firered-leafgreen-0019",
+   "species": "Chansey",
+   "egg": true,
+   "recipientOT": true,
+   "recipientID": true
+  },
+  {
+   "slot": 1,
+   "eventKey": "firered-leafgreen-0020",
+   "species": "Drowzee",
+   "egg": true,
+   "recipientOT": true,
+   "recipientID": true
+  },
+  {
+   "slot": 2,
+   "eventKey": "firered-leafgreen-0021",
+   "species": "Exeggcute",
+   "egg": true,
+   "recipientOT": true,
+   "recipientID": true
+  },
+  {
+   "slot": 3,
+   "eventKey": "firered-leafgreen-0022",
+   "species": "Farfetch\u2019d",
+   "egg": true,
+   "recipientOT": true,
+   "recipientID": true
+  },
+  {
+   "slot": 4,
+   "eventKey": "firered-leafgreen-0023",
+   "species": "Kangaskhan",
+   "egg": true,
+   "recipientOT": true,
+   "recipientID": true
+  },
+  {
+   "slot": 5,
+   "eventKey": "firered-leafgreen-0024",
+   "species": "Lickitung",
+   "egg": true,
+   "recipientOT": true,
+   "recipientID": true
+  },
+  {
+   "slot": 6,
+   "eventKey": "firered-leafgreen-0066",
+   "species": "Metang",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 7,
+   "eventKey": "firered-leafgreen-0067",
+   "species": "Articuno",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 8,
+   "eventKey": "firered-leafgreen-0068",
+   "species": "Charizard",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 9,
+   "eventKey": "firered-leafgreen-0069",
+   "species": "Entei",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 10,
+   "eventKey": "firered-leafgreen-0070",
+   "species": "Ho-Oh",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 11,
+   "eventKey": "firered-leafgreen-0071",
+   "species": "Latias",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 12,
+   "eventKey": "firered-leafgreen-0072",
+   "species": "Latios",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 13,
+   "eventKey": "firered-leafgreen-0073",
+   "species": "Lugia",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 14,
+   "eventKey": "firered-leafgreen-0074",
+   "species": "Pikachu",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 15,
+   "eventKey": "firered-leafgreen-0075",
+   "species": "Raikou",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 16,
+   "eventKey": "firered-leafgreen-0076",
+   "species": "Suicune",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 17,
+   "eventKey": "firered-leafgreen-0078",
+   "species": "Absol",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 18,
+   "eventKey": "firered-leafgreen-0077",
+   "species": "Absol",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 19,
+   "eventKey": "firered-leafgreen-0080",
+   "species": "Alakazam",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 20,
+   "eventKey": "firered-leafgreen-0079",
+   "species": "Alakazam",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 21,
+   "eventKey": "firered-leafgreen-0082",
+   "species": "Articuno",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 22,
+   "eventKey": "firered-leafgreen-0081",
+   "species": "Articuno",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 23,
+   "eventKey": "firered-leafgreen-0084",
+   "species": "Blastoise",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 24,
+   "eventKey": "firered-leafgreen-0083",
+   "species": "Blastoise",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 25,
+   "eventKey": "firered-leafgreen-0086",
+   "species": "Blaziken",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 26,
+   "eventKey": "firered-leafgreen-0085",
+   "species": "Blaziken",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 27,
+   "eventKey": "firered-leafgreen-0088",
+   "species": "Bulbasaur",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 28,
+   "eventKey": "firered-leafgreen-0087",
+   "species": "Bulbasaur",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 29,
+   "eventKey": "firered-leafgreen-0089",
+   "species": "Celebi",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 30,
+   "eventKey": "firered-leafgreen-0091",
+   "species": "Charizard",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 31,
+   "eventKey": "firered-leafgreen-0090",
+   "species": "Charizard",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 32,
+   "eventKey": "firered-leafgreen-0093",
+   "species": "Dragonite",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 33,
+   "eventKey": "firered-leafgreen-0092",
+   "species": "Dragonite",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 34,
+   "eventKey": "firered-leafgreen-0095",
+   "species": "Entei",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 35,
+   "eventKey": "firered-leafgreen-0094",
+   "species": "Entei",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 36,
+   "eventKey": "firered-leafgreen-0097",
+   "species": "Espeon",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 37,
+   "eventKey": "firered-leafgreen-0096",
+   "species": "Espeon",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 38,
+   "eventKey": "firered-leafgreen-0099",
+   "species": "Latias",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 39,
+   "eventKey": "firered-leafgreen-0098",
+   "species": "Latias",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 40,
+   "eventKey": "firered-leafgreen-0101",
+   "species": "Latios",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 41,
+   "eventKey": "firered-leafgreen-0100",
+   "species": "Latios",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 42,
+   "eventKey": "firered-leafgreen-0103",
+   "species": "Moltres",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 43,
+   "eventKey": "firered-leafgreen-0102",
+   "species": "Moltres",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 44,
+   "eventKey": "firered-leafgreen-0104",
+   "species": "Pikachu",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 45,
+   "eventKey": "firered-leafgreen-0106",
+   "species": "Raikou",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 46,
+   "eventKey": "firered-leafgreen-0105",
+   "species": "Raikou",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 47,
+   "eventKey": "firered-leafgreen-0108",
+   "species": "Suicune",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 48,
+   "eventKey": "firered-leafgreen-0107",
+   "species": "Suicune",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 49,
+   "eventKey": "firered-leafgreen-0110",
+   "species": "Typhlosion",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 50,
+   "eventKey": "firered-leafgreen-0109",
+   "species": "Typhlosion",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 51,
+   "eventKey": "firered-leafgreen-0112",
+   "species": "Tyranitar",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 52,
+   "eventKey": "firered-leafgreen-0111",
+   "species": "Tyranitar",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 53,
+   "eventKey": "firered-leafgreen-0114",
+   "species": "Umbreon",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 54,
+   "eventKey": "firered-leafgreen-0113",
+   "species": "Umbreon",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 55,
+   "eventKey": "firered-leafgreen-0116",
+   "species": "Zapdos",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 56,
+   "eventKey": "firered-leafgreen-0115",
+   "species": "Zapdos",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 57,
+   "eventKey": "firered-leafgreen-0117",
+   "species": "Deoxys",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 58,
+   "eventKey": "firered-leafgreen-0119",
+   "species": "Deoxys",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 59,
+   "eventKey": "firered-leafgreen-0125",
+   "species": "Pikachu",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 60,
+   "eventKey": "firered-leafgreen-0126",
+   "species": "Mew",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 61,
+   "eventKey": "firered-leafgreen-0127",
+   "species": "Mew",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 62,
+   "eventKey": "firered-leafgreen-0140",
+   "species": "Jirachi",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 63,
+   "eventKey": "firered-leafgreen-0147",
+   "species": "Pichu",
+   "egg": true,
+   "recipientOT": false,
+   "recipientID": true
+  },
+  {
+   "slot": 64,
+   "eventKey": "firered-leafgreen-0151",
+   "species": "Skitty",
+   "egg": true,
+   "recipientOT": false,
+   "recipientID": true
+  },
+  {
+   "slot": 65,
+   "eventKey": "firered-leafgreen-0152",
+   "species": "Swablu",
+   "egg": true,
+   "recipientOT": false,
+   "recipientID": true
+  },
+  {
+   "slot": 66,
+   "eventKey": "firered-leafgreen-0155",
+   "species": "Zigzagoon",
+   "egg": true,
+   "recipientOT": false,
+   "recipientID": true
+  }
+ ]
+}

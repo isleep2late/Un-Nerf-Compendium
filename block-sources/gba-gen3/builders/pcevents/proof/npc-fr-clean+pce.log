@@ -1,0 +1,15 @@
+P0_entry_has_no_auto_message_and_npc_present PASS {"entry": {"walkFrames": 94, "settle": 61, "scriptRanOnEntry": false, "result": 48879, "countSame": true, "bitsSame": true, "pos": [7, 8]}, "npc": {"i": 5, "gfx": 69, "localId": 5, "x": 10, "y": 8, "invisible": false, "offScreen": false, "sprite": 5, "facing": 3}}
+P1_talk_gives_exactly_one_gift PASS {"settle": 321, "scriptRan": true, "result": 1, "countBefore": 1, "countAfter": 2, "bitsBefore": 0, "bitsAfter": 16384, "new": [14]}
+P2_gift_matches_template_and_pkhex_legal PASS {"slot": 14, "eventKey": "firered-leafgreen-0074", "species": "Pikachu", "valid": true, "diff": {}, "pidiv": "BACD", "encounter": "Event Gift"}
+P3_talking_again_gives_a_different_one PASS {"first": 14, "second": [26], "result": 1, "countBefore": 2, "countAfter": 3}
+P4_upstairs_and_back_no_auto_gift_npc_still_there PASS {"warp2F": 75, "warp1F": 91, "map": [5, 4], "npc": {"i": 5, "gfx": 69, "localId": 5, "x": 10, "y": 8, "invisible": false, "offScreen": false, "sprite": 5, "facing": 3}}
+P5_choice_varies_with_rng PASS {"picks": [19, 38, 27, 58, 20, 7, 40, 10], "species": ["Alakazam", "Latias", "Bulbasaur", "Deoxys", "Alakazam", "Articuno", "Latios", "Ho-Oh"]}
+P6_full_party_waits_then_delivers PASS {"fullResult": 2, "partyUnchanged": true, "bitsUnchanged": true, "afterRoom": 1, "newSlot": [39]}
+P7_all_gifts_once_each_then_short_nothing_line PASS {"delivered": 67, "distinct": 67, "lastTalk": [{"talk": 67, "result": 0, "new": [], "count": 1, "scriptRan": true}]}
+P8_every_delivered_gift_pkhex_legal_and_matches_template PASS {"checked": 67, "bad": []}
+P9_old_save_loads PASS {"patched": {"overworldFrame": 4202, "pos": [6, 6, 4, 1], "vars": [0, 0, 0, 0, 0], "party": 0}, "clean": {"overworldFrame": 4202, "pos": [6, 6, 4, 1], "vars": [0, 0, 0, 0, 0], "party": 0}}
+P9b_state_made_inside_center_on_clean_rom_then_patched PASS {"objsBefore": [[0, 7, 8], [64, 7, 2], [61, 12, 5], [19, 4, 7], [18, 2, 3]], "objsAfter": [[0, 7, 8], [64, 7, 2], [61, 12, 5], [19, 4, 7], [18, 3, 3]], "npcAfterReentry": {"i": 5, "gfx": 69, "localId": 5, "x": 10, "y": 8, "invisible": false, "offScreen": false, "sprite": 5, "facing": 3}}
+P10_npc_visible_in_screenshot PASS {"npc": {"i": 5, "gfx": 69, "localId": 5, "x": 10, "y": 8, "invisible": false, "offScreen": false, "sprite": 5, "facing": 3}, "player": [7, 8], "box": [160, 64], "changedPixelsAtNpc": 174, "changedPixelsElsewhere": 0, "shots": ["/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/frlg/proof-npc/fr-clean+pce.json.npc.png", "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/frlg/proof-npc/fr-clean+pce.json.clean.png", "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/frlg/proof-npc/fr-clean+pce.json.message.png"]}
+P11_every_center_has_visible_npc_that_gives PASS {"maps": 19, "bad": {}}
+P12_counter_pc_stairs_door_still_work PASS {"entry": [7, 8], "counter": [7, 4], "nurseScriptRan": true, "pc": [11, 2], "pcScriptRan": true, "reached2F": true, "outThroughDoor": 82}
+SUMMARY ALL PASS

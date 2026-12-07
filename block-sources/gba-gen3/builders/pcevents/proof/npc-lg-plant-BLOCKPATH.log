@@ -1,0 +1,2 @@
+P12_counter_pc_stairs_door_still_work FAIL {"entry": [7, 8], "counter": [7, 7], "nurseScriptRan": true, "pc": [10, 5], "pcScriptRan": false, "reached2F": false, "outThroughDoor": 82}
+SUMMARY FAIL P12_counter_pc_stairs_door_still_work

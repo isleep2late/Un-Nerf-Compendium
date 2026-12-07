@@ -37,11 +37,9 @@ FRLG = {
     "vars": [0x40C0, 0x40C1, 0x40C2, 0x40C3, 0x40C4],
     "entryLayouts": [8, 212, 271],
     "stayLayouts": [9, 316],
-    "hook": "TryRunOnFrameMapScript",
-    "hookHead": "00b50648007803280ad00220fff7aaff",
-    "tagAt": 10,
     "fanfare": 258,
     "defines": ["PCE_QUESTLOG"],
+    "npc": {"gfx": 69, "movementType": 9, "tiles": [(11, 9), (10, 8), (11, 8), (12, 8), (13, 16)]},
 }
 PRET_FRLG = "/home/gyarados/AI/is2l-cloud/cache/pret-frlg-build/pokefirered/"
 GAMES["firered"] = dict(FRLG, elf=PRET_FRLG + "pokefirered.elf", cleanSha1="41cb23d8dccc8ebd7c649cd8fbb58eeace6e2fdc")

@@ -1,0 +1,4 @@
+P1_talk_gives_exactly_one_gift PASS {"settle": 321, "scriptRan": true, "result": 1, "countBefore": 1, "countAfter": 2, "bitsBefore": 0, "bitsAfter": 16777216, "new": [24]}
+P2_gift_matches_template_and_pkhex_legal FAIL {"slot": 24, "eventKey": "firered-leafgreen-0083", "species": "Wartortle", "valid": false, "diff": {"species": [9, 8], "isEgg": [false, true]}, "pidiv": "BACD", "encounter": "Invalid"}
+P3_talking_again_gives_a_different_one PASS {"first": 24, "second": [51], "result": 1, "countBefore": 2, "countAfter": 3}
+SUMMARY FAIL P2_gift_matches_template_and_pkhex_legal
