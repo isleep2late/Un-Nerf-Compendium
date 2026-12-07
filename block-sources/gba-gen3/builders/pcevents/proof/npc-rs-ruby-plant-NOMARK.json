@@ -1,6 +1,6 @@
 {
  "rom": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/rs/roms/ruby-npcplant-NOMARK.gba",
- "romSha1": "fd9c3aba816c2659fa86e1d5da3bd596b8e5ec90",
+ "romSha1": "7beeb262d16e924b24b39a68fc3a266d84cf7de4",
  "checks": {
   "P1_talk_gives_exactly_one_gift": {
    "settle": 305,

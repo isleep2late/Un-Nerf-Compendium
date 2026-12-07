@@ -1,6 +1,6 @@
 {
  "rom": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/emerald/roms/allchoices+pce.gba",
- "romSha1": "78856ed24c10240c01dc21e055454316ee977a4b",
+ "romSha1": "e0da65ea810991e1e2a1e8ad1f575e6410966315",
  "checks": {
   "P0_entry_has_no_auto_message_and_npc_present": {
    "entry": {

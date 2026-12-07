@@ -1,6 +1,6 @@
 {
  "rom": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/rs/roms/ruby-npcplant-BLOCKPATH.gba",
- "romSha1": "fe289719752cd7b9f423436a162ed8f7697ff0c2",
+ "romSha1": "5bbdecd60224aecee31e7783a83ba20de71e0089",
  "checks": {
   "P12_counter_pc_stairs_door_still_work": {
    "entry": [

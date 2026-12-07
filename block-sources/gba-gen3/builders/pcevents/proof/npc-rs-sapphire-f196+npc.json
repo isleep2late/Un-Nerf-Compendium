@@ -1,6 +1,6 @@
 {
  "rom": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/rs/roms/sapphire-f196+npc.gba",
- "romSha1": "424196fba3fa05b372331a8e78b229540440e8be",
+ "romSha1": "d9ed818f3554f51966189c4f098e6f2572982e58",
  "checks": {
   "P0_entry_has_no_auto_message_and_npc_present": {
    "entry": {

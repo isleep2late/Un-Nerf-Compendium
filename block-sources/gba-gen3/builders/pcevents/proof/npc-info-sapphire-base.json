@@ -11,6 +11,11 @@
      "cuts off 2 walkable tiles"
     ]
    },
+   "4.5": {
+    "10,8": [
+     "takes the last tile to talk to (11,8)"
+    ]
+   },
    "5.3": {
     "10,8": [
      "cuts off 2 walkable tiles"
@@ -52,6 +57,15 @@
    "12.2": {
     "10,8": [
      "cuts off 2 walkable tiles"
+    ]
+   },
+   "13.6": {
+    "10,8": [
+     "takes the last tile to talk to (11,8)"
+    ],
+    "9,8": [
+     "cuts off 1 walkable tiles",
+     "takes the last tile to talk to (11,8)"
     ]
    },
    "14.3": {
@@ -100,7 +114,7 @@
    {
     "map": "4.5",
     "tile": [
-     10,
+     9,
      8
     ],
     "header": "0x08305C0C",
@@ -199,8 +213,8 @@
    {
     "map": "13.6",
     "tile": [
-     10,
-     8
+     12,
+     5
     ],
     "header": "0x08306558",
     "events": "0x08F03854",
@@ -271,7 +285,7 @@
  ],
  "gifts": 112,
  "baseSha1": "d98921f1001b0b7e45ec2a5828e1241502f75d6c",
- "outSha1": "bd3d964f64e4d64a9d13b895dfe122f581aef550",
+ "outSha1": "280cf7d243e29fa678669aa2d59b0ce88ca868bd",
  "slots": [
   {
    "slot": 0,

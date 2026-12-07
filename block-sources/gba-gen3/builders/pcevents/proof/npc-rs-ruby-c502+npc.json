@@ -1,6 +1,6 @@
 {
  "rom": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/rs/roms/ruby-c502+npc.gba",
- "romSha1": "55c8bb4c29cf24f0097f5be62aee9c7b81f39545",
+ "romSha1": "3c4cce445828db4c1f7a0ca05b4cbfd2bf04eadc",
  "checks": {
   "P0_entry_has_no_auto_message_and_npc_present": {
    "entry": {

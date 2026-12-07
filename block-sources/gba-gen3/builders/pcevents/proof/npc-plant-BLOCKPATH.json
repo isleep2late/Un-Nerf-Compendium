@@ -1,6 +1,6 @@
 {
  "rom": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/emerald/roms/plant-BLOCKPATH.gba",
- "romSha1": "cf74fd9a07d78f0694261e4413da6c026e054c7b",
+ "romSha1": "9351e822167185e8d0c4a0b9608cfb4d7c5df621",
  "checks": {
   "P12_counter_pc_stairs_door_still_work": {
    "entry": [

@@ -1,6 +1,6 @@
 {
  "rom": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/emerald/roms/plant-NOMARK.gba",
- "romSha1": "2e0382b2b4bff9be7443b5b662d1dfd95699144a",
+ "romSha1": "3e67cf92b7945ac053fd42a78131ac75f5a6433d",
  "checks": {
   "P1_talk_gives_exactly_one_gift": {
    "settle": 321,

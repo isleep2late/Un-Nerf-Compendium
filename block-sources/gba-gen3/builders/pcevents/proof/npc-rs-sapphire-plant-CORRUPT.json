@@ -1,6 +1,6 @@
 {
  "rom": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/rs/roms/sapphire-npcplant-CORRUPT.gba",
- "romSha1": "3780510ac2905af32ee140354f210b7253f2eb0e",
+ "romSha1": "dd00ab7e8734619d7848e42e42add98b9562ba87",
  "checks": {
   "P1_talk_gives_exactly_one_gift": {
    "settle": 305,

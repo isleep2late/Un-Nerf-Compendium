@@ -1,6 +1,6 @@
 {
  "rom": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/rs/roms/sapphire-npcplant-BLOCKPATH.gba",
- "romSha1": "2619f68f21f70847c60f504027462d2e8a16915f",
+ "romSha1": "2cc453acc4d6e896e65301f8ec839f68f010d749",
  "checks": {
   "P12_counter_pc_stairs_door_still_work": {
    "entry": [

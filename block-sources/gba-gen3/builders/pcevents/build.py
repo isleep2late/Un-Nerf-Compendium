@@ -313,6 +313,10 @@ def npc_tile_ok(rom, hdr, x, y):
         why.append("not reachable from the door")
     if before - {(x, y)} != after:
         why.append("cuts off %d walkable tiles" % len(before - {(x, y)} - after))
+    for tx, ty in sorted(static) + bgs:
+        adj = {(tx + 1, ty), (tx - 1, ty), (tx, ty + 1), (tx, ty - 1)}
+        if adj & before and not adj & after:
+            why.append("takes the last tile to talk to (%d,%d)" % (tx, ty))
     return why, (cell(x, y) >> 12) & 15, objs, ev, (no, nw, nc, nb), (w, h)
 
 

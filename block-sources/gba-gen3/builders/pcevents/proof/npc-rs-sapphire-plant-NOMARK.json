@@ -1,6 +1,6 @@
 {
  "rom": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/rs/roms/sapphire-npcplant-NOMARK.gba",
- "romSha1": "99514ed2be9a0a534bb28c7708e8fad6252349e1",
+ "romSha1": "cfa6d362571fa5759423804b0c7e974c1e9a2745",
  "checks": {
   "P1_talk_gives_exactly_one_gift": {
    "settle": 305,

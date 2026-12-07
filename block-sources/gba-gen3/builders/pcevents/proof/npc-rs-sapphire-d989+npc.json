@@ -1,6 +1,6 @@
 {
  "rom": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/rs/roms/sapphire-d989+npc.gba",
- "romSha1": "bd3d964f64e4d64a9d13b895dfe122f581aef550",
+ "romSha1": "280cf7d243e29fa678669aa2d59b0ce88ca868bd",
  "checks": {
   "P0_entry_has_no_auto_message_and_npc_present": {
    "entry": {

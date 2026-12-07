@@ -1,6 +1,6 @@
 {
  "rom": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/emerald/roms/plant-NOFULL.gba",
- "romSha1": "f9272f2601675106420de24d30b26b31da553fb0",
+ "romSha1": "2f8dbed8c77c6d18538c3f4bba329f6ddeaa3e7c",
  "checks": {
   "P6_full_party_waits_then_delivers": {
    "fullResult": 1,

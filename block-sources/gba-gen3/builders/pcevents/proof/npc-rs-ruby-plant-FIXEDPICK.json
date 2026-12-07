@@ -1,6 +1,6 @@
 {
  "rom": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/rs/roms/ruby-npcplant-FIXEDPICK.gba",
- "romSha1": "7052439187d06b9ea9dc5116863377ca075fc6c5",
+ "romSha1": "5426424dbccdbdfb44078f182e566df8cc722320",
  "checks": {
   "P5_choice_varies_with_rng": {
    "picks": [

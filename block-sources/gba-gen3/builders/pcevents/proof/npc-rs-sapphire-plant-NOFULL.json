@@ -1,6 +1,6 @@
 {
  "rom": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/rs/roms/sapphire-npcplant-NOFULL.gba",
- "romSha1": "8587fd5012ee97d44bade4eaea5a38ceb78271ce",
+ "romSha1": "0b566892e85a0e99f74bbdd7461a35488d837215",
  "checks": {
   "P6_full_party_waits_then_delivers": {
    "fullResult": 1,

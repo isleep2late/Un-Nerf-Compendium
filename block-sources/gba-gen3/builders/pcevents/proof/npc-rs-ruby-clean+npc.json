@@ -1,6 +1,6 @@
 {
  "rom": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/rs/roms/ruby-clean+npc.gba",
- "romSha1": "cd1518f4cb027f9d1babd358803fcff0690adf16",
+ "romSha1": "15c0cce986712420a5d4afda3c03f4ef383017cf",
  "checks": {
   "P0_entry_has_no_auto_message_and_npc_present": {
    "entry": {

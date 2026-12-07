@@ -1,6 +1,6 @@
 {
  "rom": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/rs/roms/sapphire-clean+npc.gba",
- "romSha1": "ff277d9b35b9a67884a56797c9756266336eba4d",
+ "romSha1": "278f838a3dfbaf2add2054c948d86ec2f28e1b0f",
  "checks": {
   "P0_entry_has_no_auto_message_and_npc_present": {
    "entry": {

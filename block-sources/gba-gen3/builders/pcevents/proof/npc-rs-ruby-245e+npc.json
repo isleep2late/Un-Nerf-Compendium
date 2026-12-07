@@ -1,6 +1,6 @@
 {
  "rom": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/rs/roms/ruby-245e+npc.gba",
- "romSha1": "ec436fb6b69fa421f9594d30cccf1284ae1d861f",
+ "romSha1": "d1817dbb88ac7de5177979e7bc25b7aa9b7dfeae",
  "checks": {
   "P0_entry_has_no_auto_message_and_npc_present": {
    "entry": {

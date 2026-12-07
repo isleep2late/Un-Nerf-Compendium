@@ -1,6 +1,6 @@
 {
  "rom": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/rs/roms/ruby-npcplant-CORRUPT.gba",
- "romSha1": "67961e02f5256317d1ac09e09712ea1f8cb6b8d1",
+ "romSha1": "21ca61fe40f3f26d87e77c0c012e437254cd8f9f",
  "checks": {
   "P1_talk_gives_exactly_one_gift": {
    "settle": 305,

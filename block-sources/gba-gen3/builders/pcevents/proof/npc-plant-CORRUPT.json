@@ -1,6 +1,6 @@
 {
  "rom": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/emerald/roms/plant-CORRUPT.gba",
- "romSha1": "f6502c88822435673bef485357a6ae9023b95bfe",
+ "romSha1": "24ccefe744a666e7a32ea49a198540a43a88a716",
  "checks": {
   "P1_talk_gives_exactly_one_gift": {
    "settle": 321,
