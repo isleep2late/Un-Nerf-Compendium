@@ -10,8 +10,8 @@
   },
   "addons": {
    "path": "is2l/addons.json",
-   "size": 144947,
-   "sha256": "f0e82b553551bf78c232053dfcd32881689448d5fa85bd8e37edb76f14583fb0"
+   "size": 144960,
+   "sha256": "389607f4bddf690d4b567308b03f428f27ceec7bc3ea1b89dc6e5264382a0b82"
   },
   "signatures": {
    "path": "is2l/caps-signatures.json",

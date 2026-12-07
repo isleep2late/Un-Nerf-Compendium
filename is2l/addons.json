@@ -42,7 +42,7 @@
   },
   {
    "block": "PCEVENTS",
-   "description": "Every time you enter a Pokemon Center, a Mystery Gift delivery hands over one real event Pokemon you have not received yet, picked at random; each comes once, and with a full party it waits.",
+   "description": "Talk to the MYSTERY GIFT delivery person standing in any Pokemon Center: he hands over one real event Pokemon you have not received yet, picked at random; each comes once, and with a full party it waits.",
    "requires": [],
    "conflicts": []
   }
@@ -4249,8 +4249,8 @@
    ],
    "detail": {
     "path": "is2l/addons/pokemon-ruby-245e393b.json",
-    "size": 4599,
-    "sha256": "a122d4d983acf934e5631baaacfc663f73e7b61ccefec8fd2eda14ca74196af8"
+    "size": 4612,
+    "sha256": "273c4362c2db82a295ab0d3e6ec452c8bdc829517a626b20ea6aa4c78f380d86"
    }
   },
   {
@@ -4291,8 +4291,8 @@
    ],
    "detail": {
     "path": "is2l/addons/pokemon-ruby-c50271f1.json",
-    "size": 4579,
-    "sha256": "a1ee0be1188b064505003257bf0732b2b0d77263f2532d6e859a61f15bee2b92"
+    "size": 4592,
+    "sha256": "681c4a0d7668d81fe6031231f65c288f2007f620d0353292a1f440f69d867fad"
    }
   },
   {
@@ -4333,8 +4333,8 @@
    ],
    "detail": {
     "path": "is2l/addons/pokemon-sapphire-d98921f1.json",
-    "size": 4591,
-    "sha256": "983d976291a3a22e0458b4c7fd52042b5494677b66671259cc7e6d809e11e620"
+    "size": 4604,
+    "sha256": "185ec4587bb02555cd80372f81165e202e48494b1012aa042121e0ac5283ba63"
    }
   },
   {
@@ -4375,8 +4375,8 @@
    ],
    "detail": {
     "path": "is2l/addons/pokemon-sapphire-f196b4df.json",
-    "size": 4611,
-    "sha256": "18cb05a1dfe9b27401d662579ccb2ce60e75a71d2c0e7215346f57eaeea73b2a"
+    "size": 4624,
+    "sha256": "f118d2090ea3881372415684f9942c6dd6a5e764584f92bc90f8f168ea1707b4"
    }
   },
   {

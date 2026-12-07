@@ -21,11 +21,9 @@ RS = {
     "vars": [0x40F0, 0x40F1, 0x40F2, 0x40F3, 0x40F4, 0x40F5, 0x40F6, 0x40F7],
     "entryLayouts": [61, 71, 271],
     "stayLayouts": [62],
-    "hook": "TryRunOnFrameMapScript",
-    "hookHead": "00b50220fff7b4ff",
-    "tagAt": 2,
     "fanfare": 370,
     "defines": [],
+    "npc": {"gfx": 83, "movementType": 9, "tiles": [(10, 8), (9, 8), (12, 5), (2, 5), (3, 6)]},
 }
 GAMES = {
     "ruby": dict(RS, elf=PRET_RS + "pokeruby.elf", cleanSha1="f28b6ffc97847e94a6c21a63cacf633ee5c8df1e"),

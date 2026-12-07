@@ -1,0 +1,29 @@
+{
+ "rom": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/rs/roms/sapphire-npcplant-FIXEDPICK.gba",
+ "romSha1": "6226b9094a455d04a7df17319dba6d0e0dc404ea",
+ "checks": {
+  "P5_choice_varies_with_rng": {
+   "picks": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "species": [
+    "Gloom",
+    "Gloom",
+    "Gloom",
+    "Gloom",
+    "Gloom",
+    "Gloom",
+    "Gloom",
+    "Gloom"
+   ],
+   "result": "FAIL"
+  }
+ }
+}
