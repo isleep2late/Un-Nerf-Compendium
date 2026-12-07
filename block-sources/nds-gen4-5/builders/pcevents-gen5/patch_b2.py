@@ -103,7 +103,9 @@ fat += struct.pack('<II', tat, tat + len(tbl))
 fntat = put(fnt)
 fatat = put(bytes(fat))
 newused = end + len(blob)
-assert newused <= len(d)
+assert newused <= 0x20000 << d[0x14], 'patched ROM exceeds the cartridge capacity'
+if newused > len(d):
+    d += b'\xff' * (newused - len(d))
 d[end:newused] = blob
 ovt_off = r.ovt9_off + 32 * OV
 struct.pack_into('<I', d, ovt_off + 8, len(dec))

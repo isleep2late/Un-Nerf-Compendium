@@ -1,7 +1,7 @@
 import argparse, hashlib, os, struct, subprocess, sys, tempfile, zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, 'tools'))
+sys.path[:0] = [os.path.join(HERE, 'tools'), HERE]
 from ndsfs import *
 from games import GAMES
 import pk4
@@ -94,6 +94,41 @@ def find_cave(a, ram):
     if len(hits) != 1:
         raise SystemExit('ITCM arena start literal found %d times' % len(hits))
     return u32(a, hits[0]), hits[0]
+
+
+SIG_LEN = 0x40
+SIG_FUNCS = ('hook_get', 'hook_free', 'freeint', 'random', 'checksum')
+
+
+def sig_mask(a, o, n=SIG_LEN):
+    b = bytearray(a[o:o + n])
+    i = 0
+    while i + 4 <= n:
+        h1, h2 = struct.unpack_from('<HH', b, i)
+        if h1 & 0xF800 == 0xF000 and h2 & 0xE800 == 0xE800:
+            b[i:i + 4] = bytes(4)
+            i += 4
+            continue
+        i += 2
+    for i in range((-o) % 4, n - 3, 4):
+        if 0x01FF8000 <= u32(b, i) < 0x02400000:
+            b[i:i + 4] = bytes(4)
+    return bytes(b)
+
+
+def resolve(a, ram, g):
+    bad = [k for k in SIG_FUNCS if sha1(sig_mask(a, g[k] - ram)) != g['sig'][k]]
+    if bad:
+        raise SystemExit('hooked functions do not match the %s signatures: %s' % (g['name'], ', '.join(bad)))
+    smg = {u32(a, g['hook_get'] - ram + o) for o in g['smg_lit']}
+    if len(smg) != 1:
+        raise SystemExit('sMysteryGift literals disagree: %s' % sorted(hex(x) for x in smg))
+    smg = smg.pop()
+    if not 0x02000000 <= smg < 0x02400000 or smg not in {u32(a, g['hook_free'] - ram + o) for o in range(0, SIG_LEN, 4)}:
+        raise SystemExit('sMysteryGift literal not shared by the free hook')
+    if g['freeint'] | 1 != u32(a, g['hook_free'] - ram + 0x10):
+        raise SystemExit('free hook no longer calls FreePgtSlotInternal')
+    return dict(g, smg=smg)
 
 
 def thumb_jump(target):
@@ -264,9 +299,12 @@ def main():
     args = ap.parse_args()
     rom = open(args.rom, 'rb').read()
     code = header(rom)['code']
-    g = GAMES[code]
+    if code not in GAMES:
+        raise SystemExit('unsupported game code %s' % code)
+    a, _ = arm9_plain(rom)
+    g = resolve(a, header(rom)['arm9_ram'], GAMES[code])
     if sha1(rom) != g['sha1']:
-        raise SystemExit('not the supported %s dump' % g['name'])
+        print('base is not the clean dump; signatures match, sMysteryGift at 0x%08X' % g['smg'])
     rows, dup = load_rows(os.path.join(args.events, g['tsv']), args.pkl)
     if args.only:
         rows = [r for r in rows if r[0] in args.only]
@@ -280,6 +318,8 @@ def main():
         open(args.bps, 'wb').write(p)
         info['bps_bytes'] = len(p)
     info['dup_card_ids_dropped'] = dup
+    info['base_sha1'] = sha1(rom)
+    info['smg'] = g['smg']
     info['out_sha1'] = sha1(out)
     for k, v in info.items():
         print(k, hex(v) if isinstance(v, int) and k not in ('rows', 'cave_bytes', 'arm9', 'bps_bytes') else v)

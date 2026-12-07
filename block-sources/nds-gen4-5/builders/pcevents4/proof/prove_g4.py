@@ -164,6 +164,13 @@ def main():
     game, rom, retail, sav0, tab, work = sys.argv[1:7]
     shots = sys.argv[7] if len(sys.argv) > 7 else None
     G.update(GAMES[game])
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+    import build_pce4
+    from games import GAMES as BG
+    d = open(retail, 'rb').read(0x400000)
+    a, _ = build_pce4.arm9_plain(d)
+    G['smg'] = build_pce4.resolve(a, build_pce4.header(d)['arm9_ram'], BG[build_pce4.header(d)['code']])['smg']
+    print('sMysteryGift 0x%08X' % G['smg'], flush=True)
     ptsave.use(game)
     T = table(tab)
     res = []
