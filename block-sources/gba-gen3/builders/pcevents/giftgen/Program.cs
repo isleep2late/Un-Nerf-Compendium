@@ -5,22 +5,22 @@ using PKHeX.Core;
 
 static class GiftGen
 {
-    static readonly string[] Order = { "Common", "International", "Japan", "Eggs" };
+    static readonly string[] Order = { "Common", "International", "Japan", "Eggs", "PCNY" };
 
-    static EncounterGift3[] Arr(string name)
+    static Array Arr(string name)
     {
         var f = typeof(PK3).Assembly.GetType("PKHeX.Core.EncountersWC3").GetField(name, BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
-        return (EncounterGift3[])f.GetValue(null);
+        return (Array)f.GetValue(null);
     }
 
-    static EncounterGift3 Template(string reference)
+    static dynamic Template(string reference)
     {
         var parts = reference.Split('#');
         var arrName = parts[0].Split('.')[1].Trim();
         var idx = int.Parse(parts[1]);
         foreach (var n in Order)
         {
-            if (n == arrName) return Arr(n)[idx];
+            if (n == arrName) return Arr(n).GetValue(idx);
             idx -= Arr(n).Length;
         }
         throw new ArgumentException("unknown template array " + reference);
@@ -100,12 +100,12 @@ static class GiftGen
         {
             var c = line.Split('\t');
             var refs = c[col("pkhex_ref")].Split(';');
-            EncounterGift3 pick = null;
+            dynamic pick = null;
             string pickRef = null;
             foreach (var r in refs)
             {
                 var t = Template(r);
-                if ((int)t.Language == lang || refs.Length == 1)
+                if (refs.Length == 1 || t is not EncounterGift3 || (int)t.Language == lang)
                 {
                     pick = t;
                     pickRef = r;
@@ -122,7 +122,7 @@ static class GiftGen
             LegalityAnalysis la = null;
             for (int i = 0; i < tries; i++)
             {
-                pk = (PK3)pick.ConvertToPKM(Trainer(version, lang), EncounterCriteria.Unrestricted);
+                pk = (PK3)((IEncounterConvertible)pick).ConvertToPKM(Trainer(version, lang), EncounterCriteria.Unrestricted);
                 pk.RefreshChecksum();
                 la = new LegalityAnalysis(pk);
                 if (la.Valid) break;
@@ -139,8 +139,8 @@ static class GiftGen
                 slot = int.Parse(c[0]),
                 eventKey = c[1],
                 pkhexRef = pickRef,
-                recipientOT = !pick.IsFixedTrainer,
-                recipientID = pick.TID16 == ushort.MaxValue,
+                recipientOT = pick is EncounterGift3 g3 ? !g3.IsFixedTrainer : false,
+                recipientID = pick is EncounterGift3 g4 ? g4.TID16 == ushort.MaxValue : false,
                 orderByLanguage = c[col("order_by_language")],
                 pk3Encrypted = Hex(enc),
                 pk3Decrypted = Hex(dec),

@@ -1,0 +1,16 @@
+{
+ "rom": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/rs/roms/sapphire-plant-NOFULL.gba",
+ "romSha1": "0ba21f682fb6e1da9bf1e8b14b43a17af35f061b",
+ "checks": {
+  "P6_full_party_waits_then_delivers": {
+   "fullResult": 1,
+   "partyUnchanged": false,
+   "bitsUnchanged": false,
+   "afterRoom": 1,
+   "newSlot": [
+    1
+   ],
+   "result": "FAIL"
+  }
+ }
+}

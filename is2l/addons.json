@@ -4234,7 +4234,8 @@
     "FACILITYHACKMONS",
     "FACILITYHACKMONS_POOL",
     "REMATCH",
-    "REMATCH_POOL"
+    "REMATCH_POOL",
+    "PCEVENTS"
    ],
    "built": [
     "LEVEL255",
@@ -4243,12 +4244,13 @@
     "FACILITYHACKMONS",
     "FACILITYHACKMONS_POOL",
     "REMATCH",
-    "REMATCH_POOL"
+    "REMATCH_POOL",
+    "PCEVENTS"
    ],
    "detail": {
     "path": "is2l/addons/pokemon-ruby-245e393b.json",
-    "size": 4003,
-    "sha256": "8c6062b6211380827218ba41ca629b243097354a8202243801054d278d913618"
+    "size": 4599,
+    "sha256": "a122d4d983acf934e5631baaacfc663f73e7b61ccefec8fd2eda14ca74196af8"
    }
   },
   {
@@ -4274,7 +4276,8 @@
     "FACILITYHACKMONS",
     "FACILITYHACKMONS_POOL",
     "REMATCH",
-    "REMATCH_POOL"
+    "REMATCH_POOL",
+    "PCEVENTS"
    ],
    "built": [
     "LEVEL255",
@@ -4283,12 +4286,13 @@
     "FACILITYHACKMONS",
     "FACILITYHACKMONS_POOL",
     "REMATCH",
-    "REMATCH_POOL"
+    "REMATCH_POOL",
+    "PCEVENTS"
    ],
    "detail": {
     "path": "is2l/addons/pokemon-ruby-c50271f1.json",
-    "size": 3993,
-    "sha256": "c4a6c3f105e6fcc320504f87bcc9eca8a87e180b01fb72f77d547e987505fff0"
+    "size": 4579,
+    "sha256": "a1ee0be1188b064505003257bf0732b2b0d77263f2532d6e859a61f15bee2b92"
    }
   },
   {
@@ -4314,7 +4318,8 @@
     "FACILITYHACKMONS",
     "FACILITYHACKMONS_POOL",
     "REMATCH",
-    "REMATCH_POOL"
+    "REMATCH_POOL",
+    "PCEVENTS"
    ],
    "built": [
     "LEVEL255",
@@ -4323,12 +4328,13 @@
     "FACILITYHACKMONS",
     "FACILITYHACKMONS_POOL",
     "REMATCH",
-    "REMATCH_POOL"
+    "REMATCH_POOL",
+    "PCEVENTS"
    ],
    "detail": {
     "path": "is2l/addons/pokemon-sapphire-d98921f1.json",
-    "size": 3997,
-    "sha256": "ca97f4a1effc29b93ee22c40e0add74f9085ba2785578692a08701bfda0c5108"
+    "size": 4591,
+    "sha256": "983d976291a3a22e0458b4c7fd52042b5494677b66671259cc7e6d809e11e620"
    }
   },
   {
@@ -4354,7 +4360,8 @@
     "FACILITYHACKMONS",
     "FACILITYHACKMONS_POOL",
     "REMATCH",
-    "REMATCH_POOL"
+    "REMATCH_POOL",
+    "PCEVENTS"
    ],
    "built": [
     "LEVEL255",
@@ -4363,12 +4370,13 @@
     "FACILITYHACKMONS",
     "FACILITYHACKMONS_POOL",
     "REMATCH",
-    "REMATCH_POOL"
+    "REMATCH_POOL",
+    "PCEVENTS"
    ],
    "detail": {
     "path": "is2l/addons/pokemon-sapphire-f196b4df.json",
-    "size": 4007,
-    "sha256": "896da82217a84a2e27b2ed1537fc2090527c8799848d95849d2d226dfaef1bdd"
+    "size": 4611,
+    "sha256": "18cb05a1dfe9b27401d662579ccb2ce60e75a71d2c0e7215346f57eaeea73b2a"
    }
   },
   {

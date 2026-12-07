@@ -1,0 +1,2 @@
+P1_entry_gives_one_gift FAIL {"walkFrames": 94, "settle": 61, "scriptRan": false, "result": 48879, "countBefore": 1, "countAfter": 1, "bitsBefore": 0, "bitsAfter": 0, "new": []}
+SUMMARY FAIL P1_entry_gives_one_gift
