@@ -31,3 +31,9 @@ The builders are in `../builders/` (paths there mirror the work folders under un
 
 - LEVEL255: `pokered/overlay/engine/unc_rematch_core.asm`, `pokered/overlay/engine/unc_level255_balance.asm`, `pokered/overlay/engine/unc_rematch_tree.asm`, `pokered/overlay/engine/unc_rematch_layout.inc`
 - REMATCH: `pokered/overlay/engine/unc_rematch_stubs.asm`, `pokered/overlay/engine/unc_rematch_core.asm`, `pokered/overlay/data/maps/unnerf_switches.asm`, `pokered/overlay/engine/unc_rematch_tree.asm`
+
+## PC_EVENTS (v1.0.5, untested beta)
+
+A delivery man (scientist sprite, tile 12,4) stands in each of the 11 Pokemon Centers. Each talk gives one random real event Pokemon the save has not had yet, from UE-1's confirmed International Gen 1 list: the 13 tour Mews whose OT PKHeX accepts (OT, level 5, Pound, the fixed DVs A1C5, random ID) and the 9 Pokemon Stadium gifts (OT STADIUM, ID 2000, the gift's level and moves, Gorgeous Box catch rate). Red and Blue have 22; Yellow has 20 (the MARIO and EUROPE D-J Mews were Red/Blue only). The record is 3 bytes at wGameProgressFlagsEnd + 8 (saved, unused before, zero in every old save, outside what PKHeX reads; the rematch block uses + 32). Party full: nothing is given and nothing is recorded. All given: he says so.
+
+Files: `engine/events/unc_pc_events.asm`, `data/events/unc_pc_events.asm` (made by `../builders/ue1a12-pc-events/gen_table.py`), the 11 `data/maps/objects/*Pokecenter.asm` and `scripts/*Pokecenter.asm`, and the last INCLUDE in `main.asm`. To leave it out, drop that INCLUDE and the delivery lines from the 22 map files (or rebuild from the overlay without `../builders/ue1a12-pc-events/apply.py`).
