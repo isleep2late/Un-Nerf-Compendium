@@ -1,0 +1,29 @@
+{
+ "rom": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/rs/roms/ruby-plant-FIXEDPICK.gba",
+ "romSha1": "be41df4a570bedd84f67a356afffe444e5bd3353",
+ "checks": {
+  "P5_choice_varies_with_rng": {
+   "picks": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "species": [
+    "Gloom",
+    "Gloom",
+    "Gloom",
+    "Gloom",
+    "Gloom",
+    "Gloom",
+    "Gloom",
+    "Gloom"
+   ],
+   "result": "FAIL"
+  }
+ }
+}

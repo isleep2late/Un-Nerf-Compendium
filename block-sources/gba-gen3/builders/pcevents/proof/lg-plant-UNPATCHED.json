@@ -1,0 +1,17 @@
+{
+ "rom": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/frlg/roms/lg-clean.gba",
+ "romSha1": "574fa542ffebb14be69902d1d36f1ec0a4afd71e",
+ "checks": {
+  "P1_entry_gives_one_gift": {
+   "walkFrames": 94,
+   "settle": 61,
+   "scriptRan": false,
+   "result": "FAIL",
+   "countBefore": 1,
+   "countAfter": 1,
+   "bitsBefore": 0,
+   "bitsAfter": 0,
+   "new": []
+  }
+ }
+}

@@ -1,0 +1,11 @@
+P1_entry_gives_one_gift PASS {"walkFrames": 94, "settle": 385, "scriptRan": true, "result": 1, "countBefore": 1, "countAfter": 2, "bitsBefore": 0, "bitsAfter": 32768, "new": [15]}
+P2_gift_matches_template_and_pkhex_legal PASS {"slot": 15, "eventKey": "firered-leafgreen-0075", "species": "Raikou", "ot": "10ANNIV", "tid": 6227, "moves": ["Quick Attack", "Spark", "Reflect", "Crunch"], "ribbons": [], "pidiv": "BACD", "encounter": "Event Gift", "valid": true, "diff": {}}
+P3_next_entry_gives_a_different_one PASS {"first": 15, "second": [4], "result": 1, "countBefore": 2, "countAfter": 3}
+P4_upstairs_and_back_is_same_visit PASS {"warp2F": 75, "warp1F": 90, "map": [5, 4], "bitsSame": true}
+P5_choice_varies_with_rng PASS {"picks": [32, 14, 22, 62, 51, 0, 55, 16], "species": ["Dragonite", "Pikachu", "Articuno", "Jirachi", "Tyranitar", "Chansey", "Zapdos", "Suicune"]}
+P6_full_party_waits_then_delivers PASS {"fullResult": 2, "partyUnchanged": true, "bitsUnchanged": true, "afterRoom": 1, "newSlot": [13]}
+P7_all_gifts_once_each_no_repeat_then_nothing PASS {"delivered": 67, "distinct": 67, "order": [15, 4, 64, 43, 1, 56, 36, 40, 24, 59, 51, 20, 29, 66, 21, 31, 49, 32, 25, 2, 63, 39, 23, 17, 0, 50, 44, 22, 34, 3, 38, 55, 16, 45, 47, 11, 62, 30, 6, 42, 58, 26, 10, 37, 9, 18, 53, 61, 8, 52, 27, 46, 14, 28, 65, 54, 35, 19, 57, 12, 13, 60, 7, 48, 41, 33, 5], "lastEntry": [{"entry": 67, "result": 48879, "new": [], "count": 1}]}
+P8_every_delivered_gift_pkhex_legal_and_matches_template PASS {"checked": 67, "bad": []}
+P9_old_save_loads PASS {"patched": {"overworldFrame": 4202, "pos": [6, 6, 4, 1], "vars": [0, 0, 0, 0, 0], "party": 0}, "clean": {"overworldFrame": 4202, "pos": [6, 6, 4, 1], "vars": [0, 0, 0, 0, 0], "party": 0}}
+P10_screenshot_written PASS {"path": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/frlg/proof/lg-base+pce.json.message.png"}
+SUMMARY ALL PASS

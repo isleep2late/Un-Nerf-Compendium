@@ -1,0 +1,25 @@
+{
+ "rom": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/rs/roms/ruby-npcplant-BLOCKPATH.gba",
+ "romSha1": "5bbdecd60224aecee31e7783a83ba20de71e0089",
+ "checks": {
+  "P12_counter_pc_stairs_door_still_work": {
+   "entry": [
+    7,
+    8
+   ],
+   "counter": [
+    7,
+    7
+   ],
+   "nurseScriptRan": true,
+   "pc": [
+    10,
+    7
+   ],
+   "pcScriptRan": true,
+   "reached2F": false,
+   "outThroughDoor": 82,
+   "result": "FAIL"
+  }
+ }
+}

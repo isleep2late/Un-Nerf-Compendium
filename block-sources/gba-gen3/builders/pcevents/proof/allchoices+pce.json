@@ -1,0 +1,212 @@
+{
+ "rom": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/emerald/roms/allchoices+pce.gba",
+ "romSha1": "45b39c892aa665d86337e0978c307f332dc00eb2",
+ "checks": {
+  "P1_entry_gives_one_gift": {
+   "walkFrames": 94,
+   "settle": 449,
+   "scriptRan": true,
+   "result": "PASS",
+   "countBefore": 2,
+   "countAfter": 3,
+   "bitsBefore": 0,
+   "bitsAfter": 256,
+   "new": [
+    8
+   ]
+  },
+  "P2_gift_matches_template_and_pkhex_legal": {
+   "slot": 8,
+   "eventKey": "emerald-0051",
+   "species": "Pikachu",
+   "ot": "10ANNIV",
+   "tid": 6227,
+   "moves": [
+    "Thunderbolt",
+    "Agility",
+    "Thunder",
+    "Light Screen"
+   ],
+   "ribbons": [],
+   "pidiv": "BACD",
+   "encounter": "Event Gift",
+   "valid": true,
+   "diff": {},
+   "result": "PASS"
+  },
+  "P3_next_entry_gives_a_different_one": {
+   "first": 8,
+   "second": [
+    55
+   ],
+   "result": "PASS",
+   "countBefore": 3,
+   "countAfter": 4
+  },
+  "P4_upstairs_and_back_is_same_visit": {
+   "warp2F": 72,
+   "warp1F": 86,
+   "map": [
+    2,
+    2
+   ],
+   "bitsSame": true,
+   "result": "PASS"
+  },
+  "P5_choice_varies_with_rng": {
+   "picks": [
+    30,
+    43,
+    26,
+    2,
+    43,
+    56,
+    56,
+    7
+   ],
+   "species": [
+    "Espeon",
+    "Typhlosion",
+    "Dragonite",
+    "Charizard",
+    "Typhlosion",
+    "Jirachi",
+    "Jirachi",
+    "Lugia"
+   ],
+   "result": "PASS"
+  },
+  "P6_full_party_waits_then_delivers": {
+   "fullResult": 2,
+   "partyUnchanged": true,
+   "bitsUnchanged": true,
+   "afterRoom": 1,
+   "newSlot": [
+    47
+   ],
+   "result": "PASS"
+  },
+  "P7_all_gifts_once_each_no_repeat_then_nothing": {
+   "delivered": 61,
+   "distinct": 61,
+   "order": [
+    8,
+    55,
+    43,
+    40,
+    22,
+    33,
+    49,
+    29,
+    14,
+    25,
+    47,
+    44,
+    50,
+    45,
+    53,
+    5,
+    48,
+    54,
+    31,
+    0,
+    21,
+    38,
+    9,
+    27,
+    60,
+    26,
+    36,
+    1,
+    2,
+    56,
+    42,
+    35,
+    57,
+    19,
+    16,
+    58,
+    10,
+    12,
+    52,
+    23,
+    24,
+    11,
+    7,
+    18,
+    4,
+    41,
+    59,
+    34,
+    32,
+    3,
+    15,
+    17,
+    39,
+    51,
+    46,
+    37,
+    13,
+    28,
+    6,
+    30,
+    20
+   ],
+   "lastEntry": [
+    {
+     "entry": 61,
+     "result": 48879,
+     "new": [],
+     "count": 2
+    }
+   ],
+   "result": "PASS"
+  },
+  "P8_every_delivered_gift_pkhex_legal_and_matches_template": {
+   "checked": 61,
+   "bad": [],
+   "result": "PASS"
+  },
+  "P9_old_save_loads": {
+   "patched": {
+    "overworldFrame": 3785,
+    "pos": [
+     2,
+     2,
+     25,
+     40
+    ],
+    "vars": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "party": 0
+   },
+   "clean": {
+    "overworldFrame": 3785,
+    "pos": [
+     2,
+     2,
+     25,
+     40
+    ],
+    "vars": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "party": 0
+   },
+   "result": "PASS"
+  },
+  "P10_screenshot_written": {
+   "path": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/emerald/proof/allchoices+pce.json.message.png",
+   "result": "PASS"
+  }
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "rom": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/rs/roms/ruby-clean.gba",
+ "romSha1": "f28b6ffc97847e94a6c21a63cacf633ee5c8df1e",
+ "checks": {
+  "P0_entry_has_no_auto_message_and_npc_present": {
+   "entry": {
+    "walkFrames": 94,
+    "settle": 61,
+    "scriptRanOnEntry": false,
+    "result": 48879,
+    "countSame": true,
+    "bitsSame": true,
+    "pos": [
+     7,
+     8
+    ]
+   },
+   "npc": null,
+   "result": "FAIL"
+  },
+  "P1_talk_gives_exactly_one_gift": {
+   "settle": 61,
+   "scriptRan": false,
+   "result": "FAIL",
+   "countBefore": 1,
+   "countAfter": 1,
+   "bitsBefore": 0,
+   "bitsAfter": 0,
+   "new": []
+  }
+ }
+}

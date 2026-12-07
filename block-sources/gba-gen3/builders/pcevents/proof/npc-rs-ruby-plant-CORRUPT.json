@@ -1,0 +1,42 @@
+{
+ "rom": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/rs/roms/ruby-npcplant-CORRUPT.gba",
+ "romSha1": "21ca61fe40f3f26d87e77c0c012e437254cd8f9f",
+ "checks": {
+  "P1_talk_gives_exactly_one_gift": {
+   "settle": 305,
+   "scriptRan": true,
+   "result": "PASS",
+   "countBefore": 1,
+   "countAfter": 2,
+   "bitsBefore": 0,
+   "bitsAfter": 1152921504606846976,
+   "new": [
+    60
+   ]
+  },
+  "P2_gift_matches_template_and_pkhex_legal": {
+   "slot": 60,
+   "eventKey": "ruby-sapphire-0102",
+   "species": "Absol",
+   "valid": false,
+   "diff": {
+    "isEgg": [
+     false,
+     true
+    ]
+   },
+   "pidiv": "BACD",
+   "encounter": "Invalid",
+   "result": "FAIL"
+  },
+  "P3_talking_again_gives_a_different_one": {
+   "first": 60,
+   "second": [
+    82
+   ],
+   "result": "PASS",
+   "countBefore": 2,
+   "countAfter": 3
+  }
+ }
+}

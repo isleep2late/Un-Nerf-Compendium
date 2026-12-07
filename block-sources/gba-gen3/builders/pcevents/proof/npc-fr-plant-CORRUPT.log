@@ -1,0 +1,4 @@
+P1_talk_gives_exactly_one_gift PASS {"settle": 321, "scriptRan": true, "result": 1, "countBefore": 1, "countAfter": 2, "bitsBefore": 0, "bitsAfter": 16384, "new": [14]}
+P2_gift_matches_template_and_pkhex_legal FAIL {"slot": 14, "eventKey": "firered-leafgreen-0074", "species": "Pikachu", "valid": false, "diff": {"isEgg": [false, true]}, "pidiv": "BACD", "encounter": "Invalid"}
+P3_talking_again_gives_a_different_one PASS {"first": 14, "second": [26], "result": 1, "countBefore": 2, "countAfter": 3}
+SUMMARY FAIL P2_gift_matches_template_and_pkhex_legal

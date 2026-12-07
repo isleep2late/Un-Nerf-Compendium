@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PkhexCore Condition="'$(PkhexCore)' == ''">/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1c/bin/PKHeX.Core.dll</PkhexCore>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="PKHeX.Core"><HintPath>$(PkhexCore)</HintPath></Reference>
+    <Reference Include="ZstdSharp"><HintPath>$([System.IO.Path]::GetDirectoryName($(PkhexCore)))/ZstdSharp.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>

@@ -39,6 +39,12 @@
    "description": "Removes the Eternal Battle Reverie's limits on which Pokemon you may bring.",
    "requires": [],
    "conflicts": []
+  },
+  {
+   "block": "PCEVENTS",
+   "description": "Talk to the MYSTERY GIFT delivery person standing in any Pokemon Center: he hands over one real event Pokemon you have not received yet, picked at random; each comes once, and with a full party it waits.",
+   "requires": [],
+   "conflicts": []
   }
  ],
  "games": [
@@ -4100,7 +4106,8 @@
     "FACILITYHACKMONS",
     "FACILITYHACKMONS_POOL",
     "REMATCH",
-    "REMATCH_POOL"
+    "REMATCH_POOL",
+    "PCEVENTS"
    ],
    "built": [
     "LEVEL255",
@@ -4109,12 +4116,13 @@
     "FACILITYHACKMONS",
     "FACILITYHACKMONS_POOL",
     "REMATCH",
-    "REMATCH_POOL"
+    "REMATCH_POOL",
+    "PCEVENTS"
    ],
    "detail": {
     "path": "is2l/addons/pokemon-emerald-fd40ba24.json",
-    "size": 3965,
-    "sha256": "de056a382a0043145d972252d32be6b31c046f56d50423345c586905ea82e60d"
+    "size": 4569,
+    "sha256": "5020f3b9adc0df44c240e5a6111d68c090b4792139587de72c2af2f9ccfc1f41"
    }
   },
   {
@@ -4141,7 +4149,8 @@
     "FACILITYHACKMONS",
     "FACILITYHACKMONS_POOL",
     "REMATCH",
-    "REMATCH_POOL"
+    "REMATCH_POOL",
+    "PCEVENTS"
    ],
    "built": [
     "LEVEL255",
@@ -4150,12 +4159,13 @@
     "FACILITYHACKMONS",
     "FACILITYHACKMONS_POOL",
     "REMATCH",
-    "REMATCH_POOL"
+    "REMATCH_POOL",
+    "PCEVENTS"
    ],
    "detail": {
     "path": "is2l/addons/pokemon-firered-62d3676e.json",
-    "size": 3985,
-    "sha256": "1fbb0e204b62fc63ece3d62a29d629726b2c223c2671d073e54b40d98b480200"
+    "size": 4592,
+    "sha256": "436d7317e03af9ca26673e5cb1f2004d2fbb473f3cc48f3cb8cc9b03edb33449"
    }
   },
   {
@@ -4182,7 +4192,8 @@
     "FACILITYHACKMONS",
     "FACILITYHACKMONS_POOL",
     "REMATCH",
-    "REMATCH_POOL"
+    "REMATCH_POOL",
+    "PCEVENTS"
    ],
    "built": [
     "LEVEL255",
@@ -4191,12 +4202,13 @@
     "FACILITYHACKMONS",
     "FACILITYHACKMONS_POOL",
     "REMATCH",
-    "REMATCH_POOL"
+    "REMATCH_POOL",
+    "PCEVENTS"
    ],
    "detail": {
     "path": "is2l/addons/pokemon-leafgreen-43b26fa1.json",
-    "size": 4011,
-    "sha256": "61a2231158dbabb7fb833561517df15b609c6c37a8941f112eaa10f13885124b"
+    "size": 4622,
+    "sha256": "662cb70fba9a65171b776e50ea777c2c1e808e6a1bb88e850c7a10c9935bc82b"
    }
   },
   {
@@ -4222,7 +4234,8 @@
     "FACILITYHACKMONS",
     "FACILITYHACKMONS_POOL",
     "REMATCH",
-    "REMATCH_POOL"
+    "REMATCH_POOL",
+    "PCEVENTS"
    ],
    "built": [
     "LEVEL255",
@@ -4231,12 +4244,13 @@
     "FACILITYHACKMONS",
     "FACILITYHACKMONS_POOL",
     "REMATCH",
-    "REMATCH_POOL"
+    "REMATCH_POOL",
+    "PCEVENTS"
    ],
    "detail": {
     "path": "is2l/addons/pokemon-ruby-245e393b.json",
-    "size": 4003,
-    "sha256": "8c6062b6211380827218ba41ca629b243097354a8202243801054d278d913618"
+    "size": 4612,
+    "sha256": "eb15e30c79a04c6f3f7f511aedd7c5614b437b8a690756edb68b526f947191e3"
    }
   },
   {
@@ -4262,7 +4276,8 @@
     "FACILITYHACKMONS",
     "FACILITYHACKMONS_POOL",
     "REMATCH",
-    "REMATCH_POOL"
+    "REMATCH_POOL",
+    "PCEVENTS"
    ],
    "built": [
     "LEVEL255",
@@ -4271,12 +4286,13 @@
     "FACILITYHACKMONS",
     "FACILITYHACKMONS_POOL",
     "REMATCH",
-    "REMATCH_POOL"
+    "REMATCH_POOL",
+    "PCEVENTS"
    ],
    "detail": {
     "path": "is2l/addons/pokemon-ruby-c50271f1.json",
-    "size": 3993,
-    "sha256": "c4a6c3f105e6fcc320504f87bcc9eca8a87e180b01fb72f77d547e987505fff0"
+    "size": 4592,
+    "sha256": "e79470c90b72558c42037e5ddac780b5c5da8b057a9a266d9bbb333776ce6043"
    }
   },
   {
@@ -4302,7 +4318,8 @@
     "FACILITYHACKMONS",
     "FACILITYHACKMONS_POOL",
     "REMATCH",
-    "REMATCH_POOL"
+    "REMATCH_POOL",
+    "PCEVENTS"
    ],
    "built": [
     "LEVEL255",
@@ -4311,12 +4328,13 @@
     "FACILITYHACKMONS",
     "FACILITYHACKMONS_POOL",
     "REMATCH",
-    "REMATCH_POOL"
+    "REMATCH_POOL",
+    "PCEVENTS"
    ],
    "detail": {
     "path": "is2l/addons/pokemon-sapphire-d98921f1.json",
-    "size": 3997,
-    "sha256": "ca97f4a1effc29b93ee22c40e0add74f9085ba2785578692a08701bfda0c5108"
+    "size": 4604,
+    "sha256": "5f45e2d3135d8975d1278140fac539332d1ac5c1aa167a35f07652a644a4a449"
    }
   },
   {
@@ -4342,7 +4360,8 @@
     "FACILITYHACKMONS",
     "FACILITYHACKMONS_POOL",
     "REMATCH",
-    "REMATCH_POOL"
+    "REMATCH_POOL",
+    "PCEVENTS"
    ],
    "built": [
     "LEVEL255",
@@ -4351,12 +4370,13 @@
     "FACILITYHACKMONS",
     "FACILITYHACKMONS_POOL",
     "REMATCH",
-    "REMATCH_POOL"
+    "REMATCH_POOL",
+    "PCEVENTS"
    ],
    "detail": {
     "path": "is2l/addons/pokemon-sapphire-f196b4df.json",
-    "size": 4007,
-    "sha256": "896da82217a84a2e27b2ed1537fc2090527c8799848d95849d2d226dfaef1bdd"
+    "size": 4624,
+    "sha256": "2ccbb4571db02b1fb91f07dc342e45906021c7c2b75fc17fb528e1dab6ea704f"
    }
   },
   {

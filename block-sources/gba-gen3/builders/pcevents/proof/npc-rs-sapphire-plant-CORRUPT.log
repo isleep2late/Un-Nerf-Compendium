@@ -1,0 +1,4 @@
+P1_talk_gives_exactly_one_gift PASS {"settle": 305, "scriptRan": true, "result": 1, "countBefore": 1, "countAfter": 2, "bitsBefore": 0, "bitsAfter": 2535301200456458802993406410752, "new": [101]}
+P2_gift_matches_template_and_pkhex_legal FAIL {"slot": 101, "eventKey": "ruby-sapphire-0143", "species": "Deoxys", "valid": false, "diff": {"isEgg": [false, true]}, "pidiv": "BACD", "encounter": "Invalid"}
+P3_talking_again_gives_a_different_one PASS {"first": 101, "second": [92], "result": 1, "countBefore": 2, "countAfter": 3}
+SUMMARY FAIL P2_gift_matches_template_and_pkhex_legal

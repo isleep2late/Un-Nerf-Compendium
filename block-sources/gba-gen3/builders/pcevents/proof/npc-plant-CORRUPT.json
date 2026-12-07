@@ -1,0 +1,42 @@
+{
+ "rom": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/emerald/roms/plant-CORRUPT.gba",
+ "romSha1": "24ccefe744a666e7a32ea49a198540a43a88a716",
+ "checks": {
+  "P1_talk_gives_exactly_one_gift": {
+   "settle": 321,
+   "scriptRan": true,
+   "result": "PASS",
+   "countBefore": 2,
+   "countAfter": 3,
+   "bitsBefore": 0,
+   "bitsAfter": 131072,
+   "new": [
+    17
+   ]
+  },
+  "P2_gift_matches_template_and_pkhex_legal": {
+   "slot": 17,
+   "eventKey": "emerald-0061",
+   "species": "Blastoise",
+   "valid": false,
+   "diff": {
+    "isEgg": [
+     false,
+     true
+    ]
+   },
+   "pidiv": "BACD",
+   "encounter": "Invalid",
+   "result": "FAIL"
+  },
+  "P3_talking_again_gives_a_different_one": {
+   "first": 17,
+   "second": [
+    9
+   ],
+   "result": "PASS",
+   "countBefore": 3,
+   "countAfter": 4
+  }
+ }
+}

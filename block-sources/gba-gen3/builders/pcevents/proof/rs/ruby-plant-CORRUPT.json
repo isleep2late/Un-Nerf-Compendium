@@ -1,0 +1,52 @@
+{
+ "rom": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/rs/roms/ruby-plant-CORRUPT.gba",
+ "romSha1": "9dca87d37e6245f43b51f469bae3dbc3ec7d5f2b",
+ "checks": {
+  "P1_entry_gives_one_gift": {
+   "walkFrames": 94,
+   "settle": 337,
+   "scriptRan": true,
+   "result": "PASS",
+   "countBefore": 1,
+   "countAfter": 2,
+   "bitsBefore": 0,
+   "bitsAfter": 1180591620717411303424,
+   "new": [
+    70
+   ]
+  },
+  "P2_gift_matches_template_and_pkhex_legal": {
+   "slot": 70,
+   "eventKey": "ruby-sapphire-0112",
+   "species": "Bulbasaur",
+   "ot": "10 ANIV",
+   "tid": 10,
+   "moves": [
+    "Sweet Scent",
+    "Growth",
+    "Solar Beam",
+    "Synthesis"
+   ],
+   "ribbons": [],
+   "pidiv": "BACD",
+   "encounter": "Invalid",
+   "valid": false,
+   "diff": {
+    "isEgg": [
+     false,
+     true
+    ]
+   },
+   "result": "FAIL"
+  },
+  "P3_next_entry_gives_a_different_one": {
+   "first": 70,
+   "second": [
+    33
+   ],
+   "result": "PASS",
+   "countBefore": 2,
+   "countAfter": 3
+  }
+ }
+}

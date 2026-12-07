@@ -1,0 +1,793 @@
+{
+ "npc": {
+  "rejected": {
+   "2.2": {
+    "10,8": [
+     "cuts off 2 walkable tiles"
+    ]
+   },
+   "3.1": {
+    "10,8": [
+     "cuts off 2 walkable tiles"
+    ]
+   },
+   "4.5": {
+    "10,8": [
+     "takes the last tile to talk to (11,8)"
+    ]
+   },
+   "5.4": {
+    "10,8": [
+     "cuts off 2 walkable tiles"
+    ]
+   },
+   "6.4": {
+    "10,8": [
+     "cuts off 2 walkable tiles"
+    ]
+   },
+   "7.0": {
+    "10,8": [
+     "cuts off 1 walkable tiles",
+     "takes the last tile to talk to (12,8)"
+    ]
+   },
+   "8.4": {
+    "10,8": [
+     "cuts off 2 walkable tiles"
+    ]
+   },
+   "9.11": {
+    "10,8": [
+     "cuts off 2 walkable tiles"
+    ],
+    "9,8": [
+     "cuts off 3 walkable tiles"
+    ]
+   },
+   "10.5": {
+    "10,8": [
+     "cuts off 2 walkable tiles"
+    ]
+   },
+   "11.5": {
+    "10,8": [
+     "cuts off 2 walkable tiles"
+    ]
+   },
+   "12.2": {
+    "10,8": [
+     "cuts off 2 walkable tiles"
+    ]
+   },
+   "13.6": {
+    "10,8": [
+     "takes the last tile to talk to (11,8)"
+    ],
+    "9,8": [
+     "cuts off 1 walkable tiles",
+     "takes the last tile to talk to (11,8)"
+    ]
+   },
+   "14.3": {
+    "10,8": [
+     "cuts off 2 walkable tiles"
+    ]
+   },
+   "15.2": {
+    "10,8": [
+     "cuts off 2 walkable tiles"
+    ]
+   },
+   "16.12": {
+    "10,8": [
+     "cuts off 2 walkable tiles"
+    ],
+    "9,8": [
+     "cuts off 3 walkable tiles"
+    ]
+   },
+   "26.53": {
+    "10,8": [
+     "cuts off 2 walkable tiles"
+    ]
+   }
+  },
+  "gfx": 223,
+  "maps": [
+   {
+    "map": "2.2",
+    "tile": [
+     9,
+     8
+    ],
+    "header": "0x08482BB8",
+    "events": "0x08F01DC8",
+    "localId": 5,
+    "elevation": 3
+   },
+   {
+    "map": "3.1",
+    "tile": [
+     9,
+     8
+    ],
+    "header": "0x08482C28",
+    "events": "0x08F01E3C",
+    "localId": 4,
+    "elevation": 3
+   },
+   {
+    "map": "4.5",
+    "tile": [
+     9,
+     8
+    ],
+    "header": "0x08482D40",
+    "events": "0x08F01EC8",
+    "localId": 5,
+    "elevation": 3
+   },
+   {
+    "map": "5.4",
+    "tile": [
+     9,
+     8
+    ],
+    "header": "0x08482DE8",
+    "events": "0x08F01F54",
+    "localId": 5,
+    "elevation": 3
+   },
+   {
+    "map": "6.4",
+    "tile": [
+     9,
+     8
+    ],
+    "header": "0x08482EC8",
+    "events": "0x08F01FE0",
+    "localId": 5,
+    "elevation": 3
+   },
+   {
+    "map": "7.0",
+    "tile": [
+     9,
+     8
+    ],
+    "header": "0x08482F54",
+    "events": "0x08F02084",
+    "localId": 6,
+    "elevation": 3
+   },
+   {
+    "map": "8.4",
+    "tile": [
+     9,
+     8
+    ],
+    "header": "0x08483088",
+    "events": "0x08F02128",
+    "localId": 6,
+    "elevation": 3
+   },
+   {
+    "map": "9.11",
+    "tile": [
+     12,
+     5
+    ],
+    "header": "0x08483210",
+    "events": "0x08F0219C",
+    "localId": 4,
+    "elevation": 3
+   },
+   {
+    "map": "10.5",
+    "tile": [
+     9,
+     8
+    ],
+    "header": "0x084832F0",
+    "events": "0x08F02240",
+    "localId": 6,
+    "elevation": 3
+   },
+   {
+    "map": "11.5",
+    "tile": [
+     9,
+     8
+    ],
+    "header": "0x084833D0",
+    "events": "0x08F022CC",
+    "localId": 5,
+    "elevation": 3
+   },
+   {
+    "map": "12.2",
+    "tile": [
+     9,
+     8
+    ],
+    "header": "0x08483558",
+    "events": "0x08F02358",
+    "localId": 5,
+    "elevation": 3
+   },
+   {
+    "map": "13.6",
+    "tile": [
+     12,
+     5
+    ],
+    "header": "0x084836E0",
+    "events": "0x08F023FC",
+    "localId": 6,
+    "elevation": 3
+   },
+   {
+    "map": "14.3",
+    "tile": [
+     9,
+     8
+    ],
+    "header": "0x08483910",
+    "events": "0x08F02470",
+    "localId": 4,
+    "elevation": 3
+   },
+   {
+    "map": "15.2",
+    "tile": [
+     9,
+     8
+    ],
+    "header": "0x08483A60",
+    "events": "0x08F024FC",
+    "localId": 5,
+    "elevation": 3
+   },
+   {
+    "map": "16.10",
+    "tile": [
+     10,
+     8
+    ],
+    "header": "0x08483CE4",
+    "events": "0x08F02588",
+    "localId": 5,
+    "elevation": 3
+   },
+   {
+    "map": "16.12",
+    "tile": [
+     12,
+     5
+    ],
+    "header": "0x08483D1C",
+    "events": "0x08F02614",
+    "localId": 5,
+    "elevation": 3
+   },
+   {
+    "map": "26.53",
+    "tile": [
+     9,
+     8
+    ],
+    "header": "0x08485708",
+    "events": "0x08F026B8",
+    "localId": 6,
+    "elevation": 3
+   }
+  ],
+  "script": "0x08F00044"
+ },
+ "region": "0xF00000",
+ "blobLen": 9932,
+ "table": "0x08F00230",
+ "script": "0x08F00010",
+ "deliver": "0x08F01B2C",
+ "vars": [
+  "0x40FA",
+  "0x40FB",
+  "0x40FC",
+  "0x40FD",
+  "0x40FE"
+ ],
+ "gifts": 61,
+ "baseSha1": "fd40ba24f02ad1c04e401edcfa0542cd4f2a0d34",
+ "outSha1": "e0da65ea810991e1e2a1e8ad1f575e6410966315",
+ "slots": [
+  {
+   "slot": 0,
+   "eventKey": "emerald-0043",
+   "species": "Metang",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 1,
+   "eventKey": "emerald-0044",
+   "species": "Articuno",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 2,
+   "eventKey": "emerald-0045",
+   "species": "Charizard",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 3,
+   "eventKey": "emerald-0046",
+   "species": "Entei",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 4,
+   "eventKey": "emerald-0047",
+   "species": "Ho-Oh",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 5,
+   "eventKey": "emerald-0048",
+   "species": "Latias",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 6,
+   "eventKey": "emerald-0049",
+   "species": "Latios",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 7,
+   "eventKey": "emerald-0050",
+   "species": "Lugia",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 8,
+   "eventKey": "emerald-0051",
+   "species": "Pikachu",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 9,
+   "eventKey": "emerald-0052",
+   "species": "Raikou",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 10,
+   "eventKey": "emerald-0053",
+   "species": "Suicune",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 11,
+   "eventKey": "emerald-0055",
+   "species": "Absol",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 12,
+   "eventKey": "emerald-0054",
+   "species": "Absol",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 13,
+   "eventKey": "emerald-0057",
+   "species": "Alakazam",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 14,
+   "eventKey": "emerald-0056",
+   "species": "Alakazam",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 15,
+   "eventKey": "emerald-0059",
+   "species": "Articuno",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 16,
+   "eventKey": "emerald-0058",
+   "species": "Articuno",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 17,
+   "eventKey": "emerald-0061",
+   "species": "Blastoise",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 18,
+   "eventKey": "emerald-0060",
+   "species": "Blastoise",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 19,
+   "eventKey": "emerald-0063",
+   "species": "Blaziken",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 20,
+   "eventKey": "emerald-0062",
+   "species": "Blaziken",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 21,
+   "eventKey": "emerald-0065",
+   "species": "Bulbasaur",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 22,
+   "eventKey": "emerald-0064",
+   "species": "Bulbasaur",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 23,
+   "eventKey": "emerald-0066",
+   "species": "Celebi",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 24,
+   "eventKey": "emerald-0068",
+   "species": "Charizard",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 25,
+   "eventKey": "emerald-0067",
+   "species": "Charizard",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 26,
+   "eventKey": "emerald-0070",
+   "species": "Dragonite",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 27,
+   "eventKey": "emerald-0069",
+   "species": "Dragonite",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 28,
+   "eventKey": "emerald-0072",
+   "species": "Entei",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 29,
+   "eventKey": "emerald-0071",
+   "species": "Entei",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 30,
+   "eventKey": "emerald-0074",
+   "species": "Espeon",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 31,
+   "eventKey": "emerald-0073",
+   "species": "Espeon",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 32,
+   "eventKey": "emerald-0076",
+   "species": "Latias",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 33,
+   "eventKey": "emerald-0075",
+   "species": "Latias",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 34,
+   "eventKey": "emerald-0078",
+   "species": "Latios",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 35,
+   "eventKey": "emerald-0077",
+   "species": "Latios",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 36,
+   "eventKey": "emerald-0080",
+   "species": "Moltres",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 37,
+   "eventKey": "emerald-0079",
+   "species": "Moltres",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 38,
+   "eventKey": "emerald-0081",
+   "species": "Pikachu",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 39,
+   "eventKey": "emerald-0083",
+   "species": "Raikou",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 40,
+   "eventKey": "emerald-0082",
+   "species": "Raikou",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 41,
+   "eventKey": "emerald-0085",
+   "species": "Suicune",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 42,
+   "eventKey": "emerald-0084",
+   "species": "Suicune",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 43,
+   "eventKey": "emerald-0087",
+   "species": "Typhlosion",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 44,
+   "eventKey": "emerald-0086",
+   "species": "Typhlosion",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 45,
+   "eventKey": "emerald-0089",
+   "species": "Tyranitar",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 46,
+   "eventKey": "emerald-0088",
+   "species": "Tyranitar",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 47,
+   "eventKey": "emerald-0091",
+   "species": "Umbreon",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 48,
+   "eventKey": "emerald-0090",
+   "species": "Umbreon",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 49,
+   "eventKey": "emerald-0093",
+   "species": "Zapdos",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 50,
+   "eventKey": "emerald-0092",
+   "species": "Zapdos",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 51,
+   "eventKey": "emerald-0094",
+   "species": "Deoxys",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 52,
+   "eventKey": "emerald-0096",
+   "species": "Deoxys",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 53,
+   "eventKey": "emerald-0102",
+   "species": "Pikachu",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 54,
+   "eventKey": "emerald-0103",
+   "species": "Mew",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 55,
+   "eventKey": "emerald-0104",
+   "species": "Mew",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 56,
+   "eventKey": "emerald-0111",
+   "species": "Jirachi",
+   "egg": false,
+   "recipientOT": false,
+   "recipientID": false
+  },
+  {
+   "slot": 57,
+   "eventKey": "emerald-0119",
+   "species": "Pichu",
+   "egg": true,
+   "recipientOT": false,
+   "recipientID": true
+  },
+  {
+   "slot": 58,
+   "eventKey": "emerald-0123",
+   "species": "Skitty",
+   "egg": true,
+   "recipientOT": false,
+   "recipientID": true
+  },
+  {
+   "slot": 59,
+   "eventKey": "emerald-0124",
+   "species": "Swablu",
+   "egg": true,
+   "recipientOT": false,
+   "recipientID": true
+  },
+  {
+   "slot": 60,
+   "eventKey": "emerald-0126",
+   "species": "Zigzagoon",
+   "egg": true,
+   "recipientOT": false,
+   "recipientID": true
+  }
+ ]
+}

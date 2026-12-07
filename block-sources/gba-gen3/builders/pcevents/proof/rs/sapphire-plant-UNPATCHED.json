@@ -1,0 +1,17 @@
+{
+ "rom": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/rs/roms/sapphire-clean.gba",
+ "romSha1": "3ccbbd45f8553c36463f13b938e833f652b793e4",
+ "checks": {
+  "P1_entry_gives_one_gift": {
+   "walkFrames": 94,
+   "settle": 61,
+   "scriptRan": false,
+   "result": "FAIL",
+   "countBefore": 1,
+   "countAfter": 1,
+   "bitsBefore": 0,
+   "bitsAfter": 0,
+   "new": []
+  }
+ }
+}

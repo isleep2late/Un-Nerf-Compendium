@@ -1,0 +1,4 @@
+P1_entry_gives_one_gift PASS {"walkFrames": 94, "settle": 337, "scriptRan": true, "result": 1, "countBefore": 1, "countAfter": 2, "bitsBefore": 0, "bitsAfter": 4951760157141521099596496896, "new": [92]}
+P2_gift_matches_template_and_pkhex_legal FAIL {"slot": 92, "eventKey": "ruby-sapphire-0134", "species": "Typhlosion", "ot": "10 ANIV", "tid": 10, "moves": ["Rage", "Flame Wheel", "Swift", "Flamethrower"], "ribbons": [], "pidiv": "BACD", "encounter": "Invalid", "valid": false, "diff": {"isEgg": [false, true], "moves": [[98, 172, 129, 53], [99, 172, 129, 53]]}}
+P3_next_entry_gives_a_different_one PASS {"first": 92, "second": [111], "result": 1, "countBefore": 2, "countAfter": 3}
+SUMMARY FAIL P2_gift_matches_template_and_pkhex_legal

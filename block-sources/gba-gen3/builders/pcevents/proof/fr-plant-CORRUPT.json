@@ -1,0 +1,66 @@
+{
+ "rom": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/frlg/roms/fr-plant-CORRUPT.gba",
+ "romSha1": "2816fa050c8dd1e741b67481214911d399f47d6d",
+ "checks": {
+  "P1_entry_gives_one_gift": {
+   "walkFrames": 94,
+   "settle": 385,
+   "scriptRan": true,
+   "result": "PASS",
+   "countBefore": 1,
+   "countAfter": 2,
+   "bitsBefore": 0,
+   "bitsAfter": 16777216,
+   "new": [
+    24
+   ]
+  },
+  "P2_gift_matches_template_and_pkhex_legal": {
+   "slot": 24,
+   "eventKey": "firered-leafgreen-0083",
+   "species": "Blastoise",
+   "ot": "10 ANIV",
+   "tid": 6808,
+   "moves": [
+    "Mach Punch",
+    "Rain Dance",
+    "Skull Bash",
+    "Hydro Pump"
+   ],
+   "ribbons": [],
+   "pidiv": "BACD",
+   "encounter": "Invalid",
+   "valid": false,
+   "diff": {
+    "isEgg": [
+     false,
+     true
+    ],
+    "moves": [
+     [
+      182,
+      240,
+      130,
+      56
+     ],
+     [
+      183,
+      240,
+      130,
+      56
+     ]
+    ]
+   },
+   "result": "FAIL"
+  },
+  "P3_next_entry_gives_a_different_one": {
+   "first": 24,
+   "second": [
+    58
+   ],
+   "result": "PASS",
+   "countBefore": 2,
+   "countAfter": 3
+  }
+ }
+}

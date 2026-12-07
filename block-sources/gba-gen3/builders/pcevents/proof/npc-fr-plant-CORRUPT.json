@@ -1,0 +1,42 @@
+{
+ "rom": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/frlg/roms/fr-plant-CORRUPT.gba",
+ "romSha1": "d1cb1abc4f9cff2c4e523fbc84e4622a6834c2d6",
+ "checks": {
+  "P1_talk_gives_exactly_one_gift": {
+   "settle": 321,
+   "scriptRan": true,
+   "result": "PASS",
+   "countBefore": 1,
+   "countAfter": 2,
+   "bitsBefore": 0,
+   "bitsAfter": 16384,
+   "new": [
+    14
+   ]
+  },
+  "P2_gift_matches_template_and_pkhex_legal": {
+   "slot": 14,
+   "eventKey": "firered-leafgreen-0074",
+   "species": "Pikachu",
+   "valid": false,
+   "diff": {
+    "isEgg": [
+     false,
+     true
+    ]
+   },
+   "pidiv": "BACD",
+   "encounter": "Invalid",
+   "result": "FAIL"
+  },
+  "P3_talking_again_gives_a_different_one": {
+   "first": 14,
+   "second": [
+    26
+   ],
+   "result": "PASS",
+   "countBefore": 2,
+   "countAfter": 3
+  }
+ }
+}

@@ -1,0 +1,269 @@
+{
+ "rom": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/rs/roms/ruby-245e+pce.gba",
+ "romSha1": "4ebf2a342c007abacb3fbfb57b192572801ca9e4",
+ "checks": {
+  "P1_entry_gives_one_gift": {
+   "walkFrames": 94,
+   "settle": 337,
+   "scriptRan": true,
+   "result": "PASS",
+   "countBefore": 1,
+   "countAfter": 2,
+   "bitsBefore": 0,
+   "bitsAfter": 1180591620717411303424,
+   "new": [
+    70
+   ]
+  },
+  "P2_gift_matches_template_and_pkhex_legal": {
+   "slot": 70,
+   "eventKey": "ruby-sapphire-0112",
+   "species": "Bulbasaur",
+   "ot": "10 ANIV",
+   "tid": 10,
+   "moves": [
+    "Sweet Scent",
+    "Growth",
+    "Solar Beam",
+    "Synthesis"
+   ],
+   "ribbons": [],
+   "pidiv": "BACD",
+   "encounter": "Event Gift",
+   "valid": true,
+   "diff": {},
+   "result": "PASS"
+  },
+  "P3_next_entry_gives_a_different_one": {
+   "first": 70,
+   "second": [
+    33
+   ],
+   "result": "PASS",
+   "countBefore": 2,
+   "countAfter": 3
+  },
+  "P4_upstairs_and_back_is_same_visit": {
+   "warp2F": 53,
+   "warp1F": 52,
+   "map": [
+    2,
+    2
+   ],
+   "bitsSame": true,
+   "result": "PASS"
+  },
+  "P5_choice_varies_with_rng": {
+   "picks": [
+    77,
+    102,
+    90,
+    101,
+    78,
+    46,
+    12,
+    28
+   ],
+   "species": [
+    "Entei",
+    "Pikachu",
+    "Suicune",
+    "Deoxys",
+    "Entei",
+    "Machamp",
+    "Shuppet",
+    "Absol"
+   ],
+   "result": "PASS"
+  },
+  "P6_full_party_waits_then_delivers": {
+   "fullResult": 2,
+   "partyUnchanged": true,
+   "bitsUnchanged": true,
+   "afterRoom": 1,
+   "newSlot": [
+    35
+   ],
+   "result": "PASS"
+  },
+  "P7_all_gifts_once_each_no_repeat_then_nothing": {
+   "delivered": 112,
+   "distinct": 112,
+   "order": [
+    70,
+    33,
+    29,
+    37,
+    0,
+    65,
+    50,
+    103,
+    72,
+    35,
+    58,
+    15,
+    100,
+    84,
+    21,
+    95,
+    69,
+    92,
+    98,
+    1,
+    102,
+    107,
+    76,
+    43,
+    4,
+    53,
+    9,
+    47,
+    3,
+    111,
+    79,
+    2,
+    82,
+    59,
+    104,
+    12,
+    26,
+    27,
+    63,
+    28,
+    81,
+    83,
+    78,
+    86,
+    97,
+    96,
+    41,
+    18,
+    38,
+    62,
+    36,
+    105,
+    94,
+    8,
+    7,
+    90,
+    49,
+    67,
+    6,
+    66,
+    24,
+    13,
+    22,
+    19,
+    55,
+    108,
+    109,
+    77,
+    73,
+    54,
+    60,
+    85,
+    20,
+    42,
+    25,
+    52,
+    64,
+    32,
+    34,
+    91,
+    68,
+    74,
+    23,
+    39,
+    51,
+    16,
+    11,
+    75,
+    45,
+    40,
+    17,
+    101,
+    5,
+    61,
+    110,
+    56,
+    71,
+    44,
+    48,
+    93,
+    87,
+    106,
+    99,
+    89,
+    14,
+    80,
+    57,
+    31,
+    46,
+    10,
+    88,
+    30
+   ],
+   "lastEntry": [
+    {
+     "entry": 112,
+     "result": 48879,
+     "new": [],
+     "count": 1
+    }
+   ],
+   "result": "PASS"
+  },
+  "P8_every_delivered_gift_pkhex_legal_and_matches_template": {
+   "checked": 112,
+   "bad": [],
+   "result": "PASS"
+  },
+  "P9_old_save_loads": {
+   "patched": {
+    "overworldFrame": 601,
+    "pos": [
+     3,
+     3,
+     0,
+     16
+    ],
+    "vars": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "party": 1
+   },
+   "clean": {
+    "overworldFrame": 601,
+    "pos": [
+     3,
+     3,
+     0,
+     16
+    ],
+    "vars": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "party": 1
+   },
+   "result": "PASS"
+  },
+  "P10_screenshot_written": {
+   "path": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/rs/proof/ruby-245e+pce.json.message.png",
+   "result": "PASS"
+  }
+ }
+}

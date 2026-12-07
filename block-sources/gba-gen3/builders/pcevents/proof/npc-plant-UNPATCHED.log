@@ -1,0 +1,3 @@
+P0_entry_has_no_auto_message_and_npc_present FAIL {"entry": {"walkFrames": 94, "settle": 61, "scriptRanOnEntry": false, "result": 48879, "countSame": true, "bitsSame": true, "pos": [7, 8]}, "npc": null}
+P1_talk_gives_exactly_one_gift FAIL {"settle": 61, "scriptRan": false, "result": 48879, "countBefore": 2, "countAfter": 2, "bitsBefore": 0, "bitsAfter": 0, "new": []}
+SUMMARY FAIL P0_entry_has_no_auto_message_and_npc_present,P1_talk_gives_exactly_one_gift

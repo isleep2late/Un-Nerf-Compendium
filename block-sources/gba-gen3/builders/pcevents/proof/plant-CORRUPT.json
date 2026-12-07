@@ -1,0 +1,52 @@
+{
+ "rom": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/emerald/roms/plant-CORRUPT.gba",
+ "romSha1": "40bb877062f28158c5a163154c29ff800f36bcae",
+ "checks": {
+  "P1_entry_gives_one_gift": {
+   "walkFrames": 94,
+   "settle": 449,
+   "scriptRan": true,
+   "result": "PASS",
+   "countBefore": 2,
+   "countAfter": 3,
+   "bitsBefore": 0,
+   "bitsAfter": 256,
+   "new": [
+    8
+   ]
+  },
+  "P2_gift_matches_template_and_pkhex_legal": {
+   "slot": 8,
+   "eventKey": "emerald-0051",
+   "species": "Pikachu",
+   "ot": "10ANNIV",
+   "tid": 6227,
+   "moves": [
+    "Thunderbolt",
+    "Agility",
+    "Thunder",
+    "Light Screen"
+   ],
+   "ribbons": [],
+   "pidiv": "BACD",
+   "encounter": "Invalid",
+   "valid": false,
+   "diff": {
+    "isEgg": [
+     false,
+     true
+    ]
+   },
+   "result": "FAIL"
+  },
+  "P3_next_entry_gives_a_different_one": {
+   "first": 8,
+   "second": [
+    55
+   ],
+   "result": "PASS",
+   "countBefore": 3,
+   "countAfter": 4
+  }
+ }
+}

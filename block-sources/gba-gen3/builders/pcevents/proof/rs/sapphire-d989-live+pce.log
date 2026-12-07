@@ -1,0 +1,11 @@
+P1_entry_gives_one_gift PASS {"walkFrames": 94, "settle": 353, "scriptRan": true, "result": 1, "countBefore": 1, "countAfter": 2, "bitsBefore": 0, "bitsAfter": 4951760157141521099596496896, "new": [92]}
+P2_gift_matches_template_and_pkhex_legal PASS {"slot": 92, "eventKey": "ruby-sapphire-0134", "species": "Typhlosion", "ot": "10 ANIV", "tid": 10, "moves": ["Quick Attack", "Flame Wheel", "Swift", "Flamethrower"], "ribbons": [], "pidiv": "BACD", "encounter": "Event Gift", "valid": true, "diff": {}}
+P3_next_entry_gives_a_different_one PASS {"first": 92, "second": [80], "result": 1, "countBefore": 2, "countAfter": 3}
+P4_upstairs_and_back_is_same_visit PASS {"warp2F": 52, "warp1F": 52, "map": [2, 2], "bitsSame": true}
+P5_choice_varies_with_rng PASS {"picks": [77, 102, 90, 101, 78, 46, 12, 28], "species": ["Entei", "Pikachu", "Suicune", "Deoxys", "Entei", "Machamp", "Shuppet", "Absol"]}
+P6_full_party_waits_then_delivers PASS {"fullResult": 2, "partyUnchanged": true, "bitsUnchanged": true, "afterRoom": 1, "newSlot": [62]}
+P7_all_gifts_once_each_no_repeat_then_nothing PASS {"delivered": 112, "distinct": 112, "order": [92, 80, 3, 14, 32, 78, 61, 58, 65, 106, 76, 90, 22, 47, 37, 95, 50, 48, 81, 8, 53, 94, 60, 26, 56, 13, 7, 18, 103, 104, 15, 41, 86, 2, 55, 51, 107, 73, 40, 110, 5, 66, 89, 44, 79, 97, 105, 96, 102, 91, 10, 99, 57, 34, 54, 28, 12, 9, 68, 19, 67, 17, 71, 100, 108, 88, 63, 24, 101, 43, 85, 35, 42, 93, 39, 23, 36, 49, 77, 84, 111, 64, 62, 33, 75, 21, 45, 98, 25, 69, 16, 31, 70, 0, 20, 72, 38, 82, 1, 59, 52, 74, 46, 27, 109, 83, 4, 87, 6, 29, 30, 11], "lastEntry": [{"entry": 112, "result": 48879, "new": [], "count": 1}]}
+P8_every_delivered_gift_pkhex_legal_and_matches_template PASS {"checked": 112, "bad": []}
+P9_old_save_loads PASS {"patched": {"overworldFrame": 601, "pos": [3, 3, 0, 16], "vars": [0, 0, 0, 0, 0, 0, 0, 0], "party": 1}, "clean": {"overworldFrame": 601, "pos": [3, 3, 0, 16], "vars": [0, 0, 0, 0, 0, 0, 0, 0], "party": 1}}
+P10_screenshot_written PASS {"path": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/rs/proof/sapphire-d989-live+pce.json.message.png"}
+SUMMARY ALL PASS

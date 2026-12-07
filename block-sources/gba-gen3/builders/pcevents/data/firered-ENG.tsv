@@ -1,0 +1,68 @@
+slot	event_key	species	level	egg	ot	tid	moves	pkhex_ref	order_by_language
+0	firered-leafgreen-0019	Chansey	5	yes	(recipient's OT)	(recipient/any)	Sweet Scent / Wish	EncountersWC3.Eggs#145	ENG 13
+1	firered-leafgreen-0020	Drowzee	5	yes	(recipient's OT)	(recipient/any)	Belly Drum / Wish	EncountersWC3.Eggs#142	ENG 14
+2	firered-leafgreen-0021	Exeggcute	5	yes	(recipient's OT)	(recipient/any)	Sweet Scent / Wish	EncountersWC3.Eggs#143	ENG 15
+3	firered-leafgreen-0022	Farfetch’d	5	yes	(recipient's OT)	(recipient/any)	Yawn / Wish	EncountersWC3.Eggs#141	ENG 16
+4	firered-leafgreen-0023	Kangaskhan	5	yes	(recipient's OT)	(recipient/any)	Yawn / Wish	EncountersWC3.Eggs#146	ENG 17
+5	firered-leafgreen-0024	Lickitung	5	yes	(recipient's OT)	(recipient/any)	Heal Bell / Wish	EncountersWC3.Eggs#144	ENG 18
+6	firered-leafgreen-0066	Metang	30	no	ROCKS	2005	Take Down / Confusion / Metal Claw / Refresh	EncountersWC3.International#56	ENG 19
+7	firered-leafgreen-0067	Articuno	70	no	10ANIV / 10ANNI / 10ANNIV / 10JAHRE	6227	Agility / Mind Reader / Ice Beam / Reflect	EncountersWC3.International#17;EncountersWC3.International#27;EncountersWC3.International#37;EncountersWC3.International#47;EncountersWC3.International#7	ENG 20; FRE 1; GER 1; ITA 1; SPA 1
+8	firered-leafgreen-0068	Charizard	70	no	10ANIV / 10ANNI / 10ANNIV / 10JAHRE	6227	Wing Attack / Slash / Dragon Rage / Fire Spin	EncountersWC3.International#15;EncountersWC3.International#25;EncountersWC3.International#35;EncountersWC3.International#45;EncountersWC3.International#5	ENG 21; FRE 2; GER 2; ITA 2; SPA 2
+9	firered-leafgreen-0069	Entei	70	no	10ANIV / 10ANNI / 10ANNIV / 10JAHRE	6227	Fire Spin / Stomp / Flamethrower / Swagger	EncountersWC3.International#19;EncountersWC3.International#29;EncountersWC3.International#39;EncountersWC3.International#49;EncountersWC3.International#9	ENG 22; FRE 3; GER 3; ITA 3; SPA 3
+10	firered-leafgreen-0070	Ho-Oh	70	no	10ANIV / 10ANNI / 10ANNIV / 10JAHRE	6227	Recover / Fire Blast / Sunny Day / Swift	EncountersWC3.International#12;EncountersWC3.International#22;EncountersWC3.International#32;EncountersWC3.International#42;EncountersWC3.International#52	ENG 23; FRE 4; GER 4; ITA 4; SPA 4
+11	firered-leafgreen-0071	Latias	70	no	10ANIV / 10ANNI / 10ANNIV / 10JAHRE	6227	Mist Ball / Psychic / Recover / Charm	EncountersWC3.International#13;EncountersWC3.International#23;EncountersWC3.International#33;EncountersWC3.International#43;EncountersWC3.International#53	ENG 24; FRE 5; GER 5; ITA 5; SPA 5
+12	firered-leafgreen-0072	Latios	70	no	10ANIV / 10ANNI / 10ANNIV / 10JAHRE	6227	Luster Purge / Psychic / Recover / Dragon Dance	EncountersWC3.International#14;EncountersWC3.International#24;EncountersWC3.International#34;EncountersWC3.International#44;EncountersWC3.International#54	ENG 25; FRE 6; GER 6; ITA 6; SPA 6
+13	firered-leafgreen-0073	Lugia	70	no	10ANIV / 10ANNI / 10ANNIV / 10JAHRE	6227	Recover / Hydro Pump / Rain Dance / Swift	EncountersWC3.International#11;EncountersWC3.International#21;EncountersWC3.International#31;EncountersWC3.International#41;EncountersWC3.International#51	ENG 26; FRE 7; GER 7; ITA 7; SPA 7
+14	firered-leafgreen-0074	Pikachu	70	no	10ANIV / 10ANNI / 10ANNIV / 10JAHRE	6227	Thunderbolt / Agility / Thunder / Light Screen	EncountersWC3.International#16;EncountersWC3.International#26;EncountersWC3.International#36;EncountersWC3.International#46;EncountersWC3.International#6	ENG 27; FRE 8; GER 8; ITA 8; SPA 8
+15	firered-leafgreen-0075	Raikou	70	no	10ANIV / 10ANNI / 10ANNIV / 10JAHRE	6227	Quick Attack / Spark / Reflect / Crunch	EncountersWC3.International#18;EncountersWC3.International#28;EncountersWC3.International#38;EncountersWC3.International#48;EncountersWC3.International#8	ENG 28; FRE 9; GER 9; ITA 9; SPA 9
+16	firered-leafgreen-0076	Suicune	70	no	10ANIV / 10ANNI / 10ANNIV / 10JAHRE	6227	Gust / Aurora Beam / Mist / Mirror Coat	EncountersWC3.International#10;EncountersWC3.International#20;EncountersWC3.International#30;EncountersWC3.International#40;EncountersWC3.International#50	ENG 29; FRE 10; GER 10; ITA 10; SPA 10
+17	firered-leafgreen-0078	Absol	70	no	10 ANIV	10	Double Team / Slash / Future Sight / Perish Song	EncountersWC3.International#97	ENG 30
+18	firered-leafgreen-0077	Absol	70	no	10 ANIV	6808	Double Team / Slash / Future Sight / Perish Song	EncountersWC3.International#76	ENG 31
+19	firered-leafgreen-0080	Alakazam	70	no	10 ANIV	10	Future Sight / Calm Mind / Psychic / Trick	EncountersWC3.International#83	ENG 32
+20	firered-leafgreen-0079	Alakazam	70	no	10 ANIV	6808	Future Sight / Calm Mind / Psychic / Trick	EncountersWC3.International#63	ENG 33
+21	firered-leafgreen-0082	Articuno	70	no	10 ANIV	10	Agility / Mind Reader / Ice Beam / Reflect	EncountersWC3.International#84	ENG 34
+22	firered-leafgreen-0081	Articuno	70	no	10 ANIV	6808	Agility / Mind Reader / Ice Beam / Reflect	EncountersWC3.International#64	ENG 35
+23	firered-leafgreen-0084	Blastoise	70	no	10 ANIV	10	Protect / Rain Dance / Skull Bash / Hydro Pump	EncountersWC3.International#81	ENG 36
+24	firered-leafgreen-0083	Blastoise	70	no	10 ANIV	6808	Protect / Rain Dance / Skull Bash / Hydro Pump	EncountersWC3.International#61	ENG 37
+25	firered-leafgreen-0086	Blaziken	70	no	10 ANIV	10	Blaze Kick / Slash / Mirror Move / Sky Uppercut	EncountersWC3.International#96	ENG 38
+26	firered-leafgreen-0085	Blaziken	70	no	10 ANIV	6808	Blaze Kick / Slash / Mirror Move / Sky Uppercut	EncountersWC3.International#75	ENG 39
+27	firered-leafgreen-0088	Bulbasaur	70	no	10 ANIV	10	Sweet Scent / Growth / Solar Beam / Synthesis	EncountersWC3.International#79	ENG 40
+28	firered-leafgreen-0087	Bulbasaur	70	no	10 ANIV	6808	Sweet Scent / Growth / Solar Beam / Synthesis	EncountersWC3.International#59	ENG 41
+29	firered-leafgreen-0089	Celebi	70	no	10 ANIV	10	Ancient Power / Future Sight / Baton Pass / Perish Song	EncountersWC3.International#95	ENG 42
+30	firered-leafgreen-0091	Charizard	70	no	10 ANIV	10	Wing Attack / Slash / Dragon Rage / Fire Spin	EncountersWC3.International#80	ENG 43
+31	firered-leafgreen-0090	Charizard	70	no	10 ANIV	6808	Wing Attack / Slash / Dragon Rage / Fire Spin	EncountersWC3.International#60	ENG 44
+32	firered-leafgreen-0093	Dragonite	70	no	10 ANIV	10	Agility / Safeguard / Wing Attack / Outrage	EncountersWC3.International#87	ENG 45
+33	firered-leafgreen-0092	Dragonite	70	no	10 ANIV	6808	Agility / Safeguard / Wing Attack / Outrage	EncountersWC3.International#67	ENG 46
+34	firered-leafgreen-0095	Entei	70	no	10 ANIV	10	Fire Spin / Stomp / Flamethrower / Swagger	EncountersWC3.International#92	ENG 47
+35	firered-leafgreen-0094	Entei	70	no	10 ANIV	6808	Fire Spin / Stomp / Flamethrower / Swagger	EncountersWC3.International#72	ENG 48
+36	firered-leafgreen-0097	Espeon	70	no	10 ANIV	10	Psybeam / Psych Up / Psychic / Morning Sun	EncountersWC3.International#89	ENG 49
+37	firered-leafgreen-0096	Espeon	70	no	10 ANIV	6808	Psybeam / Psych Up / Psychic / Morning Sun	EncountersWC3.International#69	ENG 50
+38	firered-leafgreen-0099	Latias	70	no	10 ANIV	10	Mist Ball / Psychic / Recover / Charm	EncountersWC3.International#98	ENG 51
+39	firered-leafgreen-0098	Latias	70	no	10 ANIV	6808	Mist Ball / Psychic / Recover / Charm	EncountersWC3.International#77	ENG 52
+40	firered-leafgreen-0101	Latios	70	no	10 ANIV	10	Luster Purge / Psychic / Recover / Dragon Dance	EncountersWC3.International#99	ENG 53
+41	firered-leafgreen-0100	Latios	70	no	10 ANIV	6808	Luster Purge / Psychic / Recover / Dragon Dance	EncountersWC3.International#78	ENG 54
+42	firered-leafgreen-0103	Moltres	70	no	10 ANIV	10	Agility / Endure / Flamethrower / Safeguard	EncountersWC3.International#86	ENG 55
+43	firered-leafgreen-0102	Moltres	70	no	10 ANIV	6808	Agility / Endure / Flamethrower / Safeguard	EncountersWC3.International#66	ENG 56
+44	firered-leafgreen-0104	Pikachu	70	no	10 ANIV	10	Thunderbolt / Agility / Thunder / Light Screen	EncountersWC3.International#82	ENG 57
+45	firered-leafgreen-0106	Raikou	70	no	10 ANIV	10	Quick Attack / Spark / Reflect / Crunch	EncountersWC3.International#91	ENG 58
+46	firered-leafgreen-0105	Raikou	70	no	10 ANIV	6808	Quick Attack / Spark / Reflect / Crunch	EncountersWC3.International#71	ENG 59
+47	firered-leafgreen-0108	Suicune	70	no	10 ANIV	10	Gust / Aurora Beam / Mist / Mirror Coat	EncountersWC3.International#93	ENG 60
+48	firered-leafgreen-0107	Suicune	70	no	10 ANIV	6808	Gust / Aurora Beam / Mist / Mirror Coat	EncountersWC3.International#73	ENG 61
+49	firered-leafgreen-0110	Typhlosion	70	no	10 ANIV	10	Quick Attack / Flame Wheel / Swift / Flamethrower	EncountersWC3.International#88	ENG 62
+50	firered-leafgreen-0109	Typhlosion	70	no	10 ANIV	6808	Quick Attack / Flame Wheel / Swift / Flamethrower	EncountersWC3.International#68	ENG 63
+51	firered-leafgreen-0112	Tyranitar	70	no	10 ANIV	10	Thrash / Scary Face / Crunch / Earthquake	EncountersWC3.International#94	ENG 64
+52	firered-leafgreen-0111	Tyranitar	70	no	10 ANIV	6808	Thrash / Scary Face / Crunch / Earthquake	EncountersWC3.International#74	ENG 65
+53	firered-leafgreen-0114	Umbreon	70	no	10 ANIV	10	Feint Attack / Mean Look / Screech / Moonlight	EncountersWC3.International#90	ENG 66
+54	firered-leafgreen-0113	Umbreon	70	no	10 ANIV	6808	Feint Attack / Mean Look / Screech / Moonlight	EncountersWC3.International#70	ENG 67
+55	firered-leafgreen-0116	Zapdos	70	no	10 ANIV	10	Agility / Detect / Drill Peck / Charge	EncountersWC3.International#85	ENG 68
+56	firered-leafgreen-0115	Zapdos	70	no	10 ANIV	6808	Agility / Detect / Drill Peck / Charge	EncountersWC3.International#65	ENG 69
+57	firered-leafgreen-0117	Deoxys	70	no	SPACE C	10	Cosmic Power / Recover / Psycho Boost / Hyper Beam	EncountersWC3.International#58	ENG 70
+58	firered-leafgreen-0119	Deoxys	70	no	DOEL	28606	Cosmic Power / Recover / Psycho Boost / Hyper Beam	EncountersWC3.International#57	ENG 71
+59	firered-leafgreen-0125	Pikachu	70	no	10 ANIV	6808	Thunderbolt / Thunder / Light Screen / Fly	EncountersWC3.International#62	ENG 72
+60	firered-leafgreen-0126	Mew	10	no	MYSTRY	6930	Pound / Transform	EncountersWC3.Common#0	ENG 73
+61	firered-leafgreen-0127	Mew	10	no	Aura	20078	Pound / Transform	EncountersWC3.International#55	ENG 74; FRE 11; GER 11; ITA 11; SPA 11
+62	firered-leafgreen-0140	Jirachi	5	no	CHANNEL	40122	Wish / Confusion / Rest	EncountersWC3.Common#2	ENG 83; FRE 12; GER 12; ITA 13; SPA 12
+63	firered-leafgreen-0147	Pichu	5	yes	ＡＺＵＳＡ	(recipient/any)	Thunder Shock / Charm / Surf	EncountersWC3.Eggs#126	ALL 6
+64	firered-leafgreen-0151	Skitty	5	yes	ＡＺＵＳＡ	(recipient/any)	Growl / Tackle / Tail Whip / Pay Day	EncountersWC3.Eggs#125	ALL 7
+65	firered-leafgreen-0152	Swablu	5	yes	ＡＺＵＳＡ	(recipient/any)	Peck / Growl / False Swipe	EncountersWC3.Eggs#123	ALL 8
+66	firered-leafgreen-0155	Zigzagoon	5	yes	ＡＺＵＳＡ	(recipient/any)	Tackle / Growl / Tail Whip / Extreme Speed	EncountersWC3.Eggs#124	ALL 9
