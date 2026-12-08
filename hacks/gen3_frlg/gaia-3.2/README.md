@@ -68,3 +68,4 @@ Write the ability id into byte `0x1E` of the Pokemon's PK3 data (outside the che
 - **Editing the ability in PKHaX for this hack**: needs the legacy hack save codec (DESIGN-8 R8-11), not part of a ROM patch.
 - **A separate "live" IPS** (only the two-byte edits, for applying while the game runs): not made for this beta; the IPS above contains those edits plus the any-ability code.
 - **Trainer Tower and link-battle rules**: there is nothing to lift (FireRed's Trainer Tower has no ban list, clauses or cap; the Cable Club only refuses fainted Pokemon): `N/A-native`.
+- **FACILITY255 and FACILITYHACKMONS add-ons**: not built on purpose. Gaia has no battle facility: no script calls the Trainer Tower, and there is no Battle Tower or Frontier. The other add-ons (LEVEL255, EVTOTAL, REMATCH, CHOICES, PIECES) are in `is2l/addons/`; EVTOTAL is the FireRed file, which gives the same bytes on this hack (checked 2026-12-08).

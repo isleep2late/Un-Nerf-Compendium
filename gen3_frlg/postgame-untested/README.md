@@ -1,14 +1,19 @@
 # Gen 3 - Pokemon FireRed / LeafGreen (rev 0): Un-Nerf with post-game draft
-**UNTESTED DRAFT (2026-12-01): written and built, never played. Do not use on a save you care about; keep a backup.**
+**UNTESTED DRAFT: built, booted on an emulator, never played. Do not use on a save you care about; keep a backup.**
 
-Written and built for both games on top of the Un-Nerf in-place pipeline (features F1 to F6), with the post-game as
-F9 to F14. Only the build and the patch tool's self-checks ran (all true: IPS, live IPS and BPS round trips, size
-kept, only record bytes changed; reverting F9 to F14 gives the plain Un-Nerf ROM exactly). Nothing was played or run
-in an emulator.
+Emulator check (2026-12-08, mGBA core, wave 3 item 12), FireRed and LeafGreen each: the q4 build boots a real save to
+the overworld. On a warp after the Champion flag (0x82C) is set, three regeneration flags (1049, 508, 501: the Cerulean
+hidden Rare Candy, the Lost Cave Rare Candy ball, the Rocket Warehouse TM36 ball) are cleared; before the Champion they
+stay set, and the same warp on the build without the post-game leaves them set. Also run with the default add-ons
+(LEVEL255, EVTOTAL, FACILITY255, FACILITYHACKMONS, REMATCH, PCEVENTS) stacked under the post-game; the add-ons and the
+post-game change no byte in common. Only the regeneration trigger was checked; legendaries, the roamer, the Mystery
+Gift man and the Trainer Tower floors were not run.
 
-The Compendium has no tested FireRed/LeafGreen Un-Nerf patch yet, so the main patches here go **from the clean dump**
-to Un-Nerf plus post-game. They include the Un-Nerf features F1 to F6: the Union Room level limit, the Trainer Tower
-level, ban list and clauses, the Soul Dew, and any-ability.
+The current build is **q4** (`q4/`): the Un-Nerf features F1 to F6, the choices (`q4/*_Choices_over_UnNerf.ips`, owner
+answer 18) and the post-game. The Compendium's plain Un-Nerf patches are `../1_FireRed_UnNerf.ips` and
+`../1_LeafGreen_UnNerf.ips`; `*_Postgame_over_UnNerf.ips` here fits on them. The is2l default base for add-ons is the
+Un-Nerf with all choices (FireRed `62d3676e...`, LeafGreen `43b26fa1...`), and `q4/*_Postgame_over_UnNerf_Choices.ips`
+fits on that.
 
 ## What the post-game does after the Champion (FLAG_SYS_GAME_CLEAR 0x82C)
 
@@ -30,27 +35,29 @@ No save fields were added.
 
 ## Files
 
-| File | Applies to | What |
+| File | Applies to | Output SHA-1 |
 |---|---|---|
-| `FireRed_UnNerf_Postgame.ips` | clean FireRed | Un-Nerf F1-F6 + post-game F9-F14 (878 bytes, 37 records) |
-| `bps/FireRed_UnNerf_Postgame.bps` | clean FireRed | the same as a BPS (838 bytes) |
-| `FireRed_Postgame_over_UnNerf.ips` | FireRed Un-Nerf F1-F6 build (SHA-1 starts `cc8f0fa0a4fb`) | post-game only (540 bytes) |
-| `LeafGreen_UnNerf_Postgame.ips`, `bps/LeafGreen_UnNerf_Postgame.bps` | clean LeafGreen | as for FireRed |
-| `LeafGreen_Postgame_over_UnNerf.ips` | LeafGreen Un-Nerf F1-F6 build (SHA-1 starts `5e96c21a4cfd`) | post-game only |
-| `source/` | | `src/postgame_hook.s`, `gen/` (`scan.py`, `make_recipes.py`, `delta_ips.py`, `tables.json`), `recipes/` (the full in-place recipes), `build.sh`, the per-game build reports |
+| `q4/FireRed_Postgame_over_UnNerf_Choices.ips` | FireRed Un-Nerf with all choices `62d3676e5ec824aa83b53b27544a7265dee8d466` | `daf1e0483502bd40136bacc8c27a1ffea897a995` |
+| `q4/FireRed_UnNerf_Postgame.ips`, `q4/bps/FireRed_UnNerf_Postgame.bps` | clean FireRed | `daf1e0483502bd40136bacc8c27a1ffea897a995` |
+| `FireRed_Postgame_over_UnNerf.ips` | clean + `../1_FireRed_UnNerf.ips` (`cc8f0fa0a4fb...`) | `fc0793184b758a9aa889eaa779599c013d75c730` |
+| `FireRed_UnNerf_Postgame.ips`, `bps/FireRed_UnNerf_Postgame.bps` | clean FireRed (no choices) | `fc0793184b758a9aa889eaa779599c013d75c730` |
+| `q4/LeafGreen_Postgame_over_UnNerf_Choices.ips` | LeafGreen Un-Nerf with all choices `43b26fa148d05fa93871e766ad5ce6462ab1e2af` | `eb06ba7dd4251e6f498fcfd5ec20feb9e4d6bd8e` |
+| `q4/LeafGreen_UnNerf_Postgame.ips`, `q4/bps/LeafGreen_UnNerf_Postgame.bps` | clean LeafGreen | `eb06ba7dd4251e6f498fcfd5ec20feb9e4d6bd8e` |
+| `LeafGreen_Postgame_over_UnNerf.ips` | clean + `../1_LeafGreen_UnNerf.ips` (`5e96c21a4cfd...`) | `d097c955e29bc1ddf0c3ece928e57e8b56bec851` |
+| `LeafGreen_UnNerf_Postgame.ips`, `bps/LeafGreen_UnNerf_Postgame.bps` | clean LeafGreen (no choices) | `d097c955e29bc1ddf0c3ece928e57e8b56bec851` |
+| `source/` | | `src/postgame_hook.s`, `gen/`, `recipes/`, `build.sh`, the build reports (2026-12-01; the in-place pipeline `g3_inplace.py` is not in this folder) |
 
-The `*_Postgame_over_UnNerf.ips` files need the plain Un-Nerf F1-F6 ROM, which is not published in the Compendium; use
-the from-clean patches unless you already have that exact build. The build also needs the in-place pipeline's
-`g3_inplace.py` (the Un-Nerf hack pipeline), which is not in this folder.
+Every row above was applied to its input on 2026-12-08 and gave the listed SHA-1 (the catalog rows match).
 
-## Input (exact), how to apply, output
+## Input (exact)
 
-| Game | Clean input | Input SHA-1 | Output SHA-1 | Output CRC32 |
-|---|---|---|---|---|
-| FireRed | `Pokemon - FireRed Version (USA).gba` (rev 0) | `41cb23d8dccc8ebd7c649cd8fbb58eeace6e2fdc` | `e5b1faa1ca9e2c456fdd57f14b620ef560edaede` | `4c0e8ad3` |
-| LeafGreen | `Pokemon - LeafGreen Version (USA).gba` (rev 0) | `574fa542ffebb14be69902d1d36f1ec0a4afd71e` | `8889ccc83f4f41cc19d7ca36fcd6f70ecbf43e16` | `c04ad7b6` |
+| Game | Clean input | Input SHA-1 |
+|---|---|---|
+| FireRed | `Pokemon - FireRed Version (USA).gba` (rev 0) | `41cb23d8dccc8ebd7c649cd8fbb58eeace6e2fdc` |
+| LeafGreen | `Pokemon - LeafGreen Version (USA).gba` (rev 0) | `574fa542ffebb14be69902d1d36f1ec0a4afd71e` |
 
 Check your dump's SHA-1 first (rev 1 is not supported). IPS files do not check the input; BPS files refuse a wrong one.
+The LEVEL255 add-on is a BPS, so apply it before the post-game IPS.
 
 ## Known uncertainties and things not written (from the build report)
 

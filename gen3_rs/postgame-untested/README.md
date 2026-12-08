@@ -1,15 +1,15 @@
 # Gen 3 - Pokemon Ruby / Sapphire (rev 0): post-game draft
-**UNTESTED DRAFT (2026-12-01): written and built, never played. Do not use on a save you care about; keep a backup.**
+**UNTESTED DRAFT: built, booted on an emulator, never played. Do not use on a save you care about; keep a backup.**
 
-Both versions are written and build (7 hook sites each, 103 flags, a 542-byte code cave at 0x086C0000). Every site's
-pre-image was checked and both IPS files round-trip. Nothing was play-tested or run in an emulator.
+Emulator check (2026-12-08, mGBA core, wave 3 item 12), Ruby and Sapphire each, on both the published-patch line and
+the in-place pipeline line: the q3 build boots a real save to the overworld. On a warp after the Champion flag (0x804)
+is set, three regeneration flags (0x44E, 0x443, 0x414) are cleared; before the Champion they stay set, and the same
+warp on the build without the post-game leaves them set. Also run with the default add-ons (LEVEL255, EVTOTAL,
+FACILITY255, FACILITYHACKMONS, REMATCH, PCEVENTS) stacked under the post-game; the add-ons and the post-game change no
+byte in common. Only the regeneration trigger was checked; the Hall of Fame Eon Ticket, the roamer, Steven, the Cave of
+Origin battle and Mirage Island were not run.
 
-**Base:** the post-game was built on the Un-Nerf ROMs of the Ruby/Sapphire in-place pipeline (Ruby SHA-1
-`b63f54821f409c19d060f4438ea941e2b8084878`, Sapphire `a2f193b7167979973362069c7ddbc7d581da5e8b`). These are **not**
-the outputs of the tested patches one folder up (`../Ruby_UnNerf.ips` gives `3875e1f7...`, `../Sapphire_UnNerf.ips`
-gives `a6cc34bb...`). So do not stack anything here on the patches one folder up. Use the `*_UnNerf_Postgame.ips` files,
-which go from the clean dump to that Un-Nerf build plus the post-game in one step. How that Un-Nerf build differs from
-the one one folder up was not compared.
+The post-game alone is one IPS that fits on four bases (both Un-Nerf lines, with or without the choices); see Files.
 
 ## What it does after the Champion (FLAG_SYS_GAME_CLEAR 0x804)
 
@@ -29,26 +29,33 @@ No new save fields are used.
 
 ## Files
 
-| File | Applies to | What |
+| File | Applies to | Output SHA-1 |
 |---|---|---|
-| `Ruby_UnNerf_Postgame.ips` | clean Ruby | pipeline Un-Nerf + post-game |
-| `Sapphire_UnNerf_Postgame.ips` | clean Sapphire | pipeline Un-Nerf + post-game |
-| `Ruby_Postgame_over_PipelineUnNerf.ips` | pipeline Un-Nerf Ruby `b63f5482...` only | post-game only |
-| `Sapphire_Postgame_over_PipelineUnNerf.ips` | pipeline Un-Nerf Sapphire `a2f193b7...` only | post-game only |
-| `source/src/postgame_cave.s`, `source/tools/build_postgame.py`, `source/build.sh` | | the cave code and the builder |
-| `source/ruby-report.json`, `source/sapphire-report.json` | | every site's pre and post bytes, cave symbols, flag ids |
+| `q3/Ruby_Postgame_over_UnNerf_Choices.ips` | Ruby Un-Nerf with all choices, published line `245e393bc9c7...` | `ae3280e8737216a42ecf356b6e32a24d712cec8a` |
+| the same file | Ruby Un-Nerf with all choices, pipeline line `c50271f1242e...` | `26280bcaeda75db465ee46e36e4432df8e78dd9e` |
+| `Ruby_Postgame_over_UnNerf.ips` (same bytes) | clean + `../Ruby_UnNerf.ips` (`3875e1f705d9...`) | `26ec674866f32f0e3f7a54584fd86af57258a1dc` |
+| `q3/Ruby_UnNerf_Postgame.ips` | clean Ruby (published Un-Nerf + choices + post-game) | `ae3280e8737216a42ecf356b6e32a24d712cec8a` |
+| `q3/Ruby_UnNerf_Postgame_pipeline.ips`, `q3/bps/Ruby_UnNerf_Postgame_inplace.bps` | clean Ruby (pipeline line) | `26280bcaeda75db465ee46e36e4432df8e78dd9e` |
+| `Ruby_UnNerf_Postgame.ips` | clean Ruby (published Un-Nerf + post-game, no choices) | `26ec674866f32f0e3f7a54584fd86af57258a1dc` |
+| `q3/Sapphire_Postgame_over_UnNerf_Choices.ips` | Sapphire Un-Nerf with all choices, published line `f196b4dfc58d...` | `509c7616b0b88b223fc97554b7aef3c26f49a93c` |
+| the same file | Sapphire Un-Nerf with all choices, pipeline line `d98921f1001b...` | `b1513b6252d79d1605d111ae3c48d30a8be04cb4` |
+| `Sapphire_Postgame_over_UnNerf.ips` (same bytes) | clean + `../Sapphire_UnNerf.ips` (`a6cc34bba095...`) | `0c4caeb6c61496a23d7b427b50b96756b3dd7c9f` |
+| `q3/Sapphire_UnNerf_Postgame.ips`, `q3/Sapphire_UnNerf_Postgame_pipeline.ips`, `Sapphire_UnNerf_Postgame.ips` | clean Sapphire | as for Ruby |
+| `*_live.ips`, `*_pipeline.ips` and `bps/` directly in this folder | | the 2026-12-03 files, kept; the catalog lists their outputs |
+| `superseded-20261201/*_Postgame_over_PipelineUnNerf.ips` | an old pipeline build (`b63f5482...` / `a2f193b7...`) that no current file produces | kept for history, not for use |
+| `source/` | | the cave code and builder; `source/*-report.json` still names the old `b63f5482...` base |
 
-The builder links against the retail-matching pokeruby ELF files and the pret headers, which are not in this folder
-(`source/ref-SOURCE.txt` says where they came from).
+Every row above was applied to its input on 2026-12-08 and gave the listed SHA-1.
 
-## Input (exact), how to apply, output
+## Input (exact)
 
-| Game | Clean input | Input SHA-1 | Input CRC32 | Output SHA-1 |
-|---|---|---|---|---|
-| Ruby | `Pokemon - Ruby Version (USA).gba` (rev 0) | `f28b6ffc97847e94a6c21a63cacf633ee5c8df1e` | `f0815ee7` | `88623279bde0997cfd40808fbc7ddc917067f36c` |
-| Sapphire | `Pokemon - Sapphire Version (USA).gba` (rev 0) | `3ccbbd45f8553c36463f13b938e833f652b793e4` | `554dedc4` | `0bb0687d598644fb702744d88f3076622592fb87` |
+| Game | Clean input | Input SHA-1 | Input CRC32 |
+|---|---|---|---|
+| Ruby | `Pokemon - Ruby Version (USA).gba` (rev 0) | `f28b6ffc97847e94a6c21a63cacf633ee5c8df1e` | `f0815ee7` |
+| Sapphire | `Pokemon - Sapphire Version (USA).gba` (rev 0) | `3ccbbd45f8553c36463f13b938e833f652b793e4` | `554dedc4` |
 
-IPS files do not check the input; check your dump's SHA-1 first. Rev 1 and rev 2 are not supported.
+IPS files do not check the input; check your dump's SHA-1 first. Rev 1 and rev 2 are not supported. The LEVEL255
+add-on is a BPS, so apply it before the post-game IPS.
 
 ## Known uncertainties and things not written (from the build report)
 

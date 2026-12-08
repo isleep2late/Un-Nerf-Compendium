@@ -56,4 +56,4 @@ Modified files from PKHeX master (net10): `PK3.cs`, `G3PKM.cs`, `EditPK3.cs`, `P
 
 ## Untested post-game draft (2026-12-01)
 
-`postgame-untested/` holds an **UNTESTED DRAFT**, written and built but never played. A fourth IPS on top of `3_Emerald_Full_Hackmons_v3.ips`: TMs, vitamins, gifts and legendaries come back, the Mystery Gift man hands out the event tickets, Steven gives TM47 again, Mirage Island (three variants). Nothing above in this README changes. Read `postgame-untested/README.md` first and keep a backup of your save.
+`postgame-untested/` holds an **UNTESTED DRAFT**, written and built but never played. A fourth IPS on top of `3_Emerald_Full_Hackmons_v3.ips` (and the choices patch in `postgame-untested/q4/`): TMs, vitamins, gifts and legendaries come back, the Mystery Gift man hands out the event tickets, Steven gives TM47 again, Mirage Island (three variants, all rebuilt on q4 on 2026-12-08). It boots on the mGBA core and its regeneration fires after the Champion; nothing else in it was run. Nothing above in this README changes. Read `postgame-untested/README.md` first and keep a backup of your save.
