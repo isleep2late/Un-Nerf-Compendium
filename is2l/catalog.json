@@ -1156,32 +1156,32 @@
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/9/2.bps",
-          "sha256": "bc8b3875448b812c008c54c01a137dd7912a94fb26e271721f1e4747517c1d2b",
-          "size": 70469,
+          "sha256": "811cc822e9bba8557990e2d74163fd0cc2b9be504de11fd97da45b8deb2cad04",
+          "size": 78070,
           "result": {
-            "sha1": "c70f693562063e9a30e92329e661f86704488d70",
-            "crc32": "0A8F8619",
+            "sha1": "5c3a85aed440cf11f0df642689a32740e4f6cfb9",
+            "crc32": "F93D2430",
             "size": 5127468
           },
           "target": "romfs_ext/a/0/9/2",
           "format": "bps",
           "feature": "all",
-          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room); the Route 8 fossil seller lists both fossils of every pair in either version",
           "published_in": null
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5000/features/choices.a-0-9-2.bps",
-          "sha256": "bc8b3875448b812c008c54c01a137dd7912a94fb26e271721f1e4747517c1d2b",
-          "size": 70469,
+          "sha256": "811cc822e9bba8557990e2d74163fd0cc2b9be504de11fd97da45b8deb2cad04",
+          "size": 78070,
           "result": {
-            "sha1": "c70f693562063e9a30e92329e661f86704488d70",
-            "crc32": "0A8F8619",
+            "sha1": "5c3a85aed440cf11f0df642689a32740e4f6cfb9",
+            "crc32": "F93D2430",
             "size": 5127468
           },
           "target": "romfs_ext/a/0/9/2",
           "format": "bps",
           "feature": "choices",
-          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room); the Route 8 fossil seller lists both fossils of every pair in either version",
           "published_in": null
         },
         {
@@ -1835,32 +1835,32 @@
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/9/2.bps",
-          "sha256": "bc8b3875448b812c008c54c01a137dd7912a94fb26e271721f1e4747517c1d2b",
-          "size": 70469,
+          "sha256": "811cc822e9bba8557990e2d74163fd0cc2b9be504de11fd97da45b8deb2cad04",
+          "size": 78070,
           "result": {
-            "sha1": "c70f693562063e9a30e92329e661f86704488d70",
-            "crc32": "0A8F8619",
+            "sha1": "5c3a85aed440cf11f0df642689a32740e4f6cfb9",
+            "crc32": "F93D2430",
             "size": 5127468
           },
           "target": "romfs_ext/a/0/9/2",
           "format": "bps",
           "feature": "all",
-          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room); the Route 8 fossil seller lists both fossils of every pair in either version",
           "published_in": null
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5100/features/choices.a-0-9-2.bps",
-          "sha256": "bc8b3875448b812c008c54c01a137dd7912a94fb26e271721f1e4747517c1d2b",
-          "size": 70469,
+          "sha256": "811cc822e9bba8557990e2d74163fd0cc2b9be504de11fd97da45b8deb2cad04",
+          "size": 78070,
           "result": {
-            "sha1": "c70f693562063e9a30e92329e661f86704488d70",
-            "crc32": "0A8F8619",
+            "sha1": "5c3a85aed440cf11f0df642689a32740e4f6cfb9",
+            "crc32": "F93D2430",
             "size": 5127468
           },
           "target": "romfs_ext/a/0/9/2",
           "format": "bps",
           "feature": "choices",
-          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room); the Route 8 fossil seller lists both fossils of every pair in either version",
           "published_in": null
         },
         {
@@ -25408,32 +25408,32 @@
         },
         {
           "path": "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/9/2.bps",
-          "sha256": "3a65b8b82f4a4ab47911a109f45dd88d9cc86304ec64bd8ca50480bcc3ae9149",
-          "size": 55026,
+          "sha256": "e0332b171099e0d0acd0626953dbcd8ebeb847ed1d559384eb4196f9b24e86d9",
+          "size": 62387,
           "result": {
-            "sha1": "b5e2a382e3b65cabe803b342573a88170fea0bd1",
-            "crc32": "F9E9B05E",
-            "size": 3350588
+            "sha1": "af4b8b8bb34908558adaea06f8cb3343d9817f1e",
+            "crc32": "A0C9D913",
+            "size": 3350584
           },
           "target": "romfs_ext/a/0/9/2",
           "format": "bps",
           "feature": "all",
-          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room); the Route 8 fossil seller lists both fossils of every pair in either version",
           "published_in": null
         },
         {
           "path": "gen7_sm/azahar-mods/0004000000164800/v1.0/features/choices.a-0-9-2.bps",
-          "sha256": "3a65b8b82f4a4ab47911a109f45dd88d9cc86304ec64bd8ca50480bcc3ae9149",
-          "size": 55026,
+          "sha256": "e0332b171099e0d0acd0626953dbcd8ebeb847ed1d559384eb4196f9b24e86d9",
+          "size": 62387,
           "result": {
-            "sha1": "b5e2a382e3b65cabe803b342573a88170fea0bd1",
-            "crc32": "F9E9B05E",
-            "size": 3350588
+            "sha1": "af4b8b8bb34908558adaea06f8cb3343d9817f1e",
+            "crc32": "A0C9D913",
+            "size": 3350584
           },
           "target": "romfs_ext/a/0/9/2",
           "format": "bps",
           "feature": "choices",
-          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room); the Route 8 fossil seller lists both fossils of every pair in either version",
           "published_in": null
         },
         {
@@ -25703,32 +25703,32 @@
         },
         {
           "path": "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/9/2.bps",
-          "sha256": "3a65b8b82f4a4ab47911a109f45dd88d9cc86304ec64bd8ca50480bcc3ae9149",
-          "size": 55026,
+          "sha256": "e0332b171099e0d0acd0626953dbcd8ebeb847ed1d559384eb4196f9b24e86d9",
+          "size": 62387,
           "result": {
-            "sha1": "b5e2a382e3b65cabe803b342573a88170fea0bd1",
-            "crc32": "F9E9B05E",
-            "size": 3350588
+            "sha1": "af4b8b8bb34908558adaea06f8cb3343d9817f1e",
+            "crc32": "A0C9D913",
+            "size": 3350584
           },
           "target": "romfs_ext/a/0/9/2",
           "format": "bps",
           "feature": "all",
-          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room); the Route 8 fossil seller lists both fossils of every pair in either version",
           "published_in": null
         },
         {
           "path": "gen7_sm/azahar-mods/0004000000164800/v1.2/features/choices.a-0-9-2.bps",
-          "sha256": "3a65b8b82f4a4ab47911a109f45dd88d9cc86304ec64bd8ca50480bcc3ae9149",
-          "size": 55026,
+          "sha256": "e0332b171099e0d0acd0626953dbcd8ebeb847ed1d559384eb4196f9b24e86d9",
+          "size": 62387,
           "result": {
-            "sha1": "b5e2a382e3b65cabe803b342573a88170fea0bd1",
-            "crc32": "F9E9B05E",
-            "size": 3350588
+            "sha1": "af4b8b8bb34908558adaea06f8cb3343d9817f1e",
+            "crc32": "A0C9D913",
+            "size": 3350584
           },
           "target": "romfs_ext/a/0/9/2",
           "format": "bps",
           "feature": "choices",
-          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room); the Route 8 fossil seller lists both fossils of every pair in either version",
           "published_in": null
         },
         {
@@ -25997,32 +25997,32 @@
         },
         {
           "path": "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/9/2.bps",
-          "sha256": "3a65b8b82f4a4ab47911a109f45dd88d9cc86304ec64bd8ca50480bcc3ae9149",
-          "size": 55026,
+          "sha256": "e0332b171099e0d0acd0626953dbcd8ebeb847ed1d559384eb4196f9b24e86d9",
+          "size": 62387,
           "result": {
-            "sha1": "b5e2a382e3b65cabe803b342573a88170fea0bd1",
-            "crc32": "F9E9B05E",
-            "size": 3350588
+            "sha1": "af4b8b8bb34908558adaea06f8cb3343d9817f1e",
+            "crc32": "A0C9D913",
+            "size": 3350584
           },
           "target": "romfs_ext/a/0/9/2",
           "format": "bps",
           "feature": "all",
-          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room); the Route 8 fossil seller lists both fossils of every pair in either version",
           "published_in": null
         },
         {
           "path": "gen7_sm/azahar-mods/0004000000175E00/v1.0/features/choices.a-0-9-2.bps",
-          "sha256": "3a65b8b82f4a4ab47911a109f45dd88d9cc86304ec64bd8ca50480bcc3ae9149",
-          "size": 55026,
+          "sha256": "e0332b171099e0d0acd0626953dbcd8ebeb847ed1d559384eb4196f9b24e86d9",
+          "size": 62387,
           "result": {
-            "sha1": "b5e2a382e3b65cabe803b342573a88170fea0bd1",
-            "crc32": "F9E9B05E",
-            "size": 3350588
+            "sha1": "af4b8b8bb34908558adaea06f8cb3343d9817f1e",
+            "crc32": "A0C9D913",
+            "size": 3350584
           },
           "target": "romfs_ext/a/0/9/2",
           "format": "bps",
           "feature": "choices",
-          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room); the Route 8 fossil seller lists both fossils of every pair in either version",
           "published_in": null
         },
         {
@@ -26292,32 +26292,32 @@
         },
         {
           "path": "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/9/2.bps",
-          "sha256": "3a65b8b82f4a4ab47911a109f45dd88d9cc86304ec64bd8ca50480bcc3ae9149",
-          "size": 55026,
+          "sha256": "e0332b171099e0d0acd0626953dbcd8ebeb847ed1d559384eb4196f9b24e86d9",
+          "size": 62387,
           "result": {
-            "sha1": "b5e2a382e3b65cabe803b342573a88170fea0bd1",
-            "crc32": "F9E9B05E",
-            "size": 3350588
+            "sha1": "af4b8b8bb34908558adaea06f8cb3343d9817f1e",
+            "crc32": "A0C9D913",
+            "size": 3350584
           },
           "target": "romfs_ext/a/0/9/2",
           "format": "bps",
           "feature": "all",
-          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room); the Route 8 fossil seller lists both fossils of every pair in either version",
           "published_in": null
         },
         {
           "path": "gen7_sm/azahar-mods/0004000000175E00/v1.2/features/choices.a-0-9-2.bps",
-          "sha256": "3a65b8b82f4a4ab47911a109f45dd88d9cc86304ec64bd8ca50480bcc3ae9149",
-          "size": 55026,
+          "sha256": "e0332b171099e0d0acd0626953dbcd8ebeb847ed1d559384eb4196f9b24e86d9",
+          "size": 62387,
           "result": {
-            "sha1": "b5e2a382e3b65cabe803b342573a88170fea0bd1",
-            "crc32": "F9E9B05E",
-            "size": 3350588
+            "sha1": "af4b8b8bb34908558adaea06f8cb3343d9817f1e",
+            "crc32": "A0C9D913",
+            "size": 3350584
           },
           "target": "romfs_ext/a/0/9/2",
           "format": "bps",
           "feature": "choices",
-          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room); the Route 8 fossil seller lists both fossils of every pair in either version",
           "published_in": null
         },
         {
@@ -26519,32 +26519,32 @@
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/9/2.bps",
-          "sha256": "1e84eab4ff8a5abc24d845cfd988e69a7608049841430a902e159a70f3442cac",
-          "size": 70469,
+          "sha256": "8b838a6676f33eef7b352a0e6e7647395de35147be10937827c4aa1b4cd7af48",
+          "size": 78070,
           "result": {
-            "sha1": "d680a0e206e9688c2b3e95342c8b3586323d5d25",
-            "crc32": "F12D11E7",
+            "sha1": "783662e093728b71fb5cede2ad0fe2965a56c918",
+            "crc32": "0A463A6A",
             "size": 5127472
           },
           "target": "romfs_ext/a/0/9/2",
           "format": "bps",
           "feature": "all",
-          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room); the Route 8 fossil seller lists both fossils of every pair in either version",
           "published_in": null
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5000/features/update-1.2/choices.a-0-9-2.bps",
-          "sha256": "1e84eab4ff8a5abc24d845cfd988e69a7608049841430a902e159a70f3442cac",
-          "size": 70469,
+          "sha256": "8b838a6676f33eef7b352a0e6e7647395de35147be10937827c4aa1b4cd7af48",
+          "size": 78070,
           "result": {
-            "sha1": "d680a0e206e9688c2b3e95342c8b3586323d5d25",
-            "crc32": "F12D11E7",
+            "sha1": "783662e093728b71fb5cede2ad0fe2965a56c918",
+            "crc32": "0A463A6A",
             "size": 5127472
           },
           "target": "romfs_ext/a/0/9/2",
           "format": "bps",
           "feature": "choices",
-          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room); the Route 8 fossil seller lists both fossils of every pair in either version",
           "published_in": null
         },
         {
@@ -26746,32 +26746,32 @@
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/9/2.bps",
-          "sha256": "1e84eab4ff8a5abc24d845cfd988e69a7608049841430a902e159a70f3442cac",
-          "size": 70469,
+          "sha256": "8b838a6676f33eef7b352a0e6e7647395de35147be10937827c4aa1b4cd7af48",
+          "size": 78070,
           "result": {
-            "sha1": "d680a0e206e9688c2b3e95342c8b3586323d5d25",
-            "crc32": "F12D11E7",
+            "sha1": "783662e093728b71fb5cede2ad0fe2965a56c918",
+            "crc32": "0A463A6A",
             "size": 5127472
           },
           "target": "romfs_ext/a/0/9/2",
           "format": "bps",
           "feature": "all",
-          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room); the Route 8 fossil seller lists both fossils of every pair in either version",
           "published_in": null
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5100/features/update-1.2/choices.a-0-9-2.bps",
-          "sha256": "1e84eab4ff8a5abc24d845cfd988e69a7608049841430a902e159a70f3442cac",
-          "size": 70469,
+          "sha256": "8b838a6676f33eef7b352a0e6e7647395de35147be10937827c4aa1b4cd7af48",
+          "size": 78070,
           "result": {
-            "sha1": "d680a0e206e9688c2b3e95342c8b3586323d5d25",
-            "crc32": "F12D11E7",
+            "sha1": "783662e093728b71fb5cede2ad0fe2965a56c918",
+            "crc32": "0A463A6A",
             "size": 5127472
           },
           "target": "romfs_ext/a/0/9/2",
           "format": "bps",
           "feature": "choices",
-          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room); the Route 8 fossil seller lists both fossils of every pair in either version",
           "published_in": null
         },
         {
