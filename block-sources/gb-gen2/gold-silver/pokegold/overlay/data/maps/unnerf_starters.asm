@@ -11,7 +11,10 @@ UnNerfExtraCyndaquil:
 	yesorno
 	iffalse UnNerfElmsLabNo
 	readvar VAR_PARTYCOUNT
-	ifequal PARTY_LENGTH, UnNerfElmsLabPartyFull
+	ifless PARTY_LENGTH, .room
+	readvar VAR_BOXSPACE
+	ifequal 0, UnNerfElmsLabPartyFull
+.room
 	disappear ELMSLAB_POKE_BALL1
 	writetext ChoseStarterText
 	promptbutton
@@ -36,7 +39,10 @@ UnNerfExtraTotodile:
 	yesorno
 	iffalse UnNerfElmsLabNo
 	readvar VAR_PARTYCOUNT
-	ifequal PARTY_LENGTH, UnNerfElmsLabPartyFull
+	ifless PARTY_LENGTH, .room
+	readvar VAR_BOXSPACE
+	ifequal 0, UnNerfElmsLabPartyFull
+.room
 	disappear ELMSLAB_POKE_BALL2
 	writetext ChoseStarterText
 	promptbutton
@@ -61,7 +67,10 @@ UnNerfExtraChikorita:
 	yesorno
 	iffalse UnNerfElmsLabNo
 	readvar VAR_PARTYCOUNT
-	ifequal PARTY_LENGTH, UnNerfElmsLabPartyFull
+	ifless PARTY_LENGTH, .room
+	readvar VAR_BOXSPACE
+	ifequal 0, UnNerfElmsLabPartyFull
+.room
 	disappear ELMSLAB_POKE_BALL3
 	writetext ChoseStarterText
 	promptbutton
@@ -87,6 +96,6 @@ UnNerfElmsLabPartyFull:
 
 UnNerfElmsLabPartyFullText:
 	text "ELM: Your party"
-	line "is full. Make"
-	cont "room for it first."
+	line "and BOX are full."
+	cont "Make room first."
 	done
