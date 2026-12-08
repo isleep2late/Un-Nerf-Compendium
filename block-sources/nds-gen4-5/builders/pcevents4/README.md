@@ -17,7 +17,9 @@ see "Diamond and Pearl" below).
   reloads). All received: no gift, he is hidden.
 - Code + table go into an ITCM cave (the ITCM autoload block grows, the ITCM arena start literal moves), ARM9 is
   BLZ-compressed again (Platinum ships it uncompressed). On HG/SS the grown ARM9 needs the ARM9 overlay table and
-  file 0 moved to the free space at the ROM end (FAT and header updated).
+  file 0 moved to the free space at the ROM end (FAT and header updated). Whatever starts between the ARM9 and its new
+  end is moved, not only the overlay table: over the HG/SS take-all default the table is already at the ROM end and
+  file 0 is what follows the ARM9 (before 2026-12-08 the builder only looked at the table and wrote over file 0).
 
 ## Files
 - `src/pce4.c` (hook code; addresses come in as -D values from `games.py`).

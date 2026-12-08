@@ -91,9 +91,9 @@ the save layout changes.
 | | file name | size | SHA-1 | CRC32 |
 |---|---|---|---|---|
 | HeartGold input | `Pokemon - HeartGold Version (USA).nds` | 134217728 | `4fcded0e2713dc03929845de631d0932ea2b5a37` | `C180A0E9` |
-| HeartGold output | `Pokemon - HeartGold Version (USA) [Un-Nerf UNTESTED].nds` | 134217728 | `115d26148810d823f9b46e87294bf588a15881fc` | `D9B34D90` |
+| HeartGold output | `Pokemon - HeartGold Version (USA) [Un-Nerf UNTESTED].nds` | 134217728 | `bed05fd1647163451378c2695d9607afc4878c56` | `04EAC39E` |
 | SoulSilver input | `Pokemon - SoulSilver Version (USA).nds` | 134217728 | `f8dc38ea20c17541a43b58c5e6d18c1732c7e582` | `D8EA6090` |
-| SoulSilver output | `Pokemon - SoulSilver Version (USA) [Un-Nerf UNTESTED].nds` | 134217728 | `715b49239aa744769be0469773a0233e147b78e7` | `0FD2B276` |
+| SoulSilver output | `Pokemon - SoulSilver Version (USA) [Un-Nerf UNTESTED].nds` | 134217728 | `76f8e0e899f71d45d1e420ef07a4006649546e75` | `932C2A9E` |
 
 The inputs are the USA retail dumps (the same images pret `pokeheartgold` builds). Check yours with `sha1sum`
 before patching. The output SHA-1s hold for ndspy 4.2.0; another ndspy version may compress differently, which
@@ -169,6 +169,21 @@ bag there). Once Origin or Sky, a Pokemon stays that way until you change it in 
 | forme-5 | formes | overlay 1 | `ScrCmd_CommSanitizeParty` | `0x022013D4` | 2 | form reset skipped |
 | forme-6 | formes | `a/0/0/1` member 293 | `CheckShayminForm` battle subscript | word 0 | 4 | `0x20` -> `0xE0`, the subscript ends at once |
 
+## Take every starter and trade with yourself (2026-12-08, untested)
+
+The script's `takeall` feature (on by default; it needs `exclusives`) adds:
+
+* Elm's lab: after you have your starter, the starter machine offers the other two Johto starters (a menu of the ones not yet taken, then the game's own give). Once all three are taken it says what it said before.
+* Oak's lab: taking one Kanto starter no longer hides the other two balls or blocks them; each ball can be taken once.
+* Steven in Saffron City: after you take a Hoenn starter he stays and asks you to come back; talking to him again shows a menu of the starters not taken yet. He leaves (as before) after the third.
+* Violet City, Kyle: after his Bellsprout-for-Onix trade he offers to trade again; you pick a party Pokemon and get it back through the game's own trade scene. A Pokemon that evolves by trading (with its held item where needed) evolves, the same way as a link trade. Eggs are refused.
+
+How: script edits in `a/0/1/2` members 740, 837, 843, 864 (in-place overwrites plus code appended to the member) and new lines appended to `a/0/2/7` banks 537, 543, 562; both archives grow and are moved to the free space at the ROM end. The trade wrapper (268 bytes) goes into ITCM right after the `exclusives` wrappers (0x01FF86A0); the `CallTask_NPCTrade` task literal (0x02067A5C) points to it. The grown ARM9 no longer fits before the ARM9 overlay table, so the table moves to the ROM end. New flags 0x18C-0x18E (Johto) and 0x230-0x232 (Hoenn), unused by the game. HeartGold and SoulSilver get the same edits. HG/SS has no fossil choice (Rock Smash gives fossils at random).
+
+Checked: the script gives the outputs above from the clean dumps (`--features` without `takeall` still gives the catch-every-Pokemon output `115d2614...` / `715b4923...`); the edited archive members equal the ones the builder makes; the trade wrapper was run from both patched ROMs in an ARM emulator (other trades untouched, self-trade copy, trade evolution started and finished); both ROMs boot on libmds to the opening and load a completed save into the overworld. Not checked: playing through the four scripts, a PKHeX check of a Pokemon they give, a console.
+
+Builder: `../block-sources/nds-gen4-5/builders/takeall-gen4/takeall_hgss.py` (writes the recipe that is in `hgss_unnerf.py` as `TAKEALL`).
+
 ## Catch every Pokemon (2026-12-08, untested)
 
 The script's `exclusives` feature (on by default) puts every wild Pokemon the other version has and this one lacks into this version's own encounter tables, on the same map, encounter type (morning, day and night grass, surfing, rock smash, the three rods) and slot, at the other version's levels. A Pokemon of such a species is caught as a Pokemon of the other version (origin game SoulSilver in HeartGold, HeartGold in SoulSilver), so it is legal; every other Pokemon keeps this version as its origin. The two origin wrappers (one around adding a caught wild Pokemon to the party, one around the capture writing the origin game) sit in free ITCM space; the encounter edits are same-size writes into `a/0/3/7` (HeartGold) or `a/1/3/6` (SoulSilver). No species of this version leaves the wild.
@@ -178,7 +193,7 @@ The script's `exclusives` feature (on by default) puts every wild Pokemon the ot
 | Vulpix, Meowth, Persian, Ledyba, Ledian, Teddiursa, Ursaring, Delibird, Skarmory (143 slots) | Mankey, Primeape, Growlithe, Spinarak, Ariados, Gligar, Mantine, Phanpy, Donphan (99 slots) |
 | not added: Mawile, Gulpin (swarm only in SoulSilver) | not added: Sableye, Baltoy (swarm only in HeartGold) |
 
-Headbutt trees are not changed. `--features` without `exclusives` still gives the earlier output (`93f95059...`, `587ecbb1...`), which the `delivery/` and `postgame-untested/` files stack on.
+Headbutt trees are not changed. `--features` without `exclusives` still gives the earlier output (`93f95059...`, `587ecbb1...`), which the `postgame-untested/` files stack on. `delivery/` is rebuilt over the take-all output.
 
 Checked: the script gives the outputs below from the clean dumps; the origin wrappers were run from the patched ROMs in an ARM emulator for every species and origin value; a Pokemon built for every placed slot passes PKHeX legality as a wild Pokemon of the other version (242 of 242) and fails as one of this version (242 of 242); both ROMs boot on libmds to the opening, and a completed HeartGold save loads into Ice Path and gives wild battles whose Pokemon carry HeartGold as origin. Not checked: playing, catching a placed Pokemon on a console.
 
