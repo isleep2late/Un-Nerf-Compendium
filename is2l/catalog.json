@@ -26483,17 +26483,18 @@
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/0/1/2.bps",
-          "sha256": "a716b50169ea18a26fef45fb8d26e0c2f3c913859cc58c0e10ffa0097f814c2d",
-          "size": 215391,
+          "sha256": "d336edc29cb1ee0415c4f3026df53e1314217490ea4e3eccadb2695099845672",
+          "size": 846172,
           "result": {
-            "sha1": "39d28e43ae123e439962e418b9f6a7c4d943ffbe",
-            "crc32": "E7531459",
+            "sha1": "8ec107b948ce9b9380eee219051c224284d8d87b",
+            "crc32": "E165933D",
             "size": 865160
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "bps",
-          "feature": "exclusives",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
+          "feature": "all",
+          "exclusive_group": "Pokemon X v1.0 a/0/1/2: one patch",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
           "published_in": null
         },
         {
@@ -26508,22 +26509,40 @@
           "target": "romfs_ext/a/0/1/2",
           "format": "bps",
           "feature": "exclusives",
+          "exclusive_group": "Pokemon X v1.0 a/0/1/2: one patch",
           "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
           "published_in": null
         },
         {
-          "path": "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/0/1/2.ips",
-          "sha256": "4d50c7634e388c39b2d01e9d17fd219cb52de53663d89e04abd490e6cf6aa818",
-          "size": 215576,
+          "path": "gen6_xy/azahar-mods/0004000000055D00/v1.0/features/choices.a-0-1-2.bps",
+          "sha256": "5970bb5ea30a368e89f341ac499ed4d5fe0c846d979a2b128f9df0e8e7506b06",
+          "size": 846102,
           "result": {
-            "sha1": "39d28e43ae123e439962e418b9f6a7c4d943ffbe",
-            "crc32": "E7531459",
+            "sha1": "863d92be977f1e4e20d980bc479fd1efd393f7b0",
+            "crc32": "FEC45705",
+            "size": 865160
+          },
+          "target": "romfs_ext/a/0/1/2",
+          "format": "bps",
+          "feature": "choices",
+          "exclusive_group": "Pokemon X v1.0 a/0/1/2: one patch",
+          "description": "Take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/0/1/2.ips",
+          "sha256": "5adf2155235d7f0acdac8e9c2d8ba2f14afd0f278300c3f1d0a4c4b4be074fa2",
+          "size": 847200,
+          "result": {
+            "sha1": "8ec107b948ce9b9380eee219051c224284d8d87b",
+            "crc32": "E165933D",
             "size": 865160
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "ips",
-          "feature": "exclusives",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
+          "feature": "all",
+          "exclusive_group": "Pokemon X v1.0 a/0/1/2: one patch",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
           "published_in": null
         },
         {
@@ -26538,7 +26557,24 @@
           "target": "romfs_ext/a/0/1/2",
           "format": "ips",
           "feature": "exclusives",
+          "exclusive_group": "Pokemon X v1.0 a/0/1/2: one patch",
           "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055D00/v1.0/features/choices.a-0-1-2.ips",
+          "sha256": "1f40ba8b7ca37a5650b149a441d28655fc87c03d02b6bdac99d573a6a7c06ece",
+          "size": 847190,
+          "result": {
+            "sha1": "863d92be977f1e4e20d980bc479fd1efd393f7b0",
+            "crc32": "FEC45705",
+            "size": 865160
+          },
+          "target": "romfs_ext/a/0/1/2",
+          "format": "ips",
+          "feature": "choices",
+          "exclusive_group": "Pokemon X v1.0 a/0/1/2: one patch",
+          "description": "Take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
           "published_in": null
         },
         {
@@ -26675,17 +26711,18 @@
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/romfs_ext/a/0/1/2.bps",
-          "sha256": "d78e376f8517078bfb98eedc45aef7f272f020c47ac07a3c13f717d181d402f9",
-          "size": 215391,
+          "sha256": "424d128effdf6d5af2cdf4a7b6664645e68544ccb883503dbfd3319a4bfdcfa8",
+          "size": 846172,
           "result": {
-            "sha1": "0f03542fa78bad79c839a0d2d00d4c09ceadf0a0",
-            "crc32": "45357D69",
+            "sha1": "7bf129eed344b392b45a7d160f427961e317f5e8",
+            "crc32": "F3EEA45C",
             "size": 865160
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "bps",
-          "feature": "exclusives",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
+          "feature": "all",
+          "exclusive_group": "Pokemon X v1.5 a/0/1/2: one patch",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
           "published_in": null
         },
         {
@@ -26700,22 +26737,40 @@
           "target": "romfs_ext/a/0/1/2",
           "format": "bps",
           "feature": "exclusives",
+          "exclusive_group": "Pokemon X v1.5 a/0/1/2: one patch",
           "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
           "published_in": null
         },
         {
-          "path": "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/romfs_ext/a/0/1/2.ips",
-          "sha256": "4d50c7634e388c39b2d01e9d17fd219cb52de53663d89e04abd490e6cf6aa818",
-          "size": 215576,
+          "path": "gen6_xy/azahar-mods/0004000000055D00/v1.5/features/choices.a-0-1-2.bps",
+          "sha256": "f0be7e91f9be14662314dee37b002f0107a2d1541c4ac586aad076a77925e1c9",
+          "size": 846102,
           "result": {
-            "sha1": "0f03542fa78bad79c839a0d2d00d4c09ceadf0a0",
-            "crc32": "45357D69",
+            "sha1": "8a92a299e821ba56277715055cb8dd1728d9d9b7",
+            "crc32": "53481ABC",
+            "size": 865160
+          },
+          "target": "romfs_ext/a/0/1/2",
+          "format": "bps",
+          "feature": "choices",
+          "exclusive_group": "Pokemon X v1.5 a/0/1/2: one patch",
+          "description": "Take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/romfs_ext/a/0/1/2.ips",
+          "sha256": "6d9d69d7c49b466552b7cbefe6c89dcb47dff1093ce5d9daa0858f052b0e8518",
+          "size": 847200,
+          "result": {
+            "sha1": "7bf129eed344b392b45a7d160f427961e317f5e8",
+            "crc32": "F3EEA45C",
             "size": 865160
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "ips",
-          "feature": "exclusives",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
+          "feature": "all",
+          "exclusive_group": "Pokemon X v1.5 a/0/1/2: one patch",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
           "published_in": null
         },
         {
@@ -26730,7 +26785,24 @@
           "target": "romfs_ext/a/0/1/2",
           "format": "ips",
           "feature": "exclusives",
+          "exclusive_group": "Pokemon X v1.5 a/0/1/2: one patch",
           "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055D00/v1.5/features/choices.a-0-1-2.ips",
+          "sha256": "7db776bd6f17be6f7d2286e14cc83142e081ece43a9321956df20851d9e38028",
+          "size": 847190,
+          "result": {
+            "sha1": "8a92a299e821ba56277715055cb8dd1728d9d9b7",
+            "crc32": "53481ABC",
+            "size": 865160
+          },
+          "target": "romfs_ext/a/0/1/2",
+          "format": "ips",
+          "feature": "choices",
+          "exclusive_group": "Pokemon X v1.5 a/0/1/2: one patch",
+          "description": "Take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
           "published_in": null
         }
       ]
@@ -26843,17 +26915,18 @@
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/0/1/2.bps",
-          "sha256": "ab81fd24d7008cf19b36e8a892fa2fbc0227b877ceb66f768617e9f6631e6da9",
-          "size": 454297,
+          "sha256": "3a9562c5986bd4eeb5cac18ab2dc8b663f56bd451cb16a92230c1190746334dc",
+          "size": 846221,
           "result": {
-            "sha1": "a55c1dc952ac0e5fe3829e01307691cd4d7ff818",
-            "crc32": "E2744B22",
+            "sha1": "795d1f2ac1a43cdb3ddf464a415dc4f86462c976",
+            "crc32": "45791E11",
             "size": 865144
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "bps",
-          "feature": "exclusives",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
+          "feature": "all",
+          "exclusive_group": "Pokemon Y v1.0 a/0/1/2: one patch",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
           "published_in": null
         },
         {
@@ -26868,22 +26941,40 @@
           "target": "romfs_ext/a/0/1/2",
           "format": "bps",
           "feature": "exclusives",
+          "exclusive_group": "Pokemon Y v1.0 a/0/1/2: one patch",
           "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
           "published_in": null
         },
         {
-          "path": "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/0/1/2.ips",
-          "sha256": "ecc59e474847362978f8b8020175263b784500cdc5f4b1d43bacd0f5725388e6",
-          "size": 455087,
+          "path": "gen6_xy/azahar-mods/0004000000055E00/v1.0/features/choices.a-0-1-2.bps",
+          "sha256": "6f5cb49f8879d9dff3cb92f0a31d708280278411f5f32c5e591490e2fcb85d48",
+          "size": 846086,
           "result": {
-            "sha1": "a55c1dc952ac0e5fe3829e01307691cd4d7ff818",
-            "crc32": "E2744B22",
+            "sha1": "697586e31a8fce994fdf96dd83a5940f444070b0",
+            "crc32": "655BBEB5",
+            "size": 865144
+          },
+          "target": "romfs_ext/a/0/1/2",
+          "format": "bps",
+          "feature": "choices",
+          "exclusive_group": "Pokemon Y v1.0 a/0/1/2: one patch",
+          "description": "Take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/0/1/2.ips",
+          "sha256": "dddbfb11e6e863766817484826d545dcb07400675ca1789b84c44c3295d7e6c2",
+          "size": 847237,
+          "result": {
+            "sha1": "795d1f2ac1a43cdb3ddf464a415dc4f86462c976",
+            "crc32": "45791E11",
             "size": 865144
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "ips",
-          "feature": "exclusives",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
+          "feature": "all",
+          "exclusive_group": "Pokemon Y v1.0 a/0/1/2: one patch",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
           "published_in": null
         },
         {
@@ -26898,7 +26989,24 @@
           "target": "romfs_ext/a/0/1/2",
           "format": "ips",
           "feature": "exclusives",
+          "exclusive_group": "Pokemon Y v1.0 a/0/1/2: one patch",
           "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055E00/v1.0/features/choices.a-0-1-2.ips",
+          "sha256": "6af64b4555952edc623c48771420d00360824fa37c8a96a335ef2af40df60c47",
+          "size": 847174,
+          "result": {
+            "sha1": "697586e31a8fce994fdf96dd83a5940f444070b0",
+            "crc32": "655BBEB5",
+            "size": 865144
+          },
+          "target": "romfs_ext/a/0/1/2",
+          "format": "ips",
+          "feature": "choices",
+          "exclusive_group": "Pokemon Y v1.0 a/0/1/2: one patch",
+          "description": "Take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
           "published_in": null
         },
         {
@@ -27035,17 +27143,18 @@
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/romfs_ext/a/0/1/2.bps",
-          "sha256": "f5213c4c7d2c0aa5bc622ebe5444efc33977f96ab4f5a0098931163470704184",
-          "size": 454297,
+          "sha256": "405a6871a0b4dc28343f1e37acd9a06c05d9ef2e2ae6466a2366fed82e9a93bd",
+          "size": 846221,
           "result": {
-            "sha1": "fe68245e47a65cbcef29a48a14e828a77246fc01",
-            "crc32": "A4127B61",
+            "sha1": "3b686d9324d8deb1e99af1d18332e21e0476e014",
+            "crc32": "2388FB79",
             "size": 865144
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "bps",
-          "feature": "exclusives",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
+          "feature": "all",
+          "exclusive_group": "Pokemon Y v1.5 a/0/1/2: one patch",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
           "published_in": null
         },
         {
@@ -27060,22 +27169,40 @@
           "target": "romfs_ext/a/0/1/2",
           "format": "bps",
           "feature": "exclusives",
+          "exclusive_group": "Pokemon Y v1.5 a/0/1/2: one patch",
           "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
           "published_in": null
         },
         {
-          "path": "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/romfs_ext/a/0/1/2.ips",
-          "sha256": "ecc59e474847362978f8b8020175263b784500cdc5f4b1d43bacd0f5725388e6",
-          "size": 455087,
+          "path": "gen6_xy/azahar-mods/0004000000055E00/v1.5/features/choices.a-0-1-2.bps",
+          "sha256": "1caeb82a962df8d3a54563062e6157514e0489810318113d5692d87a618ecbf1",
+          "size": 846086,
           "result": {
-            "sha1": "fe68245e47a65cbcef29a48a14e828a77246fc01",
-            "crc32": "A4127B61",
+            "sha1": "545d7fd4a6140d0ad74f7c3507982ce50b05a767",
+            "crc32": "8E169593",
+            "size": 865144
+          },
+          "target": "romfs_ext/a/0/1/2",
+          "format": "bps",
+          "feature": "choices",
+          "exclusive_group": "Pokemon Y v1.5 a/0/1/2: one patch",
+          "description": "Take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/romfs_ext/a/0/1/2.ips",
+          "sha256": "9ca1fbae40abd570147099808d95879dd40a0caa9a3f62c51dc7f6d1a50312cc",
+          "size": 847237,
+          "result": {
+            "sha1": "3b686d9324d8deb1e99af1d18332e21e0476e014",
+            "crc32": "2388FB79",
             "size": 865144
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "ips",
-          "feature": "exclusives",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
+          "feature": "all",
+          "exclusive_group": "Pokemon Y v1.5 a/0/1/2: one patch",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
           "published_in": null
         },
         {
@@ -27090,7 +27217,24 @@
           "target": "romfs_ext/a/0/1/2",
           "format": "ips",
           "feature": "exclusives",
+          "exclusive_group": "Pokemon Y v1.5 a/0/1/2: one patch",
           "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055E00/v1.5/features/choices.a-0-1-2.ips",
+          "sha256": "67ab21f94664ddcbdd1d58bca5a93ca7835f493463dfd32c3c80b00bed7ef72b",
+          "size": 847174,
+          "result": {
+            "sha1": "545d7fd4a6140d0ad74f7c3507982ce50b05a767",
+            "crc32": "8E169593",
+            "size": 865144
+          },
+          "target": "romfs_ext/a/0/1/2",
+          "format": "ips",
+          "feature": "choices",
+          "exclusive_group": "Pokemon Y v1.5 a/0/1/2: one patch",
+          "description": "Take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
           "published_in": null
         }
       ]
@@ -27210,17 +27354,18 @@
         },
         {
           "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/1/3.bps",
-          "sha256": "c955462fcd574e8eb8a1b73ef9761dfe26c397bdc90a05e499ed5adcb008acc9",
-          "size": 170,
+          "sha256": "1c5dac9a6432b215b7992d472a41af62bdac92f72c0bb7bd5366190e6eca2ae5",
+          "size": 934113,
           "result": {
-            "sha1": "5dcf9c11c03278e4fa5d423d42ff2cb4e4794d21",
-            "crc32": "67B110F9",
+            "sha1": "861ba2869668a2e6fafd8e74493cf91200942c26",
+            "crc32": "40D47E92",
             "size": 1042380
           },
           "target": "romfs_ext/a/0/1/3",
           "format": "bps",
-          "feature": "exclusives",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
+          "feature": "all",
+          "exclusive_group": "Pokemon Omega Ruby v1.0 a/0/1/3: one patch",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35)",
           "published_in": null
         },
         {
@@ -27235,22 +27380,40 @@
           "target": "romfs_ext/a/0/1/3",
           "format": "bps",
           "feature": "exclusives",
+          "exclusive_group": "Pokemon Omega Ruby v1.0 a/0/1/3: one patch",
           "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
           "published_in": null
         },
         {
-          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/1/3.ips",
-          "sha256": "c0f2ccd0a40e7cca3094e56628d810dae7d336ea9f0e7cb481dc5b0e17e25ab6",
-          "size": 211,
+          "path": "gen6_oras/azahar-mods/000400000011C400/features/choices.a-0-1-3.bps",
+          "sha256": "e3e8696081da566f686bd64881790e261852decaecaea4ba56968b3da316c410",
+          "size": 934054,
           "result": {
-            "sha1": "5dcf9c11c03278e4fa5d423d42ff2cb4e4794d21",
-            "crc32": "67B110F9",
+            "sha1": "a445e3448ae300f37644e9afac2e50e836c0f291",
+            "crc32": "0C67EF3F",
+            "size": 1042380
+          },
+          "target": "romfs_ext/a/0/1/3",
+          "format": "bps",
+          "feature": "choices",
+          "exclusive_group": "Pokemon Omega Ruby v1.0 a/0/1/3: one patch",
+          "description": "Take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/1/3.ips",
+          "sha256": "a3765d4555c8a46a8b6278adb5ab98cc0fad0b12944837f975fd9acde14122ee",
+          "size": 936220,
+          "result": {
+            "sha1": "861ba2869668a2e6fafd8e74493cf91200942c26",
+            "crc32": "40D47E92",
             "size": 1042380
           },
           "target": "romfs_ext/a/0/1/3",
           "format": "ips",
-          "feature": "exclusives",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
+          "feature": "all",
+          "exclusive_group": "Pokemon Omega Ruby v1.0 a/0/1/3: one patch",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35)",
           "published_in": null
         },
         {
@@ -27265,7 +27428,24 @@
           "target": "romfs_ext/a/0/1/3",
           "format": "ips",
           "feature": "exclusives",
+          "exclusive_group": "Pokemon Omega Ruby v1.0 a/0/1/3: one patch",
           "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/features/choices.a-0-1-3.ips",
+          "sha256": "df58879c11648fe068939d3f16c78a6e2d397b741fe3195edf1a0f806abf12c3",
+          "size": 936134,
+          "result": {
+            "sha1": "a445e3448ae300f37644e9afac2e50e836c0f291",
+            "crc32": "0C67EF3F",
+            "size": 1042380
+          },
+          "target": "romfs_ext/a/0/1/3",
+          "format": "ips",
+          "feature": "choices",
+          "exclusive_group": "Pokemon Omega Ruby v1.0 a/0/1/3: one patch",
+          "description": "Take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35)",
           "published_in": null
         },
         {
@@ -27445,17 +27625,18 @@
         },
         {
           "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/1/3.bps",
-          "sha256": "fad378e5206355a3437274a69093b73dcd75e9942801f3f81e86ae66a2284897",
-          "size": 170,
+          "sha256": "903e22753d7040399646e5af4c861ff4e674c93bf95b1c419ded0b85fcfb4ff0",
+          "size": 934117,
           "result": {
-            "sha1": "8c9a6bb1aad64a7e02cf309840325decc3cfce8e",
-            "crc32": "4C67E017",
+            "sha1": "8cd5222c63c4c47d070dc95ac33d65cf7830ce11",
+            "crc32": "A04B8FF5",
             "size": 1042384
           },
           "target": "romfs_ext/a/0/1/3",
           "format": "bps",
-          "feature": "exclusives",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
+          "feature": "all",
+          "exclusive_group": "Pokemon Alpha Sapphire v1.0 a/0/1/3: one patch",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35)",
           "published_in": null
         },
         {
@@ -27470,22 +27651,40 @@
           "target": "romfs_ext/a/0/1/3",
           "format": "bps",
           "feature": "exclusives",
+          "exclusive_group": "Pokemon Alpha Sapphire v1.0 a/0/1/3: one patch",
           "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
           "published_in": null
         },
         {
-          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/1/3.ips",
-          "sha256": "36658cad4bea39ed0ff53450b0661fb03d728750bfa1937a6e99f99039e43b36",
-          "size": 211,
+          "path": "gen6_oras/azahar-mods/000400000011C500/features/choices.a-0-1-3.bps",
+          "sha256": "31b8e17d0a8b86c3f10c1e8508840be3779e4bdfcd0ad85d5fb40bd11eb90614",
+          "size": 934058,
           "result": {
-            "sha1": "8c9a6bb1aad64a7e02cf309840325decc3cfce8e",
-            "crc32": "4C67E017",
+            "sha1": "b2bb2a022034f2650fd43d6c6e6e7c50f6755ef4",
+            "crc32": "4017C0F5",
+            "size": 1042384
+          },
+          "target": "romfs_ext/a/0/1/3",
+          "format": "bps",
+          "feature": "choices",
+          "exclusive_group": "Pokemon Alpha Sapphire v1.0 a/0/1/3: one patch",
+          "description": "Take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/1/3.ips",
+          "sha256": "689a5648547810d3ed1a8522f75ff466d3fdbb90a9aeb09e1019080626cf3e17",
+          "size": 936224,
+          "result": {
+            "sha1": "8cd5222c63c4c47d070dc95ac33d65cf7830ce11",
+            "crc32": "A04B8FF5",
             "size": 1042384
           },
           "target": "romfs_ext/a/0/1/3",
           "format": "ips",
-          "feature": "exclusives",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
+          "feature": "all",
+          "exclusive_group": "Pokemon Alpha Sapphire v1.0 a/0/1/3: one patch",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35)",
           "published_in": null
         },
         {
@@ -27500,7 +27699,24 @@
           "target": "romfs_ext/a/0/1/3",
           "format": "ips",
           "feature": "exclusives",
+          "exclusive_group": "Pokemon Alpha Sapphire v1.0 a/0/1/3: one patch",
           "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/features/choices.a-0-1-3.ips",
+          "sha256": "26f939c3829973ccc9635f94bb0b469f7e4cfd91b989d78baf51637d7d0b7f3c",
+          "size": 936138,
+          "result": {
+            "sha1": "b2bb2a022034f2650fd43d6c6e6e7c50f6755ef4",
+            "crc32": "4017C0F5",
+            "size": 1042384
+          },
+          "target": "romfs_ext/a/0/1/3",
+          "format": "ips",
+          "feature": "choices",
+          "exclusive_group": "Pokemon Alpha Sapphire v1.0 a/0/1/3: one patch",
+          "description": "Take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35)",
           "published_in": null
         },
         {

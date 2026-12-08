@@ -13,7 +13,7 @@ Windows wrappers. The repo root README describes each feature.
 running these scripts and diffing the files they change; its README has the layout, the base-file hashes and the
 update caveat.
 
-## Catch every Pokemon (UNTESTED, 2026-12-08)
+## Catch every Pokemon and take every choice (UNTESTED, 2026-12-08)
 
 Part of `all` since 2026-12-08 (local branch, not on compendium main): the other version's wild exclusives are
 wild in this one, in the same table and slot position the other version has them, and are caught as the other
@@ -37,14 +37,21 @@ version's Pokemon, so PKHeX takes them as legal.
   version 16/16, negative control 28/28 illegal; images baked with `complete_unnerf.py` from the clean Rev 2
   dumps, `.code` and `a/0/1/3` match. Builder: `block-sources/3ds-gen6-7/builders/exclusives-gen6/`.
 
+**Take every choice** (`all` and `features/choices.a-0-1-3.*`, built with the post-game draft's script designs
+`oras_hoenn` and `oras_fossils` from `block-sources/3ds-gen6-7/builders/postgame/gen67/tools-q7/designs6.py` on the
+clean zone scripts): the two Hoenn starters you did not pick (Birch's bag, zone 23, new flags 1095-1097) and both
+desert fossils, Root and Claw (zone 35: the script no longer hides the other fossil). One `a/0/1/3` patch carries
+the choices and the encounter tables. Not done: the Master Ball (a field item ball, flag 1461; making it come back
+needs the post-game code cave or a new giver).
+
 | File | SHA-1 |
 |---|---|
 | OR `.code` after `all` (`A51716CC`) | `105676dd88cdb5eb922a55ae98864b6d2caa4ada` |
 | AS `.code` after `all` (`48D7897F`) | `9963ab0431697e9a03e39f3067b152bcdeda67a8` |
-| OR `a/0/1/3` after `all` (`67B110F9`) | `5dcf9c11c03278e4fa5d423d42ff2cb4e4794d21` |
-| AS `a/0/1/3` after `all` (`4C67E017`) | `8c9a6bb1aad64a7e02cf309840325decc3cfce8e` |
-| baked Omega Ruby Rev 2 image | starts `49da26aa` |
-| baked Alpha Sapphire Rev 2 image | starts `e915f5fe` |
+| OR `a/0/1/3` after `all` (`40D47E92`) | `861ba2869668a2e6fafd8e74493cf91200942c26` |
+| AS `a/0/1/3` after `all` (`A04B8FF5`) | `8cd5222c63c4c47d070dc95ac33d65cf7830ce11` |
+| baked Omega Ruby Rev 2 image | starts `dc5b9937` |
+| baked Alpha Sapphire Rev 2 image | starts `460d3620` |
 
 ## Untested post-game draft (2026-12-01)
 

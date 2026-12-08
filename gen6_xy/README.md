@@ -120,7 +120,7 @@ the `.code` rows above are the four Un-Nerf features alone.
   `xy_unnerf.py`, or use the `.3ds`.
 - Nothing was tested in game or in an emulator.
 
-## Catch every Pokemon (UNTESTED, 2026-12-08)
+## Catch every Pokemon and take every choice (UNTESTED, 2026-12-08)
 
 Part of `all` since 2026-12-08 (local branch, not on compendium main): the other version's wild exclusives are
 wild in this one, in the same table and slot position the other version has them, and are caught as the other
@@ -155,18 +155,29 @@ version's Pokemon, so PKHeX takes them as legal.
   from the clean dumps; `.code` and `a/0/1/2` in them match the built files. Builder:
   `block-sources/3ds-gen6-7/builders/exclusives-gen6/`.
 
+**Take every choice** (`all` and `features/choices.a-0-1-2.*`, built with the Gen 6 post-game draft's script
+designs `xy_tierno`, `xy_kanto`, `xy_fossil`, `xy_birds` from `block-sources/3ds-gen6-7/builders/postgame/gen67/tools-q7/designs6.py`,
+applied to the clean zone scripts): the two Kalos starters you did not pick (a new press spot in zone 8, one per
+press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the
+other of the Jaw and Sail fossils (talk to the Glittering Cave scientist again, zone 304; before the Champion each
+fossil once, after it they alternate), and the other two legendary birds (Sea Spirit's Den, zone 351, after the
+first is caught). New flags 1080-1093. Each script keeps every retail instruction in order (checked per zone). The
+choice zones and the encounter zones go in one `a/0/1/2` patch (19 zone packs; changed packs recompressed with an
+optimal LZ11 parse, so the archive keeps the clean file's size). Not done: Lucario is a single gift (no choice);
+the Master Ball (Poke Ball Factory scene, no "received" flag; a second one needs a new giver).
+
 | File | SHA-1 |
 |---|---|
 | X 1.0 `.code` after `all` (`AA7673C9`) | `1a52ad4db0b91c409bc05d5e38453615239fd32d` |
 | Y 1.0 `.code` after `all` (`36280566`) | `40bc144de5fca40ab4f86924dec105609147d866` |
 | X 1.5 `.code` after `all` (`8707E556`) | `603a67862ae76ecebaf974b9a7a3a29f370ba6c0` |
 | Y 1.5 `.code` after `all` (`EEE28232`) | `7b223e0abb4a03e7b236edef18a0a69ceb46cb22` |
-| X `a/0/1/2` after `all` (`E7531459`) | `39d28e43ae123e439962e418b9f6a7c4d943ffbe` |
-| Y `a/0/1/2` after `all` (`E2744B22`) | `a55c1dc952ac0e5fe3829e01307691cd4d7ff818` |
-| X 1.5 update `a/0/1/2` after `all` (`45357D69`) | `0f03542fa78bad79c839a0d2d00d4c09ceadf0a0` |
-| Y 1.5 update `a/0/1/2` after `all` (`A4127B61`) | `fe68245e47a65cbcef29a48a14e828a77246fc01` |
-| `Pokemon X (USA) (En,Ja,Fr,De,Es,It,Ko) [Un-Nerf UNTESTED].3ds` | starts `af7f80d0` |
-| `Pokemon Y (USA) (En,Ja,Fr,De,Es,It,Ko) [Un-Nerf UNTESTED].3ds` | starts `e673155a` |
+| X `a/0/1/2` after `all` (`E165933D`) | `8ec107b948ce9b9380eee219051c224284d8d87b` |
+| Y `a/0/1/2` after `all` (`45791E11`) | `795d1f2ac1a43cdb3ddf464a415dc4f86462c976` |
+| X 1.5 update `a/0/1/2` after `all` (`F3EEA45C`) | `7bf129eed344b392b45a7d160f427961e317f5e8` |
+| Y 1.5 update `a/0/1/2` after `all` (`2388FB79`) | `3b686d9324d8deb1e99af1d18332e21e0476e014` |
+| `Pokemon X (USA) (En,Ja,Fr,De,Es,It,Ko) [Un-Nerf UNTESTED].3ds` | starts `8d1ff513` |
+| `Pokemon Y (USA) (En,Ja,Fr,De,Es,It,Ko) [Un-Nerf UNTESTED].3ds` | starts `b90e2b66` |
 
 ## Untested post-game draft (2026-12-01)
 

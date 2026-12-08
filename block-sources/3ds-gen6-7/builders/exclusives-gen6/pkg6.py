@@ -1,10 +1,12 @@
-import sys,os,json,hashlib,zlib
+import sys,os,json,hashlib,zlib,subprocess
 H=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,H)
 from patchfmt import bps_make,ips_make,ips_apply,bps
 from build6 import build
 from games6 import G
-import enc6
+import enc6,takeall6
 REPO,W=sys.argv[1],sys.argv[2]
+BASEREF=sys.argv[3] if len(sys.argv)>3 else 'local/20261208-take-all-choices'
+def unnerf_patch(p): return subprocess.check_output(['git','-C',REPO,'show','%s:%s'%(BASEREF,os.path.relpath(p,REPO))])
 sha=lambda b:hashlib.sha1(b).hexdigest()
 crc=lambda b:'%08X'%(zlib.crc32(b)&0xFFFFFFFF)
 def w(p,b): os.makedirs(os.path.dirname(p),exist_ok=True);open(p,'wb').write(b)
@@ -31,16 +33,20 @@ for g in GAMES:
         base=os.path.join(REPO,g['folder'],'azahar-mods',g['tid'],sub)
         clean=open(os.path.join(W,d,'code.bin'),'rb').read()
         exc,s,n=build(clean,G[(g['key'],v)])
-        un=bps.apply(clean,open(base+'all/exefs/code.bps','rb').read())
+        un=bps.apply(clean,unnerf_patch(base+'all/exefs/code.bps'))
         fin,_,_=build(un,G[(g['key'],v)])
         gname=g['garc'].replace('/','-')
         gb,gi=bps_make(raw,out),ips_make(raw,out)
+        both,slog,extra=takeall6.build(raw,g['kind'],new);cho,_,_=takeall6.build(raw,g['kind'],{})
+        assert len(both)==len(raw)==len(cho)
+        ab,ai=bps_make(raw,both),ips_make(raw,both);cb,ci=bps_make(raw,cho),ips_make(raw,cho)
         for p,b in [('features/exclusives.code.ips',ips_make(clean,exc)),('features/exclusives.code.bps',bps_make(clean,exc)),
                     ('features/exclusives.%s.bps'%gname,gb),('features/exclusives.%s.ips'%gname,gi),
                     ('all/exefs/code.ips',ips_make(clean,fin)),('all/exefs/code.bps',bps_make(clean,fin)),
-                    ('all/romfs_ext/%s.bps'%g['garc'],gb),('all/romfs_ext/%s.ips'%g['garc'],gi)]:
+                    ('features/choices.%s.bps'%gname,cb),('features/choices.%s.ips'%gname,ci),
+                    ('all/romfs_ext/%s.bps'%g['garc'],ab),('all/romfs_ext/%s.ips'%g['garc'],ai)]:
             w(base+p,b)
-        r.update(garc=dict(path=g['garc'],src=gp.replace(W,'work'),clean_sha1=sha(raw),clean_crc=crc(raw),new_sha1=sha(out),new_crc=crc(out),size=len(raw),zones=len(new),repacked_in_place=fit),
+        r.update(choices=dict(log=slog,extra_recompressed=extra,choices_sha1=sha(cho),choices_crc=crc(cho),all_sha1=sha(both),all_crc=crc(both)),garc=dict(path=g['garc'],src=gp.replace(W,'work'),clean_sha1=sha(raw),clean_crc=crc(raw),new_sha1=sha(out),new_crc=crc(out),size=len(raw),zones=len(new),repacked_in_place=fit),
                  clean=sha(clean),clean_crc=crc(clean),unnerf=sha(un),exclusives_only=sha(exc),all=sha(fin),all_crc=crc(fin),cave=hex(G[(g['key'],v)]['cave']),cave_bytes=n,
                  ex=ex,placed=placed,left=left)
 json.dump(rep,open(os.path.join(W,'pkg6.json'),'w'),indent=1)
