@@ -43,6 +43,71 @@ New Japanese text (form A), in the game's own kana:
 
 The sailor's own line (ふねは　しゅっこうしました) is unchanged. Form B uses the English lines of `gen1_rb`.
 
+## 2026-12-08: catch every Pokemon (untested, owner waived testing)
+
+Every patch in this folder (both forms, every input) now also puts each version exclusive in the wild on the maps where
+another of Red, Green and Blue has it, so the Pokedex can be completed in one game (Mew stays an event Pokemon). Only
+wild encounter tables change: each missing Pokemon takes one slot, at the other version's level, from a Pokemon that
+is still found elsewhere on that map, or, where the map has no spare slot, from one found elsewhere in the game. Gen 1
+records no origin game, so a caught Pokemon is the same as one from the other version.
+
+- **English translation (form B)**: rebuilt from `block-sources/gb-gen1/aka-midori-ao-english/pocketrgb-en/overlay/`
+  (the changed files are in `data/wild/maps/`) on pocketrgb-en `5ca72647` with rgbds 0.6.1.
+- **Japanese text (form A, Midori and Ao)**: the build 13 ROM with its wild tables replaced in place by the same
+  tables, byte for byte, by `tools/wild_union.py` (it finds each original table in the ROM and writes the new one of
+  the same length; only bank 3 and the header checksum change).
+
+Four tables in pocketrgb-en did not match the real cartridges, and were corrected to the bytes found in the Japanese
+Midori and Ao dumps before the merge: Route 6 (Green read a second, Blue-only block, so Green's table was 20 slots
+long and Blue's was empty), Route 7 in Blue (a missing level 22 PIDGEY slot), and the Pokemon Mansion 3F (slot 7 is
+KOFFING) and B1F (slot 9 is a level 38 MUK) tables in Blue. Every Red, Green and Blue table in the overlay was then
+checked against the USA Red, Japanese Midori and Japanese Ao dumps and all matched.
+
+| Map | Red | Green | Blue |
+|---|---|---|---|
+| Cerulean Cave 1F | Rapidash (in place of one Dodrio slot), Sandslash (in place of one Arbok slot) | Rapidash (in place of one Dodrio slot), Arbok (in place of one Sandslash slot) | Arbok (in place of one Sandslash slot) |
+| Cerulean Cave B1F | Sandslash (in place of one Arbok slot) | Arbok (in place of one Sandslash slot) | Arbok (in place of one Sandslash slot) |
+| Pokemon Mansion 1F | Vulpix (in place of one Ponyta slot) | Growlithe (in place of one Ponyta slot) | Vulpix (in place of one Ponyta slot) |
+| Pokemon Mansion 2F | Vulpix (in place of one Koffing slot) | Growlithe (in place of one Grimer slot) | Vulpix (in place of one Grimer slot) |
+| Pokemon Mansion 3F | Vulpix (in place of one Ponyta slot), Magmar (in place of one Ponyta slot) | Growlithe (in place of one Grimer slot) | Vulpix (in place of one Ponyta slot), Magmar (in place of one Ponyta slot) |
+| Pokemon Mansion B1F | Vulpix (in place of one Koffing slot), Magmar (in place of one Weezing slot) | Growlithe (in place of one Grimer slot) | Vulpix (in place of one Grimer slot), Magmar (in place of one Muk slot) |
+| Power Plant | - | Electabuzz (in place of one Raichu slot) | Electabuzz (in place of one Raichu slot) |
+| Route 1 0 | Sandshrew (in place of one Ekans slot) | Ekans (in place of one Sandshrew slot) | Ekans (in place of one Sandshrew slot) |
+| Route 1 1 | Sandshrew (in place of one Ekans slot) | Ekans (in place of one Sandshrew slot) | Ekans (in place of one Sandshrew slot) |
+| Route 1 2 | Bellsprout (in place of one Oddish slot), Weepinbell (in place of one Gloom slot) | Oddish (in place of one Bellsprout slot), Gloom (in place of one Weepinbell slot) | Bellsprout (in place of one Oddish slot), Weepinbell (in place of one Gloom slot) |
+| Route 1 3 | Bellsprout (in place of one Oddish slot), Weepinbell (in place of one Gloom slot) | Oddish (in place of one Bellsprout slot), Gloom (in place of one Weepinbell slot) | Bellsprout (in place of one Oddish slot), Weepinbell (in place of one Gloom slot) |
+| Route 1 4 | Bellsprout (in place of one Oddish slot), Weepinbell (in place of one Venonat slot) | Oddish (in place of one Bellsprout slot), Gloom (in place of one Venonat slot) | Bellsprout (in place of one Oddish slot), Weepinbell (in place of one Venonat slot) |
+| Route 1 5 | Bellsprout (in place of one Oddish slot), Weepinbell (in place of one Venonat slot) | Oddish (in place of one Bellsprout slot), Gloom (in place of one Venonat slot) | Bellsprout (in place of one Oddish slot), Weepinbell (in place of one Venonat slot) |
+| Route 2 3 | Sandshrew (in place of one Ekans slot) | Ekans (in place of one Sandshrew slot) | Ekans (in place of one Sandshrew slot) |
+| Route 2 4 | Bellsprout (in place of one Oddish slot) | Oddish (in place of one Bellsprout slot) | Bellsprout (in place of one Oddish slot) |
+| Route 2 5 | Bellsprout (in place of one Oddish slot) | Oddish (in place of one Bellsprout slot) | Bellsprout (in place of one Oddish slot) |
+| Route 4 | Sandshrew (in place of one Ekans slot) | Ekans (in place of one Sandshrew slot) | Ekans (in place of one Sandshrew slot) |
+| Route 5 | Bellsprout (in place of one Oddish slot), Meowth (in place of one Mankey slot) | Oddish (in place of one Bellsprout slot), Mankey (in place of one Meowth slot) | Mankey (in place of one Meowth slot), Bellsprout (in place of one Oddish slot) |
+| Route 6 | Bellsprout (in place of one Oddish slot), Meowth (in place of one Mankey slot) | Oddish (in place of one Bellsprout slot), Mankey (in place of one Meowth slot) | Mankey (in place of one Meowth slot), Bellsprout (in place of one Oddish slot) |
+| Route 7 | Bellsprout (in place of one Oddish slot), Meowth (in place of one Mankey slot), Vulpix (in place of one Growlithe slot) | Oddish (in place of one Bellsprout slot), Mankey (in place of one Meowth slot), Growlithe (in place of one Vulpix slot) | Mankey (in place of one Meowth slot), Bellsprout (in place of one Oddish slot), Vulpix (in place of one Growlithe slot) |
+| Route 8 | Meowth (in place of one Mankey slot), Sandshrew (in place of one Ekans slot), Vulpix (in place of one Growlithe slot) | Mankey (in place of one Meowth slot), Ekans (in place of one Sandshrew slot), Growlithe (in place of one Vulpix slot) | Mankey (in place of one Meowth slot), Ekans (in place of one Sandshrew slot), Vulpix (in place of one Growlithe slot) |
+| Route 9 | Sandshrew (in place of one Ekans slot) | Ekans (in place of one Sandshrew slot) | Ekans (in place of one Sandshrew slot) |
+| Safari Zone Center | Pinsir (in place of one Exeggcute slot) | Scyther (in place of one Exeggcute slot) | - |
+| Safari Zone East | Pinsir (in place of one Exeggcute slot), Lickitung (in place of one Kangaskhan slot) | Scyther (in place of one Exeggcute slot), Lickitung (in place of one Kangaskhan slot) | Kangaskhan (in place of one Exeggcute slot) |
+| Safari Zone North | Pinsir (in place of one Tauros slot) | - | Tauros (in place of one Pinsir slot) |
+| Safari Zone West | - | - | Kangaskhan (in place of one Lickitung slot) |
+| Seafoam Islands 1F | Krabby (in place of one Horsea slot) | Horsea (in place of one Krabby slot) | Psyduck (in place of one Staryu slot), Golduck (in place of one Krabby slot) |
+| Seafoam Islands B1F | Krabby (in place of one Horsea slot), Kingler (in place of one Slowpoke slot) | Horsea (in place of one Krabby slot), Seadra (in place of one Psyduck slot) | Seadra (in place of one Krabby slot), Psyduck (in place of one Horsea slot) |
+| Seafoam Islands B2F | Krabby (in place of one Horsea slot), Jynx (in place of one Slowpoke slot) | Horsea (in place of one Psyduck slot), Jynx (in place of one Seel slot) | Psyduck (in place of one Horsea slot), Golduck (in place of one Seel slot) |
+| Seafoam Islands B3F | Krabby (in place of one Horsea slot), Kingler (in place of one Slowpoke slot) | Horsea (in place of one Psyduck slot), Seadra (in place of one Seel slot) | Seadra (in place of one Horsea slot), Psyduck (in place of one Seel slot) |
+| Seafoam Islands B4F | Krabby (in place of one Horsea slot), Jynx (in place of one Shellder slot) | Horsea (in place of one Krabby slot), Jynx (in place of one Staryu slot) | Psyduck (in place of one Horsea slot), Golduck (in place of one Krabby slot) |
+
+| Output | SHA-1 | CRC32 |
+|---|---|---|
+| Red, English (form B) | `0b1656a1671edb2e7b89e6f0e1b802df9db44957` | `C3E137F2` |
+| Green, English (form B) | `1d11d5537fa737120a83c6cd69eb868e73146550` | `532AF5CD` |
+| Blue, English (form B) | `5c4c1efc98a3a649273e3c6e10c622656784f8ca` | `DDC1CE99` |
+| Midori, Japanese (form A) | `96034aa326dabc7858f40b97c9a4dd0b79b3076f` | `17B7F16E` |
+| Ao, Japanese (form A) | `e570f03c34ed045341c037facb44522f47170d16` | `4712BF0C` |
+
+Checked: form B assembles and links; every IPS and BPS here applies to each clean input it names and gives the output
+above. Not checked: playing any of them. The `postgame-untested/b13/` files are unchanged.
+
 ## 2026-12-08: build 13 with take-all is now the default (untested, owner waived testing)
 
 Every patch in this folder now gives a build 13 ROM: the post-game, every starter ball in Professor Oak's lab, both
