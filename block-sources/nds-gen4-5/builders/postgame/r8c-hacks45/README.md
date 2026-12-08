@@ -7,7 +7,7 @@ These are the hack ROMs found in the owner's folders, in the app's profiles and 
 
 | key | hack | base game, engine | plain SHA-1 | Un-Nerf SHA-1 |
 |---|---|---|---|---|
-| frp | Following Renegade Platinum 2.0 | Platinum (USA) rev 0; binary hack of the retail code (same overlay layout, about 1.3 KB of code changed) | 9fe37a85 | 688f7b1c |
+| frp | Following Renegade Platinum 2.0 | Platinum (USA) rev 0; binary hack of the retail code (same overlay layout, about 1.3 KB of code changed) | 9fe37a85 | 2202d710 (688f7b1c before the Battle Tower clause-7/8 fix; add-ons rebuilt over 2202d710) |
 | bb2r | Blaze Black 2 Redux 1.4.1 | Black 2; binary hack (battle overlay 167 moved -0x180 and grown +0x180; ARM9 +0xC) | 3a51c56e | f29ab681 |
 | bb2r-evless | Blaze Black 2 Redux EVless 1.4.1 | the same code as bb2r; EV yields set to 0 in its data | 4e7401bc | 61bdf9d8 |
 | vw2r | Volt White 2 Redux 1.4.1 | White 2; the same layout changes as bb2r | 5019476e | 5d9898d2 |
