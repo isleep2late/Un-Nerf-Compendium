@@ -61,6 +61,33 @@ trainer, so no trade path can use them.
 | baked Omega Ruby Rev 2 image | starts `0b34e39d` |
 | baked Alpha Sapphire Rev 2 image | starts `60ffbf5b` |
 
+### Trade with yourself (UNTESTED, 2026-12-08)
+
+Part of `all` (new `romfs_ext/DllField.cro.bps/.ips` and story-text `.bps` files; the `a/0/1/3` rows re-hashed). Talk to an
+in-game trader who still offers a trade and answer No: instead of the usual goodbye the trader asks "Want to trade with
+yourself instead? / Your Pokémon may evolve as if traded." (one English line appended, in every language, to the zone's own text file (21, 551, 540) of `a/0/7/9` and `a/0/8/0..6`).
+Yes runs the normal trade (pick a Pokemon from party or box, trade scene) without the species check (eggs are still
+refused). The Pokemon that comes back is your own (same data), and the game's own trade-evolution function then runs on
+it: the one GTS and Wonder Trade call (OR `0x46E2B0`, AS `0x46E2A8`), so trade evolutions, held-item evolutions (the item is used up), Everstone
+and the Karrablast/Shelmet partner rule all behave as in a real trade. The Pokedex is updated by that function. The
+trader's offer is not used up, so self-trade can repeat. A trader whose own trade is already done no longer asks.
+
+* **Scripts** (a/0/1/3, zones 256, 296, 303): in each zone's trade procedure the decline branch asks the new question; Yes sets a
+  new script global and jumps to the accept path; the check result 2 (wrong Pokemon) becomes 3 (pass) when it is set;
+  `CallFieldTradeDemo` gets the trade index with bit `0x100`; the procedure returns 2 (declined) instead of 1 and skips
+  the "traded" flag set, so the NPC's own trade is untouched.
+* **Code** (`DllField.cro`, `CallFieldTradeDemo`): every use of the index masks it with `0xFF`, so bit `0x100` only
+  reaches three hooks into a 176-byte cave in the code segment's page padding: skip registering the trader's Pokemon
+  (handler, record and Pokedex), and, after the game fetches your Pokemon (box) or copies it (party), serialize it into
+  the received object (the PokemonParam's own load, which recalculates stats) and call the trade-evolution function.
+  Without the bit the code is byte-for-byte the game's, so real in-game trades and link trades are unchanged.
+* The script edit needs this set's `DllField.cro` patch: kept without it, the trader does a real trade with no species check.
+* Proof: `block-sources/3ds-gen6-7/builders/selftrade-gen6/ut_trade6.py` loads the patched CRO in Unicorn with its
+  relocations and `|static|` imports and runs the real `CallFieldTradeDemo` from entry, with the real serializer,
+  PokemonParam load and PK6 crypto; 36/36 pass (self/trader x box/party, and clean-CRO trader controls).
+* Rebuild over another `a/0/1/3` (for example a merged one): `build6.py <repo> <extracted inputs> oras <out>`; it reads
+  the current `all/romfs_ext/a/0/1/3` patch, re-applies the zone edits to its result and writes new patches.
+
 ## Untested post-game draft (2026-12-01)
 
 `postgame-untested/` holds an **UNTESTED DRAFT**, written and built but never played. Azahar mod folders (Un-Nerf plus a post-game code cave): 65 legendaries, statics and gifts recur after the Champion; two variants for the Eon Ticket. Nothing above in this README changes. Read `postgame-untested/README.md` first and keep a backup of your save.
