@@ -4380,14 +4380,14 @@
    }
   },
   {
-   "key": "following-renegade-platinum-2-0-hack-frp-pieces-rev-0-10badd2d",
+   "key": "following-renegade-platinum-2-0-hack-frp-pieces-rev-0-d9477fb7",
    "game": "Following Renegade Platinum 2.0",
    "revision": "hack-frp+pieces (rev 0)",
    "platform": "nds",
    "generation": 4,
    "clean_sha1": null,
    "title_id": null,
-   "base_build_sha1": "8d7d2ad129ded5b7e8434502b7f406fadbed33d4",
+   "base_build_sha1": "d9477fb7f5fbd071b2b7a1a6dd385251b322930e",
    "entries": [],
    "draft": true,
    "hack": true,
@@ -4410,20 +4410,20 @@
     "REMATCH_POOL"
    ],
    "detail": {
-    "path": "is2l/addons/following-renegade-platinum-2-0-hack-frp-pieces-rev-0-10badd2d.json",
-    "size": 8153,
-    "sha256": "109bf3a80d48b1b5b033594e7d06d956f221357dfa08203a91d2dfd752c1cbd3"
+    "path": "is2l/addons/following-renegade-platinum-2-0-hack-frp-pieces-rev-0-d9477fb7.json",
+    "size": 7849,
+    "sha256": "cf2a252b8448380a6dc380647d1346d852295b4044eae40aab0a3b4ae3e88d3f"
    }
   },
   {
-   "key": "following-renegade-platinum-2-0-hack-frp-rev-0-688f7b1c",
+   "key": "following-renegade-platinum-2-0-hack-frp-rev-0-2202d710",
    "game": "Following Renegade Platinum 2.0",
    "revision": "hack-frp (rev 0)",
    "platform": "nds",
    "generation": 4,
    "clean_sha1": null,
    "title_id": null,
-   "base_build_sha1": "688f7b1c9e01fee19f2f719e4b2045afb23a28e7",
+   "base_build_sha1": "2202d71070369c53099639fd6ef6c201b7f26bde",
    "entries": [],
    "draft": true,
    "hack": true,
@@ -4448,9 +4448,9 @@
     "PIECES"
    ],
    "detail": {
-    "path": "is2l/addons/following-renegade-platinum-2-0-hack-frp-rev-0-688f7b1c.json",
-    "size": 15739,
-    "sha256": "c698169ed9fee117988f7c0d8cf219d0fa1473c2ca2d58a210e5f0aa38135649"
+    "path": "is2l/addons/following-renegade-platinum-2-0-hack-frp-rev-0-2202d710.json",
+    "size": 15131,
+    "sha256": "4a1a23253f647f7b5079f939f90371d697ecd0594714d10b3b8b051f40aa77bb"
    }
   },
   {
