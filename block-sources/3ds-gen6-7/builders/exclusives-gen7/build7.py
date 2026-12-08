@@ -6,7 +6,7 @@ def bl(at,to,link=True,cond=0xE):
     return (cond<<28)|((0xB if link else 0xA)<<24)|(off&0xFFFFFF)
 def assemble(cave,sym,species):
     t=tempfile.mkdtemp()
-    src=open(os.path.join(HERE,'exclusives7.s')).read()+''.join('    .hword %d\n'%s for s in species)+'    .hword 0\n    .align 2\n'
+    src=open(os.path.join(HERE,sym.pop('ASM','exclusives7.s'))).read()+''.join('    .hword %d\n'%s for s in species)+'    .hword 0\n    .align 2\n'
     open(t+'/c.s','w').write(src)
     ds=[]
     for k,v in sym.items(): ds+=['--defsym','%s=%d'%(k,v)]
@@ -19,6 +19,7 @@ def assemble(cave,sym,species):
 def build(code,g):
     d=bytearray(code)
     sym=dict(TAIL=g['tail'],GETV=g['getv'],MONS=g['mons'],SETV=g['setv'],OTHER=g['other'])
+    if 'form' in g: sym['FORM']=g['form'];sym['ASM']='exclusives7f.s'
     blob,s=assemble(g['cave'],sym,g['species'])
     co=g['cave']-B
     assert not any(d[co:co+len(blob)]) and (co+len(blob))<=((co+0xFFF)&~0xFFF)

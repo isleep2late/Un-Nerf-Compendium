@@ -11,11 +11,13 @@ def run(code,g,start,regs,stack,stopat,mons_sp,ver):
     sp=0x1000F000;mu.mem_write(sp,stack)
     log=[]
     stubs={g['tail']:'tail',g['getv']:'getv',g['mons']:'mons',g['setv']:'setv'}
+    if 'form' in g: stubs[g['form']]='form'
     def hk(uc,addr,size,_):
         if addr in stubs:
             n=stubs[addr];r0=uc.reg_read(UC_ARM_REG_R0);r1=uc.reg_read(UC_ARM_REG_R1)
             log.append((n,r0,r1))
-            if n=='mons': uc.reg_write(UC_ARM_REG_R0,mons_sp)
+            if n=='mons': uc.reg_write(UC_ARM_REG_R0,mons_sp&0x7ff)
+            if n=='form': uc.reg_write(UC_ARM_REG_R0,mons_sp>>11)
             if n=='getv': uc.reg_write(UC_ARM_REG_R0,ver)
             if n=='tail': uc.reg_write(UC_ARM_REG_R0,0x77)
             for r in (UC_ARM_REG_R1,UC_ARM_REG_R2,UC_ARM_REG_R3,UC_ARM_REG_R12): uc.reg_write(r,0xDEAD)
@@ -29,8 +31,9 @@ def run(code,g,start,regs,stack,stopat,mons_sp,ver):
 def test(key,code):
     g=G[key];p,s,n=build(code,g);bad=0;cnt=0
     RET=0x200000
-    for sp_ in [0]+g['species']+[25,19,734]:
-        ins=sp_ in g['species']
+    extra=[25,19,734]+([(x&0x7ff)|((1-(x>>11))<<11) for x in g['species'] if x>>11 or x==550] if 'form' in g else [])
+    for sp_ in [0]+g['species']+extra:
+        ins=(sp_ in g['species']) if 'form' in g else ((sp_&0x7ff) in g['species'])
         regs={UC_ARM_REG_R0:0x10001000,UC_ARM_REG_LR:RET,UC_ARM_REG_R4:4,UC_ARM_REG_R8:0x10002000}
         log,mu=run(p,g,g['hookA'],regs,b'\0'*64,RET,sp_,g['own'])
         want=[('tail',0x10001000,0xDEAD)][:0]
@@ -50,5 +53,7 @@ def test(key,code):
                 if not ok: print('bad keep',hex(k),sp_,ver,log)
     return cnt,bad,s,n
 if __name__=='__main__':
-    for key,path in [(('S','1.0'),'../S/code.bin'),(('M','1.0'),'../M/code.bin'),(('S','1.2'),'../S12/code.bin'),(('M','1.2'),'../M12/code.bin')]:
+    import sys
+    for a in sys.argv[1:]:
+        k,v,path=a.split(':');key=(k,v)
         c,b,s,n=test(key,open(path,'rb').read());print(key,'cases',c,'bad',b,'cave bytes',n,{k:hex(v) for k,v in s.items() if k in('caveA','caveB','keep','mark')})

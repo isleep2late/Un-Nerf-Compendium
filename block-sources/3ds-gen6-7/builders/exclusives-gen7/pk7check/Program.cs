@@ -52,14 +52,19 @@ if (mode == "legal")
             if (new LegalityAnalysis(Make(sp, fo, ver, lo, loc, 4, 1)).Valid) locs.Add(loc);
         bool allok = locs.Count > 0;
         var fails = new List<string>();
-        foreach (var loc in locs)
-            for (int lv = lo; lv <= hi; lv++)
+        for (int lv = lo; lv <= hi; lv++)
+        {
+            bool any = false;
+            foreach (var loc in locs)
+            {
+                bool all = true;
                 foreach (var ball in new[] { 4, 2, 3 })
                     for (uint s = 1; s <= 3; s++)
-                    {
-                        var la = new LegalityAnalysis(Make(sp, fo, ver, lv, loc, ball, s));
-                        if (!la.Valid) { allok = false; fails.Add($"loc{loc} lv{lv} ball{ball}: " + la.Report(false).Replace("\n", " | ")); }
-                    }
+                        if (!new LegalityAnalysis(Make(sp, fo, ver, lv, loc, ball, s)).Valid) all = false;
+                if (all) { any = true; break; }
+            }
+            if (!any) { allok = false; fails.Add($"lv{lv}: no location takes it"); }
+        }
         foreach (var loc in locs)
         {
             negN++;

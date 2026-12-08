@@ -1,15 +1,16 @@
 from enc7 import *
 import collections,json,sys,struct
-def species_all(P):
+def species_all(P,key=lambda x:x&0x7ff):
     s=set()
     for i in P:
         for z in P[i][2]:
             for o,h,sl in tables(z):
                 for x in sl:
-                    if x&0x7ff: s.add(x&0x7ff)
+                    if x&0x7ff: s.add(key(x))
     return s
-def merge(own,oth):
-    so=species_all(own);st=species_all(oth)
+def merge(own,oth,form=False):
+    K=(lambda x:x&0xFFFF) if form else (lambda x:x&0x7ff)
+    so=species_all(own,K);st=species_all(oth,K)
     ex=sorted(st-so)
     newp={};placed=[];unplaced=[];hdr=[]
     for i in own:
@@ -22,10 +23,10 @@ def merge(own,oth):
                     want=[]
                     for j in row:
                         x=slt[j]
-                        if (x&0x7ff) in ex and x not in [cur[k] for k in row] and x not in want: want.append(x)
+                        if K(x) in ex and x not in [cur[k] for k in row] and x not in want: want.append(x)
                     for x in want:
                         cnt=collections.Counter(cur[k] for k in row)
-                        cand=[k for k in row if cur[k]&0x7ff and cnt[cur[k]]>=2 and (cur[k]&0x7ff) not in ex]
+                        cand=[k for k in row if cur[k]&0x7ff and cnt[cur[k]]>=2 and K(cur[k]) not in ex]
                         pref=[k for k in cand if slt[k]==x]
                         pick=(pref or cand)
                         if not pick:

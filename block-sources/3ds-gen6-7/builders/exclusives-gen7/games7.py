@@ -8,3 +8,15 @@ G={
  ('S','1.2'):dict(SM12,other=31,species=MOON_EX,own=30),
  ('M','1.2'):dict(SM12,other=30,species=SUN_EX,own=31),
 }
+US_EX=[310,343,548,629,630,691,765,780,27|1<<11,550|1<<11]
+UM_EX=[229,546,550,622,627,628,693,766,776,37|1<<11]
+US10=dict(hookA=0x4BAD30,hookB=0x4BAD48,keep=[0x4456BC,0x446248,0x4462C8,0x4463AC,0x446460],setv=0x322048,getv=0x4AD7F4,mons=0x4AF638,form=0x4ADF64,tail=0x3242E4,cave=0x5B9E00)
+UM10=dict(hookA=0x4BAD38,hookB=0x4BAD50,keep=[0x4456C0,0x44624C,0x4462CC,0x4463B0,0x446464],setv=0x322048,getv=0x4AD7FC,mons=0x4AF640,form=0x4ADF6C,tail=0x3242E4,cave=0x5B9E00)
+US12=dict(hookA=0x4BCA20,hookB=0x4BCA38,keep=[0x4471D8,0x447D64,0x447DE4,0x447EC8,0x447F7C],setv=0x32276C,getv=0x4AF3A4,mons=0x4B11E8,form=0x4AFB14,tail=0x324A08,cave=0x5BBE00)
+UM12=dict(US12,keep=[0x4471DC,0x447D68,0x447DE8,0x447ECC,0x447F80])
+G.update({
+ ('US','1.0'):dict(US10,other=33,species=US_EX,own=32),
+ ('UM','1.0'):dict(UM10,other=32,species=UM_EX,own=33),
+ ('US','1.2'):dict(US12,other=33,species=US_EX,own=32),
+ ('UM','1.2'):dict(UM12,other=32,species=UM_EX,own=33),
+})
