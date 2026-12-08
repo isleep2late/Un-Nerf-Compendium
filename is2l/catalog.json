@@ -9582,6 +9582,176 @@
       ]
     },
     {
+      "game": "Pokemon Emerald post-game q4 mirage-postgame (untested)",
+      "platform": "gba",
+      "base": {
+        "name": "Pokemon - Emerald Version (USA, Europe).gba",
+        "sha1": "f3ae088181bf583e55daf962a92bb46f4f1d07b7",
+        "crc32": "1F1C08FB",
+        "size": 16777216
+      },
+      "files": [
+        {
+          "path": "gen3_emerald/postgame-untested/q4/Emerald_UnNerf_Full_Hackmons_v3_plus_Postgame_mirage-postgame.ips",
+          "sha256": "137fdf93f3e3a0a788c233116b6a67f24dc12657c0b2bece3ac78f5346c16b2b",
+          "size": 2622,
+          "result": {
+            "sha1": "399ed45e6320382e786d596b63c250ec6611f286",
+            "crc32": "44A8BF44",
+            "size": 16777216
+          },
+          "target": "rom",
+          "format": "ips",
+          "feature": "all",
+          "length_preserving": true,
+          "description": "Emerald Un-Nerf (patch 3, Full Hackmons v3), every choice kept, and the post-game 'mirage-postgame' set (Mirage Island only after the Champion; Jirachi and Celebi from the Mystery Gift man), from the clean dump in one step",
+          "published_in": null,
+          "exclusive_group": "Emerald post-game q4: one file, not a stack (mirage-postgame variant)"
+        }
+      ],
+      "notes": [
+        "UNTESTED DRAFT (v1.0.4, 2026-12-02): a post-game or draft Un-Nerf build that nobody has played. It is not on compendium main, so it waits for GIGA; the app offers it only when 'Offer untested post-game Un-Nerf builds' is switched on, and never in place of the plain Un-Nerf set otherwise.",
+        "No BPS of this build exists, so the switch recommends its IPS (the draft rule: the first listed file of the default variant).",
+        "Rebuilt 2026-12-08 with the q4 builder (source/q4-src) so the variant matches the q4 main build; booted from a save on the mGBA core and the post-game regeneration fired after the Champion flag (wave3 gen3 proof). Not played."
+      ],
+      "sources_md": "gen3_emerald/postgame-untested/q4/README.md",
+      "draft": true,
+      "offer": "switch",
+      "recommended": [
+        "gen3_emerald/postgame-untested/q4/Emerald_UnNerf_Full_Hackmons_v3_plus_Postgame_mirage-postgame.ips"
+      ],
+      "toggle": [
+        "gen3_emerald/postgame-untested/q4/Emerald_UnNerf_Full_Hackmons_v3_plus_Postgame_mirage-postgame.ips"
+      ]
+    },
+    {
+      "game": "Pokemon Emerald Un-Nerf choices plus post-game q4 mirage-postgame (untested)",
+      "platform": "gba",
+      "base": {
+        "name": "Pokemon Emerald + Un-Nerf 3 + 3c_Emerald_AllChoices.ips",
+        "sha1": "fd40ba24f02ad1c04e401edcfa0542cd4f2a0d34",
+        "crc32": "CA73610B",
+        "size": 16777216
+      },
+      "files": [
+        {
+          "path": "gen3_emerald/postgame-untested/q4/4_Emerald_Postgame_mirage-postgame.ips",
+          "sha256": "456420ce7a9edde8e08f1d1cc2c4c4ea1f175a6b06e919d5350efc8997c99c5d",
+          "size": 1425,
+          "result": {
+            "sha1": "399ed45e6320382e786d596b63c250ec6611f286",
+            "crc32": "44A8BF44",
+            "size": 16777216
+          },
+          "target": "rom",
+          "format": "ips",
+          "feature": "all",
+          "length_preserving": true,
+          "description": "The post-game 'mirage-postgame' set (Mirage Island only after the Champion; Jirachi and Celebi from the Mystery Gift man) on top of an Emerald already patched with patch 3 and 3c_Emerald_AllChoices.ips",
+          "published_in": null,
+          "exclusive_group": "Emerald post-game over the choices: one file (mirage-postgame variant)"
+        }
+      ],
+      "notes": [
+        "UNTESTED DRAFT (v1.0.4, 2026-12-02): a post-game or draft Un-Nerf build that nobody has played. It is not on compendium main, so it waits for GIGA; the app offers it only when 'Offer untested post-game Un-Nerf builds' is switched on, and never in place of the plain Un-Nerf set otherwise.",
+        "Rebuilt 2026-12-08 with the q4 builder (source/q4-src) so the variant matches the q4 main build; booted from a save on the mGBA core and the post-game regeneration fired after the Champion flag (wave3 gen3 proof). Not played."
+      ],
+      "sources_md": "gen3_emerald/postgame-untested/q4/README.md",
+      "draft": true,
+      "offer": "switch",
+      "recommended": [
+        "gen3_emerald/postgame-untested/q4/4_Emerald_Postgame_mirage-postgame.ips"
+      ],
+      "toggle": [
+        "gen3_emerald/postgame-untested/q4/4_Emerald_Postgame_mirage-postgame.ips"
+      ]
+    },
+    {
+      "game": "Pokemon Emerald post-game q4 no-newplacement (untested)",
+      "platform": "gba",
+      "base": {
+        "name": "Pokemon - Emerald Version (USA, Europe).gba",
+        "sha1": "f3ae088181bf583e55daf962a92bb46f4f1d07b7",
+        "crc32": "1F1C08FB",
+        "size": 16777216
+      },
+      "files": [
+        {
+          "path": "gen3_emerald/postgame-untested/q4/Emerald_UnNerf_Full_Hackmons_v3_plus_Postgame_no-newplacement.ips",
+          "sha256": "613f04bdc011ffe499d816edbf1c0b9f160eb1a7b2095b8a2e973bc0f7ea0bcb",
+          "size": 2396,
+          "result": {
+            "sha1": "ea80c7b9adc25550a30a8fd7455008762549bd33",
+            "crc32": "C1325FD8",
+            "size": 16777216
+          },
+          "target": "rom",
+          "format": "ips",
+          "feature": "all",
+          "length_preserving": true,
+          "description": "Emerald Un-Nerf (patch 3, Full Hackmons v3), every choice kept, and the post-game 'no-newplacement' set (Mirage Island always there; no Jirachi or Celebi), from the clean dump in one step",
+          "published_in": null,
+          "exclusive_group": "Emerald post-game q4: one file, not a stack (no-newplacement variant)"
+        }
+      ],
+      "notes": [
+        "UNTESTED DRAFT (v1.0.4, 2026-12-02): a post-game or draft Un-Nerf build that nobody has played. It is not on compendium main, so it waits for GIGA; the app offers it only when 'Offer untested post-game Un-Nerf builds' is switched on, and never in place of the plain Un-Nerf set otherwise.",
+        "No BPS of this build exists, so the switch recommends its IPS (the draft rule: the first listed file of the default variant).",
+        "Rebuilt 2026-12-08 with the q4 builder (source/q4-src) so the variant matches the q4 main build; booted from a save on the mGBA core and the post-game regeneration fired after the Champion flag (wave3 gen3 proof). Not played."
+      ],
+      "sources_md": "gen3_emerald/postgame-untested/q4/README.md",
+      "draft": true,
+      "offer": "switch",
+      "recommended": [
+        "gen3_emerald/postgame-untested/q4/Emerald_UnNerf_Full_Hackmons_v3_plus_Postgame_no-newplacement.ips"
+      ],
+      "toggle": [
+        "gen3_emerald/postgame-untested/q4/Emerald_UnNerf_Full_Hackmons_v3_plus_Postgame_no-newplacement.ips"
+      ]
+    },
+    {
+      "game": "Pokemon Emerald Un-Nerf choices plus post-game q4 no-newplacement (untested)",
+      "platform": "gba",
+      "base": {
+        "name": "Pokemon Emerald + Un-Nerf 3 + 3c_Emerald_AllChoices.ips",
+        "sha1": "fd40ba24f02ad1c04e401edcfa0542cd4f2a0d34",
+        "crc32": "CA73610B",
+        "size": 16777216
+      },
+      "files": [
+        {
+          "path": "gen3_emerald/postgame-untested/q4/4_Emerald_Postgame_no-newplacement.ips",
+          "sha256": "4ec44617572948e1884fc8d08ab0a7580655ad8c6d63d6c33957860e41f69de0",
+          "size": 1199,
+          "result": {
+            "sha1": "ea80c7b9adc25550a30a8fd7455008762549bd33",
+            "crc32": "C1325FD8",
+            "size": 16777216
+          },
+          "target": "rom",
+          "format": "ips",
+          "feature": "all",
+          "length_preserving": true,
+          "description": "The post-game 'no-newplacement' set (Mirage Island always there; no Jirachi or Celebi) on top of an Emerald already patched with patch 3 and 3c_Emerald_AllChoices.ips",
+          "published_in": null,
+          "exclusive_group": "Emerald post-game over the choices: one file (no-newplacement variant)"
+        }
+      ],
+      "notes": [
+        "UNTESTED DRAFT (v1.0.4, 2026-12-02): a post-game or draft Un-Nerf build that nobody has played. It is not on compendium main, so it waits for GIGA; the app offers it only when 'Offer untested post-game Un-Nerf builds' is switched on, and never in place of the plain Un-Nerf set otherwise.",
+        "Rebuilt 2026-12-08 with the q4 builder (source/q4-src) so the variant matches the q4 main build; booted from a save on the mGBA core and the post-game regeneration fired after the Champion flag (wave3 gen3 proof). Not played."
+      ],
+      "sources_md": "gen3_emerald/postgame-untested/q4/README.md",
+      "draft": true,
+      "offer": "switch",
+      "recommended": [
+        "gen3_emerald/postgame-untested/q4/4_Emerald_Postgame_no-newplacement.ips"
+      ],
+      "toggle": [
+        "gen3_emerald/postgame-untested/q4/4_Emerald_Postgame_no-newplacement.ips"
+      ]
+    },
+    {
       "game": "Pokemon Emerald post-game (untested)",
       "platform": "gba",
       "base": {
