@@ -10,6 +10,2734 @@
   ],
   "entries": [
     {
+      "package": "unify-20261208",
+      "key": "sword",
+      "game": "Pokemon Sword",
+      "platform": "switch",
+      "titleId": "0100ABF008968000",
+      "baseUpdate": "1.3.1",
+      "zip": {
+        "name": "is2l-sword-1.3.1-unify-20261208.zip",
+        "sha1": "597c26506959c97819ad6215878ee70d8c1365ef",
+        "sha256": "5996136cb3cc9c161d3914184acae82062aab760a54c69acf20f767965aa4eb0",
+        "size": 1673226
+      },
+      "modSet": "f78c9c80a830c84d2be3b0d440cc012ed9ad4763a1043b06966446d245c6451c",
+      "files": [
+        {
+          "path": "romfs/bin/appli/kumite/bin/fb_pokemon.bin",
+          "sha1": "a37a586c3ae0a422c978209442d23368af09b491",
+          "sha256": "70907d0ce617fd5e908f045c7a87bfe7118139c17c9e2a9393be6994b81f8977",
+          "size": 17724
+        },
+        {
+          "path": "romfs/bin/archive/field/resident/data_table.gfpak",
+          "sha1": "472f99c74b686bd32b59e62a3951b9f58ff93085",
+          "sha256": "92bbf2533542954981ea2512195607e3240897bf4145c20baeb96b94068bd023",
+          "size": 310080
+        },
+        {
+          "path": "romfs/bin/archive/field/resident/placement.gfpak",
+          "sha1": "99478bb1220ac3c44ce246aa1abe8f49afad1b21",
+          "sha256": "aaeb3328759f4d400ea329223b4be098a7ee591c0e818548c8ad1fd483cfad5c",
+          "size": 1532288
+        },
+        {
+          "path": "romfs/bin/field/param/battle_tower/battle_tower_poke_table.bin",
+          "sha1": "e27ac44909e793a8c2f5432d6c605210eb9feac2",
+          "sha256": "0bdc51369d19bd291e91682f3307a5cce6aa36edc4bb6fe635a08c0c666d781c",
+          "size": 103344
+        },
+        {
+          "path": "romfs/bin/message/English/common/trname.dat",
+          "sha1": "26ea28d8bd390a9de7430223106d81e4d80980bd",
+          "sha256": "74a0f08a06773c2eb3c2c63827427133632779cbd21124681077599a38e081df",
+          "size": 18936
+        },
+        {
+          "path": "romfs/bin/message/English/common/trname.tbl",
+          "sha1": "c92b36f8236ef11b96e4088a2da4bcc110ee0d6d",
+          "sha256": "7e8106be1b28038c2ee10ff196c41dd271feab8e35e8adb5aaff1cad65ed8363",
+          "size": 20514
+        },
+        {
+          "path": "romfs/bin/message/French/common/trname.dat",
+          "sha1": "9672e714ed38b38dffaeb85dbecb3d97769ef9ee",
+          "sha256": "eba8a51c0c7badd6722bf76d64c6b377829c1dc6828118fb01d58686d8bec69d",
+          "size": 20200
+        },
+        {
+          "path": "romfs/bin/message/French/common/trname.tbl",
+          "sha1": "c92b36f8236ef11b96e4088a2da4bcc110ee0d6d",
+          "sha256": "7e8106be1b28038c2ee10ff196c41dd271feab8e35e8adb5aaff1cad65ed8363",
+          "size": 20514
+        },
+        {
+          "path": "romfs/bin/message/German/common/trname.dat",
+          "sha1": "2f7ed3fd0984c97c07aec861958595d8bbd3e1fd",
+          "sha256": "7beb2a6e687c6f4ac3661802a2475ba2cb6c92def93c40a503c6b6cea54d3224",
+          "size": 18788
+        },
+        {
+          "path": "romfs/bin/message/German/common/trname.tbl",
+          "sha1": "c92b36f8236ef11b96e4088a2da4bcc110ee0d6d",
+          "sha256": "7e8106be1b28038c2ee10ff196c41dd271feab8e35e8adb5aaff1cad65ed8363",
+          "size": 20514
+        },
+        {
+          "path": "romfs/bin/message/Italian/common/trname.dat",
+          "sha1": "499609f644fabc57c57ccc5de958abdd691d1a4e",
+          "sha256": "eb6067d8c5de87794559f0e91b63dedece4d6787c692828450d6c13435ad78d6",
+          "size": 19756
+        },
+        {
+          "path": "romfs/bin/message/Italian/common/trname.tbl",
+          "sha1": "c92b36f8236ef11b96e4088a2da4bcc110ee0d6d",
+          "sha256": "7e8106be1b28038c2ee10ff196c41dd271feab8e35e8adb5aaff1cad65ed8363",
+          "size": 20514
+        },
+        {
+          "path": "romfs/bin/message/JPN/common/trname.dat",
+          "sha1": "01cc8c4962ef1aaeab9e82244d1ce4cf2870c242",
+          "sha256": "68069cf3d6075e0634b6767d7a596f614721671d32763de7dd1c6c988b7bf28f",
+          "size": 22480
+        },
+        {
+          "path": "romfs/bin/message/JPN/common/trname.tbl",
+          "sha1": "c92b36f8236ef11b96e4088a2da4bcc110ee0d6d",
+          "sha256": "7e8106be1b28038c2ee10ff196c41dd271feab8e35e8adb5aaff1cad65ed8363",
+          "size": 20514
+        },
+        {
+          "path": "romfs/bin/message/JPN_KANJI/common/trname.dat",
+          "sha1": "01cc8c4962ef1aaeab9e82244d1ce4cf2870c242",
+          "sha256": "68069cf3d6075e0634b6767d7a596f614721671d32763de7dd1c6c988b7bf28f",
+          "size": 22480
+        },
+        {
+          "path": "romfs/bin/message/JPN_KANJI/common/trname.tbl",
+          "sha1": "c92b36f8236ef11b96e4088a2da4bcc110ee0d6d",
+          "sha256": "7e8106be1b28038c2ee10ff196c41dd271feab8e35e8adb5aaff1cad65ed8363",
+          "size": 20514
+        },
+        {
+          "path": "romfs/bin/message/Korean/common/trname.dat",
+          "sha1": "948d53be88b5d1869e00e5a330dd321a1f8eba62",
+          "sha256": "b49cb904fa552e60b1be78130460eb7569034296e066f9a96db0d76134d8e8cb",
+          "size": 14876
+        },
+        {
+          "path": "romfs/bin/message/Korean/common/trname.tbl",
+          "sha1": "c92b36f8236ef11b96e4088a2da4bcc110ee0d6d",
+          "sha256": "7e8106be1b28038c2ee10ff196c41dd271feab8e35e8adb5aaff1cad65ed8363",
+          "size": 20514
+        },
+        {
+          "path": "romfs/bin/message/Simp_Chinese/common/trname.dat",
+          "sha1": "e58a559c5d40932ce382ab93b20753e4bbb812fd",
+          "sha256": "d892a1fa7e9fe50e80c6298754fc48f59e8f322e1bd6b227a59f96512ef5677d",
+          "size": 14716
+        },
+        {
+          "path": "romfs/bin/message/Simp_Chinese/common/trname.tbl",
+          "sha1": "c92b36f8236ef11b96e4088a2da4bcc110ee0d6d",
+          "sha256": "7e8106be1b28038c2ee10ff196c41dd271feab8e35e8adb5aaff1cad65ed8363",
+          "size": 20514
+        },
+        {
+          "path": "romfs/bin/message/Spanish/common/trname.dat",
+          "sha1": "508615734db78c00665f84aab59c6b8f5e17675e",
+          "sha256": "c83585e86401587643a56d73b20fa80e32a0d003cd70354cc354b9e734d6e259",
+          "size": 19636
+        },
+        {
+          "path": "romfs/bin/message/Spanish/common/trname.tbl",
+          "sha1": "c92b36f8236ef11b96e4088a2da4bcc110ee0d6d",
+          "sha256": "7e8106be1b28038c2ee10ff196c41dd271feab8e35e8adb5aaff1cad65ed8363",
+          "size": 20514
+        },
+        {
+          "path": "romfs/bin/message/Trad_Chinese/common/trname.dat",
+          "sha1": "54aa3b27dd530da1f31a60d1989e216ca85a7f99",
+          "sha256": "6d99f1a0b57111a151ded8983a1f927a2e7b4715b52cc44b755f67a97001ca63",
+          "size": 14716
+        },
+        {
+          "path": "romfs/bin/message/Trad_Chinese/common/trname.tbl",
+          "sha1": "c92b36f8236ef11b96e4088a2da4bcc110ee0d6d",
+          "sha256": "7e8106be1b28038c2ee10ff196c41dd271feab8e35e8adb5aaff1cad65ed8363",
+          "size": 20514
+        },
+        {
+          "path": "romfs/bin/script/amx/init_z_d0801.amx",
+          "sha1": "03d7fdc77229607f3e19aa0783a865fe930a0bef",
+          "sha256": "86dc4e324fd745f03751e9e9eb3e4e81c63c2cce634550079648cb1ae8640779",
+          "size": 1454
+        },
+        {
+          "path": "romfs/bin/script/amx/init_z_d0802.amx",
+          "sha1": "b1c45b96731eb1a5bc8bda5e6beb9f10bd8546a7",
+          "sha256": "ce5dfcdc994686c94f40eb7cfee6231a76c016bcaec2dc9f993b1d775ae60ba9",
+          "size": 1454
+        },
+        {
+          "path": "romfs/bin/script/amx/init_z_d0803.amx",
+          "sha1": "488662d8ecbef2ce1749985fb4192ff237dc6333",
+          "sha256": "2da76ccc55f273d5a9e1533a70f23655bcf29660d437853321650463c94938ac",
+          "size": 1455
+        },
+        {
+          "path": "romfs/bin/script/amx/init_z_d0811.amx",
+          "sha1": "88c05cdd26772b79cfc864c1e5c6bb77952acb1e",
+          "sha256": "70bd6f80c6fcfb4762863313eeb38902e57c4cc8c6b1ce7677e4e9807fdb49ba",
+          "size": 2521
+        },
+        {
+          "path": "romfs/bin/script/amx/init_z_wr0101.amx",
+          "sha1": "c9f0e7f4c81631e6ffe805b0beb272d8c82c9d30",
+          "sha256": "5622383a93318dabdc57955d83401be4a7bb72437ae8f00084aeb1e121fd2d97",
+          "size": 4193
+        },
+        {
+          "path": "romfs/bin/script/amx/init_z_wr0201.amx",
+          "sha1": "ab458c986a56e0cbe639bf71a21223a74299f832",
+          "sha256": "732bc04846a3dfe72438203d43f4c4c39e1859dd2b8fa953a548e2589f619ab7",
+          "size": 9502
+        },
+        {
+          "path": "romfs/bin/script/amx/init_z_wr03onload.amx",
+          "sha1": "dee74095e83932515b493f6995e539a154ac2364",
+          "sha256": "3484499ce316a1c5520e4eab11d9a16e800d2899d89728673ea028643878a316",
+          "size": 539
+        },
+        {
+          "path": "romfs/bin/script/amx/rigel01_main_event_0080.amx",
+          "sha1": "1c73810a0a7aba00a1f94e789c1566cea06c565b",
+          "sha256": "cae02ad536333ca2e80905187134a4e4cd6cc47495426038ab45bf0b05c1142d",
+          "size": 40245
+        },
+        {
+          "path": "romfs/bin/script/amx/rigel1_sub_event_006.amx",
+          "sha1": "230af2bc6f2d213598340e9ba204f8aa73eec6c2",
+          "sha256": "0137357d4e3e0c08dd85726ec1bd4c1064dca4552f27a9a393bad85d29616275",
+          "size": 57424
+        },
+        {
+          "path": "romfs/bin/script/amx/rigel1_sub_event_011.amx",
+          "sha1": "dcfa80a83a34b8e258f0ac288465e4d7c479910b",
+          "sha256": "d92edecbf2950b42e4ad47941e8f99cc753e1be38f9820590d4bd084adb5fadd",
+          "size": 38598
+        },
+        {
+          "path": "romfs/bin/script/amx/rigel1_sub_event_023.amx",
+          "sha1": "929dbb703fd366f4bebbabe928c70dbcd4a8b020",
+          "sha256": "ffb4e59b3f9ef8384817a775b4056ccf6835c0e3ba89fb7b292e35e0a4353c00",
+          "size": 8823
+        },
+        {
+          "path": "romfs/bin/script/amx/tournament.amx",
+          "sha1": "59764fabbb2103f8f06ca9ae8f2c717449ec3d61",
+          "sha256": "e5d417253b38b4310be092cc49f4b3d2db09960f23ac086265e39d3086d49741",
+          "size": 43615
+        },
+        {
+          "path": "romfs/bin/script/amx/z_d0102.amx",
+          "sha1": "9128269acc7b0103c9d4e782ac6e021ccbba9296",
+          "sha256": "a22683655fc31e3fbccff02c783db2a1fd52605b1671211c4bafafb38c04a540",
+          "size": 8674
+        },
+        {
+          "path": "romfs/bin/script/amx/z_d0602.amx",
+          "sha1": "d065f5351f33ea2a1aa708c5b2e9a3c63d1ac750",
+          "sha256": "fce87c6793594cd6f420f5d7e279ca62bf98977c11ffed14c3c9cc8d12a95652",
+          "size": 1737
+        },
+        {
+          "path": "romfs/bin/script/amx/z_d0701.amx",
+          "sha1": "1450ffd2d71a2581869cb3a80191ba7d27a07b7f",
+          "sha256": "c29ce3cb7f1775746d5005302abfe8e700c83f5860f14d473675a8a40d1528c0",
+          "size": 3590
+        },
+        {
+          "path": "romfs/bin/script/amx/z_t0101_i0101.amx",
+          "sha1": "737fc202a1c660dab55e1a8ceee9ae7c34c54172",
+          "sha256": "c4db9bbefcd11f1d3547938c6059a53452747c216d4f1c9fbc969a89e92b0be6",
+          "size": 19192
+        },
+        {
+          "path": "romfs/bin/script_event_data/event_encount_data.bin",
+          "sha1": "625cb001cedb7c628f1bd1597a26b420b13f0507",
+          "sha256": "9972faa2d6f6c269e036faaf64241491639b6ba1d350e9b5c220daaaf8c8f88d",
+          "size": 38619
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_032.bin",
+          "sha1": "ede51a320f0ed32721023c5b38845b353a900fe4",
+          "sha256": "06dd6a9d7bb551e096e8cbf3b01a156f0294a9634dcb11d95789b94ca968fef4",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_036.bin",
+          "sha1": "a9be018cf68e82a4a08101a9ea919b9201856b09",
+          "sha256": "b983fc1b488ca2b6fd952ce0b67801b584bf1b85e8f4f3682be431952a095288",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_037.bin",
+          "sha1": "c80289ddf56742fa7fb4fc465b24c71fabe391f5",
+          "sha256": "51ae8cf6bf795db647361c484ba2645896c4a5f1ce87f16a491a899c0852f3e7",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_077.bin",
+          "sha1": "2f26fd4902f4586589239691f3138b5096a1483a",
+          "sha256": "06798645b6e170edaa5882a5ae23b75640659fd10232699b331ffa3d1d7411c5",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_107.bin",
+          "sha1": "fd5679aab64404b021e25ad3796d2f164fef4f34",
+          "sha256": "5e5ec86c0ffae486486510f153ef3470c7dff80816abef39d0c338278f2a70e1",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_108.bin",
+          "sha1": "d8fe0c50f4391ecabf464041d8a8216e48765b56",
+          "sha256": "250bb089847451004645fdd2729d54a97d59afd0d8cda3da2a0c5086c7e76df2",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_135.bin",
+          "sha1": "3bab2d249a727786da29fd94676569e7e0bb8ae2",
+          "sha256": "f526113aeead752965fd8ee2679b15427d68c3e8c728f3042d434f515ff6b471",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_144.bin",
+          "sha1": "bb4cf27803e762ede34b2e2344ef3fd0e7db38ea",
+          "sha256": "9ad53c74d869d68e617df5cd5b8c49a6aca334732e3cd7b93164da88d12deb25",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_249.bin",
+          "sha1": "a36506b0cc4bd9bcaa91a6439d274ce91a4036b0",
+          "sha256": "ec9c2f3f0b1b80908531942a43fd8e2d9e302a315cd7b1a902c9f9f8a8a1d714",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_250.bin",
+          "sha1": "a36506b0cc4bd9bcaa91a6439d274ce91a4036b0",
+          "sha256": "ec9c2f3f0b1b80908531942a43fd8e2d9e302a315cd7b1a902c9f9f8a8a1d714",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_251.bin",
+          "sha1": "a36506b0cc4bd9bcaa91a6439d274ce91a4036b0",
+          "sha256": "ec9c2f3f0b1b80908531942a43fd8e2d9e302a315cd7b1a902c9f9f8a8a1d714",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_252.bin",
+          "sha1": "17c14f0922900aa65e56b7065dd18715d8edee32",
+          "sha256": "496e93809cc2f32f0b715c4951939d008b54890b8c3201945d619084ff3cbfa0",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_253.bin",
+          "sha1": "17c14f0922900aa65e56b7065dd18715d8edee32",
+          "sha256": "496e93809cc2f32f0b715c4951939d008b54890b8c3201945d619084ff3cbfa0",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_254.bin",
+          "sha1": "17c14f0922900aa65e56b7065dd18715d8edee32",
+          "sha256": "496e93809cc2f32f0b715c4951939d008b54890b8c3201945d619084ff3cbfa0",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_255.bin",
+          "sha1": "17c14f0922900aa65e56b7065dd18715d8edee32",
+          "sha256": "496e93809cc2f32f0b715c4951939d008b54890b8c3201945d619084ff3cbfa0",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_256.bin",
+          "sha1": "17c14f0922900aa65e56b7065dd18715d8edee32",
+          "sha256": "496e93809cc2f32f0b715c4951939d008b54890b8c3201945d619084ff3cbfa0",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_257.bin",
+          "sha1": "17c14f0922900aa65e56b7065dd18715d8edee32",
+          "sha256": "496e93809cc2f32f0b715c4951939d008b54890b8c3201945d619084ff3cbfa0",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_268.bin",
+          "sha1": "770287338ef120eb9ef5712c55f0b1cc4c488524",
+          "sha256": "9a87799fe5bfd89d1ab49361a6ae64d31088b7d399cd2f9c3c254f75af9479dc",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_269.bin",
+          "sha1": "becca2daf991228472b52f251254afb0c9adc82f",
+          "sha256": "b4628fa42035688ed0d0759538c6c1dc3249d1600573d41f67a2685385dee9f5",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_437.bin",
+          "sha1": "a72790986c5b96fcad983f896d8e0309db4000c3",
+          "sha256": "0c9813228c8442d30f81916894f8cd2ae18093e4b1e1762031b5adbe6ce80fe5",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_438.bin",
+          "sha1": "a72790986c5b96fcad983f896d8e0309db4000c3",
+          "sha256": "0c9813228c8442d30f81916894f8cd2ae18093e4b1e1762031b5adbe6ce80fe5",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_439.bin",
+          "sha1": "a72790986c5b96fcad983f896d8e0309db4000c3",
+          "sha256": "0c9813228c8442d30f81916894f8cd2ae18093e4b1e1762031b5adbe6ce80fe5",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_440.bin",
+          "sha1": "a72790986c5b96fcad983f896d8e0309db4000c3",
+          "sha256": "0c9813228c8442d30f81916894f8cd2ae18093e4b1e1762031b5adbe6ce80fe5",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_441.bin",
+          "sha1": "a72790986c5b96fcad983f896d8e0309db4000c3",
+          "sha256": "0c9813228c8442d30f81916894f8cd2ae18093e4b1e1762031b5adbe6ce80fe5",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_442.bin",
+          "sha1": "a72790986c5b96fcad983f896d8e0309db4000c3",
+          "sha256": "0c9813228c8442d30f81916894f8cd2ae18093e4b1e1762031b5adbe6ce80fe5",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_477.bin",
+          "sha1": "8a9eb93b37184fc53483591cd7dcfb9f540938cf",
+          "sha256": "476247df66fb059b377d887d8a63b0d863e5a61da623de6f7a00f4de6ef38e7f",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_478.bin",
+          "sha1": "8a9eb93b37184fc53483591cd7dcfb9f540938cf",
+          "sha256": "476247df66fb059b377d887d8a63b0d863e5a61da623de6f7a00f4de6ef38e7f",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_479.bin",
+          "sha1": "8a9eb93b37184fc53483591cd7dcfb9f540938cf",
+          "sha256": "476247df66fb059b377d887d8a63b0d863e5a61da623de6f7a00f4de6ef38e7f",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_480.bin",
+          "sha1": "8a9eb93b37184fc53483591cd7dcfb9f540938cf",
+          "sha256": "476247df66fb059b377d887d8a63b0d863e5a61da623de6f7a00f4de6ef38e7f",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_481.bin",
+          "sha1": "8a9eb93b37184fc53483591cd7dcfb9f540938cf",
+          "sha256": "476247df66fb059b377d887d8a63b0d863e5a61da623de6f7a00f4de6ef38e7f",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_482.bin",
+          "sha1": "8a9eb93b37184fc53483591cd7dcfb9f540938cf",
+          "sha256": "476247df66fb059b377d887d8a63b0d863e5a61da623de6f7a00f4de6ef38e7f",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_517.bin",
+          "sha1": "96516935aadcdf2be6be3e8f65681ea1f9b2600a",
+          "sha256": "8d887f2ae9311371b5304ecb3a9d58e2b500af2a47cee9b630459d65755ad93a",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_518.bin",
+          "sha1": "96516935aadcdf2be6be3e8f65681ea1f9b2600a",
+          "sha256": "8d887f2ae9311371b5304ecb3a9d58e2b500af2a47cee9b630459d65755ad93a",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_519.bin",
+          "sha1": "96516935aadcdf2be6be3e8f65681ea1f9b2600a",
+          "sha256": "8d887f2ae9311371b5304ecb3a9d58e2b500af2a47cee9b630459d65755ad93a",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_520.bin",
+          "sha1": "96516935aadcdf2be6be3e8f65681ea1f9b2600a",
+          "sha256": "8d887f2ae9311371b5304ecb3a9d58e2b500af2a47cee9b630459d65755ad93a",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_521.bin",
+          "sha1": "96516935aadcdf2be6be3e8f65681ea1f9b2600a",
+          "sha256": "8d887f2ae9311371b5304ecb3a9d58e2b500af2a47cee9b630459d65755ad93a",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_522.bin",
+          "sha1": "96516935aadcdf2be6be3e8f65681ea1f9b2600a",
+          "sha256": "8d887f2ae9311371b5304ecb3a9d58e2b500af2a47cee9b630459d65755ad93a",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_557.bin",
+          "sha1": "4df13a0512fc9f9d30f4f95aca24cbaf8f86943e",
+          "sha256": "8719f330129681507e1a57980bdc90245a002fb7043604526b21ae89f0ff229c",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_558.bin",
+          "sha1": "4df13a0512fc9f9d30f4f95aca24cbaf8f86943e",
+          "sha256": "8719f330129681507e1a57980bdc90245a002fb7043604526b21ae89f0ff229c",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_559.bin",
+          "sha1": "4df13a0512fc9f9d30f4f95aca24cbaf8f86943e",
+          "sha256": "8719f330129681507e1a57980bdc90245a002fb7043604526b21ae89f0ff229c",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_560.bin",
+          "sha1": "4df13a0512fc9f9d30f4f95aca24cbaf8f86943e",
+          "sha256": "8719f330129681507e1a57980bdc90245a002fb7043604526b21ae89f0ff229c",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_561.bin",
+          "sha1": "4df13a0512fc9f9d30f4f95aca24cbaf8f86943e",
+          "sha256": "8719f330129681507e1a57980bdc90245a002fb7043604526b21ae89f0ff229c",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_562.bin",
+          "sha1": "4df13a0512fc9f9d30f4f95aca24cbaf8f86943e",
+          "sha256": "8719f330129681507e1a57980bdc90245a002fb7043604526b21ae89f0ff229c",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_597.bin",
+          "sha1": "23cd9ba283ca6c33a7f6cbc23d44d0060b3eca8f",
+          "sha256": "38838f96a602653dce980f2d1f3bde9ac3ccb171d835611be900182716a085dc",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_598.bin",
+          "sha1": "23cd9ba283ca6c33a7f6cbc23d44d0060b3eca8f",
+          "sha256": "38838f96a602653dce980f2d1f3bde9ac3ccb171d835611be900182716a085dc",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_599.bin",
+          "sha1": "23cd9ba283ca6c33a7f6cbc23d44d0060b3eca8f",
+          "sha256": "38838f96a602653dce980f2d1f3bde9ac3ccb171d835611be900182716a085dc",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_600.bin",
+          "sha1": "23cd9ba283ca6c33a7f6cbc23d44d0060b3eca8f",
+          "sha256": "38838f96a602653dce980f2d1f3bde9ac3ccb171d835611be900182716a085dc",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_601.bin",
+          "sha1": "23cd9ba283ca6c33a7f6cbc23d44d0060b3eca8f",
+          "sha256": "38838f96a602653dce980f2d1f3bde9ac3ccb171d835611be900182716a085dc",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_602.bin",
+          "sha1": "23cd9ba283ca6c33a7f6cbc23d44d0060b3eca8f",
+          "sha256": "38838f96a602653dce980f2d1f3bde9ac3ccb171d835611be900182716a085dc",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_637.bin",
+          "sha1": "fa0b1f7357960fa03598864d4327eadbc60088ce",
+          "sha256": "e4150d03dfa959da2617afbb505e00c49fea01fe061517b429094ff3b32f0cc0",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_638.bin",
+          "sha1": "fa0b1f7357960fa03598864d4327eadbc60088ce",
+          "sha256": "e4150d03dfa959da2617afbb505e00c49fea01fe061517b429094ff3b32f0cc0",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_639.bin",
+          "sha1": "fa0b1f7357960fa03598864d4327eadbc60088ce",
+          "sha256": "e4150d03dfa959da2617afbb505e00c49fea01fe061517b429094ff3b32f0cc0",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_640.bin",
+          "sha1": "fa0b1f7357960fa03598864d4327eadbc60088ce",
+          "sha256": "e4150d03dfa959da2617afbb505e00c49fea01fe061517b429094ff3b32f0cc0",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_641.bin",
+          "sha1": "fa0b1f7357960fa03598864d4327eadbc60088ce",
+          "sha256": "e4150d03dfa959da2617afbb505e00c49fea01fe061517b429094ff3b32f0cc0",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_642.bin",
+          "sha1": "fa0b1f7357960fa03598864d4327eadbc60088ce",
+          "sha256": "e4150d03dfa959da2617afbb505e00c49fea01fe061517b429094ff3b32f0cc0",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_677.bin",
+          "sha1": "f1bd0f1519fdc3064612e3514609d70f2d00d37d",
+          "sha256": "e959be4841b3bba68641decd86a696367f70c20dff19d298f8c39f8d0d057614",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_678.bin",
+          "sha1": "f1bd0f1519fdc3064612e3514609d70f2d00d37d",
+          "sha256": "e959be4841b3bba68641decd86a696367f70c20dff19d298f8c39f8d0d057614",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_679.bin",
+          "sha1": "f1bd0f1519fdc3064612e3514609d70f2d00d37d",
+          "sha256": "e959be4841b3bba68641decd86a696367f70c20dff19d298f8c39f8d0d057614",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_680.bin",
+          "sha1": "f1bd0f1519fdc3064612e3514609d70f2d00d37d",
+          "sha256": "e959be4841b3bba68641decd86a696367f70c20dff19d298f8c39f8d0d057614",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_681.bin",
+          "sha1": "f1bd0f1519fdc3064612e3514609d70f2d00d37d",
+          "sha256": "e959be4841b3bba68641decd86a696367f70c20dff19d298f8c39f8d0d057614",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_682.bin",
+          "sha1": "f1bd0f1519fdc3064612e3514609d70f2d00d37d",
+          "sha256": "e959be4841b3bba68641decd86a696367f70c20dff19d298f8c39f8d0d057614",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_717.bin",
+          "sha1": "973270776b39a8a4516950f833872cfb233ddd22",
+          "sha256": "bd0b69667ad769e8c18e7daa10e5059f9c7e459071cfaf617de812051abe70b5",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_718.bin",
+          "sha1": "973270776b39a8a4516950f833872cfb233ddd22",
+          "sha256": "bd0b69667ad769e8c18e7daa10e5059f9c7e459071cfaf617de812051abe70b5",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_719.bin",
+          "sha1": "973270776b39a8a4516950f833872cfb233ddd22",
+          "sha256": "bd0b69667ad769e8c18e7daa10e5059f9c7e459071cfaf617de812051abe70b5",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_720.bin",
+          "sha1": "973270776b39a8a4516950f833872cfb233ddd22",
+          "sha256": "bd0b69667ad769e8c18e7daa10e5059f9c7e459071cfaf617de812051abe70b5",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_721.bin",
+          "sha1": "973270776b39a8a4516950f833872cfb233ddd22",
+          "sha256": "bd0b69667ad769e8c18e7daa10e5059f9c7e459071cfaf617de812051abe70b5",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_722.bin",
+          "sha1": "973270776b39a8a4516950f833872cfb233ddd22",
+          "sha256": "bd0b69667ad769e8c18e7daa10e5059f9c7e459071cfaf617de812051abe70b5",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_757.bin",
+          "sha1": "79b0027c0c8c2b0b94a98fed76d52b63aa3ce341",
+          "sha256": "ca19fab8d513787cd1000e00be6588ae320efca218357db0eb7368885f5b747d",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_758.bin",
+          "sha1": "79b0027c0c8c2b0b94a98fed76d52b63aa3ce341",
+          "sha256": "ca19fab8d513787cd1000e00be6588ae320efca218357db0eb7368885f5b747d",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_759.bin",
+          "sha1": "79b0027c0c8c2b0b94a98fed76d52b63aa3ce341",
+          "sha256": "ca19fab8d513787cd1000e00be6588ae320efca218357db0eb7368885f5b747d",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_760.bin",
+          "sha1": "79b0027c0c8c2b0b94a98fed76d52b63aa3ce341",
+          "sha256": "ca19fab8d513787cd1000e00be6588ae320efca218357db0eb7368885f5b747d",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_761.bin",
+          "sha1": "79b0027c0c8c2b0b94a98fed76d52b63aa3ce341",
+          "sha256": "ca19fab8d513787cd1000e00be6588ae320efca218357db0eb7368885f5b747d",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_762.bin",
+          "sha1": "79b0027c0c8c2b0b94a98fed76d52b63aa3ce341",
+          "sha256": "ca19fab8d513787cd1000e00be6588ae320efca218357db0eb7368885f5b747d",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_797.bin",
+          "sha1": "a4dce91fc0af6f92303c6ba4d8010aea553d0ad4",
+          "sha256": "504bfb0896ab6d59312f1232d1de025483ee839b20c26269fb6431d7adc31873",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_798.bin",
+          "sha1": "a4dce91fc0af6f92303c6ba4d8010aea553d0ad4",
+          "sha256": "504bfb0896ab6d59312f1232d1de025483ee839b20c26269fb6431d7adc31873",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_799.bin",
+          "sha1": "a4dce91fc0af6f92303c6ba4d8010aea553d0ad4",
+          "sha256": "504bfb0896ab6d59312f1232d1de025483ee839b20c26269fb6431d7adc31873",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_800.bin",
+          "sha1": "a4dce91fc0af6f92303c6ba4d8010aea553d0ad4",
+          "sha256": "504bfb0896ab6d59312f1232d1de025483ee839b20c26269fb6431d7adc31873",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_801.bin",
+          "sha1": "a4dce91fc0af6f92303c6ba4d8010aea553d0ad4",
+          "sha256": "504bfb0896ab6d59312f1232d1de025483ee839b20c26269fb6431d7adc31873",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_802.bin",
+          "sha1": "a4dce91fc0af6f92303c6ba4d8010aea553d0ad4",
+          "sha256": "504bfb0896ab6d59312f1232d1de025483ee839b20c26269fb6431d7adc31873",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_837.bin",
+          "sha1": "0d2c63722033f0cb1ce9d81683d49c724a63f368",
+          "sha256": "305d04eb7772af2c9e935093644274914f18729f36288cddae80727076aff192",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_838.bin",
+          "sha1": "0d2c63722033f0cb1ce9d81683d49c724a63f368",
+          "sha256": "305d04eb7772af2c9e935093644274914f18729f36288cddae80727076aff192",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_839.bin",
+          "sha1": "0d2c63722033f0cb1ce9d81683d49c724a63f368",
+          "sha256": "305d04eb7772af2c9e935093644274914f18729f36288cddae80727076aff192",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_840.bin",
+          "sha1": "0d2c63722033f0cb1ce9d81683d49c724a63f368",
+          "sha256": "305d04eb7772af2c9e935093644274914f18729f36288cddae80727076aff192",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_841.bin",
+          "sha1": "0d2c63722033f0cb1ce9d81683d49c724a63f368",
+          "sha256": "305d04eb7772af2c9e935093644274914f18729f36288cddae80727076aff192",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_842.bin",
+          "sha1": "0d2c63722033f0cb1ce9d81683d49c724a63f368",
+          "sha256": "305d04eb7772af2c9e935093644274914f18729f36288cddae80727076aff192",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_877.bin",
+          "sha1": "b4ceefe1834b5c5fd73ecef48370be968a0cafbb",
+          "sha256": "793a4dc1867e66f4f78f1a67d36f8897d11cb56c02de7aa3050f2aa434360bac",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_878.bin",
+          "sha1": "b4ceefe1834b5c5fd73ecef48370be968a0cafbb",
+          "sha256": "793a4dc1867e66f4f78f1a67d36f8897d11cb56c02de7aa3050f2aa434360bac",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_879.bin",
+          "sha1": "b4ceefe1834b5c5fd73ecef48370be968a0cafbb",
+          "sha256": "793a4dc1867e66f4f78f1a67d36f8897d11cb56c02de7aa3050f2aa434360bac",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_880.bin",
+          "sha1": "b4ceefe1834b5c5fd73ecef48370be968a0cafbb",
+          "sha256": "793a4dc1867e66f4f78f1a67d36f8897d11cb56c02de7aa3050f2aa434360bac",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_881.bin",
+          "sha1": "b4ceefe1834b5c5fd73ecef48370be968a0cafbb",
+          "sha256": "793a4dc1867e66f4f78f1a67d36f8897d11cb56c02de7aa3050f2aa434360bac",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_882.bin",
+          "sha1": "b4ceefe1834b5c5fd73ecef48370be968a0cafbb",
+          "sha256": "793a4dc1867e66f4f78f1a67d36f8897d11cb56c02de7aa3050f2aa434360bac",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_032.bin",
+          "sha1": "b53af271638489255ab7dc9627c5e2b262892e38",
+          "sha256": "a2c0455561d7f671067fa0d6616ef8169f88680aff1fad4778a914668dd14099",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_036.bin",
+          "sha1": "e53c026f007909822a9e9e7f2503edc395ce147b",
+          "sha256": "df522709c85c5f214e9195c046e436861b573092d2d911e65e0bb1a8811925b0",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_037.bin",
+          "sha1": "5f52d7c70464f7836af12ef30a0bd5f8eaa5d3c0",
+          "sha256": "da181bafbc2638609f2278eb8df1dc7a56b02ab8426fb2d77f894540029a9cd0",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_077.bin",
+          "sha1": "968dffc4d52bdea937ac7364d43cb81f888b2719",
+          "sha256": "7ec0b03cf7793d82171d30e17702e137d6bc23a81958b0d15c6c814ed16e267e",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_107.bin",
+          "sha1": "97aa5ef56951e00d39e64dbd2259c2d7cca8b00f",
+          "sha256": "5c23bc98409ae36680d46132b90c7be262ad1727c99cc43f1f62db631ff1a5f3",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_108.bin",
+          "sha1": "853b8be9cca9be7d38913526e5700f53f94e8ce2",
+          "sha256": "8e89da28fe2d3749ddee96d72db45968fab76d14402245747e0c4e6c5f43875e",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_135.bin",
+          "sha1": "14b89ced131cdda2c4c0ce37b12e68d4d58b294e",
+          "sha256": "199486fcbc57c2da99a5d7f3912beab4add369beff843f2702731a5dfdfb0a38",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_144.bin",
+          "sha1": "5f7b58ebaf8d9648449a58d1cbad4ddd147e92a7",
+          "sha256": "b05b15d9a567dfea8864b7f18868e48e5ab9ab978c2bb04f6c2b123e3720c13d",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_249.bin",
+          "sha1": "a6a6952f36b8df5ef61e638e4ca7576fd0e6543d",
+          "sha256": "49a2289344a5709e75804c03282184c8e40ca1d9250069bb7d404d5d7dbd2418",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_250.bin",
+          "sha1": "a6a6952f36b8df5ef61e638e4ca7576fd0e6543d",
+          "sha256": "49a2289344a5709e75804c03282184c8e40ca1d9250069bb7d404d5d7dbd2418",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_251.bin",
+          "sha1": "a6a6952f36b8df5ef61e638e4ca7576fd0e6543d",
+          "sha256": "49a2289344a5709e75804c03282184c8e40ca1d9250069bb7d404d5d7dbd2418",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_252.bin",
+          "sha1": "2595255c1b3c647eb3c3417d33ef3907fc4c5686",
+          "sha256": "beb4299cd8def7a9040b57cfffdd503775f5733dbe05403778957c83c4b58f31",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_253.bin",
+          "sha1": "2595255c1b3c647eb3c3417d33ef3907fc4c5686",
+          "sha256": "beb4299cd8def7a9040b57cfffdd503775f5733dbe05403778957c83c4b58f31",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_254.bin",
+          "sha1": "2595255c1b3c647eb3c3417d33ef3907fc4c5686",
+          "sha256": "beb4299cd8def7a9040b57cfffdd503775f5733dbe05403778957c83c4b58f31",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_255.bin",
+          "sha1": "2595255c1b3c647eb3c3417d33ef3907fc4c5686",
+          "sha256": "beb4299cd8def7a9040b57cfffdd503775f5733dbe05403778957c83c4b58f31",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_256.bin",
+          "sha1": "2595255c1b3c647eb3c3417d33ef3907fc4c5686",
+          "sha256": "beb4299cd8def7a9040b57cfffdd503775f5733dbe05403778957c83c4b58f31",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_257.bin",
+          "sha1": "2595255c1b3c647eb3c3417d33ef3907fc4c5686",
+          "sha256": "beb4299cd8def7a9040b57cfffdd503775f5733dbe05403778957c83c4b58f31",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_268.bin",
+          "sha1": "641cb08b9de64613fdd0d489ef93bf876377254c",
+          "sha256": "b12b7b45e5ee40eed97cf09f97f3b582e1c21f3f97f71447c60426748b7282c2",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_269.bin",
+          "sha1": "bbf738037d401568d1fae7c7deda351200be5bc2",
+          "sha256": "f7991db0cb2c02de228fc06bf0a31cdfc78c714dfbc0769a75f8732271ae8cd3",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_437.bin",
+          "sha1": "5c052f7039ea33ff153ff018672b21850d4d8bd6",
+          "sha256": "121ea98b2b742e4ab1481799f6cac9e5a1e7aa252a5059b5a567e70cf6e4d735",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_438.bin",
+          "sha1": "5e6525f14be51ece4cc1989cfc545971ce406b55",
+          "sha256": "9f1ac2543d60a4e6c987366af32030871879fb9863b08a16bda08d7a7ffa3b52",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_439.bin",
+          "sha1": "ef35b43b024e247be62f3101deeefa14e6e7aed9",
+          "sha256": "ffbe19896972ce94913c6c068c8130f07f89e1c1e411b72f6311726c115607e0",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_440.bin",
+          "sha1": "cfa96267679a1ce433a60fa305aef879312f126d",
+          "sha256": "a443c39ff636e7b210897ac0247bf3407e492f8ec9d416e2f759c2183ee92d88",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_441.bin",
+          "sha1": "d5112aeb6201834a471946a86df95b046a80c91c",
+          "sha256": "19950e92f5ea9e94397130a25f5fd277e94eda4fb3760cf5796d020354f0327d",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_442.bin",
+          "sha1": "f46b3abd2628bccafe8da5ebd063b54db2ccb570",
+          "sha256": "a41362995a67398d69518439ec628095813ed77bc14be58b92c931413f88c60c",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_477.bin",
+          "sha1": "0b8b2a95d25fbbacd20f08734a5e382c10ef1f36",
+          "sha256": "02f1afb0f942fbe020119b535f7fa05e23a607020e466bba145905c9445c1017",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_478.bin",
+          "sha1": "76bf24426f9b2f5c0c4fa43b0fe64f36fd329436",
+          "sha256": "ff9749283ddecc07966b638d97979d41f4ea6a12add344abeec04cbcda06a76c",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_479.bin",
+          "sha1": "10d24ea307bea4eeb785c4f6caf123282dcc1517",
+          "sha256": "fdde4c5f42d8c17b593316d35d473d057ec5db87608ff17f6b37a2ed4ea79ee5",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_480.bin",
+          "sha1": "6bf8ea6e3950f676abe3e1a3890e7c7b0e20027f",
+          "sha256": "bfff9066ec1338599ed5e1c3ba57f8c78d840641ad2ab75dce358165802e56f9",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_481.bin",
+          "sha1": "34f15a7a98a2e4545afa18a41da53cd3039ced48",
+          "sha256": "a56fdf9c37a57b538fd3b5c1a43694961a181bf2323be000c4800fdb1452c762",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_482.bin",
+          "sha1": "bf1019f7680ef960dfe0af907836fc9c55f3dab5",
+          "sha256": "fdcf6848a59fabd570d5a6f5ba55518cc1b86bf30ee1a24b6ad7fbf14cc55622",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_517.bin",
+          "sha1": "f1941a9a3f8e5d2c36d20292b31e5018c628eb07",
+          "sha256": "6c8c70e803340aa40d1588e61952c2bd304c8e6440fc91d2df221c7d09a3db55",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_518.bin",
+          "sha1": "3baa11a80ddd482f31fd7bc6dc0bbc7ab41fd0d4",
+          "sha256": "052f5112d192cc5dca25f88ab16adcfd91e8cd2cb9d7139d6fdb589840b50526",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_519.bin",
+          "sha1": "059b50fb011f1d0b15c1b6e4092bb516b86be896",
+          "sha256": "dfef83d52445da423eb31022867b103ef852126ce63638b95a16a4afefbfb831",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_520.bin",
+          "sha1": "68e61d2520331bfae73169885453326a14118804",
+          "sha256": "991bccf865dd3a58d17515bad55156a870bb28331c471c646134bf17ae1a27e7",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_521.bin",
+          "sha1": "7d9a364d2c6b1574dee118817455b8dd85775318",
+          "sha256": "b944e89290cb7fc9fd9176b813a5456f1b58091724a14881fb3ae65febc40118",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_522.bin",
+          "sha1": "8fb7957610442a3e8b4072e922cce757a3fb7927",
+          "sha256": "2edd9f577036870ccc447c75160775542fe3bc9ce310e3a2954757d8c366c9a1",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_557.bin",
+          "sha1": "db74cdf15807d9f8bcaf42dee08f3b3d4f84e82b",
+          "sha256": "ba3c55bbcc939510106e205d84835e44b7ca04515b4912de3e52cd4cd6908a22",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_558.bin",
+          "sha1": "6c78ab5609c58730e5f93a3751c13b99fddc0344",
+          "sha256": "fc07a152488bd26bee26d86398c865e37182832524ab17d9d11078c0e03ebbe7",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_559.bin",
+          "sha1": "14647a2f45070f6b8de234971e9cca7997877679",
+          "sha256": "d854158dc465df5efaeb1061137d30a7aeace9597be57c81ef02ed72da86565a",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_560.bin",
+          "sha1": "80bef4860ff4fad5d785626e44e7dd67cacb2a80",
+          "sha256": "c61e814a83a81a3d97e649690997493bfffe513ea3c74da9013ce7f95471e4e1",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_561.bin",
+          "sha1": "46f5bd888c0a597e3b10a259a91bd5ba71c743dd",
+          "sha256": "bb236158b3828d3587a87cac09dfe9f142930c3d0271c857b082487d318e2de0",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_562.bin",
+          "sha1": "80bbbcd00dee084767ec716aa743c7e93326671a",
+          "sha256": "6c9e6c415604628a0e6aa05f948d05b7f1a59144313a36e52b44ac795e7d2fa7",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_597.bin",
+          "sha1": "e8a45f183bf2abe5f0830b9d749052929e962f3b",
+          "sha256": "513f34f2249dc94642e9afc86891465d64eb15562835a1b687a4e720a6264234",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_598.bin",
+          "sha1": "5e76de7df17146f2660b83072e1414404270c641",
+          "sha256": "e279db5c0108379bfa9571b5db4b23c43456d3fd045b27fd0304d8ac7fbe25ce",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_599.bin",
+          "sha1": "9efbb3a3292642c8d3c269773339799fc7a3d4f9",
+          "sha256": "2e9f87322e30a0c9aac8c377fb4b70a1a2f077707dfc1a2ab48316ec0908b19d",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_600.bin",
+          "sha1": "3ba9f94e42df4672c5813a4437932e41cd268e3f",
+          "sha256": "89b7615417f727b55bb545d529104f1d738e4865c8834f527edcb29f4110ffb8",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_601.bin",
+          "sha1": "617b3d9653d49940e48bca815727fcd26ff02d2f",
+          "sha256": "7357c602c85e19fe364eba7bbeb28a46002a4368ba9cdb9c8dbc9d9d51e5a3de",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_602.bin",
+          "sha1": "7052a0177665caa672be17f5f9f71791a2b05667",
+          "sha256": "d3a72a89f4d0825fef5813d5c37ab88b9582cdd57a64d4bfcac01459657976c0",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_637.bin",
+          "sha1": "d2d72045b385dac3bedc2d5511893491adafc6dd",
+          "sha256": "3b654981d89bf6cfb1aafd30276ffc42673df8a9ecb7dd8ef209d92fa7717e2d",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_638.bin",
+          "sha1": "3df83bd3af1169347391fcd705f1ed0c423e037d",
+          "sha256": "81dda8cf792c22a803916762af74641f7c4ab8c6b23ae4ffcfdc46cddcec1dbe",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_639.bin",
+          "sha1": "c71e3e6d63e22c5f11a590e2bd6b05ab635bcbde",
+          "sha256": "b625cd1e6f586d7f1a3f3ef8c68ceac09166617d8c90b807cebcaeab32f1a6ee",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_640.bin",
+          "sha1": "41be146a539de6d9fae41287e02d45d31d96f675",
+          "sha256": "bee6a1317955247179c042652c5813ff1073d6637be1517a61cb136e12712ce0",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_641.bin",
+          "sha1": "5defaa0293fc902f91f3c504304b7deee6f73585",
+          "sha256": "9680d2bb6c35af4a4d0ec466e58399098aae220c10837465504dfbb49e477c94",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_642.bin",
+          "sha1": "f1e06025e1608ebb82a8bd68fd0580fd0f0b887e",
+          "sha256": "a3e7740a36a0f854015ee9f77ba273ed5787311e8f80022d3ecc60e1d3fee3c8",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_677.bin",
+          "sha1": "e2285c74626a25002441a70d44e6897be86363e5",
+          "sha256": "6bc81f7a8dc49e9c29fef0ab561712ebf0d278785595f4a7f8d9fbc4849c3b6a",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_678.bin",
+          "sha1": "13440430b254016660e8508d91a038d2088862e1",
+          "sha256": "e6ca54cf3f974dce767878eaddc1fd49ac681eb2734616b1ebba6dcdd6f432d2",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_679.bin",
+          "sha1": "fa64009d30fad514499123afe5e7fcb610337e8a",
+          "sha256": "678761deb0caa3c6c66013d19594b7424b65693da070d1f36dc417ea0ab87019",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_680.bin",
+          "sha1": "9f4923b3d84e2b96bd57f1df78a883f077674ed6",
+          "sha256": "bb77c51719184afe7ff7ac4011ced1dd2e001ec63b95e12dbabaf9cbf683a36f",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_681.bin",
+          "sha1": "bfaddccf82d555dedf372558b1bd38a260a12c1c",
+          "sha256": "2d21e3c20929a9f7f12aaca424a1a5535e56995f2567f5d2d6829e988d4c0b6d",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_682.bin",
+          "sha1": "089f0e469f833229fa31550bed330f9c45f870a7",
+          "sha256": "8e4f03c9abc762b3506a330edb7a481ab4c5120c8b8fadd102a015d329dcce6b",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_717.bin",
+          "sha1": "b000f1b0c0b49fbe3db02c4d9010eae82b9db3fd",
+          "sha256": "3a105d9d5ae158568d6524509d4619816a214b4b3548086f933823aad7678b82",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_718.bin",
+          "sha1": "47166c5d51e5b15e2cacafa5119ea9b28fc66b7b",
+          "sha256": "2690bb80b75c8e0b392be03aa44084acedaa14bcd9c063d79b5391720c955879",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_719.bin",
+          "sha1": "8f2a2b0d7f710753d0456f43bcfedb1e913f74a3",
+          "sha256": "80dceaaad11440c0c190358744c7f04c563daa4a75f9e71a275047933b7a04dd",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_720.bin",
+          "sha1": "de566e66c571194bc0c59962f8cee344b512a719",
+          "sha256": "7c0589fa6f8c68b52f3ebfe0828c7d07fcbbe5f607b3d7208531cc26fb53db67",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_721.bin",
+          "sha1": "c6ef2e628ffe15fde103ab621f1208942c6092a1",
+          "sha256": "796d48d810be7fda6f2e5a8dadc5b5aeffc77d28de48cf779bda256f053930bc",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_722.bin",
+          "sha1": "26d6883509abeaa91610d333d4e294a65596bba0",
+          "sha256": "6fa488dd8aa916b5622ae8ccf1e19e31f18d7c5ccda7383fda43defa0c5f3c6a",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_757.bin",
+          "sha1": "8ae8ed1ba55da2efe5dbc72a19b1104ea36de0fd",
+          "sha256": "c39a7117c97dad5710971a2f54ec5604488dc88de275ab4a0da68f6ebab8af40",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_758.bin",
+          "sha1": "062201bfe8896422c7f7cde884622094c0d88d3b",
+          "sha256": "d8f952d041d6cd2bdbd6b46cdafaded20cbedfcfa90406b9dadb064bb86e781b",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_759.bin",
+          "sha1": "0197bf58a2f635e912fe64bdf5ecc324eb690123",
+          "sha256": "0f1442c446b2855921f85b9c79f8f443f06441afc49942c13115fa8c3b48ac99",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_760.bin",
+          "sha1": "7d19b15f03ce1ee2d21d96e6f41b09d168771714",
+          "sha256": "4d37f9eb00daa034f1fcc5c71a5dbc8de32c543902fe63104a5d9f5f1870e942",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_761.bin",
+          "sha1": "3977db8d2be19427ac07611e0e6529806b603f31",
+          "sha256": "3f6a0bef7cc3670457a639af18a51966c2ddf59d4648640aeec20b57f418f634",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_762.bin",
+          "sha1": "c1fa60ee16eee1561a04c988d8e909d63cbeb425",
+          "sha256": "a3ac6d8a08bb03db174a63835327bda84062deae778a46da5b3b7027cc52a523",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_797.bin",
+          "sha1": "d811f5bbed77c1d5ec478c3c0e895f76bdb4300f",
+          "sha256": "29b0d64d550b111a21084c31633458f1f086fdd9e14c5b9164da895dda18abd7",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_798.bin",
+          "sha1": "35177a48725d4e9d484e62a0f270050ee81d11b1",
+          "sha256": "b431e8e17815b8a33e1edbf48b7fcf0cf8556f5a70e11593be1c0ecff7ff5ec9",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_799.bin",
+          "sha1": "9106d24287a378c5a80096fc0bb8409e6203ce09",
+          "sha256": "cc90fc7394b84abfd1bba14da6e808e023fc99c5bf14279f168d7c9ed7064eb9",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_800.bin",
+          "sha1": "df85fd26746b02a357c432c8bc2f5a76be5c2c2a",
+          "sha256": "374c402d981ea4c4f58aa77bf18424e4f8ca6c817c30f37a45cce0361f84f085",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_801.bin",
+          "sha1": "c6961b1e871e1d26e06e183b5507d598a555351e",
+          "sha256": "160d83e882f435695f0efaf4b6d5f11663c36d27ef8f7025a392a18dc81142c8",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_802.bin",
+          "sha1": "dfa25f4b6533dcc40585fabd27896b458ab39f69",
+          "sha256": "114fe08ca5296b63e8790286e2cacc9d1b604f16b6991454ba8ae05a3cdca70c",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_837.bin",
+          "sha1": "3cfa790fce708138cfca5cc93c7bb647f396104d",
+          "sha256": "ad8f7afab9af63cd917d5407a1257922498dd2644bc2d790df0c92013b99242d",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_838.bin",
+          "sha1": "9307e3976d9a6edad1b49cf703ade57531c3c0b4",
+          "sha256": "0ac4a9db7022c1705bfe5c8538351c4cce9d59351f5d364f7751540ebf3771b7",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_839.bin",
+          "sha1": "9abe2f133143480371e6159e4e4b9fd3f3e9c913",
+          "sha256": "62c29e0dd99ff305d50e9fff791407b7a465d1f8e9aee7468de5340943002f08",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_840.bin",
+          "sha1": "e6c19f2cf104b8ab1078e15de2bcab7801b0c0a2",
+          "sha256": "857595a3e63791d3e2e454ba861f490d1704b336127dd8bc464d724bc9633041",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_841.bin",
+          "sha1": "dce2c85db7f6e1b18b1520710b8670eda05daae5",
+          "sha256": "f7f488bf0bc879fc03a05e61e9669721071d81cc6ca17ae0036d9b1e227550c4",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_842.bin",
+          "sha1": "e3e548f4affacc58b17d9ed3d2710a2456a720e0",
+          "sha256": "51ecb28804e5c58089be856668808410522814f16d85e1470262d4671f07b35f",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_877.bin",
+          "sha1": "99e4c19b5a7e77f68375b1e65e928ce8e6e71f19",
+          "sha256": "54211c3cbcf9ea54db156df4ed2b858362d9ee40e2728c1061e931023c2dab2c",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_878.bin",
+          "sha1": "fe511ddfb65080027e997fbd40961e598484f6f6",
+          "sha256": "0c72fc72d917ec3e6036c6654a53422069f6da9ded761ced4a697c788982bbbd",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_879.bin",
+          "sha1": "595eda5e25e52c839d4a191d24e8c5813d8a9b94",
+          "sha256": "8eeb8a037f4bd298d9fae9cd46fc33ebd7db33ee3f4e8d8c635d19c74abd9328",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_880.bin",
+          "sha1": "739e51fe58a0f4c11590bab7f21e719718ea3349",
+          "sha256": "e6ff78bb40695226edd0c7e7a31da139c4d6f187fff1cf145f04ad6cc3377353",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_881.bin",
+          "sha1": "ed2e18e93c386f86bacbb68849e8bdbc3015d788",
+          "sha256": "31fd1e478a3bddc9bb870a132f881e72059ade9a43df454de4178fd3f1a3e0c3",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_882.bin",
+          "sha1": "82b36de61f3deada2a626e45429b28eae175607e",
+          "sha256": "7f71060a4c526d3e2d4bb853aa4a1737c83aadebd5574e04df79cb8baaaf603e",
+          "size": 192
+        }
+      ],
+      "draft": true,
+      "published_in": null,
+      "recipe": {
+        "name": "is2l-sword-1.3.1-unify-20261208.recipe.zip",
+        "path": "switch-recipes/unify-20261208/is2l-sword-1.3.1-unify-20261208.recipe.zip",
+        "sha1": "40455554c48d67bf7bdd3317bdbfaadec891214e",
+        "sha256": "3faf6dde5e3f873ee00cea2d29425f182efef267c3b06cca545165f1f6666624",
+        "size": 308667
+      }
+    },
+    {
+      "package": "unify-20261208",
+      "key": "shield",
+      "game": "Pokemon Shield",
+      "platform": "switch",
+      "titleId": "01008DB008C2C000",
+      "baseUpdate": "1.3.1",
+      "zip": {
+        "name": "is2l-shield-1.3.1-unify-20261208.zip",
+        "sha1": "10f33ec28670e962db2b66abe3fd991a18559366",
+        "sha256": "ca468a9ce38d369353c302344c3864d9f6539c32c82684b4fbda884e32d4ee5e",
+        "size": 1673925
+      },
+      "modSet": "c6e416caa1d039fbb65d3863f65f4511087d7c8699b50c27a86f3355784ae72b",
+      "files": [
+        {
+          "path": "romfs/bin/appli/kumite/bin/fb_pokemon.bin",
+          "sha1": "75dba6dc1960c539944b2479138cad8b1201a720",
+          "sha256": "0c628f504bbacbfcff9a64ee7ee1fabfc7295c6d60abf836ac6403a7b7ae2ee2",
+          "size": 17724
+        },
+        {
+          "path": "romfs/bin/archive/field/resident/data_table.gfpak",
+          "sha1": "472f99c74b686bd32b59e62a3951b9f58ff93085",
+          "sha256": "92bbf2533542954981ea2512195607e3240897bf4145c20baeb96b94068bd023",
+          "size": 310080
+        },
+        {
+          "path": "romfs/bin/archive/field/resident/placement.gfpak",
+          "sha1": "99478bb1220ac3c44ce246aa1abe8f49afad1b21",
+          "sha256": "aaeb3328759f4d400ea329223b4be098a7ee591c0e818548c8ad1fd483cfad5c",
+          "size": 1532288
+        },
+        {
+          "path": "romfs/bin/field/param/battle_tower/battle_tower_poke_table.bin",
+          "sha1": "deb1070d0be21b0cd99ca9bc452dd9376a5e44f5",
+          "sha256": "f3e3e1c7be62bd679652242aa7a19d79f278a080b6b86f360624d4d7f244a752",
+          "size": 103344
+        },
+        {
+          "path": "romfs/bin/message/English/common/trname.dat",
+          "sha1": "b76c7fa58df01800215757d50b11f8a617ef331a",
+          "sha256": "fc69d1cfb60ecbf616a590f98e68654105c2d42f034dacf25ee932f09b1f7f61",
+          "size": 19416
+        },
+        {
+          "path": "romfs/bin/message/English/common/trname.tbl",
+          "sha1": "c92b36f8236ef11b96e4088a2da4bcc110ee0d6d",
+          "sha256": "7e8106be1b28038c2ee10ff196c41dd271feab8e35e8adb5aaff1cad65ed8363",
+          "size": 20514
+        },
+        {
+          "path": "romfs/bin/message/French/common/trname.dat",
+          "sha1": "8de0ac55e984372b9e4a7f61b0b1b29bbfa65508",
+          "sha256": "a651a2ec637547c22d344876f1f882432d36aeab207586604907af8ee1b91636",
+          "size": 20520
+        },
+        {
+          "path": "romfs/bin/message/French/common/trname.tbl",
+          "sha1": "c92b36f8236ef11b96e4088a2da4bcc110ee0d6d",
+          "sha256": "7e8106be1b28038c2ee10ff196c41dd271feab8e35e8adb5aaff1cad65ed8363",
+          "size": 20514
+        },
+        {
+          "path": "romfs/bin/message/German/common/trname.dat",
+          "sha1": "1e9cbecb15b7ce3bb4b340453107fc98659e62e5",
+          "sha256": "07b57ce13c3f13bd8b399dfadb4987dbfb28ecd094e61f8f04a19c1a5aa76346",
+          "size": 18628
+        },
+        {
+          "path": "romfs/bin/message/German/common/trname.tbl",
+          "sha1": "c92b36f8236ef11b96e4088a2da4bcc110ee0d6d",
+          "sha256": "7e8106be1b28038c2ee10ff196c41dd271feab8e35e8adb5aaff1cad65ed8363",
+          "size": 20514
+        },
+        {
+          "path": "romfs/bin/message/Italian/common/trname.dat",
+          "sha1": "9640656edbec331eca96599e26e72f1f6f426983",
+          "sha256": "0e8793f672427b0fd35ec415f7a7624ee38b8f2d45a840acaa1e88ca5d418bb5",
+          "size": 19916
+        },
+        {
+          "path": "romfs/bin/message/Italian/common/trname.tbl",
+          "sha1": "c92b36f8236ef11b96e4088a2da4bcc110ee0d6d",
+          "sha256": "7e8106be1b28038c2ee10ff196c41dd271feab8e35e8adb5aaff1cad65ed8363",
+          "size": 20514
+        },
+        {
+          "path": "romfs/bin/message/JPN/common/trname.dat",
+          "sha1": "e96f4a6917060a224a0d502263438057faf2502e",
+          "sha256": "99418eb4566891540c5c320da1d3ffc34a899ad737a1c0207d8af0f3efb7631e",
+          "size": 22480
+        },
+        {
+          "path": "romfs/bin/message/JPN/common/trname.tbl",
+          "sha1": "c92b36f8236ef11b96e4088a2da4bcc110ee0d6d",
+          "sha256": "7e8106be1b28038c2ee10ff196c41dd271feab8e35e8adb5aaff1cad65ed8363",
+          "size": 20514
+        },
+        {
+          "path": "romfs/bin/message/JPN_KANJI/common/trname.dat",
+          "sha1": "e96f4a6917060a224a0d502263438057faf2502e",
+          "sha256": "99418eb4566891540c5c320da1d3ffc34a899ad737a1c0207d8af0f3efb7631e",
+          "size": 22480
+        },
+        {
+          "path": "romfs/bin/message/JPN_KANJI/common/trname.tbl",
+          "sha1": "c92b36f8236ef11b96e4088a2da4bcc110ee0d6d",
+          "sha256": "7e8106be1b28038c2ee10ff196c41dd271feab8e35e8adb5aaff1cad65ed8363",
+          "size": 20514
+        },
+        {
+          "path": "romfs/bin/message/Korean/common/trname.dat",
+          "sha1": "92e62ec99911b4eb8cf5b4db91280205ca7a398d",
+          "sha256": "502c82cdf6ff1d6a4923dcd009685ea3dfaa6cb537533e54b05878039db6d2bc",
+          "size": 14876
+        },
+        {
+          "path": "romfs/bin/message/Korean/common/trname.tbl",
+          "sha1": "c92b36f8236ef11b96e4088a2da4bcc110ee0d6d",
+          "sha256": "7e8106be1b28038c2ee10ff196c41dd271feab8e35e8adb5aaff1cad65ed8363",
+          "size": 20514
+        },
+        {
+          "path": "romfs/bin/message/Simp_Chinese/common/trname.dat",
+          "sha1": "794ffeda756c54e94f60c64c1a5bbee429bd8b46",
+          "sha256": "33d7b3269e91b2549dba2d2c72748ec82bd65827ee0ece0f1ba1cefc28db4a8c",
+          "size": 14716
+        },
+        {
+          "path": "romfs/bin/message/Simp_Chinese/common/trname.tbl",
+          "sha1": "c92b36f8236ef11b96e4088a2da4bcc110ee0d6d",
+          "sha256": "7e8106be1b28038c2ee10ff196c41dd271feab8e35e8adb5aaff1cad65ed8363",
+          "size": 20514
+        },
+        {
+          "path": "romfs/bin/message/Spanish/common/trname.dat",
+          "sha1": "4921132c1ca69e8aac39b70ed4bfb88baed0cb9b",
+          "sha256": "2c615b1b9d717caeb511f3d122acd06dd245f2e7190301e94b9d2e226dee1805",
+          "size": 19476
+        },
+        {
+          "path": "romfs/bin/message/Spanish/common/trname.tbl",
+          "sha1": "c92b36f8236ef11b96e4088a2da4bcc110ee0d6d",
+          "sha256": "7e8106be1b28038c2ee10ff196c41dd271feab8e35e8adb5aaff1cad65ed8363",
+          "size": 20514
+        },
+        {
+          "path": "romfs/bin/message/Trad_Chinese/common/trname.dat",
+          "sha1": "d5bbf959c6bad3c4166ee286b09373043292ab1a",
+          "sha256": "f786ade86589c2460078a59042730b508e4ef053f51494db2ef66b3df794e26a",
+          "size": 14716
+        },
+        {
+          "path": "romfs/bin/message/Trad_Chinese/common/trname.tbl",
+          "sha1": "c92b36f8236ef11b96e4088a2da4bcc110ee0d6d",
+          "sha256": "7e8106be1b28038c2ee10ff196c41dd271feab8e35e8adb5aaff1cad65ed8363",
+          "size": 20514
+        },
+        {
+          "path": "romfs/bin/script/amx/init_z_d0801.amx",
+          "sha1": "03d7fdc77229607f3e19aa0783a865fe930a0bef",
+          "sha256": "86dc4e324fd745f03751e9e9eb3e4e81c63c2cce634550079648cb1ae8640779",
+          "size": 1454
+        },
+        {
+          "path": "romfs/bin/script/amx/init_z_d0802.amx",
+          "sha1": "b1c45b96731eb1a5bc8bda5e6beb9f10bd8546a7",
+          "sha256": "ce5dfcdc994686c94f40eb7cfee6231a76c016bcaec2dc9f993b1d775ae60ba9",
+          "size": 1454
+        },
+        {
+          "path": "romfs/bin/script/amx/init_z_d0803.amx",
+          "sha1": "488662d8ecbef2ce1749985fb4192ff237dc6333",
+          "sha256": "2da76ccc55f273d5a9e1533a70f23655bcf29660d437853321650463c94938ac",
+          "size": 1455
+        },
+        {
+          "path": "romfs/bin/script/amx/init_z_d0811.amx",
+          "sha1": "88c05cdd26772b79cfc864c1e5c6bb77952acb1e",
+          "sha256": "70bd6f80c6fcfb4762863313eeb38902e57c4cc8c6b1ce7677e4e9807fdb49ba",
+          "size": 2521
+        },
+        {
+          "path": "romfs/bin/script/amx/init_z_wr0101.amx",
+          "sha1": "c9f0e7f4c81631e6ffe805b0beb272d8c82c9d30",
+          "sha256": "5622383a93318dabdc57955d83401be4a7bb72437ae8f00084aeb1e121fd2d97",
+          "size": 4193
+        },
+        {
+          "path": "romfs/bin/script/amx/init_z_wr0201.amx",
+          "sha1": "ab458c986a56e0cbe639bf71a21223a74299f832",
+          "sha256": "732bc04846a3dfe72438203d43f4c4c39e1859dd2b8fa953a548e2589f619ab7",
+          "size": 9502
+        },
+        {
+          "path": "romfs/bin/script/amx/init_z_wr03onload.amx",
+          "sha1": "dee74095e83932515b493f6995e539a154ac2364",
+          "sha256": "3484499ce316a1c5520e4eab11d9a16e800d2899d89728673ea028643878a316",
+          "size": 539
+        },
+        {
+          "path": "romfs/bin/script/amx/rigel01_main_event_0080.amx",
+          "sha1": "1c73810a0a7aba00a1f94e789c1566cea06c565b",
+          "sha256": "cae02ad536333ca2e80905187134a4e4cd6cc47495426038ab45bf0b05c1142d",
+          "size": 40245
+        },
+        {
+          "path": "romfs/bin/script/amx/rigel1_sub_event_006.amx",
+          "sha1": "230af2bc6f2d213598340e9ba204f8aa73eec6c2",
+          "sha256": "0137357d4e3e0c08dd85726ec1bd4c1064dca4552f27a9a393bad85d29616275",
+          "size": 57424
+        },
+        {
+          "path": "romfs/bin/script/amx/rigel1_sub_event_011.amx",
+          "sha1": "dcfa80a83a34b8e258f0ac288465e4d7c479910b",
+          "sha256": "d92edecbf2950b42e4ad47941e8f99cc753e1be38f9820590d4bd084adb5fadd",
+          "size": 38598
+        },
+        {
+          "path": "romfs/bin/script/amx/rigel1_sub_event_023.amx",
+          "sha1": "929dbb703fd366f4bebbabe928c70dbcd4a8b020",
+          "sha256": "ffb4e59b3f9ef8384817a775b4056ccf6835c0e3ba89fb7b292e35e0a4353c00",
+          "size": 8823
+        },
+        {
+          "path": "romfs/bin/script/amx/tournament.amx",
+          "sha1": "cf0c5298723ec6848e1a0a3ab33bbfeed78b15c7",
+          "sha256": "8a6fc6362e442eb25bb394a75b7d0f4529b5533c535e323e2a03b12594d48d84",
+          "size": 43615
+        },
+        {
+          "path": "romfs/bin/script/amx/z_d0102.amx",
+          "sha1": "9128269acc7b0103c9d4e782ac6e021ccbba9296",
+          "sha256": "a22683655fc31e3fbccff02c783db2a1fd52605b1671211c4bafafb38c04a540",
+          "size": 8674
+        },
+        {
+          "path": "romfs/bin/script/amx/z_d0602.amx",
+          "sha1": "d065f5351f33ea2a1aa708c5b2e9a3c63d1ac750",
+          "sha256": "fce87c6793594cd6f420f5d7e279ca62bf98977c11ffed14c3c9cc8d12a95652",
+          "size": 1737
+        },
+        {
+          "path": "romfs/bin/script/amx/z_d0701.amx",
+          "sha1": "1450ffd2d71a2581869cb3a80191ba7d27a07b7f",
+          "sha256": "c29ce3cb7f1775746d5005302abfe8e700c83f5860f14d473675a8a40d1528c0",
+          "size": 3590
+        },
+        {
+          "path": "romfs/bin/script/amx/z_t0101_i0101.amx",
+          "sha1": "737fc202a1c660dab55e1a8ceee9ae7c34c54172",
+          "sha256": "c4db9bbefcd11f1d3547938c6059a53452747c216d4f1c9fbc969a89e92b0be6",
+          "size": 19192
+        },
+        {
+          "path": "romfs/bin/script_event_data/event_encount_data.bin",
+          "sha1": "625cb001cedb7c628f1bd1597a26b420b13f0507",
+          "sha256": "9972faa2d6f6c269e036faaf64241491639b6ba1d350e9b5c220daaaf8c8f88d",
+          "size": 38619
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_032.bin",
+          "sha1": "ede51a320f0ed32721023c5b38845b353a900fe4",
+          "sha256": "06dd6a9d7bb551e096e8cbf3b01a156f0294a9634dcb11d95789b94ca968fef4",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_036.bin",
+          "sha1": "a9be018cf68e82a4a08101a9ea919b9201856b09",
+          "sha256": "b983fc1b488ca2b6fd952ce0b67801b584bf1b85e8f4f3682be431952a095288",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_037.bin",
+          "sha1": "c80289ddf56742fa7fb4fc465b24c71fabe391f5",
+          "sha256": "51ae8cf6bf795db647361c484ba2645896c4a5f1ce87f16a491a899c0852f3e7",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_078.bin",
+          "sha1": "3cd4638e35ea323ffdfa5868e624445a251e9bb7",
+          "sha256": "36a413f069869fdae85e1aa1c920e0f128e2d5040d91dc0da56ec086a944acaa",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_107.bin",
+          "sha1": "fd5679aab64404b021e25ad3796d2f164fef4f34",
+          "sha256": "5e5ec86c0ffae486486510f153ef3470c7dff80816abef39d0c338278f2a70e1",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_108.bin",
+          "sha1": "d8fe0c50f4391ecabf464041d8a8216e48765b56",
+          "sha256": "250bb089847451004645fdd2729d54a97d59afd0d8cda3da2a0c5086c7e76df2",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_136.bin",
+          "sha1": "515587230b5fac5acbb9738539d98be77d072fa1",
+          "sha256": "daa58b1bed47e637ef0830733fd093aab9f23570cacf12d6cea5796bc4e9acfe",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_144.bin",
+          "sha1": "bb4cf27803e762ede34b2e2344ef3fd0e7db38ea",
+          "sha256": "9ad53c74d869d68e617df5cd5b8c49a6aca334732e3cd7b93164da88d12deb25",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_249.bin",
+          "sha1": "a36506b0cc4bd9bcaa91a6439d274ce91a4036b0",
+          "sha256": "ec9c2f3f0b1b80908531942a43fd8e2d9e302a315cd7b1a902c9f9f8a8a1d714",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_250.bin",
+          "sha1": "a36506b0cc4bd9bcaa91a6439d274ce91a4036b0",
+          "sha256": "ec9c2f3f0b1b80908531942a43fd8e2d9e302a315cd7b1a902c9f9f8a8a1d714",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_251.bin",
+          "sha1": "a36506b0cc4bd9bcaa91a6439d274ce91a4036b0",
+          "sha256": "ec9c2f3f0b1b80908531942a43fd8e2d9e302a315cd7b1a902c9f9f8a8a1d714",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_252.bin",
+          "sha1": "17c14f0922900aa65e56b7065dd18715d8edee32",
+          "sha256": "496e93809cc2f32f0b715c4951939d008b54890b8c3201945d619084ff3cbfa0",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_253.bin",
+          "sha1": "17c14f0922900aa65e56b7065dd18715d8edee32",
+          "sha256": "496e93809cc2f32f0b715c4951939d008b54890b8c3201945d619084ff3cbfa0",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_254.bin",
+          "sha1": "17c14f0922900aa65e56b7065dd18715d8edee32",
+          "sha256": "496e93809cc2f32f0b715c4951939d008b54890b8c3201945d619084ff3cbfa0",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_255.bin",
+          "sha1": "17c14f0922900aa65e56b7065dd18715d8edee32",
+          "sha256": "496e93809cc2f32f0b715c4951939d008b54890b8c3201945d619084ff3cbfa0",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_256.bin",
+          "sha1": "17c14f0922900aa65e56b7065dd18715d8edee32",
+          "sha256": "496e93809cc2f32f0b715c4951939d008b54890b8c3201945d619084ff3cbfa0",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_257.bin",
+          "sha1": "17c14f0922900aa65e56b7065dd18715d8edee32",
+          "sha256": "496e93809cc2f32f0b715c4951939d008b54890b8c3201945d619084ff3cbfa0",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_268.bin",
+          "sha1": "770287338ef120eb9ef5712c55f0b1cc4c488524",
+          "sha256": "9a87799fe5bfd89d1ab49361a6ae64d31088b7d399cd2f9c3c254f75af9479dc",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_269.bin",
+          "sha1": "becca2daf991228472b52f251254afb0c9adc82f",
+          "sha256": "b4628fa42035688ed0d0759538c6c1dc3249d1600573d41f67a2685385dee9f5",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_437.bin",
+          "sha1": "a72790986c5b96fcad983f896d8e0309db4000c3",
+          "sha256": "0c9813228c8442d30f81916894f8cd2ae18093e4b1e1762031b5adbe6ce80fe5",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_438.bin",
+          "sha1": "a72790986c5b96fcad983f896d8e0309db4000c3",
+          "sha256": "0c9813228c8442d30f81916894f8cd2ae18093e4b1e1762031b5adbe6ce80fe5",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_439.bin",
+          "sha1": "a72790986c5b96fcad983f896d8e0309db4000c3",
+          "sha256": "0c9813228c8442d30f81916894f8cd2ae18093e4b1e1762031b5adbe6ce80fe5",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_440.bin",
+          "sha1": "a72790986c5b96fcad983f896d8e0309db4000c3",
+          "sha256": "0c9813228c8442d30f81916894f8cd2ae18093e4b1e1762031b5adbe6ce80fe5",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_441.bin",
+          "sha1": "a72790986c5b96fcad983f896d8e0309db4000c3",
+          "sha256": "0c9813228c8442d30f81916894f8cd2ae18093e4b1e1762031b5adbe6ce80fe5",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_442.bin",
+          "sha1": "a72790986c5b96fcad983f896d8e0309db4000c3",
+          "sha256": "0c9813228c8442d30f81916894f8cd2ae18093e4b1e1762031b5adbe6ce80fe5",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_477.bin",
+          "sha1": "8a9eb93b37184fc53483591cd7dcfb9f540938cf",
+          "sha256": "476247df66fb059b377d887d8a63b0d863e5a61da623de6f7a00f4de6ef38e7f",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_478.bin",
+          "sha1": "8a9eb93b37184fc53483591cd7dcfb9f540938cf",
+          "sha256": "476247df66fb059b377d887d8a63b0d863e5a61da623de6f7a00f4de6ef38e7f",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_479.bin",
+          "sha1": "8a9eb93b37184fc53483591cd7dcfb9f540938cf",
+          "sha256": "476247df66fb059b377d887d8a63b0d863e5a61da623de6f7a00f4de6ef38e7f",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_480.bin",
+          "sha1": "8a9eb93b37184fc53483591cd7dcfb9f540938cf",
+          "sha256": "476247df66fb059b377d887d8a63b0d863e5a61da623de6f7a00f4de6ef38e7f",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_481.bin",
+          "sha1": "8a9eb93b37184fc53483591cd7dcfb9f540938cf",
+          "sha256": "476247df66fb059b377d887d8a63b0d863e5a61da623de6f7a00f4de6ef38e7f",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_482.bin",
+          "sha1": "8a9eb93b37184fc53483591cd7dcfb9f540938cf",
+          "sha256": "476247df66fb059b377d887d8a63b0d863e5a61da623de6f7a00f4de6ef38e7f",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_517.bin",
+          "sha1": "96516935aadcdf2be6be3e8f65681ea1f9b2600a",
+          "sha256": "8d887f2ae9311371b5304ecb3a9d58e2b500af2a47cee9b630459d65755ad93a",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_518.bin",
+          "sha1": "96516935aadcdf2be6be3e8f65681ea1f9b2600a",
+          "sha256": "8d887f2ae9311371b5304ecb3a9d58e2b500af2a47cee9b630459d65755ad93a",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_519.bin",
+          "sha1": "96516935aadcdf2be6be3e8f65681ea1f9b2600a",
+          "sha256": "8d887f2ae9311371b5304ecb3a9d58e2b500af2a47cee9b630459d65755ad93a",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_520.bin",
+          "sha1": "96516935aadcdf2be6be3e8f65681ea1f9b2600a",
+          "sha256": "8d887f2ae9311371b5304ecb3a9d58e2b500af2a47cee9b630459d65755ad93a",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_521.bin",
+          "sha1": "96516935aadcdf2be6be3e8f65681ea1f9b2600a",
+          "sha256": "8d887f2ae9311371b5304ecb3a9d58e2b500af2a47cee9b630459d65755ad93a",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_522.bin",
+          "sha1": "96516935aadcdf2be6be3e8f65681ea1f9b2600a",
+          "sha256": "8d887f2ae9311371b5304ecb3a9d58e2b500af2a47cee9b630459d65755ad93a",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_557.bin",
+          "sha1": "6f8d1013337df9ddd89357fb1f802c42d44632df",
+          "sha256": "735a5856b8584ed1b053635a3120a3884cd71387a04bd8780d417dd71ad95b82",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_558.bin",
+          "sha1": "6f8d1013337df9ddd89357fb1f802c42d44632df",
+          "sha256": "735a5856b8584ed1b053635a3120a3884cd71387a04bd8780d417dd71ad95b82",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_559.bin",
+          "sha1": "6f8d1013337df9ddd89357fb1f802c42d44632df",
+          "sha256": "735a5856b8584ed1b053635a3120a3884cd71387a04bd8780d417dd71ad95b82",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_560.bin",
+          "sha1": "6f8d1013337df9ddd89357fb1f802c42d44632df",
+          "sha256": "735a5856b8584ed1b053635a3120a3884cd71387a04bd8780d417dd71ad95b82",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_561.bin",
+          "sha1": "6f8d1013337df9ddd89357fb1f802c42d44632df",
+          "sha256": "735a5856b8584ed1b053635a3120a3884cd71387a04bd8780d417dd71ad95b82",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_562.bin",
+          "sha1": "6f8d1013337df9ddd89357fb1f802c42d44632df",
+          "sha256": "735a5856b8584ed1b053635a3120a3884cd71387a04bd8780d417dd71ad95b82",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_597.bin",
+          "sha1": "23cd9ba283ca6c33a7f6cbc23d44d0060b3eca8f",
+          "sha256": "38838f96a602653dce980f2d1f3bde9ac3ccb171d835611be900182716a085dc",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_598.bin",
+          "sha1": "23cd9ba283ca6c33a7f6cbc23d44d0060b3eca8f",
+          "sha256": "38838f96a602653dce980f2d1f3bde9ac3ccb171d835611be900182716a085dc",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_599.bin",
+          "sha1": "23cd9ba283ca6c33a7f6cbc23d44d0060b3eca8f",
+          "sha256": "38838f96a602653dce980f2d1f3bde9ac3ccb171d835611be900182716a085dc",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_600.bin",
+          "sha1": "23cd9ba283ca6c33a7f6cbc23d44d0060b3eca8f",
+          "sha256": "38838f96a602653dce980f2d1f3bde9ac3ccb171d835611be900182716a085dc",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_601.bin",
+          "sha1": "23cd9ba283ca6c33a7f6cbc23d44d0060b3eca8f",
+          "sha256": "38838f96a602653dce980f2d1f3bde9ac3ccb171d835611be900182716a085dc",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_602.bin",
+          "sha1": "23cd9ba283ca6c33a7f6cbc23d44d0060b3eca8f",
+          "sha256": "38838f96a602653dce980f2d1f3bde9ac3ccb171d835611be900182716a085dc",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_637.bin",
+          "sha1": "7e6df38ffbc488a3aaf12ceb84d36369e656ba3a",
+          "sha256": "41452a7ab283250860e5ad3c6d3080e243e410f6b3f695029017b007f07110f4",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_638.bin",
+          "sha1": "7e6df38ffbc488a3aaf12ceb84d36369e656ba3a",
+          "sha256": "41452a7ab283250860e5ad3c6d3080e243e410f6b3f695029017b007f07110f4",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_639.bin",
+          "sha1": "7e6df38ffbc488a3aaf12ceb84d36369e656ba3a",
+          "sha256": "41452a7ab283250860e5ad3c6d3080e243e410f6b3f695029017b007f07110f4",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_640.bin",
+          "sha1": "7e6df38ffbc488a3aaf12ceb84d36369e656ba3a",
+          "sha256": "41452a7ab283250860e5ad3c6d3080e243e410f6b3f695029017b007f07110f4",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_641.bin",
+          "sha1": "7e6df38ffbc488a3aaf12ceb84d36369e656ba3a",
+          "sha256": "41452a7ab283250860e5ad3c6d3080e243e410f6b3f695029017b007f07110f4",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_642.bin",
+          "sha1": "7e6df38ffbc488a3aaf12ceb84d36369e656ba3a",
+          "sha256": "41452a7ab283250860e5ad3c6d3080e243e410f6b3f695029017b007f07110f4",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_677.bin",
+          "sha1": "f1bd0f1519fdc3064612e3514609d70f2d00d37d",
+          "sha256": "e959be4841b3bba68641decd86a696367f70c20dff19d298f8c39f8d0d057614",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_678.bin",
+          "sha1": "f1bd0f1519fdc3064612e3514609d70f2d00d37d",
+          "sha256": "e959be4841b3bba68641decd86a696367f70c20dff19d298f8c39f8d0d057614",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_679.bin",
+          "sha1": "f1bd0f1519fdc3064612e3514609d70f2d00d37d",
+          "sha256": "e959be4841b3bba68641decd86a696367f70c20dff19d298f8c39f8d0d057614",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_680.bin",
+          "sha1": "f1bd0f1519fdc3064612e3514609d70f2d00d37d",
+          "sha256": "e959be4841b3bba68641decd86a696367f70c20dff19d298f8c39f8d0d057614",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_681.bin",
+          "sha1": "f1bd0f1519fdc3064612e3514609d70f2d00d37d",
+          "sha256": "e959be4841b3bba68641decd86a696367f70c20dff19d298f8c39f8d0d057614",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_682.bin",
+          "sha1": "f1bd0f1519fdc3064612e3514609d70f2d00d37d",
+          "sha256": "e959be4841b3bba68641decd86a696367f70c20dff19d298f8c39f8d0d057614",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_717.bin",
+          "sha1": "973270776b39a8a4516950f833872cfb233ddd22",
+          "sha256": "bd0b69667ad769e8c18e7daa10e5059f9c7e459071cfaf617de812051abe70b5",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_718.bin",
+          "sha1": "973270776b39a8a4516950f833872cfb233ddd22",
+          "sha256": "bd0b69667ad769e8c18e7daa10e5059f9c7e459071cfaf617de812051abe70b5",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_719.bin",
+          "sha1": "973270776b39a8a4516950f833872cfb233ddd22",
+          "sha256": "bd0b69667ad769e8c18e7daa10e5059f9c7e459071cfaf617de812051abe70b5",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_720.bin",
+          "sha1": "973270776b39a8a4516950f833872cfb233ddd22",
+          "sha256": "bd0b69667ad769e8c18e7daa10e5059f9c7e459071cfaf617de812051abe70b5",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_721.bin",
+          "sha1": "973270776b39a8a4516950f833872cfb233ddd22",
+          "sha256": "bd0b69667ad769e8c18e7daa10e5059f9c7e459071cfaf617de812051abe70b5",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_722.bin",
+          "sha1": "973270776b39a8a4516950f833872cfb233ddd22",
+          "sha256": "bd0b69667ad769e8c18e7daa10e5059f9c7e459071cfaf617de812051abe70b5",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_757.bin",
+          "sha1": "79b0027c0c8c2b0b94a98fed76d52b63aa3ce341",
+          "sha256": "ca19fab8d513787cd1000e00be6588ae320efca218357db0eb7368885f5b747d",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_758.bin",
+          "sha1": "79b0027c0c8c2b0b94a98fed76d52b63aa3ce341",
+          "sha256": "ca19fab8d513787cd1000e00be6588ae320efca218357db0eb7368885f5b747d",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_759.bin",
+          "sha1": "79b0027c0c8c2b0b94a98fed76d52b63aa3ce341",
+          "sha256": "ca19fab8d513787cd1000e00be6588ae320efca218357db0eb7368885f5b747d",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_760.bin",
+          "sha1": "79b0027c0c8c2b0b94a98fed76d52b63aa3ce341",
+          "sha256": "ca19fab8d513787cd1000e00be6588ae320efca218357db0eb7368885f5b747d",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_761.bin",
+          "sha1": "79b0027c0c8c2b0b94a98fed76d52b63aa3ce341",
+          "sha256": "ca19fab8d513787cd1000e00be6588ae320efca218357db0eb7368885f5b747d",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_762.bin",
+          "sha1": "79b0027c0c8c2b0b94a98fed76d52b63aa3ce341",
+          "sha256": "ca19fab8d513787cd1000e00be6588ae320efca218357db0eb7368885f5b747d",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_797.bin",
+          "sha1": "a4dce91fc0af6f92303c6ba4d8010aea553d0ad4",
+          "sha256": "504bfb0896ab6d59312f1232d1de025483ee839b20c26269fb6431d7adc31873",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_798.bin",
+          "sha1": "a4dce91fc0af6f92303c6ba4d8010aea553d0ad4",
+          "sha256": "504bfb0896ab6d59312f1232d1de025483ee839b20c26269fb6431d7adc31873",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_799.bin",
+          "sha1": "a4dce91fc0af6f92303c6ba4d8010aea553d0ad4",
+          "sha256": "504bfb0896ab6d59312f1232d1de025483ee839b20c26269fb6431d7adc31873",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_800.bin",
+          "sha1": "a4dce91fc0af6f92303c6ba4d8010aea553d0ad4",
+          "sha256": "504bfb0896ab6d59312f1232d1de025483ee839b20c26269fb6431d7adc31873",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_801.bin",
+          "sha1": "a4dce91fc0af6f92303c6ba4d8010aea553d0ad4",
+          "sha256": "504bfb0896ab6d59312f1232d1de025483ee839b20c26269fb6431d7adc31873",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_802.bin",
+          "sha1": "a4dce91fc0af6f92303c6ba4d8010aea553d0ad4",
+          "sha256": "504bfb0896ab6d59312f1232d1de025483ee839b20c26269fb6431d7adc31873",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_837.bin",
+          "sha1": "0d2c63722033f0cb1ce9d81683d49c724a63f368",
+          "sha256": "305d04eb7772af2c9e935093644274914f18729f36288cddae80727076aff192",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_838.bin",
+          "sha1": "0d2c63722033f0cb1ce9d81683d49c724a63f368",
+          "sha256": "305d04eb7772af2c9e935093644274914f18729f36288cddae80727076aff192",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_839.bin",
+          "sha1": "0d2c63722033f0cb1ce9d81683d49c724a63f368",
+          "sha256": "305d04eb7772af2c9e935093644274914f18729f36288cddae80727076aff192",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_840.bin",
+          "sha1": "0d2c63722033f0cb1ce9d81683d49c724a63f368",
+          "sha256": "305d04eb7772af2c9e935093644274914f18729f36288cddae80727076aff192",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_841.bin",
+          "sha1": "0d2c63722033f0cb1ce9d81683d49c724a63f368",
+          "sha256": "305d04eb7772af2c9e935093644274914f18729f36288cddae80727076aff192",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_842.bin",
+          "sha1": "0d2c63722033f0cb1ce9d81683d49c724a63f368",
+          "sha256": "305d04eb7772af2c9e935093644274914f18729f36288cddae80727076aff192",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_877.bin",
+          "sha1": "b4ceefe1834b5c5fd73ecef48370be968a0cafbb",
+          "sha256": "793a4dc1867e66f4f78f1a67d36f8897d11cb56c02de7aa3050f2aa434360bac",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_878.bin",
+          "sha1": "b4ceefe1834b5c5fd73ecef48370be968a0cafbb",
+          "sha256": "793a4dc1867e66f4f78f1a67d36f8897d11cb56c02de7aa3050f2aa434360bac",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_879.bin",
+          "sha1": "b4ceefe1834b5c5fd73ecef48370be968a0cafbb",
+          "sha256": "793a4dc1867e66f4f78f1a67d36f8897d11cb56c02de7aa3050f2aa434360bac",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_880.bin",
+          "sha1": "b4ceefe1834b5c5fd73ecef48370be968a0cafbb",
+          "sha256": "793a4dc1867e66f4f78f1a67d36f8897d11cb56c02de7aa3050f2aa434360bac",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_881.bin",
+          "sha1": "b4ceefe1834b5c5fd73ecef48370be968a0cafbb",
+          "sha256": "793a4dc1867e66f4f78f1a67d36f8897d11cb56c02de7aa3050f2aa434360bac",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_data/trainer_data_882.bin",
+          "sha1": "b4ceefe1834b5c5fd73ecef48370be968a0cafbb",
+          "sha256": "793a4dc1867e66f4f78f1a67d36f8897d11cb56c02de7aa3050f2aa434360bac",
+          "size": 20
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_032.bin",
+          "sha1": "9987f930d957189f46d8a312e3288dca5a01fa86",
+          "sha256": "f52815182520fc752bd349b25098cb48c700d58b56f50c28111d640cf1b46524",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_036.bin",
+          "sha1": "4586ce26ce26d403c86a4cf2c3aac894fbafae4c",
+          "sha256": "46f660e52eb28ecfe6268b37a51f9d08cb26516335a69096f086c0ba3714e707",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_037.bin",
+          "sha1": "27742d84fdec95cf2c85aefb5ec40b926307fd3b",
+          "sha256": "47eb1db791d63334b29965bad9a79850095886319ed2a348729c4dd6b11050e8",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_078.bin",
+          "sha1": "60f83fabb3a736f9aeee08154ede2818270a2a54",
+          "sha256": "35d6df4fdc9f40248b20d297728a2437c2d109c13da7ce76e42954abc79932b1",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_107.bin",
+          "sha1": "433e3b43f64c67ca94e3851af229181c86c7b959",
+          "sha256": "88e24b3c9c5ccecdef05aad3c8a0bba19d69ae19ed596ded6d23cb6c0909e7a5",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_108.bin",
+          "sha1": "4fae0c71d226dd8dd3433e58be7c80daff79e4dc",
+          "sha256": "47540922e59311abf095870d78a77a78fb1731e6d95a8cb0552a89ef2bebb373",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_136.bin",
+          "sha1": "49b4e51ac241f80e8f3cdd0875a8ba64ff9b20d3",
+          "sha256": "659606a88d36e5c8706910fdfa16b9992e00405e624b04a812832ff0c9fb1346",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_144.bin",
+          "sha1": "d4d7e22c6e70ad774a5df4020ef03ac9387fbed1",
+          "sha256": "2d46e2a5a049401906c1c2df9387e6b1529d3f91298ee1a153b5356a518a75e8",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_249.bin",
+          "sha1": "555e422779991a7fc0633548680767dc3196e076",
+          "sha256": "be46b33481c6689c226f06aa4c0d7240614d7aaa41d8bc197fa9a4aa7e6b8b00",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_250.bin",
+          "sha1": "555e422779991a7fc0633548680767dc3196e076",
+          "sha256": "be46b33481c6689c226f06aa4c0d7240614d7aaa41d8bc197fa9a4aa7e6b8b00",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_251.bin",
+          "sha1": "555e422779991a7fc0633548680767dc3196e076",
+          "sha256": "be46b33481c6689c226f06aa4c0d7240614d7aaa41d8bc197fa9a4aa7e6b8b00",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_252.bin",
+          "sha1": "8ae560c851162ccb1fac586d4c4655dc6b44964d",
+          "sha256": "2fba862c09f05b468f4aa6450c2ff8cdea21294020851513566ff3cc597b5eb3",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_253.bin",
+          "sha1": "8ae560c851162ccb1fac586d4c4655dc6b44964d",
+          "sha256": "2fba862c09f05b468f4aa6450c2ff8cdea21294020851513566ff3cc597b5eb3",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_254.bin",
+          "sha1": "8ae560c851162ccb1fac586d4c4655dc6b44964d",
+          "sha256": "2fba862c09f05b468f4aa6450c2ff8cdea21294020851513566ff3cc597b5eb3",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_255.bin",
+          "sha1": "8ae560c851162ccb1fac586d4c4655dc6b44964d",
+          "sha256": "2fba862c09f05b468f4aa6450c2ff8cdea21294020851513566ff3cc597b5eb3",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_256.bin",
+          "sha1": "8ae560c851162ccb1fac586d4c4655dc6b44964d",
+          "sha256": "2fba862c09f05b468f4aa6450c2ff8cdea21294020851513566ff3cc597b5eb3",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_257.bin",
+          "sha1": "8ae560c851162ccb1fac586d4c4655dc6b44964d",
+          "sha256": "2fba862c09f05b468f4aa6450c2ff8cdea21294020851513566ff3cc597b5eb3",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_268.bin",
+          "sha1": "92ec6a19017c769d7c75b30ab065e1ed406f7d9c",
+          "sha256": "c3e3f82a19c9b0da0468939ab154ac56e151bc0a8156e5f4f4f6e70b4f916a40",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_269.bin",
+          "sha1": "7f49c85074dcf720833bed14025944fced0ecd3e",
+          "sha256": "7a0708668a89ec7d563c365e315d57833836d440d35642762039b9357ad86eaa",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_437.bin",
+          "sha1": "7c4e316926702ae82ebd80abfdd0fe64f02a81ff",
+          "sha256": "b03471446bb606832cf5518089b1cb15632a2c14ea26bbbc7aa4a644cd06691b",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_438.bin",
+          "sha1": "8a361d9db20fa551d6f6d731b84e4190a25909aa",
+          "sha256": "5a0b70f153bed10409bd42f7ddba9a6e4521b0349822ce8c8045322477876777",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_439.bin",
+          "sha1": "e16b97c249d52d78cbb41c21cb489d7598c01b77",
+          "sha256": "7496893e741d9a50d7340bc9ffd62435c5133744964c7f593baf14ca1cf46720",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_440.bin",
+          "sha1": "06f7c2fd9322f6895451df1e6028110832a8e571",
+          "sha256": "8f065026471e2c1eb989e211df64f2d58d8041e2994475c63a09a01bcadf24db",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_441.bin",
+          "sha1": "dc1e2d8104eda6d3d604b48df8edd019f2e719ff",
+          "sha256": "22be57847fcc539e9a28b9a6d3ad64d619583338590579fa87f95879fba815a0",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_442.bin",
+          "sha1": "1c5e10b7a23f7b2f26f339756eac96b2d8f1711e",
+          "sha256": "1d2854af1eac3054ed83adb9131246f694d14fb26679cf9196125be41a93dd3d",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_477.bin",
+          "sha1": "eab7b2004cada3ca72a7c4a30a0d5a5f7742099c",
+          "sha256": "39b82878cb758f8f955b39adc2459f93499f64037d29882a6b5392c9735eb9d2",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_478.bin",
+          "sha1": "d3b880d9d959af229ce3571db9f934603888718c",
+          "sha256": "65cfa543fbd0af53d3043ad4edd6c657dd569dcc05954cdc04a3266b14772791",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_479.bin",
+          "sha1": "fe0b07770cdb4f190fa511acc2358a9b34d5641e",
+          "sha256": "9bbf82e7a4cb6ab3eebc2725da9b188646b6eb047048d732b816782809283301",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_480.bin",
+          "sha1": "0d2d852d36f97020ad8e2c57cd10eeffea4fef66",
+          "sha256": "710aefb7b20b9768e6f9069b7615f89a53cd79eaa4de2b19905588cd28963eea",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_481.bin",
+          "sha1": "a87b59fb4d5e0d33f1614148f910ec59ace69ee7",
+          "sha256": "90849731138ac86ae152168eb49645a22ab0cc3b9151136743d7fd9a2c7958b1",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_482.bin",
+          "sha1": "49ad07a4788ef767dcf10b2c117cdcabff6d3475",
+          "sha256": "3d911ea31a332511d88e0b561977daeb206a7903e4e926862842915bb73d9aea",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_517.bin",
+          "sha1": "30aa764c536cf0017d9b5266169a165c8b4763ca",
+          "sha256": "df36962b5b4355d0464b8a3da2bee05b761ae28059416ccbcf791946f3ceddc2",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_518.bin",
+          "sha1": "dd444e6e0aa0984f42198f7d346b130aaa16dea3",
+          "sha256": "b2f719ba7237d3323421c1f349d28c4a4dfe5d6e74b0edab5bda86abafb9d3c9",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_519.bin",
+          "sha1": "e72ed0c81c022b0439847b4366c5dc5a2d74bfba",
+          "sha256": "ae2689912c778b9fc0457fef82810708b68616ff8e1444305e7c06b25962654d",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_520.bin",
+          "sha1": "53fe798e4e433023a63a0e4e49c9b35628e17dff",
+          "sha256": "eabf4f12e8e02ed8b093552c428e4947b25278f89f90dacbbbccab23b89bbf93",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_521.bin",
+          "sha1": "3dca53c03595baa04598267fd51cf12d1d5a1ef1",
+          "sha256": "1265c530b5f42be0b6257b2d6ac0c1d241478a06f5ce7fb68042681d78936f00",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_522.bin",
+          "sha1": "ef09c64490538a857f778a97764945ded232e687",
+          "sha256": "b2f5f284ba81138ca2fafbbfc667ecdbf4cbb79a566094ba5d9f6526d763c6e4",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_557.bin",
+          "sha1": "4b283d945cc9f8afb419c94f7c0c0a97aa78ced3",
+          "sha256": "6e4f7cf1ac656bc6598846ced7efb3ca48840a6d4da9b654e61a94f10f46db6d",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_558.bin",
+          "sha1": "2436869c44e015924704d2e5ac97ddeb2fdafc8b",
+          "sha256": "3ce027d7ee2b65412ae0fcebb1c4e5b1f90f92a1ab0fa3a030b987df5089b857",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_559.bin",
+          "sha1": "73a4217a4ebf44250e33459a7f4a1326e3787815",
+          "sha256": "3b21a25d260a3a71a7dab6f2d654c06dca2ffc521598f91d831d3f3a83670a25",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_560.bin",
+          "sha1": "77175c5d1cc909e2445098b621dc5cc5e6c969bc",
+          "sha256": "7f0d51e6e4846d228140d130fed772698e8a15ca298c771e1d7dd75f61cdf5e9",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_561.bin",
+          "sha1": "08e8282b1a34da1110036f2bd2587b37e5d82d0a",
+          "sha256": "b2d3d914b52da3b4e691809efbd838be0ed948e3aab423121569ce7b2c16a910",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_562.bin",
+          "sha1": "7a2327ab4982f2a5e11557fc21a1a5006ae6636c",
+          "sha256": "1a1c6d347f386ca6043ba5ce81350e63aeefa46290dbd7a8d42bcc1634bd1205",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_597.bin",
+          "sha1": "c0786b52953eddc2ce707fadb1676451b46123fb",
+          "sha256": "d2f42bc731dbdca14565db3f3c925fc0148cfba9391eb56a763cd7f766875d54",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_598.bin",
+          "sha1": "9d13fb224c5e1286327871c6c5dcec08d76d11b9",
+          "sha256": "fab3c10d7cc36c4e46fa7d063400d6da3907f24decb439172014f526a0de5df7",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_599.bin",
+          "sha1": "8e085993863816e2ee8025ba798d90d919d60d7e",
+          "sha256": "5c0f079b8c9975bdb05d726139d336a884330447b93bb2882bf3b6301c84e487",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_600.bin",
+          "sha1": "1c176e68d4e634676351ae12e7589cdee1d72d2d",
+          "sha256": "bba4e60c89b8298c63c468b4cc9b81747f8a4ad4407dd9d2464a01b67cb95ead",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_601.bin",
+          "sha1": "6116b294eb392068dc4e61a5e709e27254c54ee9",
+          "sha256": "e9101e3c20e2d50fc8caa86b1252d64d636afb3fac9f8dcc12117cc5bc63414f",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_602.bin",
+          "sha1": "4c26a606be9f9a73f9aa3cca2f64fbe9e1449ad1",
+          "sha256": "5e9d5c859f781081d135817c0c7d8bc3da196c27c465261422837a7152857c27",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_637.bin",
+          "sha1": "55d01119c53ca9ad17504de0386b41c8acaa6599",
+          "sha256": "ffc0f3160a1b0b699f8c21bd758b7685951a522816bfe624caa22ebda7ba7dba",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_638.bin",
+          "sha1": "8f0a4585c25707425626ddcbaea143e6ff2a0162",
+          "sha256": "5021db18123b5b3a3fd139b139f00186157ef815717c6904855d5e8e56e3b87a",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_639.bin",
+          "sha1": "e42c718d7196095223a53b0810efd1e7856cbef4",
+          "sha256": "37f074c70ed870d555d04f905c825f8be820d9e826a674fb950c3ac8ea13013a",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_640.bin",
+          "sha1": "fbe8d447716b26f0f5a7a1444b904f9cb32d27d2",
+          "sha256": "6d146c9f51ea727bc8cc627507c45cbf1d08103dcc6d36b29a453738230451b9",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_641.bin",
+          "sha1": "d524322d1c9c957b5daaccd4f3faf0c58e142043",
+          "sha256": "c97049a0971cdf87ce80dd803cd56f8e2d6bcd8859515ad33da2bf043000c45a",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_642.bin",
+          "sha1": "60d7a6b7623908982800af1926c9fc470af8b82b",
+          "sha256": "bf4565d484380e198c0b2b014e33a4e6d5ad6e65b0526b4f0f10fffea099687d",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_677.bin",
+          "sha1": "0760996e8fd59b4c54812ff0034a6f5c6d14f480",
+          "sha256": "bda28544d9b0920f2fa8ed8dc23085ce108d5557a47aa058280316682a514640",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_678.bin",
+          "sha1": "375f586f578467857b50ed16b41e7936a25153d1",
+          "sha256": "ed9ce80ce02055d22138328359ffd5b6a552649116d5a4f6bb218d672b113c0a",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_679.bin",
+          "sha1": "b04098806a85e7dcfa81971d1225a1d6070ed187",
+          "sha256": "566d47f72c27f3b410b95093fb15b1faea2cdb44202128a309e9fe892c0d2801",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_680.bin",
+          "sha1": "27201fec44f5ee3d413974965d70fd106be6c322",
+          "sha256": "f3a906dd2675c9c36ed1c03394aafe7abaf72a821f3594f90efb8f0c86c9a5b3",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_681.bin",
+          "sha1": "bdb4dc92d8d3a7265c195c54f7a9bf238d838c97",
+          "sha256": "a10608c6cff4f84eb3c11dfa8f3e256c5f097a4249704f9570ebf7ca2c5f0409",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_682.bin",
+          "sha1": "314eb1306f6dfc16645620dd7bec8ed02896a12f",
+          "sha256": "a46a8fa3c9116df3ac37090b0f1690b2826ddfe9bc5a902a2494c6f169beb7c7",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_717.bin",
+          "sha1": "a5ef31c6847a900fff0833580a9c44547422174c",
+          "sha256": "c76ec9d3955ba5b1c23d3903ae1a6aa720b9439704c52d63d2d7a862d5505d98",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_718.bin",
+          "sha1": "6424ff7a78cb95694bfc122f0c623a0608e9f880",
+          "sha256": "fadc15ae88d72e7baa996479c6cb811d7349cabe03e743093bc8932285df8412",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_719.bin",
+          "sha1": "18834cc80ac17beeaf8c2712482b1e1d83c420a1",
+          "sha256": "7e4a233d01565187f5c5a3b7b121ae9cfa75f5002679190265161f07128dff8f",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_720.bin",
+          "sha1": "e547ec806118e9271774558448c4ba82e77d56a1",
+          "sha256": "a3017c64c5aad1c72cdfeee29269b948e9f86f2aa6d01a88f50dc63a77c1e136",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_721.bin",
+          "sha1": "b7ec192b79563f6e0f0289963e28273cfa4de960",
+          "sha256": "98194f33309eb206113a78b9d15776f4773a7b9fc9293d34591688b80b236edd",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_722.bin",
+          "sha1": "fd3691361ec3cac589eca3ba634daac9764c2f3f",
+          "sha256": "623e64da860802883e93deefd8f38b1caae6a74c946c21d7ef366372b241946c",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_757.bin",
+          "sha1": "fadc688632ad519d68d5707b2aafa3738a96f2ce",
+          "sha256": "98247cc16de7e0f7bc21d3f030c0f7d386d9dcdea71ec8b59621b985e9259c8a",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_758.bin",
+          "sha1": "57d2ac73232a20d8bb33df8b15372aa721692a1a",
+          "sha256": "3e70281691469ccf8b5474af6dc76ee9970c149fb847980d65cfbe446390de80",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_759.bin",
+          "sha1": "6b2264a2af6f8d5db9fee242045eb70fc243ac56",
+          "sha256": "308d2ab95be986b1ce40797978907af89563cee454aae89383dcd9a65143dda5",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_760.bin",
+          "sha1": "66f81eadb8c9935994b6ea53b5404217dd36cca0",
+          "sha256": "9ec44fd4b4690108eb91786da9abb6ceaa8f0ffc95d715d63d6c032f897ddffc",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_761.bin",
+          "sha1": "497057370ca54b2c92de9c75e89b7ed18f87be7d",
+          "sha256": "927418ebbf2a8434b8b7a76d5283e90e73769dd6d6eb4d0819756fb022d545e5",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_762.bin",
+          "sha1": "5c134c2728c2b3e58638090ed31de4a953a9f939",
+          "sha256": "a8f872573807efe31e08a42fefc8b04bf995d0184acb8cf4331c98e15ef55e44",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_797.bin",
+          "sha1": "38c70d6431a138f3064bc8efbadc80cc613bc69c",
+          "sha256": "0012ced7f25691e97abd99cee88ea5fba22c1dc574659151c214148ca1e7d559",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_798.bin",
+          "sha1": "eb9d55ecc3c09b2cb1e4c05f095107abde7defae",
+          "sha256": "484e83f4087992c56b7a7e916b6e405d4a113ebdfe64c76d94950f1f54503e8a",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_799.bin",
+          "sha1": "819284ad042c580eeeb8ea675617be137aef6c12",
+          "sha256": "5d668413ddfc837ba0563e5ee210cd8a46ef93f2e368bcec650a4608e81e6555",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_800.bin",
+          "sha1": "b560fdedee0808adc67c2504837a297883f7eeeb",
+          "sha256": "911ea40a1518b5882683f491e68aa4045dce2f994e77a6d10db6f94c27bd22a7",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_801.bin",
+          "sha1": "53c779020eb009cc4351b31495e158e9d94b6f70",
+          "sha256": "9e06086c2aa6fb7b9b59ebc13fc0203cedd26d97f0e44938b7fcf862391f6227",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_802.bin",
+          "sha1": "6dd5a54bf0b6b7f1aefa90f732a3e240c8240fc4",
+          "sha256": "6df4a171fde9a6e2dcf5c0e87cacad6707600081e46fb99ff2d6aa9f3487f3ea",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_837.bin",
+          "sha1": "7f4c227da9fe03f16c030eb5748feda277eee72c",
+          "sha256": "0806689ab9ea277678d4adb0889036a9dd688bb8f0ca870e2ef175b603769206",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_838.bin",
+          "sha1": "e311e7a75c08ef2904a6f5cebbe886d73939c098",
+          "sha256": "8ecfcf2340f0b7cd0e5361ace91b14cc061b116fee85921b9427507741c13fc2",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_839.bin",
+          "sha1": "331f4082054cb15aba220c0a3c3f144f24563d56",
+          "sha256": "ee863e1458607f809079b4f3e37b8887dd3068a2ac3c7af253e90181690cc7ac",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_840.bin",
+          "sha1": "bf57b3460d9cb362e1a57137f2cc05edf86674a5",
+          "sha256": "d0fa862974df3238161429f215d8a66e311d30511b85d276c17a5c39070f60c7",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_841.bin",
+          "sha1": "ed630962dce93374795d537211ed9170d23a00ca",
+          "sha256": "89eec70a496ee5d096c1b25f99b745f4af30ab2ff4365feb8f451daf94642416",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_842.bin",
+          "sha1": "51d3eb6f0eccb8cb12bfa29b303beb44ca1c4a40",
+          "sha256": "11ef353f70a0110bc1ba5772d101ee47661c7686eb4be233f47ff78a289afd16",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_877.bin",
+          "sha1": "a27ce3dc1a9b3e4fd1ae579cfa86ff1e1276d617",
+          "sha256": "c48b9da36a78e1ff9eee74c906d9d93769e88e17cf87396b4d17122f5d4da42a",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_878.bin",
+          "sha1": "11becc9e072802553c313a3e16c1f12b2cce5f21",
+          "sha256": "d1126affd535a1e1aff64776722d8754548bdf545f1b2848efde682ac376ebc8",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_879.bin",
+          "sha1": "e9d160eb0a6c26c12f92d12f5ac685a6d3363208",
+          "sha256": "e122b65188ebd6369f0b6b69bfbf6f5bcb1cce4295c86ef3c376dff1450d7f97",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_880.bin",
+          "sha1": "4da2c138cd2d5c7d748c3e93ea663c5178ef8e64",
+          "sha256": "738d052f08be097b9c62df04cdf61facd5652389f85f32e4f8750d9d9157026a",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_881.bin",
+          "sha1": "dd5c4c0ba66712c07edf1341f1b17e2a7910114e",
+          "sha256": "ec1c85003c0f2cf81ddf5cb0ea15ea01935bdec56184e8f1ff24552d572db652",
+          "size": 192
+        },
+        {
+          "path": "romfs/bin/trainer/trainer_poke/trainer_poke_882.bin",
+          "sha1": "cad55c76b1bd214bdc2d7645cafc62891552c57f",
+          "sha256": "089d9b3145c5e43c90f6dff91e2da9fbaa536160c0d58fe7910ab7447454cb3b",
+          "size": 192
+        }
+      ],
+      "draft": true,
+      "published_in": null,
+      "recipe": {
+        "name": "is2l-shield-1.3.1-unify-20261208.recipe.zip",
+        "path": "switch-recipes/unify-20261208/is2l-shield-1.3.1-unify-20261208.recipe.zip",
+        "sha1": "5cf3e80b9c73129105eb9f2502ba83239774dc76",
+        "sha256": "63823df6ed0e533156112fb23e818855eb4178af3a195afe3975a991685a6875",
+        "size": 309195
+      }
+    },
+    {
       "package": "b3-20261202",
       "key": "sword",
       "game": "Pokemon Sword",

@@ -8,28 +8,16 @@
    "build_id": "4628A512B1D93D37EB7984406770F38F9291C09C",
    "files": [
     {
-     "mod": "NoTowerClause",
-     "name": "noclause.pchtxt",
-     "path": "gen8_swsh/0100ABF008968000/NoTowerClause/exefs/noclause.pchtxt",
-     "sha256": "99706bfce2edc8c31ddd5adb1f60fce19852f5cedea9813e634e13e7df88341d"
+     "mod": "UNC",
+     "name": "is2l-unc.pchtxt",
+     "path": "gen8_swsh/unified/0100ABF008968000/exefs/is2l-unc.pchtxt",
+     "sha256": "d8204c07f5afa13a46c9607f446bb7e95d9482f5ec46dc5bd2dc72c324baa673"
     },
     {
-     "mod": "FormePersist",
-     "name": "formepersist.pchtxt",
-     "path": "gen8_swsh/0100ABF008968000/FormePersist/exefs/formepersist.pchtxt",
-     "sha256": "6243bc888ba964264fc92ea6145a4549990bb0da8d1b87be440c2e54b2db6d71"
-    },
-    {
-     "mod": "DynamaxCandyAll",
-     "name": "dynamaxcandy.pchtxt",
-     "path": "gen8_swsh/0100ABF008968000/DynamaxCandyAll/exefs/dynamaxcandy.pchtxt",
-     "sha256": "e990fceaf587e1b73cefcdd27399cc49a3a08afa0ed0b3c969a9b425d62bebc5"
-    },
-    {
-     "mod": "CatchEvery",
-     "name": "catchevery.pchtxt",
-     "path": "gen8_swsh/0100ABF008968000/CatchEvery/exefs/catchevery.pchtxt",
-     "sha256": "2b524f70dcda7b6eeef5ee1f282fb10cd4f2857bbffc2f8488f2d9de8bb4ff52"
+     "mod": "UNC",
+     "name": "subsdk9",
+     "path": "gen8_swsh/unified/0100ABF008968000/exefs/subsdk9",
+     "sha256": "2a5f83870b7449eedca2c33d607e9be5f61c0355d059c6468bfd4508b87f4b66"
     }
    ]
   },
@@ -40,28 +28,16 @@
    "build_id": "DBDDD13845ACD2BD3FEA87F717ED7FA86C34178B",
    "files": [
     {
-     "mod": "NoTowerClause",
-     "name": "noclause.pchtxt",
-     "path": "gen8_swsh/01008DB008C2C000/NoTowerClause/exefs/noclause.pchtxt",
-     "sha256": "60bfef40ec3800e665e6f33c36170fc93371f6975e0328a67fb1dd38b1e46111"
+     "mod": "UNC",
+     "name": "is2l-unc.pchtxt",
+     "path": "gen8_swsh/unified/01008DB008C2C000/exefs/is2l-unc.pchtxt",
+     "sha256": "86add75f59c951fc3f4704040476ee1a3b85bbfd03d9a0ec3b2bb99f46bdfce6"
     },
     {
-     "mod": "FormePersist",
-     "name": "formepersist.pchtxt",
-     "path": "gen8_swsh/01008DB008C2C000/FormePersist/exefs/formepersist.pchtxt",
-     "sha256": "f9d56e3da742f102197c1d6dfd500626727f3a8d6c85d5efb43733805a62380e"
-    },
-    {
-     "mod": "DynamaxCandyAll",
-     "name": "dynamaxcandy.pchtxt",
-     "path": "gen8_swsh/01008DB008C2C000/DynamaxCandyAll/exefs/dynamaxcandy.pchtxt",
-     "sha256": "9b04c2711e496e33075dabfe48cf0c73cfcc322103f0195c53cb8f5a2077b999"
-    },
-    {
-     "mod": "CatchEvery",
-     "name": "catchevery.pchtxt",
-     "path": "gen8_swsh/01008DB008C2C000/CatchEvery/exefs/catchevery.pchtxt",
-     "sha256": "d472bf1fb4e47ce5d90b5a72c0ee87f10c073d4a63af8f6aee4c8c835e9b44ee"
+     "mod": "UNC",
+     "name": "subsdk9",
+     "path": "gen8_swsh/unified/01008DB008C2C000/exefs/subsdk9",
+     "sha256": "cd827167747f870735e543a335198438b3fda635eef4d4a6668ccb1c40d2b920"
     }
    ]
   },
