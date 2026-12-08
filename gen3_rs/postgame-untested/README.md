@@ -6,8 +6,14 @@ the in-place pipeline line: the q3 build boots a real save to the overworld. On 
 is set, three regeneration flags (0x44E, 0x443, 0x414) are cleared; before the Champion they stay set, and the same
 warp on the build without the post-game leaves them set. Also run with the default add-ons (LEVEL255, EVTOTAL,
 FACILITY255, FACILITYHACKMONS, REMATCH, PCEVENTS) stacked under the post-game; the add-ons and the post-game change no
-byte in common. Only the regeneration trigger was checked; the Hall of Fame Eon Ticket, the roamer, Steven, the Cave of
-Origin battle and Mirage Island were not run.
+byte in common. Only the regeneration trigger was checked here; the roamer, Steven, the Cave of Origin battle and Mirage
+Island were not run.
+
+2026-12-08, on the take-all defaults (Ruby b34f584d, Sapphire 8964b37f): every regen flag comes back after the Champion
+and none before (123 flags each; the build without the post-game clears none). The Hall of Fame Eon Ticket was run in
+mGBA by calling the patched Hall of Fame script, which replaces the game's own call at 0x15BC24: the ticket goes to the
+key pocket once and is not given again, a full key pocket gives none and leaves the flag clear so the next Hall of Fame
+gives it, and a ticket in the PC counts as owned. Tools in `block-sources/shared/postgame-verify/gen3`.
 
 The post-game alone is one IPS that fits on four bases (both Un-Nerf lines, with or without the choices); see Files.
 
