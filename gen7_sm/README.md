@@ -93,15 +93,17 @@ replace the patched 1.0 ones. Run the `[Un-Nerf UNTESTED].3ds` without the updat
 
 | output | SHA-1 |
 |---|---|
-| `Pokemon Sun (USA) (En,Ja,Fr,De,Es,It,Zh,Ko) [Un-Nerf UNTESTED].3ds` | `79f1cdbce34a7c461dd47dfd7e9eb0c2bf88e14c` |
-| `Pokemon Moon (USA) (En,Ja,Fr,De,Es,It,Zh,Ko) [Un-Nerf UNTESTED].3ds` | `01c66a14d2096272e0dbf51e962e6640579a5de6` |
-| Sun 1.0 `.code` after `all` (CRC-32 `68330AE1`) | `2f90f102bbe5ad13333a1861460dadf59e2ec5ac` |
-| Moon 1.0 `.code` after `all` (`B4E06E37`) | `cdc1ef2d579f64e40df2ca94d7e1b4ec6e81d480` |
+| `Pokemon Sun (USA) (En,Ja,Fr,De,Es,It,Zh,Ko) [Un-Nerf UNTESTED].3ds` (with catch every Pokemon) | `04551cf4717f3af7a80f88d778294822d0753cf9` |
+| `Pokemon Moon (USA) (En,Ja,Fr,De,Es,It,Zh,Ko) [Un-Nerf UNTESTED].3ds` (with catch every Pokemon) | `10c18ecbc813e69cd600d60195fffc0ad8318b45` |
+| Sun 1.0 `.code` after `all` (CRC-32 `DB9F2257`) | `3686589a0354b76e2c20904720323dd602a53b5b` |
+| Moon 1.0 `.code` after `all` (`7353E010`) | `add77e934425c5f34eb3814e5da8d6b61c8b9cad` |
+| Sun `a/0/8/2` after `all` (`1EA1A776`) | `aff7c6cb728f16f7fa2bcaf95064ae1d0620bc3a` |
+| Moon `a/0/8/3` after `all` (`EE7CD936`) | `0cc4af291de0f3d35b41ce17aee7bcc9f85bd5df` |
 | 1.0 `Battle.cro` after `all` (`4CE8DC54`) | `862f1415036ea13b3d7002aca8b4ab65571c8de6` |
 | `a/1/3/7` after `all` (`1ACB1294`) | `640fc5ddcf931dfc98bacdc2f427e0ff7b7784f2` |
 | 1.0 `a/0/3/2` after `all` (`3D2EEF02`) | `5cbf0354b011f816d6ce6619ddbcc68ccb1fb55d` |
-| Sun 1.2 `.code` after `all` (`BFFA956C`) | `245757dfd9690698728c25a6f53f7e4b46b0fd5c` |
-| Moon 1.2 `.code` after `all` (`1B98B88D`) | `5a91c42aff1b1a69610df13b8161de6263188f03` |
+| Sun 1.2 `.code` after `all` (`C0F13536`) | `3ba733518b62f7dfae44ab03674b8abfc9c77de2` |
+| Moon 1.2 `.code` after `all` (`108CBE46`) | `5245885ec6ab6f7c4c43e6a6e673f7ad16d6fec7` |
 | 1.2 `Battle.cro` after `all` (`D50DC232`) | `a2a204ea23060eeae271a865de7e394691479978` |
 | 1.2 `a/0/3/2` after `all` (`6023034E`) | `01d923c6ff51503aa42d5cd65dc093f7e5e2da10` |
 
@@ -127,6 +129,59 @@ replace the patched 1.0 ones. Run the `[Un-Nerf UNTESTED].3ds` without the updat
   (six common variants compared) and is left as is, as the US/UM patch leaves its own.
 * Three US/UM forme-revert sites have no Sun/Moon counterpart (see `formepersist`), so there is nothing to patch
   there.
+
+## Catch every Pokemon (UNTESTED, 2026-12-08)
+
+Part of `all` since 2026-12-08: the version exclusives of the other game are wild in this one, where the other
+game has them, and they are caught as the other game's Pokemon (PKHeX-legal origin, met location and level).
+Nobody has booted it. Before this, `.code` after `all` was `2f90f102...` (Sun 1.0), `cdc1ef2d...` (Moon 1.0),
+`245757df...` (Sun 1.2), `5a91c42a...` (Moon 1.2); those are now the `.code` the catch-every hooks are laid on.
+
+| game | new wild species (caught as) | slots changed |
+|---|---|---|
+| Sun | Alolan Sandshrew, Petilil, Vullaby, Mandibuzz, Oranguru, Drampa (Moon) | 100 slots in 13 encounter packs |
+| Moon | Alolan Vulpix, Cottonee, Rufflet, Braviary, Passimian, Turtonator (Sun) | 102 slots in 13 encounter packs |
+
+* **Encounter tables** (`a/0/8/2` Sun, `a/0/8/3` Moon; per zone two tables, day and night, of 10 rates and 8 rows of
+  10 slots plus 6 extra SOS slots): every slot where the other game has an exclusive goes into the same row of the
+  same table, on a slot whose own species is already in that row twice, so no native species leaves a row. Where a
+  row has no duplicate (the two-slot bird tables), the exclusive takes an empty slot and half of its counterpart's
+  rate (70/30 becomes 70/15/15 or 35/30/35). Where the two games' level ranges differ (Mount Lanakila, Haina
+  Desert, Blush Mountain), the table takes the overlap (Moon 26-29 becomes 27-29, both 42-45/45-48 become 45), so
+  every level is legal for both origins. Each changed pack is re-compressed (LZ11) into its own slot of the
+  archive, so the file keeps its size and layout.
+* **Origin hook** (`.code`): the wild finaliser (1.0 VA `0x49EA4C`, 1.2 `0x4A0814`; it sets item, EVs and moves
+  of every wild Pokemon, SOS allies included) leaves through two exits (1.0 `0x49EB9C`, `0x49EBB4`; 1.2 `0x4A0964`,
+  `0x4A097C`); both branch to a 192-byte cave in the `.text` page padding (1.0 VA `0x595E00`, 1.2 `0x597E00`, clear
+  of the Arceus handlers and of the post-game cave) that calls the game's GetMonsNo and, for the six species of
+  the other game, SetCassetteVersion with the other game's id (Sun 30, Moon 31).
+* **Capture keeps it**: PokeTool::PokeGetUtil::UpdatePokeAtPokeGet sets the origin to the own game on every Pokemon
+  received (capture included) through five setters (1.0 `0x43177C`, `0x432308`, `0x432388`, `0x43246C`,
+  `0x432520`; 1.2 `0x43322C`, `0x433DB8`, `0x433E38`, `0x433F1C`, `0x433FD0`). Their `bl SetCassetteVersion`
+  goes to a wrapper that leaves the origin alone only when it already is the other game and the species is one
+  of the six; everything else is set as before.
+* Files: `features/exclusives.code.ips|.bps` (hooks alone, on a clean `.code`), `features/exclusives.a-0-8-2.bps`
+  (Sun) / `exclusives.a-0-8-3.bps` (Moon), and the same in `all/` (code merged with the Un-Nerf code,
+  `all/romfs_ext/a/0/8/2.bps` or `a/0/8/3.bps`). The encounter archive is 348 MB, beyond IPS offsets, so it is BPS
+  only; the 1.2 update has no encounter archive, so `v1.2/all` carries the same base-game file patch.
+* Builder: `block-sources/3ds-gen6-7/builders/exclusives-gen7/` (`pkg_sm.py` reads the clean files from its
+  parent folder, `merge7.py` the encounter rule, `exclusives7.s` the cave).
+
+Proof (all static; owner waived play-testing):
+
+* The patched `.code` (all four) run in Unicorn: the cave with stubbed callees, 170 cases each, 0 bad; then the
+  real game functions (GetMonsNo, SetCassetteVersion, GetCassetteVersion, the PK7 decode/encode) on PKHeX-made
+  Pokemon in the game's own memory layout: an exclusive made with the own game as origin (PKHeX: illegal) comes out
+  of the wild hook with the other game's origin and a valid checksum, PKHeX legal, and keeps it through the capture
+  setter; native species keep the own origin. 32 cases, 0 bad.
+* PKHeX.Core legality of every placed species and level range, as the other game's Pokemon, at every location
+  PKHeX knows it there, at every level of the range, Poke, Great and Ultra Ball: Sun 11/11, Moon 12/12 legal.
+  Negative control, the same Pokemon with the own game as origin: 12/12 and 13/13 illegal.
+* `complete_unnerf.py` baked both clean dumps; the image's `.code` and encounter archive match the built files.
+
+Not covered: hidden or island-scan species, Ultra Beasts and other statics (the other game's UB pair), and the
+Ultra Space or other non-table encounters. A traded egg of one of the six species from the other game would keep
+that game as its origin when hatched (the wrapper cannot tell it from a capture).
 
 ## Untested post-game draft (2026-12-01)
 

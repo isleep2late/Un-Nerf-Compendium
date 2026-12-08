@@ -1,0 +1,10 @@
+SM10=dict(hookA=0x49EB9C,hookB=0x49EBB4,keep=[0x43177C,0x432308,0x432388,0x43246C,0x432520],setv=0x319E6C,getv=0x4917BC,mons=0x4935AC,tail=0x31C108,cave=0x595E00)
+SM12=dict(hookA=0x4A0964,hookB=0x4A097C,keep=[0x43322C,0x433DB8,0x433E38,0x433F1C,0x433FD0],setv=0x31A570,getv=0x493444,mons=0x495234,tail=0x31C80C,cave=0x597E00)
+SUN_EX=[37,546,627,628,766,776]
+MOON_EX=[27,548,629,630,765,780]
+G={
+ ('S','1.0'):dict(SM10,other=31,species=MOON_EX,own=30),
+ ('M','1.0'):dict(SM10,other=30,species=SUN_EX,own=31),
+ ('S','1.2'):dict(SM12,other=31,species=MOON_EX,own=30),
+ ('M','1.2'):dict(SM12,other=30,species=SUN_EX,own=31),
+}
