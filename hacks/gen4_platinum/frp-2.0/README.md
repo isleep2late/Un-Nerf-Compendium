@@ -8,11 +8,18 @@
 | Mewtwo + Lugia + Kyogre (Lv 60) | all three entered, save prompt | "You don't have 3 eligible Pokemon", banned species named |
 | Pikachu@Leftovers x2 + Raichu picked from a 4-Pokemon party | all three entered, save prompt | not run |
 | Arceus form 10, no Plate, summary | FIRE | NORMAL (listed BANNED) |
-| Pikachu@Leftovers x3 as the whole party | **FAIL**: "You don't have 3 eligible Pokemon / ... holding different kinds of items" (no species named) | same refusal |
+| Pikachu@Leftovers x3 as the whole party (with clause-7/8) | entered, battle starts at Lv 50 | "You must have 3 different Pokemon ... holding different items" |
+| Pikachu@Leftovers x2 + Raichu as the whole party (with clause-7/8) | entered, battle starts | same refusal |
+| Mewtwo + Lugia + Kyogre, re-run with clause-7/8 | entered, battle starts | same refusal, banned species named |
 
-The last row is the same gap the D/P set had: `BattleTower_CheckIfPartyIsEligible` (pokeplatinum `src/battle_tower.c`)
-still needs 3 different species/item pairs in the party before the menu opens; no site here touches it. Not checked:
+The reception counter (`BattleTower_CheckIfPartyIsEligible`, pokeplatinum `src/battle_tower.c`) needed 3 different
+species/item pairs before the menu opened. Platinum checks this twice: `CheckIfItemIsAlreadyUsed` skips a repeated
+pair (clause-7, like clause-6 in the D/P set) and `CheckThatMonsAreAllUnique` rejects any subset with a repeated
+species or item (clause-8; D/P has no second check). Both are called only from this counter. Not checked:
 level rules, Soul Dew, formes, AbilityLock, the Hall, Castle and Arcade, link rules, hardware.
+
+The is2l add-ons for this hack (`is2l/addons/following-renegade-platinum-2-0-hack-frp-rev-0-688f7b1c*`, and the
+`frp-pieces` set built on top) were built over the previous output `688f7b1c...` and have not been rebuilt over this one.
 
 The Platinum Un-Nerf set (`gen4_platinum/`) carried over to Pokemon Following Renegade Platinum v2.0. Nothing here
 has been booted or played: each patch was only re-applied to the plain hack and compared byte for byte with the
@@ -24,8 +31,8 @@ Platinum files are a rebuilt decomp ROM (every overlay moved by 0x3C0 bytes), so
 These patches are **in-place edits at the retail addresses** instead: each function that the Compendium's full
 build (the `Platinum_UnNerf_Full.xdelta` output, SHA-1 `15f1441d...`) changes was compared with its clean rev 0
 version, using the pret `pokeplatinum` symbols (its build is byte-identical to the clean dump), and the same change
-was written as hand-assembled Thumb code at the retail address. 32 sites in the ARM9 and in overlays 5 (field
-scripts), 16 (battle), 88 (trade) and 94 (GTS) change 399 bytes. No function, table or file moves, the header and
+was written as hand-assembled Thumb code at the retail address. 34 sites in the ARM9 and in overlays 5 (field
+scripts), 16 (battle), 88 (trade) and 94 (GTS) change 407 bytes. No function, table or file moves, the header and
 the secure area are untouched (so the header CRC stays valid), and the file stays 128 MiB.
 
 ## What changes
@@ -39,7 +46,7 @@ the secure area are untouched (so the header CRC stays valid), and the file stay
    open, so the list is kept here. In single player both give the same message.
 2. **Species Clause and Item Clause off.** The Battle Tower party menu's duplicate species/item check, the Battle
    Hall's "must use the same kind of Pokemon" rule and the Battle Castle's species clause (all three return "no
-   problem", as in the full build), the Tower's re-check of the registered team, and the species-unique and item-unique rules of the
+   problem", as in the full build), the Tower's re-check of the registered team, the reception counter that needs 3 different species/item pairs in the party (Tower, and species only for the Castle and Arcade), and the species-unique and item-unique rules of the
    battle-rule party validator.
 3. **Level rules off** in the battle-rule validator: the total-level cap and the per-Pokemon maximum level, as in the
    full build. The Frontier's own level scaling is not changed.
@@ -84,6 +91,8 @@ the secure area are untouched (so the header CRC stays valid), and the file stay
 | clause-4 | clauses | ARM9 | `BattleTower_CheckDuplicateSpeciesAndHeldItems` | `0x0204A410` | 4 |
 | clause-5 | clauses | ARM9 | `BattleRegulation_ValidatePartySelection` species rule | `0x0207A478` | 2 |
 | clause-6 | clauses | ARM9 | `BattleRegulation_ValidatePartySelection` item rule | `0x0207A4BC` | 2 |
+| clause-7 | clauses | ARM9 | `CheckIfItemIsAlreadyUsed` (`BattleTower_CheckIfPartyIsEligible`) | `0x02049D38` | 4 |
+| clause-8 | clauses | ARM9 | `CheckThatMonsAreAllUnique` (`CheckForValidPartySubset`) | `0x02049D64` | 4 |
 | level-1 | levelcap | ARM9 | `BattleRegulation_ValidatePartySelection` total level | `0x0207A460` | 2 |
 | level-2 | levelcap | ARM9 | `BattleRegulation_ValidatePokemon` max level | `0x0207A2EE` | 2 |
 | rules-1 | rules | ARM9 | `BattleRegulation_ValidatePokemon` other rules | `0x0207A31C` | 4 |
@@ -115,7 +124,7 @@ the secure area are untouched (so the header CRC stays valid), and the file stay
 |---|---|---|
 | `FRP_UnNerf.xdelta` | VCDIFF (xdelta3 3.0.11, `-9 -S djw`), plain hack -> patched hack | `xdelta3 -d -s "<plain hack>.nds" FRP_UnNerf.xdelta out.nds` |
 | `bps/FRP_UnNerf.bps` | BPS, no metadata, same source and target as the xdelta | `flips --apply bps/FRP_UnNerf.bps "<plain hack>.nds" out.nds` |
-| `frp_unnerf.py` | all 32 sites on your own `.nds`, Python 3 standard library only | `python3 frp_unnerf.py "<plain hack>.nds"` |
+| `frp_unnerf.py` | all 34 sites on your own `.nds`, Python 3 standard library only | `python3 frp_unnerf.py "<plain hack>.nds"` |
 
 `frp_unnerf.py` checks the game code (`CPUE`) and the SHA-1 of the input, finds each site through the ROM's own
 header, overlay table and FAT, checks the original bytes of every site (by SHA-1) before writing anything, and writes
@@ -130,7 +139,7 @@ another US Platinum-based ROM, still refusing unless every site holds the expect
 | | file | size | SHA-1 | CRC32 |
 |---|---|---|---|---|
 | input | `Pokemon Following Renegade Platinum (v2.0) [Platinum].nds` (byte-identical to the release `Pokemon Following Renegade Platinum (v2.0).nds`) | 134217728 | `9fe37a855782265c8567d5d19aebe6a8ebae9bd6` | `3A23536C` |
-| output | `Pokemon Following Renegade Platinum (v2.0) [Platinum] [Un-Nerf UNTESTED].nds` | 134217728 | `688f7b1c9e01fee19f2f719e4b2045afb23a28e7` | `49D4E4D3` |
+| output | `Pokemon Following Renegade Platinum (v2.0) [Platinum] [Un-Nerf UNTESTED].nds` | 134217728 | `2202d71070369c53099639fd6ef6c201b7f26bde` | `3DB1CB9D` |
 
 The hack's base is `Pokemon - Platinum Version (USA).nds` (rev 0, SHA-1 `ce81046eda7d232513069519cb2085349896dec7`);
 the patches are keyed to the plain hack, not to the clean game. The BPS refuses any other source CRC32 (clean
