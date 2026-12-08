@@ -60,6 +60,23 @@ and the file stays 64 MiB. Diamond and Pearl share every address except the thre
 | arceus-3 | overlay 11 | `ov11_0224AE78` (battle form change) | `0x0224B1F0` | `0x0224B1F0` | 8 |
 | arceus-4 | overlay 11 | `ov11_0224C740` (battler type) | `0x0224C792` | `0x0224C792` | 114 |
 
+## Core check (melonDS / libmds, 2026-12-07)
+
+Still an UNTESTED BETA: one check failed. The patched Diamond and Pearl ROMs (SHA-1s below) were run on the libmds
+melonDS core with a save made on the clean Diamond ROM and edited in PKHeX (party set, player put in the Battle Tower
+lobby), each next to the clean ROM as a control.
+
+| check | result |
+|---|---|
+| Ban list: Mewtwo, Lugia, Kyogre at the Single Battle counter | **pass** (Diamond and Pearl): party select opens and Mewtwo can be entered; clean: "You don't have 3 eligible Pokemon" |
+| Species/Item Clause | **fail (partial)**: the party menu and the registered-team check accept duplicates (2x Latios both holding Soul Dew + Arceus, picked from a 4-Pokemon party, are saved and battle), but the counter still refuses a party without 3 different species/item pairs (Pikachu@Leftovers x2 + Raichu, or a whole party of Latios@Soul Dew x2 + Arceus), Diamond and Pearl |
+| Level | **pass**: Lv 100 Pokemon enter and battle at Lv 50 (the battle-rule validator edits were not exercised) |
+| Soul Dew in the Tower | **pass** (Diamond): Latios Swift, same opponent, no critical hit: 36/48 HP-bar pixels with Soul Dew vs 23/48 with Up-Grade |
+| Arceus form 10, no Plate, summary | **pass**: Type FIRE (Diamond and Pearl); clean Diamond: NORMAL |
+
+Not checked: Soul Dew and battles on Pearl, Arceus inside battle, the field party menu form reset, link rulesets,
+hardware.
+
 ## Files
 
 | file | what | apply with |
@@ -101,8 +118,10 @@ revisions of either game are not supported.
   so it is not mapped.
 * **Other battle-rule restrictions:** the Platinum full build also drops the evolution, height and weight rules of
   its rule validator; those are not part of the Diamond / Pearl feature list and stay as they are.
-* **Tower entry count's same-species-and-same-item filter:** unchanged, as in the Platinum full build; it only
-  matters for a party whose Pokemon are all the same species holding the same item.
+* **Tower entry count's same-species-and-same-item filter:** unchanged, as in the Platinum full build. The core
+  check (below) shows it counts Pokemon with the same species and the same item as one: the receptionist refuses
+  a party that does not have 3 different species/item pairs (for example Pikachu with Leftovers, Pikachu with
+  Leftovers, Raichu), with "You must have 3 different Pokemon ... They also must be holding different items".
 
 ## Untested post-game draft (2026-12-01)
 

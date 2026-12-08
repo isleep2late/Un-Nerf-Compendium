@@ -1,11 +1,32 @@
 # HeartGold / SoulSilver Un-Nerf
-**UNTESTED BETA (built 2026-10-23 with no in-game test; the owner asked for an untested beta first).**
+**CORE-PROVEN on melonDS (libmds), Battle Tower only, 2026-12-07; not run on hardware.** Built 2026-10-23 as an untested beta; see "Core proof" below for what the game itself accepted and what is still unchecked.
 
 Platinum's Un-Nerf set carried over to HeartGold and SoulSilver as in-place edits on the retail game. Every
 change was found in the pret `pokeheartgold` decompilation, whose build reproduces both dumps byte for byte,
 and is written only where the retail bytes match what the decompilation says should be there. RAM layout,
 save format and every address outside the edited instructions stay as retail, so cheats and save editing keep
-working. Nobody has booted the result yet: treat it as a beta and report what misbehaves.
+working. It has been booted and checked on the melonDS core (below); report what misbehaves.
+
+## Core proof (melonDS / libmds, 2026-12-07)
+
+The patched HeartGold and SoulSilver ROMs (SHA-1s in the table above) were run on the libmds melonDS core with a
+SoulSilver save edited in PKHeX (party set, player put in the Battle Tower lobby). Each check was also run on the clean
+ROM as a control where one exists. What the game itself did:
+
+| check | patched | clean |
+|---|---|---|
+| Battle Tower with Mewtwo, Ho-Oh, Kyogre | entered, save prompt (HG and SS) | "You must have 3 different Pokemon to enter." |
+| Battle Tower with 3x Pikachu, all holding Leftovers | entered, save prompt (HG and SS) | refused at the counter |
+| 2x Latios both holding Soul Dew + Arceus | entered, battle started (SS) | (banned) |
+| Level | Lv 100 Pokemon enter and battle at Lv 50 | |
+| Soul Dew in the Tower | Latios Swift, same opponent and roll: 44/48 HP-bar pixels with Soul Dew vs 29/48 with Up-Grade (x1.52), HG and SS | (Latios banned) |
+| Arceus form 10, no Plate, summary screen | Type FIRE (HG and SS) | Type NORMAL |
+| Shaymin-Sky, clock at 23:10, boot and party menu | stays Sky (HG and SS) | turns Land on boot |
+| Giratina-Origin, no Griseous Orb, leading in a Tower battle | battles with Origin stats (SS) | (banned) |
+
+Not checked yet: the Battle Factory, Hall, Castle and Arcade (only the Tower); Arceus's type inside battle; the
+Shaymin-Sky freeze in battle; the Day Care and pre-communication form resets; Rotom (no test that tells patched from
+clean); hardware.
 
 ## Files
 
