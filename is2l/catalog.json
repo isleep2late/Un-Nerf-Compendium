@@ -2626,39 +2626,39 @@
       "files": [
         {
           "path": "gen1_yellow/Yellow_UnNerf.ips",
-          "sha256": "071a017bd82ea53b3390e97e070f6c7cdd24f9b8296766346d33ade0749ab6ab",
-          "size": 880,
+          "sha256": "b798e85ed7303e2a31dbd74ba8c5682c93b3d2e0269b388404ff8fd5faf591fd",
+          "size": 18895,
           "result": {
-            "sha1": "e504570d117c492f95b57493856efc3bd219cf6b",
-            "crc32": "624988EE",
+            "sha1": "bf24678b7198b9141d67be4252d05c74b52a80b0",
+            "crc32": "4B57D6FD",
             "size": 1048576
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Pikachu can learn Surf and Fly, your starter can evolve and still follows you, Mew waits behind the truck at the Vermilion dock, and wild Pokemon can know Pokemon Center New York moves.",
-          "published_in": "320991f46d7d"
+          "description": "Un-Nerf build 16 (default since 2026-12-07): Pikachu can learn Surf and Fly, your starter can evolve and still follows you, Mew waits behind the truck at the Vermilion dock, wild Pokemon can know Pokemon Center New York moves, the EEVEE and CLEFAIRY balls in Professor Oak's lab can be taken, and after the Hall of Fame: battle Professor Oak, the post-game areas, regenerating items and gifts, and Glitch City.",
+          "published_in": null
         },
         {
           "path": "gen1_yellow/bps/Yellow_UnNerf.bps",
-          "sha256": "e6695b136abb243fb4b4ab86b4e5cc5b46563459e492ca636a51be24f9bea47c",
-          "size": 825,
+          "sha256": "0ec5be5c71c20025a6661e5d65f869a4f2a31ee4ba026514599463a90689953e",
+          "size": 16307,
           "result": {
-            "sha1": "e504570d117c492f95b57493856efc3bd219cf6b",
-            "crc32": "624988EE",
+            "sha1": "bf24678b7198b9141d67be4252d05c74b52a80b0",
+            "crc32": "4B57D6FD",
             "size": 1048576
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Pikachu can learn Surf and Fly, your starter can evolve and still follows you, Mew waits behind the truck at the Vermilion dock, and wild Pokemon can know Pokemon Center New York moves.",
-          "published_in": "320991f46d7d"
+          "description": "Un-Nerf build 16 (default since 2026-12-07): Pikachu can learn Surf and Fly, your starter can evolve and still follows you, Mew waits behind the truck at the Vermilion dock, wild Pokemon can know Pokemon Center New York moves, the EEVEE and CLEFAIRY balls in Professor Oak's lab can be taken, and after the Hall of Fame: battle Professor Oak, the post-game areas, regenerating items and gifts, and Glitch City.",
+          "published_in": null
         }
       ],
       "notes": [
-        "UNTESTED BETA (compendium build 4, 2026-11-23, pull request 60). Same RAM symbols and save format as the clean game; a Game Boy cartridge is patched for the next boot only."
+        "UNTESTED DRAFT made the default on 2026-12-07 (owner approved): compendium build 16, the same ROM as gen1_yellow/postgame-untested/b16. The lab balls were checked on an emulator core from a new game. Same RAM symbols and save format as the clean game; a Game Boy cartridge is patched for the next boot only."
       ],
       "sources_md": "gen1_yellow/README.md",
       "offer": "switch",

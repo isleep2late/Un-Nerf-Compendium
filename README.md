@@ -22,7 +22,7 @@ Join our Discord: https://discord.gg/hackmons
 | 1 | Red/Blue/Yellow | RBY sprite/type "desync" combos; **level up to 255**; **"No Move" glitch move (0x00)**; **Any% 2-swap save corrupter** (patches the save file exactly as it is on disk: party count 255 + valid checksum, timestamped backup first, Trainer ID untouched, unsaved editor changes not included — desktop and mobile) | PKHaX | `PKHaX/` |
 | 2 | Gold/Silver/Crystal | **level up to 255** in the save editor;  **"No Move" glitch move (0x00)** | PKHaX | `PKHaX/` |
 | **UNTESTED BETA** 1 | Red / Blue | **Pikachu learns Surf and Fly**; **Mew behind the truck** at the Vermilion dock (return after the S.S. Anne has left, STRENGTH, press A on the truck); **Pokemon Center New York moves** on wild and gift Pokemon (1 in 2) | IPS + BPS | `gen1_rb/` |
-| **UNTESTED BETA** 1 | Yellow | the Red / Blue set, plus **the starter Pikachu can evolve** and the Raichu still follows you with its friendship kept | IPS + BPS | `gen1_yellow/` |
+| **UNTESTED DRAFT** 1 | Yellow | build 16 (default since 2026-12-07): the Red / Blue set, plus **the starter Pikachu can evolve** and the Raichu still follows you with its friendship kept, **the EEVEE and CLEFAIRY balls in Oak's lab can be taken** (checked on an emulator core), and the post-game of build 16 | IPS + BPS | `gen1_yellow/` |
 | **UNTESTED BETA** 1 | Aka / Midori / Ao (Japanese Red / Green / Blue) | the Red / Blue set on the Japanese games, in two forms: **Japanese text kept** (Midori and Ao; no Aka patch, no clean Aka dump was available) and **English translation + Un-Nerf** (Red, Green, Blue; on pocketrgb-en v1.0.1) | IPS + BPS | `gen1_rgb_jp/` |
 | **UNTESTED BETA** 1 | Pocket Monsters Pikachu (Japanese Yellow, Rev 0 to 3) | the Yellow set on the Japanese game, Japanese text kept (no English form) | IPS + BPS | `gen1_yellow_jp/` |
 | **UNTESTED BETA** 2 | Gold / Silver | **Pikachu learns Surf and Fly**; **Pokemon Center New York moves** on wild Pokemon and hatching eggs (1 in 2) | IPS + BPS | `gen2_gs/` |
@@ -752,7 +752,7 @@ patches, which are unchanged. Read that folder's README first, check your dump's
 
 | Gen | Game(s) | Folder | Delivered as |
 |-----|---------|--------|--------------|
-| 1 | Red / Blue, Yellow (build 11) | `gen1_rb/postgame-untested/`, `gen1_yellow/postgame-untested/` | IPS + BPS (automated suite passed) |
+| 1 | Red / Blue, Yellow (build 11) | `gen1_rb/postgame-untested/`, `gen1_yellow/postgame-untested/` | IPS + BPS (automated suite passed)  Yellow build 16 is now the default in `gen1_yellow/`. |
 | 1 | Midori / Ao and the RGB translations (build 9) | `gen1_rgb_jp/postgame-untested/` | IPS + BPS (automated suite, one known red row) |
 | 1 | Japanese Yellow Rev 0-3 (build 8) | `gen1_yellow_jp/postgame-untested/` | IPS + BPS (automated suite passed) |
 | 2 | Crystal 1.0/1.1, Gold / Silver | `gen2_crystal/postgame-untested/`, `gen2_gs/postgame-untested/` | IPS + BPS |
