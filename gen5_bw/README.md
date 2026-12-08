@@ -59,9 +59,9 @@ run. `bw_nobanlist.py` takes `--narc`, `--records` and `--banning`
 | | file | size | SHA-1 | CRC32 |
 |---|---|---|---|---|
 | Black input | `Pokemon - Black Version (USA, Europe) (NDSi Enhanced).nds` | 268435456 | `26ad0b9967aa279c4a266ee69f52b9b2332399a5` | `4F6E5580` |
-| Black output | `Pokemon - Black Version (USA, Europe) (NDSi Enhanced) [Un-Nerf UNTESTED].nds` | 268435456 | `d6a20fc2072803d594bb89b5fddd97e52b111abb` | `F9A86EDD` |
+| Black output | `Pokemon - Black Version (USA, Europe) (NDSi Enhanced) [Un-Nerf UNTESTED].nds` | 268435456 | `23fd156981b66c8dc206314cf358c01d3f355add` | `B9B98FC2` |
 | White input | `Pokemon - White Version (USA, Europe) (NDSi Enhanced).nds` | 268435456 | `bc696a0dfb448c7b3a8a206f0f8214411a039208` | `B552501C` |
-| White output | `Pokemon - White Version (USA, Europe) (NDSi Enhanced) [Un-Nerf UNTESTED].nds` | 268435456 | `fcdf48e71142b706a58c170f32578b4bef4eb94c` | `86B84F30` |
+| White output | `Pokemon - White Version (USA, Europe) (NDSi Enhanced) [Un-Nerf UNTESTED].nds` | 268435456 | `4d32d703f4779782ac689bd5fdbc0baced0fb88f` | `871EB457` |
 
 The BPS files refuse any other source CRC32. Black and White patches are not interchangeable.
 
@@ -78,6 +78,8 @@ The patches (`*_UnNerf.xdelta`, `bps/*_UnNerf.bps`) now also put every wild entr
 | also on more maps: Throh, Sawk, both Basculin forms (143 entries) | also on more maps: Throh, Sawk, both Basculin forms (143 entries) |
 
 Checked: each patch applies to its clean dump and gives the output above; both wrappers and the slot code were run from the patched ROMs in an ARM emulator; a Pokemon built for every placed species, form, map and level passes PKHeX legality as a wild Pokemon of the other version. Not checked: playing it. Not done: the Tornadus / Thundurus roamer (a scripted roamer, not a wild table; Reshiram / Zekrom are story-locked) and swarms. Add-on rows keyed to the older output are unchanged.
+
+The capture wrapper is 58 bytes of Thumb code at arm9 0x0200408C-0x020040C5, in filler of the secure area between the SDK's live `svc; bx lr` stubs (the first build put it at 0x02004700, over one of those stubs; moved 2026-12-08). Boot and catch were then run on melonDS: in each game a wild native Pokemon was caught on the save's own route, and a placed exclusive was caught on a test copy that only points that route at the Route 5 table (zone data, no code change); both were read back and pass PKHeX legality with the right origin game, met location and ball.
 
 Builder: `../block-sources/nds-gen4-5/builders/exclusives-gen5/`.
 

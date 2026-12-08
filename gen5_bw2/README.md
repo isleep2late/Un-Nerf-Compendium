@@ -20,9 +20,11 @@ The default patches (`*_UnNerf_Pokestar.xdelta`, `bps/*_UnNerf_Pokestar.bps` and
 
 | Game | Output SHA-1 | Output CRC32 | Size |
 |---|---|---|---|
-| Black 2 | `6ef4112dff9525705d05b81a9428ee1bd6e1cdc3` | `FC11D38D` | 288049760 |
-| White 2 | `46644561d64e03f088f55bef274f6b3d7d4f813e` | `32E9F75E` | 287710304 |
+| Black 2 | `659d37ca14004cecfb8f819b3c121724970aa610` | `6D0C6EE6` | 288049760 |
+| White 2 | `77c3231565bbb13d0890f4f642fd0ee79420ca33` | `F672FFF2` | 287710304 |
 
 Checked: each patch applies to its No-Intro dump and gives the output above; both wrappers and the slot code were run from the patched ROMs in an ARM emulator; a Pokemon built for every placed species, form, map and level (min and max, Poke Ball and Ultra Ball) passes PKHeX legality as a wild Pokemon of the other version. Not checked: playing it. The top-level `.xdelta` files are now keyed to the No-Intro dumps as well (the owner's own dumps were not available). Not done: Hidden Grotto exclusives, swarms, and the Dreamyard Latios / Latias (a scripted encounter, not a wild table). The `live/` patches and the add-on rows keyed to the older default output are unchanged.
+
+The capture wrapper is 58 bytes of Thumb code at arm9 0x0200408C-0x020040C5, in filler of the secure area between the SDK's live `svc; bx lr` stubs (the first build put it at 0x02004700, over one of those stubs; moved 2026-12-08). Boot and catch were then run on melonDS: in each game a wild native Pokemon was caught on the save's own route, and a placed exclusive was caught on a test copy that only points that route at the Route 5 table (zone data, no code change); both were read back and pass PKHeX legality with the right origin game, met location and ball.
 
 Builder: `block-sources/nds-gen4-5/builders/exclusives-gen5/`.
