@@ -356,27 +356,27 @@
       "files": [
         {
           "path": "gen5_bw2/bps/Black2_UnNerf_Pokestar.bps",
-          "sha256": "88c133f23af1346ef3707f6ef5d09c48f776c3271a8f6b5831ad6e35ec0168b1",
-          "size": 2175929,
+          "sha256": "e42883da0d221259737233b9e348340e7dc9508f1c5432ee33cbd3c211a25d36",
+          "size": 2215461,
           "target": "rom",
           "format": "bps",
           "result": {
-            "sha1": "659d37ca14004cecfb8f819b3c121724970aa610",
-            "crc32": "6D0C6EE6",
-            "size": 288049760
+            "sha1": "1ebef39b04ad770012dd6cbdf3e6a7027dee1ffb",
+            "crc32": "90A04C35",
+            "size": 288070064
           },
           "published_in": null
         },
         {
           "path": "gen5_bw2/bps/Black2_UnNerf_Pokestar.nocomp.xdelta",
-          "sha256": "a4c71376a964d51fd8f08693f1dd44ea815c8f65ca27ad351f071a581fa3c392",
-          "size": 358492,
+          "sha256": "ff7db0cb8944f6dd5b16d840a50c6a047e20d9b6eeb0f170fb4c50e7a092f886",
+          "size": 386446,
           "target": "rom",
           "format": "xdelta3-nocomp",
           "result": {
-            "sha1": "659d37ca14004cecfb8f819b3c121724970aa610",
-            "crc32": "6D0C6EE6",
-            "size": 288049760
+            "sha1": "1ebef39b04ad770012dd6cbdf3e6a7027dee1ffb",
+            "crc32": "90A04C35",
+            "size": 288070064
           },
           "published_in": "91dafe70c63a"
         },
@@ -458,27 +458,27 @@
       "files": [
         {
           "path": "gen5_bw2/bps/White2_UnNerf_Pokestar.bps",
-          "sha256": "c333c3df35706c75a5cdeb1892bbd24ebf7d148f91787dc19b0195263a4cd90f",
-          "size": 2146578,
+          "sha256": "a4124b24fa9ee39a3d55fddf2bee8a9af0fabfca96765bcfa0d4132d4454ad19",
+          "size": 2185981,
           "target": "rom",
           "format": "bps",
           "result": {
-            "sha1": "77c3231565bbb13d0890f4f642fd0ee79420ca33",
-            "crc32": "F672FFF2",
-            "size": 287710304
+            "sha1": "375697833616c91a88e2cff6c9862bb06dc5dbe7",
+            "crc32": "D123ACDD",
+            "size": 287730444
           },
           "published_in": null
         },
         {
           "path": "gen5_bw2/bps/White2_UnNerf_Pokestar.nocomp.xdelta",
-          "sha256": "0dd970c38640502fc0cd83247759c773eb35593016e3f007a8fa4fd8e6caac68",
-          "size": 330271,
+          "sha256": "64df651bda8e951d34ea7f2e3660186be868dac0940e5e747df033e43baa19e7",
+          "size": 357941,
           "target": "rom",
           "format": "xdelta3-nocomp",
           "result": {
-            "sha1": "77c3231565bbb13d0890f4f642fd0ee79420ca33",
-            "crc32": "F672FFF2",
-            "size": 287710304
+            "sha1": "375697833616c91a88e2cff6c9862bb06dc5dbe7",
+            "crc32": "D123ACDD",
+            "size": 287730444
           },
           "published_in": "91dafe70c63a"
         },

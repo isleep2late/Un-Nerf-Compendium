@@ -28,3 +28,16 @@ Checked: each patch applies to its No-Intro dump and gives the output above; bot
 The capture wrapper is 58 bytes of Thumb code at arm9 0x0200408C-0x020040C5, in filler of the secure area between the SDK's live `svc; bx lr` stubs (the first build put it at 0x02004700, over one of those stubs; moved 2026-12-08). Boot and catch were then run on melonDS: in each game a wild native Pokemon was caught on the save's own route, and a placed exclusive was caught on a test copy that only points that route at the Route 5 table (zone data, no code change); both were read back and pass PKHeX legality with the right origin game, met location and ball.
 
 Builder: `block-sources/nds-gen4-5/builders/exclusives-gen5/`.
+
+## Take every choice and trade with yourself (2026-12-08, untested)
+
+The default patches now also:
+- **Take every one-of choice.** Bianca's starter case at the Aspertia lookout: talk to her again while she is there and take a starter you do not have yet. Lenora's Cover/Plume Fossil: talk to her in her study for the other one. The Battle Company boy's Miracle Seed / Mystic Water / Charcoal: talk again for the ones you have not received. Each extra uses the game's own give step (a full party or bag refuses; no PC-box path). Rivals still use the team of your first pick.
+- **Trade with yourself.** After the Route 4 trader's Cottonee/Petilil trade, talk to her again: "Want to trade with yourself?" Yes lets you pick a party Pokemon; the game's trade demo runs, the same Pokemon comes back unchanged, and the game's own (normally unused) trade-evolution step runs, so Kadabra, Machoke, Graveler, Haunter, Boldore, Gurdurr and the held-item evolutions evolve (Everstone stops it; Karrablast/Shelmet need a partner and do not). No gives her usual talk. Her real trade, every other NPC trade and link trades are unchanged.
+
+| Game | Output SHA-1 | Output CRC32 | Size |
+|---|---|---|---|
+| Black 2 | `1ebef39b04ad770012dd6cbdf3e6a7027dee1ffb` | `90A04C35` | 288070064 |
+| White 2 | `375697833616c91a88e2cff6c9862bb06dc5dbe7` | `D123ACDD` | 287730444 |
+
+Checked: each patch applies to its No-Intro dump and gives the output above; both ROMs boot on libmds from a save to the overworld; the changed trade callback was run from the patched ROMs in an ARM emulator (self trade: the party Pokemon is copied, the NPC Pokemon is not made, the evolution step runs with the trade method; NPC trade: unchanged path); the new script blocks were disassembled back. Not checked: playing it, or a PKHeX check of a Pokemon given in play (the gifts use the game's own unchanged give command). Builder: `block-sources/nds-gen4-5/builders/takeall-gen5/`.
