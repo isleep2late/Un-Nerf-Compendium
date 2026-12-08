@@ -1,6 +1,19 @@
 **UNTESTED BETA (built 2026-10-23 with no in-game test; the owner asked for an untested beta first).**
 # Following Renegade Platinum v2.0
 
+**melonDS check (libmds, 2026-12-08), Battle Tower singles, plain hack as the control:**
+
+| check | patched | plain hack |
+|---|---|---|
+| Mewtwo + Lugia + Kyogre (Lv 60) | all three entered, save prompt | "You don't have 3 eligible Pokemon", banned species named |
+| Pikachu@Leftovers x2 + Raichu picked from a 4-Pokemon party | all three entered, save prompt | not run |
+| Arceus form 10, no Plate, summary | FIRE | NORMAL (listed BANNED) |
+| Pikachu@Leftovers x3 as the whole party | **FAIL**: "You don't have 3 eligible Pokemon / ... holding different kinds of items" (no species named) | same refusal |
+
+The last row is the same gap the D/P set had: `BattleTower_CheckIfPartyIsEligible` (pokeplatinum `src/battle_tower.c`)
+still needs 3 different species/item pairs in the party before the menu opens; no site here touches it. Not checked:
+level rules, Soul Dew, formes, AbilityLock, the Hall, Castle and Arcade, link rules, hardware.
+
 The Platinum Un-Nerf set (`gen4_platinum/`) carried over to Pokemon Following Renegade Platinum v2.0. Nothing here
 has been booted or played: each patch was only re-applied to the plain hack and compared byte for byte with the
 built ROM.

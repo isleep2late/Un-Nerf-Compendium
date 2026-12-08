@@ -24140,9 +24140,800 @@
       "toggle": [
         "gen5_bw2/postgame-untested/caps/c1/bps/White2_Caps_over_UnNerf_Postgame.bps"
       ]
+    },
+    {
+      "game": "Pokemon Ultra Sun v1.2 update Un-Nerf (untested; also Supernova Sun 1.0.5)",
+      "platform": "3ds",
+      "base": {
+        "titleId": "00040000001B5000",
+        "code": {
+          "size": 5922816,
+          "crc32": "CE281B2B",
+          "sha1": "c1d248c147bf0990bbcd2f6f3fba77a8c2ac95d4"
+        },
+        "romfs": {
+          "/Battle.cro": {
+            "size": 1298432,
+            "crc32": "B0F91C1A",
+            "sha1": "273803fc5c15daef2422b1576943428b2b62cf36"
+          },
+          "/a/0/3/2": {
+            "size": 2793156,
+            "crc32": "C2FEF549",
+            "sha1": "a5ddff4f5470f860697be4aaa5743689d71ec294"
+          }
+        }
+      },
+      "files": [
+        {
+          "path": "hacks/gen7_usum/supernova-sun-1.0.5/azahar-mods/00040000001B5000/update-1.2/exefs/code.bps",
+          "sha256": "59c0be7d0ca50a1e384d829fd236f0a93ee7ecf95da77b2dacbb9d290a7d5eb1",
+          "size": 305,
+          "result": {
+            "sha1": "0880da54acaeea2e857ee1d6aba33a86b554c387",
+            "crc32": "38BF984C",
+            "size": 5922816
+          },
+          "target": "exefs/code",
+          "format": "bps",
+          "feature": "all",
+          "exclusive_group": "Pokemon Ultra Sun v1.2 code: one exefs/code patch",
+          "description": "The Un-Nerf code ported to the v1.2 update .code (forme persistence, Resort item formes, Arceus/Silvally form typing)",
+          "published_in": null
+        },
+        {
+          "path": "hacks/gen7_usum/supernova-sun-1.0.5/azahar-mods/00040000001B5000/update-1.2/exefs/code.ips",
+          "sha256": "fb832c15cdb9f5b819d2315940fd9ef30eab1521b1f2ea339f9b42c02536e86c",
+          "size": 373,
+          "result": {
+            "sha1": "0880da54acaeea2e857ee1d6aba33a86b554c387",
+            "crc32": "38BF984C",
+            "size": 5922816
+          },
+          "target": "exefs/code",
+          "format": "ips",
+          "feature": "all",
+          "exclusive_group": "Pokemon Ultra Sun v1.2 code: one exefs/code patch",
+          "description": "The same records as code.bps, as IPS",
+          "published_in": null
+        },
+        {
+          "path": "hacks/gen7_usum/supernova-sun-1.0.5/azahar-mods/00040000001B5000/update-1.2/romfs_ext/Battle.cro.bps",
+          "sha256": "6d4747d62ad47a37901f54dd3b120ff07ccc7274955e91fdea951423302f3a27",
+          "size": 257,
+          "result": {
+            "sha1": "87acdf1822fe0f88b6088b821fe72c7d695bcd04",
+            "crc32": "AC240E56",
+            "size": 1298432
+          },
+          "target": "romfs_ext/Battle.cro",
+          "format": "bps",
+          "feature": "all",
+          "description": "Prankster, Gale Wings, Parental Bond, Soul Dew, Hyperspace Fury, Dark Void and the Protean lock list, ported to the v1.2 Battle.cro",
+          "published_in": null
+        },
+        {
+          "path": "hacks/gen7_usum/supernova-sun-1.0.5/azahar-mods/00040000001B5000/update-1.2/romfs_ext/Battle.cro.ips",
+          "sha256": "84852d61bac5d8fd145908fb5800896ee6dc81d79cc2415b378f48f1e7d57bf4",
+          "size": 327,
+          "result": {
+            "sha1": "87acdf1822fe0f88b6088b821fe72c7d695bcd04",
+            "crc32": "AC240E56",
+            "size": 1298432
+          },
+          "target": "romfs_ext/Battle.cro",
+          "format": "ips",
+          "feature": "all",
+          "description": "The same records as Battle.cro.bps, as IPS",
+          "published_in": null
+        },
+        {
+          "path": "hacks/gen7_usum/supernova-sun-1.0.5/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/3/2.bps",
+          "sha256": "bffc7a955f6f57c79fb9b45cbd08c763b1c6a9d37e6f216aec3d1ff03d1ae963",
+          "size": 1971145,
+          "result": {
+            "sha1": "9ac05a894f1e402ed2cd085876b676e6a0a9ee7d",
+            "crc32": "8F9AEDDF",
+            "size": 2793156
+          },
+          "target": "romfs_ext/a/0/3/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "The v1.2 update's text archive with the Soul Dew and Gale Wings descriptions rewritten; the BPS checks the CRC-32 of its input",
+          "published_in": null
+        }
+      ],
+      "notes": [
+        "UNTESTED (wave 3, 2026-12-08): nobody has booted or played it; checked byte for byte only. Not on compendium main until the PR is merged.",
+        "Ported from the v1.0 all/ set to the v1.2 update files; the hack ships no .code or Battle.cro, so the same files serve the plain game with the 1.2 update and Supernova Sun 1.0.5 with the 1.2 update.",
+        "Azahar takes one code patch per boot: this replaces the post-game v1.2 code patch, it does not stack with it.",
+        "The Battle Tree rules (a/1/4/1) are not in the update; they come from the v1.0 all/ set baked into the base image."
+      ],
+      "readme": "hacks/gen7_usum/supernova-sun-1.0.5/README.md",
+      "draft": true,
+      "offer": "switch",
+      "recommended": [
+        "hacks/gen7_usum/supernova-sun-1.0.5/azahar-mods/00040000001B5000/update-1.2/exefs/code.bps",
+        "hacks/gen7_usum/supernova-sun-1.0.5/azahar-mods/00040000001B5000/update-1.2/romfs_ext/Battle.cro.bps",
+        "hacks/gen7_usum/supernova-sun-1.0.5/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/3/2.bps"
+      ],
+      "toggle": [
+        "hacks/gen7_usum/supernova-sun-1.0.5/azahar-mods/00040000001B5000/update-1.2/exefs/code.bps",
+        "hacks/gen7_usum/supernova-sun-1.0.5/azahar-mods/00040000001B5000/update-1.2/romfs_ext/Battle.cro.bps",
+        "hacks/gen7_usum/supernova-sun-1.0.5/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/3/2.bps"
+      ],
+      "baked": []
+    },
+    {
+      "game": "Pokemon Ultra Moon v1.2 update Un-Nerf (untested; also Penumbra Moon 1.0.5)",
+      "platform": "3ds",
+      "base": {
+        "titleId": "00040000001B5100",
+        "code": {
+          "size": 5922816,
+          "crc32": "061A17D2",
+          "sha1": "d2f0a2f9b52b30fad092a63dc2b240dfd35506e9"
+        },
+        "romfs": {
+          "/Battle.cro": {
+            "size": 1298432,
+            "crc32": "B0F91C1A",
+            "sha1": "273803fc5c15daef2422b1576943428b2b62cf36"
+          },
+          "/a/0/3/2": {
+            "size": 2793156,
+            "crc32": "C2FEF549",
+            "sha1": "a5ddff4f5470f860697be4aaa5743689d71ec294"
+          }
+        }
+      },
+      "files": [
+        {
+          "path": "hacks/gen7_usum/penumbra-moon-1.0.5/azahar-mods/00040000001B5100/update-1.2/exefs/code.bps",
+          "sha256": "c8a845e4a67726c4b993308c3ee116eadf37ae0d967ce22c66fdad255726072f",
+          "size": 305,
+          "result": {
+            "sha1": "a20fa3b7a2f02f3569ca8d284f9754540984fe07",
+            "crc32": "60030735",
+            "size": 5922816
+          },
+          "target": "exefs/code",
+          "format": "bps",
+          "feature": "all",
+          "exclusive_group": "Pokemon Ultra Moon v1.2 code: one exefs/code patch",
+          "description": "The Un-Nerf code ported to the v1.2 update .code (forme persistence, Resort item formes, Arceus/Silvally form typing)",
+          "published_in": null
+        },
+        {
+          "path": "hacks/gen7_usum/penumbra-moon-1.0.5/azahar-mods/00040000001B5100/update-1.2/exefs/code.ips",
+          "sha256": "f975ca1d476bbf937a5082253249d6101846e43415fca9a2a6e39e78f53ea61c",
+          "size": 373,
+          "result": {
+            "sha1": "a20fa3b7a2f02f3569ca8d284f9754540984fe07",
+            "crc32": "60030735",
+            "size": 5922816
+          },
+          "target": "exefs/code",
+          "format": "ips",
+          "feature": "all",
+          "exclusive_group": "Pokemon Ultra Moon v1.2 code: one exefs/code patch",
+          "description": "The same records as code.bps, as IPS",
+          "published_in": null
+        },
+        {
+          "path": "hacks/gen7_usum/penumbra-moon-1.0.5/azahar-mods/00040000001B5100/update-1.2/romfs_ext/Battle.cro.bps",
+          "sha256": "6d4747d62ad47a37901f54dd3b120ff07ccc7274955e91fdea951423302f3a27",
+          "size": 257,
+          "result": {
+            "sha1": "87acdf1822fe0f88b6088b821fe72c7d695bcd04",
+            "crc32": "AC240E56",
+            "size": 1298432
+          },
+          "target": "romfs_ext/Battle.cro",
+          "format": "bps",
+          "feature": "all",
+          "description": "Prankster, Gale Wings, Parental Bond, Soul Dew, Hyperspace Fury, Dark Void and the Protean lock list, ported to the v1.2 Battle.cro",
+          "published_in": null
+        },
+        {
+          "path": "hacks/gen7_usum/penumbra-moon-1.0.5/azahar-mods/00040000001B5100/update-1.2/romfs_ext/Battle.cro.ips",
+          "sha256": "84852d61bac5d8fd145908fb5800896ee6dc81d79cc2415b378f48f1e7d57bf4",
+          "size": 327,
+          "result": {
+            "sha1": "87acdf1822fe0f88b6088b821fe72c7d695bcd04",
+            "crc32": "AC240E56",
+            "size": 1298432
+          },
+          "target": "romfs_ext/Battle.cro",
+          "format": "ips",
+          "feature": "all",
+          "description": "The same records as Battle.cro.bps, as IPS",
+          "published_in": null
+        },
+        {
+          "path": "hacks/gen7_usum/penumbra-moon-1.0.5/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/3/2.bps",
+          "sha256": "bffc7a955f6f57c79fb9b45cbd08c763b1c6a9d37e6f216aec3d1ff03d1ae963",
+          "size": 1971145,
+          "result": {
+            "sha1": "9ac05a894f1e402ed2cd085876b676e6a0a9ee7d",
+            "crc32": "8F9AEDDF",
+            "size": 2793156
+          },
+          "target": "romfs_ext/a/0/3/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "The v1.2 update's text archive with the Soul Dew and Gale Wings descriptions rewritten; the BPS checks the CRC-32 of its input",
+          "published_in": null
+        }
+      ],
+      "notes": [
+        "UNTESTED (wave 3, 2026-12-08): nobody has booted or played it; checked byte for byte only. Not on compendium main until the PR is merged.",
+        "Ported from the v1.0 all/ set to the v1.2 update files; the hack ships no .code or Battle.cro, so the same files serve the plain game with the 1.2 update and Penumbra Moon 1.0.5 with the 1.2 update.",
+        "Azahar takes one code patch per boot: this replaces the post-game v1.2 code patch, it does not stack with it.",
+        "The Battle Tree rules (a/1/4/1) are not in the update; they come from the v1.0 all/ set baked into the base image."
+      ],
+      "readme": "hacks/gen7_usum/penumbra-moon-1.0.5/README.md",
+      "draft": true,
+      "offer": "switch",
+      "recommended": [
+        "hacks/gen7_usum/penumbra-moon-1.0.5/azahar-mods/00040000001B5100/update-1.2/exefs/code.bps",
+        "hacks/gen7_usum/penumbra-moon-1.0.5/azahar-mods/00040000001B5100/update-1.2/romfs_ext/Battle.cro.bps",
+        "hacks/gen7_usum/penumbra-moon-1.0.5/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/3/2.bps"
+      ],
+      "toggle": [
+        "hacks/gen7_usum/penumbra-moon-1.0.5/azahar-mods/00040000001B5100/update-1.2/exefs/code.bps",
+        "hacks/gen7_usum/penumbra-moon-1.0.5/azahar-mods/00040000001B5100/update-1.2/romfs_ext/Battle.cro.bps",
+        "hacks/gen7_usum/penumbra-moon-1.0.5/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/3/2.bps"
+      ],
+      "baked": []
+    },
+    {
+      "game": "rising-ruby-2.1.0 (hack on Pokemon Omega Ruby) Un-Nerf (untested)",
+      "platform": "3ds",
+      "base": {
+        "titleId": "000400000011C400",
+        "code": {
+          "size": 5439488,
+          "crc32": "56959E60",
+          "sha1": "01ac106b4439560de32a84619eaa26797f2b8c03"
+        },
+        "romfs": {
+          "/DllBattle.cro": {
+            "size": 1089536,
+            "crc32": "E78107DF",
+            "sha1": "d032c148e8553185b24adf6f4f96abf6c64f7416"
+          },
+          "/a/1/7/0": {
+            "size": 33136,
+            "crc32": "A1623931",
+            "sha1": "ca155dc5122a796bed745f5e838a281a6c711a28"
+          }
+        }
+      },
+      "files": [
+        {
+          "path": "hacks/gen6_oras/rising-ruby-2.1.0/000400000011C400/exefs/code.bps",
+          "sha256": "a4ab8c33c3aaeaea474c8e7f9e580bbe816bbe9d5f72d0c87003ef2485100f76",
+          "size": 367,
+          "result": {
+            "sha1": "c877575bb06a3354a618c8c8a593f2d652e4c5b1",
+            "crc32": "403A6746",
+            "size": 5439488
+          },
+          "target": "exefs/code",
+          "format": "bps",
+          "feature": "all",
+          "exclusive_group": "Pokemon Omega Ruby hack rising-ruby-2.1.0 code: one exefs/code patch",
+          "description": "The Pokemon Omega Ruby Un-Nerf code over the hack's own .code",
+          "published_in": null
+        },
+        {
+          "path": "hacks/gen6_oras/rising-ruby-2.1.0/000400000011C400/exefs/code.ips",
+          "sha256": "f1c3919b14fb51e107a89592c5f15296952a746ccf34647b13bed5bd2274023a",
+          "size": 416,
+          "result": {
+            "sha1": "c877575bb06a3354a618c8c8a593f2d652e4c5b1",
+            "crc32": "403A6746",
+            "size": 5439488
+          },
+          "target": "exefs/code",
+          "format": "ips",
+          "feature": "all",
+          "exclusive_group": "Pokemon Omega Ruby hack rising-ruby-2.1.0 code: one exefs/code patch",
+          "description": "The clean game's code records, unchanged (no hack byte is touched)",
+          "published_in": null
+        },
+        {
+          "path": "hacks/gen6_oras/rising-ruby-2.1.0/000400000011C400/romfs_ext/DllBattle.cro.bps",
+          "sha256": "cedaf4f8084ec57cc6d71bde49645cce7bb105f82a6cee789f1cabc3458f7534",
+          "size": 32,
+          "result": {
+            "sha1": "c8706f7acf87cfb6168514da2ba5d4d56cbe3d3d",
+            "crc32": "F1C2F4EB",
+            "size": 1089536
+          },
+          "target": "romfs_ext/DllBattle.cro",
+          "format": "bps",
+          "feature": "all",
+          "description": "The clean game's DllBattle.cro patch, unchanged (the hack ships the clean file)",
+          "published_in": null
+        },
+        {
+          "path": "hacks/gen6_oras/rising-ruby-2.1.0/000400000011C400/romfs_ext/DllBattle.cro.ips",
+          "sha256": "4fef157618786cd437b716fc4ea770b17e02476ec5a52bb0256bff087d5765f3",
+          "size": 14,
+          "result": {
+            "sha1": "c8706f7acf87cfb6168514da2ba5d4d56cbe3d3d",
+            "crc32": "F1C2F4EB",
+            "size": 1089536
+          },
+          "target": "romfs_ext/DllBattle.cro",
+          "format": "ips",
+          "feature": "all",
+          "description": "The same records, as IPS",
+          "published_in": null
+        },
+        {
+          "path": "hacks/gen6_oras/rising-ruby-2.1.0/000400000011C400/romfs_ext/a/1/7/0.bps",
+          "sha256": "28c4707714afb9dd1b9b97ba03a5acc5f1573de66598eb3bb4647397bba1a89e",
+          "size": 184,
+          "result": {
+            "sha1": "412e7fffa8a5ae482f78c144c5d096bf7a9ceb95",
+            "crc32": "0A6B996A",
+            "size": 33136
+          },
+          "target": "romfs_ext/a/1/7/0",
+          "format": "bps",
+          "feature": "all",
+          "description": "The clean game's Battle Maison rule patch, unchanged (the hack ships the clean file)",
+          "published_in": null
+        },
+        {
+          "path": "hacks/gen6_oras/rising-ruby-2.1.0/000400000011C400/romfs_ext/a/1/7/0.ips",
+          "sha256": "5caf0136a2a72fa378f84dd100af1ec1e4ea2f475819778e1016c6b375ac30fb",
+          "size": 1569,
+          "result": {
+            "sha1": "412e7fffa8a5ae482f78c144c5d096bf7a9ceb95",
+            "crc32": "0A6B996A",
+            "size": 33136
+          },
+          "target": "romfs_ext/a/1/7/0",
+          "format": "ips",
+          "feature": "all",
+          "description": "The same records, as IPS",
+          "published_in": null
+        }
+      ],
+      "notes": [
+        "UNTESTED (wave 3, 2026-12-08): nobody has booted or played it; checked byte for byte only. Not on compendium main until the PR is merged.",
+        "The baked image this set makes is byte-identical to the owner's existing '[Un-Nerf Complete]' build of the hack."
+      ],
+      "readme": "hacks/gen6_oras/rising-ruby-2.1.0/README.md",
+      "draft": true,
+      "offer": "switch",
+      "recommended": [
+        "hacks/gen6_oras/rising-ruby-2.1.0/000400000011C400/exefs/code.bps",
+        "hacks/gen6_oras/rising-ruby-2.1.0/000400000011C400/romfs_ext/DllBattle.cro.bps",
+        "hacks/gen6_oras/rising-ruby-2.1.0/000400000011C400/romfs_ext/a/1/7/0.bps"
+      ],
+      "toggle": [
+        "hacks/gen6_oras/rising-ruby-2.1.0/000400000011C400/exefs/code.bps",
+        "hacks/gen6_oras/rising-ruby-2.1.0/000400000011C400/romfs_ext/DllBattle.cro.bps",
+        "hacks/gen6_oras/rising-ruby-2.1.0/000400000011C400/romfs_ext/a/1/7/0.bps"
+      ],
+      "baked": []
+    },
+    {
+      "game": "rutile-ruby-2.2 (hack on Pokemon Omega Ruby) Un-Nerf (untested)",
+      "platform": "3ds",
+      "base": {
+        "titleId": "000400000011C400",
+        "code": {
+          "size": 5439488,
+          "crc32": "968868F4",
+          "sha1": "9ab3e8efee1d3ecd3116f80fdcdcfa646806fec0"
+        },
+        "romfs": {
+          "/DllBattle.cro": {
+            "size": 1089536,
+            "crc32": "E78107DF",
+            "sha1": "d032c148e8553185b24adf6f4f96abf6c64f7416"
+          },
+          "/a/1/7/0": {
+            "size": 33136,
+            "crc32": "A1623931",
+            "sha1": "ca155dc5122a796bed745f5e838a281a6c711a28"
+          }
+        }
+      },
+      "files": [
+        {
+          "path": "hacks/gen6_oras/rutile-ruby-2.2/000400000011C400/exefs/code.bps",
+          "sha256": "4cd82404bdaeabeefb6beb03d1e12abba8565608ba006e3d68174cacc65c0200",
+          "size": 367,
+          "result": {
+            "sha1": "81e91ac7fa4c754d6d984dd1309008b0b686a262",
+            "crc32": "802791D2",
+            "size": 5439488
+          },
+          "target": "exefs/code",
+          "format": "bps",
+          "feature": "all",
+          "exclusive_group": "Pokemon Omega Ruby hack rutile-ruby-2.2 code: one exefs/code patch",
+          "description": "The Pokemon Omega Ruby Un-Nerf code over the hack's own .code",
+          "published_in": null
+        },
+        {
+          "path": "hacks/gen6_oras/rutile-ruby-2.2/000400000011C400/exefs/code.ips",
+          "sha256": "f1c3919b14fb51e107a89592c5f15296952a746ccf34647b13bed5bd2274023a",
+          "size": 416,
+          "result": {
+            "sha1": "81e91ac7fa4c754d6d984dd1309008b0b686a262",
+            "crc32": "802791D2",
+            "size": 5439488
+          },
+          "target": "exefs/code",
+          "format": "ips",
+          "feature": "all",
+          "exclusive_group": "Pokemon Omega Ruby hack rutile-ruby-2.2 code: one exefs/code patch",
+          "description": "The clean game's code records, unchanged (no hack byte is touched)",
+          "published_in": null
+        },
+        {
+          "path": "hacks/gen6_oras/rutile-ruby-2.2/000400000011C400/romfs_ext/DllBattle.cro.bps",
+          "sha256": "cedaf4f8084ec57cc6d71bde49645cce7bb105f82a6cee789f1cabc3458f7534",
+          "size": 32,
+          "result": {
+            "sha1": "c8706f7acf87cfb6168514da2ba5d4d56cbe3d3d",
+            "crc32": "F1C2F4EB",
+            "size": 1089536
+          },
+          "target": "romfs_ext/DllBattle.cro",
+          "format": "bps",
+          "feature": "all",
+          "description": "The clean game's DllBattle.cro patch, unchanged (the hack ships the clean file)",
+          "published_in": null
+        },
+        {
+          "path": "hacks/gen6_oras/rutile-ruby-2.2/000400000011C400/romfs_ext/DllBattle.cro.ips",
+          "sha256": "4fef157618786cd437b716fc4ea770b17e02476ec5a52bb0256bff087d5765f3",
+          "size": 14,
+          "result": {
+            "sha1": "c8706f7acf87cfb6168514da2ba5d4d56cbe3d3d",
+            "crc32": "F1C2F4EB",
+            "size": 1089536
+          },
+          "target": "romfs_ext/DllBattle.cro",
+          "format": "ips",
+          "feature": "all",
+          "description": "The same records, as IPS",
+          "published_in": null
+        },
+        {
+          "path": "hacks/gen6_oras/rutile-ruby-2.2/000400000011C400/romfs_ext/a/1/7/0.bps",
+          "sha256": "28c4707714afb9dd1b9b97ba03a5acc5f1573de66598eb3bb4647397bba1a89e",
+          "size": 184,
+          "result": {
+            "sha1": "412e7fffa8a5ae482f78c144c5d096bf7a9ceb95",
+            "crc32": "0A6B996A",
+            "size": 33136
+          },
+          "target": "romfs_ext/a/1/7/0",
+          "format": "bps",
+          "feature": "all",
+          "description": "The clean game's Battle Maison rule patch, unchanged (the hack ships the clean file)",
+          "published_in": null
+        },
+        {
+          "path": "hacks/gen6_oras/rutile-ruby-2.2/000400000011C400/romfs_ext/a/1/7/0.ips",
+          "sha256": "5caf0136a2a72fa378f84dd100af1ec1e4ea2f475819778e1016c6b375ac30fb",
+          "size": 1569,
+          "result": {
+            "sha1": "412e7fffa8a5ae482f78c144c5d096bf7a9ceb95",
+            "crc32": "0A6B996A",
+            "size": 33136
+          },
+          "target": "romfs_ext/a/1/7/0",
+          "format": "ips",
+          "feature": "all",
+          "description": "The same records, as IPS",
+          "published_in": null
+        }
+      ],
+      "notes": [
+        "UNTESTED (wave 3, 2026-12-08): nobody has booted or played it; checked byte for byte only. Not on compendium main until the PR is merged.",
+        "The baked image this set makes is byte-identical to the owner's existing '[Un-Nerf Complete]' build of the hack."
+      ],
+      "readme": "hacks/gen6_oras/rutile-ruby-2.2/README.md",
+      "draft": true,
+      "offer": "switch",
+      "recommended": [
+        "hacks/gen6_oras/rutile-ruby-2.2/000400000011C400/exefs/code.bps",
+        "hacks/gen6_oras/rutile-ruby-2.2/000400000011C400/romfs_ext/DllBattle.cro.bps",
+        "hacks/gen6_oras/rutile-ruby-2.2/000400000011C400/romfs_ext/a/1/7/0.bps"
+      ],
+      "toggle": [
+        "hacks/gen6_oras/rutile-ruby-2.2/000400000011C400/exefs/code.bps",
+        "hacks/gen6_oras/rutile-ruby-2.2/000400000011C400/romfs_ext/DllBattle.cro.bps",
+        "hacks/gen6_oras/rutile-ruby-2.2/000400000011C400/romfs_ext/a/1/7/0.bps"
+      ],
+      "baked": []
+    },
+    {
+      "game": "sinking-sapphire-2.1.0 (hack on Pokemon Alpha Sapphire) Un-Nerf (untested)",
+      "platform": "3ds",
+      "base": {
+        "titleId": "000400000011C500",
+        "code": {
+          "size": 5439488,
+          "crc32": "69B809FC",
+          "sha1": "67f1a4d0f77565c38f7ea00adbabf8a3784945d5"
+        },
+        "romfs": {
+          "/DllBattle.cro": {
+            "size": 1089536,
+            "crc32": "065E1414",
+            "sha1": "492124d5e311d58bfe6c5bd4668b7fe92db50be2"
+          },
+          "/a/1/7/0": {
+            "size": 33136,
+            "crc32": "A1623931",
+            "sha1": "ca155dc5122a796bed745f5e838a281a6c711a28"
+          }
+        }
+      },
+      "files": [
+        {
+          "path": "hacks/gen6_oras/sinking-sapphire-2.1.0/000400000011C500/exefs/code.bps",
+          "sha256": "a1e47172918f035ac44a5e0928db2689789167df85f0c3f6982f14607045d214",
+          "size": 368,
+          "result": {
+            "sha1": "1bf39d73d4a94d1354f064ee7ce816834366841a",
+            "crc32": "AC2F8756",
+            "size": 5439488
+          },
+          "target": "exefs/code",
+          "format": "bps",
+          "feature": "all",
+          "exclusive_group": "Pokemon Alpha Sapphire hack sinking-sapphire-2.1.0 code: one exefs/code patch",
+          "description": "The Pokemon Alpha Sapphire Un-Nerf code over the hack's own .code",
+          "published_in": null
+        },
+        {
+          "path": "hacks/gen6_oras/sinking-sapphire-2.1.0/000400000011C500/exefs/code.ips",
+          "sha256": "c9c8c9640efe39d724071b731e7c4cb3233ca6aafb73e1216ea586e3531d483e",
+          "size": 417,
+          "result": {
+            "sha1": "1bf39d73d4a94d1354f064ee7ce816834366841a",
+            "crc32": "AC2F8756",
+            "size": 5439488
+          },
+          "target": "exefs/code",
+          "format": "ips",
+          "feature": "all",
+          "exclusive_group": "Pokemon Alpha Sapphire hack sinking-sapphire-2.1.0 code: one exefs/code patch",
+          "description": "The clean game's code records, unchanged (no hack byte is touched)",
+          "published_in": null
+        },
+        {
+          "path": "hacks/gen6_oras/sinking-sapphire-2.1.0/000400000011C500/romfs_ext/DllBattle.cro.bps",
+          "sha256": "9dbd4f1c31e2c7365b122f1c1cb47c22cc053473a96d219eae57ce8e11df250e",
+          "size": 32,
+          "result": {
+            "sha1": "1c4a69874822d74b009812fc8eb231b1ec0f9a53",
+            "crc32": "101DE720",
+            "size": 1089536
+          },
+          "target": "romfs_ext/DllBattle.cro",
+          "format": "bps",
+          "feature": "all",
+          "description": "The clean game's DllBattle.cro patch, unchanged (the hack ships the clean file)",
+          "published_in": null
+        },
+        {
+          "path": "hacks/gen6_oras/sinking-sapphire-2.1.0/000400000011C500/romfs_ext/DllBattle.cro.ips",
+          "sha256": "4fef157618786cd437b716fc4ea770b17e02476ec5a52bb0256bff087d5765f3",
+          "size": 14,
+          "result": {
+            "sha1": "1c4a69874822d74b009812fc8eb231b1ec0f9a53",
+            "crc32": "101DE720",
+            "size": 1089536
+          },
+          "target": "romfs_ext/DllBattle.cro",
+          "format": "ips",
+          "feature": "all",
+          "description": "The same records, as IPS",
+          "published_in": null
+        },
+        {
+          "path": "hacks/gen6_oras/sinking-sapphire-2.1.0/000400000011C500/romfs_ext/a/1/7/0.bps",
+          "sha256": "28c4707714afb9dd1b9b97ba03a5acc5f1573de66598eb3bb4647397bba1a89e",
+          "size": 184,
+          "result": {
+            "sha1": "412e7fffa8a5ae482f78c144c5d096bf7a9ceb95",
+            "crc32": "0A6B996A",
+            "size": 33136
+          },
+          "target": "romfs_ext/a/1/7/0",
+          "format": "bps",
+          "feature": "all",
+          "description": "The clean game's Battle Maison rule patch, unchanged (the hack ships the clean file)",
+          "published_in": null
+        },
+        {
+          "path": "hacks/gen6_oras/sinking-sapphire-2.1.0/000400000011C500/romfs_ext/a/1/7/0.ips",
+          "sha256": "5caf0136a2a72fa378f84dd100af1ec1e4ea2f475819778e1016c6b375ac30fb",
+          "size": 1569,
+          "result": {
+            "sha1": "412e7fffa8a5ae482f78c144c5d096bf7a9ceb95",
+            "crc32": "0A6B996A",
+            "size": 33136
+          },
+          "target": "romfs_ext/a/1/7/0",
+          "format": "ips",
+          "feature": "all",
+          "description": "The same records, as IPS",
+          "published_in": null
+        }
+      ],
+      "notes": [
+        "UNTESTED (wave 3, 2026-12-08): nobody has booted or played it; checked byte for byte only. Not on compendium main until the PR is merged.",
+        "The baked image this set makes is byte-identical to the owner's existing '[Un-Nerf Complete]' build of the hack."
+      ],
+      "readme": "hacks/gen6_oras/sinking-sapphire-2.1.0/README.md",
+      "draft": true,
+      "offer": "switch",
+      "recommended": [
+        "hacks/gen6_oras/sinking-sapphire-2.1.0/000400000011C500/exefs/code.bps",
+        "hacks/gen6_oras/sinking-sapphire-2.1.0/000400000011C500/romfs_ext/DllBattle.cro.bps",
+        "hacks/gen6_oras/sinking-sapphire-2.1.0/000400000011C500/romfs_ext/a/1/7/0.bps"
+      ],
+      "toggle": [
+        "hacks/gen6_oras/sinking-sapphire-2.1.0/000400000011C500/exefs/code.bps",
+        "hacks/gen6_oras/sinking-sapphire-2.1.0/000400000011C500/romfs_ext/DllBattle.cro.bps",
+        "hacks/gen6_oras/sinking-sapphire-2.1.0/000400000011C500/romfs_ext/a/1/7/0.bps"
+      ],
+      "baked": []
+    },
+    {
+      "game": "star-sapphire-2.2 (hack on Pokemon Alpha Sapphire) Un-Nerf (untested)",
+      "platform": "3ds",
+      "base": {
+        "titleId": "000400000011C500",
+        "code": {
+          "size": 5439488,
+          "crc32": "8DF5905F",
+          "sha1": "2aa1cb8631c966f3af5bbca494b4bf18e598672d"
+        },
+        "romfs": {
+          "/DllBattle.cro": {
+            "size": 1089536,
+            "crc32": "065E1414",
+            "sha1": "492124d5e311d58bfe6c5bd4668b7fe92db50be2"
+          },
+          "/a/1/7/0": {
+            "size": 33136,
+            "crc32": "A1623931",
+            "sha1": "ca155dc5122a796bed745f5e838a281a6c711a28"
+          }
+        }
+      },
+      "files": [
+        {
+          "path": "hacks/gen6_oras/star-sapphire-2.2/000400000011C500/exefs/code.bps",
+          "sha256": "805f268bcb0a1dfcab8c4be51df6f6abcb2a814c9c97451579fc0a4399c460da",
+          "size": 368,
+          "result": {
+            "sha1": "09065ddebcf31518baf4009331058baf8e3c7ef3",
+            "crc32": "48621EF5",
+            "size": 5439488
+          },
+          "target": "exefs/code",
+          "format": "bps",
+          "feature": "all",
+          "exclusive_group": "Pokemon Alpha Sapphire hack star-sapphire-2.2 code: one exefs/code patch",
+          "description": "The Pokemon Alpha Sapphire Un-Nerf code over the hack's own .code",
+          "published_in": null
+        },
+        {
+          "path": "hacks/gen6_oras/star-sapphire-2.2/000400000011C500/exefs/code.ips",
+          "sha256": "c9c8c9640efe39d724071b731e7c4cb3233ca6aafb73e1216ea586e3531d483e",
+          "size": 417,
+          "result": {
+            "sha1": "09065ddebcf31518baf4009331058baf8e3c7ef3",
+            "crc32": "48621EF5",
+            "size": 5439488
+          },
+          "target": "exefs/code",
+          "format": "ips",
+          "feature": "all",
+          "exclusive_group": "Pokemon Alpha Sapphire hack star-sapphire-2.2 code: one exefs/code patch",
+          "description": "The clean game's code records, unchanged (no hack byte is touched)",
+          "published_in": null
+        },
+        {
+          "path": "hacks/gen6_oras/star-sapphire-2.2/000400000011C500/romfs_ext/DllBattle.cro.bps",
+          "sha256": "9dbd4f1c31e2c7365b122f1c1cb47c22cc053473a96d219eae57ce8e11df250e",
+          "size": 32,
+          "result": {
+            "sha1": "1c4a69874822d74b009812fc8eb231b1ec0f9a53",
+            "crc32": "101DE720",
+            "size": 1089536
+          },
+          "target": "romfs_ext/DllBattle.cro",
+          "format": "bps",
+          "feature": "all",
+          "description": "The clean game's DllBattle.cro patch, unchanged (the hack ships the clean file)",
+          "published_in": null
+        },
+        {
+          "path": "hacks/gen6_oras/star-sapphire-2.2/000400000011C500/romfs_ext/DllBattle.cro.ips",
+          "sha256": "4fef157618786cd437b716fc4ea770b17e02476ec5a52bb0256bff087d5765f3",
+          "size": 14,
+          "result": {
+            "sha1": "1c4a69874822d74b009812fc8eb231b1ec0f9a53",
+            "crc32": "101DE720",
+            "size": 1089536
+          },
+          "target": "romfs_ext/DllBattle.cro",
+          "format": "ips",
+          "feature": "all",
+          "description": "The same records, as IPS",
+          "published_in": null
+        },
+        {
+          "path": "hacks/gen6_oras/star-sapphire-2.2/000400000011C500/romfs_ext/a/1/7/0.bps",
+          "sha256": "28c4707714afb9dd1b9b97ba03a5acc5f1573de66598eb3bb4647397bba1a89e",
+          "size": 184,
+          "result": {
+            "sha1": "412e7fffa8a5ae482f78c144c5d096bf7a9ceb95",
+            "crc32": "0A6B996A",
+            "size": 33136
+          },
+          "target": "romfs_ext/a/1/7/0",
+          "format": "bps",
+          "feature": "all",
+          "description": "The clean game's Battle Maison rule patch, unchanged (the hack ships the clean file)",
+          "published_in": null
+        },
+        {
+          "path": "hacks/gen6_oras/star-sapphire-2.2/000400000011C500/romfs_ext/a/1/7/0.ips",
+          "sha256": "5caf0136a2a72fa378f84dd100af1ec1e4ea2f475819778e1016c6b375ac30fb",
+          "size": 1569,
+          "result": {
+            "sha1": "412e7fffa8a5ae482f78c144c5d096bf7a9ceb95",
+            "crc32": "0A6B996A",
+            "size": 33136
+          },
+          "target": "romfs_ext/a/1/7/0",
+          "format": "ips",
+          "feature": "all",
+          "description": "The same records, as IPS",
+          "published_in": null
+        }
+      ],
+      "notes": [
+        "UNTESTED (wave 3, 2026-12-08): nobody has booted or played it; checked byte for byte only. Not on compendium main until the PR is merged.",
+        "The baked image this set makes is byte-identical to the owner's existing '[Un-Nerf Complete]' build of the hack."
+      ],
+      "readme": "hacks/gen6_oras/star-sapphire-2.2/README.md",
+      "draft": true,
+      "offer": "switch",
+      "recommended": [
+        "hacks/gen6_oras/star-sapphire-2.2/000400000011C500/exefs/code.bps",
+        "hacks/gen6_oras/star-sapphire-2.2/000400000011C500/romfs_ext/DllBattle.cro.bps",
+        "hacks/gen6_oras/star-sapphire-2.2/000400000011C500/romfs_ext/a/1/7/0.bps"
+      ],
+      "toggle": [
+        "hacks/gen6_oras/star-sapphire-2.2/000400000011C500/exefs/code.bps",
+        "hacks/gen6_oras/star-sapphire-2.2/000400000011C500/romfs_ext/DllBattle.cro.bps",
+        "hacks/gen6_oras/star-sapphire-2.2/000400000011C500/romfs_ext/a/1/7/0.bps"
+      ],
+      "baked": []
     }
   ],
   "published_main": "00fffb470ee3",
   "rows_note": "2026-10-24 (S8-27-c): the FireRed and LeafGreen rev 0 rows (3 files each) added from the hack-unnerf patch files; they are not on compendium main, so published_in is null and the app lists them as waiting for GIGA (no switch) until the compendium is published and mark-published.py runs again.",
-  "draft_note": "2026-12-02 (v104 quant6 merge 6): 218 post-game and draft entries (868 files) from the unc-gbjp work folders, all published_in null; the newest build of each game comes first and every earlier build stays, so an image patched with it is still recognised; the level 255 and EV total builds (48 entries in folders named postgame-untested/caps, and 144 files with a caps feature inside the Gens 6-7 entries) come after every other draft and are never the recommended pick, so the pick for a clean game is unchanged; the Space World files live under gen2_spaceworld/postgame-untested. Left out: NovaSun q7 (azahar-mods/all/hack-NovaSun/0004000000164800): the hack ships the clean game's code (S v1.0), so it gets no entry of its own and the clean game's entries describe its files byte for byte: exefs/code.ips is a row of Pokemon Sun post-game v1.0 (untested); romfs_ext/a/0/9/2.bps is a row of Pokemon Sun post-game v1.0 (untested); UmbraMoon q7 (azahar-mods/all/hack-UmbraMoon/0004000000175E00): the hack ships the clean game's code (M v1.0), so it gets no entry of its own and the clean game's entries describe its files byte for byte: exefs/code.ips is a row of Pokemon Moon post-game v1.0 (untested); romfs_ext/a/0/9/2.bps is a row of Pokemon Moon post-game v1.0 (untested); SupernovaSun q7 (azahar-mods/all/hack-SupernovaSun/00040000001B5000): the hack ships the clean game's code (US v1.0), so it gets no entry of its own and the clean game's entries describe its files byte for byte: exefs/code.ips is a row of Pokemon Ultra Sun post-game v1.0 (untested); romfs_ext-for-v1.0/a/0/9/2.bps is a row of Pokemon Ultra Sun post-game v1.0 (untested); romfs_ext/a/0/9/2.bps is a row of Pokemon Ultra Sun post-game v1.2 (untested); PenumbraMoon q7 (azahar-mods/all/hack-PenumbraMoon/00040000001B5100): the hack ships the clean game's code (UM v1.0), so it gets no entry of its own and the clean game's entries describe its files byte for byte: exefs/code.ips is a row of Pokemon Ultra Moon post-game v1.0 (untested); romfs_ext-for-v1.0/a/0/9/2.bps is a row of Pokemon Ultra Moon post-game v1.0 (untested); romfs_ext/a/0/9/2.bps is a row of Pokemon Ultra Moon post-game v1.2 (untested)"
+  "draft_note": "2026-12-02 (v104 quant6 merge 6): 218 post-game and draft entries (868 files) from the unc-gbjp work folders, all published_in null; the newest build of each game comes first and every earlier build stays, so an image patched with it is still recognised; the level 255 and EV total builds (48 entries in folders named postgame-untested/caps, and 144 files with a caps feature inside the Gens 6-7 entries) come after every other draft and are never the recommended pick, so the pick for a clean game is unchanged; the Space World files live under gen2_spaceworld/postgame-untested. Left out: NovaSun q7 (azahar-mods/all/hack-NovaSun/0004000000164800): the hack ships the clean game's code (S v1.0), so it gets no entry of its own and the clean game's entries describe its files byte for byte: exefs/code.ips is a row of Pokemon Sun post-game v1.0 (untested); romfs_ext/a/0/9/2.bps is a row of Pokemon Sun post-game v1.0 (untested); UmbraMoon q7 (azahar-mods/all/hack-UmbraMoon/0004000000175E00): the hack ships the clean game's code (M v1.0), so it gets no entry of its own and the clean game's entries describe its files byte for byte: exefs/code.ips is a row of Pokemon Moon post-game v1.0 (untested); romfs_ext/a/0/9/2.bps is a row of Pokemon Moon post-game v1.0 (untested); SupernovaSun q7 (azahar-mods/all/hack-SupernovaSun/00040000001B5000): the hack ships the clean game's code (US v1.0), so it gets no entry of its own and the clean game's entries describe its files byte for byte: exefs/code.ips is a row of Pokemon Ultra Sun post-game v1.0 (untested); romfs_ext-for-v1.0/a/0/9/2.bps is a row of Pokemon Ultra Sun post-game v1.0 (untested); romfs_ext/a/0/9/2.bps is a row of Pokemon Ultra Sun post-game v1.2 (untested); PenumbraMoon q7 (azahar-mods/all/hack-PenumbraMoon/00040000001B5100): the hack ships the clean game's code (UM v1.0), so it gets no entry of its own and the clean game's entries describe its files byte for byte: exefs/code.ips is a row of Pokemon Ultra Moon post-game v1.0 (untested); romfs_ext-for-v1.0/a/0/9/2.bps is a row of Pokemon Ultra Moon post-game v1.0 (untested); romfs_ext/a/0/9/2.bps is a row of Pokemon Ultra Moon post-game v1.2 (untested)",
+  "wave3_note": "2026-12-08 (UNC wave 3 item 11): 6 untested entries (34 files): the Un-Nerf ported to the Ultra Sun / Ultra Moon v1.2 update (Supernova Sun / Penumbra Moon), and the OR/AS set for Rising Ruby, Rutile Ruby, Sinking Sapphire and Star Sapphire; published_in null."
 }
