@@ -2738,6 +2738,216 @@
       }
     },
     {
+      "package": "unify-20261208",
+      "key": "scarlet",
+      "game": "Pokemon Scarlet",
+      "platform": "switch",
+      "titleId": "0100A3D008C5C000",
+      "baseUpdate": "3.0.1",
+      "zip": {
+        "name": "is2l-scarlet-3.0.1-unify-20261208.zip",
+        "sha1": "c5c3a3ac854c2af2c6bbcd94e5d075fa5ea91e86",
+        "sha256": "af5bedd8defabe10804d2958ad0bd21ac2d9cf9847a23eb933874391e074346f",
+        "size": 14107783
+      },
+      "modSet": "253c28106a2300d053c9339a82374f032e50290aefae13e7b2a5f5df3553df10",
+      "files": [
+        {
+          "path": "romfs/arc/data.trpfd",
+          "sha1": "d6b8867b9116e18fefc13c76ec2257c1bb56625d",
+          "sha256": "798b47f164a4636260f3682ed7a74a0cfbd20dd5dd42d47ac1ddbd43788d287d",
+          "size": 20266440
+        },
+        {
+          "path": "romfs/avalon/data/personal_array.bin",
+          "sha1": "79928e6fb76741fb5593c9e712d215f68a426002",
+          "sha256": "4526151ad38057f70f4d4f329ab09028551b13e82adefefc4f1396a0450ec08e",
+          "size": 412572
+        },
+        {
+          "path": "romfs/script/lua/bin/release/main/main.blua",
+          "sha1": "5745b0d25baec1a365e4911bd5e95cacdde65308",
+          "sha256": "0233f083c63559071aa0ba076ab82a94c1f2aae10be569e71dfb271070a1b5d7",
+          "size": 12915297
+        },
+        {
+          "path": "romfs/script/lua/bin/release/main_dynamic/main_dynamic.blua",
+          "sha1": "33900928bb2a9a20bed9a1354cb3fc88d3cc00e4",
+          "sha256": "db07981012ae286d37d05596ae2ab370c2817b3322386fc9edaf5eb70f109935",
+          "size": 5351026
+        },
+        {
+          "path": "romfs/world/data/encount/pokedata/pokedata/pokedata_array.bin",
+          "sha1": "880bb69274380eb41d22c7891d7f814158defa32",
+          "sha256": "f1b91b3145fad126ad013b52219bc3ec62f1d0740d935eb0e831b95c677b96ca",
+          "size": 59000
+        },
+        {
+          "path": "romfs/world/data/encount/pokedata/pokedata_su1/pokedata_su1_array.bin",
+          "sha1": "4708be6e79a1785c4c3a8c729d5489a3802dc9af",
+          "sha256": "2998094bde791776358b4def223b3921469467fafaf1841d982cd1f35d0d02ea",
+          "size": 34740
+        },
+        {
+          "path": "romfs/world/data/encount/pokedata/pokedata_su2/pokedata_su2_array.bin",
+          "sha1": "78027ea6f39b00b74827b9701873aa7f1197c4c4",
+          "sha256": "d9635bb9e8f29abe8fc1cf79de1c1769ffe25266f852b0b07fa6a3147f6b1825",
+          "size": 36800
+        },
+        {
+          "path": "romfs/world/data/trainer/trdata/trdata_array.bin",
+          "sha1": "7d1ab0710ca89c9a254760c7ed5c0e8249c5dcb3",
+          "sha256": "2b838a704f75f62ad8573c6b9a219225f1ed06837b3963e06da5a36b7bff7713",
+          "size": 651017
+        }
+      ],
+      "draft": true,
+      "published_in": null,
+      "recipe": {
+        "name": "is2l-scarlet-3.0.1-unify-20261208.recipe.zip",
+        "path": "switch-recipes/unify-20261208/is2l-scarlet-3.0.1-unify-20261208.recipe.zip",
+        "sha1": "6555c5a6f1960a2ec8da8f07f387751fb11fbb17",
+        "sha256": "d59530b154c34994850b70d828d99ffa4920650d08638f37597d43c8b5d35db6",
+        "size": 153270
+      }
+    },
+    {
+      "package": "unify-20261208",
+      "key": "violet",
+      "game": "Pokemon Violet",
+      "platform": "switch",
+      "titleId": "01008F6008C5E000",
+      "baseUpdate": "3.0.1",
+      "zip": {
+        "name": "is2l-violet-3.0.1-unify-20261208.zip",
+        "sha1": "69bf294483bd33be0e1378a0b361988bdbe96c3c",
+        "sha256": "39f4d5a07af6324a4947f2f1b64a968d69cb89001a90d37530760e3fb98fe197",
+        "size": 14107866
+      },
+      "modSet": "b0e9e2d682e72e5c5d7e986b41b601af6a66b72f150893222713757190d72b66",
+      "files": [
+        {
+          "path": "romfs/arc/data.trpfd",
+          "sha1": "d6b8867b9116e18fefc13c76ec2257c1bb56625d",
+          "sha256": "798b47f164a4636260f3682ed7a74a0cfbd20dd5dd42d47ac1ddbd43788d287d",
+          "size": 20266440
+        },
+        {
+          "path": "romfs/avalon/data/personal_array.bin",
+          "sha1": "79928e6fb76741fb5593c9e712d215f68a426002",
+          "sha256": "4526151ad38057f70f4d4f329ab09028551b13e82adefefc4f1396a0450ec08e",
+          "size": 412572
+        },
+        {
+          "path": "romfs/script/lua/bin/release/main/main.blua",
+          "sha1": "5745b0d25baec1a365e4911bd5e95cacdde65308",
+          "sha256": "0233f083c63559071aa0ba076ab82a94c1f2aae10be569e71dfb271070a1b5d7",
+          "size": 12915297
+        },
+        {
+          "path": "romfs/script/lua/bin/release/main_dynamic/main_dynamic.blua",
+          "sha1": "33900928bb2a9a20bed9a1354cb3fc88d3cc00e4",
+          "sha256": "db07981012ae286d37d05596ae2ab370c2817b3322386fc9edaf5eb70f109935",
+          "size": 5351026
+        },
+        {
+          "path": "romfs/world/data/encount/pokedata/pokedata/pokedata_array.bin",
+          "sha1": "880bb69274380eb41d22c7891d7f814158defa32",
+          "sha256": "f1b91b3145fad126ad013b52219bc3ec62f1d0740d935eb0e831b95c677b96ca",
+          "size": 59000
+        },
+        {
+          "path": "romfs/world/data/encount/pokedata/pokedata_su1/pokedata_su1_array.bin",
+          "sha1": "4708be6e79a1785c4c3a8c729d5489a3802dc9af",
+          "sha256": "2998094bde791776358b4def223b3921469467fafaf1841d982cd1f35d0d02ea",
+          "size": 34740
+        },
+        {
+          "path": "romfs/world/data/encount/pokedata/pokedata_su2/pokedata_su2_array.bin",
+          "sha1": "78027ea6f39b00b74827b9701873aa7f1197c4c4",
+          "sha256": "d9635bb9e8f29abe8fc1cf79de1c1769ffe25266f852b0b07fa6a3147f6b1825",
+          "size": 36800
+        },
+        {
+          "path": "romfs/world/data/trainer/trdata/trdata_array.bin",
+          "sha1": "7ffe04623de56ca966d0ca8512eb89adaa9f6a79",
+          "sha256": "9c4a1f552b64158099a4e3938a5f645bb23aad53ae13d773ef0c80f038e1df78",
+          "size": 651017
+        }
+      ],
+      "draft": true,
+      "published_in": null,
+      "recipe": {
+        "name": "is2l-violet-3.0.1-unify-20261208.recipe.zip",
+        "path": "switch-recipes/unify-20261208/is2l-violet-3.0.1-unify-20261208.recipe.zip",
+        "sha1": "a6a396651edb985c28ad40c2395a4ed9e63eb9ec",
+        "sha256": "8d9b36e52895d52c53b52ea33ffe93ae011491f954fd05a7e6c14647c1e77a27",
+        "size": 153327
+      }
+    },
+    {
+      "package": "unify-20261208",
+      "key": "legends-arceus",
+      "game": "Pokemon Legends: Arceus",
+      "platform": "switch",
+      "titleId": "01001F5010DFA000",
+      "baseUpdate": "1.1.1",
+      "zip": {
+        "name": "is2l-legends-arceus-1.1.1-unify-20261208.zip",
+        "sha1": "01e7b056601826b7dde6c47bfd6fd0406a1f35d2",
+        "sha256": "9ba462485e6146e4a937b74a305dcb3d8b58562b0697d73b9395b0262040fef1",
+        "size": 4088779
+      },
+      "modSet": "b05ed6018ef3f302ec9e5ef6629cbad7d02fafc265d3888c926a11f253eb046d",
+      "files": [
+        {
+          "path": "romfs/bin/archive/field/resident_release.gfpak",
+          "sha1": "aeea6d88e70c7f7d1f60127ee7b363db1f5dceaf",
+          "sha256": "8003719ba7e96b17e03d9343e0e986a7c44bd087532ec244b58bb350fa596d19",
+          "size": 4247328
+        },
+        {
+          "path": "romfs/bin/event/event_progress/trigger/trigger_chap10d.bin",
+          "sha1": "1d71c3b6bbca6e0dfc45ea315df00d2b53b13972",
+          "sha256": "827f1b7c38fa54e97bd3c11a4abaa180f31f975edfb7515a295c1944bfaf2657",
+          "size": 5100
+        },
+        {
+          "path": "romfs/bin/event/event_progress/trigger/trigger_global.bin",
+          "sha1": "a902191d6f043488cb02bbaffc7e4bc97d73041a",
+          "sha256": "7caa90dda043e1f7af333daa33dce89ffcecd26e51f685aba6be23d8abef1c95",
+          "size": 54304
+        },
+        {
+          "path": "romfs/bin/event/event_progress/trigger/trigger_quest_sub199.bin",
+          "sha1": "81da8652a3c2fbce7eb1dbfeaf89be1eaaf31c7c",
+          "sha256": "e36fdb519a09b1e8c0b49e22d593a12ae594dea580e9c29b3ccd9869b1cef4c3",
+          "size": 5279
+        },
+        {
+          "path": "romfs/bin/haxe/release/event/ev_sub199_0000.blua",
+          "sha1": "a96a7b8e33b794f2de87b736efb8ef72bc78a24c",
+          "sha256": "f9cfcba996d529bc0084b4396b4f64595bdd9e6e2c9c2cfe5c7f62658d151ff2",
+          "size": 119051
+        },
+        {
+          "path": "romfs/bin/pokemon/data/poke_event_encount.bin",
+          "sha1": "6ecbb4e9337358cccccf423b1c86a89d9cb62402",
+          "sha256": "42eb2682e2b47c4da3304cb7d89459d0af9c1eb15ba18fc3fc1be703152222e9",
+          "size": 62780
+        }
+      ],
+      "draft": true,
+      "published_in": null,
+      "recipe": {
+        "name": "is2l-legends-arceus-1.1.1-unify-20261208.recipe.zip",
+        "path": "switch-recipes/unify-20261208/is2l-legends-arceus-1.1.1-unify-20261208.recipe.zip",
+        "sha1": "f5f7fd5a7b11cb9967b467d8573b18890fd1c437",
+        "sha256": "2b563694c52faba54a7ac0370c05bd7d2aaa20703630e87bb254b01f35a98523",
+        "size": 142481
+      }
+    },
+    {
       "package": "b3-20261202",
       "key": "sword",
       "game": "Pokemon Sword",

@@ -108,6 +108,80 @@
      "sha256": "ff549b314ce6605dbd606b37ce50a59259bd2793dab61378dabea070b01b6f69"
     }
    ]
+  },
+  {
+   "title_id": "0100A3D008C5C000",
+   "game": "Pokémon Scarlet",
+   "required_update": "v3.0.1",
+   "build_id": "421C5411B487EB4D049DD065FEC9547773E8E598",
+   "files": [
+    {
+     "mod": "UNC",
+     "name": "is2l-unc.pchtxt",
+     "path": "gen9_sv/unified/0100A3D008C5C000/exefs/is2l-unc.pchtxt",
+     "sha256": "013ae8c4bc9ab9629bd10c5ff604d8907d5392fc038d434794ffd724070d6dd3"
+    },
+    {
+     "mod": "UNC",
+     "name": "subsdk9",
+     "path": "gen9_sv/unified/0100A3D008C5C000/exefs/subsdk9",
+     "sha256": "cf7bd64d1e92681088eb7fa3c004223cf66bd3ad627cc4229f091aabf78b395c"
+    }
+   ]
+  },
+  {
+   "title_id": "01008F6008C5E000",
+   "game": "Pokémon Violet",
+   "required_update": "v3.0.1",
+   "build_id": "709BFD66115298640155FCC4979DBA151C7CC79A",
+   "files": [
+    {
+     "mod": "UNC",
+     "name": "is2l-unc.pchtxt",
+     "path": "gen9_sv/unified/01008F6008C5E000/exefs/is2l-unc.pchtxt",
+     "sha256": "a1686d4da2d36ff6e07269d4cb801a91993a6fa385036cd8448fb65f27237f6c"
+    },
+    {
+     "mod": "UNC",
+     "name": "subsdk9",
+     "path": "gen9_sv/unified/01008F6008C5E000/exefs/subsdk9",
+     "sha256": "ec3b79db313f4c034878e220d41e9dfc9a2c565a739759c315c071af99b4d29c"
+    }
+   ]
+  },
+  {
+   "title_id": "01001F5010DFA000",
+   "game": "Pokémon Legends: Arceus",
+   "required_update": "v1.1.1",
+   "build_id": "AEE8F150DDA1B5A838806E1A5EA6827AD9F3C51E",
+   "files": [
+    {
+     "mod": "UNC",
+     "name": "is2l-unc.pchtxt",
+     "path": "legends_arceus/unified/01001F5010DFA000/exefs/is2l-unc.pchtxt",
+     "sha256": "6a75f8826261a646f188c3da91f220e611cf3b97aa8867ecc927525fe8d47bfd"
+    },
+    {
+     "mod": "UNC",
+     "name": "subsdk9",
+     "path": "legends_arceus/unified/01001F5010DFA000/exefs/subsdk9",
+     "sha256": "83b92153599d4583247711db71b0ce500f636ba035d25e3d58aab31b55553be1"
+    }
+   ]
+  },
+  {
+   "title_id": "0100F43008C44000",
+   "game": "Pokémon Legends: Z-A",
+   "required_update": "v1.0.1",
+   "build_id": "7222E13ECF6ADB3249B5DD5C57FA40B102245FCE",
+   "files": [
+    {
+     "mod": "UNC",
+     "name": "is2l-unc.pchtxt",
+     "path": "legends_za/unified/0100F43008C44000/exefs/is2l-unc.pchtxt",
+     "sha256": "bd7f459173c3131e50e34f1c60e1d9819ba362f9cdcd89d37890f380e876c89b"
+    }
+   ]
   }
  ]
 }
