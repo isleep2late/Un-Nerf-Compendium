@@ -125,6 +125,10 @@ def text(t):
     while i < len(t):
         if t[i] == '{':
             j = t.index('}', i)
+            if t[i + 1:j] == 'KEEP':
+                out += [0xFFFE, 0x200, 1, 0]
+                i = j + 1
+                continue
             m = re.match(r'STRVAR_1 (\d+), (\d+), (\d+)$', t[i + 1:j])
             if not m:
                 raise SystemExit('bad text code %s' % t[i:j + 1])

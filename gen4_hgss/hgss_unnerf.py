@@ -8,19 +8,19 @@ except ImportError:
     cc = None
 
 NDSPY = "4.2.0"
-FEATURES = ["banlist", "clauses", "souldew", "arceus", "formes", "exclusives"]
+FEATURES = ["banlist", "clauses", "souldew", "arceus", "formes", "exclusives", "takeall"]
 
 GAMES = {
     'IPKE': {
         "name": 'heartgold',
         "clean_sha1": '4fcded0e2713dc03929845de631d0932ea2b5a37',
-        "out_sha1": '115d26148810d823f9b46e87294bf588a15881fc',
+        "out_sha1": 'bed05fd1647163451378c2695d9607afc4878c56',
         "clean_name": 'Pokemon - HeartGold Version (USA).nds',
     },
     'IPGE': {
         "name": 'soulsilver',
         "clean_sha1": 'f8dc38ea20c17541a43b58c5e6d18c1732c7e582',
-        "out_sha1": '715b49239aa744769be0469773a0233e147b78e7',
+        "out_sha1": '76f8e0e899f71d45d1e420ef07a4006649546e75',
         "clean_name": 'Pokemon - SoulSilver Version (USA).nds',
     },
 }
@@ -70,6 +70,24 @@ X4 = {
         "enc": '25,20,2500,3a00;25,38,2500,3a00;25,3A,2500,3a00;25,3E,2500,3a00;25,50,2500,3a00;26,20,2500,3a00;26,38,2500,3a00;26,3A,2500,3a00;26,3E,2500,3a00;26,44,a300,a700;26,48,a300,a700;26,50,2500,3a00;26,54,a300,a700;26,56,a300,a700;26,58,a300,a700;26,5A,a300,a700;42,6E,4900,e200;42,72,4900,e200;67,1C,4b00,cf00;67,1E,4b00,cf00;67,20,d800,e700;67,34,4b00,cf00;67,36,4b00,cf00;67,38,d800,e700;67,4C,4b00,cf00;67,4E,4b00,cf00;67,50,d800,e700;79,1C,d900,e800;79,34,d900,e800;79,4C,d900,e800;80,1C,d900,e800;80,34,d900,e800;80,4C,d900,e800;81,1C,d900,e800;81,34,d900,e800;81,4C,d900,e800;85,1C,d900,e800;85,34,d900,e800;85,4C,d900,e800;86,16,d900,e800;86,2E,d900,e800;86,46,d900,e800;87,20,d900,e800;87,38,d900,e800;87,50,d900,e800;88,1C,d900,e800;88,34,d900,e800;88,4C,d900,e800;89,1C,d900,e800;89,34,d900,e800;89,4C,d900,e800;102,20,2500,3a00;102,38,2500,3a00;102,50,2500,3a00;102,56,2500,3a00;105,1C,d900,e800;105,34,d900,e800;105,4C,d900,e800;110,1C,d900,e800;110,34,d900,e800;110,4C,d900,e800;112,26,a600,a700;112,46,a300,a700;112,4A,a300,a700;112,54,a400,a800;112,58,0e00,a800;112,5A,0d00,a700;117,1C,2500,3a00;117,34,2500,3a00;117,36,2500,3a00;117,3E,2500,3a00;117,4C,2500,3a00;118,20,2500,3a00;118,38,2500,3a00;118,54,2500,3a00;119,14,1300,3800;119,26,1400,3900;119,2A,1400,3900;119,2C,1300,3800;119,3E,1400,3900;119,42,1400,3900;119,44,1300,3800;119,48,1300,3800;119,56,1400,3900;119,5A,1400,3900;134,1C,d900,e800;134,34,d900,e800;134,4C,d900,e800;135,1C,d900,e800;135,34,d900,e800;135,4C,d900,e800;136,26,a600,a700;136,46,a300,a700;136,4A,a300,a700;136,54,a400,a800;136,58,0e00,a800;136,5A,0d00,a700;139,1A,3500,3900;139,32,3500,3900',
         "species": [56, 57, 58, 167, 168, 207, 226, 231, 232],
     },
+}
+
+TAKEALL = {
+    "scr": 'a/0/1/2', "msg": 'a/0/2/7',
+    "cave": 0x01FF86A0, "arena_literal": 0x020D2C68,
+    "task_literal": 0x02067A5C, "task_old": '0206795d', "task_new": '01ff86a1',
+    "blob": 'f0b591b0050057f0d3ff8368040028001b0602d46ff052f91ae057f0c7ff7f23a768c6681f4063680893002b12d12300a26a0c330192626a009221683a0061f253faa16a606a79f0d1f801236360002011b0f0bd089b042b46d130007cf002f9390000277bf09eff3a00062109900f9775f016ff0faa030400923800012209991b0c78f087fb0a90b8423dd0c0221a219202032022f0ecf8300030f0b5fb0b9030008ff0a1fd0c90300031f073ff0d90300080f023f80500300034f0fbfb1a230693089b039005930f9b380004930d9b0a9a01930c9b0999009302950b9b7df07df94023e060b1e7089b402b0cd1e0687df0d4fa0028aad0e0687df0d7fa1a2022f010f904236360280083e7',
+    "scripts": [
+        (740, '08593ab8fd67f2aea46acac153d12c1637f7da61', [(46, '02'), (1578, 'ff7f'), (1591, 'ff7f'), (1752, 'ff7f'), (1765, 'ff7f'), (1926, 'ff7f'), (1939, 'ff7f')], ''),
+        (837, '0f948669ac6f0362e8d403fc5f1d708a620b6ac2', [(566, '1a000803000016000c0000'), (717, '1a00ac020000160002'), (729, '0000'), (755, '1600cf020000')], '200030021c000108000000ef021100ff000000200031021c000108000000ef021200ff000100200032021c000108000000ef021300ff0002001b008900048005000000000000000c8011000480fc001d00011c00000011000480ff001d0001150000001100048002011d00010e0000001b001e0030021b001e0031021b001e0032021b00200030021c000025000000200031021c00001a000000200032021c00000f0000002d0016350082010c80160004fdffff2d001f3200350029003041030061000200'),
+        (843, 'f6b402c841d48ce9d2219ecdd118c97f6b8b1c3a', [(563, '210f')], 'ce0001401100014098001d000141000000110001409b001d00013a000000110001409e001d00013300000020008c011c00002e00000020008d011c00002300000020008e011c000018000000160087f1ffff1e008c011b001e008d011b001e008e011b002d006aea02ee0201010001048020008c011c000108000000ef026b00ff00000020008d011c000108000000ef026c00ff00010020008e011c000108000000ef026d00ff000200ef026e00ff000300f002eb021100048002001c0002a30000004c010c8011000c8006001c0001870000001100048000001c0001200000001100048001001c0001230000001100048002001c0001260000001600650000001e008c012900048098001600200000001e008d01290004809b001600100000001e008e01290004809e00160000000000be0000ca000104800000002d006f4e00a3044f008900048005000000000000000c8032003500610002002d00703200350061000200350061000200'),
+        (864, '4aff4c901e4152eda0d706091ef8899f03da9873', [(31, 'b9')], '2d0006ea02ec020c80eb0211000c8000001c0005c9ffffff3500ae000600010000000000af0036025f010c809600ae000600010001000000af0011000c80ff001c0001390000002a0004800c806201048005801100058000001c00012000000011000580ee011c000113000000d60100270004808000d9010480da016100020061000200'),
+    ],
+    "messages": [
+        (537, 'c533e12c9fddd1299283c941fea7a4526cd3ab87', ['012d01530151014901de014601450147014f01de014d014a01de015d0153015901de015b015301590150014801de0150014d014f0149e0000145015201530158014c0149015601de01530152014901aeffff']),
+        (543, 'ac7e06ebf8c08a0936bdd0be4c9f574f9412ce83', ['013a01560153014a0149015701570153015601de012f0150015101de01570145014d014801de015d0153015901de01510145015d01de01580145014f0149e0000145015201530158014c0149015601de013a0153014f018801510153015201ae01de0141014c014d0147014c01de01530152014901acfffe020000010000ffff', '012d0132013301350139013c0133013e012bffff', '012d01430138012e012b013b013f01330136ffff', '013e0139013e0139012e01330136012fffff', '013b013f0133013effff', 'fffe010300020000000001de0156014901470149014d015a0149014801de0158014c0149e000fffe010000020001000001de014a01560153015101de013a01560153014a0149015701570153015601de012f0150015101abffff', '01430153015901de01470145015201b3015801de0147014501560156015d01de01450152015d01de015101530156014901de013a0153014f0188015101530152e000015b014d0158014c01de015d0153015901de0156014d014b014c015801de01520153015b01aeffff']),
+        (562, 'ccae817f05cf1396f7d3833731cba24451c7e505', ['014101450152015801de0158015301de0158015601450148014901de015b014d0158014c01de015d015301590156015701490150014a01ace000014301530159015601de013a0153014f018801510153015201de0147015301510149015701de0156014d014b014c015801de014601450147014f01abfffe020000010000ffff']),
+    ],
 }
 
 
@@ -203,8 +221,11 @@ def repack(d, reg, m, starts):
             room = min(x for x in starts + [u32(d, 0x50)] if x > m["off"]) - m["off"]
             oend = m["off"] + len(old)
             footer = bytes(d[oend:oend + 12]) if d[oend:oend + 4] == bytes.fromhex("2106c0de") else b""
+            moved = ""
             if len(comp) + len(footer) > room:
-                raise SystemExit("arm9 recompressed to %X bytes, more than the %X bytes before the next file; nothing written" % (len(comp), room))
+                need = m["off"] + len(comp) + len(footer)
+                moved = make_room(d, need)
+                room = need - m["off"]
             mp = data.find(MP_MAGIC) - 0x1C
             edited = bytearray(data)
             struct.pack_into("<I", edited, mp + 0x14, m["ram"] + len(comp))
@@ -222,7 +243,7 @@ def repack(d, reg, m, starts):
             d[m["off"]:m["off"] + len(new)] = new
             d[m["off"] + len(new):m["off"] + len(new) + len(footer)] = footer
             struct.pack_into("<I", d, 0x2C, len(new))
-            return "arm9: recompressed %X bytes (retail %X), grown into the free space before the next file" % (len(new), len(old))
+            return "arm9: recompressed %X bytes (retail %X), grown into the free space before the next file%s" % (len(new), len(old), moved)
         if new[:0x4000] != old[:0x4000]:
             raise SystemExit("arm9: first 0x4000 bytes changed; nothing written")
         check_packed(new, data, 'arm9')
@@ -244,9 +265,37 @@ def repack(d, reg, m, starts):
     d[s:s + len(comp)] = comp
     if s + len(comp) < en:
         d[s + len(comp):en] = b"\xff" * (en - s - len(comp))
-    struct.pack_into("<I", d, m["entry"] + 0x1C, (m["cw"] & 0xFF000000) | len(comp))
+    struct.pack_into("<I", d, overlay_entry(d, oid) + 0x1C, (m["cw"] & 0xFF000000) | len(comp))
     struct.pack_into("<I", d, u32(d, 0x48) + 8 * m["fid"] + 4, s + len(comp))
     return "overlay %d: recompressed %X bytes (retail %X) at the same offset %X, FAT end and overlay table size updated" % (oid, len(comp), len(old), s)
+
+
+def make_room(d, need):
+    ovt, ovtsz = u32(d, 0x50), u32(d, 0x54)
+    fat, fatsz = u32(d, 0x48), u32(d, 0x4C)
+    if any(ovt <= x < need for x in (u32(d, 0x40), fat, u32(d, 0x30), u32(d, 0x68))):
+        raise SystemExit("a fixed ROM item sits where ARM9 must grow; nothing written")
+    items = [("ovt", None, ovt, ovt + ovtsz)]
+    for i in range(fatsz // 8):
+        st, en = struct.unpack_from("<2I", d, fat + 8 * i)
+        if en > st and ovt <= st < need:
+            items.append(("file", i, st, en))
+    cur = (u32(d, 0x80) + 0x1FF) & ~0x1FF
+    out = []
+    for kind, i, st, en in sorted(items, key=lambda t: t[2]):
+        blob = bytes(d[st:en])
+        if cur + len(blob) > len(d) or set(d[cur:cur + len(blob)]) - {0xFF, 0x00}:
+            raise SystemExit("no free room at the ROM end; nothing written")
+        d[cur:cur + len(blob)] = blob
+        d[st:en] = b"\xff" * (en - st)
+        if kind == "ovt":
+            struct.pack_into("<I", d, 0x50, cur)
+        else:
+            struct.pack_into("<2I", d, fat + 8 * i, cur, cur + len(blob))
+        out.append("%s %s %X -> %X" % (kind, "" if i is None else i, st, cur))
+        cur = (cur + len(blob) + 0x1FF) & ~0x1FF
+    struct.pack_into("<I", d, 0x80, max(u32(d, 0x80), cur))
+    return "; moved " + ", ".join(out)
 
 
 MP_MAGIC = bytes.fromhex("2106c0dedec00621")
@@ -305,6 +354,130 @@ def crc16(data):
     return crc
 
 
+def msg_decode(b):
+    n, seed = struct.unpack_from("<HH", b, 0)
+    out = []
+    for i in range(n):
+        k = (seed * 0x2FD * (i + 1)) & 0xFFFF
+        k2 = k | (k << 16)
+        off, ln = struct.unpack_from("<II", b, 4 + 8 * i)
+        off ^= k2
+        ln ^= k2
+        key = (0x91BD3 * (i + 1)) & 0xFFFF
+        s = []
+        for j in range(ln):
+            s.append(struct.unpack_from("<H", b, off + 2 * j)[0] ^ key)
+            key = (key + 0x493D) & 0xFFFF
+        out.append(s)
+    return seed, out
+
+
+def msg_encode(seed, lines):
+    n = len(lines)
+    head = bytearray(struct.pack("<HH", n, seed))
+    body = bytearray()
+    base = 4 + 8 * n
+    for i, s in enumerate(lines):
+        k = (seed * 0x2FD * (i + 1)) & 0xFFFF
+        k2 = k | (k << 16)
+        head += struct.pack("<II", (base + len(body)) ^ k2, len(s) ^ k2)
+        key = (0x91BD3 * (i + 1)) & 0xFFFF
+        for c in s:
+            body += struct.pack("<H", c ^ key)
+            key = (key + 0x493D) & 0xFFFF
+    return bytes(head + body)
+
+
+def narc_members(n):
+    hl = struct.unpack_from("<H", n, 0x0C)[0]
+    bt = hl + u32(n, hl + 4)
+    gm = bt + u32(n, bt + 4)
+    if n[:4] != b"NARC" or n[hl:hl + 4] != b"BTAF" or n[bt:bt + 4] != b"BTNF" or n[gm:gm + 4] != b"GMIF":
+        raise SystemExit("unexpected NARC layout")
+    cnt = struct.unpack_from("<H", n, hl + 8)[0]
+    return [bytes(n[gm + 8 + s:gm + 8 + e]) for s, e in (struct.unpack_from("<2I", n, hl + 12 + 8 * i) for i in range(cnt))]
+
+
+def narc_rebuild(orig, files):
+    hl = struct.unpack_from("<H", orig, 0x0C)[0]
+    bt = hl + u32(orig, hl + 4)
+    gm = bt + u32(orig, bt + 4)
+    body = bytearray()
+    spans = []
+    for f in files:
+        while len(body) % 4:
+            body += b"\xff"
+        spans.append((len(body), len(body) + len(f)))
+        body += f
+    while len(body) % 4:
+        body += b"\xff"
+    out = bytearray(orig[:hl + 12])
+    for s, e in spans:
+        out += struct.pack("<2I", s, e)
+    out += orig[bt:gm]
+    out += b"GMIF" + struct.pack("<I", 8 + len(body)) + bytes(body)
+    struct.pack_into("<I", out, hl + 4, 12 + 8 * len(files))
+    struct.pack_into("<H", out, hl + 8, len(files))
+    struct.pack_into("<I", out, 8, len(out))
+    if narc_members(bytes(out)) != list(files):
+        raise SystemExit("NARC rebuild check failed; nothing written")
+    return bytes(out)
+
+
+def put_file(d, path, data):
+    fnt, fntsz = u32(d, 0x40), u32(d, 0x44)
+    fid = ndspy.fnt.load(bytes(d[fnt:fnt + fntsz])).idOf(path)
+    fat, fatsz = u32(d, 0x48), u32(d, 0x4C)
+    s, e = file_range(d, fid)
+    starts = [x for x, y in (struct.unpack_from("<2I", d, fat + 8 * i) for i in range(fatsz // 8)) if y > x]
+    nxt = min([x for x in starts if x > s] + [u32(d, 0x80)])
+    if s + len(data) <= nxt:
+        d[s:nxt] = b"\xff" * (nxt - s)
+        d[s:s + len(data)] = data
+        struct.pack_into("<I", d, fat + 8 * fid + 4, s + len(data))
+        return "%s: in place" % path
+    used = u32(d, 0x80)
+    ns = (used + 0x1FF) & ~0x1FF
+    if ns + len(data) > len(d):
+        raise SystemExit("%s does not fit at the ROM end; nothing written" % path)
+    d[s:e] = b"\xff" * (e - s)
+    d[ns:ns + len(data)] = data
+    struct.pack_into("<2I", d, fat + 8 * fid, ns, ns + len(data))
+    struct.pack_into("<I", d, 0x80, ns + len(data))
+    return "%s: moved to %X" % (path, ns)
+
+
+def takeall_files(d):
+    t = TAKEALL
+    done = []
+    for path, kind in ((t["scr"], "scripts"), (t["msg"], "messages")):
+        fnt, fntsz = u32(d, 0x40), u32(d, 0x44)
+        fid = ndspy.fnt.load(bytes(d[fnt:fnt + fntsz])).idOf(path)
+        if fid is None:
+            raise SystemExit("%s not found" % path)
+        s, e = file_range(d, fid)
+        orig = bytes(d[s:e])
+        files = narc_members(orig)
+        for row in t[kind]:
+            i, osha = row[0], row[1]
+            if sha1(files[i]) != osha:
+                raise SystemExit("%s member %d is not the retail one; nothing written" % (path, i))
+            if kind == "scripts":
+                m = bytearray(files[i])
+                for off, hx in row[2]:
+                    nb = bytes.fromhex(hx)
+                    m[off:off + len(nb)] = nb
+                files[i] = bytes(m) + bytes.fromhex(row[3])
+            else:
+                seed, lines = msg_decode(files[i])
+                if msg_encode(seed, lines) != files[i]:
+                    raise SystemExit("%s member %d does not round-trip; nothing written" % (path, i))
+                lines += [[int(x[k:k + 4], 16) for k in range(0, len(x), 4)] for x in row[2]]
+                files[i] = msg_encode(seed, lines)
+        done.append((path, narc_rebuild(orig, files)))
+    return done
+
+
 def where(reg, addr):
     if reg == 'narc':
         return "%s[%d]+%X" % (NARC[0], NARC[1], addr)
@@ -334,6 +507,11 @@ def main():
             for sid, reg, addr, old, new, func in x["sites"]:
                 print("%-9s %-10s %-5s %08X   4 bytes  %s (%s)" % (sid, "exclusives", reg, addr, func, GAMES[code]["name"]))
             print("x-enc     exclusives %s %d encounter slots, ITCM %08X %d bytes (%s)" % (x["narc"], len(x["enc"].split(";")), x["cave"], len(x["blob"]) // 2, GAMES[code]["name"]))
+        print("t-1       takeall    arm9  %08X   4 bytes  CallTask_NPCTrade task (both), ITCM %08X %d bytes" % (TAKEALL["task_literal"], TAKEALL["cave"], len(TAKEALL["blob"]) // 2))
+        for i, osha, ow, tail in TAKEALL["scripts"]:
+            print("t-scr     takeall    %s[%d] %d overwrites, %d bytes appended" % (TAKEALL["scr"], i, len(ow), len(tail) // 2))
+        for i, osha, lines in TAKEALL["messages"]:
+            print("t-msg     takeall    %s[%d] %d lines appended" % (TAKEALL["msg"], i, len(lines)))
         return 0
     if not a.rom:
         ap.error("give the ROM to patch")
@@ -343,6 +521,8 @@ def main():
     for f in want:
         if f not in FEATURES:
             ap.error("unknown feature %r; choose from %s" % (f, ", ".join(FEATURES)))
+    if "takeall" in want and "exclusives" not in want:
+        ap.error("takeall needs exclusives")
     if cc is None:
         print("this script needs ndspy %s: pip install ndspy==%s" % (NDSPY, NDSPY))
         return 1
@@ -427,10 +607,23 @@ def main():
             xplan.append((fo, bytes.fromhex(new)))
         if "arm9" not in mods:
             mods["arm9"] = load(d, "arm9")
+    if "takeall" in want:
+        o = TAKEALL["task_literal"] - mods["arm9"]["ram"]
+        cur = bytes(mods["arm9"]["data"][o:o + 4])[::-1].hex()
+        if cur == TAKEALL["task_new"]:
+            print("the trade task is already patched; refusing a partly patched ROM")
+            return 1
+        if cur != TAKEALL["task_old"]:
+            print("the trade task literal at %08X is not as expected; nothing written" % TAKEALL["task_literal"])
+            return 1
+        tfiles = takeall_files(d)
     for fo, nb in xplan:
         d[fo:fo + len(nb)] = nb
     if "exclusives" in want:
         itcm_insert(mods["arm9"], X4[code]["cave"], X4[code]["arena_literal"], bytes.fromhex(X4[code]["blob"]))
+    if "takeall" in want:
+        itcm_insert(mods["arm9"], TAKEALL["cave"], TAKEALL["arena_literal"], bytes.fromhex(TAKEALL["blob"]))
+        plan.append(("t-1", "arm9", TAKEALL["task_literal"], bytes.fromhex(TAKEALL["task_new"])[::-1], None))
     for sid, reg, addr, nb, fo in plan:
         if reg == 'narc':
             d[fo:fo + len(nb)] = nb
@@ -442,10 +635,13 @@ def main():
     starts = sorted(s for s, e in (struct.unpack_from("<2I", src, fat + 8 * i) for i in range(fatsz // 8)) if e > s)
     for reg in mods:
         print(repack(d, reg, mods[reg], starts))
-    if d[0x2C:0x30] != src[0x2C:0x30]:
+    if "takeall" in want:
+        for path, data in tfiles:
+            print(put_file(d, path, data))
+    if d[:0x15E] != src[:0x15E]:
         struct.pack_into("<H", d, 0x15E, crc16(d[:0x15E]))
     hd = [i for i in range(0x200) if d[i] != src[i]]
-    if any(not (0x2C <= i < 0x30 or 0x15E <= i < 0x160) for i in hd):
+    if any(not (0x2C <= i < 0x30 or 0x50 <= i < 0x54 or 0x80 <= i < 0x84 or 0x15E <= i < 0x160) for i in hd):
         raise SystemExit("header changed; nothing written")
     with open(out, "wb") as f:
         f.write(d)

@@ -1,6 +1,6 @@
 UNTESTED (2026-12-08): proven by an ARM emulator test and a libmds boot only; nobody has played it.
 
-# Gen 4 take-all: every starter, both fossils, trading with yourself (Diamond, Pearl, Platinum)
+# Gen 4 take-all: every starter, both fossils, trading with yourself (Diamond, Pearl, Platinum, HeartGold, SoulSilver)
 
 `takeall4.py ROM OUT REPORT.json [--no-choices] [--no-self-trade]` takes the game's catch-every-Pokemon output
 (Diamond `7a3ba199...`, Pearl `a9c8ee0d...`, Platinum `455f83a1...`) and writes the take-all default
@@ -28,5 +28,10 @@ UNTESTED (2026-12-08): proven by an ARM emulator test and a libmds boot only; no
 copy, pass-through states, no evolution, evolution start, wait, finish. PASS on all three defaults and on the
 PCEVENTS delivery builds over them (the delivery cave starts right after this one).
 
-## Not done
-HeartGold and SoulSilver (design notes in the 2026-12-08 lane report).
+## HeartGold and SoulSilver
+`takeall_hgss.py BASE RECIPE.json` takes the catch-every-Pokemon output (`115d2614...` / `715b4923...`) and writes the
+recipe embedded in `gen4_hgss/hgss_unnerf.py` as `TAKEALL` (feature `takeall`): script overwrites and appended code
+for Elm's lab, Oak's lab, Steven in Saffron and Kyle in Violet City, appended message lines, and the trade wrapper
+compiled for the ITCM space right after the `exclusives` wrappers. The fill function lives in overlay 23 (npc_trade);
+the ARM9 is BLZ-compressed, so `hgss_unnerf.py` does the insert and recompression. `tests/ut_trade4.py` takes a report
+with `native` keys cave, task, code, literal, syms (made from the recipe).

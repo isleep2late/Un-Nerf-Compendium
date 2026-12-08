@@ -182,16 +182,17 @@ def build(rom, g, rows, work, plant=None):
         raise SystemExit('arm9 recompression check failed')
     need = h['arm9_off'] + len(packed)
     moved = []
-    if need > h['ovt9']:
-        fat = h['fat']
+    fat = h['fat']
+    spans = [(u32(d, fat + 8 * i), u32(d, fat + 8 * i + 4)) for i in range(h['fat_size'] // 8)]
+    lo = min([st for st, en in spans if en > st and st > h['arm9_off']] + [h['ovt9']] * (h['ovt9'] > h['arm9_off']))
+    if need > lo:
         cur = (u32(d, 0x80) + 0x1FF) & ~0x1FF
-        items = [('ovt', None, h['ovt9'], h['ovt9'] + h['ovt9_size'])]
-        for i in range(h['fat_size'] // 8):
-            st, en = u32(d, fat + 8 * i), u32(d, fat + 8 * i + 4)
-            if en > st and st < need and st >= h['ovt9']:
+        items = [('ovt', None, h['ovt9'], h['ovt9'] + h['ovt9_size'])] if lo <= h['ovt9'] < need else []
+        for i, (st, en) in enumerate(spans):
+            if en > st and lo <= st < need:
                 items.append(('file', i, st, en))
         fixed = [h['fnt'], h['fat'], u32(d, 0x30), u32(d, 0x68)]
-        if any(h['ovt9'] <= x < need for x in fixed):
+        if any(lo <= x < need for x in fixed):
             raise SystemExit('a fixed ROM item sits where ARM9 must grow')
         for kind, i, st, en in sorted(items, key=lambda t: t[2]):
             blob = bytes(d[st:en])
