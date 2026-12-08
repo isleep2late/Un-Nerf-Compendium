@@ -1,5 +1,70 @@
 SECTION "Un-Nerf Stub IlexForest", ROMX, BANK[$45]
 
+IF DEF(UNC_GS_CELEBI)
+UnNerfIlexShrine:
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iffalse IlexForestShrineScript
+	checkevent EVENT_UNC_GS_CELEBI
+	iftrue IlexForestShrineScript
+	opentext
+	writetext Text_IlexForestShrine
+	waitbutton
+	readvar VAR_PARTYCOUNT
+	ifequal PARTY_LENGTH, .full
+	closetext
+	special FadeOutMusic
+	pause 20
+	cry CELEBI
+	pause 20
+	opentext
+	writetext UnNerfCelebiReceivedText
+	playsound SFX_CAUGHT_MON
+	waitsfx
+	givepoke CELEBI, 5, NO_ITEM, UnNerfCelebiName, UnNerfCelebiOT
+	callasm UnNerfPCNYCelebi
+	setevent EVENT_UNC_GS_CELEBI
+	closetext
+	special RestartMapMusic
+	end
+
+.full
+	writetext UnNerfCelebiFullText
+	waitbutton
+	closetext
+	end
+
+UnNerfCelebiName:
+	db "CELEBI@@@@@"
+
+UnNerfCelebiOT:
+	db "PCNYa@@@@@@"
+
+UnNerfCelebiReceivedText:
+	text "CELEBI came out"
+	line "of the shrine!"
+
+	para "<PLAYER> received"
+	line "CELEBI!"
+	done
+
+UnNerfCelebiFullText:
+	text "Something stirs in"
+	line "the shrine, but"
+	cont "your party is"
+	cont "full."
+	done
+
+UnNerfPCNYCelebi:
+	ld a, [wPartyCount]
+	dec a
+	ld [wCurPartyMon], a
+	ld a, MON_POKERUS + 1
+	call GetPartyParamLocation
+	ld a, 5
+	ld [hli], a
+	ld [hl], $7f
+	ret
+ELSE
 UnNerfIlexShrine:
 	checkevent EVENT_BEAT_ELITE_FOUR
 	iffalse IlexForestShrineScript
@@ -18,6 +83,7 @@ UnNerfIlexShrine:
 	startbattle
 	reloadmapafterbattle
 	end
+ENDC
 
 
 

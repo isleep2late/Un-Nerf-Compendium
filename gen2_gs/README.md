@@ -12,14 +12,20 @@ and Falkner, the Route 31 man and Jasmine give their TMs again. This is the `var
 `DEF UNC_POSTGAME EQU 1` in `includes.asm` to leave it out: that build gives the previous default (995089f4... / c38efc0b...) byte
 for byte, which was checked.
 
-The post-game draft's Ilex Forest Celebi battle (a new placement) is **off**: a Celebi caught in Gold or Silver has
-no met data, which PKHeX reports as illegal. Remove the `;` from `;DEF UNC_GS_CELEBI EQU 1` in `includes.asm` to
-build it in.
+After the Elite Four the Ilex Forest shrine gives a CELEBI once per Hall of Fame (a full party gets nothing and it
+waits). On a Gold or Silver cartridge save PKHeX accepts only one Celebi: the Pokemon Center New York gift (level 5,
+LEECH SEED, CONFUSION, RECOVER, HEAL BELL, OT PCNYa, met level 5 at location 127); a Crystal-style Ilex Forest
+Celebi is legal only on a Virtual Console save. The shrine gives that Celebi, so it is legal. Each Hall of Fame entry
+clears its flag (EVENT_ERIN_READY_FOR_REMATCH + 1, unused). Comment out `DEF UNC_GS_CELEBI EQU 1` in `includes.asm`
+to leave it out: that build gives 774c9fbe... / e549ec3d... byte for byte (checked). Checked on the mGBA core for
+Gold and Silver: nothing before the Elite Four; after it the gift matches the template; a second visit gives
+nothing; a full party gets nothing; the Hall of Fame clears the flag. PKHeX 26.12.02 reports the given CELEBI legal
+on the saved file; with its met data cleared it is illegal.
 
 | Game | Output SHA-1 |
 |---|---|
-| Gold | `774c9fbe2474234db88d5909d5916fb3b6c855a5` |
-| Silver | `e549ec3d9531fb5137c1ba7ceb90de46e6cbe8a8` |
+| Gold | `dc667817d1f034835e6b6f0ab6b56324eab1dd6c` |
+| Silver | `6ccdce01ffc8fba7ff048aff3f5a8dd39e644689` |
 
 Checked (mGBA core): on Crystal and Gold, three item flags set before the Elite Four stay set on entering their map,
 and are cleared on entering it after EVENT_BEAT_ELITE_FOUR (the build without the post-game leaves them set); the
