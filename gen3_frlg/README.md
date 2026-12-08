@@ -23,3 +23,33 @@ Every one-of-N choice can be taken in full: the gift is added, never swapped (a 
 Trading with yourself: at the Cable Club trade counter, if no other game answers (press B while it waits), the receptionist asks whether to trade with yourself. Pick a Pokemon; the same Pokemon comes back through the in-game trade scene, so a trade evolution (Kadabra, Machoke, Graveler, Haunter, and the held-item ones such as Onix with METAL COAT or Clamperl with a DEEPSEA item) happens. Its friendship becomes 70, as after any trade. A Pokemon holding MAIL is refused. A real link partner still works as before.
 
 Builder: `block-sources/gba-gen3/builders/takeall/` (`build_unc.py`, `choices.py`, `src/`).
+
+## Catch every Pokemon (2026-12-08, untested)
+
+The default patches (`1_*_UnNerf.ips` and `bps/*_UnNerf.bps`) now also put each version exclusive on the maps where the other version has it, at the other version's levels, in one wild slot whose species is still found elsewhere (no species leaves the wild). It is caught as the other version's Pokemon (met game set by a 12-byte hook at the start of `GenerateWildMon`; met location, ball, PID, IVs and nature are the game's own; Safari Zone catches keep the SAFARI BALL), so PKHeX reads it as a legal wild Pokemon of that game.
+
+| FireRed gains (caught as LeafGreen) | LeafGreen gains (caught as FireRed) |
+|---|---|
+| SANDSHREW, SANDSLASH | EKANS, ARBOK |
+| VULPIX | GROWLITHE |
+| BELLSPROUT, WEEPINBELL | ODDISH, GLOOM |
+| SLOWPOKE, SLOWBRO | PSYDUCK, GOLDUCK |
+| MUK | WEEZING |
+| KINGLER | SEADRA |
+| STARYU | SHELLDER |
+| MAGMAR (Mt. Ember) | ELECTABUZZ (Power Plant) |
+| PINSIR (Safari Zone) | SCYTHER (Safari Zone) |
+| MARILL | WOOPER |
+| MISDREAVUS (Lost Cave) | MURKROW (Lost Cave) |
+| SNEASEL (Icefall Cave) | DELIBIRD (Icefall Cave) |
+| REMORAID (Five Isle Meadow) | QWILFISH (Five Isle Meadow) |
+| MANTINE (Tanoby Ruins, Trainer Tower) | SKARMORY (Sevault Canyon) |
+
+| Game | Output SHA-1 | Output CRC32 |
+|---|---|---|
+| FireRed | `bb94ff918d7f0d93030f36d3e366a8c4c557d9eb` | `0F59B66D` |
+| LeafGreen | `153b01f30a574dde29131633e14b9e404986be53` | `CD50C7D9` |
+
+Checked: each patch applies to its clean dump and gives the output above; the hook was run on the patched ROM code in an ARM emulator for every added species and the Pokemon it made passed PKHeX legality. Not checked: playing it. The `2_*_live.ips` patches and the add-on rows keyed to the older default output are unchanged.
+
+Builder: `block-sources/gba-gen3/builders/exclusives/`.
