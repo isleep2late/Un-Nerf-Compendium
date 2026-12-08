@@ -1,0 +1,160 @@
+{
+ "blocks": [
+  "B3",
+  "LEVEL255",
+  "FACILITY255",
+  "FACILITYHACKMONS",
+  "RANKFILTER"
+ ],
+ "build_id": "AEE8F150DDA1B5A838806E1A5EA6827AD9F3C51E",
+ "exefs": {
+  "is2l-unc.pchtxt": {
+   "sha1": "845973a565d048d51b3a54f190af64c65dc81eb0",
+   "sha256": "6a75f8826261a646f188c3da91f220e611cf3b97aa8867ecc927525fe8d47bfd",
+   "size": 2728
+  },
+  "subsdk9": {
+   "sha1": "4e4437b4670a1881e29b2c29df3f7205e2c80b3f",
+   "sha256": "83b92153599d4583247711db71b0ce500f636ba035d25e3d58aab31b55553be1",
+   "size": 45312
+  }
+ },
+ "game": "legends-arceus",
+ "ips": {
+  "name": "AEE8F150DDA1B5A838806E1A5EA6827AD9F3C51E.ips",
+  "sha1": "175749b0a225e6e24b4dc01c6e83212e5b4ce486",
+  "sha256": "9aa551a95325b701a2cd84997d62e16fb566e2a3a8d8635bbcd9d2201330976c",
+  "size": 1387
+ },
+ "main": {
+  "clean_sha1": "4cc605bc8d948da35fbff103f7502d0629a99c5e",
+  "result_sha1": "ba9566d1dea6c56a62019255bc1bd288909f23cc",
+  "rows": 83
+ },
+ "optional": {
+  "RankFilter": {
+   "effect": "CheckValidCondition returns true for every Reverie challenge and wish, whatever the current challenge rank",
+   "enabled": false,
+   "instruction_offset": 98175,
+   "patch_sha1": "b9370f9051df7e6b990c617337b8904942447bc8",
+   "path": "optional/RankFilter/romfs/bin/haxe/release/event/arceuschallenge.blua.bps",
+   "result_sha1": "9ce535ed4630216c89473b5ce7c7db635f8dd5db",
+   "result_size": 172320,
+   "source_sha1": "286babd606cadcec939e2d277e455d5af1dd7b84",
+   "target": "romfs/bin/haxe/release/event/arceuschallenge.blua"
+  }
+ },
+ "recipe": {
+  "name": "is2l-legends-arceus-1.1.1-unify-20261208.recipe.zip",
+  "sha1": "f5f7fd5a7b11cb9967b467d8573b18890fd1c437",
+  "sha256": "2b563694c52faba54a7ac0370c05bd7d2aaa20703630e87bb254b01f35a98523",
+  "size": 142481
+ },
+ "romfs": {
+  "romfs/bin/archive/field/resident_release.gfpak": {
+   "blocks": [
+    "B3"
+   ],
+   "kind": "bps",
+   "patch_sha1": "a7778195d41f2b80eaebf809c7b64d6116c667e6",
+   "path": "romfs/bin/archive/field/resident_release.gfpak.bps",
+   "result_sha1": "aeea6d88e70c7f7d1f60127ee7b363db1f5dceaf",
+   "result_sha256": "8003719ba7e96b17e03d9343e0e986a7c44bd087532ec244b58bb350fa596d19",
+   "result_size": 4247328,
+   "source_crc32": "63dde6bf",
+   "source_sha1": "9513bbf7e58451df325733d17d031c8276295bfe",
+   "source_size": 4236992
+  },
+  "romfs/bin/event/event_progress/trigger/trigger_chap10d.bin": {
+   "blocks": [
+    "B3"
+   ],
+   "kind": "bps",
+   "patch_sha1": "f86daff5ccedb76f1e24d2b894283e1699eed1d5",
+   "path": "romfs/bin/event/event_progress/trigger/trigger_chap10d.bin.bps",
+   "result_sha1": "1d71c3b6bbca6e0dfc45ea315df00d2b53b13972",
+   "result_sha256": "827f1b7c38fa54e97bd3c11a4abaa180f31f975edfb7515a295c1944bfaf2657",
+   "result_size": 5100,
+   "source_crc32": "1dfa791d",
+   "source_sha1": "85d359596c5e2b3ea091e4d89a40588bea28fdbc",
+   "source_size": 3928
+  },
+  "romfs/bin/event/event_progress/trigger/trigger_global.bin": {
+   "blocks": [
+    "B3"
+   ],
+   "kind": "bps",
+   "patch_sha1": "e0c19b131ac5df3af36b275b541a053700a37f80",
+   "path": "romfs/bin/event/event_progress/trigger/trigger_global.bin.bps",
+   "result_sha1": "a902191d6f043488cb02bbaffc7e4bc97d73041a",
+   "result_sha256": "7caa90dda043e1f7af333daa33dce89ffcecd26e51f685aba6be23d8abef1c95",
+   "result_size": 54304,
+   "source_crc32": "e7108752",
+   "source_sha1": "f2c2dc4f1963de3d84345e2070c21bd8237991ad",
+   "source_size": 53968
+  },
+  "romfs/bin/event/event_progress/trigger/trigger_quest_sub199.bin": {
+   "blocks": [
+    "B3"
+   ],
+   "kind": "bps",
+   "patch_sha1": "fdff69b6534e089aaa68fa953fa11bf60e800574",
+   "path": "romfs/bin/event/event_progress/trigger/trigger_quest_sub199.bin.bps",
+   "result_sha1": "81da8652a3c2fbce7eb1dbfeaf89be1eaaf31c7c",
+   "result_sha256": "e36fdb519a09b1e8c0b49e22d593a12ae594dea580e9c29b3ccd9869b1cef4c3",
+   "result_size": 5279,
+   "source_crc32": "5728ff1d",
+   "source_sha1": "a70dd9bbd8ef3da64f72f9451e2cd8c611b6c0e4",
+   "source_size": 2520
+  },
+  "romfs/bin/haxe/release/event/ev_sub199_0000.blua": {
+   "blocks": [
+    "B3"
+   ],
+   "kind": "bps",
+   "patch_sha1": "0c4fe0dfcda2667ff66285b9c42b024aa6d1a739",
+   "path": "romfs/bin/haxe/release/event/ev_sub199_0000.blua.bps",
+   "result_sha1": "a96a7b8e33b794f2de87b736efb8ef72bc78a24c",
+   "result_sha256": "f9cfcba996d529bc0084b4396b4f64595bdd9e6e2c9c2cfe5c7f62658d151ff2",
+   "result_size": 119051,
+   "source_crc32": "b6708993",
+   "source_sha1": "e6f3d76c12a62d7a29abcf6e2f89b972bd4a218c",
+   "source_size": 118068
+  },
+  "romfs/bin/pokemon/data/poke_event_encount.bin": {
+   "blocks": [
+    "FACILITY255+FACILITYHACKMONS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "0ed5b37c0ab740d74e7bf070050418a3fc14951b",
+   "path": "romfs/bin/pokemon/data/poke_event_encount.bin.bps",
+   "result_sha1": "6ecbb4e9337358cccccf423b1c86a89d9cb62402",
+   "result_sha256": "42eb2682e2b47c4da3304cb7d89459d0af9c1eb15ba18fc3fc1be703152222e9",
+   "result_size": 62780,
+   "source_crc32": "21c2848e",
+   "source_sha1": "9bbca9e79464f0359f006dd153b12d14b1515ef2",
+   "source_size": 61348
+  }
+ },
+ "sections": [
+  {
+   "block": "LEVEL255",
+   "bytes": 724,
+   "rows": 72,
+   "title": "Level255"
+  },
+  {
+   "block": "LIVECORE",
+   "bytes": 136,
+   "rows": 6,
+   "title": "LiveCore"
+  },
+  {
+   "block": "LIVEHOOK",
+   "bytes": 20,
+   "rows": 5,
+   "title": "LiveHook"
+  }
+ ],
+ "title_id": "01001F5010DFA000"
+}
