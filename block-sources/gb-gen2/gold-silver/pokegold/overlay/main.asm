@@ -409,3 +409,5 @@ INCLUDE "engine/unnerf_level255.asm"
 IF DEF(UNC_REMATCH)
 INCLUDE "engine/unc/rematch.asm"
 ENDC
+
+INCLUDE "engine/link/unnerf_self_trade.asm"

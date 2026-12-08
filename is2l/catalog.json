@@ -2681,35 +2681,35 @@
       "files": [
         {
           "path": "gen2_gs/Gold_UnNerf.ips",
-          "sha256": "21927010e703fa04ca84b565ba3d0edb48681238d8711c1b2c8fe0544a5ec06d",
-          "size": 458,
+          "sha256": "b70703b51ba231da315cce4b717060300db9707871e1454cf6b24737293c5c5f",
+          "size": 13352,
           "result": {
-            "sha1": "6adc662f080968d65ff758cae22289a77b2439e3",
-            "crc32": "8A79EDB1",
+            "sha1": "d7aacbaa7beeb7d7c93de89aff597363a3838786",
+            "crc32": "E3FDD4C9",
             "size": 2097152
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Pikachu can learn Surf and Fly, and wild and hatched Pokemon can know Pokemon Center New York moves.",
-          "published_in": "320991f46d7d"
+          "description": "Pikachu can learn Surf and Fly, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens.",
+          "published_in": null
         },
         {
           "path": "gen2_gs/bps/Gold_UnNerf.bps",
-          "sha256": "34d2a5af7a1f42f5497f6db5e3107f270b010f0db8e9897e779367a79207d7aa",
-          "size": 446,
+          "sha256": "4b1274909def01c2d4c50700f9be102d400fe5dff42e8586b791ad66e93718d1",
+          "size": 3674,
           "result": {
-            "sha1": "6adc662f080968d65ff758cae22289a77b2439e3",
-            "crc32": "8A79EDB1",
+            "sha1": "d7aacbaa7beeb7d7c93de89aff597363a3838786",
+            "crc32": "E3FDD4C9",
             "size": 2097152
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Pikachu can learn Surf and Fly, and wild and hatched Pokemon can know Pokemon Center New York moves.",
-          "published_in": "320991f46d7d"
+          "description": "Pikachu can learn Surf and Fly, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens.",
+          "published_in": null
         }
       ],
       "notes": [
@@ -2736,35 +2736,35 @@
       "files": [
         {
           "path": "gen2_gs/Silver_UnNerf.ips",
-          "sha256": "2ee75c518bd2579122b6b22aa16ff707b61829f9786b2fa6c44754eeda388890",
-          "size": 459,
+          "sha256": "7dcb2c4d0bba54cda417cccae17a0e3ca8bea53da89d436c6bb40369457c0b76",
+          "size": 13352,
           "result": {
-            "sha1": "405623d0fa3e61227d809e13e24210df99137075",
-            "crc32": "E8281F4B",
+            "sha1": "3a7b178baf291983d48f4b4dc4b49462214f19e8",
+            "crc32": "57430DFE",
             "size": 2097152
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Pikachu can learn Surf and Fly, and wild and hatched Pokemon can know Pokemon Center New York moves.",
-          "published_in": "320991f46d7d"
+          "description": "Pikachu can learn Surf and Fly, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens.",
+          "published_in": null
         },
         {
           "path": "gen2_gs/bps/Silver_UnNerf.bps",
-          "sha256": "3e2cdddfdf84a503fd6e231c468d7d5a0441f1b05cc833aa8931f57fe21ea559",
-          "size": 447,
+          "sha256": "7fadc4915e437acfc3336e38acd5a9b9cbc8fe7cebfddb8870a5bd859ce7cdd9",
+          "size": 3674,
           "result": {
-            "sha1": "405623d0fa3e61227d809e13e24210df99137075",
-            "crc32": "E8281F4B",
+            "sha1": "3a7b178baf291983d48f4b4dc4b49462214f19e8",
+            "crc32": "57430DFE",
             "size": 2097152
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Pikachu can learn Surf and Fly, and wild and hatched Pokemon can know Pokemon Center New York moves.",
-          "published_in": "320991f46d7d"
+          "description": "Pikachu can learn Surf and Fly, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens.",
+          "published_in": null
         }
       ],
       "notes": [
@@ -2791,35 +2791,35 @@
       "files": [
         {
           "path": "gen2_crystal/Crystal_UnNerf.ips",
-          "sha256": "9353a1fc99834186df2506f6b6e30c5e78090888b051cd2e524c54a9803fc167",
-          "size": 615,
+          "sha256": "569a9a30dda4337f5b571fe6f5cb7ca98da480f9ef22258a547adbf3f84cd2ce",
+          "size": 17140,
           "result": {
-            "sha1": "a978a288b70476645d687ed4cfb13eeac0fd8c65",
-            "crc32": "E870D884",
+            "sha1": "40b1ed02e8153d743ac1c565c167844fbbf37104",
+            "crc32": "62EB7D5A",
             "size": 2097152
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Pikachu can learn Surf and Fly, the Battle Tower accepts any three Pokemon in every room, and wild and hatched Pokemon can know Pokemon Center New York moves.",
-          "published_in": "320991f46d7d"
+          "description": "Pikachu can learn Surf and Fly, the Battle Tower accepts any three Pokemon in every room, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. In Crystal the Day-Care man gives one ODD EGG of each of the 7 species, one per talk.",
+          "published_in": null
         },
         {
           "path": "gen2_crystal/bps/Crystal_UnNerf.bps",
-          "sha256": "ce29d313ffa87944344ffd3d3fa54bde97947d48490712d94557878f1b2a96ca",
-          "size": 584,
+          "sha256": "9f43c36a553adc1260d7e6218b4992b157b4a2729a9eaeb93980975c2274a802",
+          "size": 4593,
           "result": {
-            "sha1": "a978a288b70476645d687ed4cfb13eeac0fd8c65",
-            "crc32": "E870D884",
+            "sha1": "40b1ed02e8153d743ac1c565c167844fbbf37104",
+            "crc32": "62EB7D5A",
             "size": 2097152
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Pikachu can learn Surf and Fly, the Battle Tower accepts any three Pokemon in every room, and wild and hatched Pokemon can know Pokemon Center New York moves.",
-          "published_in": "320991f46d7d"
+          "description": "Pikachu can learn Surf and Fly, the Battle Tower accepts any three Pokemon in every room, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. In Crystal the Day-Care man gives one ODD EGG of each of the 7 species, one per talk.",
+          "published_in": null
         }
       ],
       "notes": [
@@ -2846,35 +2846,35 @@
       "files": [
         {
           "path": "gen2_crystal/Crystal11_UnNerf.ips",
-          "sha256": "1702d7492409462e44e270ef4d217ec6111ec0897fc62621b2656095951a1a55",
-          "size": 616,
+          "sha256": "a26f3577083dda48bfd44ba5d330bbf83cf3611f3047d7594a22b52f15b5f54e",
+          "size": 17140,
           "result": {
-            "sha1": "2349027aacaeb846eb7e8695c49cb472fb53d15a",
-            "crc32": "8B90FCDE",
+            "sha1": "283aa7d8cec34d84a7abd1e62bdd6de06bb54908",
+            "crc32": "5CABA860",
             "size": 2097152
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Pikachu can learn Surf and Fly, the Battle Tower accepts any three Pokemon in every room, and wild and hatched Pokemon can know Pokemon Center New York moves.",
-          "published_in": "320991f46d7d"
+          "description": "Pikachu can learn Surf and Fly, the Battle Tower accepts any three Pokemon in every room, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. In Crystal the Day-Care man gives one ODD EGG of each of the 7 species, one per talk.",
+          "published_in": null
         },
         {
           "path": "gen2_crystal/bps/Crystal11_UnNerf.bps",
-          "sha256": "2084b4946e8d3a880d2bbc1c8f722752e200fc07e03348d1e66f5841f98dd48c",
-          "size": 585,
+          "sha256": "5a0c366ef4806b2a067d8b67ba65e1141c197903d218fae33df250ecd627b61e",
+          "size": 4593,
           "result": {
-            "sha1": "2349027aacaeb846eb7e8695c49cb472fb53d15a",
-            "crc32": "8B90FCDE",
+            "sha1": "283aa7d8cec34d84a7abd1e62bdd6de06bb54908",
+            "crc32": "5CABA860",
             "size": 2097152
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Pikachu can learn Surf and Fly, the Battle Tower accepts any three Pokemon in every room, and wild and hatched Pokemon can know Pokemon Center New York moves.",
-          "published_in": "320991f46d7d"
+          "description": "Pikachu can learn Surf and Fly, the Battle Tower accepts any three Pokemon in every room, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. In Crystal the Day-Care man gives one ODD EGG of each of the 7 species, one per talk.",
+          "published_in": null
         }
       ],
       "notes": [

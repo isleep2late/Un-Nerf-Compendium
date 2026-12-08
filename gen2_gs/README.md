@@ -1,6 +1,32 @@
 # Gen 2 - Pokemon Gold / Silver: Pikachu Surf and Fly, New York moves
 **UNTESTED BETA (build 4, 2026-11-23; no person has played a patched game yet).**
 
+## 2026-12-08 update: take-all and trading with yourself (untested, owner waived testing)
+
+The default patches here are now rebuilt from `block-sources/gb-gen2/gold-silver/pokegold/overlay/` (LEVEL255,
+REMATCH and the facility blocks left out) on the pret commit in its `UPSTREAM.txt`. They still contain everything
+below, plus:
+
+- **Every Elm's lab starter ball can be taken.** After your first pick the other two balls ask "Take it?". A full
+  party sends the Pokemon to the PC box; a full box refuses and the ball stays.
+- **Bill's EEVEE can be taken 5 times** (Goldenrod, Bill's family house), with the same party/box rule.
+- **Trading with yourself.** Talk to the trade receptionist upstairs in any Pokemon Center. With a link cable and a
+  second game it works as before. When no friend answers she asks "Trade by yourself?": pick a Pokemon, the normal
+  trade animation plays, the same Pokemon comes back, and trade evolutions happen (KADABRA, MACHOKE, GRAVELER, HAUNTER,
+  and ONIX, SCYTHER, SEADRA, POLIWHIRL, SLOWPOKE, PORYGON holding their item). Nothing else changes in the party. EGGS
+  cannot be traded this way.
+
+| Game | Output SHA-1 | Output CRC32 |
+|---|---|---|
+| Gold | `d7aacbaa7beeb7d7c93de89aff597363a3838786` | `E3FDD4C9` |
+| Silver | `3a7b178baf291983d48f4b4dc4b49462214f19e8` | `57430DFE` |
+
+Checked: each patch applies to its clean input and gives the output above; the ROM assembles and links, and every
+byte of the earlier build 4 patch is still in it (only the header checksums differ). Not checked: playing it. The
+sizes, hashes and offsets further down describe build 4. The `postgame-untested/` patches and the add-ons are unchanged
+and are still built over build 4.
+
+
 Status: **not yet played by a person**. These patches were built from the pret disassembly (pret/pokegold): the unmodified build
 reproduces the clean dump byte for byte, the changes were made in the source, and the patch is the difference between
 the two builds. What was checked: every patch re-applies to its stated input and gives the stated output byte for
