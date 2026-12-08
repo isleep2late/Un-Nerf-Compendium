@@ -59,14 +59,27 @@ run. `bw_nobanlist.py` takes `--narc`, `--records` and `--banning`
 | | file | size | SHA-1 | CRC32 |
 |---|---|---|---|---|
 | Black input | `Pokemon - Black Version (USA, Europe) (NDSi Enhanced).nds` | 268435456 | `26ad0b9967aa279c4a266ee69f52b9b2332399a5` | `4F6E5580` |
-| Black output | `Pokemon - Black Version (USA, Europe) (NDSi Enhanced) [Un-Nerf UNTESTED].nds` | 268435456 | `cac3a0da78f78b0fe659ea54d39b014b36605f0d` | `AF99B86D` |
+| Black output | `Pokemon - Black Version (USA, Europe) (NDSi Enhanced) [Un-Nerf UNTESTED].nds` | 268435456 | `d6a20fc2072803d594bb89b5fddd97e52b111abb` | `F9A86EDD` |
 | White input | `Pokemon - White Version (USA, Europe) (NDSi Enhanced).nds` | 268435456 | `bc696a0dfb448c7b3a8a206f0f8214411a039208` | `B552501C` |
-| White output | `Pokemon - White Version (USA, Europe) (NDSi Enhanced) [Un-Nerf UNTESTED].nds` | 268435456 | `f85c9a359f6b46db48e7d4ea42723cac0be3081f` | `BAF0F6A7` |
+| White output | `Pokemon - White Version (USA, Europe) (NDSi Enhanced) [Un-Nerf UNTESTED].nds` | 268435456 | `fcdf48e71142b706a58c170f32578b4bef4eb94c` | `86B84F30` |
 
 The BPS files refuse any other source CRC32. Black and White patches are not interchangeable.
 
 A changed DSi-enhanced ROM no longer matches its DSi signatures, which matters only to a console starting it in
 DSi mode with signature checks on; emulators and DS-mode loaders do not check them.
+
+## Catch every Pokemon (2026-12-08, untested)
+
+The patches (`*_UnNerf.xdelta`, `bps/*_UnNerf.bps`) now also put every wild entry the other version has and this one lacks on the same route, season and encounter type (grass, dark grass, shaking grass / dust clouds / shadows, surfing, fishing and their ripples), at the other version's levels, in a slot whose own species is duplicated in that group (no species leaves the wild). It is caught as the other version's Pokemon: a wrapper around wild-Pokemon creation in overlay 21 sets only the origin game after the game's own creation, and a wrapper around the capture met-data call (overlays 92 and 227) puts that origin back after the game writes met location, date, level and ball. The two scripts above (`bw_nobanlist.py`, `bw_arceus_typefix.py`) do not include this; the output hashes above are the patch files' targets (before: Black `cac3a0da78f78b0fe659ea54d39b014b36605f0d`, White `f85c9a359f6b46db48e7d4ea42723cac0be3081f`).
+
+| Black gains (caught as White) | White gains (caught as Black) |
+|---|---|
+| Metapod, Butterfree, Misdreavus, Mismagius, Gorebyss, Petilil, Lilligant, Solosis, Duosion, Reuniclus, Rufflet, Braviary | Kakuna, Beedrill, Murkrow, Honchkrow, Huntail, Cottonee, Whimsicott, Gothita, Gothorita, Gothitelle, Vullaby, Mandibuzz |
+| also on more maps: Throh, Sawk, both Basculin forms (143 entries) | also on more maps: Throh, Sawk, both Basculin forms (143 entries) |
+
+Checked: each patch applies to its clean dump and gives the output above; both wrappers and the slot code were run from the patched ROMs in an ARM emulator; a Pokemon built for every placed species, form, map and level passes PKHeX legality as a wild Pokemon of the other version. Not checked: playing it. Not done: the Tornadus / Thundurus roamer (a scripted roamer, not a wild table; Reshiram / Zekrom are story-locked) and swarms. Add-on rows keyed to the older output are unchanged.
+
+Builder: `../block-sources/nds-gen4-5/builders/exclusives-gen5/`.
 
 ## Not in this set
 
