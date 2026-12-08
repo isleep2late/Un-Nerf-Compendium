@@ -47,7 +47,7 @@ bad, Basculin's own stripe untouched and the other stripe switched. PKHeX legali
 species/form/level range as the other game's Pokemon (Poke, Great, Ultra Ball): Ultra Sun 21/21, Ultra Moon 20/20;
 negative control with the own game as origin: 35/35 and 34/34 illegal. Both clean dumps baked with
 `complete_unnerf.py`; `.code` and archive in the images match the built files (Ultra Sun image SHA-1
-`6fa2df43448330249848d23a0398eb869411fecb`, Ultra Moon `05481090ffcaf2b9885a3131f8bbccdbfaf2602e`; `.code` after `all`: Ultra Sun
+`6fa2df43448330249848d23a0398eb869411fecb`, Ultra Moon `05481090ffcaf2b9885a3131f8bbccdbfaf2602e`; `.code` after `all` at that point, before trade with yourself (current hashes in the take-all table below): Ultra Sun
 `849a0190918b57b7f7486bc6947698db8b0ebdcd`, Ultra Moon `98fd7489263f21b57d8c516810e6b7ffbf09341c`, 1.2 Ultra Sun
 `4091938148c5f1efab40271b39697ae599a65160`, 1.2 Ultra Moon `fc830c7e8f759abe3f3fd293cac0ed03848133b0`).
 
@@ -71,19 +71,32 @@ are single gifts.
 
 Fossils (2026-12-08, same `a/0/9/2` patches): the fossil seller (global script 623, text 531: "Only one per customer") lists all ten fossils in both versions (Ultra Sun alone: Skull, Cover, Helix, Claw, Jaw; Ultra Moon alone: Plume, Armor, Dome, Root, Sail). Retail adds five rows after a `RomGetVersion() == 32` test and five after `== 33`; both tests become `CONST.P.pri 1` (one word each). Each fossil is still one per save (its own flag). An 11-row list has not been seen on screen. Builder: `block-sources/3ds-gen6-7/builders/takeall-gen7/fossil7.py`.
 
+Trade with yourself (2026-12-08, UNTESTED, `all` and `update-1.2` code and `a/0/9/2` patches plus new
+`romfs_ext/a/0/4/0..9.bps` in both): talk again to an in-game trader you have already traded with and say yes to
+"Want to trade with yourself?" (line 62 added to text file 14 in every language GARC). You pick one of your own
+Pokemon, the trade scene runs, the same Pokemon comes back and a trade evolution runs. Same design as Sun/Moon (see
+`../gen7_sm/README.md`): the trader script (global script 14) re-enters the trade with bit 0x80 on the trade index;
+caves after `PokeTradeIsLoaded` and in state 0 of `PokeTradeEvent::Update` load the chosen box or party Pokemon as the
+received one (caves at 0x5B9F00 for 1.0 and 0x5BBF00 for 1.2; the box base is the US/UM save offset 0x4184).
+Builder: `block-sources/3ds-gen6-7/builders/selftrade-gen7/`. Unicorn (`ut_trade7.py`) on all four code files: 16/16.
+
 Checked: each patch re-applied to the clean files; images baked with `complete_unnerf.py` from the clean dumps, with
 `a/0/9/2` and the zone archive equal to the built files, every other RomFS file the dump's or the Un-Nerf's.
 
 | File | SHA-1 |
 |---|---|
-| Ultra Sun 1.0 `a/0/9/2` after `all` (`F93D2430`) | `5c3a85aed440cf11f0df642689a32740e4f6cfb9` |
+| Ultra Sun 1.0 `a/0/9/2` after `all` (`12AB9E9B`) | `3a06c54261331d5266915094c7ad541a4e163912` |
 | Ultra Sun 1.0 zone archive after `all` (`75947911`) | `1ac3e19747be0060fa4defd1d5e378e278349baa` |
-| Ultra Sun 1.2 `a/0/9/2` after `all` (`0A463A6A`) | `783662e093728b71fb5cede2ad0fe2965a56c918` |
-| Ultra Moon 1.0 `a/0/9/2` after `all` (`F93D2430`) | `5c3a85aed440cf11f0df642689a32740e4f6cfb9` |
+| Ultra Sun 1.2 `a/0/9/2` after `all` (`AAF3433C`) | `2defb120dab2d326bcab05ad5630be5268204845` |
+| Ultra Moon 1.0 `a/0/9/2` after `all` (`12AB9E9B`) | `3a06c54261331d5266915094c7ad541a4e163912` |
 | Ultra Moon 1.0 zone archive after `all` (`684178B7`) | `c3f658b2e9271b4ea5299c08867b7597ec04b872` |
-| Ultra Moon 1.2 `a/0/9/2` after `all` (`0A463A6A`) | `783662e093728b71fb5cede2ad0fe2965a56c918` |
-| baked `Ultra Sun` image | `56590110d2dccde80afcfa425a22e10dac448067` |
-| baked `Ultra Moon` image | `649730d6bf1a4bdda5d32decb7f2c8aa91467c87` |
+| Ultra Moon 1.2 `a/0/9/2` after `all` (`AAF3433C`) | `2defb120dab2d326bcab05ad5630be5268204845` |
+| Ultra Sun 1.0 `.code` after `all` (`FF35ED3B`) | `7ba13b2605b3ea2027883017553678aa558bcc07` |
+| Ultra Moon 1.0 `.code` after `all` (`474A2FF2`) | `8721262162b1093e175e234babf1193c7f3ed15e` |
+| Ultra Sun 1.2 `.code` after `update-1.2` (`894FF0F3`) | `5a7b85b94cc9516707849bd94a555c97b8679e04` |
+| Ultra Moon 1.2 `.code` after `update-1.2` (`F14B6DFD`) | `d27c842968f28aefd5c2889b4b5fdd5d9599a521` |
+| baked `Ultra Sun` image | `897a0ec918ae6ecd1fed99f5c8cc3a290b5ce3c3` |
+| baked `Ultra Moon` image | `a3f8d9639ae81c3491d2e685adb73d1855366079` |
 
 ## Untested post-game draft (2026-12-01)
 

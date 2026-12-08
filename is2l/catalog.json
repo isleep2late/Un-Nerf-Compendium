@@ -707,6 +707,56 @@
             "size": 5125076,
             "crc32": "E34345E0",
             "sha1": "8172e8b8aa2be820417446a425f5e3124aed4244"
+          },
+          "/a/0/4/0": {
+            "size": 2490332,
+            "crc32": "9FE9596A",
+            "sha1": "f9f1db34812da5768e4785a03ba20efb3c615d84"
+          },
+          "/a/0/4/1": {
+            "size": 2325696,
+            "crc32": "CCAA7F19",
+            "sha1": "7352fb379b375fca6ca99fb182d857802f5eb87c"
+          },
+          "/a/0/4/2": {
+            "size": 2557648,
+            "crc32": "2D66B8A4",
+            "sha1": "8c6ed3cf4d1a8a4c286cb3f5fa547893bdf025d8"
+          },
+          "/a/0/4/3": {
+            "size": 2724380,
+            "crc32": "F276B642",
+            "sha1": "1edd001aa45cc725eaf523bea45c8d70bb8c0c36"
+          },
+          "/a/0/4/4": {
+            "size": 2511228,
+            "crc32": "C1ED35D0",
+            "sha1": "5fc9ca9ee53591e4b26899b3fc22cfd84f3486ac"
+          },
+          "/a/0/4/5": {
+            "size": 2854840,
+            "crc32": "7EBCD0C4",
+            "sha1": "01c8805f56a04b9c9be15a6dd8ac7b7478306134"
+          },
+          "/a/0/4/6": {
+            "size": 2727404,
+            "crc32": "5A1BE55B",
+            "sha1": "4c0e4d81735d7cc3ed880d8688ec640282d7ad33"
+          },
+          "/a/0/4/7": {
+            "size": 1206752,
+            "crc32": "ECE70011",
+            "sha1": "e8346f5c42a4b7330caffd5265f1eaf50722745c"
+          },
+          "/a/0/4/8": {
+            "size": 1016940,
+            "crc32": "63CDF73C",
+            "sha1": "a63d3fe1306038e98dbd77c9fa54b199b3b1bd0a"
+          },
+          "/a/0/4/9": {
+            "size": 1022260,
+            "crc32": "4F46D31D",
+            "sha1": "44d6e3d9f3c52cbe833f2d5005eb1538e2017c59"
           }
         }
       },
@@ -1092,32 +1142,32 @@
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5000/all/exefs/code.ips",
-          "sha256": "61968f1c84376c72cc73f35f9a4e9057cff4d2c68802e94f02441bf04436403e",
-          "size": 630,
+          "sha256": "dbe9d6efd274487eb923737fabe43a58f9bd44961d9a88d16b509e33051e981c",
+          "size": 797,
           "result": {
-            "sha1": "849a0190918b57b7f7486bc6947698db8b0ebdcd",
-            "crc32": "1C6FC825",
+            "sha1": "7ba13b2605b3ea2027883017553678aa558bcc07",
+            "crc32": "FF35ED3B",
             "size": 5914624
           },
           "target": "exefs/code",
           "format": "ips",
           "feature": "all",
-          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin)",
+          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin); trade with yourself (untested): talk again to an in-game trader you already traded with and say yes; you pick one of your own Pokemon, the trade scene runs, the same Pokemon comes back and a trade evolution happens (needs this set's code patch and a/0/4 text patches)",
           "published_in": null
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5000/all/exefs/code.bps",
-          "sha256": "37c0e734930cd1e91613d58cb7e73b677cc8a7c1b5a3b7fcb1a84fa31d85c6f6",
-          "size": 580,
+          "sha256": "e471e333f9e24ff3f8752f8c983caa1c0d0628daa6b0b17e0721f77bcfbb318d",
+          "size": 743,
           "result": {
-            "sha1": "849a0190918b57b7f7486bc6947698db8b0ebdcd",
-            "crc32": "1C6FC825",
+            "sha1": "7ba13b2605b3ea2027883017553678aa558bcc07",
+            "crc32": "FF35ED3B",
             "size": 5914624
           },
           "target": "exefs/code",
           "format": "bps",
           "feature": "all",
-          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin)",
+          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin); trade with yourself (untested): talk again to an in-game trader you already traded with and say yes; you pick one of your own Pokemon, the trade scene runs, the same Pokemon comes back and a trade evolution happens (needs this set's code patch and a/0/4 text patches)",
           "published_in": null
         },
         {
@@ -1280,17 +1330,17 @@
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/9/2.bps",
-          "sha256": "811cc822e9bba8557990e2d74163fd0cc2b9be504de11fd97da45b8deb2cad04",
-          "size": 78070,
+          "sha256": "5a80a58fa4a1aca61122ffc47bd343de3f9576bb939afa6d2a96ad4a96b3ba65",
+          "size": 85558,
           "result": {
-            "sha1": "5c3a85aed440cf11f0df642689a32740e4f6cfb9",
-            "crc32": "F93D2430",
-            "size": 5127468
+            "sha1": "3a06c54261331d5266915094c7ad541a4e163912",
+            "crc32": "12AB9E9B",
+            "size": 5127536
           },
           "target": "romfs_ext/a/0/9/2",
           "format": "bps",
           "feature": "all",
-          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room); the Route 8 fossil seller lists both fossils of every pair in either version",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room); the Route 8 fossil seller lists both fossils of every pair in either version; trade with yourself (untested): talk again to an in-game trader you already traded with and say yes; you pick one of your own Pokemon, the trade scene runs, the same Pokemon comes back and a trade evolution happens (needs this set's code patch and a/0/4 text patches)",
           "published_in": null
         },
         {
@@ -1322,6 +1372,156 @@
           "feature": "choices",
           "description": "Take every choice: the zone script for Hala alone (no encounter changes)",
           "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/4/0.bps",
+          "sha256": "730df9650c849865da08307934025a34204d3d3795f56eb6a3375be5aead241d",
+          "size": 34758,
+          "result": {
+            "sha1": "fc8a949b8028bf48eb0f014996c8f803cc347c42",
+            "crc32": "67E20E7C",
+            "size": 2490552
+          },
+          "target": "romfs_ext/a/0/4/0",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/4/1.bps",
+          "sha256": "865035aa23293955c5fbc1f936162e92534b21ce9bde6fe14edc1324731c78c5",
+          "size": 34184,
+          "result": {
+            "sha1": "2ee04439f67a1820ff0bab4181e31f280ca09160",
+            "crc32": "03D30AC6",
+            "size": 2325916
+          },
+          "target": "romfs_ext/a/0/4/1",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/4/2.bps",
+          "sha256": "74625e2c84002c31e58511bf3a345f8e82ad6cc77b46b59709623077e4a89512",
+          "size": 33984,
+          "result": {
+            "sha1": "341c9382d2ba571fcb638ed84d0c633e0e887f6c",
+            "crc32": "EEAE55AD",
+            "size": 2557868
+          },
+          "target": "romfs_ext/a/0/4/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/4/3.bps",
+          "sha256": "db59b44ee1fd3e31bb746554f733edcf5e7f7114ff3c425b42b69cc627bb7ed7",
+          "size": 35526,
+          "result": {
+            "sha1": "277307b287ff6712f260539a9c207d5db4fdd9f0",
+            "crc32": "46D28FC7",
+            "size": 2724600
+          },
+          "target": "romfs_ext/a/0/4/3",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/4/4.bps",
+          "sha256": "e3d7bac77fcb59c0788cc96e6d3f43bc0981146ffdbeb8281de85faffc0fd8f0",
+          "size": 33932,
+          "result": {
+            "sha1": "93e963161e6f0a0c986a0264053937dc7e8dbfd2",
+            "crc32": "EAE990E4",
+            "size": 2511448
+          },
+          "target": "romfs_ext/a/0/4/4",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/4/5.bps",
+          "sha256": "984a1f172c2b07cd021718d7148df273f6380375c165689d2c689424a4675d17",
+          "size": 37806,
+          "result": {
+            "sha1": "d4a100bf5a4bb57572e7f18103b42597cb5614cf",
+            "crc32": "6FBA3E59",
+            "size": 2855060
+          },
+          "target": "romfs_ext/a/0/4/5",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/4/6.bps",
+          "sha256": "e6d0675cd2f6d170ceaf3601981a91f8cf646d8485777af051895d92dea091a3",
+          "size": 35614,
+          "result": {
+            "sha1": "daa21494c845ae23dce2793097458cbf921a5dd8",
+            "crc32": "7F19D000",
+            "size": 2727624
+          },
+          "target": "romfs_ext/a/0/4/6",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/4/7.bps",
+          "sha256": "78de4a967736f9377625be45083d67a056fd44cef9e118ef01434cffe9696c1a",
+          "size": 30085,
+          "result": {
+            "sha1": "dd7c92728e429722bae8da0925af5cde69c91a09",
+            "crc32": "97ECD5E9",
+            "size": 1206972
+          },
+          "target": "romfs_ext/a/0/4/7",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/4/8.bps",
+          "sha256": "561b76d241b9ffa61ba8edb852dcb035091e0800b83fe520d22111b7b3b927c0",
+          "size": 29574,
+          "result": {
+            "sha1": "b09ffbdbff41f989a3bc4d0b923d3980ee0eb24e",
+            "crc32": "8C34163C",
+            "size": 1017160
+          },
+          "target": "romfs_ext/a/0/4/8",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/4/9.bps",
+          "sha256": "f6845237098a27cf8a9fa802b0c20ee9f3890a41b23bdd19d77a2359eacb9ef4",
+          "size": 29619,
+          "result": {
+            "sha1": "35b52ab4eedf5ad4d77dde18019d75c4b77089ba",
+            "crc32": "3FC63A36",
+            "size": 1022480
+          },
+          "target": "romfs_ext/a/0/4/9",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
         }
       ],
       "notes": [
@@ -1339,7 +1539,17 @@
         "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/1/4/1.bps",
         "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/3/2.bps",
         "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/8/2.bps",
-        "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/9/2.bps"
+        "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/9/2.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/4/0.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/4/1.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/4/2.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/4/3.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/4/4.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/4/5.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/4/6.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/4/7.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/4/8.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/4/9.bps"
       ],
       "toggle": [
         "gen7_usum/azahar-mods/00040000001B5000/all/exefs/code.bps",
@@ -1347,7 +1557,17 @@
         "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/1/4/1.bps",
         "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/3/2.bps",
         "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/8/2.bps",
-        "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/9/2.bps"
+        "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/9/2.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/4/0.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/4/1.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/4/2.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/4/3.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/4/4.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/4/5.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/4/6.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/4/7.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/4/8.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/4/9.bps"
       ],
       "baked": []
     },
@@ -1386,6 +1606,56 @@
             "size": 5125076,
             "crc32": "E34345E0",
             "sha1": "8172e8b8aa2be820417446a425f5e3124aed4244"
+          },
+          "/a/0/4/0": {
+            "size": 2490332,
+            "crc32": "9FE9596A",
+            "sha1": "f9f1db34812da5768e4785a03ba20efb3c615d84"
+          },
+          "/a/0/4/1": {
+            "size": 2325696,
+            "crc32": "CCAA7F19",
+            "sha1": "7352fb379b375fca6ca99fb182d857802f5eb87c"
+          },
+          "/a/0/4/2": {
+            "size": 2557648,
+            "crc32": "2D66B8A4",
+            "sha1": "8c6ed3cf4d1a8a4c286cb3f5fa547893bdf025d8"
+          },
+          "/a/0/4/3": {
+            "size": 2724380,
+            "crc32": "F276B642",
+            "sha1": "1edd001aa45cc725eaf523bea45c8d70bb8c0c36"
+          },
+          "/a/0/4/4": {
+            "size": 2511228,
+            "crc32": "C1ED35D0",
+            "sha1": "5fc9ca9ee53591e4b26899b3fc22cfd84f3486ac"
+          },
+          "/a/0/4/5": {
+            "size": 2854840,
+            "crc32": "7EBCD0C4",
+            "sha1": "01c8805f56a04b9c9be15a6dd8ac7b7478306134"
+          },
+          "/a/0/4/6": {
+            "size": 2727404,
+            "crc32": "5A1BE55B",
+            "sha1": "4c0e4d81735d7cc3ed880d8688ec640282d7ad33"
+          },
+          "/a/0/4/7": {
+            "size": 1206752,
+            "crc32": "ECE70011",
+            "sha1": "e8346f5c42a4b7330caffd5265f1eaf50722745c"
+          },
+          "/a/0/4/8": {
+            "size": 1016940,
+            "crc32": "63CDF73C",
+            "sha1": "a63d3fe1306038e98dbd77c9fa54b199b3b1bd0a"
+          },
+          "/a/0/4/9": {
+            "size": 1022260,
+            "crc32": "4F46D31D",
+            "sha1": "44d6e3d9f3c52cbe833f2d5005eb1538e2017c59"
           }
         }
       },
@@ -1771,32 +2041,32 @@
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5100/all/exefs/code.ips",
-          "sha256": "75dbd7ef3746dc1a7a25ccfed4a6776ff18a0a2a4bfc5cdf61174fbfc8aeccd0",
-          "size": 630,
+          "sha256": "63cc7d191faecf95dd68894fd0bf6cd3229e8bec85da01fac28173ee5a875ebf",
+          "size": 797,
           "result": {
-            "sha1": "98fd7489263f21b57d8c516810e6b7ffbf09341c",
-            "crc32": "BAE60591",
+            "sha1": "8721262162b1093e175e234babf1193c7f3ed15e",
+            "crc32": "474A2FF2",
             "size": 5914624
           },
           "target": "exefs/code",
           "format": "ips",
           "feature": "all",
-          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin)",
+          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin); trade with yourself (untested): talk again to an in-game trader you already traded with and say yes; you pick one of your own Pokemon, the trade scene runs, the same Pokemon comes back and a trade evolution happens (needs this set's code patch and a/0/4 text patches)",
           "published_in": null
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5100/all/exefs/code.bps",
-          "sha256": "b1210f7343b5cb7373171815e61976b0075bb7f94d51d4ff269ca453bc9dba35",
-          "size": 580,
+          "sha256": "7459e816a184e21e8bae7b244a3018a55442efcbd199ebb8fbafcb45c4ea6730",
+          "size": 743,
           "result": {
-            "sha1": "98fd7489263f21b57d8c516810e6b7ffbf09341c",
-            "crc32": "BAE60591",
+            "sha1": "8721262162b1093e175e234babf1193c7f3ed15e",
+            "crc32": "474A2FF2",
             "size": 5914624
           },
           "target": "exefs/code",
           "format": "bps",
           "feature": "all",
-          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin)",
+          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin); trade with yourself (untested): talk again to an in-game trader you already traded with and say yes; you pick one of your own Pokemon, the trade scene runs, the same Pokemon comes back and a trade evolution happens (needs this set's code patch and a/0/4 text patches)",
           "published_in": null
         },
         {
@@ -1959,17 +2229,17 @@
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/9/2.bps",
-          "sha256": "811cc822e9bba8557990e2d74163fd0cc2b9be504de11fd97da45b8deb2cad04",
-          "size": 78070,
+          "sha256": "5a80a58fa4a1aca61122ffc47bd343de3f9576bb939afa6d2a96ad4a96b3ba65",
+          "size": 85558,
           "result": {
-            "sha1": "5c3a85aed440cf11f0df642689a32740e4f6cfb9",
-            "crc32": "F93D2430",
-            "size": 5127468
+            "sha1": "3a06c54261331d5266915094c7ad541a4e163912",
+            "crc32": "12AB9E9B",
+            "size": 5127536
           },
           "target": "romfs_ext/a/0/9/2",
           "format": "bps",
           "feature": "all",
-          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room); the Route 8 fossil seller lists both fossils of every pair in either version",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room); the Route 8 fossil seller lists both fossils of every pair in either version; trade with yourself (untested): talk again to an in-game trader you already traded with and say yes; you pick one of your own Pokemon, the trade scene runs, the same Pokemon comes back and a trade evolution happens (needs this set's code patch and a/0/4 text patches)",
           "published_in": null
         },
         {
@@ -2001,6 +2271,156 @@
           "feature": "choices",
           "description": "Take every choice: the zone script for Hala alone (no encounter changes)",
           "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/4/0.bps",
+          "sha256": "730df9650c849865da08307934025a34204d3d3795f56eb6a3375be5aead241d",
+          "size": 34758,
+          "result": {
+            "sha1": "fc8a949b8028bf48eb0f014996c8f803cc347c42",
+            "crc32": "67E20E7C",
+            "size": 2490552
+          },
+          "target": "romfs_ext/a/0/4/0",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/4/1.bps",
+          "sha256": "865035aa23293955c5fbc1f936162e92534b21ce9bde6fe14edc1324731c78c5",
+          "size": 34184,
+          "result": {
+            "sha1": "2ee04439f67a1820ff0bab4181e31f280ca09160",
+            "crc32": "03D30AC6",
+            "size": 2325916
+          },
+          "target": "romfs_ext/a/0/4/1",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/4/2.bps",
+          "sha256": "74625e2c84002c31e58511bf3a345f8e82ad6cc77b46b59709623077e4a89512",
+          "size": 33984,
+          "result": {
+            "sha1": "341c9382d2ba571fcb638ed84d0c633e0e887f6c",
+            "crc32": "EEAE55AD",
+            "size": 2557868
+          },
+          "target": "romfs_ext/a/0/4/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/4/3.bps",
+          "sha256": "db59b44ee1fd3e31bb746554f733edcf5e7f7114ff3c425b42b69cc627bb7ed7",
+          "size": 35526,
+          "result": {
+            "sha1": "277307b287ff6712f260539a9c207d5db4fdd9f0",
+            "crc32": "46D28FC7",
+            "size": 2724600
+          },
+          "target": "romfs_ext/a/0/4/3",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/4/4.bps",
+          "sha256": "e3d7bac77fcb59c0788cc96e6d3f43bc0981146ffdbeb8281de85faffc0fd8f0",
+          "size": 33932,
+          "result": {
+            "sha1": "93e963161e6f0a0c986a0264053937dc7e8dbfd2",
+            "crc32": "EAE990E4",
+            "size": 2511448
+          },
+          "target": "romfs_ext/a/0/4/4",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/4/5.bps",
+          "sha256": "984a1f172c2b07cd021718d7148df273f6380375c165689d2c689424a4675d17",
+          "size": 37806,
+          "result": {
+            "sha1": "d4a100bf5a4bb57572e7f18103b42597cb5614cf",
+            "crc32": "6FBA3E59",
+            "size": 2855060
+          },
+          "target": "romfs_ext/a/0/4/5",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/4/6.bps",
+          "sha256": "e6d0675cd2f6d170ceaf3601981a91f8cf646d8485777af051895d92dea091a3",
+          "size": 35614,
+          "result": {
+            "sha1": "daa21494c845ae23dce2793097458cbf921a5dd8",
+            "crc32": "7F19D000",
+            "size": 2727624
+          },
+          "target": "romfs_ext/a/0/4/6",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/4/7.bps",
+          "sha256": "78de4a967736f9377625be45083d67a056fd44cef9e118ef01434cffe9696c1a",
+          "size": 30085,
+          "result": {
+            "sha1": "dd7c92728e429722bae8da0925af5cde69c91a09",
+            "crc32": "97ECD5E9",
+            "size": 1206972
+          },
+          "target": "romfs_ext/a/0/4/7",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/4/8.bps",
+          "sha256": "561b76d241b9ffa61ba8edb852dcb035091e0800b83fe520d22111b7b3b927c0",
+          "size": 29574,
+          "result": {
+            "sha1": "b09ffbdbff41f989a3bc4d0b923d3980ee0eb24e",
+            "crc32": "8C34163C",
+            "size": 1017160
+          },
+          "target": "romfs_ext/a/0/4/8",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/4/9.bps",
+          "sha256": "f6845237098a27cf8a9fa802b0c20ee9f3890a41b23bdd19d77a2359eacb9ef4",
+          "size": 29619,
+          "result": {
+            "sha1": "35b52ab4eedf5ad4d77dde18019d75c4b77089ba",
+            "crc32": "3FC63A36",
+            "size": 1022480
+          },
+          "target": "romfs_ext/a/0/4/9",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
         }
       ],
       "notes": [
@@ -2018,7 +2438,17 @@
         "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/1/4/1.bps",
         "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/3/2.bps",
         "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/8/3.bps",
-        "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/9/2.bps"
+        "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/9/2.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/4/0.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/4/1.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/4/2.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/4/3.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/4/4.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/4/5.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/4/6.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/4/7.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/4/8.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/4/9.bps"
       ],
       "toggle": [
         "gen7_usum/azahar-mods/00040000001B5100/all/exefs/code.bps",
@@ -2026,7 +2456,17 @@
         "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/1/4/1.bps",
         "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/3/2.bps",
         "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/8/3.bps",
-        "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/9/2.bps"
+        "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/9/2.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/4/0.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/4/1.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/4/2.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/4/3.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/4/4.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/4/5.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/4/6.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/4/7.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/4/8.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/4/9.bps"
       ],
       "baked": []
     },
@@ -25318,6 +25758,56 @@
             "size": 3348700,
             "crc32": "40809C49",
             "sha1": "5f9a71f65d7e32a3d855c65ec0f78eb2e9b74b6e"
+          },
+          "/a/0/4/0": {
+            "size": 1599024,
+            "crc32": "A789B5D4",
+            "sha1": "fb18a7ee75cc7438d389ac0e5d2fa8dc053bb221"
+          },
+          "/a/0/4/1": {
+            "size": 1489596,
+            "crc32": "2FE3A50D",
+            "sha1": "88556eb692ab5bab24894140b9a2b0e6f7d832e4"
+          },
+          "/a/0/4/2": {
+            "size": 1653744,
+            "crc32": "B651F900",
+            "sha1": "49b13a00a6c47be6a81cf543462fe9cf27a3836d"
+          },
+          "/a/0/4/3": {
+            "size": 1746844,
+            "crc32": "DFE8AA22",
+            "sha1": "baa9459f60ca824f5ed47334afc85e3879036633"
+          },
+          "/a/0/4/4": {
+            "size": 1583648,
+            "crc32": "16C710AE",
+            "sha1": "d4e2b5e2db42bebe8f16eb32a25f933a95f9a1a1"
+          },
+          "/a/0/4/5": {
+            "size": 1811388,
+            "crc32": "326402D3",
+            "sha1": "80e9c56d5aa680cdf236c8065fe0d295486c0206"
+          },
+          "/a/0/4/6": {
+            "size": 1733816,
+            "crc32": "FFFFDAF8",
+            "sha1": "134e6ad191d3277b28a4875ec07be629d25a650e"
+          },
+          "/a/0/4/7": {
+            "size": 774404,
+            "crc32": "EF389632",
+            "sha1": "983334230196e7c5fc1a4a67c31a882879e740cd"
+          },
+          "/a/0/4/8": {
+            "size": 654476,
+            "crc32": "DDE1FF59",
+            "sha1": "bce4c32ff6f4b204e98f6859ba0c0c3c6b205c60"
+          },
+          "/a/0/4/9": {
+            "size": 658768,
+            "crc32": "73CB0D89",
+            "sha1": "6bb4a512c654a6f72b860bdae87cd07f8195767d"
           }
         }
       },
@@ -25334,7 +25824,17 @@
         "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/Battle.cro.bps",
         "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/3/2.bps",
         "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/1/3/7.bps",
-        "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/9/2.bps"
+        "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/9/2.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/4/0.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/4/1.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/4/2.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/4/3.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/4/4.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/4/5.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/4/6.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/4/7.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/4/8.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/4/9.bps"
       ],
       "toggle": [
         "gen7_sm/azahar-mods/0004000000164800/v1.0/all/exefs/code.bps",
@@ -25342,40 +25842,50 @@
         "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/Battle.cro.bps",
         "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/3/2.bps",
         "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/1/3/7.bps",
-        "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/9/2.bps"
+        "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/9/2.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/4/0.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/4/1.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/4/2.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/4/3.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/4/4.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/4/5.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/4/6.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/4/7.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/4/8.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/4/9.bps"
       ],
       "baked": [],
       "files": [
         {
           "path": "gen7_sm/azahar-mods/0004000000164800/v1.0/all/exefs/code.bps",
-          "sha256": "17a95d7ec2183e075b5ef7aa1f3775b9f42fcb4123b5d1700d7362c3f036a63a",
-          "size": 519,
+          "sha256": "3139b27aace0ffa7cdd62a65dc38163c1b72246b3a969ae3e5523427892b7627",
+          "size": 682,
           "result": {
-            "sha1": "3686589a0354b76e2c20904720323dd602a53b5b",
-            "crc32": "DB9F2257",
+            "sha1": "3359f48d5c15b8d5bbdd03ad5525007bd6fe82e8",
+            "crc32": "E0B64267",
             "size": 5713920
           },
           "target": "exefs/code",
           "format": "bps",
           "feature": "all",
           "exclusive_group": "Pokemon Sun v1.0 code: one exefs/code patch",
-          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin)",
+          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin); trade with yourself (untested): talk again to an in-game trader you already traded with and say yes; you pick one of your own Pokemon, the trade scene runs, the same Pokemon comes back and a trade evolution happens (needs this set's code patch and a/0/4 text patches)",
           "published_in": null
         },
         {
           "path": "gen7_sm/azahar-mods/0004000000164800/v1.0/all/exefs/code.ips",
-          "sha256": "1213af7d99491d992522a5698ff45011bc325cfe21b88373e2164ebc42e02e4c",
-          "size": 563,
+          "sha256": "203aa16a66c2115ce963a84b137f36edc0325de747d1a7eca152aced3529f41a",
+          "size": 730,
           "result": {
-            "sha1": "3686589a0354b76e2c20904720323dd602a53b5b",
-            "crc32": "DB9F2257",
+            "sha1": "3359f48d5c15b8d5bbdd03ad5525007bd6fe82e8",
+            "crc32": "E0B64267",
             "size": 5713920
           },
           "target": "exefs/code",
           "format": "ips",
           "feature": "all",
           "exclusive_group": "Pokemon Sun v1.0 code: one exefs/code patch",
-          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin)",
+          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin); trade with yourself (untested): talk again to an in-game trader you already traded with and say yes; you pick one of your own Pokemon, the trade scene runs, the same Pokemon comes back and a trade evolution happens (needs this set's code patch and a/0/4 text patches)",
           "published_in": null
         },
         {
@@ -25532,17 +26042,17 @@
         },
         {
           "path": "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/9/2.bps",
-          "sha256": "e0332b171099e0d0acd0626953dbcd8ebeb847ed1d559384eb4196f9b24e86d9",
-          "size": 62387,
+          "sha256": "97b4723025c9d395e6cc3658c6452f114db72173b77c655af75636bdf4ef6d10",
+          "size": 69778,
           "result": {
-            "sha1": "af4b8b8bb34908558adaea06f8cb3343d9817f1e",
-            "crc32": "A0C9D913",
-            "size": 3350584
+            "sha1": "37197921fd6fa6fc31fa96f7fad9b35e00562139",
+            "crc32": "33F40CF1",
+            "size": 3350652
           },
           "target": "romfs_ext/a/0/9/2",
           "format": "bps",
           "feature": "all",
-          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room); the Route 8 fossil seller lists both fossils of every pair in either version",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room); the Route 8 fossil seller lists both fossils of every pair in either version; trade with yourself (untested): talk again to an in-game trader you already traded with and say yes; you pick one of your own Pokemon, the trade scene runs, the same Pokemon comes back and a trade evolution happens (needs this set's code patch and a/0/4 text patches)",
           "published_in": null
         },
         {
@@ -25573,6 +26083,156 @@
           "format": "bps",
           "feature": "choices",
           "description": "Take every choice: the zone script for Hala alone (no encounter changes)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/4/0.bps",
+          "sha256": "1887d8b85e73920084b25bbf597768ba08232d34ee2435fb7fb569d3eccf3823",
+          "size": 26816,
+          "result": {
+            "sha1": "39c00eab8bafc7619023ae0fa868fff9f470d09f",
+            "crc32": "2B92376E",
+            "size": 1599244
+          },
+          "target": "romfs_ext/a/0/4/0",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/4/1.bps",
+          "sha256": "5b3712f485d8728a407dde0474df115696cefab10c4b4e01bceba34667356893",
+          "size": 26365,
+          "result": {
+            "sha1": "ad1c8b0db8f8d88b4dc3cd85e10e6f933788af34",
+            "crc32": "0D6F5F61",
+            "size": 1489816
+          },
+          "target": "romfs_ext/a/0/4/1",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/4/2.bps",
+          "sha256": "1252a7d8866331518d9d3ace1bc6f3ef93da8bc077c650c12bf8d505dedd6979",
+          "size": 25839,
+          "result": {
+            "sha1": "ff8daf51e3ed28dc25bab34c62c42a01681e2e47",
+            "crc32": "520B59DF",
+            "size": 1653964
+          },
+          "target": "romfs_ext/a/0/4/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/4/3.bps",
+          "sha256": "c6c0e1cb63cfcd687853fee08e74a80bcb0678680c95d28284a30d8eaedff097",
+          "size": 27694,
+          "result": {
+            "sha1": "eabd25fe115ef17a22dbfefbd962ea52d6ef694f",
+            "crc32": "F56AFD87",
+            "size": 1747064
+          },
+          "target": "romfs_ext/a/0/4/3",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/4/4.bps",
+          "sha256": "8bf8736a4ed74f5abcc8a4df2dd6fc20c2db4d5b6b9dab868eddd89eaea0c0d1",
+          "size": 25931,
+          "result": {
+            "sha1": "d456aaf78d06e8fd862d425d3c77c834e7efebe8",
+            "crc32": "53CFDDC6",
+            "size": 1583868
+          },
+          "target": "romfs_ext/a/0/4/4",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/4/5.bps",
+          "sha256": "812b78448c34a8855e648cfe51f89ba35f5b95bf2b701e8c3bb55aa4105fc927",
+          "size": 28911,
+          "result": {
+            "sha1": "4290473fdfa179466738f4c674024816fa05f1cb",
+            "crc32": "41D8CD30",
+            "size": 1811608
+          },
+          "target": "romfs_ext/a/0/4/5",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/4/6.bps",
+          "sha256": "11c1d7e227feb20e17cf4e97293e77efee4f1e28acd34f4d8035f671e3b35661",
+          "size": 27430,
+          "result": {
+            "sha1": "52e5be92fb8a23e355958edd0cc7b7c16c75ad40",
+            "crc32": "5E0EB4B6",
+            "size": 1734036
+          },
+          "target": "romfs_ext/a/0/4/6",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/4/7.bps",
+          "sha256": "af486f392308d5592dcef08bd8447e2db1027786cf65e22a99092caa2b6b5e9c",
+          "size": 22140,
+          "result": {
+            "sha1": "8bf4c0cdfe0f96cbca88734a784748c6fa6450fe",
+            "crc32": "F5F6F874",
+            "size": 774624
+          },
+          "target": "romfs_ext/a/0/4/7",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/4/8.bps",
+          "sha256": "eac57f01608567a98eab96ca57d418906499ec643295dec1c9a3b2dfc8c08478",
+          "size": 21647,
+          "result": {
+            "sha1": "8b1b6a059c58990847cc669aa3a2d1966fd1d020",
+            "crc32": "6FD91AF7",
+            "size": 654696
+          },
+          "target": "romfs_ext/a/0/4/8",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/4/9.bps",
+          "sha256": "f8277c3e13297ea62f70d5a1da9b2b120f6542540539a4fb8b0269edb68e5c5d",
+          "size": 21651,
+          "result": {
+            "sha1": "1d3b501bb5ff9482a3c0ef8539407a0d5ecf30e1",
+            "crc32": "4C0FF20E",
+            "size": 658988
+          },
+          "target": "romfs_ext/a/0/4/9",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
           "published_in": null
         }
       ]
@@ -25612,6 +26272,56 @@
             "size": 3348700,
             "crc32": "40809C49",
             "sha1": "5f9a71f65d7e32a3d855c65ec0f78eb2e9b74b6e"
+          },
+          "/a/0/4/0": {
+            "size": 1599024,
+            "crc32": "A789B5D4",
+            "sha1": "fb18a7ee75cc7438d389ac0e5d2fa8dc053bb221"
+          },
+          "/a/0/4/1": {
+            "size": 1489576,
+            "crc32": "F2377A3A",
+            "sha1": "db03edaf6b8078a30675a42f6445d141361cdd89"
+          },
+          "/a/0/4/2": {
+            "size": 1653744,
+            "crc32": "B651F900",
+            "sha1": "49b13a00a6c47be6a81cf543462fe9cf27a3836d"
+          },
+          "/a/0/4/3": {
+            "size": 1746844,
+            "crc32": "DFE8AA22",
+            "sha1": "baa9459f60ca824f5ed47334afc85e3879036633"
+          },
+          "/a/0/4/4": {
+            "size": 1583648,
+            "crc32": "16C710AE",
+            "sha1": "d4e2b5e2db42bebe8f16eb32a25f933a95f9a1a1"
+          },
+          "/a/0/4/5": {
+            "size": 1811388,
+            "crc32": "326402D3",
+            "sha1": "80e9c56d5aa680cdf236c8065fe0d295486c0206"
+          },
+          "/a/0/4/6": {
+            "size": 1733816,
+            "crc32": "FFFFDAF8",
+            "sha1": "134e6ad191d3277b28a4875ec07be629d25a650e"
+          },
+          "/a/0/4/7": {
+            "size": 774404,
+            "crc32": "EF389632",
+            "sha1": "983334230196e7c5fc1a4a67c31a882879e740cd"
+          },
+          "/a/0/4/8": {
+            "size": 654476,
+            "crc32": "DDE1FF59",
+            "sha1": "bce4c32ff6f4b204e98f6859ba0c0c3c6b205c60"
+          },
+          "/a/0/4/9": {
+            "size": 658768,
+            "crc32": "73CB0D89",
+            "sha1": "6bb4a512c654a6f72b860bdae87cd07f8195767d"
           }
         }
       },
@@ -25629,7 +26339,17 @@
         "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/Battle.cro.bps",
         "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/3/2.bps",
         "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/1/3/7.bps",
-        "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/9/2.bps"
+        "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/9/2.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/4/0.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/4/1.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/4/2.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/4/3.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/4/4.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/4/5.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/4/6.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/4/7.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/4/8.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/4/9.bps"
       ],
       "toggle": [
         "gen7_sm/azahar-mods/0004000000164800/v1.2/all/exefs/code.bps",
@@ -25637,40 +26357,50 @@
         "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/Battle.cro.bps",
         "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/3/2.bps",
         "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/1/3/7.bps",
-        "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/9/2.bps"
+        "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/9/2.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/4/0.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/4/1.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/4/2.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/4/3.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/4/4.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/4/5.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/4/6.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/4/7.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/4/8.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/4/9.bps"
       ],
       "baked": [],
       "files": [
         {
           "path": "gen7_sm/azahar-mods/0004000000164800/v1.2/all/exefs/code.bps",
-          "sha256": "0c1c7ead10789e0c750aeb6e3da4354a91364c33f9a7fec3d1a825b011b11bfb",
-          "size": 519,
+          "sha256": "f731fed0128917c762d6a1024f818434f0c57a9f70375b2c0729b8f0b9ce565e",
+          "size": 682,
           "result": {
-            "sha1": "3ba733518b62f7dfae44ab03674b8abfc9c77de2",
-            "crc32": "C0F13536",
+            "sha1": "92bc75490a060f17c5f9fd8e5b4c8ea17dcd37c5",
+            "crc32": "4683E163",
             "size": 5722112
           },
           "target": "exefs/code",
           "format": "bps",
           "feature": "all",
           "exclusive_group": "Pokemon Sun v1.2 code: one exefs/code patch",
-          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin)",
+          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin); trade with yourself (untested): talk again to an in-game trader you already traded with and say yes; you pick one of your own Pokemon, the trade scene runs, the same Pokemon comes back and a trade evolution happens (needs this set's code patch and a/0/4 text patches)",
           "published_in": null
         },
         {
           "path": "gen7_sm/azahar-mods/0004000000164800/v1.2/all/exefs/code.ips",
-          "sha256": "c4b8a4246843398e07ee1c96e49df7bd43a614069da4d0bdc725423432354758",
-          "size": 563,
+          "sha256": "6876ad710e958cbd8332309dd8ccf0a01d6b2a6e66b8b95fd36125693490afb1",
+          "size": 730,
           "result": {
-            "sha1": "3ba733518b62f7dfae44ab03674b8abfc9c77de2",
-            "crc32": "C0F13536",
+            "sha1": "92bc75490a060f17c5f9fd8e5b4c8ea17dcd37c5",
+            "crc32": "4683E163",
             "size": 5722112
           },
           "target": "exefs/code",
           "format": "ips",
           "feature": "all",
           "exclusive_group": "Pokemon Sun v1.2 code: one exefs/code patch",
-          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin)",
+          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin); trade with yourself (untested): talk again to an in-game trader you already traded with and say yes; you pick one of your own Pokemon, the trade scene runs, the same Pokemon comes back and a trade evolution happens (needs this set's code patch and a/0/4 text patches)",
           "published_in": null
         },
         {
@@ -25827,17 +26557,17 @@
         },
         {
           "path": "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/9/2.bps",
-          "sha256": "e0332b171099e0d0acd0626953dbcd8ebeb847ed1d559384eb4196f9b24e86d9",
-          "size": 62387,
+          "sha256": "97b4723025c9d395e6cc3658c6452f114db72173b77c655af75636bdf4ef6d10",
+          "size": 69778,
           "result": {
-            "sha1": "af4b8b8bb34908558adaea06f8cb3343d9817f1e",
-            "crc32": "A0C9D913",
-            "size": 3350584
+            "sha1": "37197921fd6fa6fc31fa96f7fad9b35e00562139",
+            "crc32": "33F40CF1",
+            "size": 3350652
           },
           "target": "romfs_ext/a/0/9/2",
           "format": "bps",
           "feature": "all",
-          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room); the Route 8 fossil seller lists both fossils of every pair in either version",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room); the Route 8 fossil seller lists both fossils of every pair in either version; trade with yourself (untested): talk again to an in-game trader you already traded with and say yes; you pick one of your own Pokemon, the trade scene runs, the same Pokemon comes back and a trade evolution happens (needs this set's code patch and a/0/4 text patches)",
           "published_in": null
         },
         {
@@ -25868,6 +26598,156 @@
           "format": "bps",
           "feature": "choices",
           "description": "Take every choice: the zone script for Hala alone (no encounter changes)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/4/0.bps",
+          "sha256": "1887d8b85e73920084b25bbf597768ba08232d34ee2435fb7fb569d3eccf3823",
+          "size": 26816,
+          "result": {
+            "sha1": "39c00eab8bafc7619023ae0fa868fff9f470d09f",
+            "crc32": "2B92376E",
+            "size": 1599244
+          },
+          "target": "romfs_ext/a/0/4/0",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/4/1.bps",
+          "sha256": "b23b27866c3c21e383eb260f19f1ea5fb9eaf2b1b91cd270052362bcd648073b",
+          "size": 26365,
+          "result": {
+            "sha1": "ceda15a667b0ff232c0c1b8b81f96ca4eaa5c341",
+            "crc32": "B30092DB",
+            "size": 1489796
+          },
+          "target": "romfs_ext/a/0/4/1",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/4/2.bps",
+          "sha256": "1252a7d8866331518d9d3ace1bc6f3ef93da8bc077c650c12bf8d505dedd6979",
+          "size": 25839,
+          "result": {
+            "sha1": "ff8daf51e3ed28dc25bab34c62c42a01681e2e47",
+            "crc32": "520B59DF",
+            "size": 1653964
+          },
+          "target": "romfs_ext/a/0/4/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/4/3.bps",
+          "sha256": "c6c0e1cb63cfcd687853fee08e74a80bcb0678680c95d28284a30d8eaedff097",
+          "size": 27694,
+          "result": {
+            "sha1": "eabd25fe115ef17a22dbfefbd962ea52d6ef694f",
+            "crc32": "F56AFD87",
+            "size": 1747064
+          },
+          "target": "romfs_ext/a/0/4/3",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/4/4.bps",
+          "sha256": "8bf8736a4ed74f5abcc8a4df2dd6fc20c2db4d5b6b9dab868eddd89eaea0c0d1",
+          "size": 25931,
+          "result": {
+            "sha1": "d456aaf78d06e8fd862d425d3c77c834e7efebe8",
+            "crc32": "53CFDDC6",
+            "size": 1583868
+          },
+          "target": "romfs_ext/a/0/4/4",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/4/5.bps",
+          "sha256": "812b78448c34a8855e648cfe51f89ba35f5b95bf2b701e8c3bb55aa4105fc927",
+          "size": 28911,
+          "result": {
+            "sha1": "4290473fdfa179466738f4c674024816fa05f1cb",
+            "crc32": "41D8CD30",
+            "size": 1811608
+          },
+          "target": "romfs_ext/a/0/4/5",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/4/6.bps",
+          "sha256": "11c1d7e227feb20e17cf4e97293e77efee4f1e28acd34f4d8035f671e3b35661",
+          "size": 27430,
+          "result": {
+            "sha1": "52e5be92fb8a23e355958edd0cc7b7c16c75ad40",
+            "crc32": "5E0EB4B6",
+            "size": 1734036
+          },
+          "target": "romfs_ext/a/0/4/6",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/4/7.bps",
+          "sha256": "af486f392308d5592dcef08bd8447e2db1027786cf65e22a99092caa2b6b5e9c",
+          "size": 22140,
+          "result": {
+            "sha1": "8bf4c0cdfe0f96cbca88734a784748c6fa6450fe",
+            "crc32": "F5F6F874",
+            "size": 774624
+          },
+          "target": "romfs_ext/a/0/4/7",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/4/8.bps",
+          "sha256": "eac57f01608567a98eab96ca57d418906499ec643295dec1c9a3b2dfc8c08478",
+          "size": 21647,
+          "result": {
+            "sha1": "8b1b6a059c58990847cc669aa3a2d1966fd1d020",
+            "crc32": "6FD91AF7",
+            "size": 654696
+          },
+          "target": "romfs_ext/a/0/4/8",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/4/9.bps",
+          "sha256": "f8277c3e13297ea62f70d5a1da9b2b120f6542540539a4fb8b0269edb68e5c5d",
+          "size": 21651,
+          "result": {
+            "sha1": "1d3b501bb5ff9482a3c0ef8539407a0d5ecf30e1",
+            "crc32": "4C0FF20E",
+            "size": 658988
+          },
+          "target": "romfs_ext/a/0/4/9",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
           "published_in": null
         }
       ]
@@ -25907,6 +26787,56 @@
             "size": 3348700,
             "crc32": "40809C49",
             "sha1": "5f9a71f65d7e32a3d855c65ec0f78eb2e9b74b6e"
+          },
+          "/a/0/4/0": {
+            "size": 1599024,
+            "crc32": "A789B5D4",
+            "sha1": "fb18a7ee75cc7438d389ac0e5d2fa8dc053bb221"
+          },
+          "/a/0/4/1": {
+            "size": 1489596,
+            "crc32": "2FE3A50D",
+            "sha1": "88556eb692ab5bab24894140b9a2b0e6f7d832e4"
+          },
+          "/a/0/4/2": {
+            "size": 1653744,
+            "crc32": "B651F900",
+            "sha1": "49b13a00a6c47be6a81cf543462fe9cf27a3836d"
+          },
+          "/a/0/4/3": {
+            "size": 1746844,
+            "crc32": "DFE8AA22",
+            "sha1": "baa9459f60ca824f5ed47334afc85e3879036633"
+          },
+          "/a/0/4/4": {
+            "size": 1583648,
+            "crc32": "16C710AE",
+            "sha1": "d4e2b5e2db42bebe8f16eb32a25f933a95f9a1a1"
+          },
+          "/a/0/4/5": {
+            "size": 1811388,
+            "crc32": "326402D3",
+            "sha1": "80e9c56d5aa680cdf236c8065fe0d295486c0206"
+          },
+          "/a/0/4/6": {
+            "size": 1733816,
+            "crc32": "FFFFDAF8",
+            "sha1": "134e6ad191d3277b28a4875ec07be629d25a650e"
+          },
+          "/a/0/4/7": {
+            "size": 774404,
+            "crc32": "EF389632",
+            "sha1": "983334230196e7c5fc1a4a67c31a882879e740cd"
+          },
+          "/a/0/4/8": {
+            "size": 654476,
+            "crc32": "DDE1FF59",
+            "sha1": "bce4c32ff6f4b204e98f6859ba0c0c3c6b205c60"
+          },
+          "/a/0/4/9": {
+            "size": 658768,
+            "crc32": "73CB0D89",
+            "sha1": "6bb4a512c654a6f72b860bdae87cd07f8195767d"
           }
         }
       },
@@ -25923,7 +26853,17 @@
         "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/Battle.cro.bps",
         "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/3/2.bps",
         "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/1/3/7.bps",
-        "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/9/2.bps"
+        "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/9/2.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/4/0.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/4/1.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/4/2.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/4/3.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/4/4.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/4/5.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/4/6.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/4/7.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/4/8.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/4/9.bps"
       ],
       "toggle": [
         "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/exefs/code.bps",
@@ -25931,40 +26871,50 @@
         "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/Battle.cro.bps",
         "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/3/2.bps",
         "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/1/3/7.bps",
-        "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/9/2.bps"
+        "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/9/2.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/4/0.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/4/1.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/4/2.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/4/3.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/4/4.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/4/5.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/4/6.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/4/7.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/4/8.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/4/9.bps"
       ],
       "baked": [],
       "files": [
         {
           "path": "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/exefs/code.bps",
-          "sha256": "f988467bce03d3f94d6838bf9b46499a9067a853f82a308651445071e77a83b5",
-          "size": 519,
+          "sha256": "bebb5da891390d2e491f2228b6bfff54bb6c28da02675eb5eea0ba7ff57ed522",
+          "size": 682,
           "result": {
-            "sha1": "add77e934425c5f34eb3814e5da8d6b61c8b9cad",
-            "crc32": "7353E010",
+            "sha1": "b6b8a34bef7c6f93ec6393b1cbff8620254fd937",
+            "crc32": "487A8020",
             "size": 5713920
           },
           "target": "exefs/code",
           "format": "bps",
           "feature": "all",
           "exclusive_group": "Pokemon Moon v1.0 code: one exefs/code patch",
-          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin)",
+          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin); trade with yourself (untested): talk again to an in-game trader you already traded with and say yes; you pick one of your own Pokemon, the trade scene runs, the same Pokemon comes back and a trade evolution happens (needs this set's code patch and a/0/4 text patches)",
           "published_in": null
         },
         {
           "path": "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/exefs/code.ips",
-          "sha256": "891c7a52dfe3928823180339fe9a3cd6811255865421791700d2cc9d13b3d43f",
-          "size": 563,
+          "sha256": "859c091d68499c0df27962f0e89475382189bac1f8fa7ec3ed37a6e901a2bfc0",
+          "size": 730,
           "result": {
-            "sha1": "add77e934425c5f34eb3814e5da8d6b61c8b9cad",
-            "crc32": "7353E010",
+            "sha1": "b6b8a34bef7c6f93ec6393b1cbff8620254fd937",
+            "crc32": "487A8020",
             "size": 5713920
           },
           "target": "exefs/code",
           "format": "ips",
           "feature": "all",
           "exclusive_group": "Pokemon Moon v1.0 code: one exefs/code patch",
-          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin)",
+          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin); trade with yourself (untested): talk again to an in-game trader you already traded with and say yes; you pick one of your own Pokemon, the trade scene runs, the same Pokemon comes back and a trade evolution happens (needs this set's code patch and a/0/4 text patches)",
           "published_in": null
         },
         {
@@ -26121,17 +27071,17 @@
         },
         {
           "path": "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/9/2.bps",
-          "sha256": "e0332b171099e0d0acd0626953dbcd8ebeb847ed1d559384eb4196f9b24e86d9",
-          "size": 62387,
+          "sha256": "97b4723025c9d395e6cc3658c6452f114db72173b77c655af75636bdf4ef6d10",
+          "size": 69778,
           "result": {
-            "sha1": "af4b8b8bb34908558adaea06f8cb3343d9817f1e",
-            "crc32": "A0C9D913",
-            "size": 3350584
+            "sha1": "37197921fd6fa6fc31fa96f7fad9b35e00562139",
+            "crc32": "33F40CF1",
+            "size": 3350652
           },
           "target": "romfs_ext/a/0/9/2",
           "format": "bps",
           "feature": "all",
-          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room); the Route 8 fossil seller lists both fossils of every pair in either version",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room); the Route 8 fossil seller lists both fossils of every pair in either version; trade with yourself (untested): talk again to an in-game trader you already traded with and say yes; you pick one of your own Pokemon, the trade scene runs, the same Pokemon comes back and a trade evolution happens (needs this set's code patch and a/0/4 text patches)",
           "published_in": null
         },
         {
@@ -26162,6 +27112,156 @@
           "format": "bps",
           "feature": "choices",
           "description": "Take every choice: the zone script for Hala alone (no encounter changes)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/4/0.bps",
+          "sha256": "1887d8b85e73920084b25bbf597768ba08232d34ee2435fb7fb569d3eccf3823",
+          "size": 26816,
+          "result": {
+            "sha1": "39c00eab8bafc7619023ae0fa868fff9f470d09f",
+            "crc32": "2B92376E",
+            "size": 1599244
+          },
+          "target": "romfs_ext/a/0/4/0",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/4/1.bps",
+          "sha256": "5b3712f485d8728a407dde0474df115696cefab10c4b4e01bceba34667356893",
+          "size": 26365,
+          "result": {
+            "sha1": "ad1c8b0db8f8d88b4dc3cd85e10e6f933788af34",
+            "crc32": "0D6F5F61",
+            "size": 1489816
+          },
+          "target": "romfs_ext/a/0/4/1",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/4/2.bps",
+          "sha256": "1252a7d8866331518d9d3ace1bc6f3ef93da8bc077c650c12bf8d505dedd6979",
+          "size": 25839,
+          "result": {
+            "sha1": "ff8daf51e3ed28dc25bab34c62c42a01681e2e47",
+            "crc32": "520B59DF",
+            "size": 1653964
+          },
+          "target": "romfs_ext/a/0/4/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/4/3.bps",
+          "sha256": "c6c0e1cb63cfcd687853fee08e74a80bcb0678680c95d28284a30d8eaedff097",
+          "size": 27694,
+          "result": {
+            "sha1": "eabd25fe115ef17a22dbfefbd962ea52d6ef694f",
+            "crc32": "F56AFD87",
+            "size": 1747064
+          },
+          "target": "romfs_ext/a/0/4/3",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/4/4.bps",
+          "sha256": "8bf8736a4ed74f5abcc8a4df2dd6fc20c2db4d5b6b9dab868eddd89eaea0c0d1",
+          "size": 25931,
+          "result": {
+            "sha1": "d456aaf78d06e8fd862d425d3c77c834e7efebe8",
+            "crc32": "53CFDDC6",
+            "size": 1583868
+          },
+          "target": "romfs_ext/a/0/4/4",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/4/5.bps",
+          "sha256": "812b78448c34a8855e648cfe51f89ba35f5b95bf2b701e8c3bb55aa4105fc927",
+          "size": 28911,
+          "result": {
+            "sha1": "4290473fdfa179466738f4c674024816fa05f1cb",
+            "crc32": "41D8CD30",
+            "size": 1811608
+          },
+          "target": "romfs_ext/a/0/4/5",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/4/6.bps",
+          "sha256": "11c1d7e227feb20e17cf4e97293e77efee4f1e28acd34f4d8035f671e3b35661",
+          "size": 27430,
+          "result": {
+            "sha1": "52e5be92fb8a23e355958edd0cc7b7c16c75ad40",
+            "crc32": "5E0EB4B6",
+            "size": 1734036
+          },
+          "target": "romfs_ext/a/0/4/6",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/4/7.bps",
+          "sha256": "af486f392308d5592dcef08bd8447e2db1027786cf65e22a99092caa2b6b5e9c",
+          "size": 22140,
+          "result": {
+            "sha1": "8bf4c0cdfe0f96cbca88734a784748c6fa6450fe",
+            "crc32": "F5F6F874",
+            "size": 774624
+          },
+          "target": "romfs_ext/a/0/4/7",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/4/8.bps",
+          "sha256": "eac57f01608567a98eab96ca57d418906499ec643295dec1c9a3b2dfc8c08478",
+          "size": 21647,
+          "result": {
+            "sha1": "8b1b6a059c58990847cc669aa3a2d1966fd1d020",
+            "crc32": "6FD91AF7",
+            "size": 654696
+          },
+          "target": "romfs_ext/a/0/4/8",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/4/9.bps",
+          "sha256": "f8277c3e13297ea62f70d5a1da9b2b120f6542540539a4fb8b0269edb68e5c5d",
+          "size": 21651,
+          "result": {
+            "sha1": "1d3b501bb5ff9482a3c0ef8539407a0d5ecf30e1",
+            "crc32": "4C0FF20E",
+            "size": 658988
+          },
+          "target": "romfs_ext/a/0/4/9",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
           "published_in": null
         }
       ]
@@ -26201,6 +27301,56 @@
             "size": 3348700,
             "crc32": "40809C49",
             "sha1": "5f9a71f65d7e32a3d855c65ec0f78eb2e9b74b6e"
+          },
+          "/a/0/4/0": {
+            "size": 1599024,
+            "crc32": "A789B5D4",
+            "sha1": "fb18a7ee75cc7438d389ac0e5d2fa8dc053bb221"
+          },
+          "/a/0/4/1": {
+            "size": 1489576,
+            "crc32": "F2377A3A",
+            "sha1": "db03edaf6b8078a30675a42f6445d141361cdd89"
+          },
+          "/a/0/4/2": {
+            "size": 1653744,
+            "crc32": "B651F900",
+            "sha1": "49b13a00a6c47be6a81cf543462fe9cf27a3836d"
+          },
+          "/a/0/4/3": {
+            "size": 1746844,
+            "crc32": "DFE8AA22",
+            "sha1": "baa9459f60ca824f5ed47334afc85e3879036633"
+          },
+          "/a/0/4/4": {
+            "size": 1583648,
+            "crc32": "16C710AE",
+            "sha1": "d4e2b5e2db42bebe8f16eb32a25f933a95f9a1a1"
+          },
+          "/a/0/4/5": {
+            "size": 1811388,
+            "crc32": "326402D3",
+            "sha1": "80e9c56d5aa680cdf236c8065fe0d295486c0206"
+          },
+          "/a/0/4/6": {
+            "size": 1733816,
+            "crc32": "FFFFDAF8",
+            "sha1": "134e6ad191d3277b28a4875ec07be629d25a650e"
+          },
+          "/a/0/4/7": {
+            "size": 774404,
+            "crc32": "EF389632",
+            "sha1": "983334230196e7c5fc1a4a67c31a882879e740cd"
+          },
+          "/a/0/4/8": {
+            "size": 654476,
+            "crc32": "DDE1FF59",
+            "sha1": "bce4c32ff6f4b204e98f6859ba0c0c3c6b205c60"
+          },
+          "/a/0/4/9": {
+            "size": 658768,
+            "crc32": "73CB0D89",
+            "sha1": "6bb4a512c654a6f72b860bdae87cd07f8195767d"
           }
         }
       },
@@ -26218,7 +27368,17 @@
         "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/Battle.cro.bps",
         "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/3/2.bps",
         "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/1/3/7.bps",
-        "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/9/2.bps"
+        "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/9/2.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/4/0.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/4/1.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/4/2.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/4/3.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/4/4.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/4/5.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/4/6.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/4/7.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/4/8.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/4/9.bps"
       ],
       "toggle": [
         "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/exefs/code.bps",
@@ -26226,40 +27386,50 @@
         "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/Battle.cro.bps",
         "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/3/2.bps",
         "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/1/3/7.bps",
-        "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/9/2.bps"
+        "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/9/2.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/4/0.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/4/1.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/4/2.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/4/3.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/4/4.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/4/5.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/4/6.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/4/7.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/4/8.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/4/9.bps"
       ],
       "baked": [],
       "files": [
         {
           "path": "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/exefs/code.bps",
-          "sha256": "dcd6f6f6fada9f7aaac4729608b2a48e67c748dcb6158e2952228f8750b20dbe",
-          "size": 519,
+          "sha256": "c804fc73b845f921c13bfa2f506d8d67ba52b3b865ad42fc0801cacacbd14b46",
+          "size": 682,
           "result": {
-            "sha1": "5245885ec6ab6f7c4c43e6a6e673f7ad16d6fec7",
-            "crc32": "108CBE46",
+            "sha1": "9946ce55600af30128d7df8f53199e515c1594ec",
+            "crc32": "96FE6A13",
             "size": 5722112
           },
           "target": "exefs/code",
           "format": "bps",
           "feature": "all",
           "exclusive_group": "Pokemon Moon v1.2 code: one exefs/code patch",
-          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin)",
+          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin); trade with yourself (untested): talk again to an in-game trader you already traded with and say yes; you pick one of your own Pokemon, the trade scene runs, the same Pokemon comes back and a trade evolution happens (needs this set's code patch and a/0/4 text patches)",
           "published_in": null
         },
         {
           "path": "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/exefs/code.ips",
-          "sha256": "5f9f7b408af6ad9c480243727e8b61ca5f98f90711569f462fc7aed651ca4e98",
-          "size": 563,
+          "sha256": "502dc51399990dbecaca9d91bc6cd00269eceeed3cfc1cf8d85820aad4db62fb",
+          "size": 730,
           "result": {
-            "sha1": "5245885ec6ab6f7c4c43e6a6e673f7ad16d6fec7",
-            "crc32": "108CBE46",
+            "sha1": "9946ce55600af30128d7df8f53199e515c1594ec",
+            "crc32": "96FE6A13",
             "size": 5722112
           },
           "target": "exefs/code",
           "format": "ips",
           "feature": "all",
           "exclusive_group": "Pokemon Moon v1.2 code: one exefs/code patch",
-          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin)",
+          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin); trade with yourself (untested): talk again to an in-game trader you already traded with and say yes; you pick one of your own Pokemon, the trade scene runs, the same Pokemon comes back and a trade evolution happens (needs this set's code patch and a/0/4 text patches)",
           "published_in": null
         },
         {
@@ -26416,17 +27586,17 @@
         },
         {
           "path": "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/9/2.bps",
-          "sha256": "e0332b171099e0d0acd0626953dbcd8ebeb847ed1d559384eb4196f9b24e86d9",
-          "size": 62387,
+          "sha256": "97b4723025c9d395e6cc3658c6452f114db72173b77c655af75636bdf4ef6d10",
+          "size": 69778,
           "result": {
-            "sha1": "af4b8b8bb34908558adaea06f8cb3343d9817f1e",
-            "crc32": "A0C9D913",
-            "size": 3350584
+            "sha1": "37197921fd6fa6fc31fa96f7fad9b35e00562139",
+            "crc32": "33F40CF1",
+            "size": 3350652
           },
           "target": "romfs_ext/a/0/9/2",
           "format": "bps",
           "feature": "all",
-          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room); the Route 8 fossil seller lists both fossils of every pair in either version",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room); the Route 8 fossil seller lists both fossils of every pair in either version; trade with yourself (untested): talk again to an in-game trader you already traded with and say yes; you pick one of your own Pokemon, the trade scene runs, the same Pokemon comes back and a trade evolution happens (needs this set's code patch and a/0/4 text patches)",
           "published_in": null
         },
         {
@@ -26457,6 +27627,156 @@
           "format": "bps",
           "feature": "choices",
           "description": "Take every choice: the zone script for Hala alone (no encounter changes)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/4/0.bps",
+          "sha256": "1887d8b85e73920084b25bbf597768ba08232d34ee2435fb7fb569d3eccf3823",
+          "size": 26816,
+          "result": {
+            "sha1": "39c00eab8bafc7619023ae0fa868fff9f470d09f",
+            "crc32": "2B92376E",
+            "size": 1599244
+          },
+          "target": "romfs_ext/a/0/4/0",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/4/1.bps",
+          "sha256": "b23b27866c3c21e383eb260f19f1ea5fb9eaf2b1b91cd270052362bcd648073b",
+          "size": 26365,
+          "result": {
+            "sha1": "ceda15a667b0ff232c0c1b8b81f96ca4eaa5c341",
+            "crc32": "B30092DB",
+            "size": 1489796
+          },
+          "target": "romfs_ext/a/0/4/1",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/4/2.bps",
+          "sha256": "1252a7d8866331518d9d3ace1bc6f3ef93da8bc077c650c12bf8d505dedd6979",
+          "size": 25839,
+          "result": {
+            "sha1": "ff8daf51e3ed28dc25bab34c62c42a01681e2e47",
+            "crc32": "520B59DF",
+            "size": 1653964
+          },
+          "target": "romfs_ext/a/0/4/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/4/3.bps",
+          "sha256": "c6c0e1cb63cfcd687853fee08e74a80bcb0678680c95d28284a30d8eaedff097",
+          "size": 27694,
+          "result": {
+            "sha1": "eabd25fe115ef17a22dbfefbd962ea52d6ef694f",
+            "crc32": "F56AFD87",
+            "size": 1747064
+          },
+          "target": "romfs_ext/a/0/4/3",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/4/4.bps",
+          "sha256": "8bf8736a4ed74f5abcc8a4df2dd6fc20c2db4d5b6b9dab868eddd89eaea0c0d1",
+          "size": 25931,
+          "result": {
+            "sha1": "d456aaf78d06e8fd862d425d3c77c834e7efebe8",
+            "crc32": "53CFDDC6",
+            "size": 1583868
+          },
+          "target": "romfs_ext/a/0/4/4",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/4/5.bps",
+          "sha256": "812b78448c34a8855e648cfe51f89ba35f5b95bf2b701e8c3bb55aa4105fc927",
+          "size": 28911,
+          "result": {
+            "sha1": "4290473fdfa179466738f4c674024816fa05f1cb",
+            "crc32": "41D8CD30",
+            "size": 1811608
+          },
+          "target": "romfs_ext/a/0/4/5",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/4/6.bps",
+          "sha256": "11c1d7e227feb20e17cf4e97293e77efee4f1e28acd34f4d8035f671e3b35661",
+          "size": 27430,
+          "result": {
+            "sha1": "52e5be92fb8a23e355958edd0cc7b7c16c75ad40",
+            "crc32": "5E0EB4B6",
+            "size": 1734036
+          },
+          "target": "romfs_ext/a/0/4/6",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/4/7.bps",
+          "sha256": "af486f392308d5592dcef08bd8447e2db1027786cf65e22a99092caa2b6b5e9c",
+          "size": 22140,
+          "result": {
+            "sha1": "8bf4c0cdfe0f96cbca88734a784748c6fa6450fe",
+            "crc32": "F5F6F874",
+            "size": 774624
+          },
+          "target": "romfs_ext/a/0/4/7",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/4/8.bps",
+          "sha256": "eac57f01608567a98eab96ca57d418906499ec643295dec1c9a3b2dfc8c08478",
+          "size": 21647,
+          "result": {
+            "sha1": "8b1b6a059c58990847cc669aa3a2d1966fd1d020",
+            "crc32": "6FD91AF7",
+            "size": 654696
+          },
+          "target": "romfs_ext/a/0/4/8",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/4/9.bps",
+          "sha256": "f8277c3e13297ea62f70d5a1da9b2b120f6542540539a4fb8b0269edb68e5c5d",
+          "size": 21651,
+          "result": {
+            "sha1": "1d3b501bb5ff9482a3c0ef8539407a0d5ecf30e1",
+            "crc32": "4C0FF20E",
+            "size": 658988
+          },
+          "target": "romfs_ext/a/0/4/9",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
           "published_in": null
         }
       ]
@@ -26491,6 +27811,56 @@
             "size": 5125080,
             "crc32": "139607BF",
             "sha1": "6d5dcd91826648327ee7282c28dbb4bb2761b9a9"
+          },
+          "/a/0/4/0": {
+            "size": 2490332,
+            "crc32": "9FE9596A",
+            "sha1": "f9f1db34812da5768e4785a03ba20efb3c615d84"
+          },
+          "/a/0/4/1": {
+            "size": 2325696,
+            "crc32": "CCAA7F19",
+            "sha1": "7352fb379b375fca6ca99fb182d857802f5eb87c"
+          },
+          "/a/0/4/2": {
+            "size": 2557648,
+            "crc32": "2D66B8A4",
+            "sha1": "8c6ed3cf4d1a8a4c286cb3f5fa547893bdf025d8"
+          },
+          "/a/0/4/3": {
+            "size": 2724380,
+            "crc32": "F276B642",
+            "sha1": "1edd001aa45cc725eaf523bea45c8d70bb8c0c36"
+          },
+          "/a/0/4/4": {
+            "size": 2511228,
+            "crc32": "C1ED35D0",
+            "sha1": "5fc9ca9ee53591e4b26899b3fc22cfd84f3486ac"
+          },
+          "/a/0/4/5": {
+            "size": 2854840,
+            "crc32": "7EBCD0C4",
+            "sha1": "01c8805f56a04b9c9be15a6dd8ac7b7478306134"
+          },
+          "/a/0/4/6": {
+            "size": 2727404,
+            "crc32": "5A1BE55B",
+            "sha1": "4c0e4d81735d7cc3ed880d8688ec640282d7ad33"
+          },
+          "/a/0/4/7": {
+            "size": 1206752,
+            "crc32": "ECE70011",
+            "sha1": "e8346f5c42a4b7330caffd5265f1eaf50722745c"
+          },
+          "/a/0/4/8": {
+            "size": 1016940,
+            "crc32": "63CDF73C",
+            "sha1": "a63d3fe1306038e98dbd77c9fa54b199b3b1bd0a"
+          },
+          "/a/0/4/9": {
+            "size": 1022260,
+            "crc32": "4F46D31D",
+            "sha1": "44d6e3d9f3c52cbe833f2d5005eb1538e2017c59"
           }
         }
       },
@@ -26506,47 +27876,67 @@
         "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/Battle.cro.bps",
         "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/3/2.bps",
         "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/8/2.bps",
-        "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/9/2.bps"
+        "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/9/2.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/4/0.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/4/1.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/4/2.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/4/3.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/4/4.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/4/5.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/4/6.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/4/7.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/4/8.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/4/9.bps"
       ],
       "toggle": [
         "gen7_usum/azahar-mods/00040000001B5000/update-1.2/exefs/code.bps",
         "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/Battle.cro.bps",
         "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/3/2.bps",
         "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/8/2.bps",
-        "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/9/2.bps"
+        "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/9/2.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/4/0.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/4/1.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/4/2.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/4/3.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/4/4.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/4/5.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/4/6.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/4/7.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/4/8.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/4/9.bps"
       ],
       "baked": [],
       "files": [
         {
           "path": "gen7_usum/azahar-mods/00040000001B5000/update-1.2/exefs/code.bps",
-          "sha256": "ff6aa5cbbc175dadc52faf92eb399c37ea0f4b3f737b948d65b3542396df5269",
-          "size": 580,
+          "sha256": "c29f93994ece60e36dfb01c7f3c87b03d21d5c83123aee6fb79dbab2e0884e75",
+          "size": 743,
           "result": {
-            "sha1": "4091938148c5f1efab40271b39697ae599a65160",
-            "crc32": "C8612BCB",
+            "sha1": "5a7b85b94cc9516707849bd94a555c97b8679e04",
+            "crc32": "894FF0F3",
             "size": 5922816
           },
           "target": "exefs/code",
           "format": "bps",
           "feature": "all",
           "exclusive_group": "Pokemon Ultra Sun v1.2 code: one exefs/code patch",
-          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin)",
+          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin); trade with yourself (untested): talk again to an in-game trader you already traded with and say yes; you pick one of your own Pokemon, the trade scene runs, the same Pokemon comes back and a trade evolution happens (needs this set's code patch and a/0/4 text patches)",
           "published_in": null
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5000/update-1.2/exefs/code.ips",
-          "sha256": "22eefa64ee3bc97138c88cca6d2afd260aabe096510cdb9f238a8478ea6cd5e2",
-          "size": 630,
+          "sha256": "b14af9e6d69c3fa055bd74fb5855e0eb82bc0b953898af62863556160b079c03",
+          "size": 797,
           "result": {
-            "sha1": "4091938148c5f1efab40271b39697ae599a65160",
-            "crc32": "C8612BCB",
+            "sha1": "5a7b85b94cc9516707849bd94a555c97b8679e04",
+            "crc32": "894FF0F3",
             "size": 5922816
           },
           "target": "exefs/code",
           "format": "ips",
           "feature": "all",
           "exclusive_group": "Pokemon Ultra Sun v1.2 code: one exefs/code patch",
-          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin)",
+          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin); trade with yourself (untested): talk again to an in-game trader you already traded with and say yes; you pick one of your own Pokemon, the trade scene runs, the same Pokemon comes back and a trade evolution happens (needs this set's code patch and a/0/4 text patches)",
           "published_in": null
         },
         {
@@ -26643,17 +28033,17 @@
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/9/2.bps",
-          "sha256": "8b838a6676f33eef7b352a0e6e7647395de35147be10937827c4aa1b4cd7af48",
-          "size": 78070,
+          "sha256": "d7ae8aa39da73ab2d36e5d71461c405788422675237f951ff37bf9f2f23c9573",
+          "size": 85558,
           "result": {
-            "sha1": "783662e093728b71fb5cede2ad0fe2965a56c918",
-            "crc32": "0A463A6A",
-            "size": 5127472
+            "sha1": "2defb120dab2d326bcab05ad5630be5268204845",
+            "crc32": "AAF3433C",
+            "size": 5127540
           },
           "target": "romfs_ext/a/0/9/2",
           "format": "bps",
           "feature": "all",
-          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room); the Route 8 fossil seller lists both fossils of every pair in either version",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room); the Route 8 fossil seller lists both fossils of every pair in either version; trade with yourself (untested): talk again to an in-game trader you already traded with and say yes; you pick one of your own Pokemon, the trade scene runs, the same Pokemon comes back and a trade evolution happens (needs this set's code patch and a/0/4 text patches)",
           "published_in": null
         },
         {
@@ -26684,6 +28074,156 @@
           "format": "bps",
           "feature": "choices",
           "description": "Take every choice: the zone script for Hala alone (no encounter changes)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/4/0.bps",
+          "sha256": "730df9650c849865da08307934025a34204d3d3795f56eb6a3375be5aead241d",
+          "size": 34758,
+          "result": {
+            "sha1": "fc8a949b8028bf48eb0f014996c8f803cc347c42",
+            "crc32": "67E20E7C",
+            "size": 2490552
+          },
+          "target": "romfs_ext/a/0/4/0",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/4/1.bps",
+          "sha256": "865035aa23293955c5fbc1f936162e92534b21ce9bde6fe14edc1324731c78c5",
+          "size": 34184,
+          "result": {
+            "sha1": "2ee04439f67a1820ff0bab4181e31f280ca09160",
+            "crc32": "03D30AC6",
+            "size": 2325916
+          },
+          "target": "romfs_ext/a/0/4/1",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/4/2.bps",
+          "sha256": "74625e2c84002c31e58511bf3a345f8e82ad6cc77b46b59709623077e4a89512",
+          "size": 33984,
+          "result": {
+            "sha1": "341c9382d2ba571fcb638ed84d0c633e0e887f6c",
+            "crc32": "EEAE55AD",
+            "size": 2557868
+          },
+          "target": "romfs_ext/a/0/4/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/4/3.bps",
+          "sha256": "db59b44ee1fd3e31bb746554f733edcf5e7f7114ff3c425b42b69cc627bb7ed7",
+          "size": 35526,
+          "result": {
+            "sha1": "277307b287ff6712f260539a9c207d5db4fdd9f0",
+            "crc32": "46D28FC7",
+            "size": 2724600
+          },
+          "target": "romfs_ext/a/0/4/3",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/4/4.bps",
+          "sha256": "e3d7bac77fcb59c0788cc96e6d3f43bc0981146ffdbeb8281de85faffc0fd8f0",
+          "size": 33932,
+          "result": {
+            "sha1": "93e963161e6f0a0c986a0264053937dc7e8dbfd2",
+            "crc32": "EAE990E4",
+            "size": 2511448
+          },
+          "target": "romfs_ext/a/0/4/4",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/4/5.bps",
+          "sha256": "984a1f172c2b07cd021718d7148df273f6380375c165689d2c689424a4675d17",
+          "size": 37806,
+          "result": {
+            "sha1": "d4a100bf5a4bb57572e7f18103b42597cb5614cf",
+            "crc32": "6FBA3E59",
+            "size": 2855060
+          },
+          "target": "romfs_ext/a/0/4/5",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/4/6.bps",
+          "sha256": "e6d0675cd2f6d170ceaf3601981a91f8cf646d8485777af051895d92dea091a3",
+          "size": 35614,
+          "result": {
+            "sha1": "daa21494c845ae23dce2793097458cbf921a5dd8",
+            "crc32": "7F19D000",
+            "size": 2727624
+          },
+          "target": "romfs_ext/a/0/4/6",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/4/7.bps",
+          "sha256": "78de4a967736f9377625be45083d67a056fd44cef9e118ef01434cffe9696c1a",
+          "size": 30085,
+          "result": {
+            "sha1": "dd7c92728e429722bae8da0925af5cde69c91a09",
+            "crc32": "97ECD5E9",
+            "size": 1206972
+          },
+          "target": "romfs_ext/a/0/4/7",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/4/8.bps",
+          "sha256": "561b76d241b9ffa61ba8edb852dcb035091e0800b83fe520d22111b7b3b927c0",
+          "size": 29574,
+          "result": {
+            "sha1": "b09ffbdbff41f989a3bc4d0b923d3980ee0eb24e",
+            "crc32": "8C34163C",
+            "size": 1017160
+          },
+          "target": "romfs_ext/a/0/4/8",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/4/9.bps",
+          "sha256": "f6845237098a27cf8a9fa802b0c20ee9f3890a41b23bdd19d77a2359eacb9ef4",
+          "size": 29619,
+          "result": {
+            "sha1": "35b52ab4eedf5ad4d77dde18019d75c4b77089ba",
+            "crc32": "3FC63A36",
+            "size": 1022480
+          },
+          "target": "romfs_ext/a/0/4/9",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
           "published_in": null
         }
       ]
@@ -26718,6 +28258,56 @@
             "size": 5125080,
             "crc32": "139607BF",
             "sha1": "6d5dcd91826648327ee7282c28dbb4bb2761b9a9"
+          },
+          "/a/0/4/0": {
+            "size": 2490332,
+            "crc32": "9FE9596A",
+            "sha1": "f9f1db34812da5768e4785a03ba20efb3c615d84"
+          },
+          "/a/0/4/1": {
+            "size": 2325696,
+            "crc32": "CCAA7F19",
+            "sha1": "7352fb379b375fca6ca99fb182d857802f5eb87c"
+          },
+          "/a/0/4/2": {
+            "size": 2557648,
+            "crc32": "2D66B8A4",
+            "sha1": "8c6ed3cf4d1a8a4c286cb3f5fa547893bdf025d8"
+          },
+          "/a/0/4/3": {
+            "size": 2724380,
+            "crc32": "F276B642",
+            "sha1": "1edd001aa45cc725eaf523bea45c8d70bb8c0c36"
+          },
+          "/a/0/4/4": {
+            "size": 2511228,
+            "crc32": "C1ED35D0",
+            "sha1": "5fc9ca9ee53591e4b26899b3fc22cfd84f3486ac"
+          },
+          "/a/0/4/5": {
+            "size": 2854840,
+            "crc32": "7EBCD0C4",
+            "sha1": "01c8805f56a04b9c9be15a6dd8ac7b7478306134"
+          },
+          "/a/0/4/6": {
+            "size": 2727404,
+            "crc32": "5A1BE55B",
+            "sha1": "4c0e4d81735d7cc3ed880d8688ec640282d7ad33"
+          },
+          "/a/0/4/7": {
+            "size": 1206752,
+            "crc32": "ECE70011",
+            "sha1": "e8346f5c42a4b7330caffd5265f1eaf50722745c"
+          },
+          "/a/0/4/8": {
+            "size": 1016940,
+            "crc32": "63CDF73C",
+            "sha1": "a63d3fe1306038e98dbd77c9fa54b199b3b1bd0a"
+          },
+          "/a/0/4/9": {
+            "size": 1022260,
+            "crc32": "4F46D31D",
+            "sha1": "44d6e3d9f3c52cbe833f2d5005eb1538e2017c59"
           }
         }
       },
@@ -26733,47 +28323,67 @@
         "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/Battle.cro.bps",
         "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/3/2.bps",
         "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/8/3.bps",
-        "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/9/2.bps"
+        "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/9/2.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/4/0.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/4/1.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/4/2.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/4/3.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/4/4.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/4/5.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/4/6.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/4/7.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/4/8.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/4/9.bps"
       ],
       "toggle": [
         "gen7_usum/azahar-mods/00040000001B5100/update-1.2/exefs/code.bps",
         "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/Battle.cro.bps",
         "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/3/2.bps",
         "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/8/3.bps",
-        "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/9/2.bps"
+        "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/9/2.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/4/0.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/4/1.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/4/2.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/4/3.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/4/4.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/4/5.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/4/6.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/4/7.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/4/8.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/4/9.bps"
       ],
       "baked": [],
       "files": [
         {
           "path": "gen7_usum/azahar-mods/00040000001B5100/update-1.2/exefs/code.bps",
-          "sha256": "4cfd684f30b2b1067376984b6f1c0901b294281aec7f9b1bead9383b2a47713c",
-          "size": 580,
+          "sha256": "5001052ae4129ce6005a39b84a9c83793606ea9d6496e910cc6c5df274ef9d9a",
+          "size": 743,
           "result": {
-            "sha1": "fc830c7e8f759abe3f3fd293cac0ed03848133b0",
-            "crc32": "AE93B9B8",
+            "sha1": "d27c842968f28aefd5c2889b4b5fdd5d9599a521",
+            "crc32": "F14B6DFD",
             "size": 5922816
           },
           "target": "exefs/code",
           "format": "bps",
           "feature": "all",
           "exclusive_group": "Pokemon Ultra Moon v1.2 code: one exefs/code patch",
-          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin)",
+          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin); trade with yourself (untested): talk again to an in-game trader you already traded with and say yes; you pick one of your own Pokemon, the trade scene runs, the same Pokemon comes back and a trade evolution happens (needs this set's code patch and a/0/4 text patches)",
           "published_in": null
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5100/update-1.2/exefs/code.ips",
-          "sha256": "7c6a6fff99e51fe62ba147c947209a15dd6de0b48c1d7686ace64d9715731f39",
-          "size": 630,
+          "sha256": "985fe777251849d9955b2dbbe09e42989b5526883cd7b2290271bf5d92333757",
+          "size": 797,
           "result": {
-            "sha1": "fc830c7e8f759abe3f3fd293cac0ed03848133b0",
-            "crc32": "AE93B9B8",
+            "sha1": "d27c842968f28aefd5c2889b4b5fdd5d9599a521",
+            "crc32": "F14B6DFD",
             "size": 5922816
           },
           "target": "exefs/code",
           "format": "ips",
           "feature": "all",
           "exclusive_group": "Pokemon Ultra Moon v1.2 code: one exefs/code patch",
-          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin)",
+          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin); trade with yourself (untested): talk again to an in-game trader you already traded with and say yes; you pick one of your own Pokemon, the trade scene runs, the same Pokemon comes back and a trade evolution happens (needs this set's code patch and a/0/4 text patches)",
           "published_in": null
         },
         {
@@ -26870,17 +28480,17 @@
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/9/2.bps",
-          "sha256": "8b838a6676f33eef7b352a0e6e7647395de35147be10937827c4aa1b4cd7af48",
-          "size": 78070,
+          "sha256": "d7ae8aa39da73ab2d36e5d71461c405788422675237f951ff37bf9f2f23c9573",
+          "size": 85558,
           "result": {
-            "sha1": "783662e093728b71fb5cede2ad0fe2965a56c918",
-            "crc32": "0A463A6A",
-            "size": 5127472
+            "sha1": "2defb120dab2d326bcab05ad5630be5268204845",
+            "crc32": "AAF3433C",
+            "size": 5127540
           },
           "target": "romfs_ext/a/0/9/2",
           "format": "bps",
           "feature": "all",
-          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room); the Route 8 fossil seller lists both fossils of every pair in either version",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room); the Route 8 fossil seller lists both fossils of every pair in either version; trade with yourself (untested): talk again to an in-game trader you already traded with and say yes; you pick one of your own Pokemon, the trade scene runs, the same Pokemon comes back and a trade evolution happens (needs this set's code patch and a/0/4 text patches)",
           "published_in": null
         },
         {
@@ -26911,6 +28521,156 @@
           "format": "bps",
           "feature": "choices",
           "description": "Take every choice: the zone script for Hala alone (no encounter changes)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/4/0.bps",
+          "sha256": "730df9650c849865da08307934025a34204d3d3795f56eb6a3375be5aead241d",
+          "size": 34758,
+          "result": {
+            "sha1": "fc8a949b8028bf48eb0f014996c8f803cc347c42",
+            "crc32": "67E20E7C",
+            "size": 2490552
+          },
+          "target": "romfs_ext/a/0/4/0",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/4/1.bps",
+          "sha256": "865035aa23293955c5fbc1f936162e92534b21ce9bde6fe14edc1324731c78c5",
+          "size": 34184,
+          "result": {
+            "sha1": "2ee04439f67a1820ff0bab4181e31f280ca09160",
+            "crc32": "03D30AC6",
+            "size": 2325916
+          },
+          "target": "romfs_ext/a/0/4/1",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/4/2.bps",
+          "sha256": "74625e2c84002c31e58511bf3a345f8e82ad6cc77b46b59709623077e4a89512",
+          "size": 33984,
+          "result": {
+            "sha1": "341c9382d2ba571fcb638ed84d0c633e0e887f6c",
+            "crc32": "EEAE55AD",
+            "size": 2557868
+          },
+          "target": "romfs_ext/a/0/4/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/4/3.bps",
+          "sha256": "db59b44ee1fd3e31bb746554f733edcf5e7f7114ff3c425b42b69cc627bb7ed7",
+          "size": 35526,
+          "result": {
+            "sha1": "277307b287ff6712f260539a9c207d5db4fdd9f0",
+            "crc32": "46D28FC7",
+            "size": 2724600
+          },
+          "target": "romfs_ext/a/0/4/3",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/4/4.bps",
+          "sha256": "e3d7bac77fcb59c0788cc96e6d3f43bc0981146ffdbeb8281de85faffc0fd8f0",
+          "size": 33932,
+          "result": {
+            "sha1": "93e963161e6f0a0c986a0264053937dc7e8dbfd2",
+            "crc32": "EAE990E4",
+            "size": 2511448
+          },
+          "target": "romfs_ext/a/0/4/4",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/4/5.bps",
+          "sha256": "984a1f172c2b07cd021718d7148df273f6380375c165689d2c689424a4675d17",
+          "size": 37806,
+          "result": {
+            "sha1": "d4a100bf5a4bb57572e7f18103b42597cb5614cf",
+            "crc32": "6FBA3E59",
+            "size": 2855060
+          },
+          "target": "romfs_ext/a/0/4/5",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/4/6.bps",
+          "sha256": "e6d0675cd2f6d170ceaf3601981a91f8cf646d8485777af051895d92dea091a3",
+          "size": 35614,
+          "result": {
+            "sha1": "daa21494c845ae23dce2793097458cbf921a5dd8",
+            "crc32": "7F19D000",
+            "size": 2727624
+          },
+          "target": "romfs_ext/a/0/4/6",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/4/7.bps",
+          "sha256": "78de4a967736f9377625be45083d67a056fd44cef9e118ef01434cffe9696c1a",
+          "size": 30085,
+          "result": {
+            "sha1": "dd7c92728e429722bae8da0925af5cde69c91a09",
+            "crc32": "97ECD5E9",
+            "size": 1206972
+          },
+          "target": "romfs_ext/a/0/4/7",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/4/8.bps",
+          "sha256": "561b76d241b9ffa61ba8edb852dcb035091e0800b83fe520d22111b7b3b927c0",
+          "size": 29574,
+          "result": {
+            "sha1": "b09ffbdbff41f989a3bc4d0b923d3980ee0eb24e",
+            "crc32": "8C34163C",
+            "size": 1017160
+          },
+          "target": "romfs_ext/a/0/4/8",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/4/9.bps",
+          "sha256": "f6845237098a27cf8a9fa802b0c20ee9f3890a41b23bdd19d77a2359eacb9ef4",
+          "size": 29619,
+          "result": {
+            "sha1": "35b52ab4eedf5ad4d77dde18019d75c4b77089ba",
+            "crc32": "3FC63A36",
+            "size": 1022480
+          },
+          "target": "romfs_ext/a/0/4/9",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask when you talk to them again (English line added to this language's text)",
           "published_in": null
         }
       ]

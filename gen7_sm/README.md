@@ -95,8 +95,8 @@ replace the patched 1.0 ones. Run the `[Un-Nerf UNTESTED].3ds` without the updat
 |---|---|
 | `Pokemon Sun (USA) (En,Ja,Fr,De,Es,It,Zh,Ko) [Un-Nerf UNTESTED].3ds` (with catch every Pokemon) | `04551cf4717f3af7a80f88d778294822d0753cf9` |
 | `Pokemon Moon (USA) (En,Ja,Fr,De,Es,It,Zh,Ko) [Un-Nerf UNTESTED].3ds` (with catch every Pokemon) | `10c18ecbc813e69cd600d60195fffc0ad8318b45` |
-| Sun 1.0 `.code` after `all` (CRC-32 `DB9F2257`) | `3686589a0354b76e2c20904720323dd602a53b5b` |
-| Moon 1.0 `.code` after `all` (`7353E010`) | `add77e934425c5f34eb3814e5da8d6b61c8b9cad` |
+| Sun 1.0 `.code` after `all` (CRC-32 `E0B64267`) | `3359f48d5c15b8d5bbdd03ad5525007bd6fe82e8` |
+| Moon 1.0 `.code` after `all` (`487A8020`) | `b6b8a34bef7c6f93ec6393b1cbff8620254fd937` |
 | Sun `a/0/8/2` after `all` (`1EA1A776`) | `aff7c6cb728f16f7fa2bcaf95064ae1d0620bc3a` |
 | Moon `a/0/8/3` after `all` (`EE7CD936`) | `0cc4af291de0f3d35b41ce17aee7bcc9f85bd5df` |
 | 1.0 `Battle.cro` after `all` (`4CE8DC54`) | `862f1415036ea13b3d7002aca8b4ab65571c8de6` |
@@ -200,19 +200,40 @@ are single gifts.
 
 Fossils (2026-12-08, same `a/0/9/2` patches): the fossil seller (global script 492, text 396: "Only one per customer") lists Skull, Cover, Plume and Armor Fossil in both versions. Retail adds two rows after a `RomGetVersion() == 30` test and two after `== 31`; both tests become `CONST.P.pri 1` (one word each, nothing else changes). Each fossil is still one per save (its own flag). Builder: `block-sources/3ds-gen6-7/builders/takeall-gen7/fossil7.py`.
 
+Trade with yourself (2026-12-08, UNTESTED, same `all` code and `a/0/9/2` patches plus new `all/romfs_ext/a/0/4/0..9.bps`):
+talk again to an in-game trader you have already traded with. After the usual thank-you line it asks "Want to trade
+with yourself?" (one English line added as line 62 of text file 12 in every language GARC `a/0/4/0..9`). Yes runs the
+normal trade (pick a Pokemon, trade scene), skipping the species, gender, nature and move checks; the Pokemon that comes
+back is your own, and a trade evolution runs as in a real trade.
+
+How: the traders are global script 14 (`a/0/9/2`). Its "already traded" branch now asks the question and re-enters the
+trade with bit 0x80 set on the trade index. In `.code`, `PokeTradeIsLoaded` (native, found by its name hash) strips the
+bit and marks the tray word (+0x100); state 0 of `App::Event::PokeTradeEvent::Update` sees the mark, clears it and
+loads the chosen box or party Pokemon into the event's received-Pokemon object instead of the trader's. The commit
+(type 4) and its `CanEvolveByTrade(received, partner)` call are unchanged. Two code caves after the code end
+(0x595ED0 for 1.0, 0x597ED0 for 1.2), found by pattern, not by fixed address.
+Builder: `block-sources/3ds-gen6-7/builders/selftrade-gen7/` (`build_sm.py`, `selftrade7.py`, `selftrade7.s`).
+Proof: `ut_trade7.py` runs the real hook and the real event update in Unicorn on all four code files (Sun, Moon,
+1.0 and 1.2): own party slot and own box slot come back as the same Pokemon and reach the commit, the trader's
+trades still give the trader's Pokemon, and trade indexes without the bit are unchanged (16/16 pass). The code
+patch and the `a/0/4` and `a/0/9/2` patches belong together: the script alone would pass an index the trader table
+does not have.
+
 Checked: each patch re-applied to the clean files; images baked with `complete_unnerf.py` from the clean dumps, with
 `a/0/9/2` and the zone archive equal to the built files, every other RomFS file the dump's or the Un-Nerf's.
 
 | File | SHA-1 |
 |---|---|
-| Sun 1.0 `a/0/9/2` after `all` (`A0C9D913`) | `af4b8b8bb34908558adaea06f8cb3343d9817f1e` |
+| Sun 1.0 `a/0/9/2` after `all` (`33F40CF1`) | `37197921fd6fa6fc31fa96f7fad9b35e00562139` |
 | Sun 1.0 zone archive after `all` (`C4FE5516`) | `e9d388f0bd9c29349b2c62fcf900e2957ccce51c` |
-| Sun 1.2 `a/0/9/2` after `all` (`A0C9D913`) | `af4b8b8bb34908558adaea06f8cb3343d9817f1e` |
-| Moon 1.0 `a/0/9/2` after `all` (`A0C9D913`) | `af4b8b8bb34908558adaea06f8cb3343d9817f1e` |
+| Sun 1.2 `a/0/9/2` after `all` (`33F40CF1`) | `37197921fd6fa6fc31fa96f7fad9b35e00562139` |
+| Moon 1.0 `a/0/9/2` after `all` (`33F40CF1`) | `37197921fd6fa6fc31fa96f7fad9b35e00562139` |
 | Moon 1.0 zone archive after `all` (`5FABE070`) | `3dc721120ec05ade732edc417e8b029e68eb6a43` |
-| Moon 1.2 `a/0/9/2` after `all` (`A0C9D913`) | `af4b8b8bb34908558adaea06f8cb3343d9817f1e` |
-| baked `Sun` image | `2ff93b71c56c6a0a669b38891f6b8e9f3942a12d` |
-| baked `Moon` image | `14bda9b330e26b5f53bd488f848a4f97f703299f` |
+| Moon 1.2 `a/0/9/2` after `all` (`33F40CF1`) | `37197921fd6fa6fc31fa96f7fad9b35e00562139` |
+| Sun 1.2 `.code` after `all` (`4683E163`) | `92bc75490a060f17c5f9fd8e5b4c8ea17dcd37c5` |
+| Moon 1.2 `.code` after `all` (`96FE6A13`) | `9946ce55600af30128d7df8f53199e515c1594ec` |
+| baked `Sun` image | `f94be7f986709deb416c67e4ea1c46d984ad2230` |
+| baked `Moon` image | `b0ebbf35dbbbbda9b159ad9024934dd4e15fff95` |
 
 ## Untested post-game draft (2026-12-01)
 
