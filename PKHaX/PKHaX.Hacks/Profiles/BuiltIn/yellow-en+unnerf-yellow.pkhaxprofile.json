@@ -135,6 +135,11 @@
       "sha1": "e504570d117c492f95b57493856efc3bd219cf6b",
       "crc32": "624988ee",
       "label": "plain"
+    },
+    {
+      "sha1": "bf24678b7198b9141d67be4252d05c74b52a80b0",
+      "crc32": "4b57d6fd",
+      "label": "build16"
     }
   ],
   "save": {
@@ -189,7 +194,7 @@
     {
       "kind": "measurement",
       "path": "tools/ProfileGen/VanillaRows.cs",
-      "note": "result SHA-1 and CRC-32 of the Un-Nerf Compendium's gen1_yellow/bps/Yellow_UnNerf.bps (build 4, compendium pull request 60) on the clean base, each patch re-applied and compared byte for byte; RAM symbols and save format are those of the base game"
+      "note": "result SHA-1 and CRC-32 of the Un-Nerf Compendium's gen1_yellow/bps/Yellow_UnNerf.bps (build 4, compendium pull request 60; build 16, the default since compendium pull request 75) on the clean base, each patch re-applied and compared byte for byte; RAM symbols and save format are those of the base game (build 16: every w* symbol at the same address as the clean build)"
     }
   ]
 }

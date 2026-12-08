@@ -163,3 +163,7 @@ bag there). Once Origin or Sky, a Pokemon stays that way until you change it in 
 ## Untested post-game draft (2026-12-01)
 
 `postgame-untested/` holds an **UNTESTED DRAFT**, written and built but never played. Post-game for HeartGold and SoulSilver as source only (script diff and build scripts; the draft made whole ROMs, no patch): items and TM givers again, legendaries again, event triggers, the deliveryman with new-placement Celebi, Jirachi, Manaphy and Arceus. Nothing above in this README changes. Read `postgame-untested/README.md` first and keep a backup of your save.
+
+## PC events delivery add-on (untested on hardware, 2026-12-07)
+
+`delivery/` holds a BPS that adds the Mystery Gift deliveryman, who hands out real event Pokemon the save has not received. Apply it to this folder's Un-Nerf output. The core proof and hashes are in `delivery/README.md`.
