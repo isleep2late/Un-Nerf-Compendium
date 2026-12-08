@@ -11,6 +11,7 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+KEEP_OVERLAYS = set(x for x in os.environ.get("CAPS_KEEP_OVERLAYS", "").split(",") if x)
 from gen5_postgame import Rom, PatchError, blz_decompress, crc16, narc_build, narc_parse, u32
 
 GAMES = {"IRBO": ("Black", "bw1"), "IRAO": ("White", "bw1"), "IREO": ("Black 2", "bw2"), "IRDO": ("White 2", "bw2")}
@@ -202,6 +203,8 @@ class Caps:
         if len(hits) != want:
             raise PatchError("%s: pattern found %d times, expected %d" % (p["name"], len(hits), want))
         for label, ovid, base, data, pos in hits:
+            if ovid is not None and str(ovid) in KEEP_OVERLAYS:
+                continue
             at = pos + p["at"]
             old = bytes.fromhex(p["retail"])
             if bytes(data[at:at + len(old)]) != old:

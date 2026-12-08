@@ -708,6 +708,7 @@ def zones_for(rom, script_member):
 
 
 class Patcher:
+    skip_placements = frozenset()
     def __init__(self, rom):
         self.rom = rom
         code = rom.code
@@ -1588,7 +1589,7 @@ class Patcher:
                 self.recurring(it)
             self.roamer(BW1_ROAMER)
             self.statues(BW1_STATUES)
-            for p in BW1_PLACEMENTS:
+            for p in [q for q in BW1_PLACEMENTS if q["name"] not in self.skip_placements]:
                 self.placement(p)
             if self.gifts:
                 for g in BW1_GIFTS:
@@ -1604,7 +1605,8 @@ class Patcher:
             for it in BW2_RECURRING:
                 self.recurring(it)
             for p in BW2_PLACEMENTS:
-                self.placement(p)
+                if p["name"] not in self.skip_placements:
+                    self.placement(p)
             self.keys(BW2_KEYS)
             if self.gifts:
                 for g in BW2_GIFTS:
@@ -1726,6 +1728,7 @@ def main():
     ap.add_argument("--scene-replays", action="store_true")
     ap.add_argument("--no-choices", action="store_true")
     ap.add_argument("--choices-only", action="store_true")
+    ap.add_argument("--skip-placement", action="append", default=[])
     a = ap.parse_args()
     if a.choices_only and a.no_choices:
         raise SystemExit("--choices-only and --no-choices cannot be used together")
@@ -1737,8 +1740,11 @@ def main():
     p.scenes = a.scene_replays and not a.no_gifts
     p.choices = not a.no_choices
     p.only_choices = a.choices_only
+    p.skip_placements = set(a.skip_placement)
     p.report["switches"] = {"gifts": p.gifts, "city_key": p.city, "scene_replays": p.scenes,
                             "choices": p.choices, "choices_only": p.only_choices}
+    if p.skip_placements:
+        p.report["switches"]["skip_placements"] = sorted(p.skip_placements)
     p.run()
     p.report["input_sha1"] = hashlib.sha1(data).hexdigest()
     out = bytes(rom.d)
