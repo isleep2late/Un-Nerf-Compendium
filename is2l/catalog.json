@@ -28695,6 +28695,51 @@
             "size": 23776,
             "crc32": "51C67A3F",
             "sha1": "8126e28efa78ad0e76d6fd6d9627cf63be2f6c36"
+          },
+          "/DllField.cro": {
+            "size": 1302528,
+            "crc32": "9ECEE09B",
+            "sha1": "0b7c276cda626569064dfb7cf1a552591df9b7ec"
+          },
+          "/a/0/8/0": {
+            "size": 1318736,
+            "crc32": "C4254B39",
+            "sha1": "1afb7f98f524c599a928b103b406076864d22b86"
+          },
+          "/a/0/8/1": {
+            "size": 1223024,
+            "crc32": "D986593F",
+            "sha1": "8f2958cce1231eea8e7b6af0cc9af5f70b5466b4"
+          },
+          "/a/0/8/2": {
+            "size": 1306204,
+            "crc32": "EFD12B9E",
+            "sha1": "dfae175249366d065bab1d71a4d8b0d0b498008f"
+          },
+          "/a/0/8/3": {
+            "size": 1390780,
+            "crc32": "838EBFA4",
+            "sha1": "61e9dc876a4afa783de37beddd6f77da0eff5894"
+          },
+          "/a/0/8/4": {
+            "size": 1251156,
+            "crc32": "44E43DB3",
+            "sha1": "7098bd4e975843f017796ac4ba2d81860caf25db"
+          },
+          "/a/0/8/5": {
+            "size": 1497588,
+            "crc32": "CAF14DBA",
+            "sha1": "dda7378cd95269ebc45fec9f03382ffe4839fefd"
+          },
+          "/a/0/8/6": {
+            "size": 1471844,
+            "crc32": "A35ADBD4",
+            "sha1": "11092ac793a3b12be21688ac16ea369ca22068c6"
+          },
+          "/a/0/8/7": {
+            "size": 631272,
+            "crc32": "370DB5E5",
+            "sha1": "7b3fe30ac7e23b874ac4d10740ce9af90d2e5299"
           }
         }
       },
@@ -28708,12 +28753,30 @@
       "recommended": [
         "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/exefs/code.bps",
         "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/0/1/2.bps",
-        "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/1/8/9.bps"
+        "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/1/8/9.bps",
+        "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/DllField.cro.bps",
+        "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/0/8/0.bps",
+        "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/0/8/1.bps",
+        "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/0/8/2.bps",
+        "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/0/8/3.bps",
+        "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/0/8/4.bps",
+        "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/0/8/5.bps",
+        "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/0/8/6.bps",
+        "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/0/8/7.bps"
       ],
       "toggle": [
         "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/exefs/code.bps",
         "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/0/1/2.bps",
-        "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/1/8/9.bps"
+        "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/1/8/9.bps",
+        "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/DllField.cro.bps",
+        "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/0/8/0.bps",
+        "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/0/8/1.bps",
+        "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/0/8/2.bps",
+        "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/0/8/3.bps",
+        "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/0/8/4.bps",
+        "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/0/8/5.bps",
+        "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/0/8/6.bps",
+        "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/0/8/7.bps"
       ],
       "baked": [],
       "files": [
@@ -28783,18 +28846,18 @@
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/0/1/2.bps",
-          "sha256": "4c2bfb330af6f9dcf8c17ec6d342ea2e359bee8446d127c25f03bbee59918134",
-          "size": 846236,
+          "sha256": "5dad85c9102c6654e26de7b958446c440b81383567668ed51476ec3bb488b815",
+          "size": 860995,
           "result": {
-            "sha1": "08db1eccf95f2ad26840c79b7a5a6c0bd403cac2",
-            "crc32": "6EAC5317",
+            "sha1": "ba87acc8359c6cad73670ed974b7142fe5012423",
+            "crc32": "451EE87B",
             "size": 865160
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "bps",
           "feature": "all",
           "exclusive_group": "Pokemon X v1.0 a/0/1/2: one patch",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball; plus trade with yourself: every in-game trader who is still offering a trade asks, after you decline, whether you want to trade with yourself (zones 0, 18, 26, 42, 52, 60, 125, 159, 162, 195, 229) -- requires this set's DllField.cro patch: without it the trader runs a real trade with no species check",
           "published_in": null
         },
         {
@@ -28831,18 +28894,18 @@
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/0/1/2.ips",
-          "sha256": "c63fdfd665efc12dca236d084b8958095295826c7fadd11ebd85879e48aa0179",
-          "size": 847252,
+          "sha256": "71e439436a28aec559c88126656a25a29d45aaf72f1f9ff530a4452998951daf",
+          "size": 861989,
           "result": {
-            "sha1": "08db1eccf95f2ad26840c79b7a5a6c0bd403cac2",
-            "crc32": "6EAC5317",
+            "sha1": "ba87acc8359c6cad73670ed974b7142fe5012423",
+            "crc32": "451EE87B",
             "size": 865160
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "ips",
           "feature": "all",
           "exclusive_group": "Pokemon X v1.0 a/0/1/2: one patch",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball; plus trade with yourself: every in-game trader who is still offering a trade asks, after you decline, whether you want to trade with yourself (zones 0, 18, 26, 42, 52, 60, 125, 159, 162, 195, 229) -- requires this set's DllField.cro patch: without it the trader runs a real trade with no species check",
           "published_in": null
         },
         {
@@ -28906,6 +28969,156 @@
           "feature": "all",
           "description": "Un-Nerf RomFS file (unchanged by catch-every)",
           "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/DllField.cro.bps",
+          "sha256": "e82275efb45e14f16c839c30026a88440f4bf4ab061c24a4fc145d0b84b95310",
+          "size": 229,
+          "result": {
+            "sha1": "812fde5becd4262784987013d214090ee9fbb235",
+            "crc32": "B167B312",
+            "size": 1302528
+          },
+          "target": "romfs_ext/DllField.cro",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: CallFieldTradeDemo in the field module copies your chosen Pokemon into the received one, skips registering the trader's Pokemon, and runs the game's own trade-evolution function (the one GTS and Wonder Trade use; held-item evolutions take the item). Only when the script passes the self bit (0x100) on the trade index; real in-game trades and link trades are unchanged",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/DllField.cro.ips",
+          "sha256": "cff013b39a189cba3a38aa4b20a0a9a98bdd7269d033256a8c9bec51e2f483f1",
+          "size": 215,
+          "result": {
+            "sha1": "812fde5becd4262784987013d214090ee9fbb235",
+            "crc32": "B167B312",
+            "size": 1302528
+          },
+          "target": "romfs_ext/DllField.cro",
+          "format": "ips",
+          "feature": "all",
+          "description": "Trade with yourself: CallFieldTradeDemo in the field module copies your chosen Pokemon into the received one, skips registering the trader's Pokemon, and runs the game's own trade-evolution function (the one GTS and Wonder Trade use; held-item evolutions take the item). Only when the script passes the self bit (0x100) on the trade index; real in-game trades and link trades are unchanged",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/0/8/0.bps",
+          "sha256": "ca2f5dabf1a3e0bb7add4b45f97eea7934fa19391c3afe3a825713bf31639a39",
+          "size": 43471,
+          "result": {
+            "sha1": "ca07bd8ec7018f6d9f52aef76e71efbe24531b43",
+            "crc32": "4CF4BAAF",
+            "size": 1319696
+          },
+          "target": "romfs_ext/a/0/8/0",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/0/8/1.bps",
+          "sha256": "1724fcbb96b8085e7ff8c7dba33c60ad308f528d4ce42fdd59f20d4073381908",
+          "size": 41148,
+          "result": {
+            "sha1": "27f576a67a1484b41758cd859e59128698348c3d",
+            "crc32": "6138F711",
+            "size": 1223984
+          },
+          "target": "romfs_ext/a/0/8/1",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/0/8/2.bps",
+          "sha256": "b82e070ca35c1a41bfb2cefab84d748a1efa09ededc11b898b1eee58441c11c2",
+          "size": 44459,
+          "result": {
+            "sha1": "9fac66303e0e331da6bdf571ad72f4c871d1ac63",
+            "crc32": "E78C97EA",
+            "size": 1307164
+          },
+          "target": "romfs_ext/a/0/8/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/0/8/3.bps",
+          "sha256": "8f86c9123334daf5eac92c27747b4abbc3b4867607876e3db26c9defeeea478c",
+          "size": 46579,
+          "result": {
+            "sha1": "2fb58a7a57e45462bb51ebcf071c305040c1ce1b",
+            "crc32": "4F187BED",
+            "size": 1391740
+          },
+          "target": "romfs_ext/a/0/8/3",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/0/8/4.bps",
+          "sha256": "4f676874028b122beff1051a831c910fc5478b94be6950cb2e408555dc6f7570",
+          "size": 43758,
+          "result": {
+            "sha1": "49663164f19376b26539374941a12881bc7b519c",
+            "crc32": "43AE06AC",
+            "size": 1252116
+          },
+          "target": "romfs_ext/a/0/8/4",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/0/8/5.bps",
+          "sha256": "bc37ec92051cd6a09d925ef19697fa234eb5b21abe5e8cf70592e70a7b67cad3",
+          "size": 48289,
+          "result": {
+            "sha1": "f26264a8fd51c354f5c6d437b6d249ec957bd4e1",
+            "crc32": "090BB08F",
+            "size": 1498548
+          },
+          "target": "romfs_ext/a/0/8/5",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/0/8/6.bps",
+          "sha256": "5a087f8cd2757908c7d26b3c65d01ebf3c2d03f6ea539835215217d1886dc984",
+          "size": 49673,
+          "result": {
+            "sha1": "db4288d71062126ce354e6e8b765c3f22d1d9e09",
+            "crc32": "B0B2DACB",
+            "size": 1472804
+          },
+          "target": "romfs_ext/a/0/8/6",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/0/8/7.bps",
+          "sha256": "0fe02725401ea15372fe7cc259b47ebb4760a3bd25670fb97b8b94307afa493e",
+          "size": 26364,
+          "result": {
+            "sha1": "bb2d8fca2381da3b27de5440febc049648611e97",
+            "crc32": "55F5365C",
+            "size": 632232
+          },
+          "target": "romfs_ext/a/0/8/7",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
         }
       ]
     },
@@ -28924,6 +29137,51 @@
             "size": 865160,
             "crc32": "52071B78",
             "sha1": "402f81795a77a480ca9a73554938b427d1d82710"
+          },
+          "/DllField.cro": {
+            "size": 1302528,
+            "crc32": "555BBB72",
+            "sha1": "a0f06d9f57c32ec51ed9ff13e580a4f1c84aefc2"
+          },
+          "/a/0/8/0": {
+            "size": 1318736,
+            "crc32": "C4254B39",
+            "sha1": "1afb7f98f524c599a928b103b406076864d22b86"
+          },
+          "/a/0/8/1": {
+            "size": 1223024,
+            "crc32": "D986593F",
+            "sha1": "8f2958cce1231eea8e7b6af0cc9af5f70b5466b4"
+          },
+          "/a/0/8/2": {
+            "size": 1306204,
+            "crc32": "EFD12B9E",
+            "sha1": "dfae175249366d065bab1d71a4d8b0d0b498008f"
+          },
+          "/a/0/8/3": {
+            "size": 1390780,
+            "crc32": "838EBFA4",
+            "sha1": "61e9dc876a4afa783de37beddd6f77da0eff5894"
+          },
+          "/a/0/8/4": {
+            "size": 1251156,
+            "crc32": "44E43DB3",
+            "sha1": "7098bd4e975843f017796ac4ba2d81860caf25db"
+          },
+          "/a/0/8/5": {
+            "size": 1497588,
+            "crc32": "CAF14DBA",
+            "sha1": "dda7378cd95269ebc45fec9f03382ffe4839fefd"
+          },
+          "/a/0/8/6": {
+            "size": 1471844,
+            "crc32": "A35ADBD4",
+            "sha1": "11092ac793a3b12be21688ac16ea369ca22068c6"
+          },
+          "/a/0/8/7": {
+            "size": 631272,
+            "crc32": "370DB5E5",
+            "sha1": "7b3fe30ac7e23b874ac4d10740ce9af90d2e5299"
           }
         }
       },
@@ -28937,11 +29195,29 @@
       "offer": "switch",
       "recommended": [
         "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/exefs/code.bps",
-        "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/romfs_ext/a/0/1/2.bps"
+        "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/romfs_ext/a/0/1/2.bps",
+        "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/romfs_ext/DllField.cro.bps",
+        "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/romfs_ext/a/0/8/0.bps",
+        "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/romfs_ext/a/0/8/1.bps",
+        "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/romfs_ext/a/0/8/2.bps",
+        "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/romfs_ext/a/0/8/3.bps",
+        "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/romfs_ext/a/0/8/4.bps",
+        "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/romfs_ext/a/0/8/5.bps",
+        "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/romfs_ext/a/0/8/6.bps",
+        "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/romfs_ext/a/0/8/7.bps"
       ],
       "toggle": [
         "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/exefs/code.bps",
-        "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/romfs_ext/a/0/1/2.bps"
+        "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/romfs_ext/a/0/1/2.bps",
+        "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/romfs_ext/DllField.cro.bps",
+        "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/romfs_ext/a/0/8/0.bps",
+        "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/romfs_ext/a/0/8/1.bps",
+        "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/romfs_ext/a/0/8/2.bps",
+        "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/romfs_ext/a/0/8/3.bps",
+        "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/romfs_ext/a/0/8/4.bps",
+        "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/romfs_ext/a/0/8/5.bps",
+        "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/romfs_ext/a/0/8/6.bps",
+        "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/romfs_ext/a/0/8/7.bps"
       ],
       "baked": [],
       "files": [
@@ -29011,18 +29287,18 @@
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/romfs_ext/a/0/1/2.bps",
-          "sha256": "7e7b9b7e366991c62e52512e5159e192a853654fe47c75ecec0bc93cb62e156e",
-          "size": 846236,
+          "sha256": "449d8f581bae59b68115644ee0d438b931b8f6251d3b6199ee319df461874d88",
+          "size": 860995,
           "result": {
-            "sha1": "7f624c9ac4e5c9a3e00ac606c7f984f1b0ade2dc",
-            "crc32": "85B32799",
+            "sha1": "9af93094611cd5a8ad3006cf46f804fe6162c3cd",
+            "crc32": "9CA36F79",
             "size": 865160
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "bps",
           "feature": "all",
           "exclusive_group": "Pokemon X v1.5 a/0/1/2: one patch",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball; plus trade with yourself: every in-game trader who is still offering a trade asks, after you decline, whether you want to trade with yourself (zones 0, 18, 26, 42, 52, 60, 125, 159, 162, 195, 229) -- requires this set's DllField.cro patch: without it the trader runs a real trade with no species check",
           "published_in": null
         },
         {
@@ -29059,18 +29335,18 @@
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/romfs_ext/a/0/1/2.ips",
-          "sha256": "46a0650dc00062008b6757b95a18f8b4d785aeef5fcd4d74f9eb0fd249840350",
-          "size": 847252,
+          "sha256": "2e988e9cae179e7b5125731210e6ec4649b4ce9556cc23cfda7a0afba93f8d3f",
+          "size": 861989,
           "result": {
-            "sha1": "7f624c9ac4e5c9a3e00ac606c7f984f1b0ade2dc",
-            "crc32": "85B32799",
+            "sha1": "9af93094611cd5a8ad3006cf46f804fe6162c3cd",
+            "crc32": "9CA36F79",
             "size": 865160
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "ips",
           "feature": "all",
           "exclusive_group": "Pokemon X v1.5 a/0/1/2: one patch",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball; plus trade with yourself: every in-game trader who is still offering a trade asks, after you decline, whether you want to trade with yourself (zones 0, 18, 26, 42, 52, 60, 125, 159, 162, 195, 229) -- requires this set's DllField.cro patch: without it the trader runs a real trade with no species check",
           "published_in": null
         },
         {
@@ -29104,6 +29380,156 @@
           "exclusive_group": "Pokemon X v1.5 a/0/1/2: one patch",
           "description": "Take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball",
           "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/romfs_ext/DllField.cro.bps",
+          "sha256": "7c95f6f56e62c41619894a65910aa2228799b79cc3c9406528b89da859060732",
+          "size": 229,
+          "result": {
+            "sha1": "4fd3b282a279284e469fd69c8a36859f5e38c729",
+            "crc32": "E0812A13",
+            "size": 1302528
+          },
+          "target": "romfs_ext/DllField.cro",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: CallFieldTradeDemo in the field module copies your chosen Pokemon into the received one, skips registering the trader's Pokemon, and runs the game's own trade-evolution function (the one GTS and Wonder Trade use; held-item evolutions take the item). Only when the script passes the self bit (0x100) on the trade index; real in-game trades and link trades are unchanged",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/romfs_ext/DllField.cro.ips",
+          "sha256": "356810db1a30d8c85dc81102244198152812b8e6047df920ce154c615e092390",
+          "size": 215,
+          "result": {
+            "sha1": "4fd3b282a279284e469fd69c8a36859f5e38c729",
+            "crc32": "E0812A13",
+            "size": 1302528
+          },
+          "target": "romfs_ext/DllField.cro",
+          "format": "ips",
+          "feature": "all",
+          "description": "Trade with yourself: CallFieldTradeDemo in the field module copies your chosen Pokemon into the received one, skips registering the trader's Pokemon, and runs the game's own trade-evolution function (the one GTS and Wonder Trade use; held-item evolutions take the item). Only when the script passes the self bit (0x100) on the trade index; real in-game trades and link trades are unchanged",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/romfs_ext/a/0/8/0.bps",
+          "sha256": "ca2f5dabf1a3e0bb7add4b45f97eea7934fa19391c3afe3a825713bf31639a39",
+          "size": 43471,
+          "result": {
+            "sha1": "ca07bd8ec7018f6d9f52aef76e71efbe24531b43",
+            "crc32": "4CF4BAAF",
+            "size": 1319696
+          },
+          "target": "romfs_ext/a/0/8/0",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/romfs_ext/a/0/8/1.bps",
+          "sha256": "1724fcbb96b8085e7ff8c7dba33c60ad308f528d4ce42fdd59f20d4073381908",
+          "size": 41148,
+          "result": {
+            "sha1": "27f576a67a1484b41758cd859e59128698348c3d",
+            "crc32": "6138F711",
+            "size": 1223984
+          },
+          "target": "romfs_ext/a/0/8/1",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/romfs_ext/a/0/8/2.bps",
+          "sha256": "b82e070ca35c1a41bfb2cefab84d748a1efa09ededc11b898b1eee58441c11c2",
+          "size": 44459,
+          "result": {
+            "sha1": "9fac66303e0e331da6bdf571ad72f4c871d1ac63",
+            "crc32": "E78C97EA",
+            "size": 1307164
+          },
+          "target": "romfs_ext/a/0/8/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/romfs_ext/a/0/8/3.bps",
+          "sha256": "8f86c9123334daf5eac92c27747b4abbc3b4867607876e3db26c9defeeea478c",
+          "size": 46579,
+          "result": {
+            "sha1": "2fb58a7a57e45462bb51ebcf071c305040c1ce1b",
+            "crc32": "4F187BED",
+            "size": 1391740
+          },
+          "target": "romfs_ext/a/0/8/3",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/romfs_ext/a/0/8/4.bps",
+          "sha256": "4f676874028b122beff1051a831c910fc5478b94be6950cb2e408555dc6f7570",
+          "size": 43758,
+          "result": {
+            "sha1": "49663164f19376b26539374941a12881bc7b519c",
+            "crc32": "43AE06AC",
+            "size": 1252116
+          },
+          "target": "romfs_ext/a/0/8/4",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/romfs_ext/a/0/8/5.bps",
+          "sha256": "bc37ec92051cd6a09d925ef19697fa234eb5b21abe5e8cf70592e70a7b67cad3",
+          "size": 48289,
+          "result": {
+            "sha1": "f26264a8fd51c354f5c6d437b6d249ec957bd4e1",
+            "crc32": "090BB08F",
+            "size": 1498548
+          },
+          "target": "romfs_ext/a/0/8/5",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/romfs_ext/a/0/8/6.bps",
+          "sha256": "5a087f8cd2757908c7d26b3c65d01ebf3c2d03f6ea539835215217d1886dc984",
+          "size": 49673,
+          "result": {
+            "sha1": "db4288d71062126ce354e6e8b765c3f22d1d9e09",
+            "crc32": "B0B2DACB",
+            "size": 1472804
+          },
+          "target": "romfs_ext/a/0/8/6",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/romfs_ext/a/0/8/7.bps",
+          "sha256": "0fe02725401ea15372fe7cc259b47ebb4760a3bd25670fb97b8b94307afa493e",
+          "size": 26364,
+          "result": {
+            "sha1": "bb2d8fca2381da3b27de5440febc049648611e97",
+            "crc32": "55F5365C",
+            "size": 632232
+          },
+          "target": "romfs_ext/a/0/8/7",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
         }
       ]
     },
@@ -29127,6 +29553,51 @@
             "size": 23776,
             "crc32": "51C67A3F",
             "sha1": "8126e28efa78ad0e76d6fd6d9627cf63be2f6c36"
+          },
+          "/DllField.cro": {
+            "size": 1302528,
+            "crc32": "9575E9CD",
+            "sha1": "f17ac957d4c469d5abe9829d3a6f47e2f426a98d"
+          },
+          "/a/0/8/0": {
+            "size": 1318736,
+            "crc32": "C4254B39",
+            "sha1": "1afb7f98f524c599a928b103b406076864d22b86"
+          },
+          "/a/0/8/1": {
+            "size": 1223024,
+            "crc32": "D986593F",
+            "sha1": "8f2958cce1231eea8e7b6af0cc9af5f70b5466b4"
+          },
+          "/a/0/8/2": {
+            "size": 1306204,
+            "crc32": "EFD12B9E",
+            "sha1": "dfae175249366d065bab1d71a4d8b0d0b498008f"
+          },
+          "/a/0/8/3": {
+            "size": 1390780,
+            "crc32": "838EBFA4",
+            "sha1": "61e9dc876a4afa783de37beddd6f77da0eff5894"
+          },
+          "/a/0/8/4": {
+            "size": 1251156,
+            "crc32": "44E43DB3",
+            "sha1": "7098bd4e975843f017796ac4ba2d81860caf25db"
+          },
+          "/a/0/8/5": {
+            "size": 1497588,
+            "crc32": "CAF14DBA",
+            "sha1": "dda7378cd95269ebc45fec9f03382ffe4839fefd"
+          },
+          "/a/0/8/6": {
+            "size": 1471844,
+            "crc32": "A35ADBD4",
+            "sha1": "11092ac793a3b12be21688ac16ea369ca22068c6"
+          },
+          "/a/0/8/7": {
+            "size": 631272,
+            "crc32": "370DB5E5",
+            "sha1": "7b3fe30ac7e23b874ac4d10740ce9af90d2e5299"
           }
         }
       },
@@ -29140,12 +29611,30 @@
       "recommended": [
         "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/exefs/code.bps",
         "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/0/1/2.bps",
-        "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/1/8/9.bps"
+        "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/1/8/9.bps",
+        "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/DllField.cro.bps",
+        "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/0/8/0.bps",
+        "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/0/8/1.bps",
+        "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/0/8/2.bps",
+        "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/0/8/3.bps",
+        "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/0/8/4.bps",
+        "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/0/8/5.bps",
+        "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/0/8/6.bps",
+        "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/0/8/7.bps"
       ],
       "toggle": [
         "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/exefs/code.bps",
         "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/0/1/2.bps",
-        "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/1/8/9.bps"
+        "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/1/8/9.bps",
+        "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/DllField.cro.bps",
+        "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/0/8/0.bps",
+        "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/0/8/1.bps",
+        "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/0/8/2.bps",
+        "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/0/8/3.bps",
+        "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/0/8/4.bps",
+        "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/0/8/5.bps",
+        "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/0/8/6.bps",
+        "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/0/8/7.bps"
       ],
       "baked": [],
       "files": [
@@ -29215,18 +29704,18 @@
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/0/1/2.bps",
-          "sha256": "0fc6b7809defffaceefd28af0a8bb5183622d3b9eff17a2cdb229a5ccd1fd5f0",
-          "size": 846220,
+          "sha256": "26f3eec36afba38b614ba3106e94e2a5b6463a270c662156ca17cb5e43458c06",
+          "size": 860960,
           "result": {
-            "sha1": "fb7007e9a0ef20e05d7f993b1476ab5656800e41",
-            "crc32": "B66DFA2C",
+            "sha1": "c79574b93fdb0203af1a8c53f2c7d065f318c3cf",
+            "crc32": "7A7B07A7",
             "size": 865144
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "bps",
           "feature": "all",
           "exclusive_group": "Pokemon Y v1.0 a/0/1/2: one patch",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball; plus trade with yourself: every in-game trader who is still offering a trade asks, after you decline, whether you want to trade with yourself (zones 0, 18, 26, 42, 52, 60, 125, 159, 162, 195, 229) -- requires this set's DllField.cro patch: without it the trader runs a real trade with no species check",
           "published_in": null
         },
         {
@@ -29263,18 +29752,18 @@
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/0/1/2.ips",
-          "sha256": "03687c5397adca984d00ef0e2d5bcd7c4f0a2374f9148df5142fd389a78bb744",
-          "size": 847236,
+          "sha256": "e437bdbe169e1e0942b2c64657eb23bd060f7d92b42e18a110e0d54fa4c7f048",
+          "size": 861951,
           "result": {
-            "sha1": "fb7007e9a0ef20e05d7f993b1476ab5656800e41",
-            "crc32": "B66DFA2C",
+            "sha1": "c79574b93fdb0203af1a8c53f2c7d065f318c3cf",
+            "crc32": "7A7B07A7",
             "size": 865144
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "ips",
           "feature": "all",
           "exclusive_group": "Pokemon Y v1.0 a/0/1/2: one patch",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball; plus trade with yourself: every in-game trader who is still offering a trade asks, after you decline, whether you want to trade with yourself (zones 0, 18, 26, 42, 52, 60, 125, 159, 162, 195, 229) -- requires this set's DllField.cro patch: without it the trader runs a real trade with no species check",
           "published_in": null
         },
         {
@@ -29338,6 +29827,156 @@
           "feature": "all",
           "description": "Un-Nerf RomFS file (unchanged by catch-every)",
           "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/DllField.cro.bps",
+          "sha256": "a09335edcef2f36b718c94e74b616c8865fd847dabf7e65742f603bc33d2bc3f",
+          "size": 229,
+          "result": {
+            "sha1": "ab7815e19f9bd8f287f3885fda3c94e40d1acc51",
+            "crc32": "BADCBA44",
+            "size": 1302528
+          },
+          "target": "romfs_ext/DllField.cro",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: CallFieldTradeDemo in the field module copies your chosen Pokemon into the received one, skips registering the trader's Pokemon, and runs the game's own trade-evolution function (the one GTS and Wonder Trade use; held-item evolutions take the item). Only when the script passes the self bit (0x100) on the trade index; real in-game trades and link trades are unchanged",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/DllField.cro.ips",
+          "sha256": "cff013b39a189cba3a38aa4b20a0a9a98bdd7269d033256a8c9bec51e2f483f1",
+          "size": 215,
+          "result": {
+            "sha1": "ab7815e19f9bd8f287f3885fda3c94e40d1acc51",
+            "crc32": "BADCBA44",
+            "size": 1302528
+          },
+          "target": "romfs_ext/DllField.cro",
+          "format": "ips",
+          "feature": "all",
+          "description": "Trade with yourself: CallFieldTradeDemo in the field module copies your chosen Pokemon into the received one, skips registering the trader's Pokemon, and runs the game's own trade-evolution function (the one GTS and Wonder Trade use; held-item evolutions take the item). Only when the script passes the self bit (0x100) on the trade index; real in-game trades and link trades are unchanged",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/0/8/0.bps",
+          "sha256": "ca2f5dabf1a3e0bb7add4b45f97eea7934fa19391c3afe3a825713bf31639a39",
+          "size": 43471,
+          "result": {
+            "sha1": "ca07bd8ec7018f6d9f52aef76e71efbe24531b43",
+            "crc32": "4CF4BAAF",
+            "size": 1319696
+          },
+          "target": "romfs_ext/a/0/8/0",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/0/8/1.bps",
+          "sha256": "1724fcbb96b8085e7ff8c7dba33c60ad308f528d4ce42fdd59f20d4073381908",
+          "size": 41148,
+          "result": {
+            "sha1": "27f576a67a1484b41758cd859e59128698348c3d",
+            "crc32": "6138F711",
+            "size": 1223984
+          },
+          "target": "romfs_ext/a/0/8/1",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/0/8/2.bps",
+          "sha256": "b82e070ca35c1a41bfb2cefab84d748a1efa09ededc11b898b1eee58441c11c2",
+          "size": 44459,
+          "result": {
+            "sha1": "9fac66303e0e331da6bdf571ad72f4c871d1ac63",
+            "crc32": "E78C97EA",
+            "size": 1307164
+          },
+          "target": "romfs_ext/a/0/8/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/0/8/3.bps",
+          "sha256": "8f86c9123334daf5eac92c27747b4abbc3b4867607876e3db26c9defeeea478c",
+          "size": 46579,
+          "result": {
+            "sha1": "2fb58a7a57e45462bb51ebcf071c305040c1ce1b",
+            "crc32": "4F187BED",
+            "size": 1391740
+          },
+          "target": "romfs_ext/a/0/8/3",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/0/8/4.bps",
+          "sha256": "4f676874028b122beff1051a831c910fc5478b94be6950cb2e408555dc6f7570",
+          "size": 43758,
+          "result": {
+            "sha1": "49663164f19376b26539374941a12881bc7b519c",
+            "crc32": "43AE06AC",
+            "size": 1252116
+          },
+          "target": "romfs_ext/a/0/8/4",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/0/8/5.bps",
+          "sha256": "bc37ec92051cd6a09d925ef19697fa234eb5b21abe5e8cf70592e70a7b67cad3",
+          "size": 48289,
+          "result": {
+            "sha1": "f26264a8fd51c354f5c6d437b6d249ec957bd4e1",
+            "crc32": "090BB08F",
+            "size": 1498548
+          },
+          "target": "romfs_ext/a/0/8/5",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/0/8/6.bps",
+          "sha256": "5a087f8cd2757908c7d26b3c65d01ebf3c2d03f6ea539835215217d1886dc984",
+          "size": 49673,
+          "result": {
+            "sha1": "db4288d71062126ce354e6e8b765c3f22d1d9e09",
+            "crc32": "B0B2DACB",
+            "size": 1472804
+          },
+          "target": "romfs_ext/a/0/8/6",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/0/8/7.bps",
+          "sha256": "0fe02725401ea15372fe7cc259b47ebb4760a3bd25670fb97b8b94307afa493e",
+          "size": 26364,
+          "result": {
+            "sha1": "bb2d8fca2381da3b27de5440febc049648611e97",
+            "crc32": "55F5365C",
+            "size": 632232
+          },
+          "target": "romfs_ext/a/0/8/7",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
         }
       ]
     },
@@ -29356,6 +29995,51 @@
             "size": 865144,
             "crc32": "82D947B5",
             "sha1": "a682b9e5975cd8037c9317d8245e4994c62493ea"
+          },
+          "/DllField.cro": {
+            "size": 1302528,
+            "crc32": "E174F557",
+            "sha1": "908a04df9e4a8dfbaa1164d40ce771ec95bbe943"
+          },
+          "/a/0/8/0": {
+            "size": 1318736,
+            "crc32": "C4254B39",
+            "sha1": "1afb7f98f524c599a928b103b406076864d22b86"
+          },
+          "/a/0/8/1": {
+            "size": 1223024,
+            "crc32": "D986593F",
+            "sha1": "8f2958cce1231eea8e7b6af0cc9af5f70b5466b4"
+          },
+          "/a/0/8/2": {
+            "size": 1306204,
+            "crc32": "EFD12B9E",
+            "sha1": "dfae175249366d065bab1d71a4d8b0d0b498008f"
+          },
+          "/a/0/8/3": {
+            "size": 1390780,
+            "crc32": "838EBFA4",
+            "sha1": "61e9dc876a4afa783de37beddd6f77da0eff5894"
+          },
+          "/a/0/8/4": {
+            "size": 1251156,
+            "crc32": "44E43DB3",
+            "sha1": "7098bd4e975843f017796ac4ba2d81860caf25db"
+          },
+          "/a/0/8/5": {
+            "size": 1497588,
+            "crc32": "CAF14DBA",
+            "sha1": "dda7378cd95269ebc45fec9f03382ffe4839fefd"
+          },
+          "/a/0/8/6": {
+            "size": 1471844,
+            "crc32": "A35ADBD4",
+            "sha1": "11092ac793a3b12be21688ac16ea369ca22068c6"
+          },
+          "/a/0/8/7": {
+            "size": 631272,
+            "crc32": "370DB5E5",
+            "sha1": "7b3fe30ac7e23b874ac4d10740ce9af90d2e5299"
           }
         }
       },
@@ -29369,11 +30053,29 @@
       "offer": "switch",
       "recommended": [
         "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/exefs/code.bps",
-        "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/romfs_ext/a/0/1/2.bps"
+        "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/romfs_ext/a/0/1/2.bps",
+        "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/romfs_ext/DllField.cro.bps",
+        "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/romfs_ext/a/0/8/0.bps",
+        "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/romfs_ext/a/0/8/1.bps",
+        "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/romfs_ext/a/0/8/2.bps",
+        "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/romfs_ext/a/0/8/3.bps",
+        "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/romfs_ext/a/0/8/4.bps",
+        "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/romfs_ext/a/0/8/5.bps",
+        "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/romfs_ext/a/0/8/6.bps",
+        "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/romfs_ext/a/0/8/7.bps"
       ],
       "toggle": [
         "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/exefs/code.bps",
-        "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/romfs_ext/a/0/1/2.bps"
+        "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/romfs_ext/a/0/1/2.bps",
+        "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/romfs_ext/DllField.cro.bps",
+        "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/romfs_ext/a/0/8/0.bps",
+        "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/romfs_ext/a/0/8/1.bps",
+        "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/romfs_ext/a/0/8/2.bps",
+        "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/romfs_ext/a/0/8/3.bps",
+        "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/romfs_ext/a/0/8/4.bps",
+        "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/romfs_ext/a/0/8/5.bps",
+        "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/romfs_ext/a/0/8/6.bps",
+        "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/romfs_ext/a/0/8/7.bps"
       ],
       "baked": [],
       "files": [
@@ -29443,18 +30145,18 @@
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/romfs_ext/a/0/1/2.bps",
-          "sha256": "43384abb18731836ccebc1722a426037a695d052a42868a92b129aab26db76ef",
-          "size": 846220,
+          "sha256": "cbce504688b5184c427ed14a69060e6cdb724a998ebcef2cb0c8ceb3232de9cc",
+          "size": 860960,
           "result": {
-            "sha1": "d736cba838a90df92c5d44f2d2d1996668544303",
-            "crc32": "5838B05E",
+            "sha1": "a89780ffc3dcb37227079c9bbc7c6402424a1288",
+            "crc32": "E195E0B7",
             "size": 865144
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "bps",
           "feature": "all",
           "exclusive_group": "Pokemon Y v1.5 a/0/1/2: one patch",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball; plus trade with yourself: every in-game trader who is still offering a trade asks, after you decline, whether you want to trade with yourself (zones 0, 18, 26, 42, 52, 60, 125, 159, 162, 195, 229) -- requires this set's DllField.cro patch: without it the trader runs a real trade with no species check",
           "published_in": null
         },
         {
@@ -29491,18 +30193,18 @@
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/romfs_ext/a/0/1/2.ips",
-          "sha256": "a764cbfc6e1dd51bfba92a7afc7a3c5a17ee7425880f5e38722dff2f18a2a097",
-          "size": 847236,
+          "sha256": "c0009b23eaad7383135d304eb9c4e3e8ead1bcbd9eb97bcec2900d3c56b0ba79",
+          "size": 861951,
           "result": {
-            "sha1": "d736cba838a90df92c5d44f2d2d1996668544303",
-            "crc32": "5838B05E",
+            "sha1": "a89780ffc3dcb37227079c9bbc7c6402424a1288",
+            "crc32": "E195E0B7",
             "size": 865144
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "ips",
           "feature": "all",
           "exclusive_group": "Pokemon Y v1.5 a/0/1/2: one patch",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball; plus trade with yourself: every in-game trader who is still offering a trade asks, after you decline, whether you want to trade with yourself (zones 0, 18, 26, 42, 52, 60, 125, 159, 162, 195, 229) -- requires this set's DllField.cro patch: without it the trader runs a real trade with no species check",
           "published_in": null
         },
         {
@@ -29536,6 +30238,156 @@
           "exclusive_group": "Pokemon Y v1.5 a/0/1/2: one patch",
           "description": "Take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball",
           "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/romfs_ext/DllField.cro.bps",
+          "sha256": "03fa8c01308b537220d1e46b01ac113f3062f948ab0c4fe1935341e6665045e2",
+          "size": 229,
+          "result": {
+            "sha1": "ce1e66db8eab9f66d0c8e81ff1ffdf9e85c7b01d",
+            "crc32": "EEC2F334",
+            "size": 1302528
+          },
+          "target": "romfs_ext/DllField.cro",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: CallFieldTradeDemo in the field module copies your chosen Pokemon into the received one, skips registering the trader's Pokemon, and runs the game's own trade-evolution function (the one GTS and Wonder Trade use; held-item evolutions take the item). Only when the script passes the self bit (0x100) on the trade index; real in-game trades and link trades are unchanged",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/romfs_ext/DllField.cro.ips",
+          "sha256": "909c7654bdd5705601312ec39aad27ae3600e0aa033961fdebe29700f5d379a1",
+          "size": 215,
+          "result": {
+            "sha1": "ce1e66db8eab9f66d0c8e81ff1ffdf9e85c7b01d",
+            "crc32": "EEC2F334",
+            "size": 1302528
+          },
+          "target": "romfs_ext/DllField.cro",
+          "format": "ips",
+          "feature": "all",
+          "description": "Trade with yourself: CallFieldTradeDemo in the field module copies your chosen Pokemon into the received one, skips registering the trader's Pokemon, and runs the game's own trade-evolution function (the one GTS and Wonder Trade use; held-item evolutions take the item). Only when the script passes the self bit (0x100) on the trade index; real in-game trades and link trades are unchanged",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/romfs_ext/a/0/8/0.bps",
+          "sha256": "ca2f5dabf1a3e0bb7add4b45f97eea7934fa19391c3afe3a825713bf31639a39",
+          "size": 43471,
+          "result": {
+            "sha1": "ca07bd8ec7018f6d9f52aef76e71efbe24531b43",
+            "crc32": "4CF4BAAF",
+            "size": 1319696
+          },
+          "target": "romfs_ext/a/0/8/0",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/romfs_ext/a/0/8/1.bps",
+          "sha256": "1724fcbb96b8085e7ff8c7dba33c60ad308f528d4ce42fdd59f20d4073381908",
+          "size": 41148,
+          "result": {
+            "sha1": "27f576a67a1484b41758cd859e59128698348c3d",
+            "crc32": "6138F711",
+            "size": 1223984
+          },
+          "target": "romfs_ext/a/0/8/1",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/romfs_ext/a/0/8/2.bps",
+          "sha256": "b82e070ca35c1a41bfb2cefab84d748a1efa09ededc11b898b1eee58441c11c2",
+          "size": 44459,
+          "result": {
+            "sha1": "9fac66303e0e331da6bdf571ad72f4c871d1ac63",
+            "crc32": "E78C97EA",
+            "size": 1307164
+          },
+          "target": "romfs_ext/a/0/8/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/romfs_ext/a/0/8/3.bps",
+          "sha256": "8f86c9123334daf5eac92c27747b4abbc3b4867607876e3db26c9defeeea478c",
+          "size": 46579,
+          "result": {
+            "sha1": "2fb58a7a57e45462bb51ebcf071c305040c1ce1b",
+            "crc32": "4F187BED",
+            "size": 1391740
+          },
+          "target": "romfs_ext/a/0/8/3",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/romfs_ext/a/0/8/4.bps",
+          "sha256": "4f676874028b122beff1051a831c910fc5478b94be6950cb2e408555dc6f7570",
+          "size": 43758,
+          "result": {
+            "sha1": "49663164f19376b26539374941a12881bc7b519c",
+            "crc32": "43AE06AC",
+            "size": 1252116
+          },
+          "target": "romfs_ext/a/0/8/4",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/romfs_ext/a/0/8/5.bps",
+          "sha256": "bc37ec92051cd6a09d925ef19697fa234eb5b21abe5e8cf70592e70a7b67cad3",
+          "size": 48289,
+          "result": {
+            "sha1": "f26264a8fd51c354f5c6d437b6d249ec957bd4e1",
+            "crc32": "090BB08F",
+            "size": 1498548
+          },
+          "target": "romfs_ext/a/0/8/5",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/romfs_ext/a/0/8/6.bps",
+          "sha256": "5a087f8cd2757908c7d26b3c65d01ebf3c2d03f6ea539835215217d1886dc984",
+          "size": 49673,
+          "result": {
+            "sha1": "db4288d71062126ce354e6e8b765c3f22d1d9e09",
+            "crc32": "B0B2DACB",
+            "size": 1472804
+          },
+          "target": "romfs_ext/a/0/8/6",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/romfs_ext/a/0/8/7.bps",
+          "sha256": "0fe02725401ea15372fe7cc259b47ebb4760a3bd25670fb97b8b94307afa493e",
+          "size": 26364,
+          "result": {
+            "sha1": "bb2d8fca2381da3b27de5440febc049648611e97",
+            "crc32": "55F5365C",
+            "size": 632232
+          },
+          "target": "romfs_ext/a/0/8/7",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
         }
       ]
     },
@@ -29564,6 +30416,51 @@
             "size": 1089536,
             "crc32": "E78107DF",
             "sha1": "d032c148e8553185b24adf6f4f96abf6c64f7416"
+          },
+          "/DllField.cro": {
+            "size": 1323008,
+            "crc32": "F929EB93",
+            "sha1": "5331305e3f1247c5533a09d1ad0295f2c16deac5"
+          },
+          "/a/0/7/9": {
+            "size": 1829192,
+            "crc32": "FCC62512",
+            "sha1": "028accd28efaf95a2f3e9c5c7bbc55611c9ec80d"
+          },
+          "/a/0/8/0": {
+            "size": 1696108,
+            "crc32": "B5DD59B9",
+            "sha1": "f4d77b90e066e98cc4a8c5af8b37a9650bad8510"
+          },
+          "/a/0/8/1": {
+            "size": 1653648,
+            "crc32": "23B7F22E",
+            "sha1": "b2c4a1e811ca6c93c9c17dd78de3bfd7dc242c22"
+          },
+          "/a/0/8/2": {
+            "size": 1719372,
+            "crc32": "BE187B12",
+            "sha1": "c2525047700ec1428b649fc79801c75e58f35832"
+          },
+          "/a/0/8/3": {
+            "size": 1626804,
+            "crc32": "F9B2A3A0",
+            "sha1": "efaca0c32e969e91bb084aa50451328cd2bf6221"
+          },
+          "/a/0/8/4": {
+            "size": 1976212,
+            "crc32": "5C6D7C5B",
+            "sha1": "b371d501bd6d021873124f4f58aa09fd07cff805"
+          },
+          "/a/0/8/5": {
+            "size": 1754712,
+            "crc32": "4F20E0AD",
+            "sha1": "8edc29aeb902daf6686676a8a90ab3803294f0ff"
+          },
+          "/a/0/8/6": {
+            "size": 884368,
+            "crc32": "AFF7DD4F",
+            "sha1": "cdbb914dad6acda3a0375c56dda2d9400fc64a27"
           }
         }
       },
@@ -29578,13 +30475,31 @@
         "gen6_oras/azahar-mods/000400000011C400/all/exefs/code.bps",
         "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/1/3.bps",
         "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/1/7/0.bps",
-        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/DllBattle.cro.bps"
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/DllBattle.cro.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/DllField.cro.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/9.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/0.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/1.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/2.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/3.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/4.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/5.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/6.bps"
       ],
       "toggle": [
         "gen6_oras/azahar-mods/000400000011C400/all/exefs/code.bps",
         "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/1/3.bps",
         "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/1/7/0.bps",
-        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/DllBattle.cro.bps"
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/DllBattle.cro.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/DllField.cro.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/9.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/0.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/1.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/2.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/3.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/4.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/5.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/6.bps"
       ],
       "baked": [],
       "files": [
@@ -29654,18 +30569,18 @@
         },
         {
           "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/1/3.bps",
-          "sha256": "4dd9ad440283ed6174e72f52ec9f8bbf5c96f7e350ef632ac88a2cf21e6a5d4d",
-          "size": 952264,
+          "sha256": "683f66c139526ba851deded0ad71188b5fb0e2afc17af9361c486020fa1293d0",
+          "size": 950838,
           "result": {
-            "sha1": "74047979720ab90b955a077b4247a089f23ecb0a",
-            "crc32": "57993EEB",
+            "sha1": "0da5d41f2011175f7679a2d96ee12ca1b09ded5b",
+            "crc32": "F98B9A31",
             "size": 1042380
           },
           "target": "romfs_ext/a/0/1/3",
           "format": "bps",
           "feature": "all",
           "exclusive_group": "Pokemon Omega Ruby v1.0 a/0/1/3: one patch",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35); after the Champion the hideout Master Ball (flag 1461) comes back once",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35); after the Champion the hideout Master Ball (flag 1461) comes back once; plus trade with yourself: every in-game trader who is still offering a trade asks, after you decline, whether you want to trade with yourself (zones 256, 296, 303) -- requires this set's DllField.cro patch: without it the trader runs a real trade with no species check",
           "published_in": null
         },
         {
@@ -29702,18 +30617,18 @@
         },
         {
           "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/1/3.ips",
-          "sha256": "d48c08eb8c00658845d9bd6165d8ad4fa555a15cf5ba9e286a87dce1d9b06ed5",
-          "size": 954240,
+          "sha256": "4575fa019ea03601956eaabd38c6591b3f2be0142978d52872daa68d11a8f4d6",
+          "size": 951800,
           "result": {
-            "sha1": "74047979720ab90b955a077b4247a089f23ecb0a",
-            "crc32": "57993EEB",
+            "sha1": "0da5d41f2011175f7679a2d96ee12ca1b09ded5b",
+            "crc32": "F98B9A31",
             "size": 1042380
           },
           "target": "romfs_ext/a/0/1/3",
           "format": "ips",
           "feature": "all",
           "exclusive_group": "Pokemon Omega Ruby v1.0 a/0/1/3: one patch",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35); after the Champion the hideout Master Ball (flag 1461) comes back once",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35); after the Champion the hideout Master Ball (flag 1461) comes back once; plus trade with yourself: every in-game trader who is still offering a trade asks, after you decline, whether you want to trade with yourself (zones 256, 296, 303) -- requires this set's DllField.cro patch: without it the trader runs a real trade with no species check",
           "published_in": null
         },
         {
@@ -29807,6 +30722,156 @@
           "feature": "all",
           "description": "Un-Nerf RomFS file (unchanged by catch-every)",
           "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/DllField.cro.bps",
+          "sha256": "933d1c46d67a2bd7778b6e8c143c06aacd76f6796344e2ee75a342aef09f6896",
+          "size": 229,
+          "result": {
+            "sha1": "7068fee686793a3b33575daedc8f1d92ba28d9f1",
+            "crc32": "D14BAF24",
+            "size": 1323008
+          },
+          "target": "romfs_ext/DllField.cro",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: CallFieldTradeDemo in the field module copies your chosen Pokemon into the received one, skips registering the trader's Pokemon, and runs the game's own trade-evolution function (the one GTS and Wonder Trade use; held-item evolutions take the item). Only when the script passes the self bit (0x100) on the trade index; real in-game trades and link trades are unchanged",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/DllField.cro.ips",
+          "sha256": "542d58cee9591be77dbda801645c7934251ebd2eaf8e0aeedae693fe2e437361",
+          "size": 215,
+          "result": {
+            "sha1": "7068fee686793a3b33575daedc8f1d92ba28d9f1",
+            "crc32": "D14BAF24",
+            "size": 1323008
+          },
+          "target": "romfs_ext/DllField.cro",
+          "format": "ips",
+          "feature": "all",
+          "description": "Trade with yourself: CallFieldTradeDemo in the field module copies your chosen Pokemon into the received one, skips registering the trader's Pokemon, and runs the game's own trade-evolution function (the one GTS and Wonder Trade use; held-item evolutions take the item). Only when the script passes the self bit (0x100) on the trade index; real in-game trades and link trades are unchanged",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/9.bps",
+          "sha256": "b200129012ff439d40517a534c2a15f871cd342c654a206f2e7a212a29279349",
+          "size": 19542,
+          "result": {
+            "sha1": "6af7cd7f1e63e19748c24ed3fc0fbd24e5ef0085",
+            "crc32": "B5D3CCC0",
+            "size": 1829672
+          },
+          "target": "romfs_ext/a/0/7/9",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/0.bps",
+          "sha256": "a608a2dc6ec470a01225b02adf32baeb1b087225baa27716e50a2857dd756c0d",
+          "size": 19333,
+          "result": {
+            "sha1": "19ac450a70e7898d27806898b1c82d52bf7923ad",
+            "crc32": "E2502C78",
+            "size": 1696588
+          },
+          "target": "romfs_ext/a/0/8/0",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/1.bps",
+          "sha256": "67081cf749a97a5a5912ca8d4a74febc27a9dd9de01071857b66a2ea733ffe54",
+          "size": 18895,
+          "result": {
+            "sha1": "42ab7a93c4662c358d4c1f703fafbb9af70d92f6",
+            "crc32": "D3E52D29",
+            "size": 1654128
+          },
+          "target": "romfs_ext/a/0/8/1",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/2.bps",
+          "sha256": "d442dcab3cd69351c6c22ff6b9a0f57ed6b58de1ffe576a250e58e760fe67f7d",
+          "size": 19156,
+          "result": {
+            "sha1": "3d749e694442cbb030f6b18efc4670d8fea939cd",
+            "crc32": "A89634F7",
+            "size": 1719852
+          },
+          "target": "romfs_ext/a/0/8/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/3.bps",
+          "sha256": "bb35f46be3057e4a44aa32808fc44b3d6ac17fd2d0e3fbacb97096bf6ba51123",
+          "size": 18852,
+          "result": {
+            "sha1": "e765b6d5e393c7ff928e3b17877162a5342d0a83",
+            "crc32": "31A35893",
+            "size": 1627284
+          },
+          "target": "romfs_ext/a/0/8/3",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/4.bps",
+          "sha256": "aec41e0def38655f897395fa15168d2f8046e1fa45cb552fabbfde7cdec58e7b",
+          "size": 19674,
+          "result": {
+            "sha1": "48bc06bff2df4f93eaa0061893169737d93a903d",
+            "crc32": "98C504D2",
+            "size": 1976692
+          },
+          "target": "romfs_ext/a/0/8/4",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/5.bps",
+          "sha256": "cc53177b9e9303949be745c30ae3b37dadd4583f3e479c1c4b8c8f01e1a889b3",
+          "size": 19083,
+          "result": {
+            "sha1": "30bbb11e4b637510ffd11b32bb64d6203462e094",
+            "crc32": "7EFF9DA3",
+            "size": 1755192
+          },
+          "target": "romfs_ext/a/0/8/5",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/6.bps",
+          "sha256": "d17564a6bc258f8d554fd03824b2c53316b5793239cb80824718b3b07aaa2e83",
+          "size": 17247,
+          "result": {
+            "sha1": "02b85f5c859b5b0409e9a6a1a67c625207e46020",
+            "crc32": "40407E95",
+            "size": 884848
+          },
+          "target": "romfs_ext/a/0/8/6",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
         }
       ]
     },
@@ -29835,6 +30900,51 @@
             "size": 1089536,
             "crc32": "065E1414",
             "sha1": "492124d5e311d58bfe6c5bd4668b7fe92db50be2"
+          },
+          "/DllField.cro": {
+            "size": 1323008,
+            "crc32": "90583160",
+            "sha1": "97f6a558bd2ff91d17251503656499c6d352a3bc"
+          },
+          "/a/0/7/9": {
+            "size": 1829192,
+            "crc32": "FCC62512",
+            "sha1": "028accd28efaf95a2f3e9c5c7bbc55611c9ec80d"
+          },
+          "/a/0/8/0": {
+            "size": 1696108,
+            "crc32": "B5DD59B9",
+            "sha1": "f4d77b90e066e98cc4a8c5af8b37a9650bad8510"
+          },
+          "/a/0/8/1": {
+            "size": 1653648,
+            "crc32": "23B7F22E",
+            "sha1": "b2c4a1e811ca6c93c9c17dd78de3bfd7dc242c22"
+          },
+          "/a/0/8/2": {
+            "size": 1719372,
+            "crc32": "BE187B12",
+            "sha1": "c2525047700ec1428b649fc79801c75e58f35832"
+          },
+          "/a/0/8/3": {
+            "size": 1626804,
+            "crc32": "F9B2A3A0",
+            "sha1": "efaca0c32e969e91bb084aa50451328cd2bf6221"
+          },
+          "/a/0/8/4": {
+            "size": 1976212,
+            "crc32": "5C6D7C5B",
+            "sha1": "b371d501bd6d021873124f4f58aa09fd07cff805"
+          },
+          "/a/0/8/5": {
+            "size": 1754712,
+            "crc32": "4F20E0AD",
+            "sha1": "8edc29aeb902daf6686676a8a90ab3803294f0ff"
+          },
+          "/a/0/8/6": {
+            "size": 884368,
+            "crc32": "AFF7DD4F",
+            "sha1": "cdbb914dad6acda3a0375c56dda2d9400fc64a27"
           }
         }
       },
@@ -29849,13 +30959,31 @@
         "gen6_oras/azahar-mods/000400000011C500/all/exefs/code.bps",
         "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/1/3.bps",
         "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/1/7/0.bps",
-        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/DllBattle.cro.bps"
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/DllBattle.cro.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/DllField.cro.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/9.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/0.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/1.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/2.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/3.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/4.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/5.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/6.bps"
       ],
       "toggle": [
         "gen6_oras/azahar-mods/000400000011C500/all/exefs/code.bps",
         "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/1/3.bps",
         "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/1/7/0.bps",
-        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/DllBattle.cro.bps"
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/DllBattle.cro.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/DllField.cro.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/9.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/0.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/1.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/2.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/3.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/4.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/5.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/6.bps"
       ],
       "baked": [],
       "files": [
@@ -29925,18 +31053,18 @@
         },
         {
           "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/1/3.bps",
-          "sha256": "93d1d864f82cebfaed4d3962f209d0febc5c543d635a5ace8f78e809b98eb46b",
-          "size": 952268,
+          "sha256": "d49bb3468e84bf1614123148e0a62ac89425978fb879ed7f43a278c5022059c5",
+          "size": 950842,
           "result": {
-            "sha1": "ae5ebaa09668baea2a9d1288478b7012a5e2e406",
-            "crc32": "16B24DE3",
+            "sha1": "4fd868542ef84417c701dca433a42b8c6fe0b9a7",
+            "crc32": "C94A8AD7",
             "size": 1042384
           },
           "target": "romfs_ext/a/0/1/3",
           "format": "bps",
           "feature": "all",
           "exclusive_group": "Pokemon Alpha Sapphire v1.0 a/0/1/3: one patch",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35); after the Champion the hideout Master Ball (flag 1461) comes back once",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35); after the Champion the hideout Master Ball (flag 1461) comes back once; plus trade with yourself: every in-game trader who is still offering a trade asks, after you decline, whether you want to trade with yourself (zones 256, 296, 303) -- requires this set's DllField.cro patch: without it the trader runs a real trade with no species check",
           "published_in": null
         },
         {
@@ -29973,18 +31101,18 @@
         },
         {
           "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/1/3.ips",
-          "sha256": "650525e39cff6da8ccb8c43c04e36912c4a3cd9e5f8c448acd165ff837035fb0",
-          "size": 954244,
+          "sha256": "bb89cd1a99ece62fbf48a125c64857853e33c030b19c5a742d19e02e6d0e06c1",
+          "size": 951804,
           "result": {
-            "sha1": "ae5ebaa09668baea2a9d1288478b7012a5e2e406",
-            "crc32": "16B24DE3",
+            "sha1": "4fd868542ef84417c701dca433a42b8c6fe0b9a7",
+            "crc32": "C94A8AD7",
             "size": 1042384
           },
           "target": "romfs_ext/a/0/1/3",
           "format": "ips",
           "feature": "all",
           "exclusive_group": "Pokemon Alpha Sapphire v1.0 a/0/1/3: one patch",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35); after the Champion the hideout Master Ball (flag 1461) comes back once",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35); after the Champion the hideout Master Ball (flag 1461) comes back once; plus trade with yourself: every in-game trader who is still offering a trade asks, after you decline, whether you want to trade with yourself (zones 256, 296, 303) -- requires this set's DllField.cro patch: without it the trader runs a real trade with no species check",
           "published_in": null
         },
         {
@@ -30078,6 +31206,156 @@
           "feature": "all",
           "description": "Un-Nerf RomFS file (unchanged by catch-every)",
           "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/DllField.cro.bps",
+          "sha256": "f643d53465c7256a592c07f9130494ace6f0d3ab60fd7eda7394949f9d6ec057",
+          "size": 229,
+          "result": {
+            "sha1": "db1eb78f6438e0ad66921bef76ce89635ce886ff",
+            "crc32": "2D238A41",
+            "size": 1323008
+          },
+          "target": "romfs_ext/DllField.cro",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: CallFieldTradeDemo in the field module copies your chosen Pokemon into the received one, skips registering the trader's Pokemon, and runs the game's own trade-evolution function (the one GTS and Wonder Trade use; held-item evolutions take the item). Only when the script passes the self bit (0x100) on the trade index; real in-game trades and link trades are unchanged",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/DllField.cro.ips",
+          "sha256": "5f944dfef88d7014655cea9898d8013ebe2b37629ef4d0e560299fcb1707c3e3",
+          "size": 215,
+          "result": {
+            "sha1": "db1eb78f6438e0ad66921bef76ce89635ce886ff",
+            "crc32": "2D238A41",
+            "size": 1323008
+          },
+          "target": "romfs_ext/DllField.cro",
+          "format": "ips",
+          "feature": "all",
+          "description": "Trade with yourself: CallFieldTradeDemo in the field module copies your chosen Pokemon into the received one, skips registering the trader's Pokemon, and runs the game's own trade-evolution function (the one GTS and Wonder Trade use; held-item evolutions take the item). Only when the script passes the self bit (0x100) on the trade index; real in-game trades and link trades are unchanged",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/9.bps",
+          "sha256": "b200129012ff439d40517a534c2a15f871cd342c654a206f2e7a212a29279349",
+          "size": 19542,
+          "result": {
+            "sha1": "6af7cd7f1e63e19748c24ed3fc0fbd24e5ef0085",
+            "crc32": "B5D3CCC0",
+            "size": 1829672
+          },
+          "target": "romfs_ext/a/0/7/9",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/0.bps",
+          "sha256": "a608a2dc6ec470a01225b02adf32baeb1b087225baa27716e50a2857dd756c0d",
+          "size": 19333,
+          "result": {
+            "sha1": "19ac450a70e7898d27806898b1c82d52bf7923ad",
+            "crc32": "E2502C78",
+            "size": 1696588
+          },
+          "target": "romfs_ext/a/0/8/0",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/1.bps",
+          "sha256": "67081cf749a97a5a5912ca8d4a74febc27a9dd9de01071857b66a2ea733ffe54",
+          "size": 18895,
+          "result": {
+            "sha1": "42ab7a93c4662c358d4c1f703fafbb9af70d92f6",
+            "crc32": "D3E52D29",
+            "size": 1654128
+          },
+          "target": "romfs_ext/a/0/8/1",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/2.bps",
+          "sha256": "d442dcab3cd69351c6c22ff6b9a0f57ed6b58de1ffe576a250e58e760fe67f7d",
+          "size": 19156,
+          "result": {
+            "sha1": "3d749e694442cbb030f6b18efc4670d8fea939cd",
+            "crc32": "A89634F7",
+            "size": 1719852
+          },
+          "target": "romfs_ext/a/0/8/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/3.bps",
+          "sha256": "bb35f46be3057e4a44aa32808fc44b3d6ac17fd2d0e3fbacb97096bf6ba51123",
+          "size": 18852,
+          "result": {
+            "sha1": "e765b6d5e393c7ff928e3b17877162a5342d0a83",
+            "crc32": "31A35893",
+            "size": 1627284
+          },
+          "target": "romfs_ext/a/0/8/3",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/4.bps",
+          "sha256": "aec41e0def38655f897395fa15168d2f8046e1fa45cb552fabbfde7cdec58e7b",
+          "size": 19674,
+          "result": {
+            "sha1": "48bc06bff2df4f93eaa0061893169737d93a903d",
+            "crc32": "98C504D2",
+            "size": 1976692
+          },
+          "target": "romfs_ext/a/0/8/4",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/5.bps",
+          "sha256": "cc53177b9e9303949be745c30ae3b37dadd4583f3e479c1c4b8c8f01e1a889b3",
+          "size": 19083,
+          "result": {
+            "sha1": "30bbb11e4b637510ffd11b32bb64d6203462e094",
+            "crc32": "7EFF9DA3",
+            "size": 1755192
+          },
+          "target": "romfs_ext/a/0/8/5",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/6.bps",
+          "sha256": "d17564a6bc258f8d554fd03824b2c53316b5793239cb80824718b3b07aaa2e83",
+          "size": 17247,
+          "result": {
+            "sha1": "02b85f5c859b5b0409e9a6a1a67c625207e46020",
+            "crc32": "40407E95",
+            "size": 884848
+          },
+          "target": "romfs_ext/a/0/8/6",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "published_in": null
         }
       ]
     }
@@ -30088,5 +31366,6 @@
   "wave3_note": "2026-12-08 (UNC wave 3 item 11): 6 untested entries (34 files): the Un-Nerf ported to the Ultra Sun / Ultra Moon v1.2 update (Supernova Sun / Penumbra Moon), and the OR/AS set for Rising Ruby, Rutile Ruby, Sinking Sapphire and Star Sapphire; published_in null.",
   "takeall_gen67_note": "2026-12-08 (take-all Gen 6-7): untested catch-every entries for Gen 7 (Sun/Moon v1.0 and v1.2, Ultra Sun/Ultra Moon v1.2 update); the Ultra Sun / Ultra Moon v1.0 entries now carry catch every Pokemon in all/ (code rows re-hashed, published_in null), published_in null.",
   "takeall_gen6_note": "2026-12-08 (take-all Gen 6): untested catch-every entries for X/Y (1.0 and 1.5) and Omega Ruby/Alpha Sapphire, published_in null; the OR/AS Un-Nerf entries' all/exefs/code rows re-hashed (they now carry the catch-every hooks).",
-  "takeall_gen7_choices_note": "2026-12-08 (take-all Gen 7 choices): Hala starters in Sun/Moon/US/UM (a/0/9/2 and the zone archive grow; complete_unnerf.py rebuilds the RomFS), published_in null, untested."
+  "takeall_gen7_choices_note": "2026-12-08 (take-all Gen 7 choices): Hala starters in Sun/Moon/US/UM (a/0/9/2 and the zone archive grow; complete_unnerf.py rebuilds the RomFS), published_in null, untested.",
+  "takeall_gen6_selftrade_note": "2026-12-08 (take-all Gen 6 trade with yourself): untested; X/Y 1.0 and 1.5 and OR/AS catch-every entries gain all/romfs_ext/DllField.cro and story-text rows, their a/0/1/2 or a/0/1/3 rows re-hashed; published_in null."
 }
