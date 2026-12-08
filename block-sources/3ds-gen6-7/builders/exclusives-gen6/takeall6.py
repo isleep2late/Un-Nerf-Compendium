@@ -5,7 +5,60 @@ import enc6,garc,lz11opt
 from amx3ds import Garc,lz11_decompress
 import designs6
 from build_scripts import check_script,zone_scripts
-DESIGNS={'xy':[designs6.xy_tierno,designs6.xy_kanto,designs6.xy_fossil,designs6.xy_birds],'oras':[designs6.oras_hoenn,designs6.oras_fossils]}
+from amx3ds import I,L
+from zone6 import Zone6,Asm
+ORAS_MB=dict(champion=2720,ball=1461,done=1099)
+def oras_masterball(zone):
+    def fn(G):
+        d=ORAS_MB;z=Zone6(G.get(zone));E=Asm(z.ent_script)
+        assert E.cip is not None and E.cip.op==0x2E
+        tag='tamb%d'%zone
+        ins=E.nat('FlagGet',d['champion'])+[I('JZER',0,ref=tag+'_s')]
+        ins+=E.nat('FlagGet',d['done'])+[I('JNZ',0,ref=tag+'_s')]
+        ins+=E.nat('FlagReset',d['ball'])+E.nat('FlagSet',d['done'])+[L(tag+'_s')]
+        E.P.insert_after(E.cip,ins)
+        return zone,z.build(ent_script_bytes=E.build())
+    fn.__name__='oras_masterball_zone%d'%zone
+    return fn
+from amx3ds import lz11_compress
+from amx3ds import REL
+def _sigs(A,n=None):
+    P=A.P.ins;st=[k for k,x in enumerate(P) if x.op==0x2E]+[len(P)];nat=A.S.natives();out=[]
+    for a,b in zip(st,st[1:]):
+        body=P[a:b] if n is None else P[a:min(b,a+n)]
+        out.append((P[a],tuple((x.op,tuple(x.args) if x.op not in REL and x.op not in (0x82,0x31,0x87) else ((nat[x.args[0]],) if x.op==0x87 else ())) for x in body)))
+    return out
+def helpers_like_fossil(G,A):
+    F=Asm(Zone6(G.get(designs6.XY_FOSSIL['zone'])).map_script)
+    h=designs6.case_handler(F,designs6.XY_FOSSIL['talk_script'])
+    tf=designs6.calls_in(F,h)[-1].ref;inner=designs6.calls_in(F,tf)
+    want=[inner[0].ref,inner[-2].ref,inner[-1].ref];res=[]
+    for n,wf in zip((None,None,12),want):
+        ws=dict((id(p),s) for p,s in _sigs(F,n))[id(wf)]
+        m=[p for p,s in _sigs(A,n) if s==ws]
+        if len(m)!=1: raise ValueError('helper not matched uniquely (%d)'%len(m))
+        res.append(m[0])
+    return res
+XY_MB=dict(zone=85,talk_script=8,champion=2640,done=1095,item=1,talker_work=32785)
+def xy_kanto_masterball(G):
+    zone,mini=designs6.xy_kanto(G);assert zone==XY_MB['zone']
+    d=XY_MB;z=Zone6(lz11_compress(mini));A=Asm(z.map_script)
+    give_fn=designs6.proc_with_native(A,'ItemAddCheck')
+    begin_fn,close_fn,end_fn=helpers_like_fossil(G,A)
+    designs6.hook_existing_case(A,d['talk_script'],'tamb')
+    ins=[L('tamb'),I('PROC')]
+    ins+=A.nat('FlagGet',d['champion'])+[I('JZER',0,ref='tamb_no')]
+    ins+=A.nat('FlagGet',d['done'])+[I('JNZ',0,ref='tamb_no')]
+    ins+=A.nat('WorkGet',d['talker_work'])+[I('PUSH.pri'),I('PUSH.P.C',4),I('CALL',0,ref=begin_fn)]
+    ins+=A.nat('ItemAddCheck',d['item'],1)+[I('JZER',0,ref='tamb_full')]
+    ins+=[I('PUSH.P.C',1),I('PUSH.P.C',1),I('PUSH.P.C',d['item']),I('PUSH.P.C',12),I('CALL',0,ref=give_fn)]
+    ins+=A.nat('FlagSet',d['done'])+[I('JUMP',0,ref='tamb_end'),L('tamb_full')]
+    ins+=[I('PUSH.P.C',1),I('PUSH.P.C',1),I('PUSH.P.C',d['item']),I('PUSH.P.C',12),I('CALL',0,ref=give_fn)]
+    ins+=[L('tamb_end'),I('PUSH.P.C',0),I('PUSH.P.C',4),I('CALL',0,ref=close_fn),I('PUSH.P.C',0),I('CALL',0,ref=end_fn)]
+    ins+=[I('CONST.P.pri',1),I('RETN'),L('tamb_no'),I('ZERO.pri'),I('RETN')]
+    A.append(ins)
+    return zone,z.build(map_script_bytes=A.build())
+DESIGNS={'xy':[designs6.xy_tierno,xy_kanto_masterball,designs6.xy_fossil,designs6.xy_birds],'oras':[designs6.oras_hoenn,designs6.oras_fossils,oras_masterball(97),oras_masterball(174)]}
 def scripts(raw,fam):
     G=Garc(raw);out={};log=[]
     for fn in DESIGNS[fam]:

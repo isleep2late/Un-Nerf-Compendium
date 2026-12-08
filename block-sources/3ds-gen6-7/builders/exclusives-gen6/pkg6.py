@@ -5,7 +5,7 @@ from build6 import build
 from games6 import G
 import enc6,takeall6
 REPO,W=sys.argv[1],sys.argv[2]
-BASEREF=sys.argv[3] if len(sys.argv)>3 else 'local/20261208-take-all-choices'
+BASEREF=sys.argv[3] if len(sys.argv)>3 else '375a6784e'
 def unnerf_patch(p): return subprocess.check_output(['git','-C',REPO,'show','%s:%s'%(BASEREF,os.path.relpath(p,REPO))])
 sha=lambda b:hashlib.sha1(b).hexdigest()
 crc=lambda b:'%08X'%(zlib.crc32(b)&0xFFFFFFFF)

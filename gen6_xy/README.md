@@ -161,10 +161,19 @@ applied to the clean zone scripts): the two Kalos starters you did not pick (a n
 press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the
 other of the Jaw and Sail fossils (talk to the Glittering Cave scientist again, zone 304; before the Champion each
 fossil once, after it they alternate), and the other two legendary birds (Sea Spirit's Den, zone 351, after the
-first is caught). New flags 1080-1093. Each script keeps every retail instruction in order (checked per zone). The
+first is caught). After the Champion, Sycamore (zone 85, talk 8) gives one more Master Ball the first
+time you talk to him (new flag 1095; full bag: the game's own "no room" path). New flags 1080-1093, 1095. Each script keeps every retail instruction in order (checked per zone). The
 choice zones and the encounter zones go in one `a/0/1/2` patch (19 zone packs; changed packs recompressed with an
-optimal LZ11 parse, so the archive keeps the clean file's size). Not done: Lucario is a single gift (no choice);
-the Master Ball (Poke Ball Factory scene, no "received" flag; a second one needs a new giver).
+optimal LZ11 parse, so the archive keeps the clean file's size). Lucario is a single gift
+(no choice).
+
+**Link and GTS trades** do not pass through the five setters (checked on X 1.0 and OR by searching every `.cro` for
+an import of each setter's function): no trade module (`DllGts.cro`, `DllRandomTrade.cro`, `DllTradeDemo.cro`,
+`DllTradelist.cro`) imports any of them. `DllField.cro` imports four; `DllGift.cro` and `DllEshop.cro` import the first
+(X `0x431948`, OR `0x45F980`), so a Mystery Gift Pokemon of a listed species whose card leaves the version at 0 also
+gets the other version; the fifth (X `0x440140`) is called only from static code reached through a vtable. The
+setters also write the current player as OT and today's date as met date, which a traded Pokemon keeps from its own
+trainer, so no trade path can use them.
 
 | File | SHA-1 |
 |---|---|
@@ -172,12 +181,12 @@ the Master Ball (Poke Ball Factory scene, no "received" flag; a second one needs
 | Y 1.0 `.code` after `all` (`36280566`) | `40bc144de5fca40ab4f86924dec105609147d866` |
 | X 1.5 `.code` after `all` (`8707E556`) | `603a67862ae76ecebaf974b9a7a3a29f370ba6c0` |
 | Y 1.5 `.code` after `all` (`EEE28232`) | `7b223e0abb4a03e7b236edef18a0a69ceb46cb22` |
-| X `a/0/1/2` after `all` (`E165933D`) | `8ec107b948ce9b9380eee219051c224284d8d87b` |
-| Y `a/0/1/2` after `all` (`45791E11`) | `795d1f2ac1a43cdb3ddf464a415dc4f86462c976` |
-| X 1.5 update `a/0/1/2` after `all` (`F3EEA45C`) | `7bf129eed344b392b45a7d160f427961e317f5e8` |
-| Y 1.5 update `a/0/1/2` after `all` (`2388FB79`) | `3b686d9324d8deb1e99af1d18332e21e0476e014` |
-| `Pokemon X (USA) (En,Ja,Fr,De,Es,It,Ko) [Un-Nerf UNTESTED].3ds` | starts `8d1ff513` |
-| `Pokemon Y (USA) (En,Ja,Fr,De,Es,It,Ko) [Un-Nerf UNTESTED].3ds` | starts `b90e2b66` |
+| X `a/0/1/2` after `all` (`6EAC5317`) | `08db1eccf95f2ad26840c79b7a5a6c0bd403cac2` |
+| Y `a/0/1/2` after `all` (`B66DFA2C`) | `fb7007e9a0ef20e05d7f993b1476ab5656800e41` |
+| X 1.5 update `a/0/1/2` after `all` (`85B32799`) | `7f624c9ac4e5c9a3e00ac606c7f984f1b0ade2dc` |
+| Y 1.5 update `a/0/1/2` after `all` (`5838B05E`) | `d736cba838a90df92c5d44f2d2d1996668544303` |
+| `Pokemon X (USA) (En,Ja,Fr,De,Es,It,Ko) [Un-Nerf UNTESTED].3ds` | starts `775249eb` |
+| `Pokemon Y (USA) (En,Ja,Fr,De,Es,It,Ko) [Un-Nerf UNTESTED].3ds` | starts `c4ee5986` |
 
 ## Untested post-game draft (2026-12-01)
 

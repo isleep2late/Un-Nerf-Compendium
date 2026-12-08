@@ -26899,18 +26899,18 @@
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/0/1/2.bps",
-          "sha256": "d336edc29cb1ee0415c4f3026df53e1314217490ea4e3eccadb2695099845672",
-          "size": 846172,
+          "sha256": "4c2bfb330af6f9dcf8c17ec6d342ea2e359bee8446d127c25f03bbee59918134",
+          "size": 846236,
           "result": {
-            "sha1": "8ec107b948ce9b9380eee219051c224284d8d87b",
-            "crc32": "E165933D",
+            "sha1": "08db1eccf95f2ad26840c79b7a5a6c0bd403cac2",
+            "crc32": "6EAC5317",
             "size": 865160
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "bps",
           "feature": "all",
           "exclusive_group": "Pokemon X v1.0 a/0/1/2: one patch",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball",
           "published_in": null
         },
         {
@@ -26931,34 +26931,34 @@
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055D00/v1.0/features/choices.a-0-1-2.bps",
-          "sha256": "5970bb5ea30a368e89f341ac499ed4d5fe0c846d979a2b128f9df0e8e7506b06",
-          "size": 846102,
+          "sha256": "cac0c4403ce04d3ce5075413f99fa89b66066ad263f9d00dbdde59a36a73865f",
+          "size": 846099,
           "result": {
-            "sha1": "863d92be977f1e4e20d980bc479fd1efd393f7b0",
-            "crc32": "FEC45705",
+            "sha1": "d971bfcf1dc3a96670ab82337e39bcfe830c19a3",
+            "crc32": "78F0F174",
             "size": 865160
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "bps",
           "feature": "choices",
           "exclusive_group": "Pokemon X v1.0 a/0/1/2: one patch",
-          "description": "Take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
+          "description": "Take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball",
           "published_in": null
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/0/1/2.ips",
-          "sha256": "5adf2155235d7f0acdac8e9c2d8ba2f14afd0f278300c3f1d0a4c4b4be074fa2",
-          "size": 847200,
+          "sha256": "c63fdfd665efc12dca236d084b8958095295826c7fadd11ebd85879e48aa0179",
+          "size": 847252,
           "result": {
-            "sha1": "8ec107b948ce9b9380eee219051c224284d8d87b",
-            "crc32": "E165933D",
+            "sha1": "08db1eccf95f2ad26840c79b7a5a6c0bd403cac2",
+            "crc32": "6EAC5317",
             "size": 865160
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "ips",
           "feature": "all",
           "exclusive_group": "Pokemon X v1.0 a/0/1/2: one patch",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball",
           "published_in": null
         },
         {
@@ -26979,18 +26979,18 @@
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055D00/v1.0/features/choices.a-0-1-2.ips",
-          "sha256": "1f40ba8b7ca37a5650b149a441d28655fc87c03d02b6bdac99d573a6a7c06ece",
-          "size": 847190,
+          "sha256": "7c5b90d5e35413ef187354c29c17a3b16b9f20c75574c97475a7282318335568",
+          "size": 847186,
           "result": {
-            "sha1": "863d92be977f1e4e20d980bc479fd1efd393f7b0",
-            "crc32": "FEC45705",
+            "sha1": "d971bfcf1dc3a96670ab82337e39bcfe830c19a3",
+            "crc32": "78F0F174",
             "size": 865160
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "ips",
           "feature": "choices",
           "exclusive_group": "Pokemon X v1.0 a/0/1/2: one patch",
-          "description": "Take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
+          "description": "Take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball",
           "published_in": null
         },
         {
@@ -27127,18 +27127,18 @@
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/romfs_ext/a/0/1/2.bps",
-          "sha256": "424d128effdf6d5af2cdf4a7b6664645e68544ccb883503dbfd3319a4bfdcfa8",
-          "size": 846172,
+          "sha256": "7e7b9b7e366991c62e52512e5159e192a853654fe47c75ecec0bc93cb62e156e",
+          "size": 846236,
           "result": {
-            "sha1": "7bf129eed344b392b45a7d160f427961e317f5e8",
-            "crc32": "F3EEA45C",
+            "sha1": "7f624c9ac4e5c9a3e00ac606c7f984f1b0ade2dc",
+            "crc32": "85B32799",
             "size": 865160
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "bps",
           "feature": "all",
           "exclusive_group": "Pokemon X v1.5 a/0/1/2: one patch",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball",
           "published_in": null
         },
         {
@@ -27159,34 +27159,34 @@
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055D00/v1.5/features/choices.a-0-1-2.bps",
-          "sha256": "f0be7e91f9be14662314dee37b002f0107a2d1541c4ac586aad076a77925e1c9",
-          "size": 846102,
+          "sha256": "3014f11689b371271dcbe8b8ee6a3986023b1a5c6f8cf97108f6aab41f8f067d",
+          "size": 846099,
           "result": {
-            "sha1": "8a92a299e821ba56277715055cb8dd1728d9d9b7",
-            "crc32": "53481ABC",
+            "sha1": "356cc49fcd9af5fb22ba9d25425c94174dfa0d5d",
+            "crc32": "002C73AB",
             "size": 865160
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "bps",
           "feature": "choices",
           "exclusive_group": "Pokemon X v1.5 a/0/1/2: one patch",
-          "description": "Take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
+          "description": "Take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball",
           "published_in": null
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/romfs_ext/a/0/1/2.ips",
-          "sha256": "6d9d69d7c49b466552b7cbefe6c89dcb47dff1093ce5d9daa0858f052b0e8518",
-          "size": 847200,
+          "sha256": "46a0650dc00062008b6757b95a18f8b4d785aeef5fcd4d74f9eb0fd249840350",
+          "size": 847252,
           "result": {
-            "sha1": "7bf129eed344b392b45a7d160f427961e317f5e8",
-            "crc32": "F3EEA45C",
+            "sha1": "7f624c9ac4e5c9a3e00ac606c7f984f1b0ade2dc",
+            "crc32": "85B32799",
             "size": 865160
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "ips",
           "feature": "all",
           "exclusive_group": "Pokemon X v1.5 a/0/1/2: one patch",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball",
           "published_in": null
         },
         {
@@ -27207,18 +27207,18 @@
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055D00/v1.5/features/choices.a-0-1-2.ips",
-          "sha256": "7db776bd6f17be6f7d2286e14cc83142e081ece43a9321956df20851d9e38028",
-          "size": 847190,
+          "sha256": "8ea31e74fd919f45db9a9e158f8261fa6cbcc3a657fff22148e932bbdbe0c386",
+          "size": 847186,
           "result": {
-            "sha1": "8a92a299e821ba56277715055cb8dd1728d9d9b7",
-            "crc32": "53481ABC",
+            "sha1": "356cc49fcd9af5fb22ba9d25425c94174dfa0d5d",
+            "crc32": "002C73AB",
             "size": 865160
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "ips",
           "feature": "choices",
           "exclusive_group": "Pokemon X v1.5 a/0/1/2: one patch",
-          "description": "Take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
+          "description": "Take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball",
           "published_in": null
         }
       ]
@@ -27331,18 +27331,18 @@
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/0/1/2.bps",
-          "sha256": "3a9562c5986bd4eeb5cac18ab2dc8b663f56bd451cb16a92230c1190746334dc",
-          "size": 846221,
+          "sha256": "0fc6b7809defffaceefd28af0a8bb5183622d3b9eff17a2cdb229a5ccd1fd5f0",
+          "size": 846220,
           "result": {
-            "sha1": "795d1f2ac1a43cdb3ddf464a415dc4f86462c976",
-            "crc32": "45791E11",
+            "sha1": "fb7007e9a0ef20e05d7f993b1476ab5656800e41",
+            "crc32": "B66DFA2C",
             "size": 865144
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "bps",
           "feature": "all",
           "exclusive_group": "Pokemon Y v1.0 a/0/1/2: one patch",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball",
           "published_in": null
         },
         {
@@ -27363,34 +27363,34 @@
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055E00/v1.0/features/choices.a-0-1-2.bps",
-          "sha256": "6f5cb49f8879d9dff3cb92f0a31d708280278411f5f32c5e591490e2fcb85d48",
-          "size": 846086,
+          "sha256": "ecd2815943c366f4582205e8fe5072b6ac1efbb7afb685af1f051cb42eba6b21",
+          "size": 846085,
           "result": {
-            "sha1": "697586e31a8fce994fdf96dd83a5940f444070b0",
-            "crc32": "655BBEB5",
+            "sha1": "4fbd17da861d2ce55e447196d7ca74577eab7ca4",
+            "crc32": "0D086971",
             "size": 865144
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "bps",
           "feature": "choices",
           "exclusive_group": "Pokemon Y v1.0 a/0/1/2: one patch",
-          "description": "Take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
+          "description": "Take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball",
           "published_in": null
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/0/1/2.ips",
-          "sha256": "dddbfb11e6e863766817484826d545dcb07400675ca1789b84c44c3295d7e6c2",
-          "size": 847237,
+          "sha256": "03687c5397adca984d00ef0e2d5bcd7c4f0a2374f9148df5142fd389a78bb744",
+          "size": 847236,
           "result": {
-            "sha1": "795d1f2ac1a43cdb3ddf464a415dc4f86462c976",
-            "crc32": "45791E11",
+            "sha1": "fb7007e9a0ef20e05d7f993b1476ab5656800e41",
+            "crc32": "B66DFA2C",
             "size": 865144
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "ips",
           "feature": "all",
           "exclusive_group": "Pokemon Y v1.0 a/0/1/2: one patch",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball",
           "published_in": null
         },
         {
@@ -27411,18 +27411,18 @@
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055E00/v1.0/features/choices.a-0-1-2.ips",
-          "sha256": "6af64b4555952edc623c48771420d00360824fa37c8a96a335ef2af40df60c47",
-          "size": 847174,
+          "sha256": "80ad21b27961080410b4ff82bfc926a4e40631d6b4f4aa394dbb8e8f81d080d3",
+          "size": 847172,
           "result": {
-            "sha1": "697586e31a8fce994fdf96dd83a5940f444070b0",
-            "crc32": "655BBEB5",
+            "sha1": "4fbd17da861d2ce55e447196d7ca74577eab7ca4",
+            "crc32": "0D086971",
             "size": 865144
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "ips",
           "feature": "choices",
           "exclusive_group": "Pokemon Y v1.0 a/0/1/2: one patch",
-          "description": "Take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
+          "description": "Take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball",
           "published_in": null
         },
         {
@@ -27559,18 +27559,18 @@
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/romfs_ext/a/0/1/2.bps",
-          "sha256": "405a6871a0b4dc28343f1e37acd9a06c05d9ef2e2ae6466a2366fed82e9a93bd",
-          "size": 846221,
+          "sha256": "43384abb18731836ccebc1722a426037a695d052a42868a92b129aab26db76ef",
+          "size": 846220,
           "result": {
-            "sha1": "3b686d9324d8deb1e99af1d18332e21e0476e014",
-            "crc32": "2388FB79",
+            "sha1": "d736cba838a90df92c5d44f2d2d1996668544303",
+            "crc32": "5838B05E",
             "size": 865144
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "bps",
           "feature": "all",
           "exclusive_group": "Pokemon Y v1.5 a/0/1/2: one patch",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball",
           "published_in": null
         },
         {
@@ -27591,34 +27591,34 @@
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055E00/v1.5/features/choices.a-0-1-2.bps",
-          "sha256": "1caeb82a962df8d3a54563062e6157514e0489810318113d5692d87a618ecbf1",
-          "size": 846086,
+          "sha256": "ffe20bdbcf6efee01f0b216ea485bf8094e5db372862780de89f040069c53c76",
+          "size": 846085,
           "result": {
-            "sha1": "545d7fd4a6140d0ad74f7c3507982ce50b05a767",
-            "crc32": "8E169593",
+            "sha1": "30be396fb9a8a31042350c7459b000faae42a148",
+            "crc32": "9A6BEC64",
             "size": 865144
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "bps",
           "feature": "choices",
           "exclusive_group": "Pokemon Y v1.5 a/0/1/2: one patch",
-          "description": "Take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
+          "description": "Take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball",
           "published_in": null
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/romfs_ext/a/0/1/2.ips",
-          "sha256": "9ca1fbae40abd570147099808d95879dd40a0caa9a3f62c51dc7f6d1a50312cc",
-          "size": 847237,
+          "sha256": "a764cbfc6e1dd51bfba92a7afc7a3c5a17ee7425880f5e38722dff2f18a2a097",
+          "size": 847236,
           "result": {
-            "sha1": "3b686d9324d8deb1e99af1d18332e21e0476e014",
-            "crc32": "2388FB79",
+            "sha1": "d736cba838a90df92c5d44f2d2d1996668544303",
+            "crc32": "5838B05E",
             "size": 865144
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "ips",
           "feature": "all",
           "exclusive_group": "Pokemon Y v1.5 a/0/1/2: one patch",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball",
           "published_in": null
         },
         {
@@ -27639,18 +27639,18 @@
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055E00/v1.5/features/choices.a-0-1-2.ips",
-          "sha256": "67ab21f94664ddcbdd1d58bca5a93ca7835f493463dfd32c3c80b00bed7ef72b",
-          "size": 847174,
+          "sha256": "2c6b71d2ab071ea19832ddccbf61451b43d0b1111f22cb799811457c9a7d833c",
+          "size": 847172,
           "result": {
-            "sha1": "545d7fd4a6140d0ad74f7c3507982ce50b05a767",
-            "crc32": "8E169593",
+            "sha1": "30be396fb9a8a31042350c7459b000faae42a148",
+            "crc32": "9A6BEC64",
             "size": 865144
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "ips",
           "feature": "choices",
           "exclusive_group": "Pokemon Y v1.5 a/0/1/2: one patch",
-          "description": "Take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
+          "description": "Take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball",
           "published_in": null
         }
       ]
@@ -27770,18 +27770,18 @@
         },
         {
           "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/1/3.bps",
-          "sha256": "1c5dac9a6432b215b7992d472a41af62bdac92f72c0bb7bd5366190e6eca2ae5",
-          "size": 934113,
+          "sha256": "4dd9ad440283ed6174e72f52ec9f8bbf5c96f7e350ef632ac88a2cf21e6a5d4d",
+          "size": 952264,
           "result": {
-            "sha1": "861ba2869668a2e6fafd8e74493cf91200942c26",
-            "crc32": "40D47E92",
+            "sha1": "74047979720ab90b955a077b4247a089f23ecb0a",
+            "crc32": "57993EEB",
             "size": 1042380
           },
           "target": "romfs_ext/a/0/1/3",
           "format": "bps",
           "feature": "all",
           "exclusive_group": "Pokemon Omega Ruby v1.0 a/0/1/3: one patch",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35)",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35); after the Champion the hideout Master Ball (flag 1461) comes back once",
           "published_in": null
         },
         {
@@ -27802,34 +27802,34 @@
         },
         {
           "path": "gen6_oras/azahar-mods/000400000011C400/features/choices.a-0-1-3.bps",
-          "sha256": "e3e8696081da566f686bd64881790e261852decaecaea4ba56968b3da316c410",
-          "size": 934054,
+          "sha256": "b975454ade6b4cd8339f297e35af8d0c59fb7ac33a8dce1bd5c0c097fdd69ea5",
+          "size": 952264,
           "result": {
-            "sha1": "a445e3448ae300f37644e9afac2e50e836c0f291",
-            "crc32": "0C67EF3F",
+            "sha1": "17a352b6dd7403b851d8688150b778b6b275407c",
+            "crc32": "9449FFC1",
             "size": 1042380
           },
           "target": "romfs_ext/a/0/1/3",
           "format": "bps",
           "feature": "choices",
           "exclusive_group": "Pokemon Omega Ruby v1.0 a/0/1/3: one patch",
-          "description": "Take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35)",
+          "description": "Take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35); after the Champion the hideout Master Ball (flag 1461) comes back once",
           "published_in": null
         },
         {
           "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/1/3.ips",
-          "sha256": "a3765d4555c8a46a8b6278adb5ab98cc0fad0b12944837f975fd9acde14122ee",
-          "size": 936220,
+          "sha256": "d48c08eb8c00658845d9bd6165d8ad4fa555a15cf5ba9e286a87dce1d9b06ed5",
+          "size": 954240,
           "result": {
-            "sha1": "861ba2869668a2e6fafd8e74493cf91200942c26",
-            "crc32": "40D47E92",
+            "sha1": "74047979720ab90b955a077b4247a089f23ecb0a",
+            "crc32": "57993EEB",
             "size": 1042380
           },
           "target": "romfs_ext/a/0/1/3",
           "format": "ips",
           "feature": "all",
           "exclusive_group": "Pokemon Omega Ruby v1.0 a/0/1/3: one patch",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35)",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35); after the Champion the hideout Master Ball (flag 1461) comes back once",
           "published_in": null
         },
         {
@@ -27850,18 +27850,18 @@
         },
         {
           "path": "gen6_oras/azahar-mods/000400000011C400/features/choices.a-0-1-3.ips",
-          "sha256": "df58879c11648fe068939d3f16c78a6e2d397b741fe3195edf1a0f806abf12c3",
-          "size": 936134,
+          "sha256": "000af645cf0dcdadb035af4c64f26332cca09c0243de0187d8d56a6a928055d0",
+          "size": 954240,
           "result": {
-            "sha1": "a445e3448ae300f37644e9afac2e50e836c0f291",
-            "crc32": "0C67EF3F",
+            "sha1": "17a352b6dd7403b851d8688150b778b6b275407c",
+            "crc32": "9449FFC1",
             "size": 1042380
           },
           "target": "romfs_ext/a/0/1/3",
           "format": "ips",
           "feature": "choices",
           "exclusive_group": "Pokemon Omega Ruby v1.0 a/0/1/3: one patch",
-          "description": "Take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35)",
+          "description": "Take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35); after the Champion the hideout Master Ball (flag 1461) comes back once",
           "published_in": null
         },
         {
@@ -28041,18 +28041,18 @@
         },
         {
           "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/1/3.bps",
-          "sha256": "903e22753d7040399646e5af4c861ff4e674c93bf95b1c419ded0b85fcfb4ff0",
-          "size": 934117,
+          "sha256": "93d1d864f82cebfaed4d3962f209d0febc5c543d635a5ace8f78e809b98eb46b",
+          "size": 952268,
           "result": {
-            "sha1": "8cd5222c63c4c47d070dc95ac33d65cf7830ce11",
-            "crc32": "A04B8FF5",
+            "sha1": "ae5ebaa09668baea2a9d1288478b7012a5e2e406",
+            "crc32": "16B24DE3",
             "size": 1042384
           },
           "target": "romfs_ext/a/0/1/3",
           "format": "bps",
           "feature": "all",
           "exclusive_group": "Pokemon Alpha Sapphire v1.0 a/0/1/3: one patch",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35)",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35); after the Champion the hideout Master Ball (flag 1461) comes back once",
           "published_in": null
         },
         {
@@ -28073,34 +28073,34 @@
         },
         {
           "path": "gen6_oras/azahar-mods/000400000011C500/features/choices.a-0-1-3.bps",
-          "sha256": "31b8e17d0a8b86c3f10c1e8508840be3779e4bdfcd0ad85d5fb40bd11eb90614",
-          "size": 934058,
+          "sha256": "9a8c4f9fdc0817758df4e05202e4a7721cbbe171f72158d8691d1b4d29df7b38",
+          "size": 952268,
           "result": {
-            "sha1": "b2bb2a022034f2650fd43d6c6e6e7c50f6755ef4",
-            "crc32": "4017C0F5",
+            "sha1": "07676e227979c0214f6bed39b67550d2baf776bd",
+            "crc32": "110A0FB4",
             "size": 1042384
           },
           "target": "romfs_ext/a/0/1/3",
           "format": "bps",
           "feature": "choices",
           "exclusive_group": "Pokemon Alpha Sapphire v1.0 a/0/1/3: one patch",
-          "description": "Take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35)",
+          "description": "Take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35); after the Champion the hideout Master Ball (flag 1461) comes back once",
           "published_in": null
         },
         {
           "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/1/3.ips",
-          "sha256": "689a5648547810d3ed1a8522f75ff466d3fdbb90a9aeb09e1019080626cf3e17",
-          "size": 936224,
+          "sha256": "650525e39cff6da8ccb8c43c04e36912c4a3cd9e5f8c448acd165ff837035fb0",
+          "size": 954244,
           "result": {
-            "sha1": "8cd5222c63c4c47d070dc95ac33d65cf7830ce11",
-            "crc32": "A04B8FF5",
+            "sha1": "ae5ebaa09668baea2a9d1288478b7012a5e2e406",
+            "crc32": "16B24DE3",
             "size": 1042384
           },
           "target": "romfs_ext/a/0/1/3",
           "format": "ips",
           "feature": "all",
           "exclusive_group": "Pokemon Alpha Sapphire v1.0 a/0/1/3: one patch",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35)",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35); after the Champion the hideout Master Ball (flag 1461) comes back once",
           "published_in": null
         },
         {
@@ -28121,18 +28121,18 @@
         },
         {
           "path": "gen6_oras/azahar-mods/000400000011C500/features/choices.a-0-1-3.ips",
-          "sha256": "26f939c3829973ccc9635f94bb0b469f7e4cfd91b989d78baf51637d7d0b7f3c",
-          "size": 936138,
+          "sha256": "05f5f0cdfebe711d3be93b94be34eda82c84dc53211a07a9e3c56ace087335d1",
+          "size": 954244,
           "result": {
-            "sha1": "b2bb2a022034f2650fd43d6c6e6e7c50f6755ef4",
-            "crc32": "4017C0F5",
+            "sha1": "07676e227979c0214f6bed39b67550d2baf776bd",
+            "crc32": "110A0FB4",
             "size": 1042384
           },
           "target": "romfs_ext/a/0/1/3",
           "format": "ips",
           "feature": "choices",
           "exclusive_group": "Pokemon Alpha Sapphire v1.0 a/0/1/3: one patch",
-          "description": "Take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35)",
+          "description": "Take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35); after the Champion the hideout Master Ball (flag 1461) comes back once",
           "published_in": null
         },
         {
