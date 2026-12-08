@@ -23,6 +23,7 @@ GAMES = {
 MSG_ARC = "a/0/0/3"
 CALLBACK_SIG = bytes.fromhex("f0b589b0141c039020680d1c04906668a768")
 SAVE_POKE = 288
+MIN_FREE = 0x180000
 YESNO = 71
 
 
@@ -315,9 +316,13 @@ def build(src, out, report, no_choices=False, no_self_trade=False):
                 lines[t["bank"]] = line
                 if arc2:
                     members, fntb, ver = arc2
-                    rom.replace_file(MSG_ARC, G.narc_build(members, fntb, ver))
+                    where = rom.replace_file(MSG_ARC, G.narc_build(members, fntb, ver, True))
+                    if where[0] != "in_place":
+                        raise G.PatchError("message archive does not fit in place")
             hook_self_trade(p, t, lines[t["bank"]])
     p.commit()
+    if p.report["archive"]["placed"] != "in_place":
+        raise G.PatchError("script archive does not fit in place")
     rep["edits"] = p.report["edits"]
     rep["self_trade"] = [{"member": t["member"], "done_flag": hex(t["done"]), "bank": t["bank"],
                           "line": lines[t["bank"]], "offers": [s["offer"] for s in t["sites"]]} for t in trades]
@@ -333,6 +338,12 @@ def build(src, out, report, no_choices=False, no_self_trade=False):
     rep["header"] = G.validate(outb)
     rep["output_sha1"] = hashlib.sha1(outb).hexdigest()
     rep["output_size"] = len(outb)
+    limit = u16(outb, 0x90) * 0x80000 if outb[0x12] & 2 else 0
+    rep["used"] = hex(G.u32(outb, 0x80))
+    if limit:
+        rep["free_below_dsi"] = limit - G.u32(outb, 0x80)
+        if rep["free_below_dsi"] < MIN_FREE and (game == "bw2" or G.u32(outb, 0x80) > G.u32(data, 0x80)):
+            raise G.PatchError("only %d bytes free below the DSi region" % rep["free_below_dsi"])
     json.dump(rep, open(report, "w"), indent=1, default=str)
     print(rom.code, rep["output_sha1"], len(outb))
 

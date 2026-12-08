@@ -104,7 +104,7 @@ The default patches now also:
 
 | Game | Output SHA-1 | Output CRC32 | Size |
 |---|---|---|---|
-| Black | `22dd01a2e47d1001e1879693b87b739b59db1322` | `2A91DCD4` | 268435456 |
-| White | `507a56e5c2e0adfb07f841c78cc5caa4f406d405` | `1E2C5F75` | 268435456 |
+| Black | `386476102a77f447e67e6de4a45b00d7814daeaa` | `0122A8BE` | 268435456 |
+| White | `d38102b43518c6a158896c63afbd1523245db3e8` | `74283167` | 268435456 |
 
 Checked: each patch applies to its No-Intro dump and gives the output above; Black boots on libmds from a save to the overworld; White runs the field and battle code from a save state (a cold boot of White from the test save shows a white screen in libmds with the unpatched base too); the changed trade callback was run from both patched ROMs in an ARM emulator. Not checked: playing it, or a PKHeX check of a Pokemon given in play. Builder: `block-sources/nds-gen4-5/builders/takeall-gen5/`.

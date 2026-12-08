@@ -37,7 +37,7 @@ The default patches now also:
 
 | Game | Output SHA-1 | Output CRC32 | Size |
 |---|---|---|---|
-| Black 2 | `80b10c4a81ae562eeb75e0701c7f4a2798a56d66` | `0E39E108` | 292960688 |
-| White 2 | `579015ed70a856dbaf696c4ba7665a2be0216c75` | `90BFF123` | 292621068 |
+| Black 2 | `1ebef39b04ad770012dd6cbdf3e6a7027dee1ffb` | `90A04C35` | 288070064 |
+| White 2 | `375697833616c91a88e2cff6c9862bb06dc5dbe7` | `D123ACDD` | 287730444 |
 
 Checked: each patch applies to its No-Intro dump and gives the output above; both ROMs boot on libmds from a save to the overworld; the changed trade callback was run from the patched ROMs in an ARM emulator (self trade: the party Pokemon is copied, the NPC Pokemon is not made, the evolution step runs with the trade method; NPC trade: unchanged path); the new script blocks were disassembled back. Not checked: playing it, or a PKHeX check of a Pokemon given in play (the gifts use the game's own unchanged give command). Builder: `block-sources/nds-gen4-5/builders/takeall-gen5/`.
