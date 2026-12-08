@@ -383,7 +383,7 @@ def apply_blocks(src, blocks):
         e2['edits'] = [x for x in e2['edits'] if x[5] != 'FACILITY255']
     caps = [b for b in blocks if b in ('LEVEL255', 'EVTOTAL')]
     regs, plan = {}, []
-    for blk, sid, reg, addr, old, new, what in C6.SITES[{'DP': 'DP', 'PT': 'PT', 'HG': 'HGSS'}[g]]['sites']:
+    for blk, sid, reg, addr, old, new, what in C6.SITES[C6.site_set(src, {'DP': 'DP', 'PT': 'PT', 'HG': 'HGSS'}[g])]['sites']:
         if blk not in caps:
             continue
         plan.append((reg, addr, old, new, sid))
@@ -408,7 +408,7 @@ def apply_blocks(src, blocks):
         for reg in sorted(regs, key=lambda r: (r != 'arm9', int(r[2:]) if r != 'arm9' else 0)):
             notes.append(C6.repack(d, regs[reg], starts))
     if 'LEVEL255' in caps:
-        gid = fnt_id(d, C6.SITES[{'DP': 'DP', 'PT': 'PT', 'HG': 'HGSS'}[g]]['narc'])
+        gid = fnt_id(d, C6.SITES[C6.site_set(src, {'DP': 'DP', 'PT': 'PT', 'HG': 'HGSS'}[g])]['narc'])
         s, e = file_range(d, gid)
         head, btnf, files = C6.narc_parse(bytes(d[s:e]))
         blob = C6.narc_build(head, btnf, C6.growth_tables(files))
