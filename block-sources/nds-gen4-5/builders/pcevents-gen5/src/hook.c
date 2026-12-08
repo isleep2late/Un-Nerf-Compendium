@@ -3,8 +3,8 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 
 #ifdef DIAG
-#define D(i, v) (((volatile u32 *)0x0217c820)[i] = (v))
-#define DADD(id) do { volatile u32 *q = (volatile u32 *)0x0217c820; q[2]++; if (!q[4]) q[4] = (id); } while (0)
+#define D(i, v) (((volatile u32 *)DIAG_AT)[i] = (v))
+#define DADD(id) do { volatile u32 *q = (volatile u32 *)DIAG_AT; q[2]++; if (!q[4]) q[4] = (id); } while (0)
 #else
 #define D(i, v) ((void)0)
 #define DADD(id) ((void)0)
@@ -27,7 +27,7 @@ static void *scan(void *save, u32 *slot, u8 *gift)
 
 void *is2l_find(void *save, u32 *slot, u8 *gift)
 {
-    D(0, ((volatile u32 *)0x0217c820)[0] + 1);
+    D(0, ((volatile u32 *)DIAG_AT)[0] + 1);
     void *r = scan(save, slot, gift);
     D(1, (u32)r);
     if (r)
