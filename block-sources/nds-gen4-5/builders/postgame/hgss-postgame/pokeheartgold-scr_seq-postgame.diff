@@ -1,5 +1,3 @@
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0005_D01R0101.s b/files/fielddata/script/scr_seq/scr_seq_0005_D01R0101.s
-index f51d678c2..0b5368358 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0005_D01R0101.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0005_D01R0101.s
 @@ -10,6 +10,10 @@
@@ -13,8 +11,6 @@ index f51d678c2..0b5368358 100644
  	GoToIfUnset FLAG_UNK_189, _001F
  	ClearFlag FLAG_UNK_189
  	End
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0011_D03R0103.s b/files/fielddata/script/scr_seq/scr_seq_0011_D03R0103.s
-index c7adfad99..323f2a751 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0011_D03R0103.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0011_D03R0103.s
 @@ -6,6 +6,7 @@
@@ -25,7 +21,7 @@ index c7adfad99..323f2a751 100644
  	ScrDefEnd
  
  scr_seq_D03R0103_001:
-@@ -48,3 +49,11 @@ _007D:
+@@ -48,3 +49,11 @@
  	SetFlag FLAG_CAUGHT_MEWTWO
  	Return
  	.balign 4, 0
@@ -37,8 +33,6 @@ index c7adfad99..323f2a751 100644
 +_pg_tr_end:
 +	End
 +	.balign 4, 0
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0014_D11R0105.s b/files/fielddata/script/scr_seq/scr_seq_0014_D11R0105.s
-index 042968265..5f213487b 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0014_D11R0105.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0014_D11R0105.s
 @@ -6,6 +6,7 @@
@@ -49,7 +43,7 @@ index 042968265..5f213487b 100644
  	ScrDefEnd
  
  scr_seq_D11R0105_001:
-@@ -48,3 +49,11 @@ _007D:
+@@ -48,3 +49,11 @@
  	SetFlag FLAG_CAUGHT_ARTICUNO
  	Return
  	.balign 4, 0
@@ -61,8 +55,6 @@ index 042968265..5f213487b 100644
 +_pg_tr_end:
 +	End
 +	.balign 4, 0
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0015_D11R0106.s b/files/fielddata/script/scr_seq/scr_seq_0015_D11R0106.s
-index 459bdbe25..600bd9e76 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0015_D11R0106.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0015_D11R0106.s
 @@ -17,6 +17,10 @@
@@ -76,11 +68,9 @@ index 459bdbe25..600bd9e76 100644
  	GetPhoneBookRematch PHONE_CONTACT_BLAINE, VAR_TEMP_x4001
  	Compare VAR_TEMP_x4001, 0
  	GoToIfNe _00AB
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0021_D17R0110.s b/files/fielddata/script/scr_seq/scr_seq_0021_D17R0110.s
-index 7fcaf734f..71409f68a 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0021_D17R0110.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0021_D17R0110.s
-@@ -24,6 +24,10 @@ _002B:
+@@ -24,6 +24,10 @@
  	End
  
  scr_seq_D17R0110_003:
@@ -91,8 +81,6 @@ index 7fcaf734f..71409f68a 100644
  	SetVar VAR_TEMP_x4003, 111
  	SetFlag FLAG_UNK_105
  	End
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0023_D18R0101.s b/files/fielddata/script/scr_seq/scr_seq_0023_D18R0101.s
-index 434bd4459..070491c4c 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0023_D18R0101.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0023_D18R0101.s
 @@ -8,6 +8,7 @@
@@ -103,7 +91,7 @@ index 434bd4459..070491c4c 100644
  	ScrDefEnd
  
  scr_seq_D18R0101_003:
-@@ -119,3 +120,11 @@ scr_seq_D18R0101_002:
+@@ -119,3 +120,11 @@
  	SimpleNPCMsg msg_0060_D18R0101_00004
  	End
  	.balign 4, 0
@@ -115,8 +103,6 @@ index 434bd4459..070491c4c 100644
 +_pg_tr_end:
 +	End
 +	.balign 4, 0
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0024_D18R0102.s b/files/fielddata/script/scr_seq/scr_seq_0024_D18R0102.s
-index 9c142b142..a16056d34 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0024_D18R0102.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0024_D18R0102.s
 @@ -7,6 +7,7 @@
@@ -127,7 +113,7 @@ index 9c142b142..a16056d34 100644
  	ScrDefEnd
  
  scr_seq_D18R0102_002:
-@@ -266,3 +267,24 @@ _0362:
+@@ -266,3 +267,24 @@
  	SetFlag FLAG_CAUGHT_SUICUNE
  	Return
  	.balign 4, 0
@@ -152,8 +138,6 @@ index 9c142b142..a16056d34 100644
 +_pg_tr_end:
 +	End
 +	.balign 4, 0
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0031_D23R0103.s b/files/fielddata/script/scr_seq/scr_seq_0031_D23R0103.s
-index 2480d37e1..57fe327d6 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0031_D23R0103.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0031_D23R0103.s
 @@ -15,6 +15,10 @@
@@ -167,8 +151,6 @@ index 2480d37e1..57fe327d6 100644
  	SetFlag FLAG_HIDE_ROCKET_TAKEOVER_1
  	SetFlag FLAG_HIDE_ROCKET_TAKEOVER_2
  	Compare VAR_SCENE_ROCKET_TAKEOVER, 4
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0037_D24R0101.s b/files/fielddata/script/scr_seq/scr_seq_0037_D24R0101.s
-index 257a7623f..cc4cb2454 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0037_D24R0101.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0037_D24R0101.s
 @@ -3,6 +3,7 @@
@@ -179,7 +161,7 @@ index 257a7623f..cc4cb2454 100644
  
  
  	ScrDef scr_seq_D24R0101_000
-@@ -193,13 +194,13 @@ scr_seq_D24R0101_007:
+@@ -193,13 +194,13 @@
  	ScrCmd_609
  	LockAll
  	GetPartyLeadAlive VAR_TEMP_x4005
@@ -195,8 +177,6 @@ index 257a7623f..cc4cb2454 100644
  	Compare VAR_TEMP_x4007, 0
  	GoToIfEq _0530
  _02EE:
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0042_D24R0205.s b/files/fielddata/script/scr_seq/scr_seq_0042_D24R0205.s
-index 119bc64e0..0167b276b 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0042_D24R0205.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0042_D24R0205.s
 @@ -3,6 +3,7 @@
@@ -207,7 +187,7 @@ index 119bc64e0..0167b276b 100644
  
  
  	ScrDef scr_seq_D24R0205_000
-@@ -31,7 +32,7 @@ _003D:
+@@ -31,7 +32,7 @@
  	GoTo _009D
  
  _0061:
@@ -216,7 +196,7 @@ index 119bc64e0..0167b276b 100644
  	Compare VAR_TEMP_x4007, 1
  	CallIfEq _009F
  	NopVar490 VAR_TEMP_x4005
-@@ -39,7 +40,7 @@ _0061:
+@@ -39,7 +40,7 @@
  	End
  
  _007F:
@@ -225,8 +205,6 @@ index 119bc64e0..0167b276b 100644
  	Compare VAR_TEMP_x4006, 1
  	CallIfEq _009F
  	NopVar490 VAR_TEMP_x4005
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0053_D24R0216.s b/files/fielddata/script/scr_seq/scr_seq_0053_D24R0216.s
-index f5a7f1ba2..1957302ee 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0053_D24R0216.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0053_D24R0216.s
 @@ -3,6 +3,7 @@
@@ -237,7 +215,7 @@ index f5a7f1ba2..1957302ee 100644
  
  
  	ScrDef scr_seq_D24R0216_000
-@@ -29,7 +30,7 @@ _0035:
+@@ -29,7 +30,7 @@
  	GoTo _0095
  
  _0059:
@@ -246,7 +224,7 @@ index f5a7f1ba2..1957302ee 100644
  	Compare VAR_TEMP_x4007, 1
  	CallIfEq _0097
  	NopVar490 VAR_TEMP_x4005
-@@ -37,7 +38,7 @@ _0059:
+@@ -37,7 +38,7 @@
  	End
  
  _0077:
@@ -255,8 +233,6 @@ index f5a7f1ba2..1957302ee 100644
  	Compare VAR_TEMP_x4006, 1
  	CallIfEq _0097
  	NopVar490 VAR_TEMP_x4005
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0055_D24R0218.s b/files/fielddata/script/scr_seq/scr_seq_0055_D24R0218.s
-index e85e2ff93..5ff7e583b 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0055_D24R0218.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0055_D24R0218.s
 @@ -3,6 +3,7 @@
@@ -267,7 +243,7 @@ index e85e2ff93..5ff7e583b 100644
  
  
  	ScrDef scr_seq_D24R0218_000
-@@ -29,7 +30,7 @@ _0035:
+@@ -29,7 +30,7 @@
  	GoTo _0095
  
  _0059:
@@ -276,7 +252,7 @@ index e85e2ff93..5ff7e583b 100644
  	Compare VAR_TEMP_x4007, 1
  	CallIfEq _0097
  	NopVar490 VAR_TEMP_x4005
-@@ -37,7 +38,7 @@ _0059:
+@@ -37,7 +38,7 @@
  	End
  
  _0077:
@@ -285,8 +261,6 @@ index e85e2ff93..5ff7e583b 100644
  	Compare VAR_TEMP_x4006, 1
  	CallIfEq _0097
  	NopVar490 VAR_TEMP_x4005
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0057_D25R0102.s b/files/fielddata/script/scr_seq/scr_seq_0057_D25R0102.s
-index 63df6aa26..e620a664b 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0057_D25R0102.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0057_D25R0102.s
 @@ -5,8 +5,17 @@
@@ -307,8 +281,6 @@ index 63df6aa26..e620a664b 100644
 +_pg_tr_end:
 +	End
 +	.balign 4, 0
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0061_D26R0103.s b/files/fielddata/script/scr_seq/scr_seq_0061_D26R0103.s
-index 65d002b7b..8a2b13f51 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0061_D26R0103.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0061_D26R0103.s
 @@ -5,6 +5,7 @@
@@ -319,7 +291,7 @@ index 65d002b7b..8a2b13f51 100644
  	ScrDefEnd
  
  scr_seq_D26R0103_000:
-@@ -37,3 +38,11 @@ _0064:
+@@ -37,3 +38,11 @@
  	End
  
  	.balign 4, 0
@@ -331,8 +303,6 @@ index 65d002b7b..8a2b13f51 100644
 +_pg_tr_end:
 +	End
 +	.balign 4, 0
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0063_D27R0103.s b/files/fielddata/script/scr_seq/scr_seq_0063_D27R0103.s
-index 9781a94e3..2cbb05263 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0063_D27R0103.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0063_D27R0103.s
 @@ -6,6 +6,7 @@
@@ -343,7 +313,7 @@ index 9781a94e3..2cbb05263 100644
  	ScrDefEnd
  
  scr_seq_D27R0103_000:
-@@ -31,3 +32,11 @@ scr_seq_D27R0103_001:
+@@ -31,3 +32,11 @@
  _0051:
  	End
  	.balign 4, 0
@@ -355,8 +325,6 @@ index 9781a94e3..2cbb05263 100644
 +_pg_tr_end:
 +	End
 +	.balign 4, 0
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0090_D35R0103.s b/files/fielddata/script/scr_seq/scr_seq_0090_D35R0103.s
-index 1f75052d6..a18dd96a2 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0090_D35R0103.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0090_D35R0103.s
 @@ -19,6 +19,7 @@
@@ -367,7 +335,7 @@ index 1f75052d6..a18dd96a2 100644
  	ScrDefEnd
  
  scr_seq_D35R0103_002:
-@@ -840,3 +841,11 @@ _0AE4:
+@@ -840,3 +841,11 @@
  	ReleaseAll
  	End
  	.balign 4, 0
@@ -379,8 +347,6 @@ index 1f75052d6..a18dd96a2 100644
 +_pg_tr_end:
 +	End
 +	.balign 4, 0
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0091_D35R0104.s b/files/fielddata/script/scr_seq/scr_seq_0091_D35R0104.s
-index 66834900f..5bea6aaa8 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0091_D35R0104.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0091_D35R0104.s
 @@ -16,6 +16,12 @@
@@ -396,8 +362,6 @@ index 66834900f..5bea6aaa8 100644
  	GoToIfNotDefeated TRAINER_TEAM_ROCKET_F_GRUNT_5, _004F
  	GoToIfNotDefeated TRAINER_TEAM_ROCKET_GRUNT_19, _004F
  	Compare VAR_UNK_40AC, 3
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0092_D36R0101.s b/files/fielddata/script/scr_seq/scr_seq_0092_D36R0101.s
-index 56a4e170a..ae6a4edc6 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0092_D36R0101.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0092_D36R0101.s
 @@ -11,6 +11,7 @@
@@ -408,7 +372,7 @@ index 56a4e170a..ae6a4edc6 100644
  
  
  	ScrDef scr_seq_D36R0101_000
-@@ -1731,7 +1732,7 @@ scr_seq_D36R0101_012:
+@@ -1731,7 +1732,7 @@
  	Compare VAR_UNK_412B, 1
  	GoToIfEq _1803
  	GetPartyLeadAlive VAR_TEMP_x4000
@@ -417,7 +381,7 @@ index 56a4e170a..ae6a4edc6 100644
  	Compare VAR_TEMP_x4001, 0
  	GoToIfNe _17B7
  	GoTo _17C1
-@@ -1748,7 +1749,7 @@ _17C1:
+@@ -1748,7 +1749,7 @@
  	GoToIfGe _1803
  	GoToIfUnset FLAG_BEAT_RADIO_TOWER_ROCKETS, _1803
  	GetPartyLeadAlive VAR_TEMP_x4006
@@ -426,8 +390,6 @@ index 56a4e170a..ae6a4edc6 100644
  	Compare VAR_TEMP_x4007, 0
  	GoToIfNe _17FD
  	GoTo _1803
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0097_D37R0105.s b/files/fielddata/script/scr_seq/scr_seq_0097_D37R0105.s
-index 247356f95..b94dfe2d0 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0097_D37R0105.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0097_D37R0105.s
 @@ -9,6 +9,10 @@
@@ -441,8 +403,6 @@ index 247356f95..b94dfe2d0 100644
  	SetFlag FLAG_HIDE_ROCKET_TAKEOVER_1
  	SetFlag FLAG_HIDE_ROCKET_TAKEOVER_2
  	Compare VAR_SCENE_ROCKET_TAKEOVER, 4
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0098_D38R0104.s b/files/fielddata/script/scr_seq/scr_seq_0098_D38R0104.s
-index f35f52f2e..95f027ac4 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0098_D38R0104.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0098_D38R0104.s
 @@ -5,6 +5,7 @@
@@ -453,7 +413,7 @@ index f35f52f2e..95f027ac4 100644
  	ScrDefEnd
  
  scr_seq_D38R0104_000:
-@@ -69,3 +70,13 @@ _00D2:
+@@ -69,3 +70,13 @@
  	ReleaseAll
  	End
  	.balign 4, 0
@@ -467,8 +427,6 @@ index f35f52f2e..95f027ac4 100644
 +_pg_tr_end:
 +	End
 +	.balign 4, 0
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0099_D39R0101.s b/files/fielddata/script/scr_seq/scr_seq_0099_D39R0101.s
-index 3b9552be6..d24a5e078 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0099_D39R0101.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0099_D39R0101.s
 @@ -12,6 +12,12 @@
@@ -484,8 +442,6 @@ index 3b9552be6..d24a5e078 100644
  	GoToIfUnset FLAG_UNK_189, _0027
  	ClearFlag FLAG_UNK_189
  	End
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0100_D39R0102.s b/files/fielddata/script/scr_seq/scr_seq_0100_D39R0102.s
-index 0ab35f10f..432478e1d 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0100_D39R0102.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0100_D39R0102.s
 @@ -8,6 +8,7 @@
@@ -496,7 +452,7 @@ index 0ab35f10f..432478e1d 100644
  	ScrDefEnd
  
  scr_seq_D39R0102_000:
-@@ -125,3 +126,11 @@ _0178:
+@@ -125,3 +126,11 @@
  	SetInvisible
  	EndMovement
  	.balign 4, 0
@@ -508,8 +464,6 @@ index 0ab35f10f..432478e1d 100644
 +_pg_tr_end:
 +	End
 +	.balign 4, 0
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0102_D40R0102.s b/files/fielddata/script/scr_seq/scr_seq_0102_D40R0102.s
-index 8691fb8da..586c7c61d 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0102_D40R0102.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0102_D40R0102.s
 @@ -5,8 +5,19 @@
@@ -532,8 +486,6 @@ index 8691fb8da..586c7c61d 100644
 +_pg_tr_end:
 +	End
 +	.balign 4, 0
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0104_D40R0107.s b/files/fielddata/script/scr_seq/scr_seq_0104_D40R0107.s
-index 384deb131..8a1e8d879 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0104_D40R0107.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0104_D40R0107.s
 @@ -14,6 +14,10 @@
@@ -547,8 +499,6 @@ index 384deb131..8a1e8d879 100644
  	SetVar VAR_TEMP_x4003, 111
  	SetFlag FLAG_UNK_105
  	End
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0106_D41R0105.s b/files/fielddata/script/scr_seq/scr_seq_0106_D41R0105.s
-index 0d5f75df3..cb3ec5db3 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0106_D41R0105.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0106_D41R0105.s
 @@ -6,6 +6,7 @@
@@ -559,7 +509,7 @@ index 0d5f75df3..cb3ec5db3 100644
  	ScrDefEnd
  
  scr_seq_D41R0105_001:
-@@ -48,3 +49,11 @@ _007D:
+@@ -48,3 +49,11 @@
  	SetFlag FLAG_CAUGHT_MOLTRES
  	Return
  	.balign 4, 0
@@ -571,8 +521,6 @@ index 0d5f75df3..cb3ec5db3 100644
 +_pg_tr_end:
 +	End
 +	.balign 4, 0
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0109_D43R0102.s b/files/fielddata/script/scr_seq/scr_seq_0109_D43R0102.s
-index 25d264532..c1f783b93 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0109_D43R0102.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0109_D43R0102.s
 @@ -6,6 +6,7 @@
@@ -583,7 +531,7 @@ index 25d264532..c1f783b93 100644
  	ScrDefEnd
  
  scr_seq_D43R0102_000:
-@@ -30,3 +31,11 @@ _0048:
+@@ -30,3 +31,11 @@
  	WarpIn
  	EndMovement
  	.balign 4, 0
@@ -595,8 +543,6 @@ index 25d264532..c1f783b93 100644
 +_pg_tr_end:
 +	End
 +	.balign 4, 0
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0110_D43R0103.s b/files/fielddata/script/scr_seq/scr_seq_0110_D43R0103.s
-index aa3ca9549..ac4937012 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0110_D43R0103.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0110_D43R0103.s
 @@ -11,6 +11,7 @@
@@ -607,7 +553,7 @@ index aa3ca9549..ac4937012 100644
  	ScrDefEnd
  
  scr_seq_D43R0103_000:
-@@ -286,3 +287,11 @@ _0390:
+@@ -286,3 +287,11 @@
  	SetInvisible
  	EndMovement
  	.balign 4, 0
@@ -619,8 +565,6 @@ index aa3ca9549..ac4937012 100644
 +_pg_tr_end:
 +	End
 +	.balign 4, 0
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0111_D44R0102.s b/files/fielddata/script/scr_seq/scr_seq_0111_D44R0102.s
-index 8354c5d7d..e5ebffaed 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0111_D44R0102.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0111_D44R0102.s
 @@ -13,6 +13,10 @@
@@ -634,8 +578,6 @@ index 8354c5d7d..e5ebffaed 100644
  	GoToIfUnset FLAG_UNK_189, _002B
  	ClearFlag FLAG_UNK_189
  	End
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0115_D46R0101.s b/files/fielddata/script/scr_seq/scr_seq_0115_D46R0101.s
-index 473bd21b8..3815a3960 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0115_D46R0101.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0115_D46R0101.s
 @@ -9,6 +9,10 @@
@@ -649,8 +591,6 @@ index 473bd21b8..3815a3960 100644
  	CheckRegisteredPhoneNumber PHONE_CONTACT_BUGSY, VAR_TEMP_x4001
  	Compare VAR_TEMP_x4001, 1
  	GoToIfEq _0047
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0131_D51R0201.s b/files/fielddata/script/scr_seq/scr_seq_0131_D51R0201.s
-index bc6c161f1..b4c557717 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0131_D51R0201.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0131_D51R0201.s
 @@ -3,6 +3,7 @@
@@ -661,7 +601,7 @@ index bc6c161f1..b4c557717 100644
  
  
  	ScrDef scr_seq_D51R0201_000
-@@ -77,10 +78,10 @@ scr_seq_D51R0201_001:
+@@ -77,10 +78,10 @@
  	Compare VAR_SCENE_SINJOH_MYSTRI_ROOM, 8
  	GoToIfEq _0165
  	GetPartyLeadAlive VAR_TEMP_x4005
@@ -674,7 +614,7 @@ index bc6c161f1..b4c557717 100644
  	Compare VAR_TEMP_x4007, 1
  	GoToIfEq _011A
  	NPCMsg msg_0146_D51R0201_00024
-@@ -439,10 +440,10 @@ _056D:
+@@ -439,10 +440,10 @@
  	GetPartyLeadAlive VAR_TEMP_x4000
  	Compare VAR_UNK_4102, 1
  	GoToIfNe _05B2
@@ -687,7 +627,7 @@ index bc6c161f1..b4c557717 100644
  	Compare VAR_SPECIAL_RESULT, 1
  	GoToIfEq _060D
  	GoTo _0615
-@@ -453,10 +454,10 @@ _05A6:
+@@ -453,10 +454,10 @@
  _05B2:
  	Compare VAR_UNK_4102, 2
  	GoToIfNe _05F3
@@ -700,7 +640,7 @@ index bc6c161f1..b4c557717 100644
  	Compare VAR_SPECIAL_RESULT, 1
  	GoToIfEq _060D
  	GoTo _0615
-@@ -751,7 +752,7 @@ _0A4D:
+@@ -751,7 +752,7 @@
  	Compare VAR_SCENE_SINJOH_MYSTRI_ROOM, 14
  	GoToIfEq _0AAA
  	GetPartyLeadAlive VAR_TEMP_x4005
@@ -709,8 +649,6 @@ index bc6c161f1..b4c557717 100644
  	Compare VAR_TEMP_x4006, 1
  	GoToIfNe _0AA0
  	SetVar VAR_UNK_4102, 1
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0133_D52R0101.s b/files/fielddata/script/scr_seq/scr_seq_0133_D52R0101.s
-index 8321a8e77..513aee515 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0133_D52R0101.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0133_D52R0101.s
 @@ -10,6 +10,17 @@
@@ -731,7 +669,7 @@ index 8321a8e77..513aee515 100644
  	Compare VAR_SCENE_EMBEDDED_TOWER, 4
  	GoToIfGe _007C
  	GetGameVersion VAR_TEMP_x4000
-@@ -85,7 +96,10 @@ _00EC:
+@@ -85,7 +96,10 @@
  	End
  
  _00FB:
@@ -742,8 +680,6 @@ index 8321a8e77..513aee515 100644
  	SetFlag FLAG_CAUGHT_GROUDON
  	ClearFlag FLAG_HIDE_EMBEDDED_TOWER_GROUDON_HIKER
  	ShowPerson obj_D52R0101_mount_2
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0134_D52R0102.s b/files/fielddata/script/scr_seq/scr_seq_0134_D52R0102.s
-index b3fe5e0d9..a3e726f69 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0134_D52R0102.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0134_D52R0102.s
 @@ -10,6 +10,17 @@
@@ -764,7 +700,7 @@ index b3fe5e0d9..a3e726f69 100644
  	Compare VAR_SCENE_EMBEDDED_TOWER, 4
  	GoToIfGe _007C
  	GetGameVersion VAR_TEMP_x4000
-@@ -85,7 +96,10 @@ _00EC:
+@@ -85,7 +96,10 @@
  	End
  
  _00FB:
@@ -775,11 +711,9 @@ index b3fe5e0d9..a3e726f69 100644
  	SetFlag FLAG_CAUGHT_KYOGRE
  	ClearFlag FLAG_HIDE_EMBEDDED_TOWER_KYOGRE_HIKER
  	ShowPerson obj_D52R0102_mount_2
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0135_D52R0103.s b/files/fielddata/script/scr_seq/scr_seq_0135_D52R0103.s
-index a54fee023..f170eb6c0 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0135_D52R0103.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0135_D52R0103.s
-@@ -20,6 +20,10 @@ _001F:
+@@ -20,6 +20,10 @@
  	End
  
  scr_seq_D52R0103_003:
@@ -790,8 +724,6 @@ index a54fee023..f170eb6c0 100644
  	Compare VAR_SCENE_EMBEDDED_TOWER, 7
  	GoToIfGe _003C
  	ClearFlag FLAG_HIDE_EMBEDDED_TOWER_RAYQUAZA
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0139_EVERYWHERE.s b/files/fielddata/script/scr_seq/scr_seq_0139_EVERYWHERE.s
-index 49d81aa21..38a2d7dd2 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0139_EVERYWHERE.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0139_EVERYWHERE.s
 @@ -5,8 +5,39 @@
@@ -834,8 +766,6 @@ index 49d81aa21..38a2d7dd2 100644
 +_pg_tr_end:
 +	End
 +	.balign 4, 0
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0144.s b/files/fielddata/script/scr_seq/scr_seq_0144.s
-index e164aaa64..299709460 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0144.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0144.s
 @@ -2,6 +2,7 @@
@@ -846,7 +776,7 @@ index e164aaa64..299709460 100644
  
  
  	ScrDef scr_seq_0144_000
-@@ -26,6 +27,7 @@ _0039:
+@@ -26,6 +27,7 @@
  	Compare VAR_MYSTERY_GIFT_CHECK, FALSE
  	GoToIfNe _0056
  	SetFlag FLAG_HIDE_MYSTERY_GIFT_DELIVERYMAN
@@ -854,7 +784,7 @@ index e164aaa64..299709460 100644
  	GoTo _005A
  
  _0056:
-@@ -50,6 +52,7 @@ _0087:
+@@ -50,6 +52,7 @@
  	Compare VAR_MYSTERY_GIFT_CHECK, FALSE
  	GoToIfNe _00A4
  	SetFlag FLAG_HIDE_MYSTERY_GIFT_DELIVERYMAN
@@ -862,7 +792,7 @@ index e164aaa64..299709460 100644
  	GoTo _00A8
  
  _00A4:
-@@ -108,9 +111,7 @@ _0157:
+@@ -108,9 +111,7 @@
  	GoTo _0178
  
  _016D:
@@ -873,7 +803,7 @@ index e164aaa64..299709460 100644
  
  _0178:
  	CloseMsg
-@@ -180,4 +181,140 @@ _0232:
+@@ -180,4 +181,152 @@
  	CloseMsg
  	ReleaseAll
  	End
@@ -890,8 +820,12 @@ index e164aaa64..299709460 100644
 +_pg_dm_pending:
 +	SetVar VAR_TEMP_x4003, 1
 +	GoToIfUnset PGF_ENIGMA_STONE, _pg_dm_pending_end
++#if PG_CELEBI_GIFT
 +	GoToIfUnset PGF_CELEBI, _pg_dm_pending_end
++#endif
++#if PG_JIRACHI_GIFT
 +	GoToIfUnset PGF_JIRACHI, _pg_dm_pending_end
++#endif
 +	GoToIfUnset PGF_MANAPHY_EGG, _pg_dm_pending_end
 +#if PG_ARCEUS_GIFT
 +	GoToIfUnset PGF_ARCEUS, _pg_dm_pending_end
@@ -921,8 +855,12 @@ index e164aaa64..299709460 100644
 +_pg_dm_talk:
 +	GoToIfUnset FLAG_GAME_CLEAR, _pg_dm_none
 +	GoToIfUnset PGF_ENIGMA_STONE, _pg_dm_enigma
++#if PG_CELEBI_GIFT
 +	GoToIfUnset PGF_CELEBI, _pg_dm_celebi
++#endif
++#if PG_JIRACHI_GIFT
 +	GoToIfUnset PGF_JIRACHI, _pg_dm_jirachi
++#endif
 +	GoToIfUnset PGF_MANAPHY_EGG, _pg_dm_manaphy
 +#if PG_ARCEUS_GIFT
 +	GoToIfUnset PGF_ARCEUS, _pg_dm_arceus
@@ -958,6 +896,7 @@ index e164aaa64..299709460 100644
 +	WaitButton
 +	GoTo _0178
 +
++#if PG_CELEBI_GIFT
 +_pg_dm_celebi:
 +	Call _pg_dm_greet
 +	GetPartyCount VAR_SPECIAL_RESULT
@@ -967,7 +906,9 @@ index e164aaa64..299709460 100644
 +	SetFlag PGF_CELEBI
 +	SetVar VAR_TEMP_x4002, SPECIES_CELEBI
 +	GoTo _pg_dm_mon_msg
++#endif
 +
++#if PG_JIRACHI_GIFT
 +_pg_dm_jirachi:
 +	Call _pg_dm_greet
 +	GetPartyCount VAR_SPECIAL_RESULT
@@ -977,6 +918,7 @@ index e164aaa64..299709460 100644
 +	SetFlag PGF_JIRACHI
 +	SetVar VAR_TEMP_x4002, SPECIES_JIRACHI
 +	GoTo _pg_dm_mon_msg
++#endif
 +
 +#if PG_ARCEUS_GIFT
 +_pg_dm_arceus:
@@ -1014,8 +956,6 @@ index e164aaa64..299709460 100644
 +	WaitButton
 +	GoTo _0178
  	.balign 4, 0
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0170_R02R0101.s b/files/fielddata/script/scr_seq/scr_seq_0170_R02R0101.s
-index 4cf9fe085..1b4661e29 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0170_R02R0101.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0170_R02R0101.s
 @@ -5,9 +5,18 @@
@@ -1037,8 +977,6 @@ index 4cf9fe085..1b4661e29 100644
 +_pg_tr_end:
 +	End
 +	.balign 4, 0
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0178_R04.s b/files/fielddata/script/scr_seq/scr_seq_0178_R04.s
-index d0bb77360..db8ae486a 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0178_R04.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0178_R04.s
 @@ -5,9 +5,18 @@
@@ -1060,8 +998,6 @@ index d0bb77360..db8ae486a 100644
 +_pg_tr_end:
 +	End
 +	.balign 4, 0
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0181_R05R0202.s b/files/fielddata/script/scr_seq/scr_seq_0181_R05R0202.s
-index 781bc6301..d916fc510 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0181_R05R0202.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0181_R05R0202.s
 @@ -9,6 +9,10 @@
@@ -1075,8 +1011,6 @@ index 781bc6301..d916fc510 100644
  	SetVar VAR_TEMP_x4000, 0
  	End
  
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0184_R06.s b/files/fielddata/script/scr_seq/scr_seq_0184_R06.s
-index a1cb810f4..2966b2e95 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0184_R06.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0184_R06.s
 @@ -6,6 +6,7 @@
@@ -1087,7 +1021,7 @@ index a1cb810f4..2966b2e95 100644
  	ScrDefEnd
  
  scr_seq_R06_000:
-@@ -16,3 +17,11 @@ scr_seq_R06_001:
+@@ -16,3 +17,11 @@
  	TrainerTipsEx SIGNPOST_TYPE_LANDMARK, msg_0334_R06_00001
  	End
  	.balign 4, 0
@@ -1099,8 +1033,6 @@ index a1cb810f4..2966b2e95 100644
 +_pg_tr_end:
 +	End
 +	.balign 4, 0
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0190_R09.s b/files/fielddata/script/scr_seq/scr_seq_0190_R09.s
-index a9503b7bf..78cef7231 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0190_R09.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0190_R09.s
 @@ -5,9 +5,18 @@
@@ -1122,11 +1054,9 @@ index a9503b7bf..78cef7231 100644
 +_pg_tr_end:
 +	End
 +	.balign 4, 0
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0191_R10.s b/files/fielddata/script/scr_seq/scr_seq_0191_R10.s
-index 9ea344b26..c772762a7 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0191_R10.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0191_R10.s
-@@ -24,6 +24,14 @@ _002B:
+@@ -24,6 +24,14 @@
  	End
  
  scr_seq_R10_001:
@@ -1141,8 +1071,6 @@ index 9ea344b26..c772762a7 100644
  	CheckBadge BADGE_EARTH, VAR_TEMP_x4004
  	Compare VAR_TEMP_x4004, 1
  	GoToIfEq _0052
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0194_R10R0101.s b/files/fielddata/script/scr_seq/scr_seq_0194_R10R0101.s
-index 07fdaef05..1f98d2627 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0194_R10R0101.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0194_R10R0101.s
 @@ -5,9 +5,18 @@
@@ -1164,8 +1092,6 @@ index 07fdaef05..1f98d2627 100644
 +_pg_tr_end:
 +	End
 +	.balign 4, 0
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0197_R11.s b/files/fielddata/script/scr_seq/scr_seq_0197_R11.s
-index 9269d375c..c826d7c07 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0197_R11.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0197_R11.s
 @@ -8,6 +8,7 @@
@@ -1176,7 +1102,7 @@ index 9269d375c..c826d7c07 100644
  	ScrDefEnd
  
  scr_seq_R11_001:
-@@ -75,3 +76,11 @@ scr_seq_R11_003:
+@@ -75,3 +76,11 @@
  	TrainerTipsEx SIGNPOST_TYPE_LANDMARK, msg_0346_R11_00001
  	End
  	.balign 4, 0
@@ -1188,8 +1114,6 @@ index 9269d375c..c826d7c07 100644
 +_pg_tr_end:
 +	End
 +	.balign 4, 0
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0199_R12.s b/files/fielddata/script/scr_seq/scr_seq_0199_R12.s
-index d4918978b..183dfd9f3 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0199_R12.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0199_R12.s
 @@ -13,6 +13,14 @@
@@ -1207,8 +1131,6 @@ index d4918978b..183dfd9f3 100644
  	GoToIfUnset FLAG_UNK_189, _002B
  	ClearFlag FLAG_UNK_189
  	End
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0203_R15.s b/files/fielddata/script/scr_seq/scr_seq_0203_R15.s
-index 3fe3e9cfa..c255717b4 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0203_R15.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0203_R15.s
 @@ -5,9 +5,18 @@
@@ -1230,8 +1152,6 @@ index 3fe3e9cfa..c255717b4 100644
 +_pg_tr_end:
 +	End
 +	.balign 4, 0
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0216_R25.s b/files/fielddata/script/scr_seq/scr_seq_0216_R25.s
-index 919678f14..929162cc7 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0216_R25.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0216_R25.s
 @@ -17,6 +17,10 @@
@@ -1245,8 +1165,6 @@ index 919678f14..929162cc7 100644
  	GoToIfUnset FLAG_UNK_189, _003B
  	ClearFlag FLAG_UNK_189
  	End
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0221_R27.s b/files/fielddata/script/scr_seq/scr_seq_0221_R27.s
-index c5c0f91cf..7ee003457 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0221_R27.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0221_R27.s
 @@ -12,6 +12,12 @@
@@ -1262,8 +1180,6 @@ index c5c0f91cf..7ee003457 100644
  	GoToIfSet FLAG_UNK_168, _0026
  	ScrCmd_804 1
  	End
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0222_R27R0101.s b/files/fielddata/script/scr_seq/scr_seq_0222_R27R0101.s
-index 296c0a488..9e369d8c8 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0222_R27R0101.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0222_R27R0101.s
 @@ -5,6 +5,7 @@
@@ -1274,7 +1190,7 @@ index 296c0a488..9e369d8c8 100644
  	ScrDefEnd
  
  scr_seq_R27R0101_000:
-@@ -41,3 +42,11 @@ _0075:
+@@ -41,3 +42,11 @@
  	ReleaseAll
  	End
  	.balign 4, 0
@@ -1286,8 +1202,6 @@ index 296c0a488..9e369d8c8 100644
 +_pg_tr_end:
 +	End
 +	.balign 4, 0
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0224_R28R0101.s b/files/fielddata/script/scr_seq/scr_seq_0224_R28R0101.s
-index 82447bb4e..02924736a 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0224_R28R0101.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0224_R28R0101.s
 @@ -7,6 +7,7 @@
@@ -1298,7 +1212,7 @@ index 82447bb4e..02924736a 100644
  	ScrDefEnd
  
  scr_seq_R28R0101_002:
-@@ -118,3 +119,11 @@ scr_seq_R28R0101_001:
+@@ -118,3 +119,11 @@
  	WaitCry
  	End
  	.balign 4, 0
@@ -1310,8 +1224,6 @@ index 82447bb4e..02924736a 100644
 +_pg_tr_end:
 +	End
 +	.balign 4, 0
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0232_R32.s b/files/fielddata/script/scr_seq/scr_seq_0232_R32.s
-index 215afc405..ccfdc9963 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0232_R32.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0232_R32.s
 @@ -17,6 +17,12 @@
@@ -1327,8 +1239,6 @@ index 215afc405..ccfdc9963 100644
  	GoToIfUnset FLAG_UNK_189, _003B
  	ClearFlag FLAG_UNK_189
  	End
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0237_R34.s b/files/fielddata/script/scr_seq/scr_seq_0237_R34.s
-index 6cd0a4064..c79b31c6a 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0237_R34.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0237_R34.s
 @@ -20,6 +20,10 @@
@@ -1342,8 +1252,6 @@ index 6cd0a4064..c79b31c6a 100644
  	GetFriendSprite VAR_OBJ_0
  	CheckDaycareEgg VAR_TEMP_x4000
  	Compare VAR_TEMP_x4000, 0
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0240_R35.s b/files/fielddata/script/scr_seq/scr_seq_0240_R35.s
-index e472f578b..9369b0740 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0240_R35.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0240_R35.s
 @@ -12,6 +12,10 @@
@@ -1357,8 +1265,6 @@ index e472f578b..9369b0740 100644
  	GoToIfUnset FLAG_UNK_189, _0027
  	ClearFlag FLAG_UNK_189
  	End
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0243_R36.s b/files/fielddata/script/scr_seq/scr_seq_0243_R36.s
-index c81e5627b..e421402b6 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0243_R36.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0243_R36.s
 @@ -19,6 +19,10 @@
@@ -1372,8 +1278,6 @@ index c81e5627b..e421402b6 100644
  	GetWeekday VAR_TEMP_x4000
  	Compare VAR_TEMP_x4000, 4
  	GoToIfNe _0049
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0249_R39.s b/files/fielddata/script/scr_seq/scr_seq_0249_R39.s
-index b22513f42..99e303654 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0249_R39.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0249_R39.s
 @@ -15,6 +15,10 @@
@@ -1387,8 +1291,6 @@ index b22513f42..99e303654 100644
  	GoToIfUnset FLAG_UNK_189, _0033
  	ClearFlag FLAG_UNK_189
  	End
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0252_R42.s b/files/fielddata/script/scr_seq/scr_seq_0252_R42.s
-index 6f53478f8..eb6d6b2b5 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0252_R42.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0252_R42.s
 @@ -10,6 +10,7 @@
@@ -1399,7 +1301,7 @@ index 6f53478f8..eb6d6b2b5 100644
  	ScrDefEnd
  
  scr_seq_R42_000:
-@@ -286,3 +287,11 @@ scr_seq_R42_005:
+@@ -286,3 +287,11 @@
  	DirectionSignpostEx SIGNPOST_TYPE_ARROW, 2, msg_0399_R42_00003
  	End
  	.balign 4, 0
@@ -1411,8 +1313,6 @@ index 6f53478f8..eb6d6b2b5 100644
 +_pg_tr_end:
 +	End
 +	.balign 4, 0
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0272_D03R0103_hdr.s b/files/fielddata/script/scr_seq/scr_seq_0272_D03R0103_hdr.s
-index f864633f8..75498b3fc 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0272_D03R0103_hdr.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0272_D03R0103_hdr.s
 @@ -1,11 +1,12 @@
@@ -1439,8 +1339,6 @@ index f864633f8..75498b3fc 100644
 +	InitScriptEntryEnd
 +
 +	InitScriptEnd
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0275_D11R0105_hdr.s b/files/fielddata/script/scr_seq/scr_seq_0275_D11R0105_hdr.s
-index db091d1ce..e5395e13a 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0275_D11R0105_hdr.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0275_D11R0105_hdr.s
 @@ -1,11 +1,12 @@
@@ -1467,8 +1365,6 @@ index db091d1ce..e5395e13a 100644
 +	InitScriptEntryEnd
 +
 +	InitScriptEnd
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0284_D18R0101_hdr.s b/files/fielddata/script/scr_seq/scr_seq_0284_D18R0101_hdr.s
-index 533851403..79947dca9 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0284_D18R0101_hdr.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0284_D18R0101_hdr.s
 @@ -1,10 +1,11 @@
@@ -1493,8 +1389,6 @@ index 533851403..79947dca9 100644
 +	InitScriptEntryEnd
 +
 +	InitScriptEnd
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0285_D18R0102_hdr.s b/files/fielddata/script/scr_seq/scr_seq_0285_D18R0102_hdr.s
-index e5f7b445a..bb6c4b62e 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0285_D18R0102_hdr.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0285_D18R0102_hdr.s
 @@ -1,11 +1,12 @@
@@ -1521,8 +1415,6 @@ index e5f7b445a..bb6c4b62e 100644
 +	InitScriptEntryEnd
 +
 +	InitScriptEnd
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0318_D25R0102_hdr.s b/files/fielddata/script/scr_seq/scr_seq_0318_D25R0102_hdr.s
-index 291a6d02a..b4462789b 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0318_D25R0102_hdr.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0318_D25R0102_hdr.s
 @@ -1,10 +1,11 @@
@@ -1547,8 +1439,6 @@ index 291a6d02a..b4462789b 100644
 +	InitScriptEntryEnd
 +
 +	InitScriptEnd
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0322_D26R0103_hdr.s b/files/fielddata/script/scr_seq/scr_seq_0322_D26R0103_hdr.s
-index 076ee2496..78879ae92 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0322_D26R0103_hdr.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0322_D26R0103_hdr.s
 @@ -1,10 +1,11 @@
@@ -1573,8 +1463,6 @@ index 076ee2496..78879ae92 100644
 +	InitScriptEntryEnd
 +
 +	InitScriptEnd
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0324_D27R0103_hdr.s b/files/fielddata/script/scr_seq/scr_seq_0324_D27R0103_hdr.s
-index 238c2dff8..5fef0092c 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0324_D27R0103_hdr.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0324_D27R0103_hdr.s
 @@ -1,16 +1,17 @@
@@ -1611,8 +1499,6 @@ index 238c2dff8..5fef0092c 100644
 +	InitScriptFrameTableEnd
 +
 +	InitScriptEnd
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0351_D35R0103_hdr.s b/files/fielddata/script/scr_seq/scr_seq_0351_D35R0103_hdr.s
-index c5f2502d4..81d5af593 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0351_D35R0103_hdr.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0351_D35R0103_hdr.s
 @@ -1,17 +1,18 @@
@@ -1651,8 +1537,6 @@ index c5f2502d4..81d5af593 100644
 +	InitScriptFrameTableEnd
 +
 +	InitScriptEnd
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0359_D38R0104_hdr.s b/files/fielddata/script/scr_seq/scr_seq_0359_D38R0104_hdr.s
-index 5e0367388..aab8cf118 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0359_D38R0104_hdr.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0359_D38R0104_hdr.s
 @@ -1,10 +1,11 @@
@@ -1677,8 +1561,6 @@ index 5e0367388..aab8cf118 100644
 +	InitScriptEntryEnd
 +
 +	InitScriptEnd
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0361_D39R0102_hdr.s b/files/fielddata/script/scr_seq/scr_seq_0361_D39R0102_hdr.s
-index e18da4110..ee90891b8 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0361_D39R0102_hdr.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0361_D39R0102_hdr.s
 @@ -1,10 +1,11 @@
@@ -1703,8 +1585,6 @@ index e18da4110..ee90891b8 100644
 +	InitScriptEntryEnd
 +
 +	InitScriptEnd
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0363_D40R0102_hdr.s b/files/fielddata/script/scr_seq/scr_seq_0363_D40R0102_hdr.s
-index 3f2988be4..eb3295c5a 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0363_D40R0102_hdr.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0363_D40R0102_hdr.s
 @@ -1,10 +1,11 @@
@@ -1729,8 +1609,6 @@ index 3f2988be4..eb3295c5a 100644
 +	InitScriptEntryEnd
 +
 +	InitScriptEnd
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0367_D41R0105_hdr.s b/files/fielddata/script/scr_seq/scr_seq_0367_D41R0105_hdr.s
-index 5ecbbc684..aee17c68e 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0367_D41R0105_hdr.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0367_D41R0105_hdr.s
 @@ -1,11 +1,12 @@
@@ -1757,8 +1635,6 @@ index 5ecbbc684..aee17c68e 100644
 +	InitScriptEntryEnd
 +
 +	InitScriptEnd
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0370_D43R0102_hdr.s b/files/fielddata/script/scr_seq/scr_seq_0370_D43R0102_hdr.s
-index 327d5b159..3d8c19c7f 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0370_D43R0102_hdr.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0370_D43R0102_hdr.s
 @@ -1,16 +1,17 @@
@@ -1795,8 +1671,6 @@ index 327d5b159..3d8c19c7f 100644
 +	InitScriptFrameTableEnd
 +
 +	InitScriptEnd
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0371_D43R0103_hdr.s b/files/fielddata/script/scr_seq/scr_seq_0371_D43R0103_hdr.s
-index 97ccad50f..82c687c1f 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0371_D43R0103_hdr.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0371_D43R0103_hdr.s
 @@ -1,10 +1,11 @@
@@ -1821,8 +1695,6 @@ index 97ccad50f..82c687c1f 100644
 +	InitScriptEntryEnd
 +
 +	InitScriptEnd
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0399_EVERYWHERE_hdr.s b/files/fielddata/script/scr_seq/scr_seq_0399_EVERYWHERE_hdr.s
-index 7f3cdffbe..db344764e 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0399_EVERYWHERE_hdr.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0399_EVERYWHERE_hdr.s
 @@ -1,10 +1,11 @@
@@ -1847,8 +1719,6 @@ index 7f3cdffbe..db344764e 100644
 +	InitScriptEntryEnd
 +
 +	InitScriptEnd
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0415_R02R0101_hdr.s b/files/fielddata/script/scr_seq/scr_seq_0415_R02R0101_hdr.s
-index 3affe00c2..021ccb42d 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0415_R02R0101_hdr.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0415_R02R0101_hdr.s
 @@ -1,10 +1,11 @@
@@ -1873,8 +1743,6 @@ index 3affe00c2..021ccb42d 100644
 +	InitScriptEntryEnd
 +
 +	InitScriptEnd
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0423_R04_hdr.s b/files/fielddata/script/scr_seq/scr_seq_0423_R04_hdr.s
-index c34b592f8..74cc4c4b3 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0423_R04_hdr.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0423_R04_hdr.s
 @@ -1,10 +1,11 @@
@@ -1899,8 +1767,6 @@ index c34b592f8..74cc4c4b3 100644
 +	InitScriptEntryEnd
 +
 +	InitScriptEnd
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0429_R06_hdr.s b/files/fielddata/script/scr_seq/scr_seq_0429_R06_hdr.s
-index 524ed2697..0471f4707 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0429_R06_hdr.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0429_R06_hdr.s
 @@ -1,10 +1,11 @@
@@ -1925,8 +1791,6 @@ index 524ed2697..0471f4707 100644
 +	InitScriptEntryEnd
 +
 +	InitScriptEnd
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0435_R09_hdr.s b/files/fielddata/script/scr_seq/scr_seq_0435_R09_hdr.s
-index f3ce62de2..da3a6964c 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0435_R09_hdr.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0435_R09_hdr.s
 @@ -1,10 +1,11 @@
@@ -1951,8 +1815,6 @@ index f3ce62de2..da3a6964c 100644
 +	InitScriptEntryEnd
 +
 +	InitScriptEnd
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0439_R10R0101_hdr.s b/files/fielddata/script/scr_seq/scr_seq_0439_R10R0101_hdr.s
-index 03ce5dff3..772802813 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0439_R10R0101_hdr.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0439_R10R0101_hdr.s
 @@ -1,10 +1,11 @@
@@ -1977,8 +1839,6 @@ index 03ce5dff3..772802813 100644
 +	InitScriptEntryEnd
 +
 +	InitScriptEnd
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0442_R11_hdr.s b/files/fielddata/script/scr_seq/scr_seq_0442_R11_hdr.s
-index 64a705620..5d0d2ad91 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0442_R11_hdr.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0442_R11_hdr.s
 @@ -1,11 +1,12 @@
@@ -2005,8 +1865,6 @@ index 64a705620..5d0d2ad91 100644
 +	InitScriptEntryEnd
 +
 +	InitScriptEnd
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0448_R15_hdr.s b/files/fielddata/script/scr_seq/scr_seq_0448_R15_hdr.s
-index 6de708733..a7413068f 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0448_R15_hdr.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0448_R15_hdr.s
 @@ -1,10 +1,11 @@
@@ -2031,8 +1889,6 @@ index 6de708733..a7413068f 100644
 +	InitScriptEntryEnd
 +
 +	InitScriptEnd
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0467_R27R0101_hdr.s b/files/fielddata/script/scr_seq/scr_seq_0467_R27R0101_hdr.s
-index 7287418e1..761d9492d 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0467_R27R0101_hdr.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0467_R27R0101_hdr.s
 @@ -1,10 +1,11 @@
@@ -2057,8 +1913,6 @@ index 7287418e1..761d9492d 100644
 +	InitScriptEntryEnd
 +
 +	InitScriptEnd
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0469_R28R0101_hdr.s b/files/fielddata/script/scr_seq/scr_seq_0469_R28R0101_hdr.s
-index fc18ac5ae..0bbd8f133 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0469_R28R0101_hdr.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0469_R28R0101_hdr.s
 @@ -1,15 +1,16 @@
@@ -2093,8 +1947,6 @@ index fc18ac5ae..0bbd8f133 100644
 +	InitScriptFrameTableEnd
 +
 +	InitScriptEnd
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0497_R42_hdr.s b/files/fielddata/script/scr_seq/scr_seq_0497_R42_hdr.s
-index f54fad9c9..3caaaa38b 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0497_R42_hdr.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0497_R42_hdr.s
 @@ -1,10 +1,11 @@
@@ -2119,8 +1971,6 @@ index f54fad9c9..3caaaa38b 100644
 +	InitScriptEntryEnd
 +
 +	InitScriptEnd
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0630_T22_hdr.s b/files/fielddata/script/scr_seq/scr_seq_0630_T22_hdr.s
-index b48a611df..bc92879bb 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0630_T22_hdr.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0630_T22_hdr.s
 @@ -1,16 +1,17 @@
@@ -2157,8 +2007,6 @@ index b48a611df..bc92879bb 100644
 +	InitScriptFrameTableEnd
 +
 +	InitScriptEnd
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0741_T02.s b/files/fielddata/script/scr_seq/scr_seq_0741_T02.s
-index a76279fca..eebbd9b38 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0741_T02.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0741_T02.s
 @@ -19,6 +19,10 @@
@@ -2172,8 +2020,6 @@ index a76279fca..eebbd9b38 100644
  	GoToIfUnset FLAG_UNK_189, _0043
  	ClearFlag FLAG_UNK_189
  	End
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0743_T02GYM0101.s b/files/fielddata/script/scr_seq/scr_seq_0743_T02GYM0101.s
-index 0c66f0deb..562dbcab3 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0743_T02GYM0101.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0743_T02GYM0101.s
 @@ -12,6 +12,10 @@
@@ -2187,8 +2033,6 @@ index 0c66f0deb..562dbcab3 100644
  	ViridianGymInit
  	SetVar VAR_UNK_4127, 0
  	GetPhoneBookRematch PHONE_CONTACT_BLUE, VAR_TEMP_x4001
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0750_T03.s b/files/fielddata/script/scr_seq/scr_seq_0750_T03.s
-index d173cde1b..3d4b85007 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0750_T03.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0750_T03.s
 @@ -21,6 +21,13 @@
@@ -2205,8 +2049,6 @@ index d173cde1b..3d4b85007 100644
  	GoToIfUnset FLAG_UNK_189, _004B
  	ClearFlag FLAG_UNK_189
  	End
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0752_T03GYM0101.s b/files/fielddata/script/scr_seq/scr_seq_0752_T03GYM0101.s
-index 8cecdc1bc..8c063dae2 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0752_T03GYM0101.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0752_T03GYM0101.s
 @@ -11,6 +11,10 @@
@@ -2220,8 +2062,6 @@ index 8cecdc1bc..8c063dae2 100644
  	GetPhoneBookRematch PHONE_CONTACT_BROCK, VAR_TEMP_x4001
  	Compare VAR_TEMP_x4001, 0
  	GoToIfNe _00FB
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0760_T04GYM0101.s b/files/fielddata/script/scr_seq/scr_seq_0760_T04GYM0101.s
-index 5e4c5bd69..e71ab4e85 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0760_T04GYM0101.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0760_T04GYM0101.s
 @@ -15,6 +15,10 @@
@@ -2235,8 +2075,6 @@ index 5e4c5bd69..e71ab4e85 100644
  	GetPhoneBookRematch PHONE_CONTACT_MISTY, VAR_TEMP_x4001
  	Compare VAR_TEMP_x4001, 0
  	GoToIfNe _00ED
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0776_T06.s b/files/fielddata/script/scr_seq/scr_seq_0776_T06.s
-index aa5296f10..f787f9aa4 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0776_T06.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0776_T06.s
 @@ -21,6 +21,19 @@
@@ -2259,8 +2097,6 @@ index aa5296f10..f787f9aa4 100644
  	GoToIfUnset FLAG_UNK_189, _004B
  	ClearFlag FLAG_UNK_189
  	End
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0778_T06GYM0101.s b/files/fielddata/script/scr_seq/scr_seq_0778_T06GYM0101.s
-index 1a731c5e0..a21890375 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0778_T06GYM0101.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0778_T06GYM0101.s
 @@ -33,6 +33,10 @@
@@ -2274,8 +2110,6 @@ index 1a731c5e0..a21890375 100644
  	GoToIfSet FLAG_HIDE_VERMILION_GYM_STOPS, _0079
  	ClearFlag FLAG_SYS_SOLVED_LT_SURGE_GYM
  _0079:
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0785_T07.s b/files/fielddata/script/scr_seq/scr_seq_0785_T07.s
-index da1549190..8e598a3e9 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0785_T07.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0785_T07.s
 @@ -26,6 +26,10 @@
@@ -2289,8 +2123,6 @@ index da1549190..8e598a3e9 100644
  	GoToIfUnset FLAG_UNK_189, _005F
  	ClearFlag FLAG_UNK_189
  	End
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0786_T07GYM0101.s b/files/fielddata/script/scr_seq/scr_seq_0786_T07GYM0101.s
-index 47824bb41..971372b00 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0786_T07GYM0101.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0786_T07GYM0101.s
 @@ -10,6 +10,10 @@
@@ -2304,8 +2136,6 @@ index 47824bb41..971372b00 100644
  	GetPhoneBookRematch PHONE_CONTACT_ERIKA, VAR_TEMP_x4001
  	Compare VAR_TEMP_x4001, 0
  	GoToIfNe _0107
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0809_T08GYM0101.s b/files/fielddata/script/scr_seq/scr_seq_0809_T08GYM0101.s
-index 99e86ee4d..13bd95735 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0809_T08GYM0101.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0809_T08GYM0101.s
 @@ -16,6 +16,10 @@
@@ -2319,8 +2149,6 @@ index 99e86ee4d..13bd95735 100644
  	FuchsiaGymInit
  	GetPhoneBookRematch PHONE_CONTACT_JANINE, VAR_TEMP_x4001
  	Compare VAR_TEMP_x4001, 0
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0829_T11GYM0101.s b/files/fielddata/script/scr_seq/scr_seq_0829_T11GYM0101.s
-index b0b1aa00e..e46d8b3bf 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0829_T11GYM0101.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0829_T11GYM0101.s
 @@ -12,6 +12,10 @@
@@ -2334,26 +2162,31 @@ index b0b1aa00e..e46d8b3bf 100644
  	GetPhoneBookRematch PHONE_CONTACT_SABRINA, VAR_TEMP_x4001
  	Compare VAR_TEMP_x4001, 0
  	GoToIfNe _0089
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0843_T20R0101.s b/files/fielddata/script/scr_seq/scr_seq_0843_T20R0101.s
-index 38d237fa1..34526f0f4 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0843_T20R0101.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0843_T20R0101.s
-@@ -2,6 +2,7 @@
+@@ -2,9 +2,10 @@
  #include "fielddata/script/scr_seq/event_T20R0101.h"
  #include "msgdata/msg/msg_0543_T20R0101.h"
  #include "macros/script.inc"
 +#include "macros/postgame.inc"
  
  
- 	ScrDef scr_seq_T20R0101_000
-@@ -282,6 +283,36 @@ _0390:
+-	ScrDef scr_seq_T20R0101_000
++	ScrDef _pg_elm_entry
+ 	ScrDef scr_seq_T20R0101_001
+ 	ScrDef scr_seq_T20R0101_002
+ 	ScrDef scr_seq_T20R0101_003
+@@ -1390,3 +1391,35 @@
+ 	WalkOnSpotNormalSouth
  	EndMovement
- 
- scr_seq_T20R0101_000:
-+	GoToIfUnset FLAG_GAME_CLEAR, _pg_elm_orig
+ 	.balign 4, 0
++
++	.space PG_ELM_PAD
++_pg_elm_entry:
++	GoToIfUnset FLAG_GAME_CLEAR, scr_seq_T20R0101_000
 +	Compare VAR_SCENE_ELMS_LAB, 9
-+	GoToIfLt _pg_elm_orig
-+	GoToIfSet PGF_VISIT_A, _pg_elm_orig
++	GoToIfLt scr_seq_T20R0101_000
++	GoToIfSet PGF_VISIT_A, scr_seq_T20R0101_000
 +	PlaySE SEQ_SE_DP_SELECT
 +	LockAll
 +	FacePlayer
@@ -2378,13 +2211,7 @@ index 38d237fa1..34526f0f4 100644
 +	CloseMsg
 +	ReleaseAll
 +	End
-+
-+_pg_elm_orig:
- 	PlaySE SEQ_SE_DP_SELECT
- 	LockAll
- 	FacePlayer
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0857_T22.s b/files/fielddata/script/scr_seq/scr_seq_0857_T22.s
-index 42d9ffd09..5a2fef8ae 100644
++	.balign 4, 0
 --- a/files/fielddata/script/scr_seq/scr_seq_0857_T22.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0857_T22.s
 @@ -19,6 +19,7 @@
@@ -2395,7 +2222,7 @@ index 42d9ffd09..5a2fef8ae 100644
  	ScrDefEnd
  
  scr_seq_T22_000:
-@@ -763,3 +764,13 @@ scr_seq_T22_014:
+@@ -763,3 +764,13 @@
  	SimpleNPCMsg msg_0556_T22_00008
  	End
  	.balign 4, 0
@@ -2409,8 +2236,6 @@ index 42d9ffd09..5a2fef8ae 100644
 +_pg_tr_end:
 +	End
 +	.balign 4, 0
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0859_T22GYM0101.s b/files/fielddata/script/scr_seq/scr_seq_0859_T22GYM0101.s
-index 922f92ea6..635f33f28 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0859_T22GYM0101.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0859_T22GYM0101.s
 @@ -2,6 +2,7 @@
@@ -2421,7 +2246,7 @@ index 922f92ea6..635f33f28 100644
  
  
  	ScrDef scr_seq_T22GYM0101_000
-@@ -107,6 +108,18 @@ _015E:
+@@ -107,6 +108,18 @@
  	End
  
  _0168:
@@ -2440,8 +2265,6 @@ index 922f92ea6..635f33f28 100644
  	GoToIfUnset FLAG_GOT_TM51_FROM_FALKNER, _0126
  	NPCMsg msg_0558_T22GYM0101_00005
  	WaitButton
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0869_T23GYM0102.s b/files/fielddata/script/scr_seq/scr_seq_0869_T23GYM0102.s
-index 7f3bb4d27..b93bb7886 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0869_T23GYM0102.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0869_T23GYM0102.s
 @@ -24,6 +24,10 @@
@@ -2455,8 +2278,6 @@ index 7f3bb4d27..b93bb7886 100644
  	AzaleaGymInit
  	GetPhoneBookRematch PHONE_CONTACT_BUGSY, VAR_TEMP_x4001
  	Compare VAR_TEMP_x4001, 0
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0877_T24GYM0101.s b/files/fielddata/script/scr_seq/scr_seq_0877_T24GYM0101.s
-index 9c41fce98..af89c9806 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0877_T24GYM0101.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0877_T24GYM0101.s
 @@ -11,6 +11,10 @@
@@ -2470,8 +2291,6 @@ index 9c41fce98..af89c9806 100644
  	CianwoodGymInit
  	ClearFlag FLAG_SYS_CIANWOOD_WATERFALL_DISABLE
  	End
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0886_T25GYM0101.s b/files/fielddata/script/scr_seq/scr_seq_0886_T25GYM0101.s
-index 299272069..ab1b2ddde 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0886_T25GYM0101.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0886_T25GYM0101.s
 @@ -12,6 +12,10 @@
@@ -2485,11 +2304,9 @@ index 299272069..ab1b2ddde 100644
  	GetPhoneBookRematch PHONE_CONTACT_WHITNEY, VAR_TEMP_x4001
  	Compare VAR_TEMP_x4001, 0
  	GoToIfNe _0106
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0911_T26.s b/files/fielddata/script/scr_seq/scr_seq_0911_T26.s
-index f39d9a192..d274aaa43 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0911_T26.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0911_T26.s
-@@ -40,6 +40,10 @@ scr_seq_T26_003:
+@@ -40,6 +40,10 @@
  	End
  
  scr_seq_T26_012:
@@ -2500,8 +2317,6 @@ index f39d9a192..d274aaa43 100644
  	GoToIfUnset FLAG_UNK_189, _00B2
  	ClearFlag FLAG_UNK_189
  	End
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0913_T26GYM0101.s b/files/fielddata/script/scr_seq/scr_seq_0913_T26GYM0101.s
-index 14340c49d..a7c3c05d7 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0913_T26GYM0101.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0913_T26GYM0101.s
 @@ -15,6 +15,10 @@
@@ -2515,8 +2330,6 @@ index 14340c49d..a7c3c05d7 100644
  	GetPhoneBookRematch PHONE_CONTACT_JASMINE, VAR_TEMP_x4001
  	Compare VAR_TEMP_x4001, 0
  	GoToIfNe _015C
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0922_T27GYM0101.s b/files/fielddata/script/scr_seq/scr_seq_0922_T27GYM0101.s
-index 297572623..bc35b3662 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0922_T27GYM0101.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0922_T27GYM0101.s
 @@ -13,6 +13,10 @@
@@ -2530,8 +2343,6 @@ index 297572623..bc35b3662 100644
  	EcruteakGymInit
  	GetPhoneBookRematch PHONE_CONTACT_MORTY, VAR_TEMP_x4001
  	Compare VAR_TEMP_x4001, 0
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0932_T28GYM0101.s b/files/fielddata/script/scr_seq/scr_seq_0932_T28GYM0101.s
-index 62f886788..a704ffe39 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0932_T28GYM0101.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0932_T28GYM0101.s
 @@ -9,6 +9,10 @@
@@ -2545,7 +2356,7 @@ index 62f886788..a704ffe39 100644
  	GoToIfUnset FLAG_UNK_189, _001B
  	ClearFlag FLAG_UNK_189
  	End
-@@ -111,6 +115,18 @@ _0172:
+@@ -111,6 +115,18 @@
  	End
  
  _0178:
@@ -2564,8 +2375,6 @@ index 62f886788..a704ffe39 100644
  	GoToIfSet FLAG_GAME_CLEAR, _0198
  	NPCMsg msg_0622_T28GYM0101_00005
  	WaitButton
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0938_T29.s b/files/fielddata/script/scr_seq/scr_seq_0938_T29.s
-index 34f29d2fb..fb9241609 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0938_T29.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0938_T29.s
 @@ -26,6 +26,12 @@
@@ -2581,8 +2390,6 @@ index 34f29d2fb..fb9241609 100644
  	GoToIfSet FLAG_GOT_RED_SCALE, _007F
  	SetFlag FLAG_UNK_1FC
  	SetFlag FLAG_UNK_1FE
-diff --git a/files/fielddata/script/scr_seq/scr_seq_0962_W40.s b/files/fielddata/script/scr_seq/scr_seq_0962_W40.s
-index ab5504172..3860086a1 100644
 --- a/files/fielddata/script/scr_seq/scr_seq_0962_W40.s
 +++ b/files/fielddata/script/scr_seq/scr_seq_0962_W40.s
 @@ -17,6 +17,10 @@

@@ -4,10 +4,11 @@
 import os, re, json, glob, shutil, sys, collections
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PRISTINE = os.path.expanduser("~/AI/pret/pokeheartgold")
-TREE = os.path.join(HERE, "pokeheartgold")
+PRISTINE = os.environ.get("PRET_HGSS", os.path.expanduser("~/AI/pret/pokeheartgold"))
+TREE = os.environ.get("PG_TREE", os.path.join(HERE, "pokeheartgold"))
 SD = "files/fielddata/script/scr_seq"
 DATA = os.path.join(HERE, "tools", "data")
+BUILD = os.environ.get("PG_BUILD", os.path.join(HERE, "build"))
 
 changed = set()
 report = []
@@ -367,12 +368,14 @@ def edit_falkner():
 def edit_elm():
     f = "scr_seq_0843_T20R0101.s"
     add_include(f)
-    replace_once(f, "\nscr_seq_T20R0101_000:\n",
-                 "\nscr_seq_T20R0101_000:\n"
-                 "\tGoToIfUnset FLAG_GAME_CLEAR, _pg_elm_orig\n"
+    replace_once(f, "\tScrDef scr_seq_T20R0101_000\n", "\tScrDef _pg_elm_entry\n")
+    wr(f, rd(f) + "\n"
+                 "\t.space PG_ELM_PAD\n"
+                 "_pg_elm_entry:\n"
+                 "\tGoToIfUnset FLAG_GAME_CLEAR, scr_seq_T20R0101_000\n"
                  "\tCompare VAR_SCENE_ELMS_LAB, 9\n"
-                 "\tGoToIfLt _pg_elm_orig\n"
-                 "\tGoToIfSet PGF_VISIT_A, _pg_elm_orig\n"
+                 "\tGoToIfLt scr_seq_T20R0101_000\n"
+                 "\tGoToIfSet PGF_VISIT_A, scr_seq_T20R0101_000\n"
                  "\tPlaySE SEQ_SE_DP_SELECT\n"
                  "\tLockAll\n"
                  "\tFacePlayer\n"
@@ -395,8 +398,8 @@ def edit_elm():
                  "\tWaitButton\n"
                  "\tCloseMsg\n"
                  "\tReleaseAll\n"
-                 "\tEnd\n\n"
-                 "_pg_elm_orig:\n")
+                 "\tEnd\n"
+                 "\t.balign 4, 0\n")
 
 
 DELIVERY = r"""
@@ -412,8 +415,12 @@ _pg_dm_vis_end:
 _pg_dm_pending:
 	SetVar VAR_TEMP_x4003, 1
 	GoToIfUnset PGF_ENIGMA_STONE, _pg_dm_pending_end
+#if PG_CELEBI_GIFT
 	GoToIfUnset PGF_CELEBI, _pg_dm_pending_end
+#endif
+#if PG_JIRACHI_GIFT
 	GoToIfUnset PGF_JIRACHI, _pg_dm_pending_end
+#endif
 	GoToIfUnset PGF_MANAPHY_EGG, _pg_dm_pending_end
 #if PG_ARCEUS_GIFT
 	GoToIfUnset PGF_ARCEUS, _pg_dm_pending_end
@@ -443,8 +450,12 @@ _pg_dm_greet_2:
 _pg_dm_talk:
 	GoToIfUnset FLAG_GAME_CLEAR, _pg_dm_none
 	GoToIfUnset PGF_ENIGMA_STONE, _pg_dm_enigma
+#if PG_CELEBI_GIFT
 	GoToIfUnset PGF_CELEBI, _pg_dm_celebi
+#endif
+#if PG_JIRACHI_GIFT
 	GoToIfUnset PGF_JIRACHI, _pg_dm_jirachi
+#endif
 	GoToIfUnset PGF_MANAPHY_EGG, _pg_dm_manaphy
 #if PG_ARCEUS_GIFT
 	GoToIfUnset PGF_ARCEUS, _pg_dm_arceus
@@ -480,6 +491,7 @@ _pg_dm_partyfull:
 	WaitButton
 	GoTo _0178
 
+#if PG_CELEBI_GIFT
 _pg_dm_celebi:
 	Call _pg_dm_greet
 	GetPartyCount VAR_SPECIAL_RESULT
@@ -489,7 +501,9 @@ _pg_dm_celebi:
 	SetFlag PGF_CELEBI
 	SetVar VAR_TEMP_x4002, SPECIES_CELEBI
 	GoTo _pg_dm_mon_msg
+#endif
 
+#if PG_JIRACHI_GIFT
 _pg_dm_jirachi:
 	Call _pg_dm_greet
 	GetPartyCount VAR_SPECIAL_RESULT
@@ -499,6 +513,7 @@ _pg_dm_jirachi:
 	SetFlag PGF_JIRACHI
 	SetVar VAR_TEMP_x4002, SPECIES_JIRACHI
 	GoTo _pg_dm_mon_msg
+#endif
 
 #if PG_ARCEUS_GIFT
 _pg_dm_arceus:
@@ -558,8 +573,8 @@ def edit_deliveryman():
         t = t[: -len("\t.balign 4, 0")].rstrip("\n")
     t += "\n" + DELIVERY + "\t.balign 4, 0\n"
     wr(f, t)
-    report.append("deliveryman (scr_seq_0144): post-game gifts Enigma Stone, Celebi Lv30, Jirachi Lv5, Manaphy Egg"
-                  + (", Arceus Lv80" if True else ""))
+    report.append("deliveryman (scr_seq_0144): post-game gifts Enigma Stone, Manaphy Egg; Celebi Lv30 if PG_CELEBI_GIFT, "
+                  "Jirachi Lv5 if PG_JIRACHI_GIFT, Arceus Lv80 if PG_ARCEUS_GIFT")
 
 
 def main():
@@ -576,10 +591,10 @@ def main():
     edit_deliveryman()
     for name in sorted(changed):
         open(sp(name), "w", encoding="utf-8").write(cache[name])
-    os.makedirs(os.path.join(HERE, "build"), exist_ok=True)
+    os.makedirs(BUILD, exist_ok=True)
     scripts = sorted(n for n in changed if n.endswith(".s"))
-    open(os.path.join(HERE, "build", "changed_scripts.txt"), "w").write("\n".join(scripts) + "\n")
-    open(os.path.join(HERE, "build", "apply_report.txt"), "w").write("\n".join(report) + "\n")
+    open(os.path.join(BUILD, "changed_scripts.txt"), "w").write("\n".join(scripts) + "\n")
+    open(os.path.join(BUILD, "apply_report.txt"), "w").write("\n".join(report) + "\n")
     print("\n".join(report))
     print("changed script files: %d" % len(scripts))
 
