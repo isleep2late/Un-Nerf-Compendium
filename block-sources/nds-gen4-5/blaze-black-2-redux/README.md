@@ -34,3 +34,15 @@ The builders are in `../builders/` (paths there mirror the work folders under un
 - CHOICES: `postgame/r8c-hacks45/r8c_base5.py`
 - PIECES: `postgame/r8c-hacks45/r8c_base5.py`, `postgame/r8c-hacks45/r8c_base4.py`
 - STARTERS: `postgame/r8c-hacks45/r8c_base4.py`
+
+## In-game checks on the Un-Nerf builds (2026-12-07, libmds melonDS core)
+
+Run on B2R f29ab681, B2R EVless 61bdf9d8, VW2R 5d9898d2 and VW2R EVless 218ef32b. Each run used a PKHeX.Core edit of the owner's White 2 save (Rosa). The edits put an Arceus holding the Spooky Plate (form 7, the typed row) in the party or the Day Care and moved the player.
+
+| check | result on all 4 files |
+|---|---|
+| Battle level-up | PASS. Lv 80 Arceus, 1 EXP from Lv 81, beat a wild Lv 65 Herdier on Route 3. The game showed "Arceus grew to Lv. 81!" and the stat window, then returned to the field and saved. The saved Arceus is Lv 81, form 7, Spooky Plate. |
+| Day Care | PASS. Lv 9 Arceus in the Day Care with 10000 EXP. The Day-Care Lady said "grown by about 11", charged $1200 and gave it back, and the game saved. The saved Arceus is Lv 20, form 7, Spooky Plate, and learned Thrash, Hyper Voice and Extreme Speed. |
+| Move Relearner | NOT RUN. The relearner NPC in these hacks was not found (Mistralton houses and Pokemon Center tried; the Pokemon Center NPC with common script 2109 is hidden on this save). |
+
+These files stay BETA until the Move Relearner check is run.
