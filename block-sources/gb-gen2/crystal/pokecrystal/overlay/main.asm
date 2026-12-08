@@ -709,6 +709,7 @@ INCLUDE "engine/unnerf_level255.asm"
 ; --- round 7 blocks (lane D2-gen2) ---
 IF DEF(UNC_REMATCH)
 INCLUDE "engine/unc/rematch.asm"
+INCLUDE "engine/unc/gymteams.asm"
 ENDC
 IF DEF(UNC_PCEVENTS)
 INCLUDE "engine/unc/pc_events.asm"

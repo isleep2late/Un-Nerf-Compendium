@@ -5,13 +5,13 @@
  "data": {
   "catalog": {
    "path": "is2l/catalog.json",
-   "size": 1261765,
-   "sha256": "b6555d0603c4ae42a12a65d9d75867abce3664c66472951ccdf41eb0f501cd7f"
+   "size": 1103415,
+   "sha256": "c5bfbb92aecb15c8aa318f88e3ea3ce296844148acf93ee07f96d53f6713458e"
   },
   "addons": {
    "path": "is2l/addons.json",
-   "size": 121096,
-   "sha256": "87a44c7a087cacd9123286cb192e2baa0995d4aa1b9bd5e89c2e3f3409040401"
+   "size": 82122,
+   "sha256": "4fdef2c6490d13a1b86c3d5e2e52e1af4890105a793f50b2aa659c8d31eab7f0"
   },
   "signatures": {
    "path": "is2l/caps-signatures.json",
@@ -30,7 +30,7 @@
   }
  },
  "counts": {
-  "patch_files": 3964,
-  "addon_games": 134
+  "patch_files": 2907,
+  "addon_games": 88
  }
 }
