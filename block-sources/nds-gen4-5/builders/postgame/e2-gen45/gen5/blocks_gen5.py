@@ -25,9 +25,17 @@ BLOCKS = [
 
 # ---- REMATCH table (edit here) -------------------------------------------------------------
 LADDER = [100, 100, 150, 200, 250, 255]   # level by won rematches 0..5; 6 and more use the last value
-N_TEAMS = 8
+N_TEAMS = 6
+PICK = "LADDER"
 # --------------------------------------------------------------------------------------------
 REMATCH_JSON = os.path.join(HERE, '..', '..', '..', 'rematch', 'out')
+LADDER_JSON = os.path.join(HERE, '..', '..', '..', '..', '..', 'shared', 'gymteams', 'data')
+
+
+def team_json(gj):
+    if PICK == "LADDER":
+        return os.path.join(LADDER_JSON, gj, 'ladder.json')
+    return os.path.join(REMATCH_JSON, gj + '.json')
 GAMES = {'IRBO': ('black', 'Black', 'bw1'), 'IRAO': ('white', 'White', 'bw1'),
          'IREO': ('black2', 'Black 2', 'bw2'), 'IRDO': ('white2', 'White 2', 'bw2')}
 # facility set tables (16-byte sets: species, 4 moves, EV flags, nature, item, form)
@@ -154,7 +162,7 @@ def tiers():
 
 
 def build_rematch(rom, fam, gj, with_level255):
-    J = json.load(open(os.path.join(REMATCH_JSON, gj + '.json')))
+    J = json.load(open(team_json(gj)))
     cmds = dict(G5.BW1_CMDS if fam == 'bw1' else G5.BW2_CMDS, **EXTRA)
     scr_path = C6.SCRIPT_ARC[fam]
     S, sfnt, sver = narc_parse(rom.file(scr_path))
@@ -256,8 +264,11 @@ def build_rematch(rom, fam, gj, with_level255):
         a.ActorMsgClose()
         a.unless_var_goto(R_RES, G5.CMP_EQ, 0, 'decline')
         a.WorkSetConst(R_TID, base_id)
-        a.Random(R_RND, N_TEAMS)
-        a.WorkAdd(R_TID, R_RND)
+        if PICK == "LADDER":
+            a.WorkAdd(R_TID, var)
+        else:
+            a.Random(R_RND, N_TEAMS)
+            a.WorkAdd(R_TID, R_RND)
         for k in th:
             a.unless_var_goto(var, G5.CMP_GE, k, 'battle')
             a.WorkAdd(R_TID, N_TEAMS)

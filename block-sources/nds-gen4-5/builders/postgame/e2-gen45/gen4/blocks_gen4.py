@@ -27,11 +27,13 @@ BLOCKS = [
 
 # ---- REMATCH table (edit here) -------------------------------------------------------------
 LADDER = [100, 100, 150, 200, 250, 255]   # level by won rematches 0,1,2,3,4,5; 6 and more use the last value
-N_TEAMS = 8                               # teams per leader taken from ../../rematch/out/<game>.json
+N_TEAMS = 6
+PICK = "LADDER"
 REMATCH_PROMPT = "Do you want a rematch?\nI have a brand new team!"
 # --------------------------------------------------------------------------------------------
 
 REMATCH_JSON = os.path.join(HERE, '..', '..', '..', 'rematch', 'out')
+LADDER_JSON = os.path.join(HERE, '..', '..', '..', '..', '..', 'shared', 'gymteams', 'data')
 GAMES = {
     'ADAE': ('DP', 'diamond', 'Diamond', 5), 'APAE': ('DP', 'pearl', 'Pearl', 5),
     'CPUE': ('PT', 'platinum', 'Platinum', 1),
@@ -149,8 +151,11 @@ def rematch_stub(eng, var, base_id, tm, prompt_bank, orig_entry_abs):
     a.c('cmp', VAR_RESULT, 0); a.goto_if(5, 'decline')
     a.c('close')
     a.c('setvar', VAR_8005, base_id)
-    a.c('random', VAR_8004, N_TEAMS)
-    a.c('addvar', VAR_8005, VAR_8004)
+    if PICK == "LADDER":
+        a.c('addvar', VAR_8005, var)
+    else:
+        a.c('random', VAR_8004, N_TEAMS)
+        a.c('addvar', VAR_8005, VAR_8004)
     for t, won in enumerate(tier_thresholds()):
         a.c('cmp', var, won); a.goto_if(0, 'battle')
         a.c('addvar', VAR_8005, N_TEAMS)
@@ -180,6 +185,12 @@ def rematch_stub(eng, var, base_id, tm, prompt_bank, orig_entry_abs):
     a.label('orig')
     a.goto('ORIG')
     return a
+
+
+def team_json(gj):
+    if PICK == "LADDER":
+        return os.path.join(LADDER_JSON, gj, 'ladder.json')
+    return os.path.join(REMATCH_JSON, gj + '.json')
 
 
 def tier_thresholds():
@@ -234,7 +245,7 @@ def plan_layout(d, eng, msg_fid):
 
 def build_rematch(d, g, eng, gamejson, layout, with_level255):
     """Returns {fid: blob} for the files REMATCH rewrites, the README lines and the signature info."""
-    J = json.load(open(os.path.join(REMATCH_JSON, gamejson + '.json')))
+    J = json.load(open(team_json(gamejson)))
     leaders = {L['key']: L for L in J['leaders']}
     fids = {k: fnt_id(d, eng[k]) for k in ('msg', 'scr', 'trdata', 'trpoke', 'trtbl', 'trtblofs')}
     msg = Narc(read_file(d, fids['msg']))
