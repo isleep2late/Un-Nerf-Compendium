@@ -56,3 +56,5 @@ UncStarters_Reveal:
 ```
 
 `VAR_MAP_LOCAL_0x00` is a saved map-local variable; the original on-entry script sets it again right after this call, so nothing else reads the value. The file size and every offset are unchanged (two 16-bit operands differ). Any on-entry (`OnTransition`, `OnResume`, `OnLoad`) script added to a Gen 4 build must keep to flags and saved variables for the same reason.
+
+The full source of the q4c script changes, with the generator that enforces this rule, is in `gen4_platinum/postgame-untested/q4c/source/` (HK-10).

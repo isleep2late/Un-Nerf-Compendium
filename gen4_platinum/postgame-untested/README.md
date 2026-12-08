@@ -53,6 +53,21 @@ xdelta3 -d -s "Pokemon - Platinum Version (USA).nds" Platinum_UnNerf_Postgame.fr
 
 Rev 1 is not supported.
 
+## q4c source (HK-10)
+
+`q4c/source/` is the source of the files in `q4c/` (Un-Nerf Full q4c with all three starters, post-game q4). It
+holds the Route 201 fix: `tools/all_starters.py` writes the all-starters on-entry check with the saved variable
+`VAR_MAP_LOCAL_0x00`, repairs a tree that still has the old `VAR_0x8004` lines, and refuses any variable from 0x8000
+up in the Route 201 on-entry chain (that variable froze the game one step onto Route 201).
+
+Rebuild: check out pret pokeplatinum `79f40c44`, then `python3 -I q4c/source/tools/apply_postgame.py <tree>
+source/pt_regen_table.tsv <report>`, `python3 -I q4c/source/tools/all_starters.py <tree>`, `python3 -I
+q4c/source/tools/legends_q4.py <tree>`; the tree diff is then `q4c/source/platinum_postgame_events.patch`. Build with
+`q4c/source/build-q4.sh` (`Q=<tag> BASE=<Un-Nerf Full q4c ROM> BASE_SHA=59745357b52e47a0dc52deb22ed7e4bff3450510
+VARIANT=relaxed|natdex`). This gives `092e2aff0d7ba034ec65e4f96061a1afb8e686d7` (default) and
+`f082a8f2b1cc2c86a7eaf652c0b8a5568c01f605` (NatDexGate), the outputs of the `q4c/` patches. `source/` above is the
+older q1 post-game source and has no starters script.
+
 ## Known uncertainties and things not written (from the build report)
 
 - The on-entry script probably also runs on Continue, which would bring a ball back after a reload; untested.
