@@ -26,3 +26,16 @@ The default patches (`*_UnNerf_Pokestar.xdelta`, `bps/*_UnNerf_Pokestar.bps` and
 Checked: each patch applies to its No-Intro dump and gives the output above; both wrappers and the slot code were run from the patched ROMs in an ARM emulator; a Pokemon built for every placed species, form, map and level (min and max, Poke Ball and Ultra Ball) passes PKHeX legality as a wild Pokemon of the other version. Not checked: playing it. The top-level `.xdelta` files are now keyed to the No-Intro dumps as well (the owner's own dumps were not available). Not done: Hidden Grotto exclusives, swarms, and the Dreamyard Latios / Latias (a scripted encounter, not a wild table). The `live/` patches and the add-on rows keyed to the older default output are unchanged.
 
 Builder: `block-sources/nds-gen4-5/builders/exclusives-gen5/`.
+
+## Take every choice and trade with yourself (2026-12-08, untested)
+
+The default patches now also:
+- **Take every one-of choice.** Bianca's starter case at the Aspertia lookout: talk to her again while she is there and take a starter you do not have yet. Lenora's Cover/Plume Fossil: talk to her in her study for the other one. The Battle Company boy's Miracle Seed / Mystic Water / Charcoal: talk again for the ones you have not received. Each extra uses the game's own give step (a full party or bag refuses; no PC-box path). Rivals still use the team of your first pick.
+- **Trade with yourself.** After the Route 4 trader's Cottonee/Petilil trade, talk to her again: "Want to trade with yourself?" Yes lets you pick a party Pokemon; the game's trade demo runs, the same Pokemon comes back unchanged, and the game's own (normally unused) trade-evolution step runs, so Kadabra, Machoke, Graveler, Haunter, Boldore, Gurdurr and the held-item evolutions evolve (Everstone stops it; Karrablast/Shelmet need a partner and do not). No gives her usual talk. Her real trade, every other NPC trade and link trades are unchanged.
+
+| Game | Output SHA-1 | Output CRC32 | Size |
+|---|---|---|---|
+| Black 2 | `80b10c4a81ae562eeb75e0701c7f4a2798a56d66` | `0E39E108` | 292960688 |
+| White 2 | `579015ed70a856dbaf696c4ba7665a2be0216c75` | `90BFF123` | 292621068 |
+
+Checked: each patch applies to its No-Intro dump and gives the output above; both ROMs boot on libmds from a save to the overworld; the changed trade callback was run from the patched ROMs in an ARM emulator (self trade: the party Pokemon is copied, the NPC Pokemon is not made, the evolution step runs with the trade method; NPC trade: unchanged path); the new script blocks were disassembled back. Not checked: playing it, or a PKHeX check of a Pokemon given in play (the gifts use the game's own unchanged give command). Builder: `block-sources/nds-gen4-5/builders/takeall-gen5/`.
