@@ -16,6 +16,30 @@ clean game):
 - **Any ability**: any Pokemon can have any of the 77 Gen 3 abilities, stored in PK3 byte `0x1E` exactly like the
   Emerald Un-Nerf (`0` = the normal ability from the PID bit, `2..77` = that ability; `1` and `78..255` are ignored).
 
+
+## 2026-12-08 update: post-game and Pokemon Center events in the default (untested)
+
+- **After the Champion, the post-game draft is part of the default.** 103 item, TM, HM, Master Ball and legendary
+  flags come back on every map load; at each Hall of Fame the game gives the EON TICKET if you do not own one (the
+  harbor then sails to Southern Island) and restarts the roaming Lati; Groudon or Kyogre can be fought again in the
+  Cave of Origin (details in `postgame-untested/README.md`). Ruby and Sapphire have no other ticket islands.
+- **A delivery man in every Pokemon Center 1F** gives one random real event Pokemon the save has not had yet (112).
+
+| Game | Output SHA-1 |
+|---|---|
+| Ruby | `b34f584dbaaa3e99ac563f7dc27367b9501cf19b` |
+| Sapphire | `8964b37f42ab25313ed4d0bbdc08bade0d22c5d3` |
+
+Rebuild: `block-sources/gba-gen3/builders/default/build_default.sh <game> <previous default output> <clean dump> <out> <work>`.
+It runs two lines, each of which can be commented out to leave that part out: the PC events layer
+(`builders/pcevents`) and the post-game layer (`builders/default/postgame_layer.py`, which applies `postgame-untested/<game>_Postgame_over_UnNerf.ips` and joins its
+Mystery Gift man to the ticket man). The previous default output is the one named in the update below this one.
+
+Checked (mGBA core, scripts injected into a save): the delivery man proof passes every check on each game, every
+delivered Pokemon passes PKHeX; the Mystery Gift man gives the tickets on the first talk and moves Altering Cave on
+the next ones (Emerald, FireRed, LeafGreen); the patches re-apply to the clean dumps. Not checked: playing it, the
+regeneration and legendaries on this build, the Ruby/Sapphire Hall of Fame ticket. Previous default output: f809c3f8... / 8e761248....
+
 ## Files
 
 | File | For | What |

@@ -67,11 +67,11 @@
         },
         {
           "path": "gen3_emerald/3_Emerald_Full_Hackmons_v3.ips",
-          "sha256": "7edfa48d07c761faeba21958365ad16aa4a5fc950726bcb0173fd1354d372b39",
-          "size": 2864,
+          "sha256": "c85c0630044857971e37fee3cb77416c714f611565472cc965dbe420540b6b26",
+          "size": 14019,
           "result": {
-            "sha1": "d2566ac2e584679b65995a7ba1e55107c94f07f7",
-            "crc32": "5C384486",
+            "sha1": "7fbeb1e36fc33abc081fd34cfdd1659ac40ba513",
+            "crc32": "C2DB7B1A",
             "size": 16777216
           },
           "records": {
@@ -85,7 +85,7 @@
           "feature": "all",
           "live_safe": true,
           "length_preserving": true,
-          "description": "Everything: patch 1 + patch 2 + the flash save-reliability fix; in-place code edits only. Rebuilt 2026-12-08 with take-all choices (untested): every starter in Birch's bag, all three Johto starters, both Mirage Tower fossils, both bikes, the DEEPSEA TOOTH and SCALE can all be taken (a full party sends a Pokemon to the PC box, a full box or bag refuses and the offer stays), and with no link partner the Cable Club trade counter offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. Rebuilt 2026-12-08 with catch every Pokemon (untested): SURSKIT, MEDITITE, MEDICHAM, ROSELIA, ZANGOOSE, LUNATONE and DUSCLOPS, which Ruby or Sapphire has wild and Emerald lacks, are also wild on the same maps at the Ruby or Sapphire levels and are caught as Ruby or Sapphire Pokemon (legal in PKHeX), and LATIAS and LATIOS are both rare on Route 120 at level 40 as Emerald roamers. Rebuilt 2026-12-08 with the event islands (untested): after the Hall of Fame the Mystery Gift man gives the EON TICKET, AURORA TICKET, MYSTIC TICKET and OLD SEA MAP (each once; a full bag refuses and the rest stay), and Mirage Island is there every day. The Faraway Island MEW is made Japanese (Japanese language and name, OT name cut to 5 characters), so PKHeX reads it as a legal Japanese Old Sea Map MEW.",
+          "description": "Everything: patch 1 + patch 2 + the flash save-reliability fix; in-place code edits only. Rebuilt 2026-12-08 with take-all choices (untested): every starter in Birch's bag, all three Johto starters, both Mirage Tower fossils, both bikes, the DEEPSEA TOOTH and SCALE can all be taken (a full party sends a Pokemon to the PC box, a full box or bag refuses and the offer stays), and with no link partner the Cable Club trade counter offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. Rebuilt 2026-12-08 with catch every Pokemon (untested): SURSKIT, MEDITITE, MEDICHAM, ROSELIA, ZANGOOSE, LUNATONE and DUSCLOPS, which Ruby or Sapphire has wild and Emerald lacks, are also wild on the same maps at the Ruby or Sapphire levels and are caught as Ruby or Sapphire Pokemon (legal in PKHeX), and LATIAS and LATIOS are both rare on Route 120 at level 40 as Emerald roamers. Rebuilt 2026-12-08 with the event islands (untested): after the Hall of Fame the Mystery Gift man gives the EON TICKET, AURORA TICKET, MYSTIC TICKET and OLD SEA MAP (each once; a full bag refuses and the rest stay), and Mirage Island is there every day. The Faraway Island MEW is made Japanese (Japanese language and name, OT name cut to 5 characters), so PKHeX reads it as a legal Japanese Old Sea Map MEW.; after the Champion the post-game draft is part of the default (items, TMs and legendaries come back; the Mystery Gift man gives the tickets, then moves Altering Cave), and a delivery man in every Pokemon Center gives one random real event Pokemon the save has not had yet",
           "container_note": "Classic IPS (24-bit offsets), in-place code edits only: no RLE, no truncation trailer, every record inside the 16 MiB image; the code cave at 0x37F260 lies in zero space. Same records for the No-Intro and the owner's dump (the README's md5 base).",
           "published_in": null
         },
@@ -139,11 +139,11 @@
       "files": [
         {
           "path": "gen3_frlg/1_FireRed_UnNerf.ips",
-          "sha256": "0bd7c4908b9d7176487c3f2e71eb73a10db6e037b5ccb20f8041cc7a89207864",
-          "size": 2987,
+          "sha256": "b8c48486532b4fe27b29f7de67ff45685ccf1ee37791ce7528a9f854fc1f0ba3",
+          "size": 15442,
           "result": {
-            "sha1": "ba92a4a09bc847a6f719810b58547e75bff78f81",
-            "crc32": "B011A033",
+            "sha1": "e5f12bf44a4cf703e3269c2384e841d0eb5a133e",
+            "crc32": "B11C7D23",
             "size": 16777216
           },
           "records": {
@@ -156,7 +156,7 @@
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Everything: the Union Room level-30 limit lifted (inviting or accepting a battle, and the party menu), the unreachable Battle Tower's level-50 cap, ban list and Species/Item Clause opened, the Soul Dew gate removed, and any ability from PK3 byte 0x1E (2-77, set in PKHaX); in-place code edits. Rebuilt 2026-12-08 with take-all choices (untested): every starter in Oak's lab, both Mt. Moon fossils, both Fighting Dojo Pokemon, and the Celadon EEVEE 5 times can all be taken (a full party sends a Pokemon to the PC box, a full box or bag refuses and the offer stays), and with no link partner the Cable Club trade counter offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. Rebuilt 2026-12-08 with catch every Pokemon (untested): each LeafGreen exclusive is also wild on the maps where LeafGreen has it, at the LeafGreen levels, and is caught as a LeafGreen Pokemon (legal in PKHeX). Rebuilt 2026-12-08 with the event islands (untested): after the Hall of Fame the Mystery Gift man gives the MYSTIC TICKET and AURORA TICKET (each once; a full bag refuses and the ticket stays).",
+          "description": "Everything: the Union Room level-30 limit lifted (inviting or accepting a battle, and the party menu), the unreachable Battle Tower's level-50 cap, ban list and Species/Item Clause opened, the Soul Dew gate removed, and any ability from PK3 byte 0x1E (2-77, set in PKHaX); in-place code edits. Rebuilt 2026-12-08 with take-all choices (untested): every starter in Oak's lab, both Mt. Moon fossils, both Fighting Dojo Pokemon, and the Celadon EEVEE 5 times can all be taken (a full party sends a Pokemon to the PC box, a full box or bag refuses and the offer stays), and with no link partner the Cable Club trade counter offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. Rebuilt 2026-12-08 with catch every Pokemon (untested): each LeafGreen exclusive is also wild on the maps where LeafGreen has it, at the LeafGreen levels, and is caught as a LeafGreen Pokemon (legal in PKHeX). Rebuilt 2026-12-08 with the event islands (untested): after the Hall of Fame the Mystery Gift man gives the MYSTIC TICKET and AURORA TICKET (each once; a full bag refuses and the ticket stays).; after the Champion the post-game draft is part of the default (items, TMs and legendaries come back; the Mystery Gift man gives the tickets, then moves Altering Cave), and a delivery man in every Pokemon Center gives one random real event Pokemon the save has not had yet",
           "container_note": "Classic IPS (24-bit offsets), in-place edits only: 222 records, 1869 bytes, no RLE, no truncation trailer, every record inside the 16 MiB image; the any-ability code sits in sUnusedWater (0x3E4874, 4 KiB of unreferenced data). Not live-safe: the recipe's live-safe subset is F1-F5 and the any-ability code (F6) is next boot only.",
           "published_in": null
         },
@@ -185,18 +185,18 @@
         },
         {
           "path": "gen3_frlg/bps/FireRed_UnNerf.bps",
-          "sha256": "53827a116212c10ed3958e0891ce054f1d8d9ba58d9b867b8b561435cd1540e8",
-          "size": 2514,
+          "sha256": "a3075eb32636604b680998a8cd70589cd15a756eb4a7adb40c88e837f436af23",
+          "size": 15119,
           "result": {
-            "sha1": "ba92a4a09bc847a6f719810b58547e75bff78f81",
-            "crc32": "B011A033",
+            "sha1": "e5f12bf44a4cf703e3269c2384e841d0eb5a133e",
+            "crc32": "B11C7D23",
             "size": 16777216
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Everything, as in 1_FireRed_UnNerf.ips, as a BPS that checks the CRC-32 of the file it is applied to. Rebuilt 2026-12-08 with take-all choices (untested): every starter in Oak's lab, both Mt. Moon fossils, both Fighting Dojo Pokemon, and the Celadon EEVEE 5 times can all be taken (a full party sends a Pokemon to the PC box, a full box or bag refuses and the offer stays), and with no link partner the Cable Club trade counter offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. Rebuilt 2026-12-08 with catch every Pokemon (untested): each LeafGreen exclusive is also wild on the maps where LeafGreen has it, at the LeafGreen levels, and is caught as a LeafGreen Pokemon (legal in PKHeX). Rebuilt 2026-12-08 with the event islands (untested): after the Hall of Fame the Mystery Gift man gives the MYSTIC TICKET and AURORA TICKET (each once; a full bag refuses and the ticket stays).",
+          "description": "Everything, as in 1_FireRed_UnNerf.ips, as a BPS that checks the CRC-32 of the file it is applied to. Rebuilt 2026-12-08 with take-all choices (untested): every starter in Oak's lab, both Mt. Moon fossils, both Fighting Dojo Pokemon, and the Celadon EEVEE 5 times can all be taken (a full party sends a Pokemon to the PC box, a full box or bag refuses and the offer stays), and with no link partner the Cable Club trade counter offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. Rebuilt 2026-12-08 with catch every Pokemon (untested): each LeafGreen exclusive is also wild on the maps where LeafGreen has it, at the LeafGreen levels, and is caught as a LeafGreen Pokemon (legal in PKHeX). Rebuilt 2026-12-08 with the event islands (untested): after the Hall of Fame the Mystery Gift man gives the MYSTIC TICKET and AURORA TICKET (each once; a full bag refuses and the ticket stays).; after the Champion the post-game draft is part of the default (items, TMs and legendaries come back; the Mystery Gift man gives the tickets, then moves Altering Cave), and a delivery man in every Pokemon Center gives one random real event Pokemon the save has not had yet",
           "container_note": "BPS keyed by CRC-32 to the clean rev 0 dump (source DD88761C, target 49855BCB); same size in and out.",
           "published_in": null
         }
@@ -224,11 +224,11 @@
       "files": [
         {
           "path": "gen3_frlg/1_LeafGreen_UnNerf.ips",
-          "sha256": "e354f3fa476b09f7011db71540f379603fdc94c4f7230e7237df9925a1402498",
-          "size": 2987,
+          "sha256": "64289ae8d1894bde06dc228f8e0abdefe622aebe1867036a9fe1261ce8990485",
+          "size": 15441,
           "result": {
-            "sha1": "90f68422d39b108c6ef46fa6bca3a560ff5d9fa1",
-            "crc32": "1BC891C0",
+            "sha1": "6ac3b31db288be6047c2c7baad7ce8b7d7e5ca2e",
+            "crc32": "E8D21B4C",
             "size": 16777216
           },
           "records": {
@@ -241,7 +241,7 @@
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Everything: the Union Room level-30 limit lifted (inviting or accepting a battle, and the party menu), the unreachable Battle Tower's level-50 cap, ban list and Species/Item Clause opened, the Soul Dew gate removed, and any ability from PK3 byte 0x1E (2-77, set in PKHaX); in-place code edits. Rebuilt 2026-12-08 with take-all choices (untested): every starter in Oak's lab, both Mt. Moon fossils, both Fighting Dojo Pokemon, and the Celadon EEVEE 5 times can all be taken (a full party sends a Pokemon to the PC box, a full box or bag refuses and the offer stays), and with no link partner the Cable Club trade counter offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. Rebuilt 2026-12-08 with catch every Pokemon (untested): each FireRed exclusive is also wild on the maps where FireRed has it, at the FireRed levels, and is caught as a FireRed Pokemon (legal in PKHeX). Rebuilt 2026-12-08 with the event islands (untested): after the Hall of Fame the Mystery Gift man gives the MYSTIC TICKET and AURORA TICKET (each once; a full bag refuses and the ticket stays).",
+          "description": "Everything: the Union Room level-30 limit lifted (inviting or accepting a battle, and the party menu), the unreachable Battle Tower's level-50 cap, ban list and Species/Item Clause opened, the Soul Dew gate removed, and any ability from PK3 byte 0x1E (2-77, set in PKHaX); in-place code edits. Rebuilt 2026-12-08 with take-all choices (untested): every starter in Oak's lab, both Mt. Moon fossils, both Fighting Dojo Pokemon, and the Celadon EEVEE 5 times can all be taken (a full party sends a Pokemon to the PC box, a full box or bag refuses and the offer stays), and with no link partner the Cable Club trade counter offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. Rebuilt 2026-12-08 with catch every Pokemon (untested): each FireRed exclusive is also wild on the maps where FireRed has it, at the FireRed levels, and is caught as a FireRed Pokemon (legal in PKHeX). Rebuilt 2026-12-08 with the event islands (untested): after the Hall of Fame the Mystery Gift man gives the MYSTIC TICKET and AURORA TICKET (each once; a full bag refuses and the ticket stays).; after the Champion the post-game draft is part of the default (items, TMs and legendaries come back; the Mystery Gift man gives the tickets, then moves Altering Cave), and a delivery man in every Pokemon Center gives one random real event Pokemon the save has not had yet",
           "container_note": "Classic IPS (24-bit offsets), in-place edits only: 221 records, 1874 bytes, no RLE, no truncation trailer, every record inside the 16 MiB image; the any-ability code sits in sUnusedWater (0x3E46B0, 4 KiB of unreferenced data). Not live-safe: the recipe's live-safe subset is F1-F5 and the any-ability code (F6) is next boot only.",
           "published_in": null
         },
@@ -270,18 +270,18 @@
         },
         {
           "path": "gen3_frlg/bps/LeafGreen_UnNerf.bps",
-          "sha256": "62a9548be9ca4c83eabecae8e175b408c0cd4eabbe5d0d3406e1a6afcb4db038",
-          "size": 2517,
+          "sha256": "f5718dc3f68683ba834f8bd017b95e9b74671a5dac34caae077ddc12dd8d9faa",
+          "size": 15123,
           "result": {
-            "sha1": "90f68422d39b108c6ef46fa6bca3a560ff5d9fa1",
-            "crc32": "1BC891C0",
+            "sha1": "6ac3b31db288be6047c2c7baad7ce8b7d7e5ca2e",
+            "crc32": "E8D21B4C",
             "size": 16777216
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Everything, as in 1_LeafGreen_UnNerf.ips, as a BPS that checks the CRC-32 of the file it is applied to. Rebuilt 2026-12-08 with take-all choices (untested): every starter in Oak's lab, both Mt. Moon fossils, both Fighting Dojo Pokemon, and the Celadon EEVEE 5 times can all be taken (a full party sends a Pokemon to the PC box, a full box or bag refuses and the offer stays), and with no link partner the Cable Club trade counter offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. Rebuilt 2026-12-08 with catch every Pokemon (untested): each FireRed exclusive is also wild on the maps where FireRed has it, at the FireRed levels, and is caught as a FireRed Pokemon (legal in PKHeX). Rebuilt 2026-12-08 with the event islands (untested): after the Hall of Fame the Mystery Gift man gives the MYSTIC TICKET and AURORA TICKET (each once; a full bag refuses and the ticket stays).",
+          "description": "Everything, as in 1_LeafGreen_UnNerf.ips, as a BPS that checks the CRC-32 of the file it is applied to. Rebuilt 2026-12-08 with take-all choices (untested): every starter in Oak's lab, both Mt. Moon fossils, both Fighting Dojo Pokemon, and the Celadon EEVEE 5 times can all be taken (a full party sends a Pokemon to the PC box, a full box or bag refuses and the offer stays), and with no link partner the Cable Club trade counter offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. Rebuilt 2026-12-08 with catch every Pokemon (untested): each FireRed exclusive is also wild on the maps where FireRed has it, at the FireRed levels, and is caught as a FireRed Pokemon (legal in PKHeX). Rebuilt 2026-12-08 with the event islands (untested): after the Hall of Fame the Mystery Gift man gives the MYSTIC TICKET and AURORA TICKET (each once; a full bag refuses and the ticket stays).; after the Champion the post-game draft is part of the default (items, TMs and legendaries come back; the Mystery Gift man gives the tickets, then moves Altering Cave), and a delivery man in every Pokemon Center gives one random real event Pokemon the save has not had yet",
           "container_note": "BPS keyed by CRC-32 to the clean rev 0 dump (source D69C96CC, target 8D5D5273); same size in and out.",
           "published_in": null
         }

@@ -30,12 +30,22 @@ VioletGymFalknerScript:
 	readvar VAR_BADGES
 	scall VioletGymActivateRockets
 .FightDone:
+IF DEF(UNC_POSTGAME)
+	sjump UnNerfVioletGymFalkner
+ELSE
 	checkevent EVENT_GOT_TM31_MUD_SLAP
+ENDC
 	iftrue .SpeechAfterTM
+IF DEF(UNC_POSTGAME)
+.UnNerfStory:
+ENDC
 	setevent EVENT_BEAT_BIRD_KEEPER_ROD
 	setevent EVENT_BEAT_BIRD_KEEPER_ABE
 	setmapscene ELMS_LAB, SCENE_ELMSLAB_NOOP
 	specialphonecall SPECIALCALL_ASSISTANT
+IF DEF(UNC_POSTGAME)
+.UnNerfGiveMudSlap:
+ENDC
 	writetext FalknerZephyrBadgeText
 	promptbutton
 	verbosegiveitem TM_MUD_SLAP

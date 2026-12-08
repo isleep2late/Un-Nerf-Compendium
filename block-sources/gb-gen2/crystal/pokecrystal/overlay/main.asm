@@ -726,3 +726,21 @@ INCLUDE "engine/link/unnerf_self_trade.asm"
 SECTION "Un-Nerf GS Ball Gate", ROMX, BANK[$5c]
 
 INCLUDE "engine/events/battle_tower/unnerf_gs_ball.asm"
+
+IF DEF(UNC_POSTGAME)
+
+SECTION "Un-Nerf Postgame Hook", ROMX, BANK[$41]
+
+INCLUDE "engine/overworld/unnerf_postgame_hook.asm"
+
+
+SECTION "Un-Nerf Postgame", ROMX, BANK[$41]
+
+INCLUDE "engine/overworld/unnerf_postgame.asm"
+
+
+SECTION "Un-Nerf Mystery Gift", ROMX, BANK[$09]
+
+INCLUDE "engine/link/unnerf_mystery_gift.asm"
+
+ENDC
