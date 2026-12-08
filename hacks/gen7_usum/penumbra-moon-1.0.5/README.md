@@ -1,5 +1,5 @@
 # Penumbra Moon Expanded 1.0.5 (Ultra Moon hack) + Un-Nerf
-**UNTESTED BETA (built 2026-10-23 with no in-game test; the owner asked for an untested beta first).**
+**UNTESTED BETA (built 2026-10-23; 1.2 update set added 2026-12-08 with no in-game test; the owner asked for an untested beta first).**
 
 The complete Ultra Sun / Ultra Moon Un-Nerf set (`gen7_usum/azahar-mods/00040000001B5100/all/`) carried over to
 Pokemon Penumbra Moon Expanded v1.0.5. Nothing here has been booted or played: the patch set was only re-applied to
@@ -91,14 +91,49 @@ Silvally (773) personal rows in the hack equal clean Ultra Moon (Normal type, 18
 
 ## Use
 
-- **Run it as v1.0, without the 1.2 update.** The update replaces `.code`, `Battle.cro` and `a/0/3/2` with files these
-  patches were not made for. This set is v1.0 only; a 1.2 set does not exist yet.
+- **v1.0 or the 1.2 update.** `all/` is for v1.0. With the 1.2 update installed, use `update-1.2/` (below) as well.
 - **Azahar `load/mods`:** copying `azahar-mods/00040000001B5100/all/` into `load/mods/00040000001B5100/` over the
   plain hack gives only the `.code` and `Battle.cro` features: Azahar skips `romfs_ext` files in sub-folders, so the
   Battle Tree rules (`a/1/4/1`) and the two descriptions (`a/0/3/2`) are not applied that way. Use the baked image
   for the whole set, and do not add the mods on top of the baked image.
 - Nothing in the set touches the save format; a save of the plain hack is expected to load in the Un-Nerf image
   (not tried).
+
+## The 1.2 update (UNTESTED, added 2026-12-08)
+
+`azahar-mods/00040000001B5100/update-1.2/` is the same Un-Nerf ported to the Ultra Moon v1.2 update. The update replaces `.code`, `Battle.cro` and
+`a/0/3/2` (not `a/1/4/1`), and the hack ships none of the first two, so these patches are keyed to the update's own
+files and serve the plain game with the update just as well.
+
+| patch | input size / CRC32 / SHA-1 | result CRC32 / SHA-1 |
+|---|---|---|
+| `azahar-mods/00040000001B5100/update-1.2/exefs/code.bps` (and `.ips`) | 5922816 / `061A17D2` / `d2f0a2f9b52b30fad092a63dc2b240dfd35506e9` | `60030735` / `a20fa3b7a2f02f3569ca8d284f9754540984fe07` |
+| `azahar-mods/00040000001B5100/update-1.2/romfs_ext/Battle.cro.bps` (and `.ips`) | 1298432 / `B0F91C1A` / `273803fc5c15daef2422b1576943428b2b62cf36` | `AC240E56` / `87acdf1822fe0f88b6088b821fe72c7d695bcd04` |
+| `azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/3/2.bps` | 2793156 / `C2FEF549` / `a5ddff4f5470f860697be4aaa5743689d71ec294` | `8F9AEDDF` / `9ac05a894f1e402ed2cd085876b676e6a0a9ee7d` |
+
+How the port was made: every record of the v1.0 `all/` patch was located in the 1.2 file by a unique match of the
+surrounding 64 to 512 bytes with branch offsets masked; every replaced word was checked to hold the v1.0 instruction
+(or, for a `bl`, a call to the same mapped function); every branch the patches write (hooks into the caves, the
+`b`/`bl` inside them) was re-encoded for its new address and its target mapped the same way. The `.code` cave moves
+from the v1.0 `.text` end to the 1.2 `.text` end (`0x4BB818`, zero padding inside the last mapped page); the
+`Battle.cro` Soul Dew handler moves from `0xFC980` to `0xFD030` (12 bytes after the 1.2 `.text` segment end, zero
+padding before the data segment at `0xFE000`, as in v1.0). Ultra Sun and Ultra Moon 1.2 share every patched offset.
+The two descriptions were rewritten in the update's own text archive with `gen7_usum/gametext.py`; banks 39 and 102
+change, nothing else.
+
+Use:
+
+- **Azahar `load/mods`:** copy `azahar-mods/00040000001B5100/update-1.2/exefs/` and `azahar-mods/00040000001B5100/update-1.2/romfs_ext/Battle.cro.*` into `load/mods/00040000001B5100/`. Azahar applies
+  them to the installed update's files. As with v1.0, the descriptions and the Battle Tree rules do not come through
+  this way.
+- **Baked:** bake the base image with `all/` as above (that gives the Battle Tree rules), then bake the update `.cia`:
+  `python3 complete_unnerf.py "Pokemon Ultra Moon v1.2 Update for Citra.cia" --mods azahar-mods/00040000001B5100/update-1.2 --out "Ultra Moon v1.2 Update [Un-Nerf UNTESTED].cia"`
+  and install that `.cia` instead of the plain update. This copy of `complete_unnerf.py` knows the update title ids;
+  that is its only change.
+- The post-game draft's v1.2 code patch is another `exefs/code` patch: Azahar takes one, so use one or the other.
+
+Checked: each patch applies to the file named above and gives the result above; the baked update `.cia` from the owner's
+plain update re-reads with that `.code` and those RomFS files. Not checked: no boot, no battle, no Battle Tree.
 
 ## Skipped
 

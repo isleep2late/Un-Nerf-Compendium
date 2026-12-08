@@ -7,6 +7,8 @@ TITLES = {
     0x000400000011C500: "Pokemon Alpha Sapphire",
     0x00040000001B5000: "Pokemon Ultra Sun",
     0x00040000001B5100: "Pokemon Ultra Moon",
+    0x0004000E001B5000: "Pokemon Ultra Sun 1.2 update",
+    0x0004000E001B5100: "Pokemon Ultra Moon 1.2 update",
 }
 CHUNK = 64 << 20
 
