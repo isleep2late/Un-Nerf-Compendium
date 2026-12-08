@@ -1,15 +1,36 @@
 # Black 2 / White 2
 
 * `POKESTAR.md` — the full patch (ban list, clauses, Arceus typing, Pokéstar validator fix, prop back-sprite fix) and how `bw2_nobanlist.py` + `tools/` rebuild it from a clean ROM.
-* `Black2_UnNerf_Pokestar.xdelta`, `White2_UnNerf_Pokestar.xdelta` — whole-ROM deltas keyed to the owner's dumps.
+* `Black2_UnNerf_Pokestar.xdelta`, `White2_UnNerf_Pokestar.xdelta` — whole-ROM deltas keyed to the No-Intro dumps (the one default, below).
 * `bps/` — the same targets as BPS keyed to the No-Intro dumps (`Pokemon - Black Version 2 ... .nds` CRC32 `D4427FD1`, `Pokemon - White Version 2 ... .nds` CRC32 `777EB04F`), plus xdeltas without secondary compression. Expected dump and target hashes: `bps/SOURCES.md`.
-* `live/` — the ban-list + clause removal alone as **in-place, length-preserving** patches (IPS32 + BPS per game) that can be applied to a running game; the Arceus and Pokéstar parts stay in the whole-ROM files. `live/README.md` has the record spans, base and result hashes.
+* `history/` — every older form, listed in no catalog: the `live/` NoBanList in-place patches, the `postgame-untested/` drafts (q5, caps/c1), `pcevents/` and `delivery/` PCEVENTS layers, and the old per-block add-ons (`history/addons/`).
 
-## Untested post-game draft (2026-12-01)
+## The one default (2026-12-08, untested in play)
 
-`postgame-untested/` holds an **UNTESTED DRAFT**, written and built but never played. A post-game patch tool for the Un-Nerf Black 2 and White 2 ROM: recurring legendaries, new-placement Victini, Keldeo, Meloetta and Genesect, the Key System keys. Note the Black 2 base mismatch in its README. Nothing above in this README changes. Read `postgame-untested/README.md` first and keep a backup of your save.
+There is one patch per game and nothing else to stack. `Black2_UnNerf_Pokestar.xdelta`, `White2_UnNerf_Pokestar.xdelta`, `bps/*_UnNerf_Pokestar.bps` and `bps/*_UnNerf_Pokestar.nocomp.xdelta` all apply to the No-Intro dumps and give:
 
-## Catch every Pokemon (2026-12-08, untested)
+| Game | Clean SHA-1 | Output SHA-1 | Output CRC32 | Size |
+|---|---|---|---|---|
+| Black 2 | `e51e6dfb8678a3d19dcd2a10691b96a569ca0abb` | `a61ddffceb6c1fb9c77b6c2fdf355c0360231672` | `004D78EF` | 289710372 |
+| White 2 | `b5d7490be7b415b8f1e672a53e978a9cc667e56a` | `1de2e20b91bf5c08cf270de6c01fc757409444d6` | `3E892598` | 289370916 |
+
+Built in one pass from the clean dump by `block-sources/nds-gen4-5/builders/unified/bw2.py`. Each line of its `STEPS` list is one feature; remove a line to leave that feature out:
+
+1. `UNNERF_POKESTAR`: ban list and clauses off, Arceus typing, Pokestar validator fix, prop back sprites (`bw2_nobanlist.py`).
+2. `CATCH_EVERY`: the other version's wild Pokemon (below).
+3. `TAKE_ALL`: take every one-of choice and trade with yourself (below).
+4. `POSTGAME`: after the Champion, the recurring legendaries, the new-placement Victini (Liberty Garden, Lv 15), the other version's Key System keys and the City key, the gifts (`postgame/gen5/gen5_postgame.py --no-choices`). The new-placement Keldeo, Meloetta and Genesect are left out because the PC event cards give those species.
+5. `PCEVENTS`: the deliveryman in every Pokemon Center hands out the 12 English event cards (Genesect, Meloetta, Metagross, Mewtwo, Dialga, Palkia, Giratina, Keldeo, Cloyster, Ludicolo, Deoxys, Smeargle) through the game's own Mystery Gift code, once each. The table now takes the English card of each event (the earlier build picked the Italian Smeargle card).
+6. `LEVEL255`: levels to 255, experience follows the curves; the party list, summary, PC box and battle party show 3-digit levels.
+7. `EVTOTAL`: the 510 EV total is lifted.
+8. `REMATCH`: after the first Champion win, gym leaders, Elite Four and Champion rebattle with generated MultiBot-style Hackmons teams (LIVE, made in the game), team tier = wins so far (levels 100/100/150/200/250/255).
+9. `FACILITY255`: Battle Subway, Trial House and PWT singles/doubles at level 255 for both sides.
+10. `FACILITYHACKMONS`: Subway/Trial House/PWT sets generated on the fly (LIVE), 255 EVs in each flagged stat.
+11. `GYMTEAMS`: first-fight gym leader, Elite Four and Champion teams are type-themed Hackmons teams (`block-sources/shared/gymteams`).
+
+The Day Care experience clamp in overlay 36 is left at its retail value so overlays 36, 166 and 330 stay byte-identical to the previous default (the capture wrapper at arm9 0x0200408C and the secure-area windows are unchanged too). Black 2 is now built from the No-Intro dump, so its Pokestar validator cave no longer sits in the arm9 secure area (the previous Black 2 default wrote 0x02004620-0x020046FF over an SDK stub at 0x02004666).
+
+## Catch every Pokemon (2026-12-08, untested; step CATCH_EVERY, the output table is that step alone)
 
 The default patches (`*_UnNerf_Pokestar.xdelta`, `bps/*_UnNerf_Pokestar.bps` and `.nocomp.xdelta`) now also put every wild entry the other version has and this one lacks on the same route, season and encounter type (grass, dark grass, shaking grass / dust clouds / shadows, surfing, fishing and their ripples), at the other version's levels, in a slot whose own species is duplicated in that group (no species leaves the wild). It is caught as the other version's Pokemon: a wrapper around the field overlay's wild-Pokemon creation sets only the origin game after the game's own creation (PID, IVs, nature, ability and gender are the game's own), and a wrapper around the capture met-data call puts that origin back after the game writes met location, date, level and ball. N's Pokemon and every other capture are unchanged. The marked slots use form bit 0x10, which the slot code keeps; out-of-range forms in unmarked slots are still cleared as before.
 
@@ -29,7 +50,7 @@ The capture wrapper is 58 bytes of Thumb code at arm9 0x0200408C-0x020040C5, in 
 
 Builder: `block-sources/nds-gen4-5/builders/exclusives-gen5/`.
 
-## Take every choice and trade with yourself (2026-12-08, untested)
+## Take every choice and trade with yourself (2026-12-08, untested; step TAKE_ALL, the output table is that step alone)
 
 The default patches now also:
 - **Take every one-of choice.** Bianca's starter case at the Aspertia lookout: talk to her again while she is there and take a starter you do not have yet. Lenora's Cover/Plume Fossil: talk to her in her study for the other one. The Battle Company boy's Miracle Seed / Mystic Water / Charcoal: talk again for the ones you have not received. Each extra uses the game's own give step (a full party or bag refuses; no PC-box path). Rivals still use the team of your first pick.

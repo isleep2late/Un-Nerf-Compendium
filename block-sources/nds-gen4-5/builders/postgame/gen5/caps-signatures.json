@@ -1,0 +1,1302 @@
+[
+ {
+  "game": "Black",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "arm9, running memory (OS default arena table, ITCM low end)",
+  "offset": "0x02086754",
+  "retail_hex": "2088ff01",
+  "patched_hex": "808cff01",
+  "what": "ITCM arena starts after the new code cave"
+ },
+ {
+  "game": "Black",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "arm9, running memory (literal pool)",
+  "offset": "0x02018540",
+  "retail_hex": "98631402",
+  "patched_hex": "2088ff01",
+  "what": "growth-table cache moved to the ITCM cave (257 entries)"
+ },
+ {
+  "game": "Black",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "arm9, running memory (literal pool)",
+  "offset": "0x02019BB8",
+  "retail_hex": "98631402",
+  "patched_hex": "2088ff01",
+  "what": "growth-table cache moved to the ITCM cave (257 entries)"
+ },
+ {
+  "game": "Black",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "romfs a/0/1/7 member 0, file offset in the member (table grows from 404 to 1028 bytes)",
+  "offset": "0x194",
+  "retail_hex": "",
+  "patched_hex": "9db80f0058311000",
+  "what": "growth curve 0 extended to level 255"
+ },
+ {
+  "game": "Black",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "romfs a/0/1/7 member 1, file offset in the member (table grows from 404 to 1028 bytes)",
+  "offset": "0x194",
+  "retail_hex": "",
+  "patched_hex": "c46e090034b70900",
+  "what": "growth curve 1 extended to level 255"
+ },
+ {
+  "game": "Black",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "romfs a/0/1/7 member 2, file offset in the member (table grows from 404 to 1028 bytes)",
+  "offset": "0x194",
+  "retail_hex": "",
+  "patched_hex": "5dc8190045e11a00",
+  "what": "growth curve 2 extended to level 255"
+ },
+ {
+  "game": "Black",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "romfs a/0/1/7 member 3, file offset in the member (table grows from 404 to 1028 bytes)",
+  "offset": "0x194",
+  "retail_hex": "",
+  "patched_hex": "baae100019341100",
+  "what": "growth curve 3 extended to level 255"
+ },
+ {
+  "game": "Black",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "romfs a/0/1/7 member 4, file offset in the member (table grows from 404 to 1028 bytes)",
+  "offset": "0x194",
+  "retail_hex": "",
+  "patched_hex": "b0930c0046f40c00",
+  "what": "growth curve 4 extended to level 255"
+ },
+ {
+  "game": "Black",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "romfs a/0/1/7 member 5, file offset in the member (table grows from 404 to 1028 bytes)",
+  "offset": "0x194",
+  "retail_hex": "",
+  "patched_hex": "c4a61300ae3d1400",
+  "what": "growth curve 5 extended to level 255"
+ },
+ {
+  "game": "Black",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "romfs a/0/1/7 member 6, file offset in the member (table grows from 404 to 1028 bytes)",
+  "offset": "0x194",
+  "retail_hex": "",
+  "patched_hex": "9db80f0058311000",
+  "what": "growth curve 6 extended to level 255"
+ },
+ {
+  "game": "Black",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "romfs a/0/1/7 member 7, file offset in the member (table grows from 404 to 1028 bytes)",
+  "offset": "0x194",
+  "retail_hex": "",
+  "patched_hex": "9db80f0058311000",
+  "what": "growth curve 7 extended to level 255"
+ },
+ {
+  "game": "Black",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "arm9, running memory (the ROM copy is BLZ-compressed)",
+  "offset": "0x02018536",
+  "retail_hex": "6529f6d3",
+  "patched_hex": "ff29f6d9",
+  "what": "CalcLevelByExp loop to level 255"
+ },
+ {
+  "game": "Black",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 93, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021C5384",
+  "retail_hex": "6428",
+  "patched_hex": "ff28",
+  "what": "battle: no experience at level 255 (was 100)"
+ },
+ {
+  "game": "Black",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 93, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021D69C4",
+  "retail_hex": "642a",
+  "patched_hex": "ff2a",
+  "what": "battle: level-up step below 255"
+ },
+ {
+  "game": "Black",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 93, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021D6B76",
+  "retail_hex": "6422",
+  "patched_hex": "ff22",
+  "what": "battle: experience cap is the level-255 value"
+ },
+ {
+  "game": "Black",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 94, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x0220714C",
+  "retail_hex": "6428",
+  "patched_hex": "ff28",
+  "what": "battle UI: experience bar check (b)"
+ },
+ {
+  "game": "Black",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 94, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x02207318",
+  "retail_hex": "6428",
+  "patched_hex": "ff28",
+  "what": "battle UI: experience bar check (c)"
+ },
+ {
+  "game": "Black",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 94, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x02207EAE",
+  "retail_hex": "642a",
+  "patched_hex": "ff2a",
+  "what": "battle UI: level-100 bar case moves to 255 (e)"
+ },
+ {
+  "game": "Black",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 94, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x022083D6",
+  "retail_hex": "6428",
+  "patched_hex": "ff28",
+  "what": "battle UI: level-100 bar case moves to 255 (f)"
+ },
+ {
+  "game": "Black",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 91, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021BDEBA",
+  "retail_hex": "6428",
+  "patched_hex": "ff28",
+  "what": "Rare Candy: usable below 255"
+ },
+ {
+  "game": "Black",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 91, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021BE408",
+  "retail_hex": "6428",
+  "patched_hex": "ff28",
+  "what": "Rare Candy: raises below 255"
+ },
+ {
+  "game": "Black",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 21, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021C3558",
+  "retail_hex": "6422",
+  "patched_hex": "ff22",
+  "what": "Day Care: experience clamp at level 255"
+ },
+ {
+  "game": "Black",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 93, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021CB5D2",
+  "retail_hex": "51436043090b",
+  "patched_hex": "2df63eebc046",
+  "what": "battle: experience ratio denominator in 64 bits"
+ },
+ {
+  "game": "Black",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "ITCM, running memory (code cave copied from the ARM9 autoload block)",
+  "offset": "0x01FF8C30",
+  "retail_hex": "",
+  "patched_hex": "942683e02226a0e1032a82e12336a0e11eff2fe1",
+  "what": "64-bit helper H2"
+ },
+ {
+  "game": "Black",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "ITCM, running memory (code cave copied from the ARM9 autoload block)",
+  "offset": "0x01FF8C50",
+  "retail_hex": "",
+  "patched_hex": "91328ce02316a0e10c1a81e1940000e01eff2fe1",
+  "what": "64-bit helper H3"
+ },
+ {
+  "game": "Black",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "EVTOTAL",
+  "where": "arm9, running memory (the ROM copy is BLZ-compressed)",
+  "offset": "0x02019898",
+  "retail_hex": "fe010000",
+  "patched_hex": "fa050000",
+  "what": "stat-setter 510 total (every EV write)"
+ },
+ {
+  "game": "Black",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "EVTOTAL",
+  "where": "overlay 91, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021BE2B0",
+  "retail_hex": "fe010000",
+  "patched_hex": "fa050000",
+  "what": "bag: vitamin/wing usable check 510 total"
+ },
+ {
+  "game": "Black",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "EVTOTAL",
+  "where": "overlay 91, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021BE9B8",
+  "retail_hex": "fe010000",
+  "patched_hex": "fa050000",
+  "what": "vitamin/wing/berry apply and Join Avenue dojo EV course 510 total"
+ },
+ {
+  "game": "Black",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "EVTOTAL",
+  "where": "romfs a/0/5/7 member 258 (field script), file offset in the member",
+  "offset": "0x79",
+  "retail_hex": "0100",
+  "patched_hex": "0400",
+  "what": "Effort Ribbon script: total 510 or more"
+ },
+ {
+  "game": "White",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "arm9, running memory (OS default arena table, ITCM low end)",
+  "offset": "0x0208676C",
+  "retail_hex": "2088ff01",
+  "patched_hex": "808cff01",
+  "what": "ITCM arena starts after the new code cave"
+ },
+ {
+  "game": "White",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "arm9, running memory (literal pool)",
+  "offset": "0x0201855C",
+  "retail_hex": "b8631402",
+  "patched_hex": "2088ff01",
+  "what": "growth-table cache moved to the ITCM cave (257 entries)"
+ },
+ {
+  "game": "White",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "arm9, running memory (literal pool)",
+  "offset": "0x02019BD4",
+  "retail_hex": "b8631402",
+  "patched_hex": "2088ff01",
+  "what": "growth-table cache moved to the ITCM cave (257 entries)"
+ },
+ {
+  "game": "White",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "romfs a/0/1/7 member 0, file offset in the member (table grows from 404 to 1028 bytes)",
+  "offset": "0x194",
+  "retail_hex": "",
+  "patched_hex": "9db80f0058311000",
+  "what": "growth curve 0 extended to level 255"
+ },
+ {
+  "game": "White",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "romfs a/0/1/7 member 1, file offset in the member (table grows from 404 to 1028 bytes)",
+  "offset": "0x194",
+  "retail_hex": "",
+  "patched_hex": "c46e090034b70900",
+  "what": "growth curve 1 extended to level 255"
+ },
+ {
+  "game": "White",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "romfs a/0/1/7 member 2, file offset in the member (table grows from 404 to 1028 bytes)",
+  "offset": "0x194",
+  "retail_hex": "",
+  "patched_hex": "5dc8190045e11a00",
+  "what": "growth curve 2 extended to level 255"
+ },
+ {
+  "game": "White",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "romfs a/0/1/7 member 3, file offset in the member (table grows from 404 to 1028 bytes)",
+  "offset": "0x194",
+  "retail_hex": "",
+  "patched_hex": "baae100019341100",
+  "what": "growth curve 3 extended to level 255"
+ },
+ {
+  "game": "White",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "romfs a/0/1/7 member 4, file offset in the member (table grows from 404 to 1028 bytes)",
+  "offset": "0x194",
+  "retail_hex": "",
+  "patched_hex": "b0930c0046f40c00",
+  "what": "growth curve 4 extended to level 255"
+ },
+ {
+  "game": "White",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "romfs a/0/1/7 member 5, file offset in the member (table grows from 404 to 1028 bytes)",
+  "offset": "0x194",
+  "retail_hex": "",
+  "patched_hex": "c4a61300ae3d1400",
+  "what": "growth curve 5 extended to level 255"
+ },
+ {
+  "game": "White",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "romfs a/0/1/7 member 6, file offset in the member (table grows from 404 to 1028 bytes)",
+  "offset": "0x194",
+  "retail_hex": "",
+  "patched_hex": "9db80f0058311000",
+  "what": "growth curve 6 extended to level 255"
+ },
+ {
+  "game": "White",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "romfs a/0/1/7 member 7, file offset in the member (table grows from 404 to 1028 bytes)",
+  "offset": "0x194",
+  "retail_hex": "",
+  "patched_hex": "9db80f0058311000",
+  "what": "growth curve 7 extended to level 255"
+ },
+ {
+  "game": "White",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "arm9, running memory (the ROM copy is BLZ-compressed)",
+  "offset": "0x02018552",
+  "retail_hex": "6529f6d3",
+  "patched_hex": "ff29f6d9",
+  "what": "CalcLevelByExp loop to level 255"
+ },
+ {
+  "game": "White",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 93, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021C53A4",
+  "retail_hex": "6428",
+  "patched_hex": "ff28",
+  "what": "battle: no experience at level 255 (was 100)"
+ },
+ {
+  "game": "White",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 93, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021D69E4",
+  "retail_hex": "642a",
+  "patched_hex": "ff2a",
+  "what": "battle: level-up step below 255"
+ },
+ {
+  "game": "White",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 93, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021D6B96",
+  "retail_hex": "6422",
+  "patched_hex": "ff22",
+  "what": "battle: experience cap is the level-255 value"
+ },
+ {
+  "game": "White",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 94, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x0220716C",
+  "retail_hex": "6428",
+  "patched_hex": "ff28",
+  "what": "battle UI: experience bar check (b)"
+ },
+ {
+  "game": "White",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 94, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x02207338",
+  "retail_hex": "6428",
+  "patched_hex": "ff28",
+  "what": "battle UI: experience bar check (c)"
+ },
+ {
+  "game": "White",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 94, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x02207ECE",
+  "retail_hex": "642a",
+  "patched_hex": "ff2a",
+  "what": "battle UI: level-100 bar case moves to 255 (e)"
+ },
+ {
+  "game": "White",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 94, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x022083F6",
+  "retail_hex": "6428",
+  "patched_hex": "ff28",
+  "what": "battle UI: level-100 bar case moves to 255 (f)"
+ },
+ {
+  "game": "White",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 91, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021BDEDA",
+  "retail_hex": "6428",
+  "patched_hex": "ff28",
+  "what": "Rare Candy: usable below 255"
+ },
+ {
+  "game": "White",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 91, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021BE428",
+  "retail_hex": "6428",
+  "patched_hex": "ff28",
+  "what": "Rare Candy: raises below 255"
+ },
+ {
+  "game": "White",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 21, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021C3570",
+  "retail_hex": "6422",
+  "patched_hex": "ff22",
+  "what": "Day Care: experience clamp at level 255"
+ },
+ {
+  "game": "White",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 93, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021CB5F2",
+  "retail_hex": "51436043090b",
+  "patched_hex": "2df62eebc046",
+  "what": "battle: experience ratio denominator in 64 bits"
+ },
+ {
+  "game": "White",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "ITCM, running memory (code cave copied from the ARM9 autoload block)",
+  "offset": "0x01FF8C30",
+  "retail_hex": "",
+  "patched_hex": "942683e02226a0e1032a82e12336a0e11eff2fe1",
+  "what": "64-bit helper H2"
+ },
+ {
+  "game": "White",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "ITCM, running memory (code cave copied from the ARM9 autoload block)",
+  "offset": "0x01FF8C50",
+  "retail_hex": "",
+  "patched_hex": "91328ce02316a0e10c1a81e1940000e01eff2fe1",
+  "what": "64-bit helper H3"
+ },
+ {
+  "game": "White",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "EVTOTAL",
+  "where": "arm9, running memory (the ROM copy is BLZ-compressed)",
+  "offset": "0x020198B4",
+  "retail_hex": "fe010000",
+  "patched_hex": "fa050000",
+  "what": "stat-setter 510 total (every EV write)"
+ },
+ {
+  "game": "White",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "EVTOTAL",
+  "where": "overlay 91, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021BE2D0",
+  "retail_hex": "fe010000",
+  "patched_hex": "fa050000",
+  "what": "bag: vitamin/wing usable check 510 total"
+ },
+ {
+  "game": "White",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "EVTOTAL",
+  "where": "overlay 91, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021BE9D8",
+  "retail_hex": "fe010000",
+  "patched_hex": "fa050000",
+  "what": "vitamin/wing/berry apply and Join Avenue dojo EV course 510 total"
+ },
+ {
+  "game": "White",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "EVTOTAL",
+  "where": "romfs a/0/5/7 member 258 (field script), file offset in the member",
+  "offset": "0x79",
+  "retail_hex": "0100",
+  "patched_hex": "0400",
+  "what": "Effort Ribbon script: total 510 or more"
+ },
+ {
+  "game": "Black 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "arm9, running memory (OS default arena table, ITCM low end)",
+  "offset": "0x0207B400",
+  "retail_hex": "a093ff01",
+  "patched_hex": "0098ff01",
+  "what": "ITCM arena starts after the new code cave"
+ },
+ {
+  "game": "Black 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "arm9, running memory (literal pool)",
+  "offset": "0x0201D570",
+  "retail_hex": "54121402",
+  "patched_hex": "a093ff01",
+  "what": "growth-table cache moved to the ITCM cave (257 entries)"
+ },
+ {
+  "game": "Black 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "arm9, running memory (literal pool)",
+  "offset": "0x0201EE44",
+  "retail_hex": "54121402",
+  "patched_hex": "a093ff01",
+  "what": "growth-table cache moved to the ITCM cave (257 entries)"
+ },
+ {
+  "game": "Black 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "romfs a/0/1/7 member 0, file offset in the member (table grows from 404 to 1028 bytes)",
+  "offset": "0x194",
+  "retail_hex": "",
+  "patched_hex": "9db80f0058311000",
+  "what": "growth curve 0 extended to level 255"
+ },
+ {
+  "game": "Black 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "romfs a/0/1/7 member 1, file offset in the member (table grows from 404 to 1028 bytes)",
+  "offset": "0x194",
+  "retail_hex": "",
+  "patched_hex": "c46e090034b70900",
+  "what": "growth curve 1 extended to level 255"
+ },
+ {
+  "game": "Black 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "romfs a/0/1/7 member 2, file offset in the member (table grows from 404 to 1028 bytes)",
+  "offset": "0x194",
+  "retail_hex": "",
+  "patched_hex": "5dc8190045e11a00",
+  "what": "growth curve 2 extended to level 255"
+ },
+ {
+  "game": "Black 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "romfs a/0/1/7 member 3, file offset in the member (table grows from 404 to 1028 bytes)",
+  "offset": "0x194",
+  "retail_hex": "",
+  "patched_hex": "baae100019341100",
+  "what": "growth curve 3 extended to level 255"
+ },
+ {
+  "game": "Black 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "romfs a/0/1/7 member 4, file offset in the member (table grows from 404 to 1028 bytes)",
+  "offset": "0x194",
+  "retail_hex": "",
+  "patched_hex": "b0930c0046f40c00",
+  "what": "growth curve 4 extended to level 255"
+ },
+ {
+  "game": "Black 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "romfs a/0/1/7 member 5, file offset in the member (table grows from 404 to 1028 bytes)",
+  "offset": "0x194",
+  "retail_hex": "",
+  "patched_hex": "c4a61300ae3d1400",
+  "what": "growth curve 5 extended to level 255"
+ },
+ {
+  "game": "Black 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "romfs a/0/1/7 member 6, file offset in the member (table grows from 404 to 1028 bytes)",
+  "offset": "0x194",
+  "retail_hex": "",
+  "patched_hex": "9db80f0058311000",
+  "what": "growth curve 6 extended to level 255"
+ },
+ {
+  "game": "Black 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "romfs a/0/1/7 member 7, file offset in the member (table grows from 404 to 1028 bytes)",
+  "offset": "0x194",
+  "retail_hex": "",
+  "patched_hex": "9db80f0058311000",
+  "what": "growth curve 7 extended to level 255"
+ },
+ {
+  "game": "Black 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "arm9, running memory (the ROM copy is BLZ-compressed)",
+  "offset": "0x0201D566",
+  "retail_hex": "6529f6d3",
+  "patched_hex": "ff29f6d9",
+  "what": "CalcLevelByExp loop to level 255"
+ },
+ {
+  "game": "Black 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "arm9, running memory (the ROM copy is BLZ-compressed)",
+  "offset": "0x0201EC20",
+  "retail_hex": "6422",
+  "patched_hex": "ff22",
+  "what": "experience add clamp at level 255"
+ },
+ {
+  "game": "Black 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 167, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021A8E9C",
+  "retail_hex": "6428",
+  "patched_hex": "ff28",
+  "what": "battle: no experience at level 255 (was 100)"
+ },
+ {
+  "game": "Black 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 167, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021BC1C4",
+  "retail_hex": "642a",
+  "patched_hex": "ff2a",
+  "what": "battle: level-up step below 255"
+ },
+ {
+  "game": "Black 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 167, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021BC376",
+  "retail_hex": "6422",
+  "patched_hex": "ff22",
+  "what": "battle: experience cap is the level-255 value"
+ },
+ {
+  "game": "Black 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 168, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021DFB0A",
+  "retail_hex": "6428",
+  "patched_hex": "ff28",
+  "what": "battle UI: experience bar check (a)"
+ },
+ {
+  "game": "Black 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 168, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021EFB32",
+  "retail_hex": "6428",
+  "patched_hex": "ff28",
+  "what": "battle UI: experience bar check (b)"
+ },
+ {
+  "game": "Black 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 168, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021EFD06",
+  "retail_hex": "6428",
+  "patched_hex": "ff28",
+  "what": "battle UI: experience bar check (c)"
+ },
+ {
+  "game": "Black 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 168, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021F0938",
+  "retail_hex": "6428",
+  "patched_hex": "ff28",
+  "what": "battle UI: experience bar check (d)"
+ },
+ {
+  "game": "Black 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 165, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021A252A",
+  "retail_hex": "6428",
+  "patched_hex": "ff28",
+  "what": "Rare Candy: usable below 255"
+ },
+ {
+  "game": "Black 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 165, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021A2A7C",
+  "retail_hex": "6428",
+  "patched_hex": "ff28",
+  "what": "Rare Candy: raises below 255"
+ },
+ {
+  "game": "Black 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 36, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021BD670",
+  "retail_hex": "6422",
+  "patched_hex": "ff22",
+  "what": "Day Care: experience clamp at level 255"
+ },
+ {
+  "game": "Black 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 59, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021E636E",
+  "retail_hex": "6428",
+  "patched_hex": "ff28",
+  "what": "Join Avenue dojo: level course usable below 255"
+ },
+ {
+  "game": "Black 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 59, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021E637E",
+  "retail_hex": "642d00d96425",
+  "patched_hex": "ff2d00d9ff25",
+  "what": "Join Avenue dojo: level course cap 255"
+ },
+ {
+  "game": "Black 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 72, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021E8CBE",
+  "retail_hex": "642e00dd6426",
+  "patched_hex": "ff2e00ddff26",
+  "what": "overlay 72 level gain cap 255"
+ },
+ {
+  "game": "Black 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 167, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021AF150",
+  "retail_hex": "7243120b0023",
+  "patched_hex": "4af62eebc046",
+  "what": "battle: experience ratio denominator in 64 bits"
+ },
+ {
+  "game": "Black 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "ITCM, running memory (code cave copied from the ARM9 autoload block)",
+  "offset": "0x01FF97B0",
+  "retail_hex": "",
+  "patched_hex": "942683e02226a0e1032a82e12336a0e11eff2fe1",
+  "what": "64-bit helper H2"
+ },
+ {
+  "game": "Black 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "ITCM, running memory (code cave copied from the ARM9 autoload block)",
+  "offset": "0x01FF97D0",
+  "retail_hex": "",
+  "patched_hex": "91328ce02316a0e10c1a81e1940000e01eff2fe1",
+  "what": "64-bit helper H3"
+ },
+ {
+  "game": "Black 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "EVTOTAL",
+  "where": "arm9, running memory (the ROM copy is BLZ-compressed)",
+  "offset": "0x0201E954",
+  "retail_hex": "fe010000",
+  "patched_hex": "fa050000",
+  "what": "stat-setter 510 total (every EV write)"
+ },
+ {
+  "game": "Black 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "EVTOTAL",
+  "where": "overlay 165, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021A2924",
+  "retail_hex": "fe010000",
+  "patched_hex": "fa050000",
+  "what": "bag: vitamin/wing usable check 510 total"
+ },
+ {
+  "game": "Black 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "EVTOTAL",
+  "where": "overlay 165, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021A3038",
+  "retail_hex": "fe010000",
+  "patched_hex": "fa050000",
+  "what": "vitamin/wing/berry apply and Join Avenue dojo EV course 510 total"
+ },
+ {
+  "game": "Black 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "EVTOTAL",
+  "where": "overlay 59, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021E7C6C",
+  "retail_hex": "fe010000",
+  "patched_hex": "fa050000",
+  "what": "vitamin/wing/berry apply and Join Avenue dojo EV course 510 total"
+ },
+ {
+  "game": "Black 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "EVTOTAL",
+  "where": "overlay 259, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x0219ECE8",
+  "retail_hex": "01d1",
+  "patched_hex": "01db",
+  "what": "Effort Ribbon check: total 510 or more"
+ },
+ {
+  "game": "Black 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "EVTOTAL",
+  "where": "overlay 259, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x0219ED74",
+  "retail_hex": "01d1",
+  "patched_hex": "01db",
+  "what": "EV judge lines: total 510 or more"
+ },
+ {
+  "game": "Black 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "EVTOTAL",
+  "where": "overlay 259, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x0219ED88",
+  "retail_hex": "01d1",
+  "patched_hex": "01db",
+  "what": "EV judge lines: total 510 or more"
+ },
+ {
+  "game": "White 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "arm9, running memory (OS default arena table, ITCM low end)",
+  "offset": "0x0207B42C",
+  "retail_hex": "a093ff01",
+  "patched_hex": "0098ff01",
+  "what": "ITCM arena starts after the new code cave"
+ },
+ {
+  "game": "White 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "arm9, running memory (literal pool)",
+  "offset": "0x0201D59C",
+  "retail_hex": "94121402",
+  "patched_hex": "a093ff01",
+  "what": "growth-table cache moved to the ITCM cave (257 entries)"
+ },
+ {
+  "game": "White 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "arm9, running memory (literal pool)",
+  "offset": "0x0201EE70",
+  "retail_hex": "94121402",
+  "patched_hex": "a093ff01",
+  "what": "growth-table cache moved to the ITCM cave (257 entries)"
+ },
+ {
+  "game": "White 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "romfs a/0/1/7 member 0, file offset in the member (table grows from 404 to 1028 bytes)",
+  "offset": "0x194",
+  "retail_hex": "",
+  "patched_hex": "9db80f0058311000",
+  "what": "growth curve 0 extended to level 255"
+ },
+ {
+  "game": "White 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "romfs a/0/1/7 member 1, file offset in the member (table grows from 404 to 1028 bytes)",
+  "offset": "0x194",
+  "retail_hex": "",
+  "patched_hex": "c46e090034b70900",
+  "what": "growth curve 1 extended to level 255"
+ },
+ {
+  "game": "White 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "romfs a/0/1/7 member 2, file offset in the member (table grows from 404 to 1028 bytes)",
+  "offset": "0x194",
+  "retail_hex": "",
+  "patched_hex": "5dc8190045e11a00",
+  "what": "growth curve 2 extended to level 255"
+ },
+ {
+  "game": "White 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "romfs a/0/1/7 member 3, file offset in the member (table grows from 404 to 1028 bytes)",
+  "offset": "0x194",
+  "retail_hex": "",
+  "patched_hex": "baae100019341100",
+  "what": "growth curve 3 extended to level 255"
+ },
+ {
+  "game": "White 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "romfs a/0/1/7 member 4, file offset in the member (table grows from 404 to 1028 bytes)",
+  "offset": "0x194",
+  "retail_hex": "",
+  "patched_hex": "b0930c0046f40c00",
+  "what": "growth curve 4 extended to level 255"
+ },
+ {
+  "game": "White 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "romfs a/0/1/7 member 5, file offset in the member (table grows from 404 to 1028 bytes)",
+  "offset": "0x194",
+  "retail_hex": "",
+  "patched_hex": "c4a61300ae3d1400",
+  "what": "growth curve 5 extended to level 255"
+ },
+ {
+  "game": "White 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "romfs a/0/1/7 member 6, file offset in the member (table grows from 404 to 1028 bytes)",
+  "offset": "0x194",
+  "retail_hex": "",
+  "patched_hex": "9db80f0058311000",
+  "what": "growth curve 6 extended to level 255"
+ },
+ {
+  "game": "White 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "romfs a/0/1/7 member 7, file offset in the member (table grows from 404 to 1028 bytes)",
+  "offset": "0x194",
+  "retail_hex": "",
+  "patched_hex": "9db80f0058311000",
+  "what": "growth curve 7 extended to level 255"
+ },
+ {
+  "game": "White 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "arm9, running memory (the ROM copy is BLZ-compressed)",
+  "offset": "0x0201D592",
+  "retail_hex": "6529f6d3",
+  "patched_hex": "ff29f6d9",
+  "what": "CalcLevelByExp loop to level 255"
+ },
+ {
+  "game": "White 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "arm9, running memory (the ROM copy is BLZ-compressed)",
+  "offset": "0x0201EC4C",
+  "retail_hex": "6422",
+  "patched_hex": "ff22",
+  "what": "experience add clamp at level 255"
+ },
+ {
+  "game": "White 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 167, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021A8EDC",
+  "retail_hex": "6428",
+  "patched_hex": "ff28",
+  "what": "battle: no experience at level 255 (was 100)"
+ },
+ {
+  "game": "White 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 167, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021BC204",
+  "retail_hex": "642a",
+  "patched_hex": "ff2a",
+  "what": "battle: level-up step below 255"
+ },
+ {
+  "game": "White 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 167, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021BC3B6",
+  "retail_hex": "6422",
+  "patched_hex": "ff22",
+  "what": "battle: experience cap is the level-255 value"
+ },
+ {
+  "game": "White 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 168, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021DFB4A",
+  "retail_hex": "6428",
+  "patched_hex": "ff28",
+  "what": "battle UI: experience bar check (a)"
+ },
+ {
+  "game": "White 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 168, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021EFB72",
+  "retail_hex": "6428",
+  "patched_hex": "ff28",
+  "what": "battle UI: experience bar check (b)"
+ },
+ {
+  "game": "White 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 168, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021EFD46",
+  "retail_hex": "6428",
+  "patched_hex": "ff28",
+  "what": "battle UI: experience bar check (c)"
+ },
+ {
+  "game": "White 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 168, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021F0978",
+  "retail_hex": "6428",
+  "patched_hex": "ff28",
+  "what": "battle UI: experience bar check (d)"
+ },
+ {
+  "game": "White 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 165, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021A256A",
+  "retail_hex": "6428",
+  "patched_hex": "ff28",
+  "what": "Rare Candy: usable below 255"
+ },
+ {
+  "game": "White 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 165, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021A2ABC",
+  "retail_hex": "6428",
+  "patched_hex": "ff28",
+  "what": "Rare Candy: raises below 255"
+ },
+ {
+  "game": "White 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 36, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021BD6A8",
+  "retail_hex": "6422",
+  "patched_hex": "ff22",
+  "what": "Day Care: experience clamp at level 255"
+ },
+ {
+  "game": "White 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 59, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021E63AE",
+  "retail_hex": "6428",
+  "patched_hex": "ff28",
+  "what": "Join Avenue dojo: level course usable below 255"
+ },
+ {
+  "game": "White 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 59, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021E63BE",
+  "retail_hex": "642d00d96425",
+  "patched_hex": "ff2d00d9ff25",
+  "what": "Join Avenue dojo: level course cap 255"
+ },
+ {
+  "game": "White 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 72, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021E8CFE",
+  "retail_hex": "642e00dd6426",
+  "patched_hex": "ff2e00ddff26",
+  "what": "overlay 72 level gain cap 255"
+ },
+ {
+  "game": "White 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "overlay 167, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021AF190",
+  "retail_hex": "7243120b0023",
+  "patched_hex": "4af60eebc046",
+  "what": "battle: experience ratio denominator in 64 bits"
+ },
+ {
+  "game": "White 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "ITCM, running memory (code cave copied from the ARM9 autoload block)",
+  "offset": "0x01FF97B0",
+  "retail_hex": "",
+  "patched_hex": "942683e02226a0e1032a82e12336a0e11eff2fe1",
+  "what": "64-bit helper H2"
+ },
+ {
+  "game": "White 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "LEVEL255",
+  "where": "ITCM, running memory (code cave copied from the ARM9 autoload block)",
+  "offset": "0x01FF97D0",
+  "retail_hex": "",
+  "patched_hex": "91328ce02316a0e10c1a81e1940000e01eff2fe1",
+  "what": "64-bit helper H3"
+ },
+ {
+  "game": "White 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "EVTOTAL",
+  "where": "arm9, running memory (the ROM copy is BLZ-compressed)",
+  "offset": "0x0201E980",
+  "retail_hex": "fe010000",
+  "patched_hex": "fa050000",
+  "what": "stat-setter 510 total (every EV write)"
+ },
+ {
+  "game": "White 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "EVTOTAL",
+  "where": "overlay 165, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021A2964",
+  "retail_hex": "fe010000",
+  "patched_hex": "fa050000",
+  "what": "bag: vitamin/wing usable check 510 total"
+ },
+ {
+  "game": "White 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "EVTOTAL",
+  "where": "overlay 165, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021A3078",
+  "retail_hex": "fe010000",
+  "patched_hex": "fa050000",
+  "what": "vitamin/wing/berry apply and Join Avenue dojo EV course 510 total"
+ },
+ {
+  "game": "White 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "EVTOTAL",
+  "where": "overlay 59, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x021E7CAC",
+  "retail_hex": "fe010000",
+  "patched_hex": "fa050000",
+  "what": "vitamin/wing/berry apply and Join Avenue dojo EV course 510 total"
+ },
+ {
+  "game": "White 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "EVTOTAL",
+  "where": "overlay 259, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x0219ED28",
+  "retail_hex": "01d1",
+  "patched_hex": "01db",
+  "what": "Effort Ribbon check: total 510 or more"
+ },
+ {
+  "game": "White 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "EVTOTAL",
+  "where": "overlay 259, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x0219EDB4",
+  "retail_hex": "01d1",
+  "patched_hex": "01db",
+  "what": "EV judge lines: total 510 or more"
+ },
+ {
+  "game": "White 2",
+  "revision": "USA/Europe (NDSi Enhanced)",
+  "block": "EVTOTAL",
+  "where": "overlay 259, running memory while loaded (ROM copy stored uncompressed and moved)",
+  "offset": "0x0219EDC8",
+  "retail_hex": "01d1",
+  "patched_hex": "01db",
+  "what": "EV judge lines: total 510 or more"
+ }
+]

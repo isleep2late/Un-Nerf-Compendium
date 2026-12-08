@@ -170,6 +170,7 @@ def build_rematch(rom, fam, gj, with_level255):
     T, tfnt, tver = narc_parse(rom.file(TRD[fam][0]))
     P, pfnt, pver = narc_parse(rom.file(TRD[fam][1]))
     X, xfnt, xver = narc_parse(rom.file('a/0/0/2'))
+    xshared = os.environ.get('E2_SHARE_TEXT') == '1'
     names = text_decode(X[NAMES[fam]])
     n_names0 = len(names)
     if len(names) != len(T) or len(P) != len(T):
@@ -307,7 +308,7 @@ def build_rematch(rom, fam, gj, with_level255):
                          message_copied=bool(msg)))
     X[NAMES[fam]] = text_append(X[NAMES[fam]], names[n_names0:])
     files = {scr_path: narc_build([bytes(x) for x in S], sfnt, sver), TRD[fam][0]: narc_build(T, tfnt, tver),
-             TRD[fam][1]: narc_build(P, pfnt, pver), 'a/0/0/2': narc_build(X, xfnt, xver)}
+             TRD[fam][1]: narc_build(P, pfnt, pver), 'a/0/0/2': narc_build(X, xfnt, xver, xshared)}
     return files, readme, rows, dict(n_trainers_before=n0, n_trainers_after=len(T))
 
 

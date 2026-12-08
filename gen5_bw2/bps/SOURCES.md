@@ -1,5 +1,7 @@
 # Black2 / White2 UnNerf_Pokestar as BPS keyed to the No-Intro dumps
 
+**2026-12-08:** the targets are now the one default built by `block-sources/nds-gen4-5/builders/unified/bw2.py`; the notes below about the owner's dumps describe the older builds.
+
 The shipped xdeltas were built against the owner's `Black 2.nds` / `White 2.nds`
 (SHA-1 `5da09a39424f1a76c52a3eebad9b5e8dcacb71ba` / `332c5758e8bef5be2c167e9fa69a14bbdbf3c435`). The
 White 2 delta also decodes against the No-Intro dump; the Black 2 delta does not (xdelta checksum
@@ -11,9 +13,9 @@ creating the patch and it is expected.
 | | name | size | SHA-1 | CRC32 |
 |---|---|---|---|---|
 | B2 source | `Pokemon - Black Version 2 (USA, Europe) (NDSi Enhanced).nds` (No-Intro) | 536870912 | `e51e6dfb8678a3d19dcd2a10691b96a569ca0abb` | `D4427FD1` |
-| B2 target | `Black2_UNNERF_NOCLAUSE_ARCEUSTYPE_POKESTAR.nds` | 288070064 | `1ebef39b04ad770012dd6cbdf3e6a7027dee1ffb` | `90A04C35` |
+| B2 target | the one default (`../README.md`) | 289710372 | `a61ddffceb6c1fb9c77b6c2fdf355c0360231672` | `004D78EF` |
 | W2 source | `Pokemon - White Version 2 (USA, Europe) (NDSi Enhanced).nds` (No-Intro) | 536870912 | `b5d7490be7b415b8f1e672a53e978a9cc667e56a` | `777EB04F` |
-| W2 target | `White2_UNNERF_NOCLAUSE_ARCEUSTYPE_POKESTAR.nds` | 287730444 | `375697833616c91a88e2cff6c9862bb06dc5dbe7` | `D123ACDD` |
+| W2 target | the one default (`../README.md`) | 289370916 | `1de2e20b91bf5c08cf270de6c01fc757409444d6` | `3E892598` |
 
 Both targets are byte-for-byte what the shipped xdeltas produce from the owner's dumps and what
 `bw2_nobanlist.py` builds from them (the White 2 target is the same from the No-Intro dump). Feature list:
