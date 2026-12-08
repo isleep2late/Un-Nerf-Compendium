@@ -11,8 +11,8 @@ There is one patch per game and nothing else to stack. `Black2_UnNerf_Pokestar.x
 
 | Game | Clean SHA-1 | Output SHA-1 | Output CRC32 | Size |
 |---|---|---|---|---|
-| Black 2 | `e51e6dfb8678a3d19dcd2a10691b96a569ca0abb` | `a61ddffceb6c1fb9c77b6c2fdf355c0360231672` | `004D78EF` | 289710372 |
-| White 2 | `b5d7490be7b415b8f1e672a53e978a9cc667e56a` | `1de2e20b91bf5c08cf270de6c01fc757409444d6` | `3E892598` | 289370916 |
+| Black 2 | `e51e6dfb8678a3d19dcd2a10691b96a569ca0abb` | `6030e079ef530b2350cb3757c93603c454531efd` | `6D05C331` | 289710372 |
+| White 2 | `b5d7490be7b415b8f1e672a53e978a9cc667e56a` | `c76385396fd692483e05843c15265102905faa4d` | `2416B8F7` | 289370916 |
 
 Built in one pass from the clean dump by `block-sources/nds-gen4-5/builders/unified/bw2.py`. Each line of its `STEPS` list is one feature; remove a line to leave that feature out:
 
