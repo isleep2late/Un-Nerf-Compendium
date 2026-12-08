@@ -64,7 +64,7 @@ def bps_apply(patch, source):
     return bytes(out)
 
 
-def ips_apply(patch, source):
+def ips_apply(patch, source, grow=False):
     if patch[:5] != b"PATCH":
         raise PatchError("not an IPS patch")
     out = bytearray(source); i = 5
@@ -74,6 +74,8 @@ def ips_apply(patch, source):
             rl = int.from_bytes(patch[i:i + 2], "big"); data = bytes([patch[i + 2]]) * rl; i += 3
         else:
             data = patch[i:i + sz]; i += sz
+        if off + len(data) > len(out) and grow:
+            out.extend(bytes(off + len(data) - len(out)))
         if off + len(data) > len(out):
             raise PatchError("IPS record writes past the end of the file")
         out[off:off + len(data)] = data
@@ -82,7 +84,7 @@ def ips_apply(patch, source):
 
 def apply_patch(path, source, resize=False):
     data = open(path, "rb").read()
-    out = bps_apply(data, source) if path.endswith(".bps") else ips_apply(data, source)
+    out = bps_apply(data, source) if path.endswith(".bps") else ips_apply(data, source, resize)
     if len(out) != len(source) and not resize:
         raise PatchError("%s changes the file size; only same-size patches are supported" % path)
     return out
@@ -443,9 +445,23 @@ def main():
     raw_code = c.read_exefs(".code")
     code = blz_decompress(raw_code) if c.compressed else raw_code
     new_code = code
+    exh_path = os.path.join(mods, "exheader.bin")
+    new_exh = open(exh_path, "rb").read() if os.path.isfile(exh_path) else None
+    if new_exh is None and os.path.isfile(exh_path + ".bps"):
+        exh_path += ".bps"
+        try:
+            new_exh = bps_apply(open(exh_path, "rb").read(), bytes(c.exh))
+        except PatchError as e:
+            raise SystemExit("[abort] exheader: %s. Nothing was written." % e)
+    if new_exh is not None:
+        if len(new_exh) != 0x800:
+            raise SystemExit("exheader.bin is %d bytes, expected 2048. Nothing was written." % len(new_exh))
+        if new_exh[:0x10] != bytes(c.exh[:0x10]):
+            raise SystemExit("exheader.bin is not this title's exheader. Nothing was written.")
+        print("[exheader] %s: %08X -> %08X" % (os.path.relpath(exh_path, mods), crc(bytes(c.exh)), crc(new_exh)))
     try:
         if code_patch:
-            new_code = apply_patch(code_patch, code)
+            new_code = apply_patch(code_patch, code, new_exh is not None)
             print("[code] %s: .code %08X -> %08X" % (os.path.relpath(code_patch, mods), crc(code), crc(new_code)))
         rf = RomFS(src, c.ncch + c.romfs_rel)
         table = rf.files()
@@ -464,14 +480,17 @@ def main():
         raise SystemExit("[abort] %s. Nothing was written." % e)
     plan = None
     grow = any(len(n) != len(x) for _o, x, n in edits)
+    relayout = c.compressed or len(new_code) != len(code) or (new_exh is not None and new_exh != bytes(c.exh))
+    if new_exh is not None:
+        c.exh = bytearray(new_exh)
     if grow:
         if c.kind != "3ds":
             raise SystemExit("a RomFS file grows; a .cia cannot be relaid out by this tool, use the .3ds dump. Nothing was written.")
         new_exefs = build_exefs(c, new_code)
         print("[plan] RomFS rebuilt: %d file(s) change size" % sum(1 for _o, x, n in edits if len(n) != len(x)))
-    elif c.compressed:
+    elif relayout:
         if c.kind != "3ds":
-            raise SystemExit("a .cia whose .code is compressed is not supported (its content would have to grow); use the .3ds dump. Nothing was written.")
+            raise SystemExit("a .cia whose .code is compressed or whose .code or exheader changes is not supported; use the .3ds dump. Nothing was written.")
         new_exefs = build_exefs(c, new_code)
         plan = plan_3ds(c, len(new_exefs))
         print("[plan] .code stored uncompressed: RomFS and later partitions move by 0x%X bytes%s"

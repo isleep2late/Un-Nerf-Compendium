@@ -218,3 +218,13 @@ trader's offer is not used up, so self-trade can repeat. A trader whose own trad
 ## Untested post-game draft (2026-12-01)
 
 `postgame-untested/` holds an **UNTESTED DRAFT**, written and built but never played. Azahar mod folders (Un-Nerf plus a post-game code cave, version 1.0): Zygarde, Mewtwo and Snorlax come back after the Champion. Nothing above in this README changes. Read `postgame-untested/README.md` first and keep a backup of your save.
+
+## Unified default (2026-12-08, UNTESTED in play)
+
+The default folders (`v1.0/all` and `v1.5/all`) now hold one patch per file with everything folded in: Un-Nerf, catch every Pokemon, take every choice (all Kalos and Kanto starters, both fossils, the three birds), Master Ball again, trade with yourself, the post-game (variant `all`), LEVEL255, EVTOTAL, FACILITY255, FACILITYHACKMONS (LIVE), REMATCH (LIVE; the rematch tier is min(won rematches, 5): levels 100, 100, 150, 200, 250, 255, then 255) and type-themed hackmons first-fight teams (level 255) for the Gym Leaders, Elite Four and Champion.
+
+- `exefs/code.ips` is longer than the retail `.code` (the LIVE generator region); it needs `exheader.bin.bps` (Azahar; `luma/exheader.bin.bps` for Luma). The old `.bps`/`.ips` pairs are gone: one patch per file.
+- Builder: `block-sources/3ds-gen6-7/builders/unify-gen6/unify6.py` (the unify-gen7 switches: `--postgame`, `--blocks`, `--rematch-mode`, `--facility-mode`, `--rematch-pick`, `--rematch-source`, `--gymteams`, `--gym-level`); checks in `check6.py`, image bake check in `bake6.py`.
+- `complete_unnerf.py` now applies `exheader.bin.bps` and a `.code` patch that grows the file (.3ds only).
+- The `features/` single patches and the post-game and add-on folders are unchanged.
+- X/Y 1.0: the .text page padding is full (Un-Nerf + catch every Pokemon at 0x53BF40), so the post-game cave sits in 0x200 bytes reserved at the end of the LIVE region (0x675660), which crt0 makes executable before any game code runs.

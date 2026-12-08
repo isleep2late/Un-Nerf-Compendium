@@ -126,6 +126,10 @@ def self_trade(key, clean, code):
     return dict(cases=len([x for x in out if " PASS " in x or " FAIL " in x]), bad=bad, lines=out)
 
 
+def growth_path(key):
+    return "a/0/1/6"
+
+
 def level255(L, key, code, growth):
     from unicorn import Uc, UC_ARCH_ARM, UC_MODE_ARM, UC_HOOK_CODE
     from unicorn.arm_const import UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2, UC_ARM_REG_SP, UC_ARM_REG_LR, UC_ARM_REG_PC
@@ -142,6 +146,7 @@ def level255(L, key, code, growth):
     while u32(code, lfe - BASE) != 0xE92D4070:
         lfe -= 4
     glob = u32(code, efl + 0x18 - BASE)
+    poff = next((u32(code, a - BASE) & 0xFFF for a in range(efl, efl + 0x18, 4) if (u32(code, a - BASE) & 0xFFFFF000) == 0xE5900000), 0x14)
     calls = []
     a = lfe
     while a < loop:
@@ -169,7 +174,7 @@ def level255(L, key, code, growth):
             GR, RET = H + 0x2000, H + 0x8000
             if not (BASE <= glob < BASE + sz):
                 raise U.Refused("growth pointer %X outside code" % glob)
-            mu.mem_write(glob + 0x14, struct.pack("<I", GR))
+            mu.mem_write(glob + poff, struct.pack("<I", GR))
             mu.mem_write(GR + 8, tables[curve])
 
             def hook(u, addr, size, ud):
@@ -265,7 +270,7 @@ def main(argv):
         c["default_kept"] = check_default(L, key, os.path.join(a.defaults, U.default_dir(key)), res, clean)
         c["catch_every"] = catch_every(key, clean, code)
         c["self_trade"] = self_trade(key, clean, code)
-        growth = res.get("romfs_ext/a/0/1/6")
+        growth = res.get("romfs_ext/" + growth_path(key))
         if growth:
             c["level255"] = level255(L, key, code, growth)
             c["level255_clean_code_control_curves_ok"] = level255(L, key, clean, growth)["curves_ok"]
