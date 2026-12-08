@@ -32,7 +32,7 @@ import sig  # noqa: E402
 
 LG = "/home/gyarados/AI/is2l-cloud/unc-gbjp/work/rematch/livegen-q14"
 BLOB = os.path.join(LG, "build", "3ds-arm", "livegen.bin")
-REMATCH_DIR = "/home/gyarados/AI/is2l-cloud/unc-gbjp/work/rematch/out"
+REMATCH_DIR = os.environ.get("REMATCH_DIR", "/home/gyarados/AI/is2l-cloud/unc-gbjp/work/rematch/out")
 EXH_DIR = os.path.join(HERE, "exh")
 PAGE = 0x1000
 BASE = 0x100000
