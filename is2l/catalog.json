@@ -11258,11 +11258,11 @@
       "files": [
         {
           "path": "gen4_dp/postgame-untested/q4/bps/Diamond_UnNerf_Postgame.bps",
-          "sha256": "32807bb82ed5578e17090911c17a05bcd6e5d85b10244c6c23049d2f996cc431",
-          "size": 76639,
+          "sha256": "813948fe71d7f3178462bbb62ff0796469499866037fe6f6cd95bab0570c5249",
+          "size": 76646,
           "result": {
-            "sha1": "689221c95bf32f77d5066a78d2c9de9ba9296e8c",
-            "crc32": "42631C26",
+            "sha1": "30a524bcc603e83accfb664a9d262ec3cc6ce98e",
+            "crc32": "1987AA57",
             "size": 67108864
           },
           "target": "rom",
@@ -11293,18 +11293,18 @@
       "platform": "nds",
       "base": {
         "name": "Pokemon Diamond + Un-Nerf",
-        "sha1": "382215d7a3a4af40ffdddafc9d226d48711cc97c",
-        "crc32": "862DFC69",
+        "sha1": "597a6f77068312e5634bee82ee3870bc71967a34",
+        "crc32": "DDC94A18",
         "size": 67108864
       },
       "files": [
         {
           "path": "gen4_dp/postgame-untested/q4/bps/Diamond_Postgame_over_UnNerf.bps",
-          "sha256": "59983185c414fdb2202981408adac93dcb4fb5b202e313311815b1becc9bedb3",
-          "size": 76414,
+          "sha256": "2617583aba0a2b537da5f80b691aa2e12cafd0510013bdf485a5a327f56c0505",
+          "size": 76422,
           "result": {
-            "sha1": "689221c95bf32f77d5066a78d2c9de9ba9296e8c",
-            "crc32": "42631C26",
+            "sha1": "30a524bcc603e83accfb664a9d262ec3cc6ce98e",
+            "crc32": "1987AA57",
             "size": 67108864
           },
           "target": "rom",
@@ -11341,11 +11341,11 @@
       "files": [
         {
           "path": "gen4_dp/postgame-untested/q4/bps/Diamond_UnNerf_AllStarters.bps",
-          "sha256": "04895363a62f394ed905f9942dc9d5ea0eec6d3dbc89374cb36705e4bc51d884",
-          "size": 65702,
+          "sha256": "534709d10d0a183cb51e99c2fe9b4450422f56f10fead1944e4547f9cde70d70",
+          "size": 65709,
           "result": {
-            "sha1": "5677336e14e011b6c53d16a820a508c15b1d5c78",
-            "crc32": "57A22A53",
+            "sha1": "d9886cc18868cba618d4be5f0f45bb89d1e2e4e1",
+            "crc32": "0C469C22",
             "size": 67108864
           },
           "target": "rom",
@@ -11376,18 +11376,18 @@
       "platform": "nds",
       "base": {
         "name": "Pokemon Diamond + Un-Nerf",
-        "sha1": "382215d7a3a4af40ffdddafc9d226d48711cc97c",
-        "crc32": "862DFC69",
+        "sha1": "597a6f77068312e5634bee82ee3870bc71967a34",
+        "crc32": "DDC94A18",
         "size": 67108864
       },
       "files": [
         {
           "path": "gen4_dp/postgame-untested/q4/bps/Diamond_AllStarters_over_UnNerf.bps",
-          "sha256": "8a38c4d8ab5e5a52c9a032a371c9fe02af0670b9daa2d32be71895c3856fa698",
-          "size": 65475,
+          "sha256": "761ce0cdae498de050f468c63c1fcaddd67c828ebcc8af833688188078596418",
+          "size": 65484,
           "result": {
-            "sha1": "5677336e14e011b6c53d16a820a508c15b1d5c78",
-            "crc32": "57A22A53",
+            "sha1": "d9886cc18868cba618d4be5f0f45bb89d1e2e4e1",
+            "crc32": "0C469C22",
             "size": 67108864
           },
           "target": "rom",
@@ -11424,11 +11424,11 @@
       "files": [
         {
           "path": "gen4_dp/postgame-untested/q4/bps/Pearl_UnNerf_Postgame.bps",
-          "sha256": "d180bd9a04646919c3afa45ce2712929d0ced5cd955abf83b835c927312ae716",
-          "size": 76639,
+          "sha256": "03e620bfef7ac9fedcf25ed722bcf56b1f774ce5b25ea676e505aa663fe6f812",
+          "size": 76646,
           "result": {
-            "sha1": "e32a2f5aba474902fda0b3c70a7e5b51e075c005",
-            "crc32": "160231A5",
+            "sha1": "43308f0e5fc878e68c1265702f6a4fc45191ae2e",
+            "crc32": "A5037FEE",
             "size": 67108864
           },
           "target": "rom",
@@ -11459,18 +11459,18 @@
       "platform": "nds",
       "base": {
         "name": "Pokemon Pearl + Un-Nerf",
-        "sha1": "d625d95f69e43f278f6141c37694c6a3ce0d5a02",
-        "crc32": "D24CD1EA",
+        "sha1": "861cffe78ed09d0897fc772709d5b4792831c80e",
+        "crc32": "614D9FA1",
         "size": 67108864
       },
       "files": [
         {
           "path": "gen4_dp/postgame-untested/q4/bps/Pearl_Postgame_over_UnNerf.bps",
-          "sha256": "f6243391e7370e195570f663f69e3c0eeb07d1cd99f767f9f7eea0843035e3e2",
-          "size": 76414,
+          "sha256": "8f012c81471637940119cbe79f49e9d09e4e9f604f0d6fe3f1fead24d7f50050",
+          "size": 76422,
           "result": {
-            "sha1": "e32a2f5aba474902fda0b3c70a7e5b51e075c005",
-            "crc32": "160231A5",
+            "sha1": "43308f0e5fc878e68c1265702f6a4fc45191ae2e",
+            "crc32": "A5037FEE",
             "size": 67108864
           },
           "target": "rom",
@@ -11507,11 +11507,11 @@
       "files": [
         {
           "path": "gen4_dp/postgame-untested/q4/bps/Pearl_UnNerf_AllStarters.bps",
-          "sha256": "c9a7c322a7d6a979711ffb72b606d5aef10e48e7e1fe6a09a054d9067edefeb6",
-          "size": 65702,
+          "sha256": "d02ec8284e183864331376523c1b1fe9ee112ad4dca6ecb1d902c482b674eada",
+          "size": 65709,
           "result": {
-            "sha1": "b9d92fba15f7bdf3da42383aa3ed9c813a5bf71a",
-            "crc32": "03C307D0",
+            "sha1": "32f6a6277860f797585449994681a9f86adae724",
+            "crc32": "B0C2499B",
             "size": 67108864
           },
           "target": "rom",
@@ -11542,18 +11542,18 @@
       "platform": "nds",
       "base": {
         "name": "Pokemon Pearl + Un-Nerf",
-        "sha1": "d625d95f69e43f278f6141c37694c6a3ce0d5a02",
-        "crc32": "D24CD1EA",
+        "sha1": "861cffe78ed09d0897fc772709d5b4792831c80e",
+        "crc32": "614D9FA1",
         "size": 67108864
       },
       "files": [
         {
           "path": "gen4_dp/postgame-untested/q4/bps/Pearl_AllStarters_over_UnNerf.bps",
-          "sha256": "ac8fe01e58f6276a5b5e97dd727e2802fe5e3273f65bfc8499ca818d27385903",
-          "size": 65475,
+          "sha256": "75227211a16e5036a251edf370f676bf042b55c3fa1a74c08001c076a8b471e8",
+          "size": 65484,
           "result": {
-            "sha1": "b9d92fba15f7bdf3da42383aa3ed9c813a5bf71a",
-            "crc32": "03C307D0",
+            "sha1": "32f6a6277860f797585449994681a9f86adae724",
+            "crc32": "B0C2499B",
             "size": 67108864
           },
           "target": "rom",
@@ -12058,11 +12058,11 @@
       "files": [
         {
           "path": "gen4_dp/postgame-untested/bps/Diamond_UnNerf_Postgame.bps",
-          "sha256": "c8b8d597cf2e5a97a8eaf4a97afcbeda9476f912c947111811552ea6c06bf283",
-          "size": 20833,
+          "sha256": "27fcc820870f9a502f7a6848a81b1d00614a2841ce4f3cbbf2ffcd050e32491f",
+          "size": 20840,
           "result": {
-            "sha1": "7e8a10a9f47bc890d199cfa78de144d14f50a948",
-            "crc32": "95F50332",
+            "sha1": "a28369032724fbded9799cca1fab6604b340731d",
+            "crc32": "CE11B543",
             "size": 67108864
           },
           "target": "rom",
@@ -12093,18 +12093,18 @@
       "platform": "nds",
       "base": {
         "name": "Pokemon Diamond + Un-Nerf",
-        "sha1": "382215d7a3a4af40ffdddafc9d226d48711cc97c",
-        "crc32": "862DFC69",
+        "sha1": "597a6f77068312e5634bee82ee3870bc71967a34",
+        "crc32": "DDC94A18",
         "size": 67108864
       },
       "files": [
         {
           "path": "gen4_dp/postgame-untested/bps/Diamond_Postgame_over_UnNerf.bps",
-          "sha256": "ecd0ae2995029f1848d68729abdb9a5b7c686ec0db08d6a7b0bec816a57346c0",
-          "size": 20608,
+          "sha256": "2c27d32ba6b3c72a2ec21bcf3d1f511fb6a3c53e2e84f7560638215e2f537724",
+          "size": 20616,
           "result": {
-            "sha1": "7e8a10a9f47bc890d199cfa78de144d14f50a948",
-            "crc32": "95F50332",
+            "sha1": "a28369032724fbded9799cca1fab6604b340731d",
+            "crc32": "CE11B543",
             "size": 67108864
           },
           "target": "rom",
@@ -12141,11 +12141,11 @@
       "files": [
         {
           "path": "gen4_dp/postgame-untested/bps/Pearl_UnNerf_Postgame.bps",
-          "sha256": "960ebff4df6e041d2e2a415dc577bf283a19473ae2573a3d308234a6cde83ef1",
-          "size": 20833,
+          "sha256": "6af242f116c3f215aafc99feec6a93a349e344844c2a3587d7b3b59dc02a5317",
+          "size": 20840,
           "result": {
-            "sha1": "c54f01f9f70e55dc62e2edbe9895d6cfcde6fa18",
-            "crc32": "C1942EB1",
+            "sha1": "474923d82769350eb96277a4ad5f25f538f19efb",
+            "crc32": "729560FA",
             "size": 67108864
           },
           "target": "rom",
@@ -12176,18 +12176,18 @@
       "platform": "nds",
       "base": {
         "name": "Pokemon Pearl + Un-Nerf",
-        "sha1": "d625d95f69e43f278f6141c37694c6a3ce0d5a02",
-        "crc32": "D24CD1EA",
+        "sha1": "861cffe78ed09d0897fc772709d5b4792831c80e",
+        "crc32": "614D9FA1",
         "size": 67108864
       },
       "files": [
         {
           "path": "gen4_dp/postgame-untested/bps/Pearl_Postgame_over_UnNerf.bps",
-          "sha256": "798770179096274bfc8d054c41a4c4abf3abb20da18eccfd4a88c3ccd4758d53",
-          "size": 20608,
+          "sha256": "96b70b9db0c3a1c72bad8c2c71d95b6b0e704f5a1ab815c2e6eae1fc418a06bc",
+          "size": 20616,
           "result": {
-            "sha1": "c54f01f9f70e55dc62e2edbe9895d6cfcde6fa18",
-            "crc32": "C1942EB1",
+            "sha1": "474923d82769350eb96277a4ad5f25f538f19efb",
+            "crc32": "729560FA",
             "size": 67108864
           },
           "target": "rom",
@@ -22597,11 +22597,11 @@
       "files": [
         {
           "path": "gen4_dp/postgame-untested/caps/c1/bps/Diamond_UnNerf_Postgame_Caps.bps",
-          "sha256": "a7b826848c27abf548dd7e8693ed0ec70e2166bc59647af00ad4a681a64a0314",
-          "size": 82016,
+          "sha256": "d5adcadd07139f0e996e76e0446a4a30505615abd24ae551ba6b4b4840cd9cf2",
+          "size": 82023,
           "result": {
-            "sha1": "00d9f2b70e7aaa3f8311f3e0b4066cf8bdbbab0a",
-            "crc32": "03384511",
+            "sha1": "227655055c082e5b5e79378a1aeef2b036651d2d",
+            "crc32": "58DCF360",
             "size": 67108864
           },
           "target": "rom",
@@ -22614,11 +22614,11 @@
         },
         {
           "path": "gen4_dp/postgame-untested/caps/c1/bps/Diamond_UnNerf_Postgame_Level255.bps",
-          "sha256": "03344c93e0eb7291ae0f1e22ea21622f8f3229218034306ba3c47f0b4e0a4c8a",
-          "size": 82001,
+          "sha256": "de3308dc1e6ab75c20e258621679e9b92a1e78eea8f07f0221f36b75ac555263",
+          "size": 82008,
           "result": {
-            "sha1": "ada2ad995a6b480fbc1707d3eea8daa059fdae95",
-            "crc32": "92222A92",
+            "sha1": "6f92ef90fbb3a5577fa35e67de874a90b13fb3f4",
+            "crc32": "C9C69CE3",
             "size": 67108864
           },
           "target": "rom",
@@ -22631,11 +22631,11 @@
         },
         {
           "path": "gen4_dp/postgame-untested/caps/c1/bps/Diamond_UnNerf_Postgame_EvTotal.bps",
-          "sha256": "9ac301e7fe41117b01a0909599edc2117ad0419b85aee0049af62c6efdda06de",
-          "size": 76656,
+          "sha256": "6c8782a2bb870a2e757f58006ba843f0b24b021502fc187d6c7e7acc2d22cfc9",
+          "size": 76663,
           "result": {
-            "sha1": "26795b2fbb7d48c7edc3820dcaa1f95d5754ff43",
-            "crc32": "D37973A5",
+            "sha1": "b0e347300622b32a5a6a32c2757d1ca7afd10546",
+            "crc32": "889DC5D4",
             "size": 67108864
           },
           "target": "rom",
@@ -22668,18 +22668,18 @@
       "platform": "nds",
       "base": {
         "name": "Pokemon Diamond + Un-Nerf with the post-game (q4)",
-        "sha1": "689221c95bf32f77d5066a78d2c9de9ba9296e8c",
-        "crc32": "42631C26",
+        "sha1": "30a524bcc603e83accfb664a9d262ec3cc6ce98e",
+        "crc32": "1987AA57",
         "size": 67108864
       },
       "files": [
         {
           "path": "gen4_dp/postgame-untested/caps/c1/bps/Diamond_Caps_over_UnNerf_Postgame.bps",
-          "sha256": "1d170cadbff7bbde0522b265db9fb9f84e2cecbb361f11ddedadc33495f19268",
-          "size": 5426,
+          "sha256": "9597c2408bc726f208a0583db95886fa315666af6ae46612dd2dfdb482975d93",
+          "size": 5434,
           "result": {
-            "sha1": "00d9f2b70e7aaa3f8311f3e0b4066cf8bdbbab0a",
-            "crc32": "03384511",
+            "sha1": "227655055c082e5b5e79378a1aeef2b036651d2d",
+            "crc32": "58DCF360",
             "size": 67108864
           },
           "target": "rom",
@@ -22692,11 +22692,11 @@
         },
         {
           "path": "gen4_dp/postgame-untested/caps/c1/bps/Diamond_Level255_over_UnNerf_Postgame.bps",
-          "sha256": "e2fa5d9c29fd0f6f6fc565aff42514e349b83184a98b5ab4dde9908bb9f83915",
-          "size": 5411,
+          "sha256": "5e9a0eec10ef089436c0a80c1717f735e27c0f38166ad26800fc91fd742e315f",
+          "size": 5419,
           "result": {
-            "sha1": "ada2ad995a6b480fbc1707d3eea8daa059fdae95",
-            "crc32": "92222A92",
+            "sha1": "6f92ef90fbb3a5577fa35e67de874a90b13fb3f4",
+            "crc32": "C9C69CE3",
             "size": 67108864
           },
           "target": "rom",
@@ -22709,11 +22709,11 @@
         },
         {
           "path": "gen4_dp/postgame-untested/caps/c1/bps/Diamond_EvTotal_over_UnNerf_Postgame.bps",
-          "sha256": "cc1c394c088d6e20377d02dfa62ee8c0908aae7c51e56f90a63263e553289240",
-          "size": 48,
+          "sha256": "6cd7aabbbb664b02c2c26978c4beea8adf97fcd8d38a008b7ea71ca556056bc8",
+          "size": 56,
           "result": {
-            "sha1": "26795b2fbb7d48c7edc3820dcaa1f95d5754ff43",
-            "crc32": "D37973A5",
+            "sha1": "b0e347300622b32a5a6a32c2757d1ca7afd10546",
+            "crc32": "889DC5D4",
             "size": 67108864
           },
           "target": "rom",
@@ -22751,11 +22751,11 @@
       "files": [
         {
           "path": "gen4_dp/postgame-untested/caps/c1/bps/Pearl_UnNerf_Postgame_Caps.bps",
-          "sha256": "e45d1caa220f7f477d5914ff5a76f57bc1b130ac25f6bea5fc164eecd1c4b489",
-          "size": 82016,
+          "sha256": "730aa9671952efb3140b99fb1894187c0dc14c39533a9c078537c0f590e13c92",
+          "size": 82023,
           "result": {
-            "sha1": "33cf86bcd914324a35e6db2be5e5e2ddbda7abab",
-            "crc32": "57596892",
+            "sha1": "080a60164a7b4021453c16bab483e29232e0de78",
+            "crc32": "E45826D9",
             "size": 67108864
           },
           "target": "rom",
@@ -22768,11 +22768,11 @@
         },
         {
           "path": "gen4_dp/postgame-untested/caps/c1/bps/Pearl_UnNerf_Postgame_Level255.bps",
-          "sha256": "99b92666c4634d7eeb1276ff175b94ffa29ae43dedf877bf5efba16fc73cc519",
-          "size": 82001,
+          "sha256": "c9b1cba0a898a0350b10c6ac647a1ee134061fec5516bbe9e75bfed7a6d5bd52",
+          "size": 82008,
           "result": {
-            "sha1": "25330d5fbd34d72743ae025d8ed16b38290a475f",
-            "crc32": "C6430711",
+            "sha1": "12b04789f7fdf5fa1c3b18cea1813a39e30f9b0d",
+            "crc32": "7542495A",
             "size": 67108864
           },
           "target": "rom",
@@ -22785,11 +22785,11 @@
         },
         {
           "path": "gen4_dp/postgame-untested/caps/c1/bps/Pearl_UnNerf_Postgame_EvTotal.bps",
-          "sha256": "998b9b2265b5256102f42bdaea449523e33e53ed3e69b6944c440d76d93ded58",
-          "size": 76656,
+          "sha256": "a161a41074dddab087fc0e1fae805e2b58e62880a3af1e9ce07fa9f71a95e46f",
+          "size": 76663,
           "result": {
-            "sha1": "172339c4a04e38de8589980eb93e85fd93950515",
-            "crc32": "87185E26",
+            "sha1": "3afcc25656a78f7d6f9a0d30e00d9e7b52480d49",
+            "crc32": "3419106D",
             "size": 67108864
           },
           "target": "rom",
@@ -22822,18 +22822,18 @@
       "platform": "nds",
       "base": {
         "name": "Pokemon Pearl + Un-Nerf with the post-game (q4)",
-        "sha1": "e32a2f5aba474902fda0b3c70a7e5b51e075c005",
-        "crc32": "160231A5",
+        "sha1": "43308f0e5fc878e68c1265702f6a4fc45191ae2e",
+        "crc32": "A5037FEE",
         "size": 67108864
       },
       "files": [
         {
           "path": "gen4_dp/postgame-untested/caps/c1/bps/Pearl_Caps_over_UnNerf_Postgame.bps",
-          "sha256": "8ee8480f5279fbbd3a270e12b9fae0d7c2c9865cfed58dce0e8ea6fcf499fc22",
-          "size": 5426,
+          "sha256": "b9b265be083dd0b02748a1f5e97c5c217ecfd1b080b88ab7bb77e0fedf012de0",
+          "size": 5434,
           "result": {
-            "sha1": "33cf86bcd914324a35e6db2be5e5e2ddbda7abab",
-            "crc32": "57596892",
+            "sha1": "080a60164a7b4021453c16bab483e29232e0de78",
+            "crc32": "E45826D9",
             "size": 67108864
           },
           "target": "rom",
@@ -22846,11 +22846,11 @@
         },
         {
           "path": "gen4_dp/postgame-untested/caps/c1/bps/Pearl_Level255_over_UnNerf_Postgame.bps",
-          "sha256": "bf6823c748cbc62ce0ea7c6bbf85be49b1beda7d038e721eee8e802f7c3c8879",
-          "size": 5411,
+          "sha256": "2afe1378728e02bd2421d6f4b5c2f9a728aaebb27ad6a48aa6de8d664d21c23f",
+          "size": 5419,
           "result": {
-            "sha1": "25330d5fbd34d72743ae025d8ed16b38290a475f",
-            "crc32": "C6430711",
+            "sha1": "12b04789f7fdf5fa1c3b18cea1813a39e30f9b0d",
+            "crc32": "7542495A",
             "size": 67108864
           },
           "target": "rom",
@@ -22863,11 +22863,11 @@
         },
         {
           "path": "gen4_dp/postgame-untested/caps/c1/bps/Pearl_EvTotal_over_UnNerf_Postgame.bps",
-          "sha256": "c48518b39628586ca7996ec09c445d68cd546f77f9b423755f3642a5cbbf0e8b",
-          "size": 48,
+          "sha256": "4f106b77b63dd5f38b553132fa3dc4f68d00cdff473faf1613e626dd10ea52ad",
+          "size": 56,
           "result": {
-            "sha1": "172339c4a04e38de8589980eb93e85fd93950515",
-            "crc32": "87185E26",
+            "sha1": "3afcc25656a78f7d6f9a0d30e00d9e7b52480d49",
+            "crc32": "3419106D",
             "size": 67108864
           },
           "target": "rom",

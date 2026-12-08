@@ -5,8 +5,8 @@ Built for both games: the existing `../dp_unnerf.py` ran unchanged as step 1, th
 scripts on top of it. The BPS round trip passed and every edited script parses back (76 edited maps, 0 failures per
 game). The game was never booted.
 
-**Base:** the post-game stacks on the Un-Nerf output of the patches one folder up (`382215d7...` Diamond,
-`d625d95f...` Pearl). `bps/*_Postgame_over_UnNerf.bps` take that output; `bps/*_UnNerf_Postgame.bps` take the clean
+**Base:** the post-game stacks on the Un-Nerf output of the patches one folder up (`597a6f77...` Diamond,
+`861cffe7...` Pearl, with clause-6). `bps/*_Postgame_over_UnNerf.bps` take that output; `bps/*_UnNerf_Postgame.bps` take the clean
 dump and do both in one step.
 
 ## What it does after the Champion (flag 0x964)
@@ -27,10 +27,10 @@ A new on-entry script in each target map runs before the map's own one (skipped 
 
 | File | Applies to | What |
 |---|---|---|
-| `bps/Diamond_UnNerf_Postgame.bps` | clean Diamond | Un-Nerf + post-game (443115 bytes) |
-| `bps/Diamond_Postgame_over_UnNerf.bps` | Diamond Un-Nerf output `382215d7...` | post-game only (442890 bytes) |
-| `bps/Pearl_UnNerf_Postgame.bps` | clean Pearl | Un-Nerf + post-game (443115 bytes) |
-| `bps/Pearl_Postgame_over_UnNerf.bps` | Pearl Un-Nerf output `d625d95f...` | post-game only (442890 bytes) |
+| `bps/Diamond_UnNerf_Postgame.bps` | clean Diamond | Un-Nerf + post-game (20840 bytes) |
+| `bps/Diamond_Postgame_over_UnNerf.bps` | Diamond Un-Nerf output `597a6f77...` | post-game only (20616 bytes) |
+| `bps/Pearl_UnNerf_Postgame.bps` | clean Pearl | Un-Nerf + post-game (20840 bytes) |
+| `bps/Pearl_Postgame_over_UnNerf.bps` | Pearl Un-Nerf output `861cffe7...` | post-game only (20616 bytes) |
 | `source/tools/` | | `build_postgame.py` (the edits), `dpscript.py` (script assembler/disassembler), `romfs.py`, `bps.py`, `verify.py`, `cmdsizes.*`, study tools |
 | `source/build.sh`, `source/pokediamond-map_header.diff`, `source/*_report.json` | | the build, the one C change (4 maps get their own level-script file), per-map edit logs |
 
@@ -43,9 +43,13 @@ rebuilt script archive is placed at the end of the ROM.
 | | file | SHA-1 | CRC32 |
 |---|---|---|---|
 | Diamond input | `Pokemon - Diamond Version (USA) (Rev 5).nds` | `a46233d8b79a69ea87aa295a0efad5237d02841e` | `84427823` |
-| Diamond output | Un-Nerf + post-game | `d45e82784a3ddc014763f3b5302f49ebee350b1b` | `136e53d1` |
+| Diamond output | Un-Nerf + post-game | `a28369032724fbded9799cca1fab6604b340731d` | `CE11B543` |
 | Pearl input | `Pokemon - Pearl Version (USA) (Rev 5).nds` | `99083bf15ec7c6b81b4ba241ee10abd9e80999ac` | `E2D87EBF` |
-| Pearl output | Un-Nerf + post-game | `75695bc6858bd32a8ec3037683075a6d363d9b20` | `470f7e52` |
+| Pearl output | Un-Nerf + post-game | `474923d82769350eb96277a4ad5f25f538f19efb` | `729560FA` |
+
+Rebuilt 2026-12-07 for clause-6 (the Battle Tower species+item counter, `../README.md`): each output is the previous
+post-game output with only the 4 clause-6 bytes changed. The `q4/` and `caps/c1/` files were rebuilt the same way; the
+`caps/c1` `_over_UnNerf_Postgame` files take the q4 post-game output (Diamond `30a524bc...`, Pearl `43308f0e...`).
 
 Apply with Floating IPS (flips), Rom Patcher JS or any BPS tool; the BPS refuses a wrong input. The ROM stays 64 MiB.
 
