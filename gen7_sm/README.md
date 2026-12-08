@@ -183,6 +183,35 @@ Not covered: hidden or island-scan species, Ultra Beasts and other statics (the 
 Ultra Space or other non-table encounters. A traded egg of one of the six species from the other game would keep
 that game as its origin when hatched (the wrapper cannot tell it from a capture).
 
+## Take every choice (UNTESTED, 2026-12-08)
+
+Part of `all` since 2026-12-08 (local branch): Hala offers the two starters you did not pick. Talk to him again
+after you have your own starter (the party needs room); each talk gives the next one. This is the post-game draft's
+`hala` / `hala_zone` design (`block-sources/3ds-gen6-7/builders/postgame/gen67/tools-q7/designs7.py`), applied to the
+clean global scripts (`a/0/9/2`) and to the zone archive on top of the catch-every encounter tables
+(builder: `block-sources/3ds-gen6-7/builders/takeall-gen7/choices7.py`). Every retail instruction is kept in order.
+
+Both archives grow (a/0/9/2 by about 2 KB, the zone archive by a few hundred bytes), so the patches are BPS only and
+`complete_unnerf.py` now rebuilds the RomFS when a file changes size (moving the data and recomputing every hash
+level; with no edits the rebuilt RomFS is byte-identical to the dump's). Files: `all/romfs_ext/a/0/9/2.bps`, the
+zone archive's `all` patch (encounters plus Hala), `features/choices.a-0-9-2.bps`, `features/choices.<zone>.bps`
+(Hala zone script alone). Not done: the Route 8 fossil shop (both sets), the Master Ball again; Type: Null and Cosmog
+are single gifts.
+
+Checked: each patch re-applied to the clean files; images baked with `complete_unnerf.py` from the clean dumps, with
+`a/0/9/2` and the zone archive equal to the built files, every other RomFS file the dump's or the Un-Nerf's.
+
+| File | SHA-1 |
+|---|---|
+| Sun 1.0 `a/0/9/2` after `all` (`F9E9B05E`) | `b5e2a382e3b65cabe803b342573a88170fea0bd1` |
+| Sun 1.0 zone archive after `all` (`C4FE5516`) | `e9d388f0bd9c29349b2c62fcf900e2957ccce51c` |
+| Sun 1.2 `a/0/9/2` after `all` (`F9E9B05E`) | `b5e2a382e3b65cabe803b342573a88170fea0bd1` |
+| Moon 1.0 `a/0/9/2` after `all` (`F9E9B05E`) | `b5e2a382e3b65cabe803b342573a88170fea0bd1` |
+| Moon 1.0 zone archive after `all` (`5FABE070`) | `3dc721120ec05ade732edc417e8b029e68eb6a43` |
+| Moon 1.2 `a/0/9/2` after `all` (`F9E9B05E`) | `b5e2a382e3b65cabe803b342573a88170fea0bd1` |
+| baked `Sun` image | `421123e15fdd79a91d31e45058f8c3adb7786b69` |
+| baked `Moon` image | `c3dd3a2e520247a95823c824ec58cf90548bb482` |
+
 ## Untested post-game draft (2026-12-01)
 
 `postgame-untested/` holds an **UNTESTED DRAFT**, written and built but never played. Azahar mod folders (Un-Nerf plus a post-game code cave, version 1.0): the Tapus become battleable again and the gift Pokemon repeat. Nothing above in this README changes. Read `postgame-untested/README.md` first and keep a backup of your save.

@@ -41,17 +41,25 @@ version's Pokemon, so PKHeX takes them as legal.
 `oras_hoenn` and `oras_fossils` from `block-sources/3ds-gen6-7/builders/postgame/gen67/tools-q7/designs6.py` on the
 clean zone scripts): the two Hoenn starters you did not pick (Birch's bag, zone 23, new flags 1095-1097) and both
 desert fossils, Root and Claw (zone 35: the script no longer hides the other fossil). One `a/0/1/3` patch carries
-the choices and the encounter tables. Not done: the Master Ball (a field item ball, flag 1461; making it come back
-needs the post-game code cave or a new giver).
+the choices and the encounter tables. After the Champion the hideout Master Ball comes back once: the start
+scripts of zones 097 and 174 clear its flag 1461 once (new flag 1099).
+
+**Link and GTS trades** do not pass through the five setters (checked on X 1.0 and OR by searching every `.cro` for
+an import of each setter's function): no trade module (`DllGts.cro`, `DllRandomTrade.cro`, `DllTradeDemo.cro`,
+`DllTradelist.cro`) imports any of them. `DllField.cro` imports four; `DllGift.cro` and `DllEshop.cro` import the first
+(X `0x431948`, OR `0x45F980`), so a Mystery Gift Pokemon of a listed species whose card leaves the version at 0 also
+gets the other version; the fifth (X `0x440140`) is called only from static code reached through a vtable. The
+setters also write the current player as OT and today's date as met date, which a traded Pokemon keeps from its own
+trainer, so no trade path can use them.
 
 | File | SHA-1 |
 |---|---|
 | OR `.code` after `all` (`A51716CC`) | `105676dd88cdb5eb922a55ae98864b6d2caa4ada` |
 | AS `.code` after `all` (`48D7897F`) | `9963ab0431697e9a03e39f3067b152bcdeda67a8` |
-| OR `a/0/1/3` after `all` (`40D47E92`) | `861ba2869668a2e6fafd8e74493cf91200942c26` |
-| AS `a/0/1/3` after `all` (`A04B8FF5`) | `8cd5222c63c4c47d070dc95ac33d65cf7830ce11` |
-| baked Omega Ruby Rev 2 image | starts `dc5b9937` |
-| baked Alpha Sapphire Rev 2 image | starts `460d3620` |
+| OR `a/0/1/3` after `all` (`57993EEB`) | `74047979720ab90b955a077b4247a089f23ecb0a` |
+| AS `a/0/1/3` after `all` (`16B24DE3`) | `ae5ebaa09668baea2a9d1288478b7012a5e2e406` |
+| baked Omega Ruby Rev 2 image | starts `0b34e39d` |
+| baked Alpha Sapphire Rev 2 image | starts `60ffbf5b` |
 
 ## Untested post-game draft (2026-12-01)
 

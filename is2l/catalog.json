@@ -578,6 +578,11 @@
             "size": 483096584,
             "crc32": "7D0E8107",
             "sha1": "b8b70eb930c7f52eb351f17b0e313104a1979c65"
+          },
+          "/a/0/9/2": {
+            "size": 5125076,
+            "crc32": "E34345E0",
+            "sha1": "8172e8b8aa2be820417446a425f5e3124aed4244"
           }
         }
       },
@@ -1136,17 +1141,62 @@
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/8/2.bps",
-          "sha256": "b41541f68b0579100bfb8a80dfef58116d31507bc26c14432d070f106218fdb0",
-          "size": 3993,
+          "sha256": "497445db6258e2f498993c8f762cb09fabcedfc19c40a294d34bfa1c637bedb4",
+          "size": 364493,
           "result": {
-            "sha1": "3473b363e26a56b8bfbad241419a51115e2ecd56",
-            "crc32": "275890FB",
-            "size": 483096584
+            "sha1": "1ac3e19747be0060fa4defd1d5e378e278349baa",
+            "crc32": "75947911",
+            "size": 483096840
           },
           "target": "romfs_ext/a/0/8/2",
           "format": "bps",
           "feature": "all",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added where that version has them",
+          "description": "Catch every Pokemon encounter tables plus the take-every-choice zone script for Hala",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/9/2.bps",
+          "sha256": "bc8b3875448b812c008c54c01a137dd7912a94fb26e271721f1e4747517c1d2b",
+          "size": 70469,
+          "result": {
+            "sha1": "c70f693562063e9a30e92329e661f86704488d70",
+            "crc32": "0A8F8619",
+            "size": 5127468
+          },
+          "target": "romfs_ext/a/0/9/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5000/features/choices.a-0-9-2.bps",
+          "sha256": "bc8b3875448b812c008c54c01a137dd7912a94fb26e271721f1e4747517c1d2b",
+          "size": 70469,
+          "result": {
+            "sha1": "c70f693562063e9a30e92329e661f86704488d70",
+            "crc32": "0A8F8619",
+            "size": 5127468
+          },
+          "target": "romfs_ext/a/0/9/2",
+          "format": "bps",
+          "feature": "choices",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5000/features/choices.a-0-8-2.bps",
+          "sha256": "084884e5f230a0e35160c9e12f6b42574c90f219f6b13f64946e6a2d52b63d39",
+          "size": 360191,
+          "result": {
+            "sha1": "37e5e7629958293bb255bf1c1696ae2bafd37d29",
+            "crc32": "48207BB2",
+            "size": 483096840
+          },
+          "target": "romfs_ext/a/0/8/2",
+          "format": "bps",
+          "feature": "choices",
+          "description": "Take every choice: the zone script for Hala alone (no encounter changes)",
           "published_in": null
         }
       ],
@@ -1164,14 +1214,16 @@
         "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/Battle.cro.bps",
         "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/1/4/1.bps",
         "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/3/2.bps",
-        "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/8/2.bps"
+        "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/8/2.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/9/2.bps"
       ],
       "toggle": [
         "gen7_usum/azahar-mods/00040000001B5000/all/exefs/code.bps",
         "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/Battle.cro.bps",
         "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/1/4/1.bps",
         "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/3/2.bps",
-        "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/8/2.bps"
+        "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/8/2.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/9/2.bps"
       ],
       "baked": []
     },
@@ -1205,6 +1257,11 @@
             "size": 483096584,
             "crc32": "0FB10C58",
             "sha1": "0bdceaa2660b8e418763c132123e317b8a5e5799"
+          },
+          "/a/0/9/2": {
+            "size": 5125076,
+            "crc32": "E34345E0",
+            "sha1": "8172e8b8aa2be820417446a425f5e3124aed4244"
           }
         }
       },
@@ -1763,17 +1820,62 @@
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/8/3.bps",
-          "sha256": "5c4189505dc5b47accd1b35a9bd0c5ae7986783c06f16a976556e3891da96e5c",
-          "size": 4023,
+          "sha256": "803b1b58e27ecd5e1006132ef4f0e201958e9ded7940f7de6f28f35b05a8c711",
+          "size": 364529,
           "result": {
-            "sha1": "a311bde717dc20082c77e96a9580846bd00f8d79",
-            "crc32": "9F06D9A8",
-            "size": 483096584
+            "sha1": "c3f658b2e9271b4ea5299c08867b7597ec04b872",
+            "crc32": "684178B7",
+            "size": 483096840
           },
           "target": "romfs_ext/a/0/8/3",
           "format": "bps",
           "feature": "all",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added where that version has them",
+          "description": "Catch every Pokemon encounter tables plus the take-every-choice zone script for Hala",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/9/2.bps",
+          "sha256": "bc8b3875448b812c008c54c01a137dd7912a94fb26e271721f1e4747517c1d2b",
+          "size": 70469,
+          "result": {
+            "sha1": "c70f693562063e9a30e92329e661f86704488d70",
+            "crc32": "0A8F8619",
+            "size": 5127468
+          },
+          "target": "romfs_ext/a/0/9/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5100/features/choices.a-0-9-2.bps",
+          "sha256": "bc8b3875448b812c008c54c01a137dd7912a94fb26e271721f1e4747517c1d2b",
+          "size": 70469,
+          "result": {
+            "sha1": "c70f693562063e9a30e92329e661f86704488d70",
+            "crc32": "0A8F8619",
+            "size": 5127468
+          },
+          "target": "romfs_ext/a/0/9/2",
+          "format": "bps",
+          "feature": "choices",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5100/features/choices.a-0-8-3.bps",
+          "sha256": "73d9e0ed53917c699978ce4fe4233b7b689c8fd11251a3db6748d32d1d93bc8b",
+          "size": 360197,
+          "result": {
+            "sha1": "056f780f64a3fc7e2eaa22aa898566c47720806d",
+            "crc32": "66DE3049",
+            "size": 483096840
+          },
+          "target": "romfs_ext/a/0/8/3",
+          "format": "bps",
+          "feature": "choices",
+          "description": "Take every choice: the zone script for Hala alone (no encounter changes)",
           "published_in": null
         }
       ],
@@ -1791,14 +1893,16 @@
         "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/Battle.cro.bps",
         "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/1/4/1.bps",
         "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/3/2.bps",
-        "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/8/3.bps"
+        "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/8/3.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/9/2.bps"
       ],
       "toggle": [
         "gen7_usum/azahar-mods/00040000001B5100/all/exefs/code.bps",
         "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/Battle.cro.bps",
         "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/1/4/1.bps",
         "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/3/2.bps",
-        "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/8/3.bps"
+        "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/8/3.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/9/2.bps"
       ],
       "baked": []
     },
@@ -25085,6 +25189,11 @@
             "size": 29160,
             "crc32": "FCB8926D",
             "sha1": "6d0192e7a403fab3658592e9f90cf486ce444730"
+          },
+          "/a/0/9/2": {
+            "size": 3348700,
+            "crc32": "40809C49",
+            "sha1": "5f9a71f65d7e32a3d855c65ec0f78eb2e9b74b6e"
           }
         }
       },
@@ -25100,14 +25209,16 @@
         "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/8/2.bps",
         "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/Battle.cro.bps",
         "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/3/2.bps",
-        "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/1/3/7.bps"
+        "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/1/3/7.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/9/2.bps"
       ],
       "toggle": [
         "gen7_sm/azahar-mods/0004000000164800/v1.0/all/exefs/code.bps",
         "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/8/2.bps",
         "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/Battle.cro.bps",
         "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/3/2.bps",
-        "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/1/3/7.bps"
+        "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/1/3/7.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/9/2.bps"
       ],
       "baked": [],
       "files": [
@@ -25177,17 +25288,17 @@
         },
         {
           "path": "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/8/2.bps",
-          "sha256": "2a85828d4d2076fe6da45a688be96a970b941e5584ec4f2cbdd7569d26c56645",
-          "size": 2362,
+          "sha256": "132b04905710bff89b7d5b32585f70045faeeb67fd54c5c0e1e047cc2da95457",
+          "size": 274536,
           "result": {
-            "sha1": "aff7c6cb728f16f7fa2bcaf95064ae1d0620bc3a",
-            "crc32": "1EA1A776",
-            "size": 348871036
+            "sha1": "e9d388f0bd9c29349b2c62fcf900e2957ccce51c",
+            "crc32": "C4FE5516",
+            "size": 348871164
           },
           "target": "romfs_ext/a/0/8/2",
           "format": "bps",
           "feature": "exclusives",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added where that version has them",
+          "description": "Catch every Pokemon encounter tables plus the take-every-choice zone script for Hala",
           "published_in": null
         },
         {
@@ -25294,6 +25405,51 @@
           "feature": "exclusives",
           "description": "Catch every Pokemon encounter tables: the other version's exclusives added where that version has them",
           "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/9/2.bps",
+          "sha256": "3a65b8b82f4a4ab47911a109f45dd88d9cc86304ec64bd8ca50480bcc3ae9149",
+          "size": 55026,
+          "result": {
+            "sha1": "b5e2a382e3b65cabe803b342573a88170fea0bd1",
+            "crc32": "F9E9B05E",
+            "size": 3350588
+          },
+          "target": "romfs_ext/a/0/9/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.0/features/choices.a-0-9-2.bps",
+          "sha256": "3a65b8b82f4a4ab47911a109f45dd88d9cc86304ec64bd8ca50480bcc3ae9149",
+          "size": 55026,
+          "result": {
+            "sha1": "b5e2a382e3b65cabe803b342573a88170fea0bd1",
+            "crc32": "F9E9B05E",
+            "size": 3350588
+          },
+          "target": "romfs_ext/a/0/9/2",
+          "format": "bps",
+          "feature": "choices",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.0/features/choices.a-0-8-2.bps",
+          "sha256": "8310b09771ac79283202facbf758b40e6ce94fea0448ceab8013c5d0c54d9c5d",
+          "size": 272071,
+          "result": {
+            "sha1": "bdd7101564496333a886314372833d1846cc36a0",
+            "crc32": "463A13C9",
+            "size": 348871164
+          },
+          "target": "romfs_ext/a/0/8/2",
+          "format": "bps",
+          "feature": "choices",
+          "description": "Take every choice: the zone script for Hala alone (no encounter changes)",
+          "published_in": null
         }
       ]
     },
@@ -25327,6 +25483,11 @@
             "size": 29160,
             "crc32": "FCB8926D",
             "sha1": "6d0192e7a403fab3658592e9f90cf486ce444730"
+          },
+          "/a/0/9/2": {
+            "size": 3348700,
+            "crc32": "40809C49",
+            "sha1": "5f9a71f65d7e32a3d855c65ec0f78eb2e9b74b6e"
           }
         }
       },
@@ -25343,14 +25504,16 @@
         "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/8/2.bps",
         "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/Battle.cro.bps",
         "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/3/2.bps",
-        "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/1/3/7.bps"
+        "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/1/3/7.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/9/2.bps"
       ],
       "toggle": [
         "gen7_sm/azahar-mods/0004000000164800/v1.2/all/exefs/code.bps",
         "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/8/2.bps",
         "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/Battle.cro.bps",
         "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/3/2.bps",
-        "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/1/3/7.bps"
+        "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/1/3/7.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/9/2.bps"
       ],
       "baked": [],
       "files": [
@@ -25420,17 +25583,17 @@
         },
         {
           "path": "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/8/2.bps",
-          "sha256": "2a85828d4d2076fe6da45a688be96a970b941e5584ec4f2cbdd7569d26c56645",
-          "size": 2362,
+          "sha256": "132b04905710bff89b7d5b32585f70045faeeb67fd54c5c0e1e047cc2da95457",
+          "size": 274536,
           "result": {
-            "sha1": "aff7c6cb728f16f7fa2bcaf95064ae1d0620bc3a",
-            "crc32": "1EA1A776",
-            "size": 348871036
+            "sha1": "e9d388f0bd9c29349b2c62fcf900e2957ccce51c",
+            "crc32": "C4FE5516",
+            "size": 348871164
           },
           "target": "romfs_ext/a/0/8/2",
           "format": "bps",
           "feature": "exclusives",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added where that version has them",
+          "description": "Catch every Pokemon encounter tables plus the take-every-choice zone script for Hala",
           "published_in": null
         },
         {
@@ -25537,6 +25700,51 @@
           "feature": "exclusives",
           "description": "Catch every Pokemon encounter tables: the other version's exclusives added where that version has them",
           "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/9/2.bps",
+          "sha256": "3a65b8b82f4a4ab47911a109f45dd88d9cc86304ec64bd8ca50480bcc3ae9149",
+          "size": 55026,
+          "result": {
+            "sha1": "b5e2a382e3b65cabe803b342573a88170fea0bd1",
+            "crc32": "F9E9B05E",
+            "size": 3350588
+          },
+          "target": "romfs_ext/a/0/9/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.2/features/choices.a-0-9-2.bps",
+          "sha256": "3a65b8b82f4a4ab47911a109f45dd88d9cc86304ec64bd8ca50480bcc3ae9149",
+          "size": 55026,
+          "result": {
+            "sha1": "b5e2a382e3b65cabe803b342573a88170fea0bd1",
+            "crc32": "F9E9B05E",
+            "size": 3350588
+          },
+          "target": "romfs_ext/a/0/9/2",
+          "format": "bps",
+          "feature": "choices",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.2/features/choices.a-0-8-2.bps",
+          "sha256": "8310b09771ac79283202facbf758b40e6ce94fea0448ceab8013c5d0c54d9c5d",
+          "size": 272071,
+          "result": {
+            "sha1": "bdd7101564496333a886314372833d1846cc36a0",
+            "crc32": "463A13C9",
+            "size": 348871164
+          },
+          "target": "romfs_ext/a/0/8/2",
+          "format": "bps",
+          "feature": "choices",
+          "description": "Take every choice: the zone script for Hala alone (no encounter changes)",
+          "published_in": null
         }
       ]
     },
@@ -25570,6 +25778,11 @@
             "size": 29160,
             "crc32": "FCB8926D",
             "sha1": "6d0192e7a403fab3658592e9f90cf486ce444730"
+          },
+          "/a/0/9/2": {
+            "size": 3348700,
+            "crc32": "40809C49",
+            "sha1": "5f9a71f65d7e32a3d855c65ec0f78eb2e9b74b6e"
           }
         }
       },
@@ -25585,14 +25798,16 @@
         "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/8/3.bps",
         "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/Battle.cro.bps",
         "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/3/2.bps",
-        "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/1/3/7.bps"
+        "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/1/3/7.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/9/2.bps"
       ],
       "toggle": [
         "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/exefs/code.bps",
         "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/8/3.bps",
         "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/Battle.cro.bps",
         "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/3/2.bps",
-        "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/1/3/7.bps"
+        "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/1/3/7.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/9/2.bps"
       ],
       "baked": [],
       "files": [
@@ -25662,17 +25877,17 @@
         },
         {
           "path": "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/8/3.bps",
-          "sha256": "12dbd99d0f4f507e34d1520ca246328c224013e50b0deea1ae1e74be5b4d0cb2",
-          "size": 2422,
+          "sha256": "d7354268bd711d4f2eace95e54cc956499f38ed16fc011b978c4688aea959cb7",
+          "size": 274584,
           "result": {
-            "sha1": "0cc4af291de0f3d35b41ce17aee7bcc9f85bd5df",
-            "crc32": "EE7CD936",
-            "size": 348871036
+            "sha1": "3dc721120ec05ade732edc417e8b029e68eb6a43",
+            "crc32": "5FABE070",
+            "size": 348871164
           },
           "target": "romfs_ext/a/0/8/3",
           "format": "bps",
           "feature": "exclusives",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added where that version has them",
+          "description": "Catch every Pokemon encounter tables plus the take-every-choice zone script for Hala",
           "published_in": null
         },
         {
@@ -25779,6 +25994,51 @@
           "feature": "exclusives",
           "description": "Catch every Pokemon encounter tables: the other version's exclusives added where that version has them",
           "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/9/2.bps",
+          "sha256": "3a65b8b82f4a4ab47911a109f45dd88d9cc86304ec64bd8ca50480bcc3ae9149",
+          "size": 55026,
+          "result": {
+            "sha1": "b5e2a382e3b65cabe803b342573a88170fea0bd1",
+            "crc32": "F9E9B05E",
+            "size": 3350588
+          },
+          "target": "romfs_ext/a/0/9/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.0/features/choices.a-0-9-2.bps",
+          "sha256": "3a65b8b82f4a4ab47911a109f45dd88d9cc86304ec64bd8ca50480bcc3ae9149",
+          "size": 55026,
+          "result": {
+            "sha1": "b5e2a382e3b65cabe803b342573a88170fea0bd1",
+            "crc32": "F9E9B05E",
+            "size": 3350588
+          },
+          "target": "romfs_ext/a/0/9/2",
+          "format": "bps",
+          "feature": "choices",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.0/features/choices.a-0-8-3.bps",
+          "sha256": "3e08d9ffee57a7d982d265914456d122d7578a2df2f5366e41d877293a56d860",
+          "size": 272070,
+          "result": {
+            "sha1": "9fc61a21ae7745eb6ebfcd53f59e4d68be9d0b01",
+            "crc32": "A394F8F8",
+            "size": 348871164
+          },
+          "target": "romfs_ext/a/0/8/3",
+          "format": "bps",
+          "feature": "choices",
+          "description": "Take every choice: the zone script for Hala alone (no encounter changes)",
+          "published_in": null
         }
       ]
     },
@@ -25812,6 +26072,11 @@
             "size": 29160,
             "crc32": "FCB8926D",
             "sha1": "6d0192e7a403fab3658592e9f90cf486ce444730"
+          },
+          "/a/0/9/2": {
+            "size": 3348700,
+            "crc32": "40809C49",
+            "sha1": "5f9a71f65d7e32a3d855c65ec0f78eb2e9b74b6e"
           }
         }
       },
@@ -25828,14 +26093,16 @@
         "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/8/3.bps",
         "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/Battle.cro.bps",
         "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/3/2.bps",
-        "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/1/3/7.bps"
+        "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/1/3/7.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/9/2.bps"
       ],
       "toggle": [
         "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/exefs/code.bps",
         "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/8/3.bps",
         "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/Battle.cro.bps",
         "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/3/2.bps",
-        "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/1/3/7.bps"
+        "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/1/3/7.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/9/2.bps"
       ],
       "baked": [],
       "files": [
@@ -25905,17 +26172,17 @@
         },
         {
           "path": "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/8/3.bps",
-          "sha256": "12dbd99d0f4f507e34d1520ca246328c224013e50b0deea1ae1e74be5b4d0cb2",
-          "size": 2422,
+          "sha256": "d7354268bd711d4f2eace95e54cc956499f38ed16fc011b978c4688aea959cb7",
+          "size": 274584,
           "result": {
-            "sha1": "0cc4af291de0f3d35b41ce17aee7bcc9f85bd5df",
-            "crc32": "EE7CD936",
-            "size": 348871036
+            "sha1": "3dc721120ec05ade732edc417e8b029e68eb6a43",
+            "crc32": "5FABE070",
+            "size": 348871164
           },
           "target": "romfs_ext/a/0/8/3",
           "format": "bps",
           "feature": "exclusives",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added where that version has them",
+          "description": "Catch every Pokemon encounter tables plus the take-every-choice zone script for Hala",
           "published_in": null
         },
         {
@@ -26022,6 +26289,51 @@
           "feature": "exclusives",
           "description": "Catch every Pokemon encounter tables: the other version's exclusives added where that version has them",
           "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/9/2.bps",
+          "sha256": "3a65b8b82f4a4ab47911a109f45dd88d9cc86304ec64bd8ca50480bcc3ae9149",
+          "size": 55026,
+          "result": {
+            "sha1": "b5e2a382e3b65cabe803b342573a88170fea0bd1",
+            "crc32": "F9E9B05E",
+            "size": 3350588
+          },
+          "target": "romfs_ext/a/0/9/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.2/features/choices.a-0-9-2.bps",
+          "sha256": "3a65b8b82f4a4ab47911a109f45dd88d9cc86304ec64bd8ca50480bcc3ae9149",
+          "size": 55026,
+          "result": {
+            "sha1": "b5e2a382e3b65cabe803b342573a88170fea0bd1",
+            "crc32": "F9E9B05E",
+            "size": 3350588
+          },
+          "target": "romfs_ext/a/0/9/2",
+          "format": "bps",
+          "feature": "choices",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.2/features/choices.a-0-8-3.bps",
+          "sha256": "3e08d9ffee57a7d982d265914456d122d7578a2df2f5366e41d877293a56d860",
+          "size": 272070,
+          "result": {
+            "sha1": "9fc61a21ae7745eb6ebfcd53f59e4d68be9d0b01",
+            "crc32": "A394F8F8",
+            "size": 348871164
+          },
+          "target": "romfs_ext/a/0/8/3",
+          "format": "bps",
+          "feature": "choices",
+          "description": "Take every choice: the zone script for Hala alone (no encounter changes)",
+          "published_in": null
         }
       ]
     },
@@ -26050,6 +26362,11 @@
             "size": 483096584,
             "crc32": "7D0E8107",
             "sha1": "b8b70eb930c7f52eb351f17b0e313104a1979c65"
+          },
+          "/a/0/9/2": {
+            "size": 5125080,
+            "crc32": "139607BF",
+            "sha1": "6d5dcd91826648327ee7282c28dbb4bb2761b9a9"
           }
         }
       },
@@ -26064,13 +26381,15 @@
         "gen7_usum/azahar-mods/00040000001B5000/update-1.2/exefs/code.bps",
         "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/Battle.cro.bps",
         "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/3/2.bps",
-        "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/8/2.bps"
+        "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/8/2.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/9/2.bps"
       ],
       "toggle": [
         "gen7_usum/azahar-mods/00040000001B5000/update-1.2/exefs/code.bps",
         "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/Battle.cro.bps",
         "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/3/2.bps",
-        "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/8/2.bps"
+        "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/8/2.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/9/2.bps"
       ],
       "baked": [],
       "files": [
@@ -26185,17 +26504,62 @@
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/8/2.bps",
-          "sha256": "b41541f68b0579100bfb8a80dfef58116d31507bc26c14432d070f106218fdb0",
-          "size": 3993,
+          "sha256": "497445db6258e2f498993c8f762cb09fabcedfc19c40a294d34bfa1c637bedb4",
+          "size": 364493,
           "result": {
-            "sha1": "3473b363e26a56b8bfbad241419a51115e2ecd56",
-            "crc32": "275890FB",
-            "size": 483096584
+            "sha1": "1ac3e19747be0060fa4defd1d5e378e278349baa",
+            "crc32": "75947911",
+            "size": 483096840
           },
           "target": "romfs_ext/a/0/8/2",
           "format": "bps",
           "feature": "all",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added where that version has them (base-game file: the update has none)",
+          "description": "Catch every Pokemon encounter tables plus the take-every-choice zone script for Hala",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/9/2.bps",
+          "sha256": "1e84eab4ff8a5abc24d845cfd988e69a7608049841430a902e159a70f3442cac",
+          "size": 70469,
+          "result": {
+            "sha1": "d680a0e206e9688c2b3e95342c8b3586323d5d25",
+            "crc32": "F12D11E7",
+            "size": 5127472
+          },
+          "target": "romfs_ext/a/0/9/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5000/features/update-1.2/choices.a-0-9-2.bps",
+          "sha256": "1e84eab4ff8a5abc24d845cfd988e69a7608049841430a902e159a70f3442cac",
+          "size": 70469,
+          "result": {
+            "sha1": "d680a0e206e9688c2b3e95342c8b3586323d5d25",
+            "crc32": "F12D11E7",
+            "size": 5127472
+          },
+          "target": "romfs_ext/a/0/9/2",
+          "format": "bps",
+          "feature": "choices",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5000/features/update-1.2/choices.a-0-8-2.bps",
+          "sha256": "084884e5f230a0e35160c9e12f6b42574c90f219f6b13f64946e6a2d52b63d39",
+          "size": 360191,
+          "result": {
+            "sha1": "37e5e7629958293bb255bf1c1696ae2bafd37d29",
+            "crc32": "48207BB2",
+            "size": 483096840
+          },
+          "target": "romfs_ext/a/0/8/2",
+          "format": "bps",
+          "feature": "choices",
+          "description": "Take every choice: the zone script for Hala alone (no encounter changes)",
           "published_in": null
         }
       ]
@@ -26225,6 +26589,11 @@
             "size": 483096584,
             "crc32": "0FB10C58",
             "sha1": "0bdceaa2660b8e418763c132123e317b8a5e5799"
+          },
+          "/a/0/9/2": {
+            "size": 5125080,
+            "crc32": "139607BF",
+            "sha1": "6d5dcd91826648327ee7282c28dbb4bb2761b9a9"
           }
         }
       },
@@ -26239,13 +26608,15 @@
         "gen7_usum/azahar-mods/00040000001B5100/update-1.2/exefs/code.bps",
         "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/Battle.cro.bps",
         "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/3/2.bps",
-        "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/8/3.bps"
+        "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/8/3.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/9/2.bps"
       ],
       "toggle": [
         "gen7_usum/azahar-mods/00040000001B5100/update-1.2/exefs/code.bps",
         "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/Battle.cro.bps",
         "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/3/2.bps",
-        "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/8/3.bps"
+        "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/8/3.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/9/2.bps"
       ],
       "baked": [],
       "files": [
@@ -26360,17 +26731,62 @@
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/8/3.bps",
-          "sha256": "5c4189505dc5b47accd1b35a9bd0c5ae7986783c06f16a976556e3891da96e5c",
-          "size": 4023,
+          "sha256": "803b1b58e27ecd5e1006132ef4f0e201958e9ded7940f7de6f28f35b05a8c711",
+          "size": 364529,
           "result": {
-            "sha1": "a311bde717dc20082c77e96a9580846bd00f8d79",
-            "crc32": "9F06D9A8",
-            "size": 483096584
+            "sha1": "c3f658b2e9271b4ea5299c08867b7597ec04b872",
+            "crc32": "684178B7",
+            "size": 483096840
           },
           "target": "romfs_ext/a/0/8/3",
           "format": "bps",
           "feature": "all",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added where that version has them (base-game file: the update has none)",
+          "description": "Catch every Pokemon encounter tables plus the take-every-choice zone script for Hala",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/9/2.bps",
+          "sha256": "1e84eab4ff8a5abc24d845cfd988e69a7608049841430a902e159a70f3442cac",
+          "size": 70469,
+          "result": {
+            "sha1": "d680a0e206e9688c2b3e95342c8b3586323d5d25",
+            "crc32": "F12D11E7",
+            "size": 5127472
+          },
+          "target": "romfs_ext/a/0/9/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5100/features/update-1.2/choices.a-0-9-2.bps",
+          "sha256": "1e84eab4ff8a5abc24d845cfd988e69a7608049841430a902e159a70f3442cac",
+          "size": 70469,
+          "result": {
+            "sha1": "d680a0e206e9688c2b3e95342c8b3586323d5d25",
+            "crc32": "F12D11E7",
+            "size": 5127472
+          },
+          "target": "romfs_ext/a/0/9/2",
+          "format": "bps",
+          "feature": "choices",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5100/features/update-1.2/choices.a-0-8-3.bps",
+          "sha256": "73d9e0ed53917c699978ce4fe4233b7b689c8fd11251a3db6748d32d1d93bc8b",
+          "size": 360197,
+          "result": {
+            "sha1": "056f780f64a3fc7e2eaa22aa898566c47720806d",
+            "crc32": "66DE3049",
+            "size": 483096840
+          },
+          "target": "romfs_ext/a/0/8/3",
+          "format": "bps",
+          "feature": "choices",
+          "description": "Take every choice: the zone script for Hala alone (no encounter changes)",
           "published_in": null
         }
       ]
@@ -26483,18 +26899,18 @@
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/0/1/2.bps",
-          "sha256": "d336edc29cb1ee0415c4f3026df53e1314217490ea4e3eccadb2695099845672",
-          "size": 846172,
+          "sha256": "4c2bfb330af6f9dcf8c17ec6d342ea2e359bee8446d127c25f03bbee59918134",
+          "size": 846236,
           "result": {
-            "sha1": "8ec107b948ce9b9380eee219051c224284d8d87b",
-            "crc32": "E165933D",
+            "sha1": "08db1eccf95f2ad26840c79b7a5a6c0bd403cac2",
+            "crc32": "6EAC5317",
             "size": 865160
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "bps",
           "feature": "all",
           "exclusive_group": "Pokemon X v1.0 a/0/1/2: one patch",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball",
           "published_in": null
         },
         {
@@ -26515,34 +26931,34 @@
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055D00/v1.0/features/choices.a-0-1-2.bps",
-          "sha256": "5970bb5ea30a368e89f341ac499ed4d5fe0c846d979a2b128f9df0e8e7506b06",
-          "size": 846102,
+          "sha256": "cac0c4403ce04d3ce5075413f99fa89b66066ad263f9d00dbdde59a36a73865f",
+          "size": 846099,
           "result": {
-            "sha1": "863d92be977f1e4e20d980bc479fd1efd393f7b0",
-            "crc32": "FEC45705",
+            "sha1": "d971bfcf1dc3a96670ab82337e39bcfe830c19a3",
+            "crc32": "78F0F174",
             "size": 865160
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "bps",
           "feature": "choices",
           "exclusive_group": "Pokemon X v1.0 a/0/1/2: one patch",
-          "description": "Take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
+          "description": "Take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball",
           "published_in": null
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/0/1/2.ips",
-          "sha256": "5adf2155235d7f0acdac8e9c2d8ba2f14afd0f278300c3f1d0a4c4b4be074fa2",
-          "size": 847200,
+          "sha256": "c63fdfd665efc12dca236d084b8958095295826c7fadd11ebd85879e48aa0179",
+          "size": 847252,
           "result": {
-            "sha1": "8ec107b948ce9b9380eee219051c224284d8d87b",
-            "crc32": "E165933D",
+            "sha1": "08db1eccf95f2ad26840c79b7a5a6c0bd403cac2",
+            "crc32": "6EAC5317",
             "size": 865160
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "ips",
           "feature": "all",
           "exclusive_group": "Pokemon X v1.0 a/0/1/2: one patch",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball",
           "published_in": null
         },
         {
@@ -26563,18 +26979,18 @@
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055D00/v1.0/features/choices.a-0-1-2.ips",
-          "sha256": "1f40ba8b7ca37a5650b149a441d28655fc87c03d02b6bdac99d573a6a7c06ece",
-          "size": 847190,
+          "sha256": "7c5b90d5e35413ef187354c29c17a3b16b9f20c75574c97475a7282318335568",
+          "size": 847186,
           "result": {
-            "sha1": "863d92be977f1e4e20d980bc479fd1efd393f7b0",
-            "crc32": "FEC45705",
+            "sha1": "d971bfcf1dc3a96670ab82337e39bcfe830c19a3",
+            "crc32": "78F0F174",
             "size": 865160
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "ips",
           "feature": "choices",
           "exclusive_group": "Pokemon X v1.0 a/0/1/2: one patch",
-          "description": "Take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
+          "description": "Take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball",
           "published_in": null
         },
         {
@@ -26711,18 +27127,18 @@
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/romfs_ext/a/0/1/2.bps",
-          "sha256": "424d128effdf6d5af2cdf4a7b6664645e68544ccb883503dbfd3319a4bfdcfa8",
-          "size": 846172,
+          "sha256": "7e7b9b7e366991c62e52512e5159e192a853654fe47c75ecec0bc93cb62e156e",
+          "size": 846236,
           "result": {
-            "sha1": "7bf129eed344b392b45a7d160f427961e317f5e8",
-            "crc32": "F3EEA45C",
+            "sha1": "7f624c9ac4e5c9a3e00ac606c7f984f1b0ade2dc",
+            "crc32": "85B32799",
             "size": 865160
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "bps",
           "feature": "all",
           "exclusive_group": "Pokemon X v1.5 a/0/1/2: one patch",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball",
           "published_in": null
         },
         {
@@ -26743,34 +27159,34 @@
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055D00/v1.5/features/choices.a-0-1-2.bps",
-          "sha256": "f0be7e91f9be14662314dee37b002f0107a2d1541c4ac586aad076a77925e1c9",
-          "size": 846102,
+          "sha256": "3014f11689b371271dcbe8b8ee6a3986023b1a5c6f8cf97108f6aab41f8f067d",
+          "size": 846099,
           "result": {
-            "sha1": "8a92a299e821ba56277715055cb8dd1728d9d9b7",
-            "crc32": "53481ABC",
+            "sha1": "356cc49fcd9af5fb22ba9d25425c94174dfa0d5d",
+            "crc32": "002C73AB",
             "size": 865160
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "bps",
           "feature": "choices",
           "exclusive_group": "Pokemon X v1.5 a/0/1/2: one patch",
-          "description": "Take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
+          "description": "Take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball",
           "published_in": null
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/romfs_ext/a/0/1/2.ips",
-          "sha256": "6d9d69d7c49b466552b7cbefe6c89dcb47dff1093ce5d9daa0858f052b0e8518",
-          "size": 847200,
+          "sha256": "46a0650dc00062008b6757b95a18f8b4d785aeef5fcd4d74f9eb0fd249840350",
+          "size": 847252,
           "result": {
-            "sha1": "7bf129eed344b392b45a7d160f427961e317f5e8",
-            "crc32": "F3EEA45C",
+            "sha1": "7f624c9ac4e5c9a3e00ac606c7f984f1b0ade2dc",
+            "crc32": "85B32799",
             "size": 865160
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "ips",
           "feature": "all",
           "exclusive_group": "Pokemon X v1.5 a/0/1/2: one patch",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball",
           "published_in": null
         },
         {
@@ -26791,18 +27207,18 @@
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055D00/v1.5/features/choices.a-0-1-2.ips",
-          "sha256": "7db776bd6f17be6f7d2286e14cc83142e081ece43a9321956df20851d9e38028",
-          "size": 847190,
+          "sha256": "8ea31e74fd919f45db9a9e158f8261fa6cbcc3a657fff22148e932bbdbe0c386",
+          "size": 847186,
           "result": {
-            "sha1": "8a92a299e821ba56277715055cb8dd1728d9d9b7",
-            "crc32": "53481ABC",
+            "sha1": "356cc49fcd9af5fb22ba9d25425c94174dfa0d5d",
+            "crc32": "002C73AB",
             "size": 865160
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "ips",
           "feature": "choices",
           "exclusive_group": "Pokemon X v1.5 a/0/1/2: one patch",
-          "description": "Take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
+          "description": "Take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball",
           "published_in": null
         }
       ]
@@ -26915,18 +27331,18 @@
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/0/1/2.bps",
-          "sha256": "3a9562c5986bd4eeb5cac18ab2dc8b663f56bd451cb16a92230c1190746334dc",
-          "size": 846221,
+          "sha256": "0fc6b7809defffaceefd28af0a8bb5183622d3b9eff17a2cdb229a5ccd1fd5f0",
+          "size": 846220,
           "result": {
-            "sha1": "795d1f2ac1a43cdb3ddf464a415dc4f86462c976",
-            "crc32": "45791E11",
+            "sha1": "fb7007e9a0ef20e05d7f993b1476ab5656800e41",
+            "crc32": "B66DFA2C",
             "size": 865144
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "bps",
           "feature": "all",
           "exclusive_group": "Pokemon Y v1.0 a/0/1/2: one patch",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball",
           "published_in": null
         },
         {
@@ -26947,34 +27363,34 @@
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055E00/v1.0/features/choices.a-0-1-2.bps",
-          "sha256": "6f5cb49f8879d9dff3cb92f0a31d708280278411f5f32c5e591490e2fcb85d48",
-          "size": 846086,
+          "sha256": "ecd2815943c366f4582205e8fe5072b6ac1efbb7afb685af1f051cb42eba6b21",
+          "size": 846085,
           "result": {
-            "sha1": "697586e31a8fce994fdf96dd83a5940f444070b0",
-            "crc32": "655BBEB5",
+            "sha1": "4fbd17da861d2ce55e447196d7ca74577eab7ca4",
+            "crc32": "0D086971",
             "size": 865144
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "bps",
           "feature": "choices",
           "exclusive_group": "Pokemon Y v1.0 a/0/1/2: one patch",
-          "description": "Take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
+          "description": "Take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball",
           "published_in": null
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/0/1/2.ips",
-          "sha256": "dddbfb11e6e863766817484826d545dcb07400675ca1789b84c44c3295d7e6c2",
-          "size": 847237,
+          "sha256": "03687c5397adca984d00ef0e2d5bcd7c4f0a2374f9148df5142fd389a78bb744",
+          "size": 847236,
           "result": {
-            "sha1": "795d1f2ac1a43cdb3ddf464a415dc4f86462c976",
-            "crc32": "45791E11",
+            "sha1": "fb7007e9a0ef20e05d7f993b1476ab5656800e41",
+            "crc32": "B66DFA2C",
             "size": 865144
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "ips",
           "feature": "all",
           "exclusive_group": "Pokemon Y v1.0 a/0/1/2: one patch",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball",
           "published_in": null
         },
         {
@@ -26995,18 +27411,18 @@
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055E00/v1.0/features/choices.a-0-1-2.ips",
-          "sha256": "6af64b4555952edc623c48771420d00360824fa37c8a96a335ef2af40df60c47",
-          "size": 847174,
+          "sha256": "80ad21b27961080410b4ff82bfc926a4e40631d6b4f4aa394dbb8e8f81d080d3",
+          "size": 847172,
           "result": {
-            "sha1": "697586e31a8fce994fdf96dd83a5940f444070b0",
-            "crc32": "655BBEB5",
+            "sha1": "4fbd17da861d2ce55e447196d7ca74577eab7ca4",
+            "crc32": "0D086971",
             "size": 865144
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "ips",
           "feature": "choices",
           "exclusive_group": "Pokemon Y v1.0 a/0/1/2: one patch",
-          "description": "Take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
+          "description": "Take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball",
           "published_in": null
         },
         {
@@ -27143,18 +27559,18 @@
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/romfs_ext/a/0/1/2.bps",
-          "sha256": "405a6871a0b4dc28343f1e37acd9a06c05d9ef2e2ae6466a2366fed82e9a93bd",
-          "size": 846221,
+          "sha256": "43384abb18731836ccebc1722a426037a695d052a42868a92b129aab26db76ef",
+          "size": 846220,
           "result": {
-            "sha1": "3b686d9324d8deb1e99af1d18332e21e0476e014",
-            "crc32": "2388FB79",
+            "sha1": "d736cba838a90df92c5d44f2d2d1996668544303",
+            "crc32": "5838B05E",
             "size": 865144
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "bps",
           "feature": "all",
           "exclusive_group": "Pokemon Y v1.5 a/0/1/2: one patch",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball",
           "published_in": null
         },
         {
@@ -27175,34 +27591,34 @@
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055E00/v1.5/features/choices.a-0-1-2.bps",
-          "sha256": "1caeb82a962df8d3a54563062e6157514e0489810318113d5692d87a618ecbf1",
-          "size": 846086,
+          "sha256": "ffe20bdbcf6efee01f0b216ea485bf8094e5db372862780de89f040069c53c76",
+          "size": 846085,
           "result": {
-            "sha1": "545d7fd4a6140d0ad74f7c3507982ce50b05a767",
-            "crc32": "8E169593",
+            "sha1": "30be396fb9a8a31042350c7459b000faae42a148",
+            "crc32": "9A6BEC64",
             "size": 865144
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "bps",
           "feature": "choices",
           "exclusive_group": "Pokemon Y v1.5 a/0/1/2: one patch",
-          "description": "Take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
+          "description": "Take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball",
           "published_in": null
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/romfs_ext/a/0/1/2.ips",
-          "sha256": "9ca1fbae40abd570147099808d95879dd40a0caa9a3f62c51dc7f6d1a50312cc",
-          "size": 847237,
+          "sha256": "a764cbfc6e1dd51bfba92a7afc7a3c5a17ee7425880f5e38722dff2f18a2a097",
+          "size": 847236,
           "result": {
-            "sha1": "3b686d9324d8deb1e99af1d18332e21e0476e014",
-            "crc32": "2388FB79",
+            "sha1": "d736cba838a90df92c5d44f2d2d1996668544303",
+            "crc32": "5838B05E",
             "size": 865144
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "ips",
           "feature": "all",
           "exclusive_group": "Pokemon Y v1.5 a/0/1/2: one patch",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball",
           "published_in": null
         },
         {
@@ -27223,18 +27639,18 @@
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055E00/v1.5/features/choices.a-0-1-2.ips",
-          "sha256": "67ab21f94664ddcbdd1d58bca5a93ca7835f493463dfd32c3c80b00bed7ef72b",
-          "size": 847174,
+          "sha256": "2c6b71d2ab071ea19832ddccbf61451b43d0b1111f22cb799811457c9a7d833c",
+          "size": 847172,
           "result": {
-            "sha1": "545d7fd4a6140d0ad74f7c3507982ce50b05a767",
-            "crc32": "8E169593",
+            "sha1": "30be396fb9a8a31042350c7459b000faae42a148",
+            "crc32": "9A6BEC64",
             "size": 865144
           },
           "target": "romfs_ext/a/0/1/2",
           "format": "ips",
           "feature": "choices",
           "exclusive_group": "Pokemon Y v1.5 a/0/1/2: one patch",
-          "description": "Take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught)",
+          "description": "Take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit's Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball",
           "published_in": null
         }
       ]
@@ -27354,18 +27770,18 @@
         },
         {
           "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/1/3.bps",
-          "sha256": "1c5dac9a6432b215b7992d472a41af62bdac92f72c0bb7bd5366190e6eca2ae5",
-          "size": 934113,
+          "sha256": "4dd9ad440283ed6174e72f52ec9f8bbf5c96f7e350ef632ac88a2cf21e6a5d4d",
+          "size": 952264,
           "result": {
-            "sha1": "861ba2869668a2e6fafd8e74493cf91200942c26",
-            "crc32": "40D47E92",
+            "sha1": "74047979720ab90b955a077b4247a089f23ecb0a",
+            "crc32": "57993EEB",
             "size": 1042380
           },
           "target": "romfs_ext/a/0/1/3",
           "format": "bps",
           "feature": "all",
           "exclusive_group": "Pokemon Omega Ruby v1.0 a/0/1/3: one patch",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35)",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35); after the Champion the hideout Master Ball (flag 1461) comes back once",
           "published_in": null
         },
         {
@@ -27386,34 +27802,34 @@
         },
         {
           "path": "gen6_oras/azahar-mods/000400000011C400/features/choices.a-0-1-3.bps",
-          "sha256": "e3e8696081da566f686bd64881790e261852decaecaea4ba56968b3da316c410",
-          "size": 934054,
+          "sha256": "b975454ade6b4cd8339f297e35af8d0c59fb7ac33a8dce1bd5c0c097fdd69ea5",
+          "size": 952264,
           "result": {
-            "sha1": "a445e3448ae300f37644e9afac2e50e836c0f291",
-            "crc32": "0C67EF3F",
+            "sha1": "17a352b6dd7403b851d8688150b778b6b275407c",
+            "crc32": "9449FFC1",
             "size": 1042380
           },
           "target": "romfs_ext/a/0/1/3",
           "format": "bps",
           "feature": "choices",
           "exclusive_group": "Pokemon Omega Ruby v1.0 a/0/1/3: one patch",
-          "description": "Take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35)",
+          "description": "Take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35); after the Champion the hideout Master Ball (flag 1461) comes back once",
           "published_in": null
         },
         {
           "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/1/3.ips",
-          "sha256": "a3765d4555c8a46a8b6278adb5ab98cc0fad0b12944837f975fd9acde14122ee",
-          "size": 936220,
+          "sha256": "d48c08eb8c00658845d9bd6165d8ad4fa555a15cf5ba9e286a87dce1d9b06ed5",
+          "size": 954240,
           "result": {
-            "sha1": "861ba2869668a2e6fafd8e74493cf91200942c26",
-            "crc32": "40D47E92",
+            "sha1": "74047979720ab90b955a077b4247a089f23ecb0a",
+            "crc32": "57993EEB",
             "size": 1042380
           },
           "target": "romfs_ext/a/0/1/3",
           "format": "ips",
           "feature": "all",
           "exclusive_group": "Pokemon Omega Ruby v1.0 a/0/1/3: one patch",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35)",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35); after the Champion the hideout Master Ball (flag 1461) comes back once",
           "published_in": null
         },
         {
@@ -27434,18 +27850,18 @@
         },
         {
           "path": "gen6_oras/azahar-mods/000400000011C400/features/choices.a-0-1-3.ips",
-          "sha256": "df58879c11648fe068939d3f16c78a6e2d397b741fe3195edf1a0f806abf12c3",
-          "size": 936134,
+          "sha256": "000af645cf0dcdadb035af4c64f26332cca09c0243de0187d8d56a6a928055d0",
+          "size": 954240,
           "result": {
-            "sha1": "a445e3448ae300f37644e9afac2e50e836c0f291",
-            "crc32": "0C67EF3F",
+            "sha1": "17a352b6dd7403b851d8688150b778b6b275407c",
+            "crc32": "9449FFC1",
             "size": 1042380
           },
           "target": "romfs_ext/a/0/1/3",
           "format": "ips",
           "feature": "choices",
           "exclusive_group": "Pokemon Omega Ruby v1.0 a/0/1/3: one patch",
-          "description": "Take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35)",
+          "description": "Take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35); after the Champion the hideout Master Ball (flag 1461) comes back once",
           "published_in": null
         },
         {
@@ -27625,18 +28041,18 @@
         },
         {
           "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/1/3.bps",
-          "sha256": "903e22753d7040399646e5af4c861ff4e674c93bf95b1c419ded0b85fcfb4ff0",
-          "size": 934117,
+          "sha256": "93d1d864f82cebfaed4d3962f209d0febc5c543d635a5ace8f78e809b98eb46b",
+          "size": 952268,
           "result": {
-            "sha1": "8cd5222c63c4c47d070dc95ac33d65cf7830ce11",
-            "crc32": "A04B8FF5",
+            "sha1": "ae5ebaa09668baea2a9d1288478b7012a5e2e406",
+            "crc32": "16B24DE3",
             "size": 1042384
           },
           "target": "romfs_ext/a/0/1/3",
           "format": "bps",
           "feature": "all",
           "exclusive_group": "Pokemon Alpha Sapphire v1.0 a/0/1/3: one patch",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35)",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35); after the Champion the hideout Master Ball (flag 1461) comes back once",
           "published_in": null
         },
         {
@@ -27657,34 +28073,34 @@
         },
         {
           "path": "gen6_oras/azahar-mods/000400000011C500/features/choices.a-0-1-3.bps",
-          "sha256": "31b8e17d0a8b86c3f10c1e8508840be3779e4bdfcd0ad85d5fb40bd11eb90614",
-          "size": 934058,
+          "sha256": "9a8c4f9fdc0817758df4e05202e4a7721cbbe171f72158d8691d1b4d29df7b38",
+          "size": 952268,
           "result": {
-            "sha1": "b2bb2a022034f2650fd43d6c6e6e7c50f6755ef4",
-            "crc32": "4017C0F5",
+            "sha1": "07676e227979c0214f6bed39b67550d2baf776bd",
+            "crc32": "110A0FB4",
             "size": 1042384
           },
           "target": "romfs_ext/a/0/1/3",
           "format": "bps",
           "feature": "choices",
           "exclusive_group": "Pokemon Alpha Sapphire v1.0 a/0/1/3: one patch",
-          "description": "Take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35)",
+          "description": "Take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35); after the Champion the hideout Master Ball (flag 1461) comes back once",
           "published_in": null
         },
         {
           "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/1/3.ips",
-          "sha256": "689a5648547810d3ed1a8522f75ff466d3fdbb90a9aeb09e1019080626cf3e17",
-          "size": 936224,
+          "sha256": "650525e39cff6da8ccb8c43c04e36912c4a3cd9e5f8c448acd165ff837035fb0",
+          "size": 954244,
           "result": {
-            "sha1": "8cd5222c63c4c47d070dc95ac33d65cf7830ce11",
-            "crc32": "A04B8FF5",
+            "sha1": "ae5ebaa09668baea2a9d1288478b7012a5e2e406",
+            "crc32": "16B24DE3",
             "size": 1042384
           },
           "target": "romfs_ext/a/0/1/3",
           "format": "ips",
           "feature": "all",
           "exclusive_group": "Pokemon Alpha Sapphire v1.0 a/0/1/3: one patch",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35)",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35); after the Champion the hideout Master Ball (flag 1461) comes back once",
           "published_in": null
         },
         {
@@ -27705,18 +28121,18 @@
         },
         {
           "path": "gen6_oras/azahar-mods/000400000011C500/features/choices.a-0-1-3.ips",
-          "sha256": "26f939c3829973ccc9635f94bb0b469f7e4cfd91b989d78baf51637d7d0b7f3c",
-          "size": 936138,
+          "sha256": "05f5f0cdfebe711d3be93b94be34eda82c84dc53211a07a9e3c56ace087335d1",
+          "size": 954244,
           "result": {
-            "sha1": "b2bb2a022034f2650fd43d6c6e6e7c50f6755ef4",
-            "crc32": "4017C0F5",
+            "sha1": "07676e227979c0214f6bed39b67550d2baf776bd",
+            "crc32": "110A0FB4",
             "size": 1042384
           },
           "target": "romfs_ext/a/0/1/3",
           "format": "ips",
           "feature": "choices",
           "exclusive_group": "Pokemon Alpha Sapphire v1.0 a/0/1/3: one patch",
-          "description": "Take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35)",
+          "description": "Take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35); after the Champion the hideout Master Ball (flag 1461) comes back once",
           "published_in": null
         },
         {
@@ -27787,5 +28203,6 @@
   "draft_note": "2026-12-02 (v104 quant6 merge 6): 218 post-game and draft entries (868 files) from the unc-gbjp work folders, all published_in null; the newest build of each game comes first and every earlier build stays, so an image patched with it is still recognised; the level 255 and EV total builds (48 entries in folders named postgame-untested/caps, and 144 files with a caps feature inside the Gens 6-7 entries) come after every other draft and are never the recommended pick, so the pick for a clean game is unchanged; the Space World files live under gen2_spaceworld/postgame-untested. Left out: NovaSun q7 (azahar-mods/all/hack-NovaSun/0004000000164800): the hack ships the clean game's code (S v1.0), so it gets no entry of its own and the clean game's entries describe its files byte for byte: exefs/code.ips is a row of Pokemon Sun post-game v1.0 (untested); romfs_ext/a/0/9/2.bps is a row of Pokemon Sun post-game v1.0 (untested); UmbraMoon q7 (azahar-mods/all/hack-UmbraMoon/0004000000175E00): the hack ships the clean game's code (M v1.0), so it gets no entry of its own and the clean game's entries describe its files byte for byte: exefs/code.ips is a row of Pokemon Moon post-game v1.0 (untested); romfs_ext/a/0/9/2.bps is a row of Pokemon Moon post-game v1.0 (untested); SupernovaSun q7 (azahar-mods/all/hack-SupernovaSun/00040000001B5000): the hack ships the clean game's code (US v1.0), so it gets no entry of its own and the clean game's entries describe its files byte for byte: exefs/code.ips is a row of Pokemon Ultra Sun post-game v1.0 (untested); romfs_ext-for-v1.0/a/0/9/2.bps is a row of Pokemon Ultra Sun post-game v1.0 (untested); romfs_ext/a/0/9/2.bps is a row of Pokemon Ultra Sun post-game v1.2 (untested); PenumbraMoon q7 (azahar-mods/all/hack-PenumbraMoon/00040000001B5100): the hack ships the clean game's code (UM v1.0), so it gets no entry of its own and the clean game's entries describe its files byte for byte: exefs/code.ips is a row of Pokemon Ultra Moon post-game v1.0 (untested); romfs_ext-for-v1.0/a/0/9/2.bps is a row of Pokemon Ultra Moon post-game v1.0 (untested); romfs_ext/a/0/9/2.bps is a row of Pokemon Ultra Moon post-game v1.2 (untested)",
   "wave3_note": "2026-12-08 (UNC wave 3 item 11): 6 untested entries (34 files): the Un-Nerf ported to the Ultra Sun / Ultra Moon v1.2 update (Supernova Sun / Penumbra Moon), and the OR/AS set for Rising Ruby, Rutile Ruby, Sinking Sapphire and Star Sapphire; published_in null.",
   "takeall_gen67_note": "2026-12-08 (take-all Gen 6-7): untested catch-every entries for Gen 7 (Sun/Moon v1.0 and v1.2, Ultra Sun/Ultra Moon v1.2 update); the Ultra Sun / Ultra Moon v1.0 entries now carry catch every Pokemon in all/ (code rows re-hashed, published_in null), published_in null.",
-  "takeall_gen6_note": "2026-12-08 (take-all Gen 6): untested catch-every entries for X/Y (1.0 and 1.5) and Omega Ruby/Alpha Sapphire, published_in null; the OR/AS Un-Nerf entries' all/exefs/code rows re-hashed (they now carry the catch-every hooks)."
+  "takeall_gen6_note": "2026-12-08 (take-all Gen 6): untested catch-every entries for X/Y (1.0 and 1.5) and Omega Ruby/Alpha Sapphire, published_in null; the OR/AS Un-Nerf entries' all/exefs/code rows re-hashed (they now carry the catch-every hooks).",
+  "takeall_gen7_choices_note": "2026-12-08 (take-all Gen 7 choices): Hala starters in Sun/Moon/US/UM (a/0/9/2 and the zone archive grow; complete_unnerf.py rebuilds the RomFS), published_in null, untested."
 }

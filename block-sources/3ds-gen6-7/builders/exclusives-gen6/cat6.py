@@ -6,8 +6,8 @@ P=json.load(open(os.path.join(W,'pkg6.json')))
 ALL='The Un-Nerf code plus catch every Pokemon (the other version\'s wild exclusives are caught as the other version\'s Pokemon)'
 EXC='Catch every Pokemon code alone: the five PokeGet origin setters give a Pokemon of the other version\'s exclusive species the other version as origin'
 ENC='Catch every Pokemon encounter tables: the other version\'s exclusives added in the same table and slot position where that version has them'
-XYC='take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit\'s Den, zone 351, after the first is caught)'
-ORC='take every choice: the two Hoenn starters you did not pick (Birch\'s bag, zone 23) and both desert fossils, Root and Claw (zone 35)'
+XYC='take every choice: the two Kalos starters you did not pick (a new press spot in zone 8, one per press once story work 16500 is 2), the two Kanto starters you did not pick (talk to the giver again, zone 85), the other Jaw/Sail fossil (talk to the Glittering Cave scientist again, zone 304) and the other two legendary birds (Sea Spirit\'s Den, zone 351, after the first is caught); after the Champion Sycamore (zone 85) gives one more Master Ball'
+ORC='take every choice: the two Hoenn starters you did not pick (Birch\'s bag, zone 23) and both desert fossils, Root and Claw (zone 35); after the Champion the hideout Master Ball (flag 1461) comes back once'
 CHO={'X':XYC,'Y':XYC,'OR':ORC,'AS':ORC}
 NOTES=['UNTESTED (2026-12-08): nobody has booted or played it; checked byte for byte, by running the patched game code in Unicorn and by PKHeX legality only. Local branch, not on compendium main.',
 'Azahar takes one code patch per boot: all/exefs/code carries the Un-Nerf code and the catch-every hooks together; features/exclusives.code is the hooks alone on a clean .code.']
