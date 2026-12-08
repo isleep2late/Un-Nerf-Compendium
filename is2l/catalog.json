@@ -302,39 +302,39 @@
       "platform": "nds",
       "base": {
         "name": "Pokemon - Platinum Version (USA).nds",
-        "sha1": "ce81046eda7d232513069519cb2085349896dec7",
-        "crc32": "9253921D",
+        "sha1": "c5072bf51a5ecc51ade99d3506c023f5bac3eeb3",
+        "crc32": "1D8A5220",
         "size": 134217728
       },
       "files": [
         {
           "path": "gen4_platinum/bps/Platinum_UnNerf_Full.bps",
-          "sha256": "2318feae6847d4a5b8430cbe6b0634e6edc1176c4216e55638348809e51d153e",
-          "size": 1029485,
+          "sha256": "c8401490df8b60c7dce2702d7a8642d2b602b61261f4985237949c481006ba53",
+          "size": 5704290,
           "target": "rom",
           "format": "bps",
           "result": {
-            "sha1": "455f83a139e5ffe1338dac8346747640d5c5be47",
-            "crc32": "40A57372",
+            "sha1": "1086d5dc4cda7206557ce8abb97deb88fa8b07cf",
+            "crc32": "3B347CCF",
             "size": 134217728
           },
           "published_in": "9a550fe56b49"
         },
         {
           "path": "gen4_platinum/bps/Platinum_UnNerf_Full.nocomp.xdelta",
-          "sha256": "2c9b82ce84f99c122f4d63bc1f0d5d8736da6c836e63833dbde2c6cd2f77c2e9",
-          "size": 752098,
+          "sha256": "efe0790e6d6963f0ec2e6a503618a8f567fc0dba6f2a96f252c7a2501093581e",
+          "size": 689355,
           "target": "rom",
           "format": "xdelta3-nocomp",
           "result": {
-            "sha1": "455f83a139e5ffe1338dac8346747640d5c5be47",
-            "crc32": "40A57372",
+            "sha1": "1086d5dc4cda7206557ce8abb97deb88fa8b07cf",
+            "crc32": "3B347CCF",
             "size": 134217728
           },
           "published_in": "9a550fe56b49"
         }
       ],
-      "notes": "Rev 0 only (No-Intro ce81046e...), not rev1 (0862ec35...). Since 2026-12-08 the build also puts Diamond- and Pearl-only wild Pokemon into Platinum's tables, caught with Diamond or Pearl as origin.",
+      "notes": "Keyed to the US Platinum dump c5072bf5... (the No-Intro rev 0 dump with its header padding zeroed); gen4_platinum/bps/Platinum_UnNerf_Full.rev0.bps gives the same ROM from No-Intro rev 0 (ce81046e...) and the nocomp xdelta decodes from either. Rev1 (0862ec35...) is not supported. Since 2026-12-08 the build also puts Diamond- and Pearl-only wild Pokemon into Platinum's tables, caught with Diamond or Pearl as origin, lets you take all three starters from the briefcase on Route 201 and both fossils from the Underground, and lets you trade with yourself at the Oreburgh City trader after his trade (trade evolutions happen).",
       "sources_md": "gen4_platinum/bps/SOURCES.md",
       "offer": "switch",
       "recommended": [

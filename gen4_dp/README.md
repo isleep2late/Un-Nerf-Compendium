@@ -106,12 +106,22 @@ it gives the Un-Nerf build without the catch-every-Pokemon change (Diamond `597a
 | | file | size | SHA-1 | CRC32 |
 |---|---|---|---|---|
 | Diamond input | `Pokemon - Diamond Version (USA) (Rev 5).nds` | 67108864 | `a46233d8b79a69ea87aa295a0efad5237d02841e` | `84427823` |
-| Diamond output | `Pokemon - Diamond Version (USA) (Rev 5) [Un-Nerf UNTESTED].nds` | 67108864 | `7a3ba1992a5e187a385a023e9dd4a6faf7b5a879` | `5F2E2A1B` |
+| Diamond output | `Pokemon - Diamond Version (USA) (Rev 5) [Un-Nerf UNTESTED].nds` | 67108864 | `dd5bc37dd0d6e2f51edf9fcad14e5e3e201f02cc` | `598420CB` |
 | Pearl input | `Pokemon - Pearl Version (USA) (Rev 5).nds` | 67108864 | `99083bf15ec7c6b81b4ba241ee10abd9e80999ac` | `E2D87EBF` |
-| Pearl output | `Pokemon - Pearl Version (USA) (Rev 5) [Un-Nerf UNTESTED].nds` | 67108864 | `a9c8ee0d46c65ec7532630c62961780c01ad8444` | `3A4C15D5` |
+| Pearl output | `Pokemon - Pearl Version (USA) (Rev 5) [Un-Nerf UNTESTED].nds` | 67108864 | `d5dfa77796627a1b07525e8e3a8c87d3fdcf1acb` | `76A63C30` |
 
 The BPS files refuse any other source CRC32. Diamond and Pearl patches are not interchangeable, and earlier
 revisions of either game are not supported.
+
+## Take every choice and trade with yourself (2026-12-08, untested)
+
+* Starters: after you pick yours at Lake Verity, Professor Rowan's briefcase stays; open it again to take each of the other two (the game's own starter screen, then its own give). It disappears once all three are taken.
+* Fossils: the Underground digs give the Armor Fossil and the Skull Fossil to every trainer ID.
+* Trading with yourself: after the Oreburgh City trade (Abra for Machop) is done, the trader offers to trade again; you pick a party Pokemon and get it back through the game's own trade scene, and a Pokemon that evolves by trading evolves, the same way as a link trade. Eggs are refused.
+
+Checked: each patch applies to its clean dump and gives the output above (which includes the catch-every-Pokemon change below; that step alone gave `7a3ba199...` / `a9c8ee0d...`); the trade wrapper was run from each patched ROM in an ARM emulator; both ROMs boot on libmds to Professor Rowan's introduction. Not checked: playing through the scripts, a PKHeX check of a Pokemon they give, a console.
+
+Builder: `../block-sources/nds-gen4-5/builders/takeall-gen4/` (`takeall4.py`, run on the catch-every-Pokemon output).
 
 ## Catch every Pokemon (2026-12-08, untested)
 
@@ -128,7 +138,7 @@ Checked: each patch applies to its clean dump and gives the output above; the or
 
 Builder: `../block-sources/nds-gen4-5/builders/exclusives-gen4/` (`exclusives4.py`, run on the `dp_unnerf.py` output).
 
-The `postgame-untested/` files that stack on the Un-Nerf build were made for the earlier output (`597a6f77...`, `861cffe7...`); they take that build, not this one.
+The `postgame-untested/` files that stack on the Un-Nerf build were made for the earlier output (`597a6f77...`, `861cffe7...`); they take that build, not this one. `delivery/` was rebuilt over the take-all output.
 
 ## Not in this set
 
