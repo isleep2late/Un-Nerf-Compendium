@@ -1,12 +1,12 @@
 {
  "schema": 2,
- "generated": "2026-12-08T16:39:31Z",
+ "generated": "2026-12-08T17:02:50Z",
  "note": "UNC index for isleep2late Files and iswitch2late: the app reads it from <repository raw address>/is2l/unc-index.json and takes a data file only when its size and SHA-256 match. The add-on list names one small file per game (is2l/addons/<game>.json) with its own size and SHA-256, fetched when that game's add-ons are opened; each patch file is checked by the SHA-256 its catalog or add-on row gives. Written by tools/unnerf/gen-unc-index.py.",
  "data": {
   "catalog": {
    "path": "is2l/catalog.json",
-   "size": 1307306,
-   "sha256": "31535459b883ac5e73dd71929746e3aecc0d71af6070e879704b31850bec3aca"
+   "size": 1325656,
+   "sha256": "c39b688c65772fce933121f2e1acaf209ebd049cdeaf8d8430e73aa26ae388e2"
   },
   "addons": {
    "path": "is2l/addons.json",
@@ -30,7 +30,7 @@
   }
  },
  "counts": {
-  "patch_files": 3936,
+  "patch_files": 3960,
   "addon_games": 164
  }
 }

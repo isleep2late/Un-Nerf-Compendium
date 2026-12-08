@@ -578,6 +578,11 @@
             "size": 483096584,
             "crc32": "7D0E8107",
             "sha1": "b8b70eb930c7f52eb351f17b0e313104a1979c65"
+          },
+          "/a/0/9/2": {
+            "size": 5125076,
+            "crc32": "E34345E0",
+            "sha1": "8172e8b8aa2be820417446a425f5e3124aed4244"
           }
         }
       },
@@ -1136,17 +1141,62 @@
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/8/2.bps",
-          "sha256": "b41541f68b0579100bfb8a80dfef58116d31507bc26c14432d070f106218fdb0",
-          "size": 3993,
+          "sha256": "497445db6258e2f498993c8f762cb09fabcedfc19c40a294d34bfa1c637bedb4",
+          "size": 364493,
           "result": {
-            "sha1": "3473b363e26a56b8bfbad241419a51115e2ecd56",
-            "crc32": "275890FB",
-            "size": 483096584
+            "sha1": "1ac3e19747be0060fa4defd1d5e378e278349baa",
+            "crc32": "75947911",
+            "size": 483096840
           },
           "target": "romfs_ext/a/0/8/2",
           "format": "bps",
           "feature": "all",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added where that version has them",
+          "description": "Catch every Pokemon encounter tables plus the take-every-choice zone script for Hala",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/9/2.bps",
+          "sha256": "bc8b3875448b812c008c54c01a137dd7912a94fb26e271721f1e4747517c1d2b",
+          "size": 70469,
+          "result": {
+            "sha1": "c70f693562063e9a30e92329e661f86704488d70",
+            "crc32": "0A8F8619",
+            "size": 5127468
+          },
+          "target": "romfs_ext/a/0/9/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5000/features/choices.a-0-9-2.bps",
+          "sha256": "bc8b3875448b812c008c54c01a137dd7912a94fb26e271721f1e4747517c1d2b",
+          "size": 70469,
+          "result": {
+            "sha1": "c70f693562063e9a30e92329e661f86704488d70",
+            "crc32": "0A8F8619",
+            "size": 5127468
+          },
+          "target": "romfs_ext/a/0/9/2",
+          "format": "bps",
+          "feature": "choices",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5000/features/choices.a-0-8-2.bps",
+          "sha256": "084884e5f230a0e35160c9e12f6b42574c90f219f6b13f64946e6a2d52b63d39",
+          "size": 360191,
+          "result": {
+            "sha1": "37e5e7629958293bb255bf1c1696ae2bafd37d29",
+            "crc32": "48207BB2",
+            "size": 483096840
+          },
+          "target": "romfs_ext/a/0/8/2",
+          "format": "bps",
+          "feature": "choices",
+          "description": "Take every choice: the zone script for Hala alone (no encounter changes)",
           "published_in": null
         }
       ],
@@ -1164,14 +1214,16 @@
         "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/Battle.cro.bps",
         "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/1/4/1.bps",
         "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/3/2.bps",
-        "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/8/2.bps"
+        "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/8/2.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/9/2.bps"
       ],
       "toggle": [
         "gen7_usum/azahar-mods/00040000001B5000/all/exefs/code.bps",
         "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/Battle.cro.bps",
         "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/1/4/1.bps",
         "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/3/2.bps",
-        "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/8/2.bps"
+        "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/8/2.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/9/2.bps"
       ],
       "baked": []
     },
@@ -1205,6 +1257,11 @@
             "size": 483096584,
             "crc32": "0FB10C58",
             "sha1": "0bdceaa2660b8e418763c132123e317b8a5e5799"
+          },
+          "/a/0/9/2": {
+            "size": 5125076,
+            "crc32": "E34345E0",
+            "sha1": "8172e8b8aa2be820417446a425f5e3124aed4244"
           }
         }
       },
@@ -1763,17 +1820,62 @@
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/8/3.bps",
-          "sha256": "5c4189505dc5b47accd1b35a9bd0c5ae7986783c06f16a976556e3891da96e5c",
-          "size": 4023,
+          "sha256": "803b1b58e27ecd5e1006132ef4f0e201958e9ded7940f7de6f28f35b05a8c711",
+          "size": 364529,
           "result": {
-            "sha1": "a311bde717dc20082c77e96a9580846bd00f8d79",
-            "crc32": "9F06D9A8",
-            "size": 483096584
+            "sha1": "c3f658b2e9271b4ea5299c08867b7597ec04b872",
+            "crc32": "684178B7",
+            "size": 483096840
           },
           "target": "romfs_ext/a/0/8/3",
           "format": "bps",
           "feature": "all",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added where that version has them",
+          "description": "Catch every Pokemon encounter tables plus the take-every-choice zone script for Hala",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/9/2.bps",
+          "sha256": "bc8b3875448b812c008c54c01a137dd7912a94fb26e271721f1e4747517c1d2b",
+          "size": 70469,
+          "result": {
+            "sha1": "c70f693562063e9a30e92329e661f86704488d70",
+            "crc32": "0A8F8619",
+            "size": 5127468
+          },
+          "target": "romfs_ext/a/0/9/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5100/features/choices.a-0-9-2.bps",
+          "sha256": "bc8b3875448b812c008c54c01a137dd7912a94fb26e271721f1e4747517c1d2b",
+          "size": 70469,
+          "result": {
+            "sha1": "c70f693562063e9a30e92329e661f86704488d70",
+            "crc32": "0A8F8619",
+            "size": 5127468
+          },
+          "target": "romfs_ext/a/0/9/2",
+          "format": "bps",
+          "feature": "choices",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5100/features/choices.a-0-8-3.bps",
+          "sha256": "73d9e0ed53917c699978ce4fe4233b7b689c8fd11251a3db6748d32d1d93bc8b",
+          "size": 360197,
+          "result": {
+            "sha1": "056f780f64a3fc7e2eaa22aa898566c47720806d",
+            "crc32": "66DE3049",
+            "size": 483096840
+          },
+          "target": "romfs_ext/a/0/8/3",
+          "format": "bps",
+          "feature": "choices",
+          "description": "Take every choice: the zone script for Hala alone (no encounter changes)",
           "published_in": null
         }
       ],
@@ -1791,14 +1893,16 @@
         "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/Battle.cro.bps",
         "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/1/4/1.bps",
         "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/3/2.bps",
-        "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/8/3.bps"
+        "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/8/3.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/9/2.bps"
       ],
       "toggle": [
         "gen7_usum/azahar-mods/00040000001B5100/all/exefs/code.bps",
         "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/Battle.cro.bps",
         "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/1/4/1.bps",
         "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/3/2.bps",
-        "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/8/3.bps"
+        "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/8/3.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/9/2.bps"
       ],
       "baked": []
     },
@@ -25085,6 +25189,11 @@
             "size": 29160,
             "crc32": "FCB8926D",
             "sha1": "6d0192e7a403fab3658592e9f90cf486ce444730"
+          },
+          "/a/0/9/2": {
+            "size": 3348700,
+            "crc32": "40809C49",
+            "sha1": "5f9a71f65d7e32a3d855c65ec0f78eb2e9b74b6e"
           }
         }
       },
@@ -25100,14 +25209,16 @@
         "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/8/2.bps",
         "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/Battle.cro.bps",
         "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/3/2.bps",
-        "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/1/3/7.bps"
+        "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/1/3/7.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/9/2.bps"
       ],
       "toggle": [
         "gen7_sm/azahar-mods/0004000000164800/v1.0/all/exefs/code.bps",
         "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/8/2.bps",
         "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/Battle.cro.bps",
         "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/3/2.bps",
-        "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/1/3/7.bps"
+        "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/1/3/7.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/9/2.bps"
       ],
       "baked": [],
       "files": [
@@ -25177,17 +25288,17 @@
         },
         {
           "path": "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/8/2.bps",
-          "sha256": "2a85828d4d2076fe6da45a688be96a970b941e5584ec4f2cbdd7569d26c56645",
-          "size": 2362,
+          "sha256": "132b04905710bff89b7d5b32585f70045faeeb67fd54c5c0e1e047cc2da95457",
+          "size": 274536,
           "result": {
-            "sha1": "aff7c6cb728f16f7fa2bcaf95064ae1d0620bc3a",
-            "crc32": "1EA1A776",
-            "size": 348871036
+            "sha1": "e9d388f0bd9c29349b2c62fcf900e2957ccce51c",
+            "crc32": "C4FE5516",
+            "size": 348871164
           },
           "target": "romfs_ext/a/0/8/2",
           "format": "bps",
           "feature": "exclusives",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added where that version has them",
+          "description": "Catch every Pokemon encounter tables plus the take-every-choice zone script for Hala",
           "published_in": null
         },
         {
@@ -25294,6 +25405,51 @@
           "feature": "exclusives",
           "description": "Catch every Pokemon encounter tables: the other version's exclusives added where that version has them",
           "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/9/2.bps",
+          "sha256": "3a65b8b82f4a4ab47911a109f45dd88d9cc86304ec64bd8ca50480bcc3ae9149",
+          "size": 55026,
+          "result": {
+            "sha1": "b5e2a382e3b65cabe803b342573a88170fea0bd1",
+            "crc32": "F9E9B05E",
+            "size": 3350588
+          },
+          "target": "romfs_ext/a/0/9/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.0/features/choices.a-0-9-2.bps",
+          "sha256": "3a65b8b82f4a4ab47911a109f45dd88d9cc86304ec64bd8ca50480bcc3ae9149",
+          "size": 55026,
+          "result": {
+            "sha1": "b5e2a382e3b65cabe803b342573a88170fea0bd1",
+            "crc32": "F9E9B05E",
+            "size": 3350588
+          },
+          "target": "romfs_ext/a/0/9/2",
+          "format": "bps",
+          "feature": "choices",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.0/features/choices.a-0-8-2.bps",
+          "sha256": "8310b09771ac79283202facbf758b40e6ce94fea0448ceab8013c5d0c54d9c5d",
+          "size": 272071,
+          "result": {
+            "sha1": "bdd7101564496333a886314372833d1846cc36a0",
+            "crc32": "463A13C9",
+            "size": 348871164
+          },
+          "target": "romfs_ext/a/0/8/2",
+          "format": "bps",
+          "feature": "choices",
+          "description": "Take every choice: the zone script for Hala alone (no encounter changes)",
+          "published_in": null
         }
       ]
     },
@@ -25327,6 +25483,11 @@
             "size": 29160,
             "crc32": "FCB8926D",
             "sha1": "6d0192e7a403fab3658592e9f90cf486ce444730"
+          },
+          "/a/0/9/2": {
+            "size": 3348700,
+            "crc32": "40809C49",
+            "sha1": "5f9a71f65d7e32a3d855c65ec0f78eb2e9b74b6e"
           }
         }
       },
@@ -25343,14 +25504,16 @@
         "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/8/2.bps",
         "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/Battle.cro.bps",
         "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/3/2.bps",
-        "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/1/3/7.bps"
+        "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/1/3/7.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/9/2.bps"
       ],
       "toggle": [
         "gen7_sm/azahar-mods/0004000000164800/v1.2/all/exefs/code.bps",
         "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/8/2.bps",
         "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/Battle.cro.bps",
         "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/3/2.bps",
-        "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/1/3/7.bps"
+        "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/1/3/7.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/9/2.bps"
       ],
       "baked": [],
       "files": [
@@ -25420,17 +25583,17 @@
         },
         {
           "path": "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/8/2.bps",
-          "sha256": "2a85828d4d2076fe6da45a688be96a970b941e5584ec4f2cbdd7569d26c56645",
-          "size": 2362,
+          "sha256": "132b04905710bff89b7d5b32585f70045faeeb67fd54c5c0e1e047cc2da95457",
+          "size": 274536,
           "result": {
-            "sha1": "aff7c6cb728f16f7fa2bcaf95064ae1d0620bc3a",
-            "crc32": "1EA1A776",
-            "size": 348871036
+            "sha1": "e9d388f0bd9c29349b2c62fcf900e2957ccce51c",
+            "crc32": "C4FE5516",
+            "size": 348871164
           },
           "target": "romfs_ext/a/0/8/2",
           "format": "bps",
           "feature": "exclusives",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added where that version has them",
+          "description": "Catch every Pokemon encounter tables plus the take-every-choice zone script for Hala",
           "published_in": null
         },
         {
@@ -25537,6 +25700,51 @@
           "feature": "exclusives",
           "description": "Catch every Pokemon encounter tables: the other version's exclusives added where that version has them",
           "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/9/2.bps",
+          "sha256": "3a65b8b82f4a4ab47911a109f45dd88d9cc86304ec64bd8ca50480bcc3ae9149",
+          "size": 55026,
+          "result": {
+            "sha1": "b5e2a382e3b65cabe803b342573a88170fea0bd1",
+            "crc32": "F9E9B05E",
+            "size": 3350588
+          },
+          "target": "romfs_ext/a/0/9/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.2/features/choices.a-0-9-2.bps",
+          "sha256": "3a65b8b82f4a4ab47911a109f45dd88d9cc86304ec64bd8ca50480bcc3ae9149",
+          "size": 55026,
+          "result": {
+            "sha1": "b5e2a382e3b65cabe803b342573a88170fea0bd1",
+            "crc32": "F9E9B05E",
+            "size": 3350588
+          },
+          "target": "romfs_ext/a/0/9/2",
+          "format": "bps",
+          "feature": "choices",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.2/features/choices.a-0-8-2.bps",
+          "sha256": "8310b09771ac79283202facbf758b40e6ce94fea0448ceab8013c5d0c54d9c5d",
+          "size": 272071,
+          "result": {
+            "sha1": "bdd7101564496333a886314372833d1846cc36a0",
+            "crc32": "463A13C9",
+            "size": 348871164
+          },
+          "target": "romfs_ext/a/0/8/2",
+          "format": "bps",
+          "feature": "choices",
+          "description": "Take every choice: the zone script for Hala alone (no encounter changes)",
+          "published_in": null
         }
       ]
     },
@@ -25570,6 +25778,11 @@
             "size": 29160,
             "crc32": "FCB8926D",
             "sha1": "6d0192e7a403fab3658592e9f90cf486ce444730"
+          },
+          "/a/0/9/2": {
+            "size": 3348700,
+            "crc32": "40809C49",
+            "sha1": "5f9a71f65d7e32a3d855c65ec0f78eb2e9b74b6e"
           }
         }
       },
@@ -25585,14 +25798,16 @@
         "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/8/3.bps",
         "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/Battle.cro.bps",
         "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/3/2.bps",
-        "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/1/3/7.bps"
+        "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/1/3/7.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/9/2.bps"
       ],
       "toggle": [
         "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/exefs/code.bps",
         "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/8/3.bps",
         "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/Battle.cro.bps",
         "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/3/2.bps",
-        "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/1/3/7.bps"
+        "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/1/3/7.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/9/2.bps"
       ],
       "baked": [],
       "files": [
@@ -25662,17 +25877,17 @@
         },
         {
           "path": "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/8/3.bps",
-          "sha256": "12dbd99d0f4f507e34d1520ca246328c224013e50b0deea1ae1e74be5b4d0cb2",
-          "size": 2422,
+          "sha256": "d7354268bd711d4f2eace95e54cc956499f38ed16fc011b978c4688aea959cb7",
+          "size": 274584,
           "result": {
-            "sha1": "0cc4af291de0f3d35b41ce17aee7bcc9f85bd5df",
-            "crc32": "EE7CD936",
-            "size": 348871036
+            "sha1": "3dc721120ec05ade732edc417e8b029e68eb6a43",
+            "crc32": "5FABE070",
+            "size": 348871164
           },
           "target": "romfs_ext/a/0/8/3",
           "format": "bps",
           "feature": "exclusives",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added where that version has them",
+          "description": "Catch every Pokemon encounter tables plus the take-every-choice zone script for Hala",
           "published_in": null
         },
         {
@@ -25779,6 +25994,51 @@
           "feature": "exclusives",
           "description": "Catch every Pokemon encounter tables: the other version's exclusives added where that version has them",
           "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/9/2.bps",
+          "sha256": "3a65b8b82f4a4ab47911a109f45dd88d9cc86304ec64bd8ca50480bcc3ae9149",
+          "size": 55026,
+          "result": {
+            "sha1": "b5e2a382e3b65cabe803b342573a88170fea0bd1",
+            "crc32": "F9E9B05E",
+            "size": 3350588
+          },
+          "target": "romfs_ext/a/0/9/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.0/features/choices.a-0-9-2.bps",
+          "sha256": "3a65b8b82f4a4ab47911a109f45dd88d9cc86304ec64bd8ca50480bcc3ae9149",
+          "size": 55026,
+          "result": {
+            "sha1": "b5e2a382e3b65cabe803b342573a88170fea0bd1",
+            "crc32": "F9E9B05E",
+            "size": 3350588
+          },
+          "target": "romfs_ext/a/0/9/2",
+          "format": "bps",
+          "feature": "choices",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.0/features/choices.a-0-8-3.bps",
+          "sha256": "3e08d9ffee57a7d982d265914456d122d7578a2df2f5366e41d877293a56d860",
+          "size": 272070,
+          "result": {
+            "sha1": "9fc61a21ae7745eb6ebfcd53f59e4d68be9d0b01",
+            "crc32": "A394F8F8",
+            "size": 348871164
+          },
+          "target": "romfs_ext/a/0/8/3",
+          "format": "bps",
+          "feature": "choices",
+          "description": "Take every choice: the zone script for Hala alone (no encounter changes)",
+          "published_in": null
         }
       ]
     },
@@ -25812,6 +26072,11 @@
             "size": 29160,
             "crc32": "FCB8926D",
             "sha1": "6d0192e7a403fab3658592e9f90cf486ce444730"
+          },
+          "/a/0/9/2": {
+            "size": 3348700,
+            "crc32": "40809C49",
+            "sha1": "5f9a71f65d7e32a3d855c65ec0f78eb2e9b74b6e"
           }
         }
       },
@@ -25828,14 +26093,16 @@
         "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/8/3.bps",
         "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/Battle.cro.bps",
         "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/3/2.bps",
-        "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/1/3/7.bps"
+        "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/1/3/7.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/9/2.bps"
       ],
       "toggle": [
         "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/exefs/code.bps",
         "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/8/3.bps",
         "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/Battle.cro.bps",
         "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/3/2.bps",
-        "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/1/3/7.bps"
+        "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/1/3/7.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/9/2.bps"
       ],
       "baked": [],
       "files": [
@@ -25905,17 +26172,17 @@
         },
         {
           "path": "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/8/3.bps",
-          "sha256": "12dbd99d0f4f507e34d1520ca246328c224013e50b0deea1ae1e74be5b4d0cb2",
-          "size": 2422,
+          "sha256": "d7354268bd711d4f2eace95e54cc956499f38ed16fc011b978c4688aea959cb7",
+          "size": 274584,
           "result": {
-            "sha1": "0cc4af291de0f3d35b41ce17aee7bcc9f85bd5df",
-            "crc32": "EE7CD936",
-            "size": 348871036
+            "sha1": "3dc721120ec05ade732edc417e8b029e68eb6a43",
+            "crc32": "5FABE070",
+            "size": 348871164
           },
           "target": "romfs_ext/a/0/8/3",
           "format": "bps",
           "feature": "exclusives",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added where that version has them",
+          "description": "Catch every Pokemon encounter tables plus the take-every-choice zone script for Hala",
           "published_in": null
         },
         {
@@ -26022,6 +26289,51 @@
           "feature": "exclusives",
           "description": "Catch every Pokemon encounter tables: the other version's exclusives added where that version has them",
           "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/9/2.bps",
+          "sha256": "3a65b8b82f4a4ab47911a109f45dd88d9cc86304ec64bd8ca50480bcc3ae9149",
+          "size": 55026,
+          "result": {
+            "sha1": "b5e2a382e3b65cabe803b342573a88170fea0bd1",
+            "crc32": "F9E9B05E",
+            "size": 3350588
+          },
+          "target": "romfs_ext/a/0/9/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.2/features/choices.a-0-9-2.bps",
+          "sha256": "3a65b8b82f4a4ab47911a109f45dd88d9cc86304ec64bd8ca50480bcc3ae9149",
+          "size": 55026,
+          "result": {
+            "sha1": "b5e2a382e3b65cabe803b342573a88170fea0bd1",
+            "crc32": "F9E9B05E",
+            "size": 3350588
+          },
+          "target": "romfs_ext/a/0/9/2",
+          "format": "bps",
+          "feature": "choices",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.2/features/choices.a-0-8-3.bps",
+          "sha256": "3e08d9ffee57a7d982d265914456d122d7578a2df2f5366e41d877293a56d860",
+          "size": 272070,
+          "result": {
+            "sha1": "9fc61a21ae7745eb6ebfcd53f59e4d68be9d0b01",
+            "crc32": "A394F8F8",
+            "size": 348871164
+          },
+          "target": "romfs_ext/a/0/8/3",
+          "format": "bps",
+          "feature": "choices",
+          "description": "Take every choice: the zone script for Hala alone (no encounter changes)",
+          "published_in": null
         }
       ]
     },
@@ -26050,6 +26362,11 @@
             "size": 483096584,
             "crc32": "7D0E8107",
             "sha1": "b8b70eb930c7f52eb351f17b0e313104a1979c65"
+          },
+          "/a/0/9/2": {
+            "size": 5125080,
+            "crc32": "139607BF",
+            "sha1": "6d5dcd91826648327ee7282c28dbb4bb2761b9a9"
           }
         }
       },
@@ -26064,13 +26381,15 @@
         "gen7_usum/azahar-mods/00040000001B5000/update-1.2/exefs/code.bps",
         "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/Battle.cro.bps",
         "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/3/2.bps",
-        "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/8/2.bps"
+        "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/8/2.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/9/2.bps"
       ],
       "toggle": [
         "gen7_usum/azahar-mods/00040000001B5000/update-1.2/exefs/code.bps",
         "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/Battle.cro.bps",
         "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/3/2.bps",
-        "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/8/2.bps"
+        "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/8/2.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/9/2.bps"
       ],
       "baked": [],
       "files": [
@@ -26185,17 +26504,62 @@
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/8/2.bps",
-          "sha256": "b41541f68b0579100bfb8a80dfef58116d31507bc26c14432d070f106218fdb0",
-          "size": 3993,
+          "sha256": "497445db6258e2f498993c8f762cb09fabcedfc19c40a294d34bfa1c637bedb4",
+          "size": 364493,
           "result": {
-            "sha1": "3473b363e26a56b8bfbad241419a51115e2ecd56",
-            "crc32": "275890FB",
-            "size": 483096584
+            "sha1": "1ac3e19747be0060fa4defd1d5e378e278349baa",
+            "crc32": "75947911",
+            "size": 483096840
           },
           "target": "romfs_ext/a/0/8/2",
           "format": "bps",
           "feature": "all",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added where that version has them (base-game file: the update has none)",
+          "description": "Catch every Pokemon encounter tables plus the take-every-choice zone script for Hala",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/9/2.bps",
+          "sha256": "1e84eab4ff8a5abc24d845cfd988e69a7608049841430a902e159a70f3442cac",
+          "size": 70469,
+          "result": {
+            "sha1": "d680a0e206e9688c2b3e95342c8b3586323d5d25",
+            "crc32": "F12D11E7",
+            "size": 5127472
+          },
+          "target": "romfs_ext/a/0/9/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5000/features/update-1.2/choices.a-0-9-2.bps",
+          "sha256": "1e84eab4ff8a5abc24d845cfd988e69a7608049841430a902e159a70f3442cac",
+          "size": 70469,
+          "result": {
+            "sha1": "d680a0e206e9688c2b3e95342c8b3586323d5d25",
+            "crc32": "F12D11E7",
+            "size": 5127472
+          },
+          "target": "romfs_ext/a/0/9/2",
+          "format": "bps",
+          "feature": "choices",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5000/features/update-1.2/choices.a-0-8-2.bps",
+          "sha256": "084884e5f230a0e35160c9e12f6b42574c90f219f6b13f64946e6a2d52b63d39",
+          "size": 360191,
+          "result": {
+            "sha1": "37e5e7629958293bb255bf1c1696ae2bafd37d29",
+            "crc32": "48207BB2",
+            "size": 483096840
+          },
+          "target": "romfs_ext/a/0/8/2",
+          "format": "bps",
+          "feature": "choices",
+          "description": "Take every choice: the zone script for Hala alone (no encounter changes)",
           "published_in": null
         }
       ]
@@ -26225,6 +26589,11 @@
             "size": 483096584,
             "crc32": "0FB10C58",
             "sha1": "0bdceaa2660b8e418763c132123e317b8a5e5799"
+          },
+          "/a/0/9/2": {
+            "size": 5125080,
+            "crc32": "139607BF",
+            "sha1": "6d5dcd91826648327ee7282c28dbb4bb2761b9a9"
           }
         }
       },
@@ -26239,13 +26608,15 @@
         "gen7_usum/azahar-mods/00040000001B5100/update-1.2/exefs/code.bps",
         "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/Battle.cro.bps",
         "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/3/2.bps",
-        "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/8/3.bps"
+        "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/8/3.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/9/2.bps"
       ],
       "toggle": [
         "gen7_usum/azahar-mods/00040000001B5100/update-1.2/exefs/code.bps",
         "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/Battle.cro.bps",
         "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/3/2.bps",
-        "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/8/3.bps"
+        "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/8/3.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/9/2.bps"
       ],
       "baked": [],
       "files": [
@@ -26360,17 +26731,62 @@
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/8/3.bps",
-          "sha256": "5c4189505dc5b47accd1b35a9bd0c5ae7986783c06f16a976556e3891da96e5c",
-          "size": 4023,
+          "sha256": "803b1b58e27ecd5e1006132ef4f0e201958e9ded7940f7de6f28f35b05a8c711",
+          "size": 364529,
           "result": {
-            "sha1": "a311bde717dc20082c77e96a9580846bd00f8d79",
-            "crc32": "9F06D9A8",
-            "size": 483096584
+            "sha1": "c3f658b2e9271b4ea5299c08867b7597ec04b872",
+            "crc32": "684178B7",
+            "size": 483096840
           },
           "target": "romfs_ext/a/0/8/3",
           "format": "bps",
           "feature": "all",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added where that version has them (base-game file: the update has none)",
+          "description": "Catch every Pokemon encounter tables plus the take-every-choice zone script for Hala",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/9/2.bps",
+          "sha256": "1e84eab4ff8a5abc24d845cfd988e69a7608049841430a902e159a70f3442cac",
+          "size": 70469,
+          "result": {
+            "sha1": "d680a0e206e9688c2b3e95342c8b3586323d5d25",
+            "crc32": "F12D11E7",
+            "size": 5127472
+          },
+          "target": "romfs_ext/a/0/9/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5100/features/update-1.2/choices.a-0-9-2.bps",
+          "sha256": "1e84eab4ff8a5abc24d845cfd988e69a7608049841430a902e159a70f3442cac",
+          "size": 70469,
+          "result": {
+            "sha1": "d680a0e206e9688c2b3e95342c8b3586323d5d25",
+            "crc32": "F12D11E7",
+            "size": 5127472
+          },
+          "target": "romfs_ext/a/0/9/2",
+          "format": "bps",
+          "feature": "choices",
+          "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5100/features/update-1.2/choices.a-0-8-3.bps",
+          "sha256": "73d9e0ed53917c699978ce4fe4233b7b689c8fd11251a3db6748d32d1d93bc8b",
+          "size": 360197,
+          "result": {
+            "sha1": "056f780f64a3fc7e2eaa22aa898566c47720806d",
+            "crc32": "66DE3049",
+            "size": 483096840
+          },
+          "target": "romfs_ext/a/0/8/3",
+          "format": "bps",
+          "feature": "choices",
+          "description": "Take every choice: the zone script for Hala alone (no encounter changes)",
           "published_in": null
         }
       ]
@@ -27787,5 +28203,6 @@
   "draft_note": "2026-12-02 (v104 quant6 merge 6): 218 post-game and draft entries (868 files) from the unc-gbjp work folders, all published_in null; the newest build of each game comes first and every earlier build stays, so an image patched with it is still recognised; the level 255 and EV total builds (48 entries in folders named postgame-untested/caps, and 144 files with a caps feature inside the Gens 6-7 entries) come after every other draft and are never the recommended pick, so the pick for a clean game is unchanged; the Space World files live under gen2_spaceworld/postgame-untested. Left out: NovaSun q7 (azahar-mods/all/hack-NovaSun/0004000000164800): the hack ships the clean game's code (S v1.0), so it gets no entry of its own and the clean game's entries describe its files byte for byte: exefs/code.ips is a row of Pokemon Sun post-game v1.0 (untested); romfs_ext/a/0/9/2.bps is a row of Pokemon Sun post-game v1.0 (untested); UmbraMoon q7 (azahar-mods/all/hack-UmbraMoon/0004000000175E00): the hack ships the clean game's code (M v1.0), so it gets no entry of its own and the clean game's entries describe its files byte for byte: exefs/code.ips is a row of Pokemon Moon post-game v1.0 (untested); romfs_ext/a/0/9/2.bps is a row of Pokemon Moon post-game v1.0 (untested); SupernovaSun q7 (azahar-mods/all/hack-SupernovaSun/00040000001B5000): the hack ships the clean game's code (US v1.0), so it gets no entry of its own and the clean game's entries describe its files byte for byte: exefs/code.ips is a row of Pokemon Ultra Sun post-game v1.0 (untested); romfs_ext-for-v1.0/a/0/9/2.bps is a row of Pokemon Ultra Sun post-game v1.0 (untested); romfs_ext/a/0/9/2.bps is a row of Pokemon Ultra Sun post-game v1.2 (untested); PenumbraMoon q7 (azahar-mods/all/hack-PenumbraMoon/00040000001B5100): the hack ships the clean game's code (UM v1.0), so it gets no entry of its own and the clean game's entries describe its files byte for byte: exefs/code.ips is a row of Pokemon Ultra Moon post-game v1.0 (untested); romfs_ext-for-v1.0/a/0/9/2.bps is a row of Pokemon Ultra Moon post-game v1.0 (untested); romfs_ext/a/0/9/2.bps is a row of Pokemon Ultra Moon post-game v1.2 (untested)",
   "wave3_note": "2026-12-08 (UNC wave 3 item 11): 6 untested entries (34 files): the Un-Nerf ported to the Ultra Sun / Ultra Moon v1.2 update (Supernova Sun / Penumbra Moon), and the OR/AS set for Rising Ruby, Rutile Ruby, Sinking Sapphire and Star Sapphire; published_in null.",
   "takeall_gen67_note": "2026-12-08 (take-all Gen 6-7): untested catch-every entries for Gen 7 (Sun/Moon v1.0 and v1.2, Ultra Sun/Ultra Moon v1.2 update); the Ultra Sun / Ultra Moon v1.0 entries now carry catch every Pokemon in all/ (code rows re-hashed, published_in null), published_in null.",
-  "takeall_gen6_note": "2026-12-08 (take-all Gen 6): untested catch-every entries for X/Y (1.0 and 1.5) and Omega Ruby/Alpha Sapphire, published_in null; the OR/AS Un-Nerf entries' all/exefs/code rows re-hashed (they now carry the catch-every hooks)."
+  "takeall_gen6_note": "2026-12-08 (take-all Gen 6): untested catch-every entries for X/Y (1.0 and 1.5) and Omega Ruby/Alpha Sapphire, published_in null; the OR/AS Un-Nerf entries' all/exefs/code rows re-hashed (they now carry the catch-every hooks).",
+  "takeall_gen7_choices_note": "2026-12-08 (take-all Gen 7 choices): Hala starters in Sun/Moon/US/UM (a/0/9/2 and the zone archive grow; complete_unnerf.py rebuilds the RomFS), published_in null, untested."
 }

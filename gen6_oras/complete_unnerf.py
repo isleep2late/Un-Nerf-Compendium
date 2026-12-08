@@ -82,10 +82,10 @@ def ips_apply(patch, source):
     return bytes(out)
 
 
-def apply_patch(path, source):
+def apply_patch(path, source, resize=False):
     data = open(path, "rb").read()
     out = bps_apply(data, source) if path.endswith(".bps") else ips_apply(data, source)
-    if len(out) != len(source):
+    if len(out) != len(source) and not resize:
         raise PatchError("%s changes the file size; only same-size patches are supported" % path)
     return out
 
@@ -259,6 +259,76 @@ def fill(dst, length, byte):
         n = min(len(blk), length); dst.write(blk[:n]); length -= n
 
 
+def romfs_entries(rf):
+    f = rf.f
+    f.seek(rf.l3 + rf.dmo); dm = f.read(rf.dml)
+    f.seek(rf.l3 + rf.fmo); fm = f.read(rf.fml)
+    out = []
+
+    def walk(doff):
+        fo = u32(dm, doff + 0xC)
+        while fo != 0xFFFFFFFF:
+            out.append((fo, u64(fm, fo + 8), u64(fm, fo + 0x10)))
+            fo = u32(fm, fo + 4)
+        co = u32(dm, doff + 8)
+        while co != 0xFFFFFFFF:
+            walk(co); co = u32(dm, co + 4)
+
+    walk(0)
+    return fm, out
+
+
+def hash_level(f, start, size, bs, dst_start):
+    n = (size + bs - 1) // bs
+    for k in range(n):
+        f.seek(start + k * bs); b = f.read(min(bs, size - k * bs))
+        d = hashlib.sha256(b + b"\0" * (bs - len(b))).digest()
+        f.seek(dst_start + k * 32); f.write(d)
+    return n * 32
+
+
+def build_romfs(rf, new_by_off, out):
+    src = rf.f
+    fm, ents = romfs_entries(rf)
+    fm = bytearray(fm)
+    src.seek(rf.base); iv = bytearray(src.read(0x60))
+    l3_hdr_len = rf.fdo
+    src.seek(rf.l3); meta = bytearray(src.read(l3_hdr_len))
+    layout = []; pos = 0
+    for fo, off, size in sorted(ents, key=lambda e: e[1]):
+        nsize = len(new_by_off[(rf.fdo + off, size)]) if (rf.fdo + off, size) in new_by_off else size
+        pos = align(pos, 16)
+        layout.append((fo, off, size, pos, nsize)); struct.pack_into("<QQ", fm, fo + 8, pos, nsize); pos += nsize
+    meta[rf.fmo:rf.fmo + rf.fml] = fm
+    l3_size = l3_hdr_len + pos
+    l2_size = (l3_size + rf.b3 - 1) // rf.b3 * 32
+    l1_size = (l2_size + rf.b2 - 1) // rf.b2 * 32
+    master = (l1_size + rf.b1 - 1) // rf.b1 * 32
+    l3 = align(0x60 + master, rf.b3)
+    l1 = l3 + align(l3_size, rf.b3)
+    l2 = l1 + align(l1_size, rf.b1)
+    total = l2 + l2_size
+    struct.pack_into("<I", iv, 8, master)
+    lo2 = align(l1_size, rf.b2); lo3 = align(lo2 + l2_size, rf.b3)
+    for k, (lo, sz) in enumerate(((0, l1_size), (lo2, l2_size), (lo3, l3_size))):
+        struct.pack_into("<QQ", iv, 0x0C + 0x18 * k, lo, sz)
+    out.truncate(total)
+    out.seek(l3); out.write(meta)
+    for fo, off, size, npos, nsize in layout:
+        out.seek(l3 + l3_hdr_len + npos)
+        key = (rf.fdo + off, size)
+        if key in new_by_off:
+            out.write(new_by_off[key])
+        else:
+            copy_range(src, out, rf.l3 + key[0], size)
+    hash_level(out, l3, l3_size, rf.b3, l2)
+    hash_level(out, l2, l2_size, rf.b2, l1)
+    hash_level(out, l1, l1_size, rf.b1, 0x60)
+    out.seek(0); out.write(iv)
+    out.flush()
+    return total, align(0x60 + master, MU) // MU
+
+
 def build_exefs(c, code):
     files = []
     for i, name, off, size in c.exefs_entries():
@@ -271,29 +341,34 @@ def build_exefs(c, code):
     return bytes(hdr + body)
 
 
-def write_ncch(c, src, dst, new_exefs, romfs_rel):
+def write_ncch(c, src, dst, new_exefs, romfs_rel, romfs=None):
+    rsrc, roff, rsize, rhash = romfs or (src, c.ncch + c.romfs_rel, c.romfs_size, None)
     h = bytearray(c.h); exh = bytearray(c.exh)
     exefs_rel = c.exefs_rel
     exh[0xD] &= 0xFE
     struct.pack_into("<I", h, 0x1A4, len(new_exefs) // MU)
     struct.pack_into("<I", h, 0x1B0, romfs_rel // MU)
-    struct.pack_into("<I", h, 0x104, (romfs_rel + c.romfs_size) // MU)
+    struct.pack_into("<I", h, 0x104, (romfs_rel + rsize) // MU)
+    struct.pack_into("<I", h, 0x1B4, rsize // MU)
+    if rhash is not None:
+        struct.pack_into("<I", h, 0x1B8, rhash)
     h[0x160:0x180] = hashlib.sha256(exh[:0x400]).digest()
     h[0x1C0:0x1E0] = hashlib.sha256(new_exefs[:u32(h, 0x1A8) * MU]).digest()
     dst.seek(c.ncch); dst.write(h); dst.write(exh)
     copy_range(src, dst, c.ncch + 0xA00, exefs_rel - 0xA00)
     dst.write(new_exefs)
     fill(dst, romfs_rel - exefs_rel - len(new_exefs), 0)
-    copy_range(src, dst, c.ncch + c.romfs_rel, c.romfs_size)
+    copy_range(rsrc, dst, roff, rsize)
 
 
-def plan_3ds(c, exefs_len):
+def plan_3ds(c, exefs_len, romfs_size=None):
+    romfs_size = c.romfs_size if romfs_size is None else romfs_size
     hdr = bytearray(c.ncsd)
     total = os.fstat(c.f.fileno()).st_size
     card = u32(hdr, 0x104) * MU
     parts = [(u32(hdr, 0x120 + 8 * i), u32(hdr, 0x124 + 8 * i)) for i in range(8)]
     romfs_rel = align(c.exefs_rel + exefs_len, 0x1000)
-    p0_new = align(romfs_rel + c.romfs_size, MU) // MU
+    p0_new = align(romfs_rel + romfs_size, MU) // MU
     delta = p0_new - parts[0][1]
     old_p0_end = parts[0][0] + parts[0][1]
     old_end = max(o + s for o, s in parts if s)
@@ -318,9 +393,9 @@ def plan_3ds(c, exefs_len):
     return dict(hdr=hdr, romfs_rel=romfs_rel, old_p0_end=old_p0_end, old_end=old_end, delta=delta, end=end, out_len=out_len, trimmed=total < card)
 
 
-def relayout_3ds(c, src, dst, new_exefs, plan):
+def relayout_3ds(c, src, dst, new_exefs, plan, romfs=None):
     copy_range(src, dst, 0, c.ncch, 0)
-    write_ncch(c, src, dst, new_exefs, plan["romfs_rel"])
+    write_ncch(c, src, dst, new_exefs, plan["romfs_rel"], romfs)
     dst.seek((plan["old_p0_end"] + plan["delta"]) * MU)
     copy_range(src, dst, plan["old_p0_end"] * MU, (plan["old_end"] - plan["old_p0_end"]) * MU)
     fill(dst, plan["out_len"] - plan["end"] * MU, 0xFF)
@@ -382,15 +457,21 @@ def main():
                 raise SystemExit("RomFS has no %s" % path)
             off, size = table[path]
             src.seek(rf.l3 + off); old = src.read(size)
-            new = apply_patch(romfs_patches[path], old)
+            new = apply_patch(romfs_patches[path], old, True)
             print("[romfs] %s: %s %08X -> %08X" % (os.path.relpath(romfs_patches[path], mods), path, crc(old), crc(new)))
             edits.append((off, old, new))
-        if not rf.refresh([(o, o + len(n)) for o, _x, n in edits], False):
+        if not rf.refresh([(o, o + len(x)) for o, x, _n in edits], False):
             raise SystemExit("the RomFS hash tree of the input does not verify; refusing to patch a damaged dump")
     except PatchError as e:
         raise SystemExit("[abort] %s. Nothing was written." % e)
     plan = None
-    if c.compressed:
+    grow = any(len(n) != len(x) for _o, x, n in edits)
+    if grow:
+        if c.kind != "3ds":
+            raise SystemExit("a RomFS file grows; a .cia cannot be relaid out by this tool, use the .3ds dump. Nothing was written.")
+        new_exefs = build_exefs(c, new_code)
+        print("[plan] RomFS rebuilt: %d file(s) change size" % sum(1 for _o, x, n in edits if len(n) != len(x)))
+    elif c.compressed:
         if c.kind != "3ds":
             raise SystemExit("a .cia whose .code is compressed is not supported (its content would have to grow); use the .3ds dump. Nothing was written.")
         new_exefs = build_exefs(c, new_code)
@@ -406,8 +487,15 @@ def main():
     tmp = out + ".part"
     try:
         with open(tmp, "w+b") as dst:
-            print("[copy] %s -> %s%s" % (os.path.basename(a.game), out, " (rebuilt with the .code stored uncompressed)" if plan else ""))
-            if plan:
+            print("[copy] %s -> %s%s" % (os.path.basename(a.game), out, " (RomFS rebuilt)" if grow else " (rebuilt with the .code stored uncompressed)" if plan else ""))
+            if grow:
+                with open(out + ".romfs", "w+b") as rtmp:
+                    rsize, rhash = build_romfs(rf, {(o, len(x)): n for o, x, n in edits}, rtmp)
+                    plan = plan_3ds(c, len(new_exefs), align(rsize, MU))
+                    ncch_out, romfs_rel = relayout_3ds(c, src, dst, new_exefs, plan, (rtmp, 0, rsize, rhash))
+                os.remove(out + ".romfs")
+                edits = []
+            elif plan:
                 ncch_out, romfs_rel = relayout_3ds(c, src, dst, new_exefs, plan)
             else:
                 copy_range(src, dst, 0, os.fstat(src.fileno()).st_size, 0)
