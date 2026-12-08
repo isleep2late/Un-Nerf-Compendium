@@ -5,7 +5,7 @@ import struct
 import sys
 
 FRP_SHA1 = "9fe37a855782265c8567d5d19aebe6a8ebae9bd6"
-OUT_SHA1 = "688f7b1c9e01fee19f2f719e4b2045afb23a28e7"
+OUT_SHA1 = "2202d71070369c53099639fd6ef6c201b7f26bde"
 FEATURES = ["banlist", "clauses", "levelcap", "rules", "souldew", "arceus", "formes", "abilitylock"]
 NEEDS = {"abilitylock": "clauses"}
 
@@ -18,6 +18,8 @@ SITES = [
     ("clause-4", "clauses", None, 0x0204A410, "9a025fc03a116b9781a903eed5492eab897e543b", "00207047", "BattleTower_CheckDuplicateSpeciesAndHeldItems"),
     ("clause-5", "clauses", None, 0x0207A478, "76be44df55e62fe356b68e453702019cf57a9dc6", "20e0", "BattleRegulation_ValidatePartySelection"),
     ("clause-6", "clauses", None, 0x0207A4BC, "76be44df55e62fe356b68e453702019cf57a9dc6", "26e0", "BattleRegulation_ValidatePartySelection"),
+    ("clause-7", "clauses", None, 0x02049D38, "fd7217197548e3969d6cf02417c047016e3d2e5f", "00207047", "CheckIfItemIsAlreadyUsed"),
+    ("clause-8", "clauses", None, 0x02049D64, "fe9c4b87a46934cfa90b5d51e4e8b8af7dcad062", "01207047", "CheckThatMonsAreAllUnique"),
     ("level-1", "levelcap", None, 0x0207A460, "76be44df55e62fe356b68e453702019cf57a9dc6", "0ae0", "BattleRegulation_ValidatePartySelection"),
     ("level-2", "levelcap", None, 0x0207A2EE, "82cffd02d824ac471c53d18ddd2a6d1d9a7cef77", "0ce0", "BattleRegulation_ValidatePokemon"),
     ("rules-1", "rules", None, 0x0207A31C, "0b9b6439bb1b9200ad56dd27ca14c28bb84b422f", "0120f8bd", "BattleRegulation_ValidatePokemon"),
