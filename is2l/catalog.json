@@ -573,6 +573,11 @@
             "size": 2793100,
             "crc32": "0FB62104",
             "sha1": "3ac3895fff45239ffed72a08d6f90ea47b4c16fb"
+          },
+          "/a/0/8/2": {
+            "size": 483096584,
+            "crc32": "7D0E8107",
+            "sha1": "b8b70eb930c7f52eb351f17b0e313104a1979c65"
           }
         }
       },
@@ -958,41 +963,33 @@
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5000/all/exefs/code.ips",
-          "sha256": "b4a6117938242a335ca0b21d6d5a0bb3b2e8846e23ec4258f29d20693a6be57a",
-          "size": 340,
+          "sha256": "61968f1c84376c72cc73f35f9a4e9057cff4d2c68802e94f02441bf04436403e",
+          "size": 630,
+          "result": {
+            "sha1": "849a0190918b57b7f7486bc6947698db8b0ebdcd",
+            "crc32": "1C6FC825",
+            "size": 5914624
+          },
           "target": "exefs/code",
           "format": "ips",
           "feature": "all",
-          "result": {
-            "sha1": "8f8d5d98498cf3645a23838c758a9924e6e70ef6",
-            "crc32": "CD9DBFEE",
-            "bytes_changed": 170
-          },
-          "merges": [
-            "arceus",
-            "formepersist",
-            "resort"
-          ],
-          "published_in": "9a550fe56b49"
+          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin)",
+          "published_in": null
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5000/all/exefs/code.bps",
-          "sha256": "ad6552ac988868a678076c91991e58945ba900fa03b0e60aef15fa599c6cf8c6",
-          "size": 258,
+          "sha256": "37c0e734930cd1e91613d58cb7e73b677cc8a7c1b5a3b7fcb1a84fa31d85c6f6",
+          "size": 580,
+          "result": {
+            "sha1": "849a0190918b57b7f7486bc6947698db8b0ebdcd",
+            "crc32": "1C6FC825",
+            "size": 5914624
+          },
           "target": "exefs/code",
           "format": "bps",
           "feature": "all",
-          "result": {
-            "sha1": "8f8d5d98498cf3645a23838c758a9924e6e70ef6",
-            "crc32": "CD9DBFEE",
-            "bytes_changed": 170
-          },
-          "merges": [
-            "arceus",
-            "formepersist",
-            "resort"
-          ],
-          "published_in": "9a550fe56b49"
+          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin)",
+          "published_in": null
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/Battle.cro.ips",
@@ -1091,13 +1088,74 @@
             "souldew"
           ],
           "published_in": "9a550fe56b49"
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5000/features/exclusives.code.bps",
+          "sha256": "18ae1a9eab0b05696bbda16eaa437fee0798f99f96ab5ef1d6818917c9e2c338",
+          "size": 308,
+          "result": {
+            "sha1": "2f67ab150f316fa49dd8e29122633bf489fdae60",
+            "crc32": "BC49EC86",
+            "size": 5914624
+          },
+          "target": "exefs/code",
+          "format": "bps",
+          "feature": "exclusives",
+          "description": "Catch every Pokemon code alone: wild Pokemon of the other version's exclusive species and forms get the other version as origin, and the capture setters keep it",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5000/features/exclusives.code.ips",
+          "sha256": "290f606085f18c1ecaf693df97bbca347bbde39a8437f85f5d30d2d90fccc701",
+          "size": 298,
+          "result": {
+            "sha1": "2f67ab150f316fa49dd8e29122633bf489fdae60",
+            "crc32": "BC49EC86",
+            "size": 5914624
+          },
+          "target": "exefs/code",
+          "format": "ips",
+          "feature": "exclusives",
+          "description": "Catch every Pokemon code alone: wild Pokemon of the other version's exclusive species and forms get the other version as origin, and the capture setters keep it",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5000/features/exclusives.a-0-8-2.bps",
+          "sha256": "b41541f68b0579100bfb8a80dfef58116d31507bc26c14432d070f106218fdb0",
+          "size": 3993,
+          "result": {
+            "sha1": "3473b363e26a56b8bfbad241419a51115e2ecd56",
+            "crc32": "275890FB",
+            "size": 483096584
+          },
+          "target": "romfs_ext/a/0/8/2",
+          "format": "bps",
+          "feature": "exclusives",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added where that version has them",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/8/2.bps",
+          "sha256": "b41541f68b0579100bfb8a80dfef58116d31507bc26c14432d070f106218fdb0",
+          "size": 3993,
+          "result": {
+            "sha1": "3473b363e26a56b8bfbad241419a51115e2ecd56",
+            "crc32": "275890FB",
+            "size": 483096584
+          },
+          "target": "romfs_ext/a/0/8/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added where that version has them",
+          "published_in": null
         }
       ],
       "notes": [
         "Derived from the owner's dump; identical .code/RomFS files in the No-Intro dump (after LZSS for OR/AS), so one set serves both.",
         "Azahar applies exactly one exefs code patch (exefs/code.ips, exefs/code.bps, code.ips, code.bps in that order) and one patch per RomFS file; BPS is refused on a wrong CRC, IPS is not.",
         "Not for the update's files: see 'update'. Azahar maps the update title to this mods folder, so remove the update or do not install these with it.",
-        "a-0-3-2: per-feature patches ['galewings', 'souldew'] are whole-file repacks and are alternatives, not additive; all/ carries both edits from one --mode all repack"
+        "a-0-3-2: per-feature patches ['galewings', 'souldew'] are whole-file repacks and are alternatives, not additive; all/ carries both edits from one --mode all repack",
+        "Catch every Pokemon (2026-12-08, UNTESTED: checked byte for byte, by running the patched game code in Unicorn and by PKHeX legality only): all/exefs/code now carries the catch-every hooks with the Un-Nerf code, and all/romfs_ext adds the encounter archive patch."
       ],
       "readme": "gen7_usum/azahar-mods/README.md",
       "offer": "switch",
@@ -1105,13 +1163,15 @@
         "gen7_usum/azahar-mods/00040000001B5000/all/exefs/code.bps",
         "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/Battle.cro.bps",
         "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/1/4/1.bps",
-        "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/3/2.bps"
+        "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/3/2.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/8/2.bps"
       ],
       "toggle": [
         "gen7_usum/azahar-mods/00040000001B5000/all/exefs/code.bps",
         "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/Battle.cro.bps",
         "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/1/4/1.bps",
-        "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/3/2.bps"
+        "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/3/2.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/8/2.bps"
       ],
       "baked": []
     },
@@ -1140,6 +1200,11 @@
             "size": 2793100,
             "crc32": "0FB62104",
             "sha1": "3ac3895fff45239ffed72a08d6f90ea47b4c16fb"
+          },
+          "/a/0/8/3": {
+            "size": 483096584,
+            "crc32": "0FB10C58",
+            "sha1": "0bdceaa2660b8e418763c132123e317b8a5e5799"
           }
         }
       },
@@ -1525,41 +1590,33 @@
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5100/all/exefs/code.ips",
-          "sha256": "b2f594fc300000750928d1d1de95e78bcb689e3feecba746e287acd6778baf5e",
-          "size": 340,
+          "sha256": "75dbd7ef3746dc1a7a25ccfed4a6776ff18a0a2a4bfc5cdf61174fbfc8aeccd0",
+          "size": 630,
+          "result": {
+            "sha1": "98fd7489263f21b57d8c516810e6b7ffbf09341c",
+            "crc32": "BAE60591",
+            "size": 5914624
+          },
           "target": "exefs/code",
           "format": "ips",
           "feature": "all",
-          "result": {
-            "sha1": "4a2c258411fd8bc41f44eef1e3b53894c3919b30",
-            "crc32": "C690FA6D",
-            "bytes_changed": 170
-          },
-          "merges": [
-            "arceus",
-            "formepersist",
-            "resort"
-          ],
-          "published_in": "9a550fe56b49"
+          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin)",
+          "published_in": null
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5100/all/exefs/code.bps",
-          "sha256": "25bd3c2f28e3dfa411f41fee9de1ec80567ea38bd0688bf4b132c1e9fa81dbee",
-          "size": 257,
+          "sha256": "b1210f7343b5cb7373171815e61976b0075bb7f94d51d4ff269ca453bc9dba35",
+          "size": 580,
+          "result": {
+            "sha1": "98fd7489263f21b57d8c516810e6b7ffbf09341c",
+            "crc32": "BAE60591",
+            "size": 5914624
+          },
           "target": "exefs/code",
           "format": "bps",
           "feature": "all",
-          "result": {
-            "sha1": "4a2c258411fd8bc41f44eef1e3b53894c3919b30",
-            "crc32": "C690FA6D",
-            "bytes_changed": 170
-          },
-          "merges": [
-            "arceus",
-            "formepersist",
-            "resort"
-          ],
-          "published_in": "9a550fe56b49"
+          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin)",
+          "published_in": null
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/Battle.cro.ips",
@@ -1658,13 +1715,74 @@
             "souldew"
           ],
           "published_in": "9a550fe56b49"
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5100/features/exclusives.code.bps",
+          "sha256": "edb849f3908038dd60ecb4c4be0f92065786927d95f79664ea3cb3d1f85a7afd",
+          "size": 308,
+          "result": {
+            "sha1": "1d51fdb72f794476f4ed55b26224f7cb541a4cda",
+            "crc32": "6049ED6C",
+            "size": 5914624
+          },
+          "target": "exefs/code",
+          "format": "bps",
+          "feature": "exclusives",
+          "description": "Catch every Pokemon code alone: wild Pokemon of the other version's exclusive species and forms get the other version as origin, and the capture setters keep it",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5100/features/exclusives.code.ips",
+          "sha256": "c5a1046f1d09cfcf07d72e915c8acf3229ded71d1b639f1057801430ec5c7323",
+          "size": 298,
+          "result": {
+            "sha1": "1d51fdb72f794476f4ed55b26224f7cb541a4cda",
+            "crc32": "6049ED6C",
+            "size": 5914624
+          },
+          "target": "exefs/code",
+          "format": "ips",
+          "feature": "exclusives",
+          "description": "Catch every Pokemon code alone: wild Pokemon of the other version's exclusive species and forms get the other version as origin, and the capture setters keep it",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5100/features/exclusives.a-0-8-3.bps",
+          "sha256": "5c4189505dc5b47accd1b35a9bd0c5ae7986783c06f16a976556e3891da96e5c",
+          "size": 4023,
+          "result": {
+            "sha1": "a311bde717dc20082c77e96a9580846bd00f8d79",
+            "crc32": "9F06D9A8",
+            "size": 483096584
+          },
+          "target": "romfs_ext/a/0/8/3",
+          "format": "bps",
+          "feature": "exclusives",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added where that version has them",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/8/3.bps",
+          "sha256": "5c4189505dc5b47accd1b35a9bd0c5ae7986783c06f16a976556e3891da96e5c",
+          "size": 4023,
+          "result": {
+            "sha1": "a311bde717dc20082c77e96a9580846bd00f8d79",
+            "crc32": "9F06D9A8",
+            "size": 483096584
+          },
+          "target": "romfs_ext/a/0/8/3",
+          "format": "bps",
+          "feature": "all",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added where that version has them",
+          "published_in": null
         }
       ],
       "notes": [
         "Derived from the owner's dump; identical .code/RomFS files in the No-Intro dump (after LZSS for OR/AS), so one set serves both.",
         "Azahar applies exactly one exefs code patch (exefs/code.ips, exefs/code.bps, code.ips, code.bps in that order) and one patch per RomFS file; BPS is refused on a wrong CRC, IPS is not.",
         "Not for the update's files: see 'update'. Azahar maps the update title to this mods folder, so remove the update or do not install these with it.",
-        "a-0-3-2: per-feature patches ['galewings', 'souldew'] are whole-file repacks and are alternatives, not additive; all/ carries both edits from one --mode all repack"
+        "a-0-3-2: per-feature patches ['galewings', 'souldew'] are whole-file repacks and are alternatives, not additive; all/ carries both edits from one --mode all repack",
+        "Catch every Pokemon (2026-12-08, UNTESTED: checked byte for byte, by running the patched game code in Unicorn and by PKHeX legality only): all/exefs/code now carries the catch-every hooks with the Un-Nerf code, and all/romfs_ext adds the encounter archive patch."
       ],
       "readme": "gen7_usum/azahar-mods/README.md",
       "offer": "switch",
@@ -1672,13 +1790,15 @@
         "gen7_usum/azahar-mods/00040000001B5100/all/exefs/code.bps",
         "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/Battle.cro.bps",
         "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/1/4/1.bps",
-        "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/3/2.bps"
+        "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/3/2.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/8/3.bps"
       ],
       "toggle": [
         "gen7_usum/azahar-mods/00040000001B5100/all/exefs/code.bps",
         "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/Battle.cro.bps",
         "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/1/4/1.bps",
-        "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/3/2.bps"
+        "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/3/2.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/8/3.bps"
       ],
       "baked": []
     },
@@ -24930,10 +25050,1331 @@
         "hacks/gen6_oras/star-sapphire-2.2/000400000011C500/romfs_ext/a/1/7/0.bps"
       ],
       "baked": []
+    },
+    {
+      "game": "Pokemon Sun catch every Pokemon v1.0 (untested)",
+      "platform": "3ds",
+      "base": {
+        "titleId": "0004000000164800",
+        "code": {
+          "size": 5713920,
+          "crc32": "DE47EF73",
+          "sha1": "271b0c77432c339fdd6086475646a9a00586214e"
+        },
+        "romfs": {
+          "/a/0/8/2": {
+            "size": 348871036,
+            "crc32": "C25E1A15",
+            "sha1": "b686311e964193a85637b0bf19612db068314d67"
+          },
+          "/Battle.cro": {
+            "size": 1273856,
+            "crc32": "D582C507",
+            "sha1": "233500e8a8a06e785dbc5f9dd80d376d3343eeff"
+          },
+          "/a/0/3/2": {
+            "size": 2342124,
+            "crc32": "7C6240E6",
+            "sha1": "40567be024b3e41cae82c6470d5d9643bd1fed5c"
+          },
+          "/a/1/3/7": {
+            "size": 29160,
+            "crc32": "FCB8926D",
+            "sha1": "6d0192e7a403fab3658592e9f90cf486ce444730"
+          }
+        }
+      },
+      "notes": [
+        "UNTESTED (2026-12-08): nobody has booted or played it; checked byte for byte, by running the patched game code in Unicorn and by PKHeX legality only. Local branch, not on compendium main.",
+        "Azahar takes one code patch per boot: all/exefs/code carries the Un-Nerf code and the catch-every hooks together; features/exclusives.code is the hooks alone on a clean .code."
+      ],
+      "readme": "gen7_sm/README.md",
+      "draft": true,
+      "offer": "switch",
+      "recommended": [
+        "gen7_sm/azahar-mods/0004000000164800/v1.0/all/exefs/code.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/8/2.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/Battle.cro.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/3/2.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/1/3/7.bps"
+      ],
+      "toggle": [
+        "gen7_sm/azahar-mods/0004000000164800/v1.0/all/exefs/code.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/8/2.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/Battle.cro.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/3/2.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/1/3/7.bps"
+      ],
+      "baked": [],
+      "files": [
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.0/all/exefs/code.bps",
+          "sha256": "17a95d7ec2183e075b5ef7aa1f3775b9f42fcb4123b5d1700d7362c3f036a63a",
+          "size": 519,
+          "result": {
+            "sha1": "3686589a0354b76e2c20904720323dd602a53b5b",
+            "crc32": "DB9F2257",
+            "size": 5713920
+          },
+          "target": "exefs/code",
+          "format": "bps",
+          "feature": "all",
+          "exclusive_group": "Pokemon Sun v1.0 code: one exefs/code patch",
+          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.0/all/exefs/code.ips",
+          "sha256": "1213af7d99491d992522a5698ff45011bc325cfe21b88373e2164ebc42e02e4c",
+          "size": 563,
+          "result": {
+            "sha1": "3686589a0354b76e2c20904720323dd602a53b5b",
+            "crc32": "DB9F2257",
+            "size": 5713920
+          },
+          "target": "exefs/code",
+          "format": "ips",
+          "feature": "all",
+          "exclusive_group": "Pokemon Sun v1.0 code: one exefs/code patch",
+          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.0/features/exclusives.code.bps",
+          "sha256": "dd4ec36790ed1d8cf13638c6f8f3700140d964487b630c0d33a6b7230e9acd68",
+          "size": 268,
+          "result": {
+            "sha1": "7538da4f58de4947fff7107080b3f4c41f804dde",
+            "crc32": "6DEBC7C5",
+            "size": 5713920
+          },
+          "target": "exefs/code",
+          "format": "bps",
+          "feature": "exclusives",
+          "exclusive_group": "Pokemon Sun v1.0 code: one exefs/code patch",
+          "description": "Catch every Pokemon code alone: wild Pokemon of the other version's exclusive species get the other version as origin, and the capture setters keep it",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.0/features/exclusives.code.ips",
+          "sha256": "5d42a1c40767bdd2a972bb596f3e2aa308b036717455cdd766f683c66e39850b",
+          "size": 258,
+          "result": {
+            "sha1": "7538da4f58de4947fff7107080b3f4c41f804dde",
+            "crc32": "6DEBC7C5",
+            "size": 5713920
+          },
+          "target": "exefs/code",
+          "format": "ips",
+          "feature": "exclusives",
+          "exclusive_group": "Pokemon Sun v1.0 code: one exefs/code patch",
+          "description": "Catch every Pokemon code alone: wild Pokemon of the other version's exclusive species get the other version as origin, and the capture setters keep it",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/8/2.bps",
+          "sha256": "2a85828d4d2076fe6da45a688be96a970b941e5584ec4f2cbdd7569d26c56645",
+          "size": 2362,
+          "result": {
+            "sha1": "aff7c6cb728f16f7fa2bcaf95064ae1d0620bc3a",
+            "crc32": "1EA1A776",
+            "size": 348871036
+          },
+          "target": "romfs_ext/a/0/8/2",
+          "format": "bps",
+          "feature": "exclusives",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added where that version has them",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/Battle.cro.bps",
+          "sha256": "410f3725ffc275bbf3f492d70bbeb66c17165322eb4def4338c259ff148f186f",
+          "size": 257,
+          "result": {
+            "sha1": "862f1415036ea13b3d7002aca8b4ab65571c8de6",
+            "crc32": "4CE8DC54",
+            "size": 1273856
+          },
+          "target": "romfs_ext/Battle.cro",
+          "format": "bps",
+          "feature": "all",
+          "description": "Un-Nerf RomFS file (unchanged by catch-every)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/Battle.cro.ips",
+          "sha256": "6d4cd66d5a3139716242473f78c1501919a392acd18230604562798520e942e6",
+          "size": 246,
+          "result": {
+            "sha1": "862f1415036ea13b3d7002aca8b4ab65571c8de6",
+            "crc32": "4CE8DC54",
+            "size": 1273856
+          },
+          "target": "romfs_ext/Battle.cro",
+          "format": "ips",
+          "feature": "all",
+          "description": "Un-Nerf RomFS file (unchanged by catch-every)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/3/2.bps",
+          "sha256": "d9fb522b620c44e56cadaa05a4825d3d37f44378a82b6ed899a9f78d9397b5d0",
+          "size": 241,
+          "result": {
+            "sha1": "5cbf0354b011f816d6ce6619ddbcc68ccb1fb55d",
+            "crc32": "3D2EEF02",
+            "size": 2342124
+          },
+          "target": "romfs_ext/a/0/3/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Un-Nerf RomFS file (unchanged by catch-every)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/3/2.ips",
+          "sha256": "8900ec5c714b6a736b42dc6f444c5f96c3dda86e2f5293e066cbc529d08aec91",
+          "size": 220,
+          "result": {
+            "sha1": "5cbf0354b011f816d6ce6619ddbcc68ccb1fb55d",
+            "crc32": "3D2EEF02",
+            "size": 2342124
+          },
+          "target": "romfs_ext/a/0/3/2",
+          "format": "ips",
+          "feature": "all",
+          "description": "Un-Nerf RomFS file (unchanged by catch-every)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/1/3/7.bps",
+          "sha256": "fe06dbde45543d79c79d25226a9f5a76afa1cab65b867d2728defa7054082589",
+          "size": 627,
+          "result": {
+            "sha1": "640fc5ddcf931dfc98bacdc2f427e0ff7b7784f2",
+            "crc32": "1ACB1294",
+            "size": 29160
+          },
+          "target": "romfs_ext/a/1/3/7",
+          "format": "bps",
+          "feature": "all",
+          "description": "Un-Nerf RomFS file (unchanged by catch-every)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/1/3/7.ips",
+          "sha256": "d4f55f414f427408b6f9f6f7c65af1d127d3ad1fcddc8a288793ed19a9c1abb5",
+          "size": 778,
+          "result": {
+            "sha1": "640fc5ddcf931dfc98bacdc2f427e0ff7b7784f2",
+            "crc32": "1ACB1294",
+            "size": 29160
+          },
+          "target": "romfs_ext/a/1/3/7",
+          "format": "ips",
+          "feature": "all",
+          "description": "Un-Nerf RomFS file (unchanged by catch-every)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.0/features/exclusives.a-0-8-2.bps",
+          "sha256": "2a85828d4d2076fe6da45a688be96a970b941e5584ec4f2cbdd7569d26c56645",
+          "size": 2362,
+          "result": {
+            "sha1": "aff7c6cb728f16f7fa2bcaf95064ae1d0620bc3a",
+            "crc32": "1EA1A776",
+            "size": 348871036
+          },
+          "target": "romfs_ext/a/0/8/2",
+          "format": "bps",
+          "feature": "exclusives",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added where that version has them",
+          "published_in": null
+        }
+      ]
+    },
+    {
+      "game": "Pokemon Sun catch every Pokemon v1.2 (untested)",
+      "platform": "3ds",
+      "update": {
+        "title_id": "0004000E00164800",
+        "code": {
+          "size": 5722112,
+          "crc32": "2A28CFAD",
+          "sha1": "b53cddb1ef1c87513d70652c7488e254a21d2a30"
+        },
+        "romfs": {
+          "/a/0/8/2": {
+            "size": 348871036,
+            "crc32": "C25E1A15",
+            "sha1": "b686311e964193a85637b0bf19612db068314d67"
+          },
+          "/Battle.cro": {
+            "size": 1277952,
+            "crc32": "9EE998A6",
+            "sha1": "b3288d341f92bfd08ca8daececc83a4c9cfa5cd1"
+          },
+          "/a/0/3/2": {
+            "size": 2342128,
+            "crc32": "A04DCEDE",
+            "sha1": "330aa26009c7f09997426f1107ac73839cac4b81"
+          },
+          "/a/1/3/7": {
+            "size": 29160,
+            "crc32": "FCB8926D",
+            "sha1": "6d0192e7a403fab3658592e9f90cf486ce444730"
+          }
+        }
+      },
+      "notes": [
+        "UNTESTED (2026-12-08): nobody has booted or played it; checked byte for byte, by running the patched game code in Unicorn and by PKHeX legality only. Local branch, not on compendium main.",
+        "Azahar takes one code patch per boot: all/exefs/code carries the Un-Nerf code and the catch-every hooks together; features/exclusives.code is the hooks alone on a clean .code.",
+        "The encounter archive is not in the update; its patch applies to the base game's file."
+      ],
+      "readme": "gen7_sm/README.md",
+      "draft": true,
+      "offer": "switch",
+      "recommended": [
+        "gen7_sm/azahar-mods/0004000000164800/v1.2/all/exefs/code.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/8/2.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/Battle.cro.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/3/2.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/1/3/7.bps"
+      ],
+      "toggle": [
+        "gen7_sm/azahar-mods/0004000000164800/v1.2/all/exefs/code.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/8/2.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/Battle.cro.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/3/2.bps",
+        "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/1/3/7.bps"
+      ],
+      "baked": [],
+      "files": [
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.2/all/exefs/code.bps",
+          "sha256": "0c1c7ead10789e0c750aeb6e3da4354a91364c33f9a7fec3d1a825b011b11bfb",
+          "size": 519,
+          "result": {
+            "sha1": "3ba733518b62f7dfae44ab03674b8abfc9c77de2",
+            "crc32": "C0F13536",
+            "size": 5722112
+          },
+          "target": "exefs/code",
+          "format": "bps",
+          "feature": "all",
+          "exclusive_group": "Pokemon Sun v1.2 code: one exefs/code patch",
+          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.2/all/exefs/code.ips",
+          "sha256": "c4b8a4246843398e07ee1c96e49df7bd43a614069da4d0bdc725423432354758",
+          "size": 563,
+          "result": {
+            "sha1": "3ba733518b62f7dfae44ab03674b8abfc9c77de2",
+            "crc32": "C0F13536",
+            "size": 5722112
+          },
+          "target": "exefs/code",
+          "format": "ips",
+          "feature": "all",
+          "exclusive_group": "Pokemon Sun v1.2 code: one exefs/code patch",
+          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.2/features/exclusives.code.bps",
+          "sha256": "91393a47713b362f53ab848136a176b8069b685b49a357de212dd98163fca5b1",
+          "size": 268,
+          "result": {
+            "sha1": "6d027f7b802acfb377a3d49f9d580fb4d9b08363",
+            "crc32": "55236FF7",
+            "size": 5722112
+          },
+          "target": "exefs/code",
+          "format": "bps",
+          "feature": "exclusives",
+          "exclusive_group": "Pokemon Sun v1.2 code: one exefs/code patch",
+          "description": "Catch every Pokemon code alone: wild Pokemon of the other version's exclusive species get the other version as origin, and the capture setters keep it",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.2/features/exclusives.code.ips",
+          "sha256": "940f7211afabb581c5e0b7c006e1de7177a54ae160e7e37b53aece2d713ce66b",
+          "size": 258,
+          "result": {
+            "sha1": "6d027f7b802acfb377a3d49f9d580fb4d9b08363",
+            "crc32": "55236FF7",
+            "size": 5722112
+          },
+          "target": "exefs/code",
+          "format": "ips",
+          "feature": "exclusives",
+          "exclusive_group": "Pokemon Sun v1.2 code: one exefs/code patch",
+          "description": "Catch every Pokemon code alone: wild Pokemon of the other version's exclusive species get the other version as origin, and the capture setters keep it",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/8/2.bps",
+          "sha256": "2a85828d4d2076fe6da45a688be96a970b941e5584ec4f2cbdd7569d26c56645",
+          "size": 2362,
+          "result": {
+            "sha1": "aff7c6cb728f16f7fa2bcaf95064ae1d0620bc3a",
+            "crc32": "1EA1A776",
+            "size": 348871036
+          },
+          "target": "romfs_ext/a/0/8/2",
+          "format": "bps",
+          "feature": "exclusives",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added where that version has them",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/Battle.cro.bps",
+          "sha256": "a02a328ca19b3e0900ad63441a6d7942467a0a1d56245568cadfe3a346770220",
+          "size": 257,
+          "result": {
+            "sha1": "a2a204ea23060eeae271a865de7e394691479978",
+            "crc32": "D50DC232",
+            "size": 1277952
+          },
+          "target": "romfs_ext/Battle.cro",
+          "format": "bps",
+          "feature": "all",
+          "description": "Un-Nerf RomFS file (unchanged by catch-every)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/Battle.cro.ips",
+          "sha256": "6a61cf62186a70e62c6fb9792a4272d323c6ce2031ac4772d53a6a22093c55ee",
+          "size": 246,
+          "result": {
+            "sha1": "a2a204ea23060eeae271a865de7e394691479978",
+            "crc32": "D50DC232",
+            "size": 1277952
+          },
+          "target": "romfs_ext/Battle.cro",
+          "format": "ips",
+          "feature": "all",
+          "description": "Un-Nerf RomFS file (unchanged by catch-every)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/3/2.bps",
+          "sha256": "8f68083cfc0f9fe9064f26e7355bef1eb78a342314ed848587c2ac34ed625974",
+          "size": 241,
+          "result": {
+            "sha1": "01d923c6ff51503aa42d5cd65dc093f7e5e2da10",
+            "crc32": "6023034E",
+            "size": 2342128
+          },
+          "target": "romfs_ext/a/0/3/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Un-Nerf RomFS file (unchanged by catch-every)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/3/2.ips",
+          "sha256": "78c7e1916480904a5842dffdb1e4a223ca95b4a6c10e1afda5b2d9fc1636f590",
+          "size": 220,
+          "result": {
+            "sha1": "01d923c6ff51503aa42d5cd65dc093f7e5e2da10",
+            "crc32": "6023034E",
+            "size": 2342128
+          },
+          "target": "romfs_ext/a/0/3/2",
+          "format": "ips",
+          "feature": "all",
+          "description": "Un-Nerf RomFS file (unchanged by catch-every)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/1/3/7.bps",
+          "sha256": "fe06dbde45543d79c79d25226a9f5a76afa1cab65b867d2728defa7054082589",
+          "size": 627,
+          "result": {
+            "sha1": "640fc5ddcf931dfc98bacdc2f427e0ff7b7784f2",
+            "crc32": "1ACB1294",
+            "size": 29160
+          },
+          "target": "romfs_ext/a/1/3/7",
+          "format": "bps",
+          "feature": "all",
+          "description": "Un-Nerf RomFS file (unchanged by catch-every)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/1/3/7.ips",
+          "sha256": "d4f55f414f427408b6f9f6f7c65af1d127d3ad1fcddc8a288793ed19a9c1abb5",
+          "size": 778,
+          "result": {
+            "sha1": "640fc5ddcf931dfc98bacdc2f427e0ff7b7784f2",
+            "crc32": "1ACB1294",
+            "size": 29160
+          },
+          "target": "romfs_ext/a/1/3/7",
+          "format": "ips",
+          "feature": "all",
+          "description": "Un-Nerf RomFS file (unchanged by catch-every)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000164800/v1.2/features/exclusives.a-0-8-2.bps",
+          "sha256": "2a85828d4d2076fe6da45a688be96a970b941e5584ec4f2cbdd7569d26c56645",
+          "size": 2362,
+          "result": {
+            "sha1": "aff7c6cb728f16f7fa2bcaf95064ae1d0620bc3a",
+            "crc32": "1EA1A776",
+            "size": 348871036
+          },
+          "target": "romfs_ext/a/0/8/2",
+          "format": "bps",
+          "feature": "exclusives",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added where that version has them",
+          "published_in": null
+        }
+      ]
+    },
+    {
+      "game": "Pokemon Moon catch every Pokemon v1.0 (untested)",
+      "platform": "3ds",
+      "base": {
+        "titleId": "0004000000175E00",
+        "code": {
+          "size": 5713920,
+          "crc32": "02948BA5",
+          "sha1": "90b2a20adcf67a0508f7380381e4f32b2d9255d3"
+        },
+        "romfs": {
+          "/a/0/8/3": {
+            "size": 348871036,
+            "crc32": "3F8DF023",
+            "sha1": "821e8e87d3a82c1bf1952fda203af91827f71e6b"
+          },
+          "/Battle.cro": {
+            "size": 1273856,
+            "crc32": "D582C507",
+            "sha1": "233500e8a8a06e785dbc5f9dd80d376d3343eeff"
+          },
+          "/a/0/3/2": {
+            "size": 2342124,
+            "crc32": "7C6240E6",
+            "sha1": "40567be024b3e41cae82c6470d5d9643bd1fed5c"
+          },
+          "/a/1/3/7": {
+            "size": 29160,
+            "crc32": "FCB8926D",
+            "sha1": "6d0192e7a403fab3658592e9f90cf486ce444730"
+          }
+        }
+      },
+      "notes": [
+        "UNTESTED (2026-12-08): nobody has booted or played it; checked byte for byte, by running the patched game code in Unicorn and by PKHeX legality only. Local branch, not on compendium main.",
+        "Azahar takes one code patch per boot: all/exefs/code carries the Un-Nerf code and the catch-every hooks together; features/exclusives.code is the hooks alone on a clean .code."
+      ],
+      "readme": "gen7_sm/README.md",
+      "draft": true,
+      "offer": "switch",
+      "recommended": [
+        "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/exefs/code.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/8/3.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/Battle.cro.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/3/2.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/1/3/7.bps"
+      ],
+      "toggle": [
+        "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/exefs/code.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/8/3.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/Battle.cro.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/3/2.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/1/3/7.bps"
+      ],
+      "baked": [],
+      "files": [
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/exefs/code.bps",
+          "sha256": "f988467bce03d3f94d6838bf9b46499a9067a853f82a308651445071e77a83b5",
+          "size": 519,
+          "result": {
+            "sha1": "add77e934425c5f34eb3814e5da8d6b61c8b9cad",
+            "crc32": "7353E010",
+            "size": 5713920
+          },
+          "target": "exefs/code",
+          "format": "bps",
+          "feature": "all",
+          "exclusive_group": "Pokemon Moon v1.0 code: one exefs/code patch",
+          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/exefs/code.ips",
+          "sha256": "891c7a52dfe3928823180339fe9a3cd6811255865421791700d2cc9d13b3d43f",
+          "size": 563,
+          "result": {
+            "sha1": "add77e934425c5f34eb3814e5da8d6b61c8b9cad",
+            "crc32": "7353E010",
+            "size": 5713920
+          },
+          "target": "exefs/code",
+          "format": "ips",
+          "feature": "all",
+          "exclusive_group": "Pokemon Moon v1.0 code: one exefs/code patch",
+          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.0/features/exclusives.code.bps",
+          "sha256": "68dbbcd6a21fb3b6ffce03ad37b9f1b9fe5553f393360a383b796d83d2bb94ec",
+          "size": 268,
+          "result": {
+            "sha1": "4e8d730b217f743b2e455070f1d1865f5a52f741",
+            "crc32": "C5270582",
+            "size": 5713920
+          },
+          "target": "exefs/code",
+          "format": "bps",
+          "feature": "exclusives",
+          "exclusive_group": "Pokemon Moon v1.0 code: one exefs/code patch",
+          "description": "Catch every Pokemon code alone: wild Pokemon of the other version's exclusive species get the other version as origin, and the capture setters keep it",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.0/features/exclusives.code.ips",
+          "sha256": "598800c9e7cb46876d5f59b8f91a253f9ae3a202b131f96cee25c0759736aff1",
+          "size": 258,
+          "result": {
+            "sha1": "4e8d730b217f743b2e455070f1d1865f5a52f741",
+            "crc32": "C5270582",
+            "size": 5713920
+          },
+          "target": "exefs/code",
+          "format": "ips",
+          "feature": "exclusives",
+          "exclusive_group": "Pokemon Moon v1.0 code: one exefs/code patch",
+          "description": "Catch every Pokemon code alone: wild Pokemon of the other version's exclusive species get the other version as origin, and the capture setters keep it",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/8/3.bps",
+          "sha256": "12dbd99d0f4f507e34d1520ca246328c224013e50b0deea1ae1e74be5b4d0cb2",
+          "size": 2422,
+          "result": {
+            "sha1": "0cc4af291de0f3d35b41ce17aee7bcc9f85bd5df",
+            "crc32": "EE7CD936",
+            "size": 348871036
+          },
+          "target": "romfs_ext/a/0/8/3",
+          "format": "bps",
+          "feature": "exclusives",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added where that version has them",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/Battle.cro.bps",
+          "sha256": "410f3725ffc275bbf3f492d70bbeb66c17165322eb4def4338c259ff148f186f",
+          "size": 257,
+          "result": {
+            "sha1": "862f1415036ea13b3d7002aca8b4ab65571c8de6",
+            "crc32": "4CE8DC54",
+            "size": 1273856
+          },
+          "target": "romfs_ext/Battle.cro",
+          "format": "bps",
+          "feature": "all",
+          "description": "Un-Nerf RomFS file (unchanged by catch-every)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/Battle.cro.ips",
+          "sha256": "6d4cd66d5a3139716242473f78c1501919a392acd18230604562798520e942e6",
+          "size": 246,
+          "result": {
+            "sha1": "862f1415036ea13b3d7002aca8b4ab65571c8de6",
+            "crc32": "4CE8DC54",
+            "size": 1273856
+          },
+          "target": "romfs_ext/Battle.cro",
+          "format": "ips",
+          "feature": "all",
+          "description": "Un-Nerf RomFS file (unchanged by catch-every)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/3/2.bps",
+          "sha256": "d9fb522b620c44e56cadaa05a4825d3d37f44378a82b6ed899a9f78d9397b5d0",
+          "size": 241,
+          "result": {
+            "sha1": "5cbf0354b011f816d6ce6619ddbcc68ccb1fb55d",
+            "crc32": "3D2EEF02",
+            "size": 2342124
+          },
+          "target": "romfs_ext/a/0/3/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Un-Nerf RomFS file (unchanged by catch-every)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/3/2.ips",
+          "sha256": "8900ec5c714b6a736b42dc6f444c5f96c3dda86e2f5293e066cbc529d08aec91",
+          "size": 220,
+          "result": {
+            "sha1": "5cbf0354b011f816d6ce6619ddbcc68ccb1fb55d",
+            "crc32": "3D2EEF02",
+            "size": 2342124
+          },
+          "target": "romfs_ext/a/0/3/2",
+          "format": "ips",
+          "feature": "all",
+          "description": "Un-Nerf RomFS file (unchanged by catch-every)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/1/3/7.bps",
+          "sha256": "fe06dbde45543d79c79d25226a9f5a76afa1cab65b867d2728defa7054082589",
+          "size": 627,
+          "result": {
+            "sha1": "640fc5ddcf931dfc98bacdc2f427e0ff7b7784f2",
+            "crc32": "1ACB1294",
+            "size": 29160
+          },
+          "target": "romfs_ext/a/1/3/7",
+          "format": "bps",
+          "feature": "all",
+          "description": "Un-Nerf RomFS file (unchanged by catch-every)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/1/3/7.ips",
+          "sha256": "d4f55f414f427408b6f9f6f7c65af1d127d3ad1fcddc8a288793ed19a9c1abb5",
+          "size": 778,
+          "result": {
+            "sha1": "640fc5ddcf931dfc98bacdc2f427e0ff7b7784f2",
+            "crc32": "1ACB1294",
+            "size": 29160
+          },
+          "target": "romfs_ext/a/1/3/7",
+          "format": "ips",
+          "feature": "all",
+          "description": "Un-Nerf RomFS file (unchanged by catch-every)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.0/features/exclusives.a-0-8-3.bps",
+          "sha256": "12dbd99d0f4f507e34d1520ca246328c224013e50b0deea1ae1e74be5b4d0cb2",
+          "size": 2422,
+          "result": {
+            "sha1": "0cc4af291de0f3d35b41ce17aee7bcc9f85bd5df",
+            "crc32": "EE7CD936",
+            "size": 348871036
+          },
+          "target": "romfs_ext/a/0/8/3",
+          "format": "bps",
+          "feature": "exclusives",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added where that version has them",
+          "published_in": null
+        }
+      ]
+    },
+    {
+      "game": "Pokemon Moon catch every Pokemon v1.2 (untested)",
+      "platform": "3ds",
+      "update": {
+        "title_id": "0004000E00175E00",
+        "code": {
+          "size": 5722112,
+          "crc32": "8E4AE24C",
+          "sha1": "ff3a56730c2b5e389ae11849a48ee7691d77e8a5"
+        },
+        "romfs": {
+          "/a/0/8/3": {
+            "size": 348871036,
+            "crc32": "3F8DF023",
+            "sha1": "821e8e87d3a82c1bf1952fda203af91827f71e6b"
+          },
+          "/Battle.cro": {
+            "size": 1277952,
+            "crc32": "9EE998A6",
+            "sha1": "b3288d341f92bfd08ca8daececc83a4c9cfa5cd1"
+          },
+          "/a/0/3/2": {
+            "size": 2342128,
+            "crc32": "A04DCEDE",
+            "sha1": "330aa26009c7f09997426f1107ac73839cac4b81"
+          },
+          "/a/1/3/7": {
+            "size": 29160,
+            "crc32": "FCB8926D",
+            "sha1": "6d0192e7a403fab3658592e9f90cf486ce444730"
+          }
+        }
+      },
+      "notes": [
+        "UNTESTED (2026-12-08): nobody has booted or played it; checked byte for byte, by running the patched game code in Unicorn and by PKHeX legality only. Local branch, not on compendium main.",
+        "Azahar takes one code patch per boot: all/exefs/code carries the Un-Nerf code and the catch-every hooks together; features/exclusives.code is the hooks alone on a clean .code.",
+        "The encounter archive is not in the update; its patch applies to the base game's file."
+      ],
+      "readme": "gen7_sm/README.md",
+      "draft": true,
+      "offer": "switch",
+      "recommended": [
+        "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/exefs/code.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/8/3.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/Battle.cro.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/3/2.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/1/3/7.bps"
+      ],
+      "toggle": [
+        "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/exefs/code.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/8/3.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/Battle.cro.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/3/2.bps",
+        "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/1/3/7.bps"
+      ],
+      "baked": [],
+      "files": [
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/exefs/code.bps",
+          "sha256": "dcd6f6f6fada9f7aaac4729608b2a48e67c748dcb6158e2952228f8750b20dbe",
+          "size": 519,
+          "result": {
+            "sha1": "5245885ec6ab6f7c4c43e6a6e673f7ad16d6fec7",
+            "crc32": "108CBE46",
+            "size": 5722112
+          },
+          "target": "exefs/code",
+          "format": "bps",
+          "feature": "all",
+          "exclusive_group": "Pokemon Moon v1.2 code: one exefs/code patch",
+          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/exefs/code.ips",
+          "sha256": "5f9f7b408af6ad9c480243727e8b61ca5f98f90711569f462fc7aed651ca4e98",
+          "size": 563,
+          "result": {
+            "sha1": "5245885ec6ab6f7c4c43e6a6e673f7ad16d6fec7",
+            "crc32": "108CBE46",
+            "size": 5722112
+          },
+          "target": "exefs/code",
+          "format": "ips",
+          "feature": "all",
+          "exclusive_group": "Pokemon Moon v1.2 code: one exefs/code patch",
+          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.2/features/exclusives.code.bps",
+          "sha256": "7bfee84e2d8cc78a45d215c37b0c69767065fa7435ad1b6844787deeba4c8b0e",
+          "size": 268,
+          "result": {
+            "sha1": "b28df7d963ab7a095d199e874c91adc3d4c3f9d4",
+            "crc32": "855EE487",
+            "size": 5722112
+          },
+          "target": "exefs/code",
+          "format": "bps",
+          "feature": "exclusives",
+          "exclusive_group": "Pokemon Moon v1.2 code: one exefs/code patch",
+          "description": "Catch every Pokemon code alone: wild Pokemon of the other version's exclusive species get the other version as origin, and the capture setters keep it",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.2/features/exclusives.code.ips",
+          "sha256": "b6288b5b2e9f9f3d4c89403d005e79dbe73926834ddc552a2a57cf5fbf982c91",
+          "size": 258,
+          "result": {
+            "sha1": "b28df7d963ab7a095d199e874c91adc3d4c3f9d4",
+            "crc32": "855EE487",
+            "size": 5722112
+          },
+          "target": "exefs/code",
+          "format": "ips",
+          "feature": "exclusives",
+          "exclusive_group": "Pokemon Moon v1.2 code: one exefs/code patch",
+          "description": "Catch every Pokemon code alone: wild Pokemon of the other version's exclusive species get the other version as origin, and the capture setters keep it",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/8/3.bps",
+          "sha256": "12dbd99d0f4f507e34d1520ca246328c224013e50b0deea1ae1e74be5b4d0cb2",
+          "size": 2422,
+          "result": {
+            "sha1": "0cc4af291de0f3d35b41ce17aee7bcc9f85bd5df",
+            "crc32": "EE7CD936",
+            "size": 348871036
+          },
+          "target": "romfs_ext/a/0/8/3",
+          "format": "bps",
+          "feature": "exclusives",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added where that version has them",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/Battle.cro.bps",
+          "sha256": "a02a328ca19b3e0900ad63441a6d7942467a0a1d56245568cadfe3a346770220",
+          "size": 257,
+          "result": {
+            "sha1": "a2a204ea23060eeae271a865de7e394691479978",
+            "crc32": "D50DC232",
+            "size": 1277952
+          },
+          "target": "romfs_ext/Battle.cro",
+          "format": "bps",
+          "feature": "all",
+          "description": "Un-Nerf RomFS file (unchanged by catch-every)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/Battle.cro.ips",
+          "sha256": "6a61cf62186a70e62c6fb9792a4272d323c6ce2031ac4772d53a6a22093c55ee",
+          "size": 246,
+          "result": {
+            "sha1": "a2a204ea23060eeae271a865de7e394691479978",
+            "crc32": "D50DC232",
+            "size": 1277952
+          },
+          "target": "romfs_ext/Battle.cro",
+          "format": "ips",
+          "feature": "all",
+          "description": "Un-Nerf RomFS file (unchanged by catch-every)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/3/2.bps",
+          "sha256": "8f68083cfc0f9fe9064f26e7355bef1eb78a342314ed848587c2ac34ed625974",
+          "size": 241,
+          "result": {
+            "sha1": "01d923c6ff51503aa42d5cd65dc093f7e5e2da10",
+            "crc32": "6023034E",
+            "size": 2342128
+          },
+          "target": "romfs_ext/a/0/3/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Un-Nerf RomFS file (unchanged by catch-every)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/3/2.ips",
+          "sha256": "78c7e1916480904a5842dffdb1e4a223ca95b4a6c10e1afda5b2d9fc1636f590",
+          "size": 220,
+          "result": {
+            "sha1": "01d923c6ff51503aa42d5cd65dc093f7e5e2da10",
+            "crc32": "6023034E",
+            "size": 2342128
+          },
+          "target": "romfs_ext/a/0/3/2",
+          "format": "ips",
+          "feature": "all",
+          "description": "Un-Nerf RomFS file (unchanged by catch-every)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/1/3/7.bps",
+          "sha256": "fe06dbde45543d79c79d25226a9f5a76afa1cab65b867d2728defa7054082589",
+          "size": 627,
+          "result": {
+            "sha1": "640fc5ddcf931dfc98bacdc2f427e0ff7b7784f2",
+            "crc32": "1ACB1294",
+            "size": 29160
+          },
+          "target": "romfs_ext/a/1/3/7",
+          "format": "bps",
+          "feature": "all",
+          "description": "Un-Nerf RomFS file (unchanged by catch-every)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/1/3/7.ips",
+          "sha256": "d4f55f414f427408b6f9f6f7c65af1d127d3ad1fcddc8a288793ed19a9c1abb5",
+          "size": 778,
+          "result": {
+            "sha1": "640fc5ddcf931dfc98bacdc2f427e0ff7b7784f2",
+            "crc32": "1ACB1294",
+            "size": 29160
+          },
+          "target": "romfs_ext/a/1/3/7",
+          "format": "ips",
+          "feature": "all",
+          "description": "Un-Nerf RomFS file (unchanged by catch-every)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_sm/azahar-mods/0004000000175E00/v1.2/features/exclusives.a-0-8-3.bps",
+          "sha256": "12dbd99d0f4f507e34d1520ca246328c224013e50b0deea1ae1e74be5b4d0cb2",
+          "size": 2422,
+          "result": {
+            "sha1": "0cc4af291de0f3d35b41ce17aee7bcc9f85bd5df",
+            "crc32": "EE7CD936",
+            "size": 348871036
+          },
+          "target": "romfs_ext/a/0/8/3",
+          "format": "bps",
+          "feature": "exclusives",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added where that version has them",
+          "published_in": null
+        }
+      ]
+    },
+    {
+      "game": "Pokemon Ultra Sun v1.2 update catch every Pokemon (untested)",
+      "platform": "3ds",
+      "update": {
+        "title_id": "0004000E001B5000",
+        "code": {
+          "size": 5922816,
+          "crc32": "CE281B2B",
+          "sha1": "c1d248c147bf0990bbcd2f6f3fba77a8c2ac95d4"
+        },
+        "romfs": {
+          "/Battle.cro": {
+            "size": 1298432,
+            "crc32": "B0F91C1A",
+            "sha1": "273803fc5c15daef2422b1576943428b2b62cf36"
+          },
+          "/a/0/3/2": {
+            "size": 2793156,
+            "crc32": "C2FEF549",
+            "sha1": "a5ddff4f5470f860697be4aaa5743689d71ec294"
+          },
+          "/a/0/8/2": {
+            "size": 483096584,
+            "crc32": "7D0E8107",
+            "sha1": "b8b70eb930c7f52eb351f17b0e313104a1979c65"
+          }
+        }
+      },
+      "notes": [
+        "UNTESTED (2026-12-08): nobody has booted or played it; checked byte for byte, by running the patched game code in Unicorn and by PKHeX legality only. Local branch, not on compendium main.",
+        "The Un-Nerf code here is the wave 3 v1.2 port (hacks/gen7_usum/*/update-1.2), with the catch-every hooks on it; the encounter archive is not in the update, so its patch applies to the base game file. Azahar takes one code patch per boot."
+      ],
+      "readme": "gen7_usum/README.md",
+      "draft": true,
+      "offer": "switch",
+      "recommended": [
+        "gen7_usum/azahar-mods/00040000001B5000/update-1.2/exefs/code.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/Battle.cro.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/3/2.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/8/2.bps"
+      ],
+      "toggle": [
+        "gen7_usum/azahar-mods/00040000001B5000/update-1.2/exefs/code.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/Battle.cro.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/3/2.bps",
+        "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/8/2.bps"
+      ],
+      "baked": [],
+      "files": [
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5000/update-1.2/exefs/code.bps",
+          "sha256": "ff6aa5cbbc175dadc52faf92eb399c37ea0f4b3f737b948d65b3542396df5269",
+          "size": 580,
+          "result": {
+            "sha1": "4091938148c5f1efab40271b39697ae599a65160",
+            "crc32": "C8612BCB",
+            "size": 5922816
+          },
+          "target": "exefs/code",
+          "format": "bps",
+          "feature": "all",
+          "exclusive_group": "Pokemon Ultra Sun v1.2 code: one exefs/code patch",
+          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5000/update-1.2/exefs/code.ips",
+          "sha256": "22eefa64ee3bc97138c88cca6d2afd260aabe096510cdb9f238a8478ea6cd5e2",
+          "size": 630,
+          "result": {
+            "sha1": "4091938148c5f1efab40271b39697ae599a65160",
+            "crc32": "C8612BCB",
+            "size": 5922816
+          },
+          "target": "exefs/code",
+          "format": "ips",
+          "feature": "all",
+          "exclusive_group": "Pokemon Ultra Sun v1.2 code: one exefs/code patch",
+          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5000/features/update-1.2/exclusives.code.bps",
+          "sha256": "d2d0be0abec8f48a4073766fd8eac12d30fb493c2ebd2d906c0ea881690715d9",
+          "size": 308,
+          "result": {
+            "sha1": "c936b88d6cd1206a2037d68c93a5ba257724f753",
+            "crc32": "3EF6A8AC",
+            "size": 5922816
+          },
+          "target": "exefs/code",
+          "format": "bps",
+          "feature": "exclusives",
+          "exclusive_group": "Pokemon Ultra Sun v1.2 code: one exefs/code patch",
+          "description": "Catch every Pokemon code alone: wild Pokemon of the other version's exclusive species and forms get the other version as origin, and the capture setters keep it",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5000/features/update-1.2/exclusives.code.ips",
+          "sha256": "a56c6a2d2bd649a3f8d511f3fbcd605d262b005085aa57935530072448630d38",
+          "size": 298,
+          "result": {
+            "sha1": "c936b88d6cd1206a2037d68c93a5ba257724f753",
+            "crc32": "3EF6A8AC",
+            "size": 5922816
+          },
+          "target": "exefs/code",
+          "format": "ips",
+          "feature": "exclusives",
+          "exclusive_group": "Pokemon Ultra Sun v1.2 code: one exefs/code patch",
+          "description": "Catch every Pokemon code alone: wild Pokemon of the other version's exclusive species and forms get the other version as origin, and the capture setters keep it",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/Battle.cro.bps",
+          "sha256": "6d4747d62ad47a37901f54dd3b120ff07ccc7274955e91fdea951423302f3a27",
+          "size": 257,
+          "result": {
+            "sha1": "87acdf1822fe0f88b6088b821fe72c7d695bcd04",
+            "crc32": "AC240E56",
+            "size": 1298432
+          },
+          "target": "romfs_ext/Battle.cro",
+          "format": "bps",
+          "feature": "all",
+          "description": "Un-Nerf v1.2 update RomFS file (the wave 3 port, unchanged by catch-every)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/Battle.cro.ips",
+          "sha256": "84852d61bac5d8fd145908fb5800896ee6dc81d79cc2415b378f48f1e7d57bf4",
+          "size": 327,
+          "result": {
+            "sha1": "87acdf1822fe0f88b6088b821fe72c7d695bcd04",
+            "crc32": "AC240E56",
+            "size": 1298432
+          },
+          "target": "romfs_ext/Battle.cro",
+          "format": "ips",
+          "feature": "all",
+          "description": "Un-Nerf v1.2 update RomFS file (the wave 3 port, unchanged by catch-every)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/3/2.bps",
+          "sha256": "bffc7a955f6f57c79fb9b45cbd08c763b1c6a9d37e6f216aec3d1ff03d1ae963",
+          "size": 1971145,
+          "result": {
+            "sha1": "9ac05a894f1e402ed2cd085876b676e6a0a9ee7d",
+            "crc32": "8F9AEDDF",
+            "size": 2793156
+          },
+          "target": "romfs_ext/a/0/3/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Un-Nerf v1.2 update RomFS file (the wave 3 port, unchanged by catch-every)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/8/2.bps",
+          "sha256": "b41541f68b0579100bfb8a80dfef58116d31507bc26c14432d070f106218fdb0",
+          "size": 3993,
+          "result": {
+            "sha1": "3473b363e26a56b8bfbad241419a51115e2ecd56",
+            "crc32": "275890FB",
+            "size": 483096584
+          },
+          "target": "romfs_ext/a/0/8/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added where that version has them (base-game file: the update has none)",
+          "published_in": null
+        }
+      ]
+    },
+    {
+      "game": "Pokemon Ultra Moon v1.2 update catch every Pokemon (untested)",
+      "platform": "3ds",
+      "update": {
+        "title_id": "0004000E001B5100",
+        "code": {
+          "size": 5922816,
+          "crc32": "061A17D2",
+          "sha1": "d2f0a2f9b52b30fad092a63dc2b240dfd35506e9"
+        },
+        "romfs": {
+          "/Battle.cro": {
+            "size": 1298432,
+            "crc32": "B0F91C1A",
+            "sha1": "273803fc5c15daef2422b1576943428b2b62cf36"
+          },
+          "/a/0/3/2": {
+            "size": 2793156,
+            "crc32": "C2FEF549",
+            "sha1": "a5ddff4f5470f860697be4aaa5743689d71ec294"
+          },
+          "/a/0/8/3": {
+            "size": 483096584,
+            "crc32": "0FB10C58",
+            "sha1": "0bdceaa2660b8e418763c132123e317b8a5e5799"
+          }
+        }
+      },
+      "notes": [
+        "UNTESTED (2026-12-08): nobody has booted or played it; checked byte for byte, by running the patched game code in Unicorn and by PKHeX legality only. Local branch, not on compendium main.",
+        "The Un-Nerf code here is the wave 3 v1.2 port (hacks/gen7_usum/*/update-1.2), with the catch-every hooks on it; the encounter archive is not in the update, so its patch applies to the base game file. Azahar takes one code patch per boot."
+      ],
+      "readme": "gen7_usum/README.md",
+      "draft": true,
+      "offer": "switch",
+      "recommended": [
+        "gen7_usum/azahar-mods/00040000001B5100/update-1.2/exefs/code.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/Battle.cro.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/3/2.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/8/3.bps"
+      ],
+      "toggle": [
+        "gen7_usum/azahar-mods/00040000001B5100/update-1.2/exefs/code.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/Battle.cro.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/3/2.bps",
+        "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/8/3.bps"
+      ],
+      "baked": [],
+      "files": [
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5100/update-1.2/exefs/code.bps",
+          "sha256": "4cfd684f30b2b1067376984b6f1c0901b294281aec7f9b1bead9383b2a47713c",
+          "size": 580,
+          "result": {
+            "sha1": "fc830c7e8f759abe3f3fd293cac0ed03848133b0",
+            "crc32": "AE93B9B8",
+            "size": 5922816
+          },
+          "target": "exefs/code",
+          "format": "bps",
+          "feature": "all",
+          "exclusive_group": "Pokemon Ultra Moon v1.2 code: one exefs/code patch",
+          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5100/update-1.2/exefs/code.ips",
+          "sha256": "7c6a6fff99e51fe62ba147c947209a15dd6de0b48c1d7686ace64d9715731f39",
+          "size": 630,
+          "result": {
+            "sha1": "fc830c7e8f759abe3f3fd293cac0ed03848133b0",
+            "crc32": "AE93B9B8",
+            "size": 5922816
+          },
+          "target": "exefs/code",
+          "format": "ips",
+          "feature": "all",
+          "exclusive_group": "Pokemon Ultra Moon v1.2 code: one exefs/code patch",
+          "description": "The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5100/features/update-1.2/exclusives.code.bps",
+          "sha256": "ed03de6a00f986f2d9870dc2b1f2b355b287b059d320ca6a9079f77fe4e74261",
+          "size": 308,
+          "result": {
+            "sha1": "b57a0e9ef8e510533d1bfabfd7c451ed50ba4c73",
+            "crc32": "C88AA95F",
+            "size": 5922816
+          },
+          "target": "exefs/code",
+          "format": "bps",
+          "feature": "exclusives",
+          "exclusive_group": "Pokemon Ultra Moon v1.2 code: one exefs/code patch",
+          "description": "Catch every Pokemon code alone: wild Pokemon of the other version's exclusive species and forms get the other version as origin, and the capture setters keep it",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5100/features/update-1.2/exclusives.code.ips",
+          "sha256": "b1d0032b63568b89451856be4854d0a71c864fff9176ebcba0d4304102aa2184",
+          "size": 298,
+          "result": {
+            "sha1": "b57a0e9ef8e510533d1bfabfd7c451ed50ba4c73",
+            "crc32": "C88AA95F",
+            "size": 5922816
+          },
+          "target": "exefs/code",
+          "format": "ips",
+          "feature": "exclusives",
+          "exclusive_group": "Pokemon Ultra Moon v1.2 code: one exefs/code patch",
+          "description": "Catch every Pokemon code alone: wild Pokemon of the other version's exclusive species and forms get the other version as origin, and the capture setters keep it",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/Battle.cro.bps",
+          "sha256": "6d4747d62ad47a37901f54dd3b120ff07ccc7274955e91fdea951423302f3a27",
+          "size": 257,
+          "result": {
+            "sha1": "87acdf1822fe0f88b6088b821fe72c7d695bcd04",
+            "crc32": "AC240E56",
+            "size": 1298432
+          },
+          "target": "romfs_ext/Battle.cro",
+          "format": "bps",
+          "feature": "all",
+          "description": "Un-Nerf v1.2 update RomFS file (the wave 3 port, unchanged by catch-every)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/Battle.cro.ips",
+          "sha256": "84852d61bac5d8fd145908fb5800896ee6dc81d79cc2415b378f48f1e7d57bf4",
+          "size": 327,
+          "result": {
+            "sha1": "87acdf1822fe0f88b6088b821fe72c7d695bcd04",
+            "crc32": "AC240E56",
+            "size": 1298432
+          },
+          "target": "romfs_ext/Battle.cro",
+          "format": "ips",
+          "feature": "all",
+          "description": "Un-Nerf v1.2 update RomFS file (the wave 3 port, unchanged by catch-every)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/3/2.bps",
+          "sha256": "bffc7a955f6f57c79fb9b45cbd08c763b1c6a9d37e6f216aec3d1ff03d1ae963",
+          "size": 1971145,
+          "result": {
+            "sha1": "9ac05a894f1e402ed2cd085876b676e6a0a9ee7d",
+            "crc32": "8F9AEDDF",
+            "size": 2793156
+          },
+          "target": "romfs_ext/a/0/3/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Un-Nerf v1.2 update RomFS file (the wave 3 port, unchanged by catch-every)",
+          "published_in": null
+        },
+        {
+          "path": "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/8/3.bps",
+          "sha256": "5c4189505dc5b47accd1b35a9bd0c5ae7986783c06f16a976556e3891da96e5c",
+          "size": 4023,
+          "result": {
+            "sha1": "a311bde717dc20082c77e96a9580846bd00f8d79",
+            "crc32": "9F06D9A8",
+            "size": 483096584
+          },
+          "target": "romfs_ext/a/0/8/3",
+          "format": "bps",
+          "feature": "all",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added where that version has them (base-game file: the update has none)",
+          "published_in": null
+        }
+      ]
     }
   ],
   "published_main": "00fffb470ee3",
   "rows_note": "2026-10-24 (S8-27-c): the FireRed and LeafGreen rev 0 rows (3 files each) added from the hack-unnerf patch files; they are not on compendium main, so published_in is null and the app lists them as waiting for GIGA (no switch) until the compendium is published and mark-published.py runs again.",
   "draft_note": "2026-12-02 (v104 quant6 merge 6): 218 post-game and draft entries (868 files) from the unc-gbjp work folders, all published_in null; the newest build of each game comes first and every earlier build stays, so an image patched with it is still recognised; the level 255 and EV total builds (48 entries in folders named postgame-untested/caps, and 144 files with a caps feature inside the Gens 6-7 entries) come after every other draft and are never the recommended pick, so the pick for a clean game is unchanged; the Space World files live under gen2_spaceworld/postgame-untested. Left out: NovaSun q7 (azahar-mods/all/hack-NovaSun/0004000000164800): the hack ships the clean game's code (S v1.0), so it gets no entry of its own and the clean game's entries describe its files byte for byte: exefs/code.ips is a row of Pokemon Sun post-game v1.0 (untested); romfs_ext/a/0/9/2.bps is a row of Pokemon Sun post-game v1.0 (untested); UmbraMoon q7 (azahar-mods/all/hack-UmbraMoon/0004000000175E00): the hack ships the clean game's code (M v1.0), so it gets no entry of its own and the clean game's entries describe its files byte for byte: exefs/code.ips is a row of Pokemon Moon post-game v1.0 (untested); romfs_ext/a/0/9/2.bps is a row of Pokemon Moon post-game v1.0 (untested); SupernovaSun q7 (azahar-mods/all/hack-SupernovaSun/00040000001B5000): the hack ships the clean game's code (US v1.0), so it gets no entry of its own and the clean game's entries describe its files byte for byte: exefs/code.ips is a row of Pokemon Ultra Sun post-game v1.0 (untested); romfs_ext-for-v1.0/a/0/9/2.bps is a row of Pokemon Ultra Sun post-game v1.0 (untested); romfs_ext/a/0/9/2.bps is a row of Pokemon Ultra Sun post-game v1.2 (untested); PenumbraMoon q7 (azahar-mods/all/hack-PenumbraMoon/00040000001B5100): the hack ships the clean game's code (UM v1.0), so it gets no entry of its own and the clean game's entries describe its files byte for byte: exefs/code.ips is a row of Pokemon Ultra Moon post-game v1.0 (untested); romfs_ext-for-v1.0/a/0/9/2.bps is a row of Pokemon Ultra Moon post-game v1.0 (untested); romfs_ext/a/0/9/2.bps is a row of Pokemon Ultra Moon post-game v1.2 (untested)",
-  "wave3_note": "2026-12-08 (UNC wave 3 item 11): 6 untested entries (34 files): the Un-Nerf ported to the Ultra Sun / Ultra Moon v1.2 update (Supernova Sun / Penumbra Moon), and the OR/AS set for Rising Ruby, Rutile Ruby, Sinking Sapphire and Star Sapphire; published_in null."
+  "wave3_note": "2026-12-08 (UNC wave 3 item 11): 6 untested entries (34 files): the Un-Nerf ported to the Ultra Sun / Ultra Moon v1.2 update (Supernova Sun / Penumbra Moon), and the OR/AS set for Rising Ruby, Rutile Ruby, Sinking Sapphire and Star Sapphire; published_in null.",
+  "takeall_gen67_note": "2026-12-08 (take-all Gen 6-7): untested catch-every entries for Gen 7 (Sun/Moon v1.0 and v1.2, Ultra Sun/Ultra Moon v1.2 update); the Ultra Sun / Ultra Moon v1.0 entries now carry catch every Pokemon in all/ (code rows re-hashed, published_in null), published_in null."
 }
