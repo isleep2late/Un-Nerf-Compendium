@@ -104,6 +104,34 @@
      "sha256": "3ac165c2233cbac420a9eff6ee973041b78d11577e93df8b67fd853222681670"
     }
    ]
+  },
+  {
+   "title_id": "010003F003A34000",
+   "game": "Pokémon: Let's Go, Pikachu!",
+   "required_update": "v1.0.2",
+   "build_id": "C208DB6A4EF4361F28B8402BE0F7CD9A00000000",
+   "files": [
+    {
+     "mod": "CatchEvery",
+     "name": "catchevery.pchtxt",
+     "path": "lgpe/LetsGoPikachu/010003F003A34000/CatchEvery/exefs/catchevery.pchtxt",
+     "sha256": "66ef2760b55cbf34c8fc5abeba32ac6135a8d0b3446176e86d91e19429e93a99"
+    }
+   ]
+  },
+  {
+   "title_id": "0100187003A36000",
+   "game": "Pokémon: Let's Go, Eevee!",
+   "required_update": "v1.0.2",
+   "build_id": "5831EC64D6B696FD69E69505821B97B100000000",
+   "files": [
+    {
+     "mod": "CatchEvery",
+     "name": "catchevery.pchtxt",
+     "path": "lgpe/LetsGoEevee/0100187003A36000/CatchEvery/exefs/catchevery.pchtxt",
+     "sha256": "ff549b314ce6605dbd606b37ce50a59259bd2793dab61378dabea070b01b6f69"
+    }
+   ]
   }
  ]
 }
