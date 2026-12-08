@@ -35,7 +35,8 @@ FACILITY_SETS_MODE = os.environ.get("Z1_SETS_MODE", "LIVE")        # "LIVE" | "P
 REMATCH_LADDER = [100, 100, 150, 200, 250, 255]
 REMATCH_AFTER = 255
 REMATCH_LADDER_NO_LEVEL255 = 100   # every round when LEVEL255 is not in the build
-REMATCH_TEAMS = 8                  # N: teams per leader taken from rematch/out/<game>.json (team = Random(N))
+REMATCH_TEAMS = int(os.environ.get("REMATCH_TEAMS", "8"))  # N: teams per leader taken from rematch/out/<game>.json (team = Random(N))
+REMATCH_PICK = os.environ.get("REMATCH_PICK", "RANDOM")
 REMATCH_AI = {"A": 7}              # Gen 6 trainer AI bits, the Champion's value (Diantha 276 / Steven 557)
 REMATCH_ITEMS = [0x17, 0x17, 0x17, 0x17]   # four Full Restores, as the Champions carry
 # ---- FACILITYHACKMONS table -----------------------------------------------------------------------------
@@ -59,7 +60,7 @@ from zone6 import Asm, Zone6  # noqa: E402
 sys.path.insert(0, os.path.join(POST, "z1"))
 import livez1 as Z1  # noqa: E402
 
-REMATCH_DIR = "/home/gyarados/AI/is2l-cloud/unc-gbjp/work/rematch/out"
+REMATCH_DIR = os.environ.get("REMATCH_DIR", "/home/gyarados/AI/is2l-cloud/unc-gbjp/work/rematch/out")
 CLEAN = "/home/gyarados/AI/Games/Pokemon/Pokemon ROMs/Clean/"
 CIA = CLEAN + "DLC/"
 Refused = caps67.Refused
