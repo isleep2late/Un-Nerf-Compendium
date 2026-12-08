@@ -92,13 +92,13 @@ clause-4, level-1, level-2: the Tower does not reach them), link rulesets, Battl
 | `Pearl_UnNerf.xdelta` | the same for Pearl | `xdelta3 -d -s "<clean Pearl>.nds" Pearl_UnNerf.xdelta out.nds` |
 | `bps/Diamond_UnNerf.bps` | BPS, no metadata, same source and target as the xdelta | `flips --apply bps/Diamond_UnNerf.bps "<clean Diamond>.nds" out.nds` |
 | `bps/Pearl_UnNerf.bps` | the same for Pearl | `flips --apply bps/Pearl_UnNerf.bps "<clean Pearl>.nds" out.nds` |
-| `dp_unnerf.py` | all 16 sites on your own `.nds`, Python 3 standard library only | `python3 dp_unnerf.py game.nds` |
+| `dp_unnerf.py` | the 16 Un-Nerf sites on your own `.nds`, Python 3 standard library only; it does not add the catch-every-Pokemon change, the patches above do | `python3 dp_unnerf.py game.nds` |
 
 `dp_unnerf.py` reads the game code (`ADAE` Diamond, `APAE` Pearl) and the revision byte (Rev 5 only), finds
 each site through the ROM's own header, FAT and overlay table, checks the original bytes of every site (by
 SHA-1) before writing anything, and writes `<input name> [Un-Nerf UNTESTED].nds` next to the input (or
 `--out <file>`). It never overwrites its input and refuses a ROM that is already patched. With the clean dump
-it gives exactly the patch target. To keep some features and drop others, pass a subset:
+it gives the Un-Nerf build without the catch-every-Pokemon change (Diamond `597a6f77068312e5634bee82ee3870bc71967a34`, Pearl `861cffe78ed09d0897fc772709d5b4792831c80e`); the builder below turns that into the patch target. To keep some features and drop others, pass a subset:
 `--features banlist,clauses,levelcap,souldew,arceus` (all five by default); `--list` prints the sites.
 
 ## Input and output
@@ -106,12 +106,29 @@ it gives exactly the patch target. To keep some features and drop others, pass a
 | | file | size | SHA-1 | CRC32 |
 |---|---|---|---|---|
 | Diamond input | `Pokemon - Diamond Version (USA) (Rev 5).nds` | 67108864 | `a46233d8b79a69ea87aa295a0efad5237d02841e` | `84427823` |
-| Diamond output | `Pokemon - Diamond Version (USA) (Rev 5) [Un-Nerf UNTESTED].nds` | 67108864 | `597a6f77068312e5634bee82ee3870bc71967a34` | `DDC94A18` |
+| Diamond output | `Pokemon - Diamond Version (USA) (Rev 5) [Un-Nerf UNTESTED].nds` | 67108864 | `7a3ba1992a5e187a385a023e9dd4a6faf7b5a879` | `5F2E2A1B` |
 | Pearl input | `Pokemon - Pearl Version (USA) (Rev 5).nds` | 67108864 | `99083bf15ec7c6b81b4ba241ee10abd9e80999ac` | `E2D87EBF` |
-| Pearl output | `Pokemon - Pearl Version (USA) (Rev 5) [Un-Nerf UNTESTED].nds` | 67108864 | `861cffe78ed09d0897fc772709d5b4792831c80e` | `614D9FA1` |
+| Pearl output | `Pokemon - Pearl Version (USA) (Rev 5) [Un-Nerf UNTESTED].nds` | 67108864 | `a9c8ee0d46c65ec7532630c62961780c01ad8444` | `3A4C15D5` |
 
 The BPS files refuse any other source CRC32. Diamond and Pearl patches are not interchangeable, and earlier
 revisions of either game are not supported.
+
+## Catch every Pokemon (2026-12-08, untested)
+
+The patches (`*_UnNerf.xdelta`, `bps/*_UnNerf.bps`) now also put every wild Pokemon the other version has and this one lacks into this version's own encounter tables, on the same map, encounter type (grass, morning/day/night, swarm, Poke Radar, GBA-slot, surfing, fishing) and slot, at the other version's levels. A Pokemon of the other version's species is caught as a Pokemon of the other version (origin game Pearl in Diamond, Diamond in Pearl), so it is legal; every other Pokemon keeps this version as its origin. No species of this version leaves the wild.
+
+| Diamond gains (caught as Pearl) | Pearl gains (caught as Diamond) |
+|---|---|
+| Slowpoke, Sudowoodo, Misdreavus, Houndoom, Stantler, Cascoon, Dustox, Spheal, Sealeo, Bagon, Glameow, Purugly (34 slots) | Seel, Dewgong, Mr. Mime, Murkrow, Larvitar, Mightyena, Silcoon, Aron, Kecleon, Stunky, Skuntank (37 slots) |
+| not added: Pinsir (Great Marsh only in Pearl) | not added: Scyther (Great Marsh only in Diamond) |
+
+Silcoon and Cascoon stay in honey trees in both versions.
+
+Checked: each patch applies to its clean dump and gives the output above; the origin wrappers were run from the patched ROMs in an ARM emulator for every species and every origin value; a Pokemon built for every placed slot passes PKHeX legality as a wild Pokemon of the other version (71 of 71) and fails as one of this version (71 of 71); both ROMs boot on libmds to Professor Rowan's introduction. Not checked: playing, catching one on a console.
+
+Builder: `../block-sources/nds-gen4-5/builders/exclusives-gen4/` (`exclusives4.py`, run on the `dp_unnerf.py` output).
+
+The `postgame-untested/` files that stack on the Un-Nerf build were made for the earlier output (`597a6f77...`, `861cffe7...`); they take that build, not this one.
 
 ## Not in this set
 

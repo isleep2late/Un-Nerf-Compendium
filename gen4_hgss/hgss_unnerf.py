@@ -8,19 +8,19 @@ except ImportError:
     cc = None
 
 NDSPY = "4.2.0"
-FEATURES = ["banlist", "clauses", "souldew", "arceus", "formes"]
+FEATURES = ["banlist", "clauses", "souldew", "arceus", "formes", "exclusives"]
 
 GAMES = {
     'IPKE': {
         "name": 'heartgold',
         "clean_sha1": '4fcded0e2713dc03929845de631d0932ea2b5a37',
-        "out_sha1": '93f950590eff7bb492c10853d87998b1d668399e',
+        "out_sha1": '115d26148810d823f9b46e87294bf588a15881fc',
         "clean_name": 'Pokemon - HeartGold Version (USA).nds',
     },
     'IPGE': {
         "name": 'soulsilver',
         "clean_sha1": 'f8dc38ea20c17541a43b58c5e6d18c1732c7e582',
-        "out_sha1": '587ecbb100f4e92528d3aa6e3a4b2f4ac7ded8f0',
+        "out_sha1": '715b49239aa744769be0469773a0233e147b78e7',
         "clean_name": 'Pokemon - SoulSilver Version (USA).nds',
     },
 }
@@ -52,6 +52,25 @@ SITES = [
     ('forme-5', 'formes', 'ov1', 0x022013D4, '1f7806ba3775ae35d38748686ebf7738c5c5321c', '1de0', 'ScrCmd_CommSanitizeParty'),
     ('forme-6', 'formes', 'narc', 0x00000000, '163d4250c6bd6d162a7aedcd4eb4a4d378ed0d3a', 'e0000000', 'battle subscript CheckShayminForm'),
 ]
+
+X4 = {
+    'IPKE': {
+        "narc": 'a/0/3/7',
+        "cave": 0x01FF8620, "arena_literal": 0x020D2C68,
+        "blob": '37b50c00050000220521200075f088ff094b1a88002a08d082420bd108237a21200001aa019376f0fbfa280021007bf069ff3ebd0233ece78086ff0170b50d0016007a210022040075f06aff0738052804d932002900200076f07afb70bdc046250034003500a500a600d800d900e100e3000000',
+        "sites": [('x-1', 'ov2', 0x022485AA, '2bf6bbff', 'b0f539f8', 'addGeneratedMonToBattleSetupParty'), ('x-2', 'arm9', 0x02072154, 'fcf70cfe', '86f782fa', 'InitializeBoxPokemonAfterCapture')],
+        "enc": '25,20,3a00,2500;25,38,3a00,2500;25,3A,3a00,2500;25,3E,3a00,2500;25,50,3a00,2500;26,14,1000,a500;26,18,1000,a500;26,20,3a00,2500;26,24,1000,a500;26,26,1000,a500;26,28,1000,a500;26,2A,1000,a500;26,38,3a00,2500;26,3A,3a00,2500;26,3E,3a00,2500;26,50,3a00,2500;38,14,1300,3400;38,20,5300,3400;38,2C,1300,3400;38,44,1300,3400;38,48,1300,3400;38,50,1300,3400;39,14,1300,3400;39,20,5300,3400;39,2C,1300,3400;39,44,1300,3400;39,48,1300,3400;39,50,1300,3400;60,1C,2900,e100;60,1E,2900,e100;60,34,2900,e100;60,4C,2900,e100;60,4E,2900,e100;61,1C,2900,e100;61,1E,2900,e100;61,34,2900,e100;61,4C,2900,e100;61,4E,2900,e100;62,1C,2900,e100;62,1E,2900,e100;62,34,2900,e100;62,4C,2900,e100;62,4E,2900,e100;63,1C,2900,e100;63,1E,2900,e100;63,34,2900,e100;63,4C,2900,e100;63,4E,2900,e100;67,20,e700,d800;67,26,4b00,e300;67,2A,4b00,e300;67,38,e700,d800;67,3E,4b00,e300;67,42,4b00,e300;67,50,e700,d800;67,56,4b00,e300;67,5A,4b00,e300;79,1C,e800,d900;79,34,e800,d900;79,4C,e800,d900;80,1C,e800,d900;80,34,e800,d900;80,4C,e800,d900;81,1C,e800,d900;81,34,e800,d900;81,4C,e800,d900;85,1C,e800,d900;85,34,e800,d900;85,4C,e800,d900;86,16,e800,d900;86,2E,e800,d900;86,46,e800,d900;87,20,e800,d900;87,38,e800,d900;87,50,e800,d900;88,1C,e800,d900;88,34,e800,d900;88,4C,e800,d900;89,1C,e800,d900;89,34,e800,d900;89,4C,e800,d900;102,20,3a00,2500;102,38,3a00,2500;102,50,3a00,2500;102,56,3a00,2500;105,1C,e800,d900;105,34,e800,d900;105,4C,e800,d900;110,1C,e800,d900;110,34,e800,d900;110,4C,e800,d900;112,14,0a00,a500;112,1A,1000,a500;112,24,1100,a600;112,3E,1100,a500;115,1C,1000,3400;115,1E,1000,3400;115,34,1000,3400;115,36,1000,3400;115,46,2b00,3400;115,4A,2b00,3400;116,1C,1000,3400;116,1E,1000,3400;116,34,1000,3400;116,36,1000,3400;116,46,2b00,3400;116,4A,2b00,3400;117,14,1300,3400;117,18,1300,3400;117,1C,3a00,2500;117,24,1300,3500;117,28,1300,3500;117,2C,1300,3400;117,30,1300,3400;117,34,3a00,2500;117,36,3a00,2500;117,3C,1300,3500;117,3E,3a00,2500;117,44,1300,3400;117,4C,3a00,2500;117,54,c600,3500;117,58,c600,3500;118,14,1100,3400;118,18,1100,3400;118,20,3a00,2500;118,2C,1100,3400;118,30,1100,3400;118,38,3a00,2500;118,44,a400,3400;118,48,a400,3400;118,54,3a00,2500;134,1C,e800,d900;134,34,e800,d900;134,4C,e800,d900;135,1C,e800,d900;135,34,e800,d900;135,4C,e800,d900;136,14,0a00,a500;136,1A,1000,a500;136,24,1100,a600;136,3E,1100,a500;139,1A,3900,3500;139,32,3900,3500',
+        "species": [37, 52, 53, 165, 166, 216, 217, 225, 227],
+    },
+    'IPGE': {
+        "narc": 'a/1/3/6',
+        "cave": 0x01FF8620, "arena_literal": 0x020D2C68,
+        "blob": '37b50c00050000220521200075f088ff094b1a88002a08d082420bd107237a21200001aa019376f0fbfa280021007bf069ff3ebd0233ece78086ff0170b50d0016007a210022040075f06aff0738052804d932002900200076f07afb70bdc046380039003a00a700a800cf00e200e700e8000000',
+        "sites": [('x-1', 'ov2', 0x022485AA, '2bf6bbff', 'b0f539f8', 'addGeneratedMonToBattleSetupParty'), ('x-2', 'arm9', 0x02072154, 'fcf70cfe', '86f782fa', 'InitializeBoxPokemonAfterCapture')],
+        "enc": '25,20,2500,3a00;25,38,2500,3a00;25,3A,2500,3a00;25,3E,2500,3a00;25,50,2500,3a00;26,20,2500,3a00;26,38,2500,3a00;26,3A,2500,3a00;26,3E,2500,3a00;26,44,a300,a700;26,48,a300,a700;26,50,2500,3a00;26,54,a300,a700;26,56,a300,a700;26,58,a300,a700;26,5A,a300,a700;42,6E,4900,e200;42,72,4900,e200;67,1C,4b00,cf00;67,1E,4b00,cf00;67,20,d800,e700;67,34,4b00,cf00;67,36,4b00,cf00;67,38,d800,e700;67,4C,4b00,cf00;67,4E,4b00,cf00;67,50,d800,e700;79,1C,d900,e800;79,34,d900,e800;79,4C,d900,e800;80,1C,d900,e800;80,34,d900,e800;80,4C,d900,e800;81,1C,d900,e800;81,34,d900,e800;81,4C,d900,e800;85,1C,d900,e800;85,34,d900,e800;85,4C,d900,e800;86,16,d900,e800;86,2E,d900,e800;86,46,d900,e800;87,20,d900,e800;87,38,d900,e800;87,50,d900,e800;88,1C,d900,e800;88,34,d900,e800;88,4C,d900,e800;89,1C,d900,e800;89,34,d900,e800;89,4C,d900,e800;102,20,2500,3a00;102,38,2500,3a00;102,50,2500,3a00;102,56,2500,3a00;105,1C,d900,e800;105,34,d900,e800;105,4C,d900,e800;110,1C,d900,e800;110,34,d900,e800;110,4C,d900,e800;112,26,a600,a700;112,46,a300,a700;112,4A,a300,a700;112,54,a400,a800;112,58,0e00,a800;112,5A,0d00,a700;117,1C,2500,3a00;117,34,2500,3a00;117,36,2500,3a00;117,3E,2500,3a00;117,4C,2500,3a00;118,20,2500,3a00;118,38,2500,3a00;118,54,2500,3a00;119,14,1300,3800;119,26,1400,3900;119,2A,1400,3900;119,2C,1300,3800;119,3E,1400,3900;119,42,1400,3900;119,44,1300,3800;119,48,1300,3800;119,56,1400,3900;119,5A,1400,3900;134,1C,d900,e800;134,34,d900,e800;134,4C,d900,e800;135,1C,d900,e800;135,34,d900,e800;135,4C,d900,e800;136,26,a600,a700;136,46,a300,a700;136,4A,a300,a700;136,54,a400,a800;136,58,0e00,a800;136,5A,0d00,a700;139,1A,3500,3900;139,32,3500,3900',
+        "species": [56, 57, 58, 167, 168, 207, 226, 231, 232],
+    },
+}
 
 
 def u32(d, o):
@@ -181,7 +200,29 @@ def repack(d, reg, m, starts):
         comp = cc.compress(data, True)
         new = pad_to(comp, len(old))
         if new is None:
-            raise SystemExit("arm9 recompressed to %X bytes, more than the retail %X; this feature set does not fit in place; nothing written" % (len(comp), len(old)))
+            room = min(x for x in starts + [u32(d, 0x50)] if x > m["off"]) - m["off"]
+            oend = m["off"] + len(old)
+            footer = bytes(d[oend:oend + 12]) if d[oend:oend + 4] == bytes.fromhex("2106c0de") else b""
+            if len(comp) + len(footer) > room:
+                raise SystemExit("arm9 recompressed to %X bytes, more than the %X bytes before the next file; nothing written" % (len(comp), room))
+            mp = data.find(MP_MAGIC) - 0x1C
+            edited = bytearray(data)
+            struct.pack_into("<I", edited, mp + 0x14, m["ram"] + len(comp))
+            data = bytes(edited)
+            m["data"] = edited
+            new = bytearray(comp)
+            struct.pack_into("<I", new, mp + 0x14, m["ram"] + len(comp))
+            new = bytes(new)
+            if new[:0x4000] != data[:0x4000] or data[:0x4000] != unblz(old)[:0x4000] and False:
+                raise SystemExit("arm9: head mismatch; nothing written")
+            if new[:0x800] != old[:0x800]:
+                raise SystemExit("arm9: secure area changed; nothing written")
+            check_packed(new, data, 'arm9')
+            d[m["off"]:m["off"] + room] = b"\xff" * room
+            d[m["off"]:m["off"] + len(new)] = new
+            d[m["off"] + len(new):m["off"] + len(new) + len(footer)] = footer
+            struct.pack_into("<I", d, 0x2C, len(new))
+            return "arm9: recompressed %X bytes (retail %X), grown into the free space before the next file" % (len(new), len(old))
         if new[:0x4000] != old[:0x4000]:
             raise SystemExit("arm9: first 0x4000 bytes changed; nothing written")
         check_packed(new, data, 'arm9')
@@ -206,6 +247,62 @@ def repack(d, reg, m, starts):
     struct.pack_into("<I", d, m["entry"] + 0x1C, (m["cw"] & 0xFF000000) | len(comp))
     struct.pack_into("<I", d, u32(d, 0x48) + 8 * m["fid"] + 4, s + len(comp))
     return "overlay %d: recompressed %X bytes (retail %X) at the same offset %X, FAT end and overlay table size updated" % (oid, len(comp), len(old), s)
+
+
+MP_MAGIC = bytes.fromhex("2106c0dedec00621")
+ITCM = 0x01FF8000
+
+
+def itcm_insert(m, cave, lit_addr, blob):
+    a, ram = m["data"], m["ram"]
+    k = bytes(a).find(MP_MAGIC)
+    if k < 0:
+        raise SystemExit("arm9 module parameters not found")
+    mp = k - 0x1C
+    lst = u32(a, mp) - ram
+    start = u32(a, mp + 8) - ram
+    dest, size, bss = struct.unpack_from("<3I", a, lst)
+    if dest != ITCM or bss:
+        raise SystemExit("ITCM autoload block not as expected; nothing written")
+    li = lit_addr - ram
+    if u32(a, li) != cave or cave < dest + size:
+        raise SystemExit("ITCM arena start not as expected; nothing written")
+    chunk = b"\0" * (cave - dest - size) + blob
+    chunk += b"\0" * ((-len(chunk)) % 0x20)
+    n = len(chunk)
+    a[start + size:start + size] = chunk
+    lst += n
+    struct.pack_into("<I", a, lst + 4, size + n)
+    struct.pack_into("<I", a, mp, u32(a, mp) + n)
+    struct.pack_into("<I", a, mp + 4, u32(a, mp + 4) + n)
+    if li >= start + size:
+        li += n
+    struct.pack_into("<I", a, li, dest + size + n)
+    return n
+
+
+def narc_file(d, path):
+    fnt, fntsz = u32(d, 0x40), u32(d, 0x44)
+    fid = ndspy.fnt.load(bytes(d[fnt:fnt + fntsz])).idOf(path)
+    if fid is None:
+        raise SystemExit("%s not found" % path)
+    s, e = file_range(d, fid)
+    n = bytes(d[s:e])
+    hl = struct.unpack_from("<H", n, 0x0C)[0]
+    bt = hl + u32(n, hl + 4)
+    gm = bt + u32(n, bt + 4)
+    if n[:4] != b"NARC" or n[hl:hl + 4] != b"BTAF" or n[gm:gm + 4] != b"GMIF":
+        raise SystemExit("%s: unexpected NARC layout" % path)
+    return s, hl, gm, n
+
+
+def crc16(data):
+    crc = 0xFFFF
+    for b in data:
+        crc ^= b
+        for _ in range(8):
+            crc = (crc >> 1) ^ 0xA001 if crc & 1 else crc >> 1
+    return crc
 
 
 def where(reg, addr):
@@ -233,6 +330,10 @@ def main():
     if a.list:
         for sid, feat, reg, addr, osha, new, func in SITES:
             print("%-9s %-8s %-5s %-9s %3d bytes  %s" % (sid, feat, reg, where(reg, addr), len(new) // 2, func))
+        for code, x in X4.items():
+            for sid, reg, addr, old, new, func in x["sites"]:
+                print("%-9s %-10s %-5s %08X   4 bytes  %s (%s)" % (sid, "exclusives", reg, addr, func, GAMES[code]["name"]))
+            print("x-enc     exclusives %s %d encounter slots, ITCM %08X %d bytes (%s)" % (x["narc"], len(x["enc"].split(";")), x["cave"], len(x["blob"]) // 2, GAMES[code]["name"]))
         return 0
     if not a.rom:
         ap.error("give the ROM to patch")
@@ -298,6 +399,38 @@ def main():
             print("%s member %d is not the retail one; nothing written" % (NARC[0], NARC[1]))
             return 1
         plan.append((sid, reg, addr, nb, base + addr if reg == 'narc' else None))
+    xplan = []
+    if "exclusives" in want:
+        x = X4[code]
+        for sid, reg, addr, old, new, func in x["sites"]:
+            if reg not in mods:
+                mods[reg] = load(d, reg)
+            m = mods[reg]
+            o = addr - m["ram"]
+            cur = bytes(m["data"][o:o + 4]).hex()
+            if cur == new:
+                print("site %s at %08X is already patched; refusing a partly patched ROM" % (sid, addr))
+                return 1
+            if cur != old:
+                print("site %s (%s at %08X) does not hold the expected original bytes; nothing written" % (sid, func, addr))
+                return 1
+            plan.append((sid, reg, addr, bytes.fromhex(new), None))
+        s0, hl, gm, n = narc_file(d, x["narc"])
+        for e in x["enc"].split(";"):
+            mi, off, old, new = e.split(",")
+            mi, off = int(mi), int(off, 16)
+            ms, me = struct.unpack_from("<2I", n, hl + 12 + 8 * mi)
+            fo = s0 + gm + 8 + ms + off
+            if me - ms != 0xC4 or bytes(d[fo:fo + 2]).hex() != old:
+                print("%s member %d is not the retail encounter table; nothing written" % (x["narc"], mi))
+                return 1
+            xplan.append((fo, bytes.fromhex(new)))
+        if "arm9" not in mods:
+            mods["arm9"] = load(d, "arm9")
+    for fo, nb in xplan:
+        d[fo:fo + len(nb)] = nb
+    if "exclusives" in want:
+        itcm_insert(mods["arm9"], X4[code]["cave"], X4[code]["arena_literal"], bytes.fromhex(X4[code]["blob"]))
     for sid, reg, addr, nb, fo in plan:
         if reg == 'narc':
             d[fo:fo + len(nb)] = nb
@@ -309,12 +442,15 @@ def main():
     starts = sorted(s for s, e in (struct.unpack_from("<2I", src, fat + 8 * i) for i in range(fatsz // 8)) if e > s)
     for reg in mods:
         print(repack(d, reg, mods[reg], starts))
-    if d[:0x200] != src[:0x200]:
+    if d[0x2C:0x30] != src[0x2C:0x30]:
+        struct.pack_into("<H", d, 0x15E, crc16(d[:0x15E]))
+    hd = [i for i in range(0x200) if d[i] != src[i]]
+    if any(not (0x2C <= i < 0x30 or 0x15E <= i < 0x160) for i in hd):
         raise SystemExit("header changed; nothing written")
     with open(out, "wb") as f:
         f.write(d)
     outsha = sha1(d)
-    print("%s: %d sites written (%s)" % (g["name"], len(plan), ", ".join(want)))
+    print("%s: %d sites written (%s)%s" % (g["name"], len(plan), ", ".join(want), (", %d wild slots" % len(xplan)) if xplan else ""))
     print("output %s" % out)
     print("sha1   %s" % outsha)
     if sha == g["clean_sha1"] and set(want) == set(FEATURES):

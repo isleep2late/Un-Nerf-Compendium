@@ -309,32 +309,32 @@
       "files": [
         {
           "path": "gen4_platinum/bps/Platinum_UnNerf_Full.bps",
-          "sha256": "737e79445eba3f256b0380e591cbdddcca5bb5744b748dc26575418e486cbfef",
-          "size": 627159,
+          "sha256": "2318feae6847d4a5b8430cbe6b0634e6edc1176c4216e55638348809e51d153e",
+          "size": 1029485,
           "target": "rom",
           "format": "bps",
           "result": {
-            "sha1": "15f1441de1a3bcffaf35a63e2f4e98a0a13b7416",
-            "crc32": "C2BC6CA2",
+            "sha1": "455f83a139e5ffe1338dac8346747640d5c5be47",
+            "crc32": "40A57372",
             "size": 134217728
           },
           "published_in": "9a550fe56b49"
         },
         {
           "path": "gen4_platinum/bps/Platinum_UnNerf_Full.nocomp.xdelta",
-          "sha256": "1af3588904e0dc9715c45e721c1e65e1aa87387efa14729ab300a37cc4056dc4",
-          "size": 751739,
+          "sha256": "2c9b82ce84f99c122f4d63bc1f0d5d8736da6c836e63833dbde2c6cd2f77c2e9",
+          "size": 752098,
           "target": "rom",
           "format": "xdelta3-nocomp",
           "result": {
-            "sha1": "15f1441de1a3bcffaf35a63e2f4e98a0a13b7416",
-            "crc32": "C2BC6CA2",
+            "sha1": "455f83a139e5ffe1338dac8346747640d5c5be47",
+            "crc32": "40A57372",
             "size": 134217728
           },
           "published_in": "9a550fe56b49"
         }
       ],
-      "notes": "Rev 0 only: the shipped xdelta decodes against the owner's Platinum.nds (c5072bf5...) and pret rev0 (= No-Intro), not rev1 (0862ec35...).",
+      "notes": "Rev 0 only (No-Intro ce81046e...), not rev1 (0862ec35...). Since 2026-12-08 the build also puts Diamond- and Pearl-only wild Pokemon into Platinum's tables, caught with Diamond or Pearl as origin.",
       "sources_md": "gen4_platinum/bps/SOURCES.md",
       "offer": "switch",
       "recommended": [
