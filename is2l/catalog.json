@@ -2791,34 +2791,34 @@
       "files": [
         {
           "path": "gen2_crystal/Crystal_UnNerf.ips",
-          "sha256": "e1d991b6c4f4a758cb28b536ebf047b04dfe30aba0e9f4594b3ac17ce277c3c5",
-          "size": 17358,
+          "sha256": "6cc4b3c10fbffcb38d45296aa884a1c6b87ce5c43a0000a6a6e3e22e63dc03bc",
+          "size": 19939,
           "result": {
-            "sha1": "3d2336a97e483a59f28db87e277ef83062486b1b",
-            "crc32": "BD6C1AA6",
+            "sha1": "2fce923c582468343f3ab7c778cec043f9e29032",
+            "crc32": "55B8F68B",
             "size": 2097152
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Pikachu can learn Surf and Fly, the Battle Tower accepts any three Pokemon in every room, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. In Crystal the Day-Care man gives one ODD EGG of each of the 7 species, one per talk; the Pokemon Gold or Silver has in the wild and Crystal lacks (Mareep, Flaaffy, Girafarig, Mankey, Primeape, Vulpix) are also wild on the same maps (untested; the Pokemon that need a Gen 1 game are unchanged)",
+          "description": "Pikachu can learn Surf and Fly, the Battle Tower accepts any three Pokemon in every room, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. In Crystal the Day-Care man gives one ODD EGG of each of the 7 species, one per talk; the Pokemon Gold or Silver has in the wild and Crystal lacks (Mareep, Flaaffy, Girafarig, Mankey, Primeape, Vulpix) are also wild on the same maps (untested; the Pokemon that need a Gen 1 game are unchanged) After the Elite Four the GS Ball event runs (Goldenrod Pokemon Center, Kurt, the Ilex Forest shrine CELEBI), as on the 3DS Virtual Console (untested).",
           "published_in": null
         },
         {
           "path": "gen2_crystal/bps/Crystal_UnNerf.bps",
-          "sha256": "99be6ea1c0086a42503b197ba17f692d641f4997fbc608443a00d5815ac26766",
-          "size": 4732,
+          "sha256": "a33e1c8547d8a17b2202aaa5c20fdd88b6ff32694111c4d2190464d9e2070b87",
+          "size": 17770,
           "result": {
-            "sha1": "3d2336a97e483a59f28db87e277ef83062486b1b",
-            "crc32": "BD6C1AA6",
+            "sha1": "2fce923c582468343f3ab7c778cec043f9e29032",
+            "crc32": "55B8F68B",
             "size": 2097152
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Pikachu can learn Surf and Fly, the Battle Tower accepts any three Pokemon in every room, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. In Crystal the Day-Care man gives one ODD EGG of each of the 7 species, one per talk; the Pokemon Gold or Silver has in the wild and Crystal lacks (Mareep, Flaaffy, Girafarig, Mankey, Primeape, Vulpix) are also wild on the same maps (untested; the Pokemon that need a Gen 1 game are unchanged)",
+          "description": "Pikachu can learn Surf and Fly, the Battle Tower accepts any three Pokemon in every room, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. In Crystal the Day-Care man gives one ODD EGG of each of the 7 species, one per talk; the Pokemon Gold or Silver has in the wild and Crystal lacks (Mareep, Flaaffy, Girafarig, Mankey, Primeape, Vulpix) are also wild on the same maps (untested; the Pokemon that need a Gen 1 game are unchanged) After the Elite Four the GS Ball event runs (Goldenrod Pokemon Center, Kurt, the Ilex Forest shrine CELEBI), as on the 3DS Virtual Console (untested).",
           "published_in": null
         }
       ],
@@ -2846,34 +2846,34 @@
       "files": [
         {
           "path": "gen2_crystal/Crystal11_UnNerf.ips",
-          "sha256": "32459dbb68cc9f6249cf3eac1ed837bd69740d5e7b430916efef5d4ef4f4126f",
-          "size": 17358,
+          "sha256": "f6cd2c42207432268d54b812ac3be51dac3caf73070de05da7cc69d1e0106d56",
+          "size": 19938,
           "result": {
-            "sha1": "023fa31bb585705cd81c6ad1ba6253b6755b144f",
-            "crc32": "9B2957BD",
+            "sha1": "1e87ee4e80a1c1b55b9409bbaff66e93bf4218bc",
+            "crc32": "DCAE4022",
             "size": 2097152
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Pikachu can learn Surf and Fly, the Battle Tower accepts any three Pokemon in every room, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. In Crystal the Day-Care man gives one ODD EGG of each of the 7 species, one per talk; the Pokemon Gold or Silver has in the wild and Crystal lacks (Mareep, Flaaffy, Girafarig, Mankey, Primeape, Vulpix) are also wild on the same maps (untested; the Pokemon that need a Gen 1 game are unchanged)",
+          "description": "Pikachu can learn Surf and Fly, the Battle Tower accepts any three Pokemon in every room, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. In Crystal the Day-Care man gives one ODD EGG of each of the 7 species, one per talk; the Pokemon Gold or Silver has in the wild and Crystal lacks (Mareep, Flaaffy, Girafarig, Mankey, Primeape, Vulpix) are also wild on the same maps (untested; the Pokemon that need a Gen 1 game are unchanged) After the Elite Four the GS Ball event runs (Goldenrod Pokemon Center, Kurt, the Ilex Forest shrine CELEBI), as on the 3DS Virtual Console (untested).",
           "published_in": null
         },
         {
           "path": "gen2_crystal/bps/Crystal11_UnNerf.bps",
-          "sha256": "c2dd7572f4eb97709a9da383443d938e2b5347387ec7381ceba134f176bafce6",
-          "size": 4732,
+          "sha256": "9360c8308d610db9322f7789a2cc000768d289d69d158caaae6adb73df4daf7d",
+          "size": 17769,
           "result": {
-            "sha1": "023fa31bb585705cd81c6ad1ba6253b6755b144f",
-            "crc32": "9B2957BD",
+            "sha1": "1e87ee4e80a1c1b55b9409bbaff66e93bf4218bc",
+            "crc32": "DCAE4022",
             "size": 2097152
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Pikachu can learn Surf and Fly, the Battle Tower accepts any three Pokemon in every room, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. In Crystal the Day-Care man gives one ODD EGG of each of the 7 species, one per talk; the Pokemon Gold or Silver has in the wild and Crystal lacks (Mareep, Flaaffy, Girafarig, Mankey, Primeape, Vulpix) are also wild on the same maps (untested; the Pokemon that need a Gen 1 game are unchanged)",
+          "description": "Pikachu can learn Surf and Fly, the Battle Tower accepts any three Pokemon in every room, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. In Crystal the Day-Care man gives one ODD EGG of each of the 7 species, one per talk; the Pokemon Gold or Silver has in the wild and Crystal lacks (Mareep, Flaaffy, Girafarig, Mankey, Primeape, Vulpix) are also wild on the same maps (untested; the Pokemon that need a Gen 1 game are unchanged) After the Elite Four the GS Ball event runs (Goldenrod Pokemon Center, Kurt, the Ilex Forest shrine CELEBI), as on the 3DS Virtual Console (untested).",
           "published_in": null
         }
       ],

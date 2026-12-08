@@ -718,3 +718,8 @@ INCLUDE "engine/unc/facility_hackmons.asm"
 ENDC
 
 INCLUDE "engine/link/unnerf_self_trade.asm"
+
+
+SECTION "Un-Nerf GS Ball Gate", ROMX, BANK[$5c]
+
+INCLUDE "engine/events/battle_tower/unnerf_gs_ball.asm"
