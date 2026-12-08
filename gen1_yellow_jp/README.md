@@ -2,6 +2,33 @@
 **UNTESTED DRAFT, now the default Pikachu patch (2026-12-07).** Build 13. No person has played it yet; keep a backup of your save.
 
 
+
+## 2026-12-08 update: Pokemon Center event delivery (untested)
+
+A delivery man (scientist) stands in the 11 Pokemon Centers (tile 12,4). Each talk gives one random real Japanese
+event Pokemon the save has not had yet: the Nintendo Space World '99 MEW (OT マクハリ, level 5, POUND, DVs A1C5,
+random ID) and the 9 Pokemon Stadium gifts (OT スタジアム, ID 1999, the gift's level and moves, Gorgeous Box catch
+rate). The two earlier Japanese MEW events (Space World '97 and the Hobby Fair, OT マリオ and フクオカ) were
+Red/Green/Blue only, so Pikachu has 10 events. A full party gets nothing and nothing is recorded; when all are given
+he says so. The record is 2 bytes at wGameProgressFlagsEnd + 8 (saved, unused, zero in every old save).
+
+Source: `block-sources/gb-gen1/pikachu-japanese/pokeyellow-jp/overlay/`, switch `DEF UNC_PCEVENTS EQU 1` in
+`constants/unnerf_constants.asm`; comment it out and the build gives the previous patches byte for byte (checked on
+all four revisions). The table comes from `builders/ue1a12-pc-events/gen_table_jp.py pikachu`. To make room in Rev 0
+to Rev 2, the leftover data at the end of banks $11, $12, $17 and $1D is shortened.
+
+| Revision | Output SHA-1 |
+|---|---|
+| Pikachu (Rev 0) | `361e8171d94b994e8b7070e99e0e082b3b833c90` |
+| Pikachu Rev 1 | `b65055fdbc272b9a3230720957f1422f17b505c4` |
+| Pikachu Rev 2 | `6fd51299cfb9d52391c95ecb1eb9e0025c76aa7a` |
+| Pikachu Rev 3 | `0f01e863d53e5765333c0a53cd6d3e157bbd0207` |
+
+Checked on each revision on the mGBA core, from a save made before the change: 10 different Centers' talks give the
+10 events once each, each matching its template; a full party waits; the record survives an in-game save and reload;
+the eleventh talk gives nothing. PKHeX (26.12.02, Japanese save) reports all 40 gifts legal; a MEW with a non-event
+OT is reported illegal. The switch-off build gives no gift. Not checked: playing it.
+
 ## 2026-12-08 update: catch every Pokemon (untested, owner waived testing)
 
 All four Pikachu patches (Rev 0 to Rev 3) now have the Pokemon the game lacks, on the maps where Red or Green has them,
