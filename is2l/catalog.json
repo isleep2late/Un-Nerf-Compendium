@@ -67,25 +67,25 @@
         },
         {
           "path": "gen3_emerald/3_Emerald_Full_Hackmons_v3.ips",
-          "sha256": "8996488b82e8212f2ac589d3e61968fe6531147d14a0c67310fc068a1cd7c8c9",
-          "size": 1749,
+          "sha256": "59d819d262a6b508ed582d4fc6053d2e713929cd6d8ac4cfe4f43da25c3a2498",
+          "size": 2142,
           "result": {
-            "sha1": "836d5e74d096d117754b2508ccf8166dffa16e11",
-            "crc32": "CE77E42F",
+            "sha1": "43d074dd0bfa1fb179afd432312e94107992010e",
+            "crc32": "BCD88D19",
             "size": 16777216
           },
           "records": {
-            "count": 59,
-            "bytes": 1446,
+            "count": 88,
+            "bytes": 1694,
             "first_offset": 241000,
-            "end_offset": 14980256
+            "end_offset": 14991536
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "live_safe": true,
           "length_preserving": true,
-          "description": "Everything: patch 1 + patch 2 + the flash save-reliability fix; in-place code edits only. Rebuilt 2026-12-08 with take-all choices (untested): every starter in Birch's bag, all three Johto starters, both Mirage Tower fossils, both bikes, the DEEPSEA TOOTH and SCALE can all be taken (a full party sends a Pokemon to the PC box, a full box or bag refuses and the offer stays), and with no link partner the Cable Club trade counter offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens.",
+          "description": "Everything: patch 1 + patch 2 + the flash save-reliability fix; in-place code edits only. Rebuilt 2026-12-08 with take-all choices (untested): every starter in Birch's bag, all three Johto starters, both Mirage Tower fossils, both bikes, the DEEPSEA TOOTH and SCALE can all be taken (a full party sends a Pokemon to the PC box, a full box or bag refuses and the offer stays), and with no link partner the Cable Club trade counter offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. Rebuilt 2026-12-08 with catch every Pokemon (untested): SURSKIT, MEDITITE, MEDICHAM, ROSELIA, ZANGOOSE, LUNATONE and DUSCLOPS, which Ruby or Sapphire has wild and Emerald lacks, are also wild on the same maps at the Ruby or Sapphire levels and are caught as Ruby or Sapphire Pokemon (legal in PKHeX), and LATIAS and LATIOS are both rare on Route 120 at level 40 as Emerald roamers.",
           "container_note": "Classic IPS (24-bit offsets), in-place code edits only: no RLE, no truncation trailer, every record inside the 16 MiB image; the code cave at 0x37F260 lies in zero space. Same records for the No-Intro and the owner's dump (the README's md5 base).",
           "published_in": null
         },

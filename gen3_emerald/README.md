@@ -69,3 +69,22 @@ Every one-of-N choice can be taken in full: the gift is added, never swapped (a 
 Trading with yourself: at the Cable Club trade counter, if no other game answers (press B while it waits), the receptionist asks whether to trade with yourself. Pick a Pokemon; the same Pokemon comes back through the in-game trade scene, so a trade evolution (Kadabra, Machoke, Graveler, Haunter, and the held-item ones such as Onix with METAL COAT or Clamperl with a DEEPSEA item) happens. Its friendship becomes 70, as after any trade. A Pokemon holding MAIL is refused. A real link partner still works as before.
 
 Builder: `block-sources/gba-gen3/builders/takeall/` (`build_unc.py`, `choices.py`, `src/`).
+
+## Catch every Pokemon (2026-12-08, untested)
+
+`3_Emerald_Full_Hackmons_v3.ips` now also puts each Pokemon that Ruby or Sapphire has wild and Emerald lacks on the same maps, at the Ruby or Sapphire levels, in one wild slot whose species is still found elsewhere on that map. It is caught as a Ruby or Sapphire Pokemon (met game set by a 12-byte hook at the start of `CreateWildMon`; met location, PID, IVs and nature are the game's own), so PKHeX reads it as a legal wild Pokemon of that game.
+
+| Species | Caught as | Where |
+|---|---|---|
+| SURSKIT | Ruby | Routes 102, 111, 114, 117, 120 (walking or surfing) |
+| MEDITITE | Ruby | Mt. Pyre exterior, Victory Road B1F |
+| MEDICHAM | Ruby | Victory Road B1F and B2F |
+| ROSELIA | Ruby | Route 117 |
+| ZANGOOSE | Ruby | Route 114 |
+| LUNATONE | Sapphire | Meteor Falls |
+| DUSCLOPS | Ruby | Sky Pillar 1F, 3F, 5F |
+| LATIAS and LATIOS | Emerald | Route 120, level 40, rare (both, whichever roamer was chosen) |
+
+Output SHA-1 `43d074dd0bfa1fb179afd432312e94107992010e`, CRC32 `BCD88D19`. Checked: the patch applies to the clean dump and gives that output; the hook was run on the patched ROM code in an ARM emulator for every added species and the Pokemon it made passed PKHeX legality. Not checked: playing it. With a CUTE CHARM lead, Emerald's wild code can give these Pokemon a Cute Charm PID, which PKHeX may not accept for a Ruby or Sapphire Pokemon (only the plain path was checked); lead with another ability for these.
+
+Builder: `block-sources/gba-gen3/builders/exclusives/`.
