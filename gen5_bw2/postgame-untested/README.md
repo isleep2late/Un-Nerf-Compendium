@@ -42,15 +42,22 @@ the bytes at every hook site first.
 |---|---|---|---|
 | Black 2 input | `Pokemon - Black Version 2 (USA, Europe) (NDSi Enhanced).nds` (No-Intro) | `e51e6dfb8678a3d19dcd2a10691b96a569ca0abb` | `D4427FD1` |
 | Black 2 Un-Nerf published target | one folder up | `ed5b3acc4cd78339d904a0ad8d6d313faa7e6ba7` | `C8601B65` |
-| Black 2 Un-Nerf the draft actually used | rebuilt with the current tools | `34d3ffc2606a62f2dae50c991cf3db402cf059cf` | |
-| Black 2 output | Un-Nerf + post-game | `5e2f61606d67fc7d7603892c84d431e6b8d36ca2` | `1150a5c6` |
+| Black 2 output (2026-12-07 rebuild over `ed5b3acc`) | Un-Nerf + post-game | `d943b1d57358acff1063226fe3507ab33a0e91ae` | `2F692AE7` |
 | White 2 input | `Pokemon - White Version 2 (USA, Europe) (NDSi Enhanced).nds` (No-Intro) | `b5d7490be7b415b8f1e672a53e978a9cc667e56a` | `777EB04F` |
 | White 2 Un-Nerf (tool input) | one folder up | `628b02e04ca4979fcf0889d8f66a47f6184df1ba` | `83133907` |
 | White 2 output | Un-Nerf + post-game | `76037a82efdb94c64aa72ac3117d581c15171eb4` | `2fdd3355` |
 
-**Black 2 mismatch:** in the draft build, the current Black 2 Un-Nerf tools no longer reproduced the published target
-from the No-Intro dump (`34d3ffc2...` instead of `ed5b3acc...`). This is not caused by the post-game tool, but the
-Black 2 output above was made from the non-matching base. White 2 matched.
+**Black 2 rebuilt over the matching base (2026-12-07):** the first draft was built over a non-matching Black 2 Un-Nerf
+(`34d3ffc2...`). It has been rebuilt: `../bps/Black2_UnNerf_Pokestar.bps` applied to the No-Intro dump gives
+`ed5b3acc...`, and `gen5_postgame.py` on that gives `d943b1d5...`. `bps/Black2_PostgameTool_over_UnNerf.bps`
+(1255883 bytes) turns `ed5b3acc...` into that output. Its round trip was checked byte for byte. Re-running the tool on
+White 2 still gives `76037a82...`. The other `bps/*Postgame*` files come from a different builder (they also change
+overlay 332), and they do not give the outputs in this table.
+
+Boot check on libmds (copy of the owner's B2W2 save, champion flag 0x960 set): the rebuilt ROM boots and continues
+the save. The scripted run then flies to Nimbasa and to Aspertia and walks into the building in front of the landing
+spot, and nothing breaks. The Key System unlock was **not** seen there: saved flag 0x0448 stayed clear. The building
+that was entered may not be zone 428, so the post-game features are still not shown to work.
 
 ## Known uncertainties and things not written (from the build report)
 
