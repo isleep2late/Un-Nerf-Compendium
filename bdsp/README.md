@@ -157,3 +157,23 @@ with the other version as origin, and all 84 are illegal with the host version (
 Re-applied to the clean 1.3.0 dump (decompressed main for the IPS; gamesettings and ugdata for the script): clean and result SHA-1 in `SHA1SUMS-unc-default.txt`.
 
 Not covered: the version-exclusive static legendaries (Dialga/Palkia, Ramanas Park slates).
+
+## Unified UNC default (UNTESTED in game, 2026-12-08)
+
+One patch set per game holds every UNC feature. Built and checked on the host only.
+
+| Part | Brilliant Diamond / Shining Pearl |
+|---|---|
+| `exefs/<BuildID>.ips` | Atmosphere: every ExeFS row below in one IPS32 (NoTowerClause and CatchEvery included) |
+| `exefs/unc.pchtxt` | emulators: the same rows, one `//` section per feature: NoTowerClause, CatchEvery, LEVEL255, EVTOTAL, FACILITY255, FACILITYHACKMONS, LIVE core, REMATCH, REMATCH LIVE, ROAMERS. It replaces `noclause.pchtxt` and `catchevery.pchtxt` (same bytes) |
+| `exefs/subsdk9` | the LIVE generator module (REMATCH and FACILITYHACKMONS teams are generated at battle start) |
+| `romfs/Data/StreamingAssets/AssetAssistant/.../*.bps` | BPS over your clean 1.3.0 files: `Dpr/ev_script`, `Dpr/masterdatas`, `Pml/personal_masterdatas`, `DigFossil/dig/digfossilcontroller`; put each result at the same path in the LayeredFS romfs |
+| `bdsp_catch_every.py` | still run for `gamesettings` and `ugdata` (different files, no overlap) |
+
+Features: STARTERS, BOTHOPTIONS, GIFTS, LEGENDS, ROAMERS, ARCEUS, LEVEL255, EVTOTAL (1512), FACILITY255 and FACILITYHACKMONS (LIVE) at the Battle Tower, REMATCH (LIVE), GYMTEAMS, plus NoTowerClause and catch every. BDSP has no Restricted Sparring equivalent (the Battle Tower is its only solo facility).
+
+REMATCH picks its row by the leader's won-rematch counter, not by the RNG: round = min(won, 5), levels 100/100/150/200/250/255, then 255. The fallback rows are `block-sources/shared/gymteams/data/<game>/ladder.json` (tier k = team k-1); the LIVE module replaces the party at battle start and keeps the row's level.
+
+GYMTEAMS: the first fight of every Gym Leader, Elite Four member and Cynthia uses the MultiBot type-themed Hackmons team in `gym.json`, level 255.
+
+Builder: `block-sources/switch/builders/postgame/switch-gen89/unify-bdsp-lgpe/bdsp-u` (`build_unify.sh`, one `BLOCKS+=` line per feature; run beside `bdsp-q8`, `caps` and `w5-live-l2`), then `unify/pkg_unify.py` and `unify/reapply.py`. SHA-1s are in `../SHA1SUMS-unc-default.txt`.

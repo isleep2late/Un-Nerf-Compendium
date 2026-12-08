@@ -35,3 +35,21 @@ versions (own, other, GO): only the 11 listed species flip, only from the game's
 code never flips. PKHeX: 45 of 45 placed species/level ranges are legal with the other version as origin,
 and all 45 are illegal with the host version (negative control). Both patches re-applied to the clean
 1.0.2 dump: clean and result SHA-1 in `../SHA1SUMS-unc-default.txt`.
+
+## Unified UNC default (UNTESTED in game, 2026-12-08)
+
+`<Game>/<TitleID>/UNC/` holds every UNC feature for 1.0.2 in one set. Built and checked on the host only.
+
+| Part | |
+|---|---|
+| `exefs/<BuildID>.ips` | Atmosphere: every ExeFS row in one IPS32 (CatchEvery included) |
+| `exefs/unc.pchtxt` | emulators: the same rows, one `//` section per feature: CatchEvery, LEVEL255, LIVE core, REMATCH (trainer id range), REMATCH LIVE. It replaces `CatchEvery/exefs/catchevery.pchtxt` (same bytes) |
+| `exefs/subsdk9` | the LIVE generator module for REMATCH |
+| `romfs.is2lpack` | 2130 romfs entries (51 BPS over clean files, 2079 new trainer files) for isleep2late Files; read with `deltalib.pack_read` |
+| `../../lgpe_catch_every.py` | still run for the encounter tables (different files, no overlap) |
+
+Features: LEVEL255, REMATCH (LIVE), GIFTSBOTH, GYMTEAMS and catch every. GIFTSBOTH and REMATCH are built in one pass over `script_amx.gfpak` (13 rematch scripts and the 2 gift scripts changed in the same archive). Let's Go has no EV total (Awakening Values) and no battle facility, so EVTOTAL, FACILITY255 and FACILITYHACKMONS do not apply.
+
+REMATCH picks the trainer by the leader's won-rematch counter, not by `GetPublicRand`: round = min(won, 5), levels 100/100/150/200/250/255, then 255, teams from `block-sources/shared/gymteams/data/letsgo*/ladder.json`. GYMTEAMS: the first fight of every Gym Leader, Elite Four member and the Champion rival uses the `gym.json` team at level 255.
+
+Builder: `block-sources/switch/builders/postgame/switch-gen89/unify-bdsp-lgpe/lgpe-u` (`build_q8.sh`, one `BLOCKS+=` line per feature), then `unify/pkg_unify.py` and `unify/reapply.py`.
