@@ -2681,34 +2681,34 @@
       "files": [
         {
           "path": "gen2_gs/Gold_UnNerf.ips",
-          "sha256": "b70703b51ba231da315cce4b717060300db9707871e1454cf6b24737293c5c5f",
-          "size": 13352,
+          "sha256": "2b74ab050b11652eb14318d5d6aa67566e96a3190f526a10438b4a6ea50033ce",
+          "size": 14000,
           "result": {
-            "sha1": "d7aacbaa7beeb7d7c93de89aff597363a3838786",
-            "crc32": "E3FDD4C9",
+            "sha1": "4a8db72f2cf89cf5687c7477809a87e041e60eec",
+            "crc32": "D88C044D",
             "size": 2097152
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Pikachu can learn Surf and Fly, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens.",
+          "description": "Pikachu can learn Surf and Fly, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens; every Gold or Silver version exclusive is also in the wild on the maps where the other version has it (untested; the Pokemon that need a Gen 1 game are unchanged)",
           "published_in": null
         },
         {
           "path": "gen2_gs/bps/Gold_UnNerf.bps",
-          "sha256": "4b1274909def01c2d4c50700f9be102d400fe5dff42e8586b791ad66e93718d1",
-          "size": 3674,
+          "sha256": "3487afa55206bb632ac73814004eef86f9e5126025152d62ec9aace66034b1dd",
+          "size": 4006,
           "result": {
-            "sha1": "d7aacbaa7beeb7d7c93de89aff597363a3838786",
-            "crc32": "E3FDD4C9",
+            "sha1": "4a8db72f2cf89cf5687c7477809a87e041e60eec",
+            "crc32": "D88C044D",
             "size": 2097152
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Pikachu can learn Surf and Fly, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens.",
+          "description": "Pikachu can learn Surf and Fly, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens; every Gold or Silver version exclusive is also in the wild on the maps where the other version has it (untested; the Pokemon that need a Gen 1 game are unchanged)",
           "published_in": null
         }
       ],
@@ -2736,34 +2736,34 @@
       "files": [
         {
           "path": "gen2_gs/Silver_UnNerf.ips",
-          "sha256": "7dcb2c4d0bba54cda417cccae17a0e3ca8bea53da89d436c6bb40369457c0b76",
-          "size": 13352,
+          "sha256": "d4d674fbf6fa2ef8aa5affa828e57fcf2c3daaebca05eb755447a6e0d6845f23",
+          "size": 13813,
           "result": {
-            "sha1": "3a7b178baf291983d48f4b4dc4b49462214f19e8",
-            "crc32": "57430DFE",
+            "sha1": "acb725fb2ca41c49eb667b81e18b0fea0df5173e",
+            "crc32": "BAEFE699",
             "size": 2097152
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Pikachu can learn Surf and Fly, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens.",
+          "description": "Pikachu can learn Surf and Fly, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens; every Gold or Silver version exclusive is also in the wild on the maps where the other version has it (untested; the Pokemon that need a Gen 1 game are unchanged)",
           "published_in": null
         },
         {
           "path": "gen2_gs/bps/Silver_UnNerf.bps",
-          "sha256": "7fadc4915e437acfc3336e38acd5a9b9cbc8fe7cebfddb8870a5bd859ce7cdd9",
-          "size": 3674,
+          "sha256": "e986e632e16f0321c50e3bcb56855a53b4ce09aead378d50530fbb9d3cfa451e",
+          "size": 3904,
           "result": {
-            "sha1": "3a7b178baf291983d48f4b4dc4b49462214f19e8",
-            "crc32": "57430DFE",
+            "sha1": "acb725fb2ca41c49eb667b81e18b0fea0df5173e",
+            "crc32": "BAEFE699",
             "size": 2097152
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Pikachu can learn Surf and Fly, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens.",
+          "description": "Pikachu can learn Surf and Fly, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens; every Gold or Silver version exclusive is also in the wild on the maps where the other version has it (untested; the Pokemon that need a Gen 1 game are unchanged)",
           "published_in": null
         }
       ],

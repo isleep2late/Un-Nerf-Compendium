@@ -1,6 +1,95 @@
 # Gen 2 - Pokemon Gold / Silver: Pikachu Surf and Fly, New York moves
 **UNTESTED BETA (build 4, 2026-11-23; no person has played a patched game yet).**
 
+## 2026-12-08 update: catch every version exclusive (untested, owner waived testing)
+
+The default Gold and Silver patches now put each version exclusive in the wild on the maps where the other version has
+it, in the same times of day and at the other version's level, so neither game needs the other one: Gold gets Ekans,
+Arbok, Vulpix, Meowth, Persian, Ledyba, Ledian, Delibird, Phanpy, Donphan and Skarmory; Silver gets Sandshrew, Sandslash,
+Growlithe, Mankey, Primeape, Spinarak, Ariados, Gligar, Teddiursa, Ursaring and Mantine. Ninetales, Arcanine and the
+other evolutions come from evolving them. The Caterpie and Weedle lines are left alone because the Bug-Catching Contest
+has both in both games. Gen 2 records no origin game, so a caught Pokemon is the same as one from the other version.
+Only wild encounter tables change; each Pokemon takes one slot from a Pokemon that is still found in the same time of
+day on that map. Where none was spare (marked *), it takes the slot the other version uses for it, and that Pokemon is
+then found at the other times of day or on other maps. The Pokemon that only come from a Gen 1 game (the Kanto
+starters, the Kanto legendary birds, Mewtwo, Mew, the Kanto fossils) and Celebi are unchanged.
+
+The edited tables are in `block-sources/gb-gen2/gold-silver/pokegold/overlay/data/wild/`, written by
+`block-sources/gb-gen2/tools/gen2_catch_all.py gs <pokegold tree> - <out>` from the pret tables.
+
+Gold:
+
+| Map | Pokemon (level) and the slot it takes |
+|---|---|
+| Ice Path 1F | morn Delibird Lv 22 for one Zubat; day Delibird Lv 22 for one Swinub; nite Delibird Lv 22 for one Zubat |
+| Ice Path B1F | morn Delibird Lv 22 for one Zubat; day Delibird Lv 22 for one Swinub; nite Delibird Lv 22 for one Zubat |
+| Ice Path B2F Mahogany Side | morn Delibird Lv 23 for one Zubat; day Delibird Lv 23 for one Swinub; nite Delibird Lv 23 for one Zubat |
+| Ice Path B2F Blackthorn Side | morn Delibird Lv 23 for one Zubat; day Delibird Lv 23 for one Swinub; nite Delibird Lv 23 for one Zubat |
+| Ice Path B3F | morn Delibird Lv 24 for one Zubat; day Delibird Lv 24 for one Swinub; nite Delibird Lv 24 for one Zubat |
+| Silver Cave Room 1 | morn Donphan Lv 44 for one Graveler; day Donphan Lv 44 for one Graveler; nite Donphan Lv 44 for one Graveler |
+| Silver Cave Room 2 | morn Donphan Lv 47 for one Quagsire; day Donphan Lv 47 for one Quagsire; nite Donphan Lv 47 for one Larvitar |
+| Silver Cave Room 3 | morn Donphan Lv 50 for one Golbat; day Donphan Lv 50 for one Golbat; nite Donphan Lv 50 for one Golbat |
+| Silver Cave Item Rooms | morn Donphan Lv 47 for one Quagsire; day Donphan Lv 47 for one Quagsire; nite Donphan Lv 47 for one Larvitar |
+| Route 30 | morn Ledyba Lv 3 for one Pidgey |
+| Route 31 | morn Ledyba Lv 4 for one Pidgey* |
+| Route 32 | morn Ekans Lv 4 for one Rattata; day Ekans Lv 4 for one Rattata; nite Ekans Lv 4 for one Wooper |
+| Route 33 | morn Ekans Lv 7 for one Rattata; day Ekans Lv 7 for one Rattata; nite Ekans Lv 7 for one Rattata |
+| Route 36 | morn Vulpix Lv 13 for one Pidgey; day Vulpix Lv 13 for one Nidoran M*; nite Vulpix Lv 13 for one Hoothoot |
+| Route 37 | morn Ledyba Lv 13 for one Pidgey; morn Vulpix Lv 14 for one Pidgey; day Vulpix Lv 14 for one Pidgey; nite Vulpix Lv 14 for one Stantler* |
+| Route 38 | morn Meowth Lv 16 for one Rattata*; day Meowth Lv 16 for one Rattata*; nite Meowth Lv 16 for one Rattata |
+| Route 39 | morn Meowth Lv 16 for one Tauros; day Meowth Lv 16 for one Tauros; nite Meowth Lv 16 for one Rattata |
+| Route 45 | morn Phanpy Lv 20 for one Graveler; morn Skarmory Lv 27 for one Graveler; day Phanpy Lv 20 for one Graveler; day Skarmory Lv 27 for one Graveler; nite Phanpy Lv 20 for one Graveler; nite Skarmory Lv 27 for one Graveler |
+| Silver Cave Outside | morn Donphan Lv 42 for one Dodrio; day Donphan Lv 42 for one Dodrio; nite Donphan Lv 42 for one Sneasel |
+| Victory Road | morn Donphan Lv 33 for one Onix; day Donphan Lv 33 for one Onix; nite Donphan Lv 33 for one Onix |
+| Route 2 | morn Ledian Lv 7 for one Pikachu; morn Ledyba Lv 3 for one Pikachu |
+| Route 3 | morn Arbok Lv 10 for one Rattata; morn Ekans Lv 8 for one Spearow; day Arbok Lv 10 for one Rattata; day Ekans Lv 8 for one Spearow; nite Arbok Lv 10 for one Rattata; nite Ekans Lv 8 for one Rattata |
+| Route 4 | morn Arbok Lv 10 for one Rattata; morn Ekans Lv 8 for one Spearow; day Arbok Lv 10 for one Rattata; day Ekans Lv 8 for one Spearow; nite Arbok Lv 10 for one Rattata; nite Ekans Lv 8 for one Rattata |
+| Route 5 | morn Meowth Lv 14 for one Pidgey; day Meowth Lv 14 for one Pidgey; nite Meowth Lv 14 for one Oddish |
+| Route 6 | morn Meowth Lv 14 for one Pidgey; day Meowth Lv 14 for one Pidgey; nite Meowth Lv 14 for one Oddish |
+| Route 7 | morn Meowth Lv 17 for one Rattata; morn Persian Lv 19 for one Rattata; morn Vulpix Lv 18 for one Rattata; day Meowth Lv 17 for one Rattata; day Persian Lv 19 for one Rattata; day Vulpix Lv 18 for one Spearow*; nite Meowth Lv 17 for one Murkrow; nite Persian Lv 19 for one Murkrow; nite Vulpix Lv 18 for one Houndour |
+| Route 8 | morn Meowth Lv 17 for one Pidgeotto; morn Vulpix Lv 18 for one Pidgeotto; day Meowth Lv 17 for one Pidgeotto; day Vulpix Lv 18 for one Pidgeotto; nite Meowth Lv 17 for one Noctowl; nite Vulpix Lv 18 for one Noctowl |
+| Route 26 | morn Arbok Lv 30 for one Doduo; day Arbok Lv 30 for one Dodrio; nite Arbok Lv 30 for one Quagsire |
+| Route 27 | morn Arbok Lv 28 for one Doduo; day Arbok Lv 28 for one Raticate; nite Arbok Lv 28 for one Raticate |
+| Route 28 | morn Donphan Lv 40 for one Dodrio; day Donphan Lv 40 for one Dodrio; nite Donphan Lv 40 for one Rapidash |
+| Route 38 (swarm table) | morn Meowth Lv 16 for one Tauros; day Meowth Lv 16 for one Tauros; nite Meowth Lv 16 for one Tauros |
+
+Silver:
+
+| Map | Pokemon (level) and the slot it takes |
+|---|---|
+| Union Cave 1F | morn Sandshrew Lv 6 for one Rattata; day Sandshrew Lv 6 for one Rattata; nite Sandshrew Lv 6 for one Rattata |
+| Union Cave B1F | morn Sandshrew Lv 8 for one Rattata; day Sandshrew Lv 8 for one Rattata; nite Sandshrew Lv 8 for one Rattata |
+| Silver Cave Room 1 | morn Ursaring Lv 44 for one Graveler; day Ursaring Lv 44 for one Graveler; nite Ursaring Lv 44 for one Graveler |
+| Silver Cave Room 2 | morn Ursaring Lv 47 for one Quagsire; day Ursaring Lv 47 for one Quagsire; nite Ursaring Lv 47 for one Larvitar |
+| Silver Cave Room 3 | morn Ursaring Lv 50 for one Golbat; day Ursaring Lv 50 for one Golbat; nite Ursaring Lv 50 for one Golbat |
+| Silver Cave Item Rooms | morn Ursaring Lv 47 for one Quagsire; day Ursaring Lv 47 for one Quagsire; nite Ursaring Lv 47 for one Larvitar |
+| Route 30 | nite Spinarak Lv 3 for one Hoothoot |
+| Route 31 | nite Spinarak Lv 4 for one Hoothoot |
+| Route 36 | morn Growlithe Lv 13 for one Pidgey; day Growlithe Lv 13 for one Nidoran F*; nite Growlithe Lv 13 for one Hoothoot |
+| Route 37 | morn Growlithe Lv 14 for one Stantler*; day Growlithe Lv 14 for one Pidgey; nite Growlithe Lv 14 for one Hoothoot; nite Spinarak Lv 13 for one Hoothoot |
+| Route 42 | morn Mankey Lv 15 for one Mareep; day Mankey Lv 15 for one Mareep; nite Mankey Lv 15 for one Mareep |
+| Route 45 | morn Gligar Lv 24 for one Graveler; morn Teddiursa Lv 20 for one Graveler; day Gligar Lv 24 for one Graveler; day Teddiursa Lv 20 for one Graveler; nite Gligar Lv 24 for one Graveler; nite Teddiursa Lv 20 for one Graveler |
+| Silver Cave Outside | morn Ursaring Lv 42 for one Dodrio; day Ursaring Lv 42 for one Dodrio; nite Ursaring Lv 42 for one Sneasel |
+| Mount Moon | morn Sandshrew Lv 8 for one Zubat; morn Sandslash Lv 10 for one Geodude; day Sandshrew Lv 8 for one Zubat; day Sandslash Lv 10 for one Geodude; nite Sandshrew Lv 8 for one Zubat; nite Sandslash Lv 10 for one Geodude |
+| Victory Road | morn Ursaring Lv 33 for one Onix; day Ursaring Lv 33 for one Onix; nite Ursaring Lv 33 for one Onix |
+| Route 2 | nite Ariados Lv 7 for one Noctowl; nite Spinarak Lv 3 for one Hoothoot |
+| Route 7 | morn Growlithe Lv 18 for one Rattata; day Growlithe Lv 18 for one Spearow*; nite Growlithe Lv 18 for one Houndour |
+| Route 8 | morn Growlithe Lv 18 for one Pidgeotto; day Growlithe Lv 18 for one Pidgeotto; nite Growlithe Lv 18 for one Kadabra |
+| Route 9 | morn Mankey Lv 13 for one Spearow; morn Primeape Lv 15 for one Raticate; day Mankey Lv 13 for one Spearow; day Primeape Lv 15 for one Raticate; nite Mankey Lv 13 for one Rattata; nite Primeape Lv 15 for one Raticate |
+| Route 26 | morn Sandslash Lv 28 for one Raticate; day Sandslash Lv 28 for one Raticate; nite Sandslash Lv 28 for one Raticate |
+| Route 27 | morn Sandslash Lv 30 for one Dodrio; day Sandslash Lv 30 for one Dodrio; nite Sandslash Lv 30 for one Quagsire |
+| Route 28 | morn Ursaring Lv 40 for one Dodrio; day Ursaring Lv 40 for one Dodrio; nite Ursaring Lv 40 for one Rapidash |
+| Route 41 (water) | any Mantine Lv 20 for one Tentacool |
+
+| Game | Output SHA-1 | Output CRC32 |
+|---|---|---|
+| Gold | `4a8db72f2cf89cf5687c7477809a87e041e60eec` | `D88C044D` |
+| Silver | `acb725fb2ca41c49eb667b81e18b0fea0df5173e` | `BAEFE699` |
+
+Checked: the ROM assembles and links, each patch applies to its clean input and gives the output above, and only the
+wild tables (bank 10), the header checksum and the Stadium checksums at the end of the ROM differ from the take-all
+build below. Not checked: playing it.
+
 ## 2026-12-08 update: take-all and trading with yourself (untested, owner waived testing)
 
 The default patches here are now rebuilt from `block-sources/gb-gen2/gold-silver/pokegold/overlay/` (LEVEL255,
