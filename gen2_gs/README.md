@@ -1,6 +1,22 @@
 # Gen 2 - Pokemon Gold / Silver: Pikachu Surf and Fly, New York moves
 **UNTESTED BETA (build 4, 2026-11-23; no person has played a patched game yet).**
 
+
+## 2026-12-08 update: Pokemon Center event delivery is part of the default (untested)
+
+A delivery man (scientist) stands in every Pokemon Center 1F. Each talk gives one random Pokemon Center New York event Pokemon or egg this save has not received. A full party gets nothing and nothing is recorded.
+This was the separate PCEVENTS layer of branch `local/20261208-takeall-delivery` (commit df59a7f41); it is now built
+into the default patch. To leave it out, comment out `DEF UNC_PCEVENTS EQU 1` in `includes.asm` and rebuild: that build gives the previous default
+(Gold `4a8db72f...`, Silver `acb725fb...`) byte for byte, which was checked.
+
+| Game | Output SHA-1 |
+|---|---|
+| Gold | `995089f41859e5aca143f6812858b4fd3e54ffb1` |
+| Silver | `c38efc0bed3dd2671ac95db0aca2bdc308ebb915` |
+
+Checked: rgbds 1.0.3 builds of the block-source overlay with the switch on give these outputs, the same ROMs as the
+delivery layer; every IPS and BPS here re-applies to its clean input and gives them. Not checked: playing it.
+
 ## 2026-12-08 update: catch every version exclusive (untested, owner waived testing)
 
 The default Gold and Silver patches now put each version exclusive in the wild on the maps where the other version has

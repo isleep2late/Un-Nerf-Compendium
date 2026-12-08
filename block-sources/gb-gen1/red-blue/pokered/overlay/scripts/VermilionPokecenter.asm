@@ -8,7 +8,9 @@ VermilionPokecenter_TextPointers:
 	dw_const VermilionPokecenterFishingGuruText,      TEXT_VERMILIONPOKECENTER_FISHING_GURU
 	dw_const VermilionPokecenterSailorText,           TEXT_VERMILIONPOKECENTER_SAILOR
 	dw_const VermilionPokecenterLinkReceptionistText, TEXT_VERMILIONPOKECENTER_LINK_RECEPTIONIST
+IF DEF(UNC_PCEVENTS)
 	dw_const VermilionPokecenterUncDeliveryText, TEXT_VERMILIONPOKECENTER_UNC_DELIVERY
+ENDC
 
 VermilionPokecenterNurseText:
 	script_pokecenter_nurse
@@ -23,8 +25,10 @@ VermilionPokecenterSailorText:
 
 VermilionPokecenterLinkReceptionistText:
 	script_cable_club_receptionist
+IF DEF(UNC_PCEVENTS)
 
 VermilionPokecenterUncDeliveryText:
 	text_asm
 	farcall UncPCDelivery
 	jp TextScriptEnd
+ENDC

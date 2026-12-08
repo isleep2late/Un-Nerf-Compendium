@@ -9,7 +9,9 @@ CeruleanPokecenter_TextPointers:
 	dw_const CeruleanPokecenterGentlemanText,        TEXT_CERULEANPOKECENTER_GENTLEMAN
 	dw_const CeruleanPokecenterLinkReceptionistText, TEXT_CERULEANPOKECENTER_LINK_RECEPTIONIST
 	dw_const CeruleanPokecenterChanseyText,          TEXT_CERULEANPOKECENTER_CHANSEY
+IF DEF(UNC_PCEVENTS)
 	dw_const CeruleanPokecenterUncDeliveryText, TEXT_CERULEANPOKECENTER_UNC_DELIVERY
+ENDC
 
 CeruleanPokecenterLinkReceptionistText:
 	script_cable_club_receptionist
@@ -29,8 +31,10 @@ CeruleanPokecenterChanseyText:
 	text_asm
 	callfar PokecenterChanseyText
 	jp TextScriptEnd
+IF DEF(UNC_PCEVENTS)
 
 CeruleanPokecenterUncDeliveryText:
 	text_asm
 	farcall UncPCDelivery
 	jp TextScriptEnd
+ENDC

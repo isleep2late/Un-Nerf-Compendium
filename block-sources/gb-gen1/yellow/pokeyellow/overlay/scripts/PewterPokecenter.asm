@@ -13,7 +13,9 @@ PewterPokecenter_TextPointers:
 	dw_const PewterPokecenterLinkReceptionistText, TEXT_PEWTERPOKECENTER_LINK_RECEPTIONIST
 	dw_const PewterPokecenterCooltrainerFText,     TEXT_PEWTERPOKECENTER_COOLTRAINER_F
 	dw_const PewterPokecenterChanseyText,          TEXT_PEWTERPOKECENTER_CHANSEY
+IF DEF(UNC_PCEVENTS)
 	dw_const PewterPokecenterUncDeliveryText, TEXT_PEWTERPOKECENTER_UNC_DELIVERY
+ENDC
 
 PewterPokecenterNurseText:
 	script_pokecenter_nurse
@@ -39,8 +41,10 @@ PewterPokecenterChanseyText:
 	text_asm
 	callfar PokecenterChanseyText
 	jp TextScriptEnd
+IF DEF(UNC_PCEVENTS)
 
 PewterPokecenterUncDeliveryText:
 	text_asm
 	farcall UncPCDelivery
 	jp TextScriptEnd
+ENDC

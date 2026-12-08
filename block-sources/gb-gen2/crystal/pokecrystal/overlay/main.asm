@@ -710,6 +710,9 @@ INCLUDE "engine/unnerf_level255.asm"
 IF DEF(UNC_REMATCH)
 INCLUDE "engine/unc/rematch.asm"
 ENDC
+IF DEF(UNC_PCEVENTS)
+INCLUDE "engine/unc/pc_events.asm"
+ENDC
 IF DEF(UNC_FACILITY255)
 INCLUDE "engine/unc/facility255.asm"
 ENDC

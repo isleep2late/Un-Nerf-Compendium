@@ -9,7 +9,9 @@ ViridianPokecenter_TextPointers:
 	dw_const ViridianPokecenterCooltrainerMText,     TEXT_VIRIDIANPOKECENTER_COOLTRAINER_M
 	dw_const ViridianPokecenterLinkReceptionistText, TEXT_VIRIDIANPOKECENTER_LINK_RECEPTIONIST
 	dw_const ViridianPokeCenterChanseyText,          TEXT_VIRIDIANPOKECENTER_CHANSEY
+IF DEF(UNC_PCEVENTS)
 	dw_const ViridianPokecenterUncDeliveryText, TEXT_VIRIDIANPOKECENTER_UNC_DELIVERY
+ENDC
 
 ViridianPokecenterNurseText:
 	script_pokecenter_nurse
@@ -29,8 +31,10 @@ ViridianPokeCenterChanseyText:
 	text_asm
 	callfar PokecenterChanseyText
 	jp TextScriptEnd
+IF DEF(UNC_PCEVENTS)
 
 ViridianPokecenterUncDeliveryText:
 	text_asm
 	farcall UncPCDelivery
 	jp TextScriptEnd
+ENDC

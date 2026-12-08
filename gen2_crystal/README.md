@@ -1,6 +1,22 @@
 # Gen 2 - Pokemon Crystal: Battle Tower rules removed and auto-level, Pikachu Surf and Fly, New York moves
 **UNTESTED BETA (build 4, 2026-11-23; no person has played a patched game yet).**
 
+
+## 2026-12-08 update: Pokemon Center event delivery is part of the default (untested)
+
+A delivery man (scientist) stands in every Pokemon Center 1F (22 maps). Each talk gives one random Pokemon Center New York event Pokemon this save has not received: 17 Pokemon and 117 eggs. A full party gets nothing and nothing is recorded.
+This was the separate PCEVENTS layer of branch `local/20261208-takeall-delivery` (commit df59a7f41); it is now built
+into the default patch. To leave it out, comment out `DEF UNC_PCEVENTS EQU 1` in `includes.asm` and rebuild: that build gives the previous default
+(Crystal `2fce923c...`, Crystal 1.1 `1e87ee4e...`) byte for byte, which was checked.
+
+| Game | Output SHA-1 |
+|---|---|
+| Crystal | `2a25a1d694c887528f751d8a49da765f8e59c0c5` |
+| Crystal 1.1 | `12ffce8837e9554e9062797335d25beb3966df63` |
+
+Checked: rgbds 1.0.3 builds of the block-source overlay with the switch on give these outputs, the same ROMs as the
+delivery layer; every IPS and BPS here re-applies to its clean input and gives them. Not checked: playing it.
+
 ## 2026-12-08 update: the GS Ball event after the Elite Four (untested, owner waived testing)
 
 The default Crystal 1.0 and 1.1 patches now carry the GS Ball gate (`UnNerfGSBallGate`, until now only in the

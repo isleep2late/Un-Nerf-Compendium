@@ -2636,34 +2636,34 @@
       "files": [
         {
           "path": "gen1_rb/Red_UnNerf.ips",
-          "sha256": "227bd413f4bfa99dc7cb6aeaed89e0ce6c106cbb573ec3f1cc8a9d55dee2588a",
-          "size": 17708,
+          "sha256": "54deef33c63c21053bbe2873c46eab2b3743f752909c383ce0aab13d8fe8d4de",
+          "size": 50022,
           "result": {
-            "sha1": "a1572cd4192b64a2de67b3f4c252f41368a42bcb",
-            "crc32": "8CA6F19E",
+            "sha1": "3b2314c759df024cdf60b0b4c841125d30cf97aa",
+            "crc32": "80D5E28B",
             "size": 1048576
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf build 16 (default since 2026-12-08): Pikachu can learn Surf and Fly, Mew waits behind the truck at the Vermilion dock, wild Pokemon can know Pokemon Center New York moves, all three starter balls in Professor Oak's lab, both Mt. Moon fossils and both Fighting Dojo balls can be taken, and after the Hall of Fame: battle Professor Oak, the post-game areas, regenerating items and gifts, and Glitch City; the Celadon Mansion EEVEE can be taken 3 times, and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens; every version exclusive is also in the wild on the maps where the other version has it, so every Pokemon except Mew can be caught in one game (untested)",
+          "description": "Un-Nerf build 16 (default since 2026-12-08): Pikachu can learn Surf and Fly, Mew waits behind the truck at the Vermilion dock, wild Pokemon can know Pokemon Center New York moves, all three starter balls in Professor Oak's lab, both Mt. Moon fossils and both Fighting Dojo balls can be taken, and after the Hall of Fame: battle Professor Oak, the post-game areas, regenerating items and gifts, and Glitch City; the Celadon Mansion EEVEE can be taken 3 times, and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens; every version exclusive is also in the wild on the maps where the other version has it, so every Pokemon except Mew can be caught in one game; a delivery man in every Pokemon Center gives one random real event Pokemon the save has not had yet (untested)",
           "published_in": null
         },
         {
           "path": "gen1_rb/bps/Red_UnNerf.bps",
-          "sha256": "0050eef9b335c5749f7a6e018f5c06d3c98e9fde39a658aa048170f771f98866",
-          "size": 7362,
+          "sha256": "e79eaadadb22bd1c2313cdad2cc9820c5ec0ab794e77aa0ace50833864638b3c",
+          "size": 49681,
           "result": {
-            "sha1": "a1572cd4192b64a2de67b3f4c252f41368a42bcb",
-            "crc32": "8CA6F19E",
+            "sha1": "3b2314c759df024cdf60b0b4c841125d30cf97aa",
+            "crc32": "80D5E28B",
             "size": 1048576
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf build 16 (default since 2026-12-08): Pikachu can learn Surf and Fly, Mew waits behind the truck at the Vermilion dock, wild Pokemon can know Pokemon Center New York moves, all three starter balls in Professor Oak's lab, both Mt. Moon fossils and both Fighting Dojo balls can be taken, and after the Hall of Fame: battle Professor Oak, the post-game areas, regenerating items and gifts, and Glitch City; the Celadon Mansion EEVEE can be taken 3 times, and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens; every version exclusive is also in the wild on the maps where the other version has it, so every Pokemon except Mew can be caught in one game (untested)",
+          "description": "Un-Nerf build 16 (default since 2026-12-08): Pikachu can learn Surf and Fly, Mew waits behind the truck at the Vermilion dock, wild Pokemon can know Pokemon Center New York moves, all three starter balls in Professor Oak's lab, both Mt. Moon fossils and both Fighting Dojo balls can be taken, and after the Hall of Fame: battle Professor Oak, the post-game areas, regenerating items and gifts, and Glitch City; the Celadon Mansion EEVEE can be taken 3 times, and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens; every version exclusive is also in the wild on the maps where the other version has it, so every Pokemon except Mew can be caught in one game; a delivery man in every Pokemon Center gives one random real event Pokemon the save has not had yet (untested)",
           "published_in": null
         }
       ],
@@ -2691,34 +2691,34 @@
       "files": [
         {
           "path": "gen1_rb/Blue_UnNerf.ips",
-          "sha256": "196504520ccc250a5f794dd981b7f14c021cc39956fb0849da3630fc79adb74d",
-          "size": 17703,
+          "sha256": "5ae4c834ea4a3a6863a56dcfe99bf6d969919acdea26140dc5cf5b611059243a",
+          "size": 50017,
           "result": {
-            "sha1": "b878f7b1a17c5422347773da811618845e11f433",
-            "crc32": "D1299B07",
+            "sha1": "23fdf77d365c77eef70491d79aaa27eb646f3773",
+            "crc32": "60A187CE",
             "size": 1048576
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf build 16 (default since 2026-12-08): Pikachu can learn Surf and Fly, Mew waits behind the truck at the Vermilion dock, wild Pokemon can know Pokemon Center New York moves, all three starter balls in Professor Oak's lab, both Mt. Moon fossils and both Fighting Dojo balls can be taken, and after the Hall of Fame: battle Professor Oak, the post-game areas, regenerating items and gifts, and Glitch City; the Celadon Mansion EEVEE can be taken 3 times, and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens; every version exclusive is also in the wild on the maps where the other version has it, so every Pokemon except Mew can be caught in one game (untested)",
+          "description": "Un-Nerf build 16 (default since 2026-12-08): Pikachu can learn Surf and Fly, Mew waits behind the truck at the Vermilion dock, wild Pokemon can know Pokemon Center New York moves, all three starter balls in Professor Oak's lab, both Mt. Moon fossils and both Fighting Dojo balls can be taken, and after the Hall of Fame: battle Professor Oak, the post-game areas, regenerating items and gifts, and Glitch City; the Celadon Mansion EEVEE can be taken 3 times, and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens; every version exclusive is also in the wild on the maps where the other version has it, so every Pokemon except Mew can be caught in one game; a delivery man in every Pokemon Center gives one random real event Pokemon the save has not had yet (untested)",
           "published_in": null
         },
         {
           "path": "gen1_rb/bps/Blue_UnNerf.bps",
-          "sha256": "a8c47187d1bc1c7edebe505f183299cb7a0776775e7a8efddbd4baa53e47fbd2",
-          "size": 7356,
+          "sha256": "c14effbf94c3653f581a3862fbd9a5332a870477175250c62ebab553abe7b8cd",
+          "size": 49677,
           "result": {
-            "sha1": "b878f7b1a17c5422347773da811618845e11f433",
-            "crc32": "D1299B07",
+            "sha1": "23fdf77d365c77eef70491d79aaa27eb646f3773",
+            "crc32": "60A187CE",
             "size": 1048576
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf build 16 (default since 2026-12-08): Pikachu can learn Surf and Fly, Mew waits behind the truck at the Vermilion dock, wild Pokemon can know Pokemon Center New York moves, all three starter balls in Professor Oak's lab, both Mt. Moon fossils and both Fighting Dojo balls can be taken, and after the Hall of Fame: battle Professor Oak, the post-game areas, regenerating items and gifts, and Glitch City; the Celadon Mansion EEVEE can be taken 3 times, and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens; every version exclusive is also in the wild on the maps where the other version has it, so every Pokemon except Mew can be caught in one game (untested)",
+          "description": "Un-Nerf build 16 (default since 2026-12-08): Pikachu can learn Surf and Fly, Mew waits behind the truck at the Vermilion dock, wild Pokemon can know Pokemon Center New York moves, all three starter balls in Professor Oak's lab, both Mt. Moon fossils and both Fighting Dojo balls can be taken, and after the Hall of Fame: battle Professor Oak, the post-game areas, regenerating items and gifts, and Glitch City; the Celadon Mansion EEVEE can be taken 3 times, and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens; every version exclusive is also in the wild on the maps where the other version has it, so every Pokemon except Mew can be caught in one game; a delivery man in every Pokemon Center gives one random real event Pokemon the save has not had yet (untested)",
           "published_in": null
         }
       ],
@@ -2746,34 +2746,34 @@
       "files": [
         {
           "path": "gen1_yellow/Yellow_UnNerf.ips",
-          "sha256": "fef8fc4209204b2fdb916a217e6b4af9692b0c6fe00e9a788036212661fc794e",
-          "size": 19874,
+          "sha256": "000f3f8f91ce4c06ed65aa9ca38c2b6ef02d941391da836b4ea28e5f314ff37f",
+          "size": 52311,
           "result": {
-            "sha1": "66c1ecc998655312b269c576efbb73d4a332cf73",
-            "crc32": "1395A10B",
+            "sha1": "74022c8eb607e84c14e02efdabb22af6a12733b8",
+            "crc32": "6E257BAD",
             "size": 1048576
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf build 16 (default since 2026-12-07): Pikachu can learn Surf and Fly, your starter can evolve and still follows you, Mew waits behind the truck at the Vermilion dock, wild Pokemon can know Pokemon Center New York moves, the EEVEE and CLEFAIRY balls in Professor Oak's lab can be taken, and after the Hall of Fame: battle Professor Oak, the post-game areas, regenerating items and gifts, and Glitch City; the Celadon Mansion EEVEE can be taken 3 times, and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens; the Pokemon Yellow lacks are wild on the maps where Red or Blue has them and JYNX is traded for a POLIWHIRL in Melanie's house, so every Pokemon except Mew can be caught in one game (untested)",
+          "description": "Un-Nerf build 16 (default since 2026-12-07): Pikachu can learn Surf and Fly, your starter can evolve and still follows you, Mew waits behind the truck at the Vermilion dock, wild Pokemon can know Pokemon Center New York moves, the EEVEE and CLEFAIRY balls in Professor Oak's lab can be taken, and after the Hall of Fame: battle Professor Oak, the post-game areas, regenerating items and gifts, and Glitch City; the Celadon Mansion EEVEE can be taken 3 times, and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens; the Pokemon Yellow lacks are wild on the maps where Red or Blue has them and JYNX is traded for a POLIWHIRL in Melanie's house, so every Pokemon except Mew can be caught in one game; a delivery man in every Pokemon Center gives one random real event Pokemon the save has not had yet (untested)",
           "published_in": null
         },
         {
           "path": "gen1_yellow/bps/Yellow_UnNerf.bps",
-          "sha256": "2291f6d01d8606145d2989028f928d9c7885be52d3796471c07b346ec163abdf",
-          "size": 7870,
+          "sha256": "5a3163acde55ee33ff413952175d3fff9a2a44f4c9d2bb5b9a70e2b944cc6e07",
+          "size": 51645,
           "result": {
-            "sha1": "66c1ecc998655312b269c576efbb73d4a332cf73",
-            "crc32": "1395A10B",
+            "sha1": "74022c8eb607e84c14e02efdabb22af6a12733b8",
+            "crc32": "6E257BAD",
             "size": 1048576
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf build 16 (default since 2026-12-07): Pikachu can learn Surf and Fly, your starter can evolve and still follows you, Mew waits behind the truck at the Vermilion dock, wild Pokemon can know Pokemon Center New York moves, the EEVEE and CLEFAIRY balls in Professor Oak's lab can be taken, and after the Hall of Fame: battle Professor Oak, the post-game areas, regenerating items and gifts, and Glitch City; the Celadon Mansion EEVEE can be taken 3 times, and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens; the Pokemon Yellow lacks are wild on the maps where Red or Blue has them and JYNX is traded for a POLIWHIRL in Melanie's house, so every Pokemon except Mew can be caught in one game (untested)",
+          "description": "Un-Nerf build 16 (default since 2026-12-07): Pikachu can learn Surf and Fly, your starter can evolve and still follows you, Mew waits behind the truck at the Vermilion dock, wild Pokemon can know Pokemon Center New York moves, the EEVEE and CLEFAIRY balls in Professor Oak's lab can be taken, and after the Hall of Fame: battle Professor Oak, the post-game areas, regenerating items and gifts, and Glitch City; the Celadon Mansion EEVEE can be taken 3 times, and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens; the Pokemon Yellow lacks are wild on the maps where Red or Blue has them and JYNX is traded for a POLIWHIRL in Melanie's house, so every Pokemon except Mew can be caught in one game; a delivery man in every Pokemon Center gives one random real event Pokemon the save has not had yet (untested)",
           "published_in": null
         }
       ],
@@ -2801,34 +2801,34 @@
       "files": [
         {
           "path": "gen2_gs/Gold_UnNerf.ips",
-          "sha256": "2b74ab050b11652eb14318d5d6aa67566e96a3190f526a10438b4a6ea50033ce",
-          "size": 14000,
+          "sha256": "206d564322a16b9724889ede731665b0e7ca097a4b33ec030682b7f97b9a0a92",
+          "size": 96382,
           "result": {
-            "sha1": "4a8db72f2cf89cf5687c7477809a87e041e60eec",
-            "crc32": "D88C044D",
+            "sha1": "995089f41859e5aca143f6812858b4fd3e54ffb1",
+            "crc32": "79712862",
             "size": 2097152
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Pikachu can learn Surf and Fly, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens; every Gold or Silver version exclusive is also in the wild on the maps where the other version has it (untested; the Pokemon that need a Gen 1 game are unchanged)",
+          "description": "Pikachu can learn Surf and Fly, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens; every Gold or Silver version exclusive is also in the wild on the maps where the other version has it (untested; the Pokemon that need a Gen 1 game are unchanged); a delivery man in every Pokemon Center gives one random real event Pokemon the save has not had yet",
           "published_in": null
         },
         {
           "path": "gen2_gs/bps/Gold_UnNerf.bps",
-          "sha256": "3487afa55206bb632ac73814004eef86f9e5126025152d62ec9aace66034b1dd",
-          "size": 4006,
+          "sha256": "231082a337a09f436ae3fc9bd0056b61f811481134fb9712e7c21ad568ae87af",
+          "size": 98552,
           "result": {
-            "sha1": "4a8db72f2cf89cf5687c7477809a87e041e60eec",
-            "crc32": "D88C044D",
+            "sha1": "995089f41859e5aca143f6812858b4fd3e54ffb1",
+            "crc32": "79712862",
             "size": 2097152
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Pikachu can learn Surf and Fly, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens; every Gold or Silver version exclusive is also in the wild on the maps where the other version has it (untested; the Pokemon that need a Gen 1 game are unchanged)",
+          "description": "Pikachu can learn Surf and Fly, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens; every Gold or Silver version exclusive is also in the wild on the maps where the other version has it (untested; the Pokemon that need a Gen 1 game are unchanged); a delivery man in every Pokemon Center gives one random real event Pokemon the save has not had yet",
           "published_in": null
         }
       ],
@@ -2856,34 +2856,34 @@
       "files": [
         {
           "path": "gen2_gs/Silver_UnNerf.ips",
-          "sha256": "d4d674fbf6fa2ef8aa5affa828e57fcf2c3daaebca05eb755447a6e0d6845f23",
-          "size": 13813,
+          "sha256": "151b1e641dcf3897b23706ad5f5420541ec116ef408c467d492c9f866e0a94c2",
+          "size": 96183,
           "result": {
-            "sha1": "acb725fb2ca41c49eb667b81e18b0fea0df5173e",
-            "crc32": "BAEFE699",
+            "sha1": "c38efc0bed3dd2671ac95db0aca2bdc308ebb915",
+            "crc32": "D648417F",
             "size": 2097152
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Pikachu can learn Surf and Fly, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens; every Gold or Silver version exclusive is also in the wild on the maps where the other version has it (untested; the Pokemon that need a Gen 1 game are unchanged)",
+          "description": "Pikachu can learn Surf and Fly, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens; every Gold or Silver version exclusive is also in the wild on the maps where the other version has it (untested; the Pokemon that need a Gen 1 game are unchanged); a delivery man in every Pokemon Center gives one random real event Pokemon the save has not had yet",
           "published_in": null
         },
         {
           "path": "gen2_gs/bps/Silver_UnNerf.bps",
-          "sha256": "e986e632e16f0321c50e3bcb56855a53b4ce09aead378d50530fbb9d3cfa451e",
-          "size": 3904,
+          "sha256": "1dff2751dbca39be16f28f3492a6cc7bd8152e39532a552f56fc5a25ca6315b8",
+          "size": 98453,
           "result": {
-            "sha1": "acb725fb2ca41c49eb667b81e18b0fea0df5173e",
-            "crc32": "BAEFE699",
+            "sha1": "c38efc0bed3dd2671ac95db0aca2bdc308ebb915",
+            "crc32": "D648417F",
             "size": 2097152
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Pikachu can learn Surf and Fly, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens; every Gold or Silver version exclusive is also in the wild on the maps where the other version has it (untested; the Pokemon that need a Gen 1 game are unchanged)",
+          "description": "Pikachu can learn Surf and Fly, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens; every Gold or Silver version exclusive is also in the wild on the maps where the other version has it (untested; the Pokemon that need a Gen 1 game are unchanged); a delivery man in every Pokemon Center gives one random real event Pokemon the save has not had yet",
           "published_in": null
         }
       ],
@@ -2911,34 +2911,34 @@
       "files": [
         {
           "path": "gen2_crystal/Crystal_UnNerf.ips",
-          "sha256": "6cc4b3c10fbffcb38d45296aa884a1c6b87ce5c43a0000a6a6e3e22e63dc03bc",
-          "size": 19939,
+          "sha256": "aee41f0611245cc3963f689d1f2fe8f5fe087b5a6503cb890ae20175e7010455",
+          "size": 130755,
           "result": {
-            "sha1": "2fce923c582468343f3ab7c778cec043f9e29032",
-            "crc32": "55B8F68B",
+            "sha1": "2a25a1d694c887528f751d8a49da765f8e59c0c5",
+            "crc32": "CF51EDC5",
             "size": 2097152
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Pikachu can learn Surf and Fly, the Battle Tower accepts any three Pokemon in every room, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. In Crystal the Day-Care man gives one ODD EGG of each of the 7 species, one per talk; the Pokemon Gold or Silver has in the wild and Crystal lacks (Mareep, Flaaffy, Girafarig, Mankey, Primeape, Vulpix) are also wild on the same maps (untested; the Pokemon that need a Gen 1 game are unchanged) After the Elite Four the GS Ball event runs (Goldenrod Pokemon Center, Kurt, the Ilex Forest shrine CELEBI), as on the 3DS Virtual Console (untested).",
+          "description": "Pikachu can learn Surf and Fly, the Battle Tower accepts any three Pokemon in every room, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. In Crystal the Day-Care man gives one ODD EGG of each of the 7 species, one per talk; the Pokemon Gold or Silver has in the wild and Crystal lacks (Mareep, Flaaffy, Girafarig, Mankey, Primeape, Vulpix) are also wild on the same maps (untested; the Pokemon that need a Gen 1 game are unchanged) After the Elite Four the GS Ball event runs (Goldenrod Pokemon Center, Kurt, the Ilex Forest shrine CELEBI), as on the 3DS Virtual Console (untested).; a delivery man in every Pokemon Center gives one random real event Pokemon the save has not had yet",
           "published_in": null
         },
         {
           "path": "gen2_crystal/bps/Crystal_UnNerf.bps",
-          "sha256": "a33e1c8547d8a17b2202aaa5c20fdd88b6ff32694111c4d2190464d9e2070b87",
-          "size": 17770,
+          "sha256": "4ec1c4df6b57fa613a2c51f216ce54c38b784ba01416f1b99a828099866b5266",
+          "size": 134191,
           "result": {
-            "sha1": "2fce923c582468343f3ab7c778cec043f9e29032",
-            "crc32": "55B8F68B",
+            "sha1": "2a25a1d694c887528f751d8a49da765f8e59c0c5",
+            "crc32": "CF51EDC5",
             "size": 2097152
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Pikachu can learn Surf and Fly, the Battle Tower accepts any three Pokemon in every room, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. In Crystal the Day-Care man gives one ODD EGG of each of the 7 species, one per talk; the Pokemon Gold or Silver has in the wild and Crystal lacks (Mareep, Flaaffy, Girafarig, Mankey, Primeape, Vulpix) are also wild on the same maps (untested; the Pokemon that need a Gen 1 game are unchanged) After the Elite Four the GS Ball event runs (Goldenrod Pokemon Center, Kurt, the Ilex Forest shrine CELEBI), as on the 3DS Virtual Console (untested).",
+          "description": "Pikachu can learn Surf and Fly, the Battle Tower accepts any three Pokemon in every room, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. In Crystal the Day-Care man gives one ODD EGG of each of the 7 species, one per talk; the Pokemon Gold or Silver has in the wild and Crystal lacks (Mareep, Flaaffy, Girafarig, Mankey, Primeape, Vulpix) are also wild on the same maps (untested; the Pokemon that need a Gen 1 game are unchanged) After the Elite Four the GS Ball event runs (Goldenrod Pokemon Center, Kurt, the Ilex Forest shrine CELEBI), as on the 3DS Virtual Console (untested).; a delivery man in every Pokemon Center gives one random real event Pokemon the save has not had yet",
           "published_in": null
         }
       ],
@@ -2966,34 +2966,34 @@
       "files": [
         {
           "path": "gen2_crystal/Crystal11_UnNerf.ips",
-          "sha256": "f6cd2c42207432268d54b812ac3be51dac3caf73070de05da7cc69d1e0106d56",
-          "size": 19938,
+          "sha256": "251e7ca1ffd47bcf70287a03fa787dddfdb9fcd48c385a8cd3bd1f49a458b132",
+          "size": 130755,
           "result": {
-            "sha1": "1e87ee4e80a1c1b55b9409bbaff66e93bf4218bc",
-            "crc32": "DCAE4022",
+            "sha1": "12ffce8837e9554e9062797335d25beb3966df63",
+            "crc32": "5FD8C48A",
             "size": 2097152
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Pikachu can learn Surf and Fly, the Battle Tower accepts any three Pokemon in every room, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. In Crystal the Day-Care man gives one ODD EGG of each of the 7 species, one per talk; the Pokemon Gold or Silver has in the wild and Crystal lacks (Mareep, Flaaffy, Girafarig, Mankey, Primeape, Vulpix) are also wild on the same maps (untested; the Pokemon that need a Gen 1 game are unchanged) After the Elite Four the GS Ball event runs (Goldenrod Pokemon Center, Kurt, the Ilex Forest shrine CELEBI), as on the 3DS Virtual Console (untested).",
+          "description": "Pikachu can learn Surf and Fly, the Battle Tower accepts any three Pokemon in every room, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. In Crystal the Day-Care man gives one ODD EGG of each of the 7 species, one per talk; the Pokemon Gold or Silver has in the wild and Crystal lacks (Mareep, Flaaffy, Girafarig, Mankey, Primeape, Vulpix) are also wild on the same maps (untested; the Pokemon that need a Gen 1 game are unchanged) After the Elite Four the GS Ball event runs (Goldenrod Pokemon Center, Kurt, the Ilex Forest shrine CELEBI), as on the 3DS Virtual Console (untested).; a delivery man in every Pokemon Center gives one random real event Pokemon the save has not had yet",
           "published_in": null
         },
         {
           "path": "gen2_crystal/bps/Crystal11_UnNerf.bps",
-          "sha256": "9360c8308d610db9322f7789a2cc000768d289d69d158caaae6adb73df4daf7d",
-          "size": 17769,
+          "sha256": "3fee65360305f0c6b6843fa7d72aef01445904b0c555bd3e52fdcbc63eba01ff",
+          "size": 134191,
           "result": {
-            "sha1": "1e87ee4e80a1c1b55b9409bbaff66e93bf4218bc",
-            "crc32": "DCAE4022",
+            "sha1": "12ffce8837e9554e9062797335d25beb3966df63",
+            "crc32": "5FD8C48A",
             "size": 2097152
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Pikachu can learn Surf and Fly, the Battle Tower accepts any three Pokemon in every room, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. In Crystal the Day-Care man gives one ODD EGG of each of the 7 species, one per talk; the Pokemon Gold or Silver has in the wild and Crystal lacks (Mareep, Flaaffy, Girafarig, Mankey, Primeape, Vulpix) are also wild on the same maps (untested; the Pokemon that need a Gen 1 game are unchanged) After the Elite Four the GS Ball event runs (Goldenrod Pokemon Center, Kurt, the Ilex Forest shrine CELEBI), as on the 3DS Virtual Console (untested).",
+          "description": "Pikachu can learn Surf and Fly, the Battle Tower accepts any three Pokemon in every room, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. In Crystal the Day-Care man gives one ODD EGG of each of the 7 species, one per talk; the Pokemon Gold or Silver has in the wild and Crystal lacks (Mareep, Flaaffy, Girafarig, Mankey, Primeape, Vulpix) are also wild on the same maps (untested; the Pokemon that need a Gen 1 game are unchanged) After the Elite Four the GS Ball event runs (Goldenrod Pokemon Center, Kurt, the Ilex Forest shrine CELEBI), as on the 3DS Virtual Console (untested).; a delivery man in every Pokemon Center gives one random real event Pokemon the save has not had yet",
           "published_in": null
         }
       ],
