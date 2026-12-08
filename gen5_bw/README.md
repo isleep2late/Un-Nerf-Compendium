@@ -27,8 +27,8 @@ remove a line and rebuild to leave that feature out:
 
 | Game | Output SHA-1 | CRC32 | Size |
 |---|---|---|---|
-| Black | `10635f7e2812583ef968cc5eb9f775e5a93798aa` | `7B23C797` | 268435456 |
-| White | `c07ccd8fffbdda349ea1e0eb493935a887c88622` | `3826A4B0` | 268435456 |
+| Black | `8db8313af156c1d97067a930c9abf88c9cedd99c` | `1B96587A` | 268435456 |
+| White | `6bc60ff515a6fbbf6983bfb4fb32b6e8a653e9d5` | `F49225B4` | 268435456 |
 
 Inputs: Black `26ad0b9967aa279c4a266ee69f52b9b2332399a5`, White `bc696a0dfb448c7b3a8a206f0f8214411a039208` (No-Intro, NDSi Enhanced).
 
