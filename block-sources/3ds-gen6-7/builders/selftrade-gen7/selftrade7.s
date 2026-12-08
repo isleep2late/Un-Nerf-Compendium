@@ -25,8 +25,8 @@ caveC:
     cmp r5, #0xff
     beq 1f
     ldr r0, [r0, #4]
-    add r0, r0, #0x3c00
-    add r0, r0, #0x30c
+    add r0, r0, #BOXA
+    add r0, r0, #BOXB
     add r1, r4, #RECV
     mov r2, r5
     ldr r3, [r4, #POS]

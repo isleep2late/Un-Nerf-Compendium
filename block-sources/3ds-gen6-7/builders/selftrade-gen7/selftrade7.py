@@ -34,6 +34,9 @@ def vtable(d,cls):
     return vt[0]
 def ldr_imm(x,rd,rn):
     return x&0xFFFFF000==(0xE5900000|(rn<<16)|(rd<<12))
+def imm(x):
+    v=x&0xFF;n=((x>>8)&0xF)*2
+    return ((v>>n)|(v<<(32-n)))&0xFFFFFFFF
 def resolve(d):
     r={}
     isl=native(d,'PokeTradeIsLoaded');r['isloaded']=isl
@@ -42,7 +45,8 @@ def resolve(d):
     c=[x for x in range(upd,upd+0x200,4) if ldr_imm(w32(d,x),0,4) and w32(d,x+4)==0xE3A09000 and w32(d,x+8)==0xE35000FF];assert len(c)==1
     r['hookC']=c[0];r['TRAY']=w32(d,c[0])&0xFFF
     r['GM']=bl_target(d,c[0]+0x10)
-    box=[x for x in scan(d,upd,0x80,0xE2800FC3) if (w32(d,x+4)>>24)&0xF==0xB];assert len(box)==1;r['BOXLOAD']=bl_target(d,box[0]+4)
+    box=[x for x in range(upd,upd+0x200,4) if w32(d,x)&0xFFFFF000==0xE2800000 and w32(d,x+4)&0xFFFFF000==0xE2800000 and (w32(d,x+8)>>24)&0xF==0xB];assert len(box)==1
+    r['BOXLOAD']=bl_target(d,box[0]+8);r['BOXA']=imm(w32(d,box[0]));r['BOXB']=imm(w32(d,box[0]+4))
     gm=[x for x in scan(d,upd,0x80,0xE590000C) if (w32(d,x+4)>>24)&0xF==0xB and ldr_imm(w32(d,x-4),1,4)];assert len(gm)==1
     r['GETMEMBER']=bl_target(d,gm[0]+4);r['POS']=w32(d,gm[0]-4)&0xFFF
     ex=native(d,'PokeTradeExec');calls=[x for x in range(ex,ex+0x40,4) if (w32(d,x)>>24)&0xF==0xB];make=bl_target(d,calls[3])
@@ -70,7 +74,7 @@ def build_code(clean,cur,cave_after):
     d=bytearray(cur)
     for k in ('hookA','hookC'): assert w32(cur,r[k])==w32(clean,r[k])
     cave=free_cave(cur,cave_after,0x100)
-    blob,s=assemble(cave,{k:r[k] for k in ('GM','BOXLOAD','GETMEMBER','COPYFROM')},{k:r[k] for k in ('TRAY','POS','RECV')})
+    blob,s=assemble(cave,{k:r[k] for k in ('GM','BOXLOAD','GETMEMBER','COPYFROM')},{k:r[k] for k in ('TRAY','POS','RECV','BOXA','BOXB')})
     o=cave-B;assert not any(d[o:o+len(blob)])
     d[o:o+len(blob)]=blob
     struct.pack_into('<I',d,r['hookA']-B,bl(r['hookA'],s['caveA']))
