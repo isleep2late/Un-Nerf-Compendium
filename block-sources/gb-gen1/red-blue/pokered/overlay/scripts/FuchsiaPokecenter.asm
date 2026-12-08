@@ -8,7 +8,9 @@ FuchsiaPokecenter_TextPointers:
 	dw_const FuchsiaPokecenterRockerText,           TEXT_FUCHSIAPOKECENTER_ROCKER
 	dw_const FuchsiaPokecenterCooltrainerFText,     TEXT_FUCHSIAPOKECENTER_COOLTRAINER_F
 	dw_const FuchsiaPokecenterLinkReceptionistText, TEXT_FUCHSIAPOKECENTER_LINK_RECEPTIONIST
+IF DEF(UNC_PCEVENTS)
 	dw_const FuchsiaPokecenterUncDeliveryText, TEXT_FUCHSIAPOKECENTER_UNC_DELIVERY
+ENDC
 
 FuchsiaPokecenterNurseText:
 	script_pokecenter_nurse
@@ -23,8 +25,10 @@ FuchsiaPokecenterCooltrainerFText:
 
 FuchsiaPokecenterLinkReceptionistText:
 	script_cable_club_receptionist
+IF DEF(UNC_PCEVENTS)
 
 FuchsiaPokecenterUncDeliveryText:
 	text_asm
 	farcall UncPCDelivery
 	jp TextScriptEnd
+ENDC

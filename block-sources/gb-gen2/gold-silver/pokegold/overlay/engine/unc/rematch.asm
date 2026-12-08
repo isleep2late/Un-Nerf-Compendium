@@ -263,9 +263,15 @@ UNCRematch_FillBuffer:
 	add hl, de
 	ld a, [hl]
 	ld [wUNCRematchLevel], a
+IF DEF(UNC_POSTGAME)
+	ld a, [$0063] ; LEVEL255 block code starts ld a, [wBaseGrowthRate] ($FA)
+	cp $fa ; E3: in the post-game variants $0063 holds the Un-Nerf map-entry hook when LEVEL255 is out, so test the opcode
+	jr z, .level_ok
+ELSE
 	ld a, [$0063] ; LEVEL255 block code (zero when the block is not in the ROM)
 	and a
 	jr nz, .level_ok
+ENDC
 	ld a, UNC_RM_LEVEL_NO255
 	ld [wUNCRematchLevel], a
 .level_ok

@@ -2611,7 +2611,11 @@ wUNCRematchPending:: db
 wUNCRematchLevel:: db
 wUNCRematchOrigScript:: ds 3
 wUNCRematchBuffer:: ds PARTY_LENGTH * 7 + 1
-	ds 197 - 32 - 4 - 3 - (PARTY_LENGTH * 7 + 1)
+wUNCPCEventGiven:: ds 18
+wUNCPCEventIndex:: db
+wUNCPCEventVisitDone:: db
+wUNCPCEventEntry:: ds 9
+	ds 197 - 32 - 4 - 3 - (PARTY_LENGTH * 7 + 1) - 18 - 11
 
 wEventFlags:: flag_array NUM_EVENTS
 

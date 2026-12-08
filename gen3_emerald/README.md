@@ -8,6 +8,31 @@ All three patches are **IPS**, made against a clean **Pokémon Emerald (USA/Euro
 (base used: md5 `7b058a7aea5bfbb352026727ebd87e17`). Apply with Lunar IPS, Floating IPS (flips),
 or any IPS tool. Saves are compatible across all three (code-only changes).
 
+
+## 2026-12-08 update: post-game and Pokemon Center events in the default (untested)
+
+- **After the Champion, the post-game draft is part of the default.** TM balls, vitamins, Rare Candies, the Aqua
+  Hideout Master Ball, the gym leader and NPC TMs, Steven, the legendaries and statics and the Kecleon come back on
+  every warp; the roaming Lati is re-created (details in `postgame-untested/README.md`).
+- **The Mystery Gift man** first gives the EON TICKET, AURORA TICKET, MYSTIC TICKET and OLD SEA MAP (the earlier
+  default), then on every further talk moves Altering Cave to its next native set. The post-game's Jirachi and Celebi
+  (new placement) and the Surf Pichu egg are left out: PKHeX reports all three as illegal (checked on this build).
+- **A delivery man in every Pokemon Center 1F** gives one random real event Pokemon the save has not had yet (61).
+
+| Game | Output SHA-1 |
+|---|---|
+| Emerald | `7fbeb1e36fc33abc081fd34cfdd1659ac40ba513` |
+
+Rebuild: `block-sources/gba-gen3/builders/default/build_default.sh <game> <previous default output> <clean dump> <out> <work>`.
+It runs two lines, each of which can be commented out to leave that part out: the PC events layer
+(`builders/pcevents`) and the post-game layer (`builders/default/postgame_layer.py`, which applies `postgame-untested/q4/4_Emerald_Postgame_no-newplacement.ips` and joins its
+Mystery Gift man to the ticket man). The previous default output is the one named in the update below this one.
+
+Checked (mGBA core, scripts injected into a save): the delivery man proof passes every check on each game, every
+delivered Pokemon passes PKHeX; the Mystery Gift man gives the tickets on the first talk and moves Altering Cave on
+the next ones (Emerald, FireRed, LeafGreen); the patches re-apply to the clean dumps. Not checked: playing it, the
+regeneration and legendaries on this build, the Ruby/Sapphire Hall of Fame ticket. Previous default output: d2566ac2....
+
 ## Patches (`patches/`)
 
 | File | What it does |

@@ -1,6 +1,42 @@
 # Gen 2 - Pokemon Crystal: Battle Tower rules removed and auto-level, Pikachu Surf and Fly, New York moves
 **UNTESTED BETA (build 4, 2026-11-23; no person has played a patched game yet).**
 
+
+
+## 2026-12-08 update: the post-game is part of the default (untested)
+
+After the Elite Four: TMs, vitamins and gifts come back on each map entry (the 80 rows of `postgame-untested`, phone gifts not included),
+Lugia, Ho-Oh, the Vermilion Snorlax, the Red Gyarados and the Tin Tower Suicune come back, Raikou and Entei are
+re-created when caught or defeated, Falkner, the Route 31 man and Jasmine give their TMs again, and the GS Ball repeats. This is the `variant-default` post-game tree merged into the take-all overlay
+(`block-sources/gb-gen2/*/overlay`); every post-game change is inside `IF DEF(UNC_POSTGAME)`. Comment out
+`DEF UNC_POSTGAME EQU 1` in `includes.asm` to leave it out: that build gives the previous default (2a25a1d6... / 12ffce88...) byte
+for byte, which was checked.
+
+| Game | Output SHA-1 |
+|---|---|
+| Crystal | `c102e9bbf0d3060fccde6cc6aecb084b1529de62` |
+| Crystal 1.1 | `f26558c47e2055be56d42292ac88208635994e57` |
+
+Checked (mGBA core): on Crystal and Gold, three item flags set before the Elite Four stay set on entering their map,
+and are cleared on entering it after EVENT_BEAT_ELITE_FOUR (the build without the post-game leaves them set); the
+Pokemon Center delivery proof passes every check on Crystal, Gold and Silver; the patches re-apply to the clean dumps.
+Not checked: playing it, the legendaries, the roamers, the TM givers.
+
+## 2026-12-08 update: Pokemon Center event delivery is part of the default (untested)
+
+A delivery man (scientist) stands in every Pokemon Center 1F (22 maps). Each talk gives one random Pokemon Center New York event Pokemon this save has not received: 17 Pokemon and 117 eggs. A full party gets nothing and nothing is recorded.
+This was the separate PCEVENTS layer of branch `local/20261208-takeall-delivery` (commit df59a7f41); it is now built
+into the default patch. To leave it out, comment out `DEF UNC_PCEVENTS EQU 1` in `includes.asm` and rebuild: that build gives the previous default
+(Crystal `2fce923c...`, Crystal 1.1 `1e87ee4e...`) byte for byte, which was checked.
+
+| Game | Output SHA-1 |
+|---|---|
+| Crystal | `2a25a1d694c887528f751d8a49da765f8e59c0c5` |
+| Crystal 1.1 | `12ffce8837e9554e9062797335d25beb3966df63` |
+
+Checked: rgbds 1.0.3 builds of the block-source overlay with the switch on give these outputs, the same ROMs as the
+delivery layer; every IPS and BPS here re-applies to its clean input and gives them. Not checked: playing it.
+
 ## 2026-12-08 update: the GS Ball event after the Elite Four (untested, owner waived testing)
 
 The default Crystal 1.0 and 1.1 patches now carry the GS Ball gate (`UnNerfGSBallGate`, until now only in the

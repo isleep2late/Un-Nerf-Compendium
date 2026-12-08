@@ -2,6 +2,31 @@
 
 `1_FireRed_UnNerf.ips` and `1_LeafGreen_UnNerf.ips` (and their `2_*_live.ips` and `bps/` forms) are untested Un-Nerf patches for rev 0. FireRed hacks are in `../hacks/gen3_frlg/`.
 
+
+## 2026-12-08 update: post-game and Pokemon Center events in the default (untested)
+
+- **After the Champion, the post-game draft is part of the default.** The 79 item and TM flags (Giovanni and the
+  Silph president's Master Ball included), Mewtwo, the birds, Lugia, Ho-Oh, Deoxys, the Snorlax, the Electrodes and
+  the roamer come back (details in `postgame-untested/README.md`; Trainer Tower's unused floors too).
+- **The Mystery Gift man** first gives the MYSTIC and AURORA TICKET (the earlier default), then on every further talk
+  moves Altering Cave to its next native set. The Surf Pichu egg is left out: PKHeX reports it as illegal.
+- **A delivery man in every Pokemon Center 1F** gives one random real event Pokemon the save has not had yet (67).
+
+| Game | Output SHA-1 |
+|---|---|
+| FireRed | `e5f12bf44a4cf703e3269c2384e841d0eb5a133e` |
+| LeafGreen | `6ac3b31db288be6047c2c7baad7ce8b7d7e5ca2e` |
+
+Rebuild: `block-sources/gba-gen3/builders/default/build_default.sh <game> <previous default output> <clean dump> <out> <work>`.
+It runs two lines, each of which can be commented out to leave that part out: the PC events layer
+(`builders/pcevents`) and the post-game layer (`builders/default/postgame_layer.py`, which applies `postgame-untested/<game>_Postgame_over_UnNerf.ips` and joins its
+Mystery Gift man to the ticket man). The previous default output is the one named in the update below this one.
+
+Checked (mGBA core, scripts injected into a save): the delivery man proof passes every check on each game, every
+delivered Pokemon passes PKHeX; the Mystery Gift man gives the tickets on the first talk and moves Altering Cave on
+the next ones (Emerald, FireRed, LeafGreen); the patches re-apply to the clean dumps. Not checked: playing it, the
+regeneration and legendaries on this build, the Ruby/Sapphire Hall of Fame ticket. Previous default output: ba92a4a0... / 90f68422....
+
 ## Untested post-game draft
 
 `postgame-untested/` holds an **UNTESTED DRAFT (2026-12-01)**: the Un-Nerf in-place features plus post-game

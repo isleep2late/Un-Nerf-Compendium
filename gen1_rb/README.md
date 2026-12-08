@@ -1,6 +1,22 @@
 # Gen 1 - Pokemon Red / Blue: Pikachu Surf and Fly, the truck, New York moves, every starter, both fossils, both Dojo balls, the post-game
 **UNTESTED DRAFT, now the default Red / Blue patch (2026-12-08, owner approved).** Build 16. No person has played it yet; keep a backup of your save.
 
+
+## 2026-12-08 update: Pokemon Center event delivery is part of the default (untested)
+
+A delivery man (scientist) stands in the 11 Pokemon Centers. Each talk gives one random real event Pokemon the save has not had yet: the 13 tour Mews PKHeX accepts and the 9 Pokemon Stadium gifts. A full party gets nothing and nothing is recorded.
+This was the separate PCEVENTS layer of branch `local/20261208-takeall-delivery` (commit df59a7f41); it is now built
+into the default patch. To leave it out, comment out `DEF UNC_PCEVENTS EQU 1` in `data/maps/unnerf_switches.asm` and rebuild: that build gives the previous default
+(Red `a1572cd4...`, Blue `b878f7b1...`) byte for byte, which was checked.
+
+| Game | Output SHA-1 |
+|---|---|
+| Red | `3b2314c759df024cdf60b0b4c841125d30cf97aa` |
+| Blue | `23fdf77d365c77eef70491d79aaa27eb646f3773` |
+
+Checked: rgbds 1.0.3 builds of the block-source overlay with the switch on give these outputs, the same ROMs as the
+delivery layer; every IPS and BPS here re-applies to its clean input and gives them. Not checked: playing it.
+
 ## 2026-12-08 update: catch every Pokemon (untested, owner waived testing)
 
 The default Red and Blue patches now put every version exclusive in the wild on the maps where the other version has

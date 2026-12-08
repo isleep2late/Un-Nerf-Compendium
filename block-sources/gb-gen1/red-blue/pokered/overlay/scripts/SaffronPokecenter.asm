@@ -8,7 +8,9 @@ SaffronPokecenter_TextPointers:
 	dw_const SaffronPokecenterBeautyText,           TEXT_SAFFRONPOKECENTER_BEAUTY
 	dw_const SaffronPokecenterGentlemanText,        TEXT_SAFFRONPOKECENTER_GENTLEMAN
 	dw_const SaffronPokecenterLinkReceptionistText, TEXT_SAFFRONPOKECENTER_LINK_RECEPTIONIST
+IF DEF(UNC_PCEVENTS)
 	dw_const SaffronPokecenterUncDeliveryText, TEXT_SAFFRONPOKECENTER_UNC_DELIVERY
+ENDC
 
 SaffronPokecenterNurseText:
 	script_pokecenter_nurse
@@ -23,8 +25,10 @@ SaffronPokecenterGentlemanText:
 
 SaffronPokecenterLinkReceptionistText:
 	script_cable_club_receptionist
+IF DEF(UNC_PCEVENTS)
 
 SaffronPokecenterUncDeliveryText:
 	text_asm
 	farcall UncPCDelivery
 	jp TextScriptEnd
+ENDC

@@ -11,4 +11,9 @@ INCLUDE "data/maps/blocks.asm"
 INCLUDE "data/maps/scripts.asm"
 
 
+IF DEF(UNC_POSTGAME)
+INCLUDE "data/maps/unnerf_stubs.asm"
+
+
+ENDC
 INCLUDE "data/maps/unnerf_starters.asm"

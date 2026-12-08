@@ -9,7 +9,9 @@ LavenderPokecenter_TextPointers:
 	dw_const LavenderPokecenterLittleGirlText,       TEXT_LAVENDERPOKECENTER_LITTLE_GIRL
 	dw_const LavenderPokecenterLinkReceptionistText, TEXT_LAVENDERPOKECENTER_LINK_RECEPTIONIST
 	dw_const LavenderPokecenterChanseyText,          TEXT_LAVENDERPOKECENTER_CHANSEY
+IF DEF(UNC_PCEVENTS)
 	dw_const LavenderPokecenterUncDeliveryText, TEXT_LAVENDERPOKECENTER_UNC_DELIVERY
+ENDC
 
 LavenderPokecenterLinkReceptionistText:
 	script_cable_club_receptionist
@@ -29,8 +31,10 @@ LavenderPokecenterChanseyText:
 	text_asm
 	callfar PokecenterChanseyText
 	jp TextScriptEnd
+IF DEF(UNC_PCEVENTS)
 
 LavenderPokecenterUncDeliveryText:
 	text_asm
 	farcall UncPCDelivery
 	jp TextScriptEnd
+ENDC

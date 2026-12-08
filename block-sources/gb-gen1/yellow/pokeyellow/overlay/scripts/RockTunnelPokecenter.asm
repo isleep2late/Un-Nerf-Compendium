@@ -9,7 +9,9 @@ RockTunnelPokecenter_TextPointers:
 	dw_const RockTunnelPokecenterFisherText,           TEXT_ROCKTUNNELPOKECENTER_FISHER
 	dw_const RockTunnelPokecenterLinkReceptionistText, TEXT_ROCKTUNNELPOKECENTER_LINK_RECEPTIONIST
 	dw_const RockTunnelPokecenterChanseyText,          TEXT_ROCKTUNNELPOKECENTER_CHANSEY
+IF DEF(UNC_PCEVENTS)
 	dw_const RockTunnelPokecenterUncDeliveryText, TEXT_ROCKTUNNELPOKECENTER_UNC_DELIVERY
+ENDC
 
 RockTunnelPokecenterNurseText:
 	script_pokecenter_nurse
@@ -29,8 +31,10 @@ RockTunnelPokecenterChanseyText:
 	text_asm
 	callfar PokecenterChanseyText
 	jp TextScriptEnd
+IF DEF(UNC_PCEVENTS)
 
 RockTunnelPokecenterUncDeliveryText:
 	text_asm
 	farcall UncPCDelivery
 	jp TextScriptEnd
+ENDC

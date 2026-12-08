@@ -2,6 +2,21 @@
 **UNTESTED DRAFT, now the default Yellow patch (2026-12-07, owner approved).** Build 16. No person has played it yet; keep a backup of your save.
 
 
+
+## 2026-12-08 update: Pokemon Center event delivery is part of the default (untested)
+
+A delivery man (scientist) stands in the 11 Pokemon Centers. Each talk gives one random real event Pokemon the save has not had yet: the 11 tour Mews PKHeX accepts for Yellow and the 9 Pokemon Stadium gifts. A full party gets nothing and nothing is recorded.
+This was the separate PCEVENTS layer of branch `local/20261208-takeall-delivery` (commit df59a7f41); it is now built
+into the default patch. To leave it out, comment out `DEF UNC_PCEVENTS EQU 1` in `data/maps/unnerf_switches.asm` and rebuild: that build gives the previous default
+(Yellow `66c1ecc9...`) byte for byte, which was checked.
+
+| Game | Output SHA-1 |
+|---|---|
+| Yellow | `74022c8eb607e84c14e02efdabb22af6a12733b8` |
+
+Checked: rgbds 1.0.3 builds of the block-source overlay with the switch on give these outputs, the same ROMs as the
+delivery layer; every IPS and BPS here re-applies to its clean input and gives them. Not checked: playing it.
+
 ## 2026-12-08 update: catch every Pokemon (untested, owner waived testing)
 
 The default Yellow patch now has the Pokemon Yellow lacks, on the maps where Red or Blue has them, so the Pokedex can

@@ -9,7 +9,9 @@ CeladonPokecenter_TextPointers:
 	dw_const CeladonPokecenterBeautyText,           TEXT_CELADONPOKECENTER_BEAUTY
 	dw_const CeladonPokecenterLinkReceptionistText, TEXT_CELADONPOKECENTER_LINK_RECEPTIONIST
 	dw_const CeladonPokecenterChanseyText,          TEXT_CELADONPOKECENTER_CHANSEY
+IF DEF(UNC_PCEVENTS)
 	dw_const CeladonPokecenterUncDeliveryText, TEXT_CELADONPOKECENTER_UNC_DELIVERY
+ENDC
 
 CeladonPokecenterLinkReceptionistText:
 	script_cable_club_receptionist
@@ -29,8 +31,10 @@ CeladonPokecenterChanseyText:
 	text_asm
 	callfar PokecenterChanseyText
 	jp TextScriptEnd
+IF DEF(UNC_PCEVENTS)
 
 CeladonPokecenterUncDeliveryText:
 	text_asm
 	farcall UncPCDelivery
 	jp TextScriptEnd
+ENDC

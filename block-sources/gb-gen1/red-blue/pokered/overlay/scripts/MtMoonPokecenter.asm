@@ -10,7 +10,9 @@ MtMoonPokecenter_TextPointers:
 	dw_const MtMoonPokecenterMagikarpSalesmanText, TEXT_MTMOONPOKECENTER_MAGIKARP_SALESMAN
 	dw_const MtMoonPokecenterClipboardText,        TEXT_MTMOONPOKECENTER_CLIPBOARD
 	dw_const MtMoonPokecenterLinkReceptionistText, TEXT_MTMOONPOKECENTER_LINK_RECEPTIONIST
+IF DEF(UNC_PCEVENTS)
 	dw_const MtMoonPokecenterUncDeliveryText, TEXT_MTMOONPOKECENTER_UNC_DELIVERY
+ENDC
 
 MtMoonPokecenterNurseText:
 	script_pokecenter_nurse
@@ -94,8 +96,10 @@ MtMoonPokecenterClipboardText:
 
 MtMoonPokecenterLinkReceptionistText:
 	script_cable_club_receptionist
+IF DEF(UNC_PCEVENTS)
 
 MtMoonPokecenterUncDeliveryText:
 	text_asm
 	farcall UncPCDelivery
 	jp TextScriptEnd
+ENDC
