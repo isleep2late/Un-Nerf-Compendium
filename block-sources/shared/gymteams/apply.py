@@ -11,6 +11,8 @@ for g in ("gold", "silver", "crystal"):
     WRITER[g] = "gen2"
 for g in ("ruby", "sapphire", "emerald", "firered", "leafgreen"):
     WRITER[g] = "gen3"
+for g in ("diamond", "pearl", "platinum", "heartgold", "soulsilver"):
+    WRITER[g] = "gen4"
 for g in ("black", "white", "black2", "white2"):
     WRITER[g] = "gen5"
 

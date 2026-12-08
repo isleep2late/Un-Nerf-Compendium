@@ -1,0 +1,4591 @@
+{
+ "source": "Black/White (USA) ARM9 overlay 10 EVCMD table at 0x0217062C, 609 commands; arguments from the handlers (tools/bw1cmd) and pokebw2 handler matches",
+ "commands": {
+  "0": {
+   "handler": "Scrcmd_Vm_VMNop",
+   "args": [],
+   "src": "vmcore"
+  },
+  "1": {
+   "handler": "Scrcmd_Vm_VMNop2",
+   "args": [],
+   "src": "vmcore"
+  },
+  "2": {
+   "handler": "Scrcmd_Vm_VMHalt",
+   "args": [],
+   "src": "vmcore",
+   "flow": [
+    "end"
+   ]
+  },
+  "3": {
+   "handler": "Scrcmd_Vm_VMSleep",
+   "args": [
+    "u16"
+   ],
+   "src": "vmcore",
+   "flow": [
+    "wait"
+   ]
+  },
+  "4": {
+   "handler": "Scrcmd_Vm_VMCall",
+   "args": [
+    "u32"
+   ],
+   "src": "vmcore",
+   "flow": [
+    "call"
+   ]
+  },
+  "5": {
+   "handler": "Scrcmd_Vm_VMReturn",
+   "args": [],
+   "src": "vmcore",
+   "flow": [
+    "return"
+   ]
+  },
+  "6": {
+   "handler": "Scrcmd_Vm_DebugPrint",
+   "args": [
+    "any"
+   ],
+   "src": "vmcore"
+  },
+  "7": {
+   "handler": "Scrcmd_Vm_DebugStack",
+   "args": [
+    "any"
+   ],
+   "src": "vmcore"
+  },
+  "8": {
+   "handler": "Scrcmd_Vm_VMStackPushConst",
+   "args": [
+    "u16"
+   ],
+   "src": "vmcore"
+  },
+  "9": {
+   "handler": "Scrcmd_Vm_VMStackPush",
+   "args": [
+    "any"
+   ],
+   "src": "vmcore"
+  },
+  "10": {
+   "handler": "Scrcmd_Vm_VMStackPop",
+   "args": [
+    "var"
+   ],
+   "src": "vmcore"
+  },
+  "11": {
+   "handler": "Scrcmd_Vm_VMStackDiscard",
+   "args": [],
+   "src": "vmcore"
+  },
+  "12": {
+   "handler": "Scrcmd_Vm_VMStackAdd",
+   "args": [],
+   "src": "vmcore"
+  },
+  "13": {
+   "handler": "Scrcmd_Vm_VMStackSub",
+   "args": [],
+   "src": "vmcore"
+  },
+  "14": {
+   "handler": "Scrcmd_Vm_VMStackMul",
+   "args": [],
+   "src": "vmcore"
+  },
+  "15": {
+   "handler": "Scrcmd_Vm_VMStackDiv",
+   "args": [],
+   "src": "vmcore"
+  },
+  "16": {
+   "handler": "Scrcmd_Vm_VMStackPushFlag",
+   "args": [
+    "any"
+   ],
+   "src": "vmcore"
+  },
+  "17": {
+   "handler": "Scrcmd_Vm_VMStackCmp",
+   "args": [
+    "u16"
+   ],
+   "src": "vmcore"
+  },
+  "18": {
+   "handler": "Scrcmd_Vm_WorkAnd",
+   "args": [
+    "var",
+    "any"
+   ],
+   "src": "vmcore"
+  },
+  "19": {
+   "handler": "Scrcmd_Vm_WorkOr",
+   "args": [
+    "var",
+    "any"
+   ],
+   "src": "vmcore"
+  },
+  "20": {
+   "handler": "Scrcmd_Vm_VMRegSet8",
+   "args": [
+    "u8",
+    "u8"
+   ],
+   "src": "vmcore"
+  },
+  "21": {
+   "handler": "Scrcmd_Vm_VMRegSet32",
+   "args": [
+    "u8",
+    "u32"
+   ],
+   "src": "vmcore"
+  },
+  "22": {
+   "handler": "Scrcmd_Vm_VMRegMov",
+   "args": [
+    "u8",
+    "u8"
+   ],
+   "src": "vmcore"
+  },
+  "23": {
+   "handler": "Scrcmd_Vm_VMRegCmp8",
+   "args": [
+    "u8",
+    "u8"
+   ],
+   "src": "vmcore"
+  },
+  "24": {
+   "handler": "Scrcmd_Vm_VMRegCmpConst8",
+   "args": [
+    "u8",
+    "u8"
+   ],
+   "src": "vmcore"
+  },
+  "25": {
+   "handler": "Scrcmd_Vm_WorkCmpConst",
+   "args": [
+    "var",
+    "u16"
+   ],
+   "src": "vmcore"
+  },
+  "26": {
+   "handler": "Scrcmd_Vm_WorkCmpWork",
+   "args": [
+    "var",
+    "var"
+   ],
+   "src": "vmcore"
+  },
+  "27": {
+   "handler": "Scrcmd_Vm_RTCallGlobalAsync",
+   "args": [
+    "u16"
+   ],
+   "src": "vmcore"
+  },
+  "28": {
+   "handler": "Scrcmd_Vm_RTCallGlobal",
+   "args": [
+    "u16"
+   ],
+   "src": "vmcore",
+   "flow": [
+    "wait"
+   ]
+  },
+  "29": {
+   "handler": "Scrcmd_Vm_RTEndGlobal",
+   "args": [],
+   "src": "vmcore",
+   "flow": [
+    "end"
+   ]
+  },
+  "30": {
+   "handler": "Scrcmd_Vm_VMJump",
+   "args": [
+    "u32"
+   ],
+   "src": "vmcore",
+   "flow": [
+    "jump"
+   ]
+  },
+  "31": {
+   "handler": "Scrcmd_Vm_VMJumpIf",
+   "args": [
+    "u8",
+    "u32"
+   ],
+   "src": "vmcore",
+   "flow": [
+    "jump"
+   ]
+  },
+  "32": {
+   "handler": "Scrcmd_Vm_VMCallIf",
+   "args": [
+    "u8",
+    "u32"
+   ],
+   "src": "vmcore",
+   "flow": [
+    "call"
+   ]
+  },
+  "33": {
+   "handler": "Scrcmd_Vm_RTReserveScript",
+   "args": [
+    "u16"
+   ],
+   "src": "vmcore"
+  },
+  "34": {
+   "handler": "Scrcmd_Vm_FieldGetContinueFlag",
+   "args": [
+    "var"
+   ],
+   "src": "vmcore"
+  },
+  "35": {
+   "handler": "Scrcmd_Vm_FlagSet",
+   "args": [
+    "any"
+   ],
+   "src": "vmcore"
+  },
+  "36": {
+   "handler": "Scrcmd_Vm_FlagReset",
+   "args": [
+    "any"
+   ],
+   "src": "vmcore"
+  },
+  "37": {
+   "handler": "Scrcmd_Vm_FlagGet",
+   "args": [
+    "any",
+    "var"
+   ],
+   "src": "vmcore"
+  },
+  "38": {
+   "handler": "Scrcmd_Vm_WorkAdd",
+   "args": [
+    "var",
+    "any"
+   ],
+   "src": "vmcore"
+  },
+  "39": {
+   "handler": "Scrcmd_Vm_WorkSub",
+   "args": [
+    "var",
+    "any"
+   ],
+   "src": "vmcore"
+  },
+  "40": {
+   "handler": "Scrcmd_Vm_WorkSetConst",
+   "args": [
+    "var",
+    "u16"
+   ],
+   "src": "vmcore"
+  },
+  "41": {
+   "handler": "Scrcmd_Vm_WorkGet",
+   "args": [
+    "var",
+    "var"
+   ],
+   "src": "vmcore"
+  },
+  "42": {
+   "handler": "Scrcmd_Vm_WorkSet",
+   "args": [
+    "var",
+    "any"
+   ],
+   "src": "vmcore"
+  },
+  "43": {
+   "handler": "Scrcmd_Vm_WorkMul",
+   "args": [
+    "var",
+    "any"
+   ],
+   "src": "vmcore"
+  },
+  "44": {
+   "handler": "Scrcmd_Vm_WorkDiv",
+   "args": [
+    "var",
+    "any"
+   ],
+   "src": "vmcore"
+  },
+  "45": {
+   "handler": "Scrcmd_Vm_WorkMod",
+   "args": [
+    "var",
+    "any"
+   ],
+   "src": "vmcore"
+  },
+  "46": {
+   "handler": "Scrcmd_Vm_ActorsPauseAll",
+   "args": [],
+   "src": "vmcore",
+   "flow": [
+    "wait"
+   ]
+  },
+  "47": {
+   "handler": "Scrcmd_Vm_ActorsUnpauseAll",
+   "args": [],
+   "src": "vmcore"
+  },
+  "48": {
+   "handler": "Scrcmd_Vm_FinishAllEvents",
+   "args": [],
+   "src": "vmcore"
+  },
+  "49": {
+   "handler": "Scrcmd_Vm_ABKeyWait",
+   "args": [],
+   "src": "vmcore",
+   "flow": [
+    "wait"
+   ]
+  },
+  "50": {
+   "handler": "Scrcmd_Vm_LastKeyWait",
+   "args": [],
+   "src": "vmcore",
+   "flow": [
+    "wait"
+   ]
+  },
+  "51": {
+   "handler": "Scrcmd_Msg_MsgSetAutoscrolls",
+   "args": [
+    "u16"
+   ],
+   "src": "vmcore"
+  },
+  "52": {
+   "handler": "Scrcmd_Msg_SystemMsg",
+   "args": [
+    "any",
+    "u16"
+   ],
+   "src": "vmcore",
+   "flow": [
+    "wait"
+   ]
+  },
+  "53": {
+   "handler": "Scrcmd_Msg_SystemMsgAsync",
+   "args": [
+    "any",
+    "u16"
+   ],
+   "src": "vmcore"
+  },
+  "54": {
+   "handler": "Scrcmd_Msg_SystemMsgClose",
+   "args": [],
+   "src": "vmcore"
+  },
+  "55": {
+   "handler": "Scrcmd_Msg_MsgSetLoadingSpinner",
+   "args": [
+    "any"
+   ],
+   "src": "vmcore"
+  },
+  "56": {
+   "handler": "Scrcmd_Msg_InfoMsg",
+   "args": [
+    "any",
+    "u8"
+   ],
+   "src": "vmcore",
+   "flow": [
+    "wait"
+   ]
+  },
+  "57": {
+   "handler": "Scrcmd_Msg_InfoMsgClose",
+   "args": [],
+   "src": "vmcore"
+  },
+  "58": {
+   "handler": "Scrcmd_Msg_MultiMsg",
+   "args": [
+    "any",
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "vmcore"
+  },
+  "59": {
+   "handler": "Scrcmd_Msg_MsgWinCloseNo",
+   "args": [
+    "u16"
+   ],
+   "src": "vmcore"
+  },
+  "60": {
+   "handler": "Scrcmd_Msg_ActorMsg",
+   "args": [
+    "any",
+    "any",
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "vmcore",
+   "flow": [
+    "wait"
+   ]
+  },
+  "61": {
+   "handler": "Scrcmd_Msg_ParentActorMsg",
+   "args": [
+    "any",
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "vmcore",
+   "flow": [
+    "wait"
+   ]
+  },
+  "62": {
+   "handler": "Scrcmd_Msg_ActorMsgClose",
+   "args": [],
+   "src": "vmcore",
+   "flow": [
+    "wait"
+   ]
+  },
+  "63": {
+   "handler": "Scrcmd_Msg_MsgWinCloseAll",
+   "args": [],
+   "src": "vmcore",
+   "flow": [
+    "wait"
+   ]
+  },
+  "64": {
+   "handler": "bw1_64",
+   "args": [
+    "any",
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "65": {
+   "handler": "Scrcmd_Msg_MoneyWinClose",
+   "args": [],
+   "src": "b2match:65"
+  },
+  "66": {
+   "handler": "bw1_66",
+   "args": [],
+   "src": "analysis"
+  },
+  "67": {
+   "handler": "bw1_67",
+   "args": [
+    "u16",
+    "u16"
+   ],
+   "src": "analysis",
+   "flow": [
+    "wait"
+   ]
+  },
+  "68": {
+   "handler": "Scrcmd_Msg_SystemMsgClose?",
+   "args": [],
+   "src": "b2match:54,57,68,70"
+  },
+  "69": {
+   "handler": "bw1_69",
+   "args": [
+    "u16",
+    "u8",
+    "u8",
+    "u16"
+   ],
+   "src": "analysis+b2same-id",
+   "flow": [
+    "wait"
+   ]
+  },
+  "70": {
+   "handler": "Scrcmd_Msg_SystemMsgClose?",
+   "args": [],
+   "src": "b2match:54,57,68,70"
+  },
+  "71": {
+   "handler": "Scrcmd_Menu_YesNoWin",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:71"
+  },
+  "72": {
+   "handler": "bw1_72",
+   "args": [
+    "any",
+    "any",
+    "any",
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "analysis",
+   "flow": [
+    "wait"
+   ]
+  },
+  "73": {
+   "handler": "bw1_73",
+   "args": [
+    "any",
+    "any",
+    "any",
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "analysis",
+   "flow": [
+    "wait"
+   ]
+  },
+  "74": {
+   "handler": "bw1_74",
+   "args": [
+    "any",
+    "u8"
+   ],
+   "src": "analysis=b2analysis-same-id"
+  },
+  "75": {
+   "handler": "Scrcmd_Vm_ABKeyWait?",
+   "args": [],
+   "src": "b2match:49,50,75,101,160,168,170,172,180,423",
+   "flow": [
+    "wait"
+   ]
+  },
+  "76": {
+   "handler": "bw1_76",
+   "args": [
+    "u8"
+   ],
+   "src": "analysis"
+  },
+  "77": {
+   "handler": "Scrcmd_Word_WordSetItemName?",
+   "args": [
+    "u8",
+    "any"
+   ],
+   "src": "b2match:77,79,87,88,97,98"
+  },
+  "78": {
+   "handler": "bw1_78",
+   "args": [
+    "u8",
+    "any",
+    "any",
+    "u8"
+   ],
+   "src": "analysis"
+  },
+  "79": {
+   "handler": "Scrcmd_Word_WordSetItemName?",
+   "args": [
+    "u8",
+    "any"
+   ],
+   "src": "b2match:77,79,87,88,97,98"
+  },
+  "80": {
+   "handler": "bw1_80",
+   "args": [
+    "u8",
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "81": {
+   "handler": "bw1_81",
+   "args": [
+    "u8",
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "82": {
+   "handler": "bw1_82",
+   "args": [
+    "u8",
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "83": {
+   "handler": "bw1_83",
+   "args": [
+    "u8",
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "84": {
+   "handler": "bw1_84",
+   "args": [
+    "u8",
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "85": {
+   "handler": "bw1_85",
+   "args": [
+    "u8",
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "86": {
+   "handler": "bw1_86",
+   "args": [
+    "u8",
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "87": {
+   "handler": "Scrcmd_Word_WordSetItemName?",
+   "args": [
+    "u8",
+    "any"
+   ],
+   "src": "b2match:77,79,87,88,97,98"
+  },
+  "88": {
+   "handler": "Scrcmd_Word_WordSetItemName?",
+   "args": [
+    "u8",
+    "any"
+   ],
+   "src": "b2match:77,79,87,88,97,98"
+  },
+  "89": {
+   "handler": "bw1_89",
+   "args": [
+    "u8",
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "90": {
+   "handler": "bw1_90",
+   "args": [
+    "u8",
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "91": {
+   "handler": "bw1_91",
+   "args": [
+    "u8",
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "92": {
+   "handler": "bw1_92",
+   "args": [
+    "u8",
+    "any",
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "93": {
+   "handler": "bw1_93",
+   "args": [
+    "u8",
+    "u8",
+    "any"
+   ],
+   "src": "analysis+b2same-id"
+  },
+  "94": {
+   "handler": "bw1_94",
+   "args": [
+    "u8",
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "95": {
+   "handler": "bw1_95",
+   "args": [
+    "u8",
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "96": {
+   "handler": "bw1_96",
+   "args": [
+    "u8",
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "97": {
+   "handler": "Scrcmd_Word_WordSetItemName?",
+   "args": [
+    "u8",
+    "any"
+   ],
+   "src": "b2match:77,79,87,88,97,98"
+  },
+  "98": {
+   "handler": "Scrcmd_Word_WordSetItemName?",
+   "args": [
+    "u8",
+    "any"
+   ],
+   "src": "b2match:77,79,87,88,97,98"
+  },
+  "99": {
+   "handler": "bw1_99",
+   "args": [
+    "u8",
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "100": {
+   "handler": "Scrcmd_FieldActor_ActorCmdExec",
+   "args": [
+    "any",
+    "u32"
+   ],
+   "src": "b2match:100"
+  },
+  "101": {
+   "handler": "Scrcmd_Vm_ABKeyWait?",
+   "args": [],
+   "src": "b2match:49,50,75,101,160,168,170,172,180,423",
+   "flow": [
+    "wait"
+   ]
+  },
+  "102": {
+   "handler": "Scrcmd_FieldActor_ActorGetMoveCode",
+   "args": [
+    "var",
+    "any"
+   ],
+   "src": "b2match:102"
+  },
+  "103": {
+   "handler": "Scrcmd_FieldActor_ActorGetGPos",
+   "args": [
+    "any",
+    "var",
+    "var"
+   ],
+   "src": "b2match:103"
+  },
+  "104": {
+   "handler": "Scrcmd_FieldActor_PlayerGetGPos",
+   "args": [
+    "var",
+    "var"
+   ],
+   "src": "b2match:104"
+  },
+  "105": {
+   "handler": "Scrcmd_FieldActor_ActorNew",
+   "args": [
+    "any",
+    "any",
+    "any",
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "b2match:105"
+  },
+  "106": {
+   "handler": "Scrcmd_FieldActor_ActorGetSpawnFlag",
+   "args": [
+    "any",
+    "var"
+   ],
+   "src": "b2match:106"
+  },
+  "107": {
+   "handler": "Scrcmd_FieldActor_ActorAdd",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:107"
+  },
+  "108": {
+   "handler": "Scrcmd_FieldActor_ActorDelete",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:108"
+  },
+  "109": {
+   "handler": "Scrcmd_FieldActor_ActorSetGPos",
+   "args": [
+    "any",
+    "any",
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "b2match:109"
+  },
+  "110": {
+   "handler": "Scrcmd_FieldActor_PlayerGetDir?",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:110,205,206,207,586"
+  },
+  "111": {
+   "handler": "Scrcmd_FieldActor_PlayerGetActorInFront",
+   "args": [
+    "var",
+    "var"
+   ],
+   "src": "b2match:111"
+  },
+  "112": {
+   "handler": "Scrcmd_FieldActor_ActorFindByGPos",
+   "args": [
+    "var",
+    "var",
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "b2match:112"
+  },
+  "113": {
+   "handler": "Scrcmd_FieldActor_PlayerGetRailPos",
+   "args": [
+    "var",
+    "var",
+    "var"
+   ],
+   "src": "b2match:113"
+  },
+  "114": {
+   "handler": "Scrcmd_FieldActor_ActorGetRailPos",
+   "args": [
+    "any",
+    "var",
+    "var",
+    "var"
+   ],
+   "src": "b2match:114"
+  },
+  "115": {
+   "handler": "Scrcmd_FieldActor_ActorSetMoveCode",
+   "args": [
+    "any",
+    "any"
+   ],
+   "src": "b2match:115"
+  },
+  "116": {
+   "handler": "Scrcmd_FieldActor_ActorSetEyeToEye",
+   "args": [],
+   "src": "b2match:116"
+  },
+  "117": {
+   "handler": "Scrcmd_FieldActor_PlayerSetSpecialSequence",
+   "args": [
+    "u16"
+   ],
+   "src": "b2match:117",
+   "flow": [
+    "wait"
+   ]
+  },
+  "118": {
+   "handler": "Scrcmd_FieldActor_PlayerMoveToYAsync?",
+   "args": [
+    "any",
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "b2match:118,584"
+  },
+  "119": {
+   "handler": "Scrcmd_FieldActor_PlayerTurnByTrigger",
+   "args": [],
+   "src": "b2match:119"
+  },
+  "120": {
+   "handler": "Scrcmd_FieldActor_PlayerGetExState",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:120"
+  },
+  "121": {
+   "handler": "Scrcmd_FieldActor_ActorGetUserParam",
+   "args": [
+    "any",
+    "any",
+    "var"
+   ],
+   "src": "b2match:121"
+  },
+  "122": {
+   "handler": "Scrcmd_FieldActor_ActorPlayRailSlipdown",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:122"
+  },
+  "123": {
+   "handler": "Scrcmd_FieldActor_ActorJumpToGPos",
+   "args": [
+    "any",
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "b2match:123"
+  },
+  "124": {
+   "handler": "Scrcmd_FieldActor_PlayerSetRailPos",
+   "args": [
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "b2match:124"
+  },
+  "125": {
+   "handler": "Scrcmd_FieldActor_ActorSetRailPos",
+   "args": [
+    "any",
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "b2match:125"
+  },
+  "126": {
+   "handler": "Scrcmd_FieldActor_ActorPlayTeleportSeq",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:126"
+  },
+  "127": {
+   "handler": "Scrcmd_Trainer_TrainerEyeGetTrainerID",
+   "args": [
+    "any",
+    "var"
+   ],
+   "src": "b2match:127"
+  },
+  "128": {
+   "handler": "Scrcmd_Trainer_TrainerEyeEventInit",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:128"
+  },
+  "129": {
+   "handler": "Scrcmd_Trainer_TrainerEyeEventStart",
+   "args": [],
+   "src": "b2match:129"
+  },
+  "130": {
+   "handler": "Scrcmd_Trainer_TrainerGetActorID",
+   "args": [
+    "any",
+    "var"
+   ],
+   "src": "b2match:130"
+  },
+  "131": {
+   "handler": "Scrcmd_Trainer_TrainerEyeGetBattleType",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:131"
+  },
+  "132": {
+   "handler": "Scrcmd_Trainer_ActorGetTrainerID",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:132"
+  },
+  "133": {
+   "handler": "Scrcmd_Trainer_CallTrainerBattle",
+   "args": [
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "b2match:133"
+  },
+  "134": {
+   "handler": "Scrcmd_Trainer_CallTrainerMultiBattle",
+   "args": [
+    "any",
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "b2match:134"
+  },
+  "135": {
+   "handler": "bw1_135",
+   "args": [
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "analysis",
+   "flow": [
+    "wait"
+   ]
+  },
+  "136": {
+   "handler": "Scrcmd_Trainer_TrainerGetMessageTypes",
+   "args": [
+    "var",
+    "var",
+    "var"
+   ],
+   "src": "b2match:136"
+  },
+  "138": {
+   "handler": "Scrcmd_Trainer_TrainerGetBattleType?",
+   "args": [
+    "any",
+    "var"
+   ],
+   "src": "b2match:138,186"
+  },
+  "139": {
+   "handler": "Scrcmd_Trainer_TrainerBGMPlayPush?",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:139,144"
+  },
+  "140": {
+   "handler": "Scrcmd_GameState_CallTrainerLose?",
+   "args": [],
+   "src": "b2match:140,374",
+   "flow": [
+    "end"
+   ]
+  },
+  "141": {
+   "handler": "Scrcmd_GameState_TrainerBattleIsVictory",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:141"
+  },
+  "142": {
+   "handler": "Scrcmd_Trainer_CallTrainerBattleEnd?",
+   "args": [],
+   "src": "b2match:142,373"
+  },
+  "146": {
+   "handler": "Scrcmd_Trainer_TrainerGetFieldAction",
+   "args": [
+    "any",
+    "var"
+   ],
+   "src": "b2match:146"
+  },
+  "147": {
+   "handler": "Scrcmd_Trainer_TrainerGetPrizeItem",
+   "args": [
+    "any",
+    "var"
+   ],
+   "src": "b2match:147"
+  },
+  "148": {
+   "handler": "Scrcmd_Trainer_CallTradedPokemonBattle",
+   "args": [
+    "any",
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "b2match:148"
+  },
+  "149": {
+   "handler": "Scrcmd_Vm_FlagSet?",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:35,36,149,150"
+  },
+  "150": {
+   "handler": "Scrcmd_Vm_FlagSet?",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:35,36,149,150"
+  },
+  "151": {
+   "handler": "Scrcmd_Vm_FlagGet?",
+   "args": [
+    "any",
+    "var"
+   ],
+   "src": "b2match:37,151,725"
+  },
+  "152": {
+   "handler": "Scrcmd_Sound_BGMPlay?",
+   "args": [
+    "u16"
+   ],
+   "src": "b2match:152,582"
+  },
+  "155": {
+   "handler": "Scrcmd_Sound_BGMIsPlaying",
+   "args": [
+    "u16",
+    "var"
+   ],
+   "src": "b2match:155"
+  },
+  "158": {
+   "handler": "Scrcmd_Sound_BGMChangeMap",
+   "args": [],
+   "src": "b2match:158"
+  },
+  "159": {
+   "handler": "Scrcmd_Sound_BGMPlayPush",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:159"
+  },
+  "160": {
+   "handler": "Scrcmd_Vm_ABKeyWait?",
+   "args": [],
+   "src": "b2match:49,50,75,101,160,168,170,172,180,423",
+   "flow": [
+    "wait"
+   ]
+  },
+  "161": {
+   "handler": "Scrcmd_Sound_BGMPush",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:161"
+  },
+  "162": {
+   "handler": "Scrcmd_Sound_BGMPop",
+   "args": [
+    "any",
+    "any"
+   ],
+   "src": "b2match:162"
+  },
+  "163": {
+   "handler": "Scrcmd_Sound_ISSSwitchEnable?",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:163,164"
+  },
+  "164": {
+   "handler": "Scrcmd_Sound_ISSSwitchEnable?",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:163,164"
+  },
+  "165": {
+   "handler": "Scrcmd_Sound_ISSSwitchQuery",
+   "args": [
+    "var",
+    "any"
+   ],
+   "src": "b2match:165"
+  },
+  "166": {
+   "handler": "Scrcmd_Sound_SEPlay",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:166"
+  },
+  "167": {
+   "handler": "Scrcmd_Sound_SEStop?",
+   "args": [],
+   "src": "b2match:167,390,571,589,678,680,681"
+  },
+  "168": {
+   "handler": "Scrcmd_Vm_ABKeyWait?",
+   "args": [],
+   "src": "b2match:49,50,75,101,160,168,170,172,180,423",
+   "flow": [
+    "wait"
+   ]
+  },
+  "169": {
+   "handler": "Scrcmd_Sound_BGMFadeOut",
+   "args": [
+    "u16"
+   ],
+   "src": "b2match:581"
+  },
+  "170": {
+   "handler": "Scrcmd_Vm_ABKeyWait?",
+   "args": [],
+   "src": "b2match:49,50,75,101,160,168,170,172,180,423",
+   "flow": [
+    "wait"
+   ]
+  },
+  "171": {
+   "handler": "Scrcmd_Sound_PVPlay",
+   "args": [
+    "any",
+    "any"
+   ],
+   "src": "b2match:171"
+  },
+  "172": {
+   "handler": "Scrcmd_Vm_ABKeyWait?",
+   "args": [],
+   "src": "b2match:49,50,75,101,160,168,170,172,180,423",
+   "flow": [
+    "wait"
+   ]
+  },
+  "173": {
+   "handler": "bw1_173",
+   "args": [
+    "u8",
+    "u8",
+    "any",
+    "u8",
+    "u16"
+   ],
+   "src": "analysis+b2same-id"
+  },
+  "174": {
+   "handler": "bw1_174",
+   "args": [
+    "u8",
+    "u8",
+    "any",
+    "u8",
+    "u16"
+   ],
+   "src": "analysis+b2same-id"
+  },
+  "175": {
+   "handler": "Scrcmd_Menu_ListMenuAdd",
+   "args": [
+    "u16",
+    "u16",
+    "any"
+   ],
+   "src": "b2match:175"
+  },
+  "176": {
+   "handler": "Scrcmd_Menu_ListMenuShow?",
+   "args": [],
+   "src": "b2match:176,177"
+  },
+  "177": {
+   "handler": "Scrcmd_Menu_ListMenuShow?",
+   "args": [],
+   "src": "b2match:176,177"
+  },
+  "178": {
+   "handler": "bw1_178",
+   "args": [
+    "u8",
+    "u8",
+    "any",
+    "u8",
+    "u16"
+   ],
+   "src": "analysis+b2same-id"
+  },
+  "179": {
+   "handler": "Scrcmd_Fade_FadeEx",
+   "args": [
+    "u16",
+    "u16",
+    "u16",
+    "u16"
+   ],
+   "src": "b2match:179"
+  },
+  "180": {
+   "handler": "Scrcmd_Vm_ABKeyWait?",
+   "args": [],
+   "src": "b2match:49,50,75,101,160,168,170,172,180,423",
+   "flow": [
+    "wait"
+   ]
+  },
+  "181": {
+   "handler": "Scrcmd_Item_ItemAdd?",
+   "args": [
+    "any",
+    "any",
+    "var"
+   ],
+   "src": "b2match:181,182,183,184"
+  },
+  "182": {
+   "handler": "Scrcmd_Item_ItemAdd?",
+   "args": [
+    "any",
+    "any",
+    "var"
+   ],
+   "src": "b2match:181,182,183,184"
+  },
+  "183": {
+   "handler": "Scrcmd_Item_ItemAdd?",
+   "args": [
+    "any",
+    "any",
+    "var"
+   ],
+   "src": "b2match:181,182,183,184"
+  },
+  "184": {
+   "handler": "Scrcmd_Item_ItemAdd?",
+   "args": [
+    "any",
+    "any",
+    "var"
+   ],
+   "src": "b2match:181,182,183,184"
+  },
+  "185": {
+   "handler": "Scrcmd_Item_ItemGetCount",
+   "args": [
+    "any",
+    "var"
+   ],
+   "src": "b2match:185"
+  },
+  "186": {
+   "handler": "Scrcmd_Trainer_TrainerGetBattleType?",
+   "args": [
+    "any",
+    "var"
+   ],
+   "src": "b2match:138,186"
+  },
+  "187": {
+   "handler": "Scrcmd_Item_ItemGetPocket",
+   "args": [
+    "any",
+    "var"
+   ],
+   "src": "b2match:187"
+  },
+  "188": {
+   "handler": "Scrcmd_Encount_PhenomenonGetItemID",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:188"
+  },
+  "189": {
+   "handler": "Scrcmd_Item_ItemGetClass",
+   "args": [
+    "any",
+    "var"
+   ],
+   "src": "b2match:189"
+  },
+  "190": {
+   "handler": "Scrcmd_Mapchange_MapChangeFake?",
+   "args": [
+    "u16",
+    "u16",
+    "u16",
+    "u16"
+   ],
+   "src": "b2match:190,191"
+  },
+  "191": {
+   "handler": "Scrcmd_Mapchange_MapChangeFake?",
+   "args": [
+    "u16",
+    "u16",
+    "u16",
+    "u16"
+   ],
+   "src": "b2match:190,191"
+  },
+  "192": {
+   "handler": "Scrcmd_Mapchange_MapChangeWarpRail?",
+   "args": [
+    "u16",
+    "u16",
+    "u16",
+    "u16",
+    "u16"
+   ],
+   "src": "b2match:192,583"
+  },
+  "193": {
+   "handler": "Scrcmd_Mapchange_MapChangeQuicksand",
+   "args": [
+    "u16",
+    "u16",
+    "u16"
+   ],
+   "src": "b2match:193"
+  },
+  "194": {
+   "handler": "Scrcmd_Mapchange_MapChangeWarp",
+   "args": [
+    "u16",
+    "u16",
+    "u16",
+    "u16"
+   ],
+   "src": "b2match:194"
+  },
+  "195": {
+   "handler": "Scrcmd_Mapchange_MapChangeUnionRoom",
+   "args": [],
+   "src": "b2match:195"
+  },
+  "196": {
+   "handler": "Scrcmd_Mapchange_MapChangeCore",
+   "args": [
+    "u16",
+    "u16",
+    "u16",
+    "u16",
+    "u16"
+   ],
+   "src": "b2match:196"
+  },
+  "197": {
+   "handler": "Scrcmd_FieldMove_CallSurf",
+   "args": [],
+   "src": "b2match:197",
+   "flow": [
+    "wait"
+   ]
+  },
+  "198": {
+   "handler": "Scrcmd_FieldMove_CallWaterfall",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:198",
+   "flow": [
+    "wait"
+   ]
+  },
+  "199": {
+   "handler": "Scrcmd_FieldMove_CallCut",
+   "args": [],
+   "src": "b2match:199"
+  },
+  "200": {
+   "handler": "Scrcmd_FieldMove_CallDiving",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:200"
+  },
+  "201": {
+   "handler": "Scrcmd_GameState_ConfigToggleKanji",
+   "args": [],
+   "src": "b2match:201"
+  },
+  "202": {
+   "handler": "Scrcmd_GameState_ConfigGetKanji",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:202"
+  },
+  "203": {
+   "handler": "Scrcmd_GameState_Random",
+   "args": [
+    "var",
+    "any"
+   ],
+   "src": "b2match:203"
+  },
+  "204": {
+   "handler": "Scrcmd_GameState_RTGetTextFile?",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:204,211"
+  },
+  "205": {
+   "handler": "Scrcmd_FieldActor_PlayerGetDir?",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:110,205,206,207,586"
+  },
+  "206": {
+   "handler": "Scrcmd_FieldActor_PlayerGetDir?",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:110,205,206,207,586"
+  },
+  "207": {
+   "handler": "Scrcmd_FieldActor_PlayerGetDir?",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:110,205,206,207,586"
+  },
+  "208": {
+   "handler": "Scrcmd_GameState_RTCGetDate?",
+   "args": [
+    "var",
+    "var"
+   ],
+   "src": "b2match:208,209"
+  },
+  "209": {
+   "handler": "Scrcmd_GameState_RTCGetDate?",
+   "args": [
+    "var",
+    "var"
+   ],
+   "src": "b2match:208,209"
+  },
+  "210": {
+   "handler": "Scrcmd_GameState_RTCGetSeason",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:210"
+  },
+  "211": {
+   "handler": "Scrcmd_GameState_RTGetTextFile?",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:204,211"
+  },
+  "212": {
+   "handler": "Scrcmd_GameState_TrainerCardGetBirthDate",
+   "args": [
+    "var",
+    "var"
+   ],
+   "src": "b2match:212"
+  },
+  "213": {
+   "handler": "Scrcmd_GameState_TrainerCardHasBadge",
+   "args": [
+    "var",
+    "any"
+   ],
+   "src": "b2match:213"
+  },
+  "214": {
+   "handler": "Scrcmd_GameState_TrainerCardAddBadge",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:214"
+  },
+  "215": {
+   "handler": "Scrcmd_Vm_FieldGetContinueFlag?",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:34,215,347,348,455,751"
+  },
+  "216": {
+   "handler": "Scrcmd_GameState_MapReplaceIsEventSet",
+   "args": [
+    "any",
+    "var"
+   ],
+   "src": "b2match:216"
+  },
+  "217": {
+   "handler": "Scrcmd_GameState_FieldSetTeleportZone",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:217"
+  },
+  "218": {
+   "handler": "Scrcmd_GameState_MapReplaceSetEvent",
+   "args": [
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "b2match:218"
+  },
+  "219": {
+   "handler": "Scrcmd_GameState_FieldSetNextZoneHere",
+   "args": [],
+   "src": "b2match:219"
+  },
+  "220": {
+   "handler": "Scrcmd_GameState_FieldSetNextZone",
+   "args": [
+    "any",
+    "any",
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "b2match:220"
+  },
+  "221": {
+   "handler": "Scrcmd_GameState_PokeDexGetCount",
+   "args": [
+    "any",
+    "var"
+   ],
+   "src": "b2match:221"
+  },
+  "222": {
+   "handler": "Scrcmd_GameState_PokeDexRegist",
+   "args": [
+    "any",
+    "any"
+   ],
+   "src": "b2match:222"
+  },
+  "223": {
+   "handler": "Scrcmd_GameState_PokeDexIsRegist",
+   "args": [
+    "any",
+    "any",
+    "var"
+   ],
+   "src": "b2match:223"
+  },
+  "224": {
+   "handler": "bw1_224",
+   "args": [
+    "var"
+   ],
+   "src": "analysis"
+  },
+  "225": {
+   "handler": "Scrcmd_GameState_TrainerCardGetSex",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:225"
+  },
+  "226": {
+   "handler": "Scrcmd_GameState_SaveDataCheckRequired",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:226"
+  },
+  "227": {
+   "handler": "Scrcmd_GameState_GiveRunningShoes",
+   "args": [],
+   "src": "b2match:227"
+  },
+  "228": {
+   "handler": "Scrcmd_GameState_BoxUnlockWallpapers",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:228"
+  },
+  "229": {
+   "handler": "Scrcmd_GameState_GetTrainerViewGroupAndMarkSeen",
+   "args": [
+    "var",
+    "var"
+   ],
+   "src": "b2match:229"
+  },
+  "230": {
+   "handler": "Scrcmd_GameState_StartMenuIsItemUnlocked",
+   "args": [
+    "any",
+    "var"
+   ],
+   "src": "b2match:230"
+  },
+  "231": {
+   "handler": "Scrcmd_GameState_StartMenuUnlockItem",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:231"
+  },
+  "232": {
+   "handler": "Scrcmd_GameState_StartMenuIsItemSelected",
+   "args": [
+    "any",
+    "var"
+   ],
+   "src": "b2match:232"
+  },
+  "233": {
+   "handler": "Scrcmd_Keysystem_GameGetDifficulty?",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:687,689"
+  },
+  "234": {
+   "handler": "bw1_234",
+   "args": [
+    "var"
+   ],
+   "src": "analysis"
+  },
+  "235": {
+   "handler": "Scrcmd_DayCare_DayCareCheckSpawnFlag?",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:235,238,239"
+  },
+  "236": {
+   "handler": "Scrcmd_DayCare_DayCareBreed",
+   "args": [],
+   "src": "b2match:236"
+  },
+  "237": {
+   "handler": "Scrcmd_DayCare_DayCareResetSeed?",
+   "args": [],
+   "src": "b2match:237,321,322"
+  },
+  "238": {
+   "handler": "Scrcmd_DayCare_DayCareCheckSpawnFlag?",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:235,238,239"
+  },
+  "239": {
+   "handler": "Scrcmd_DayCare_DayCareCheckSpawnFlag?",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:235,238,239"
+  },
+  "240": {
+   "handler": "Scrcmd_DayCare_DayCareDeposit",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:240"
+  },
+  "241": {
+   "handler": "Scrcmd_DayCare_DayCareWithdraw",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:241"
+  },
+  "242": {
+   "handler": "Scrcmd_DayCare_DayCareGetSpecies",
+   "args": [
+    "var",
+    "any"
+   ],
+   "src": "b2match:242"
+  },
+  "243": {
+   "handler": "Scrcmd_DayCare_DayCareGetForme",
+   "args": [
+    "var",
+    "any"
+   ],
+   "src": "b2match:243"
+  },
+  "244": {
+   "handler": "Scrcmd_DayCare_DayCareCalcNewLevel",
+   "args": [
+    "var",
+    "any"
+   ],
+   "src": "b2match:244"
+  },
+  "245": {
+   "handler": "Scrcmd_DayCare_DayCareCalcLevelGain?",
+   "args": [
+    "var",
+    "any"
+   ],
+   "src": "b2match:245,246"
+  },
+  "246": {
+   "handler": "Scrcmd_DayCare_DayCareCalcLevelGain?",
+   "args": [
+    "var",
+    "any"
+   ],
+   "src": "b2match:245,246"
+  },
+  "247": {
+   "handler": "Scrcmd_DayCare_DayCareCallPokeSelect",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:247"
+  },
+  "248": {
+   "handler": "Scrcmd_DayCare_DayCareGetSex",
+   "args": [
+    "var",
+    "any"
+   ],
+   "src": "b2match:248"
+  },
+  "249": {
+   "handler": "Scrcmd_Pokemon_MoneyAdd?",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:249,250"
+  },
+  "250": {
+   "handler": "Scrcmd_Pokemon_MoneyAdd?",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:249,250"
+  },
+  "251": {
+   "handler": "Scrcmd_Pokemon_MoneyCheck",
+   "args": [
+    "var",
+    "any"
+   ],
+   "src": "b2match:251"
+  },
+  "252": {
+   "handler": "Scrcmd_Pokemon_PokePartyGetHappiness",
+   "args": [
+    "var",
+    "any"
+   ],
+   "src": "b2match:252"
+  },
+  "253": {
+   "handler": "Scrcmd_Pokemon_PokePartyAdjustHappiness",
+   "args": [
+    "any",
+    "any",
+    "u16"
+   ],
+   "src": "b2match:253"
+  },
+  "254": {
+   "handler": "Scrcmd_Pokemon_PokePartyGetSpecies",
+   "args": [
+    "var",
+    "any"
+   ],
+   "src": "b2match:254"
+  },
+  "255": {
+   "handler": "Scrcmd_Pokemon_PokePartyGetForme",
+   "args": [
+    "var",
+    "any"
+   ],
+   "src": "b2match:255"
+  },
+  "256": {
+   "handler": "Scrcmd_PokemonMisc_PokePartyCheckPokerus",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:256"
+  },
+  "257": {
+   "handler": "Scrcmd_Pokemon_PokePartyIsFullHP",
+   "args": [
+    "var",
+    "any"
+   ],
+   "src": "b2match:257"
+  },
+  "258": {
+   "handler": "Scrcmd_Pokemon_PokePartyIsEgg",
+   "args": [
+    "var",
+    "any"
+   ],
+   "src": "b2match:258"
+  },
+  "259": {
+   "handler": "Scrcmd_Pokemon_PokePartyGetCount",
+   "args": [
+    "var",
+    "any"
+   ],
+   "src": "b2match:259"
+  },
+  "260": {
+   "handler": "Scrcmd_Pokemon_PokePartyRecoverAll?",
+   "args": [],
+   "src": "b2match:260,456,572,603,617,720"
+  },
+  "261": {
+   "handler": "Scrcmd_PokemonMisc_CallPokeNameInput",
+   "args": [
+    "var",
+    "any",
+    "any"
+   ],
+   "src": "b2match:261"
+  },
+  "262": {
+   "handler": "bw1_262",
+   "args": [
+    "var"
+   ],
+   "src": "analysis"
+  },
+  "263": {
+   "handler": "bw1_263",
+   "args": [
+    "var",
+    "var",
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "264": {
+   "handler": "Scrcmd_Pokemon_PokePartyGetMoveCount",
+   "args": [
+    "var",
+    "any"
+   ],
+   "src": "b2match:264"
+  },
+  "265": {
+   "handler": "bw1_265",
+   "args": [
+    "var",
+    "var",
+    "any",
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "266": {
+   "handler": "Scrcmd_Pokemon_PokePartyGetMove",
+   "args": [
+    "var",
+    "any",
+    "any"
+   ],
+   "src": "b2match:266"
+  },
+  "267": {
+   "handler": "Scrcmd_Pokemon_PokePartyLearnMove",
+   "args": [
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "b2match:267"
+  },
+  "268": {
+   "handler": "bw1_268",
+   "args": [
+    "var",
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "269": {
+   "handler": "Scrcmd_Pokemon_PokePartyGetMemberByType",
+   "args": [
+    "var",
+    "any"
+   ],
+   "src": "b2match:269"
+  },
+  "270": {
+   "handler": "bw1_270",
+   "args": [
+    "var",
+    "any",
+    "any",
+    "any",
+    "any",
+    "any",
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "271": {
+   "handler": "Scrcmd_Pokemon_PokePartyAddEgg",
+   "args": [
+    "var",
+    "any",
+    "any"
+   ],
+   "src": "b2match:271"
+  },
+  "272": {
+   "handler": "Scrcmd_Pokemon_PokePartyGetParam",
+   "args": [
+    "var",
+    "any",
+    "any"
+   ],
+   "src": "b2match:272"
+  },
+  "273": {
+   "handler": "Scrcmd_Pokemon_PokePartySetIV",
+   "args": [
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "b2match:273"
+  },
+  "274": {
+   "handler": "Scrcmd_Pokemon_PokePartyGetEVTotal",
+   "args": [
+    "var",
+    "any"
+   ],
+   "src": "b2match:274"
+  },
+  "275": {
+   "handler": "Scrcmd_Pokemon_PokePartyIsOriginGame",
+   "args": [
+    "var",
+    "any"
+   ],
+   "src": "b2match:275"
+  },
+  "276": {
+   "handler": "Scrcmd_Pokemon_PokePartyGetCountBySpecies",
+   "args": [
+    "any",
+    "var"
+   ],
+   "src": "b2match:276"
+  },
+  "277": {
+   "handler": "Scrcmd_Pokemon_PokePartyHasMove",
+   "args": [
+    "var",
+    "any",
+    "any"
+   ],
+   "src": "b2match:277"
+  },
+  "278": {
+   "handler": "Scrcmd_Pokemon_PokePartyHasMoveAny",
+   "args": [
+    "var",
+    "any"
+   ],
+   "src": "b2match:278"
+  },
+  "279": {
+   "handler": "Scrcmd_Pokemon_PokePartySetForme",
+   "args": [
+    "any",
+    "any"
+   ],
+   "src": "b2match:279"
+  },
+  "280": {
+   "handler": "Scrcmd_Pokemon_PokePartyFindBySpecies",
+   "args": [
+    "any",
+    "var",
+    "var"
+   ],
+   "src": "b2match:280"
+  },
+  "281": {
+   "handler": "Scrcmd_Pokemon_PokePartyIsFromWhiteForest",
+   "args": [
+    "var",
+    "any",
+    "any"
+   ],
+   "src": "b2match:281"
+  },
+  "282": {
+   "handler": "Scrcmd_Pokemon_PokePartyGetMetDate",
+   "args": [
+    "var",
+    "var",
+    "var",
+    "any"
+   ],
+   "src": "b2match:282"
+  },
+  "283": {
+   "handler": "Scrcmd_Pokemon_PokePartyGetTypes",
+   "args": [
+    "var",
+    "var",
+    "any"
+   ],
+   "src": "b2match:283"
+  },
+  "284": {
+   "handler": "Scrcmd_Pokemon_PokePartyChangeRotomForme",
+   "args": [
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "b2match:284"
+  },
+  "285": {
+   "handler": "Scrcmd_PokemonMisc_TrainerCardSetFavePokemon",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:285"
+  },
+  "286": {
+   "handler": "Scrcmd_PokemonMisc_TrainerCardSaveGymVictoryParty",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:286"
+  },
+  "287": {
+   "handler": "Scrcmd_PokemonMisc_WordSetGymVictoryParty",
+   "args": [
+    "any",
+    "var"
+   ],
+   "src": "b2match:287"
+  },
+  "288": {
+   "handler": "Scrcmd_PokemonMisc_FieldTradeSavePokemon",
+   "args": [
+    "any",
+    "any"
+   ],
+   "src": "b2match:288"
+  },
+  "289": {
+   "handler": "Scrcmd_Pokemon_BoxGetCount",
+   "args": [
+    "var",
+    "any"
+   ],
+   "src": "b2match:289"
+  },
+  "290": {
+   "handler": "bw1_290",
+   "args": [
+    "var",
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "291": {
+   "handler": "bw1_291",
+   "args": [
+    "var",
+    "any",
+    "any",
+    "any",
+    "any",
+    "any",
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "292": {
+   "handler": "Scrcmd_Buildmodel_BMHndAnmPlay",
+   "args": [
+    "any",
+    "any"
+   ],
+   "src": "b2match:292"
+  },
+  "293": {
+   "handler": "Scrcmd_Buildmodel_BMPlayHOFMachineSeq",
+   "args": [],
+   "src": "b2match:293"
+  },
+  "294": {
+   "handler": "Scrcmd_Buildmodel_BMChangeMdlID",
+   "args": [
+    "any",
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "b2match:294"
+  },
+  "295": {
+   "handler": "Scrcmd_Buildmodel_BMCreateHandleByGPos",
+   "args": [
+    "var",
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "b2match:295"
+  },
+  "296": {
+   "handler": "Scrcmd_Buildmodel_BMReleaseHandle",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:296"
+  },
+  "297": {
+   "handler": "Scrcmd_Buildmodel_BMHndAudioVisualAnmPlay",
+   "args": [
+    "any",
+    "any"
+   ],
+   "src": "b2match:297"
+  },
+  "298": {
+   "handler": "Scrcmd_Buildmodel_BMHndAnmWait",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:298",
+   "flow": [
+    "wait"
+   ]
+  },
+  "299": {
+   "handler": "Scrcmd_Buildmodel_BMAnmPlayInv",
+   "args": [
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "b2match:299"
+  },
+  "300": {
+   "handler": "Scrcmd_Buildmodel_BMHndAnmPause",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:300"
+  },
+  "301": {
+   "handler": "Scrcmd_Buildmodel_BMSetVisible",
+   "args": [
+    "any",
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "b2match:301"
+  },
+  "302": {
+   "handler": "Scrcmd_Buildmodel_BMAnmPlayLoop",
+   "args": [
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "b2match:302"
+  },
+  "303": {
+   "handler": "Scrcmd_Buildmodel_PokecenPlayHealingSequence",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:303"
+  },
+  "304": {
+   "handler": "Scrcmd_Buildmodel_PokecenPCOpen?",
+   "args": [],
+   "src": "b2match:304,305"
+  },
+  "305": {
+   "handler": "Scrcmd_Buildmodel_PokecenPCOpen?",
+   "args": [],
+   "src": "b2match:304,305"
+  },
+  "306": {
+   "handler": "Scrcmd_Buildmodel_PokecenPCClose",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:306"
+  },
+  "307": {
+   "handler": "bw1_307",
+   "args": [
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "308": {
+   "handler": "Scrcmd_Misc_CasteliaRushInit",
+   "args": [],
+   "src": "b2match:308"
+  },
+  "309": {
+   "handler": "bw1_309",
+   "args": [],
+   "src": "analysis"
+  },
+  "310": {
+   "handler": "Scrcmd_Weather_FieldSetWeather",
+   "args": [
+    "any",
+    "any"
+   ],
+   "src": "b2match:310"
+  },
+  "311": {
+   "handler": "bw1_311",
+   "args": [],
+   "src": "analysis",
+   "flow": [
+    "wait"
+   ]
+  },
+  "312": {
+   "handler": "Scrcmd_GameState_SaveDataGetStatus",
+   "args": [
+    "var",
+    "var",
+    "var"
+   ],
+   "src": "b2match:312"
+  },
+  "313": {
+   "handler": "Scrcmd_Network_GameCommDisconnect",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:313",
+   "flow": [
+    "wait"
+   ]
+  },
+  "314": {
+   "handler": "Scrcmd_Net_GameCommGetStatus",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:314"
+  },
+  "315": {
+   "handler": "Scrcmd_Network_GameCommCheckDSiWiFi",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:315"
+  },
+  "316": {
+   "handler": "Scrcmd_Network_GameCommTryBoot?",
+   "args": [],
+   "src": "b2match:316,332"
+  },
+  "317": {
+   "handler": "Scrcmd_Network_GameCommPause",
+   "args": [],
+   "src": "b2match:317"
+  },
+  "318": {
+   "handler": "Scrcmd_Network_GameCommResume",
+   "args": [],
+   "src": "b2match:318"
+  },
+  "319": {
+   "handler": "Scrcmd_Camera_EvCameraInit",
+   "args": [],
+   "src": "b2match:319"
+  },
+  "320": {
+   "handler": "Scrcmd_Camera_EvCameraEnd",
+   "args": [],
+   "src": "b2match:320"
+  },
+  "321": {
+   "handler": "Scrcmd_DayCare_DayCareResetSeed?",
+   "args": [],
+   "src": "b2match:237,321,322"
+  },
+  "322": {
+   "handler": "Scrcmd_DayCare_DayCareResetSeed?",
+   "args": [],
+   "src": "b2match:237,321,322"
+  },
+  "323": {
+   "handler": "Scrcmd_Camera_EvCameraMoveTo",
+   "args": [
+    "u16",
+    "u16",
+    "u32",
+    "u32",
+    "u32",
+    "u32",
+    "u16"
+   ],
+   "src": "b2match:323"
+  },
+  "324": {
+   "handler": "Scrcmd_Camera_EvCameraReturn",
+   "args": [
+    "u16"
+   ],
+   "src": "b2match:324"
+  },
+  "325": {
+   "handler": "Scrcmd_Camera_EvCameraWait",
+   "args": [],
+   "src": "b2match:325"
+  },
+  "326": {
+   "handler": "bw1_326",
+   "args": [
+    "u16",
+    "u16"
+   ],
+   "src": "analysis"
+  },
+  "327": {
+   "handler": "Scrcmd_Camera_EvCameraMoveToDefault",
+   "args": [
+    "u16"
+   ],
+   "src": "b2match:327"
+  },
+  "328": {
+   "handler": "bw1_328",
+   "args": [
+    "any",
+    "any",
+    "any",
+    "any",
+    "any",
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "329": {
+   "handler": "bw1_329",
+   "args": [
+    "any",
+    "var"
+   ],
+   "src": "analysis",
+   "flow": [
+    "wait"
+   ]
+  },
+  "330": {
+   "handler": "Scrcmd_Proc_FieldOpen?",
+   "args": [],
+   "src": "b2match:330,479,522,573,628,651"
+  },
+  "331": {
+   "handler": "Scrcmd_Proc_FieldClose?",
+   "args": [],
+   "src": "b2match:331,433"
+  },
+  "332": {
+   "handler": "Scrcmd_Network_GameCommTryBoot?",
+   "args": [],
+   "src": "b2match:316,332"
+  },
+  "333": {
+   "handler": "Scrcmd_ProcFld_CallRecordSystem",
+   "args": [
+    "any",
+    "var"
+   ],
+   "src": "b2match:333"
+  },
+  "334": {
+   "handler": "Scrcmd_Proc_CallBag",
+   "args": [
+    "any",
+    "var",
+    "var"
+   ],
+   "src": "b2match:334",
+   "flow": [
+    "wait"
+   ]
+  },
+  "335": {
+   "handler": "bw1_335",
+   "args": [
+    "var",
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "336": {
+   "handler": "Scrcmd_Proc_CallMailbox",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:336"
+  },
+  "337": {
+   "handler": "bw1_337",
+   "args": [
+    "any",
+    "any"
+   ],
+   "src": "analysis",
+   "flow": [
+    "wait"
+   ]
+  },
+  "338": {
+   "handler": "Scrcmd_ProcFld_CallGeonet",
+   "args": [],
+   "src": "b2match:338"
+  },
+  "339": {
+   "handler": "bw1_339",
+   "args": [
+    "var"
+   ],
+   "src": "analysis",
+   "flow": [
+    "wait"
+   ]
+  },
+  "340": {
+   "handler": "Scrcmd_Proc_Call3DDemo",
+   "args": [
+    "any",
+    "any"
+   ],
+   "src": "b2match:340"
+  },
+  "341": {
+   "handler": "bw1_341",
+   "args": [
+    "any"
+   ],
+   "src": "analysis",
+   "flow": [
+    "wait"
+   ]
+  },
+  "342": {
+   "handler": "Scrcmd_ProcFld_CallGameClear",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:342",
+   "flow": [
+    "end"
+   ]
+  },
+  "343": {
+   "handler": "bw1_343",
+   "args": [],
+   "src": "analysis"
+  },
+  "344": {
+   "handler": "bw1_344",
+   "args": [
+    "u16",
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "345": {
+   "handler": "bw1_345",
+   "args": [],
+   "src": "analysis"
+  },
+  "346": {
+   "handler": "bw1_346",
+   "args": [
+    "u16",
+    "any",
+    "any",
+    "u16"
+   ],
+   "src": "analysis"
+  },
+  "347": {
+   "handler": "Scrcmd_FieldActorAnimation_ActorAnimationInit",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:343"
+  },
+  "348": {
+   "handler": "Scrcmd_FieldActorAnimation_ActorAnimationFree",
+   "args": [],
+   "src": "b2match:344"
+  },
+  "349": {
+   "handler": "Scrcmd_FieldActorAnimation_ActorAnimationPlay",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:345"
+  },
+  "350": {
+   "handler": "Scrcmd_FieldActorAnimation_ActorAnimationWait",
+   "args": [],
+   "src": "b2match:346"
+  },
+  "351": {
+   "handler": "Scrcmd_Vm_FieldGetContinueFlag?",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:34,215,347,348,455,751"
+  },
+  "352": {
+   "handler": "Scrcmd_Vm_FieldGetContinueFlag?",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:34,215,347,348,455,751"
+  },
+  "353": {
+   "handler": "Scrcmd_Net_NetConnectWiFiClub?",
+   "args": [],
+   "src": "b2match:349,350"
+  },
+  "354": {
+   "handler": "Scrcmd_Net_NetConnectWiFiClub?",
+   "args": [],
+   "src": "b2match:349,350"
+  },
+  "355": {
+   "handler": "Scrcmd_Proc_Nop",
+   "args": [],
+   "src": "b2match:351"
+  },
+  "356": {
+   "handler": "Scrcmd_Proc_NetConnectWiFiBattle",
+   "args": [
+    "any",
+    "any"
+   ],
+   "src": "b2match:352"
+  },
+  "357": {
+   "handler": "Scrcmd_Proc_NetConnectBattleVideo",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:353"
+  },
+  "358": {
+   "handler": "Scrcmd_Net_NetConnectGTSNegotiation",
+   "args": [],
+   "src": "b2match:354"
+  },
+  "359": {
+   "handler": "bw1_359",
+   "args": [
+    "any",
+    "u8"
+   ],
+   "src": "analysis",
+   "flow": [
+    "end"
+   ]
+  },
+  "360": {
+   "handler": "bw1_360",
+   "args": [
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "361": {
+   "handler": "bw1_361",
+   "args": [
+    "u8",
+    "any",
+    "var"
+   ],
+   "src": "analysis"
+  },
+  "362": {
+   "handler": "bw1_362",
+   "args": [
+    "any",
+    "u8",
+    "var"
+   ],
+   "src": "analysis"
+  },
+  "363": {
+   "handler": "bw1_363",
+   "args": [
+    "any",
+    "any",
+    "any",
+    "var"
+   ],
+   "src": "analysis"
+  },
+  "364": {
+   "handler": "Scrcmd_Musical_MusicalAddProp",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:360"
+  },
+  "365": {
+   "handler": "Scrcmd_Musical_MusicalClearAudienceGift",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:361"
+  },
+  "366": {
+   "handler": "bw1_366",
+   "args": [
+    "var",
+    "var"
+   ],
+   "src": "analysis"
+  },
+  "367": {
+   "handler": "bw1_367",
+   "args": [],
+   "src": "analysis"
+  },
+  "368": {
+   "handler": "bw1_368",
+   "args": [
+    "var"
+   ],
+   "src": "analysis"
+  },
+  "369": {
+   "handler": "bw1_369",
+   "args": [],
+   "src": "analysis"
+  },
+  "370": {
+   "handler": "bw1_370",
+   "args": [],
+   "src": "analysis",
+   "flow": [
+    "wait"
+   ]
+  },
+  "371": {
+   "handler": "Scrcmd_ProcFld_CallRivalNameInput",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:655"
+  },
+  "372": {
+   "handler": "bw1_372",
+   "args": [
+    "var"
+   ],
+   "src": "analysis"
+  },
+  "373": {
+   "handler": "bw1_373",
+   "args": [
+    "var"
+   ],
+   "src": "analysis"
+  },
+  "374": {
+   "handler": "bw1_374",
+   "args": [
+    "var"
+   ],
+   "src": "analysis"
+  },
+  "375": {
+   "handler": "Scrcmd_Proc_FieldOpen?",
+   "args": [],
+   "src": "b2match:330,479,522,573,628,651"
+  },
+  "376": {
+   "handler": "bw1_376",
+   "args": [
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "377": {
+   "handler": "Scrcmd_Trainer_CallTrainerBattleEnd?",
+   "args": [],
+   "src": "b2match:142,373"
+  },
+  "378": {
+   "handler": "Scrcmd_GameState_CallTrainerLose?",
+   "args": [],
+   "src": "b2match:140,374",
+   "flow": [
+    "end"
+   ]
+  },
+  "379": {
+   "handler": "Scrcmd_GameState_WildBattleIsVictory",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:375"
+  },
+  "380": {
+   "handler": "Scrcmd_GameState_WildBattleGetResult",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:376"
+  },
+  "381": {
+   "handler": "Scrcmd_Encount_CallCaptureDemo",
+   "args": [],
+   "src": "b2match:377"
+  },
+  "382": {
+   "handler": "bw1_382",
+   "args": [],
+   "src": "analysis"
+  },
+  "383": {
+   "handler": "Scrcmd_Proc_GimmickSetNimbasaFlags",
+   "args": [
+    "var",
+    "var"
+   ],
+   "src": "b2match:379"
+  },
+  "384": {
+   "handler": "Scrcmd_Gym_RollerCoasterCallSwitch",
+   "args": [
+    "u16"
+   ],
+   "src": "b2match:380"
+  },
+  "385": {
+   "handler": "Scrcmd_Gym_RollerCoasterSetCarIntroSeen",
+   "args": [
+    "u16"
+   ],
+   "src": "b2match:381"
+  },
+  "386": {
+   "handler": "Scrcmd_Proc_GimmickSetNimbasaGym",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:602"
+  },
+  "387": {
+   "handler": "Scrcmd_Ndemo_NDemoReadyTalkMotion",
+   "args": [],
+   "src": "b2match:459"
+  },
+  "388": {
+   "handler": "bw1_388",
+   "args": [
+    "var"
+   ],
+   "src": "analysis"
+  },
+  "389": {
+   "handler": "Scrcmd_Gym_RollerCoasterCallSwitch",
+   "args": [
+    "u16"
+   ],
+   "src": "b2match:380"
+  },
+  "390": {
+   "handler": "Scrcmd_Proc_GimmickSetNimbasaGym",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:602"
+  },
+  "391": {
+   "handler": "bw1_391",
+   "args": [
+    "u16"
+   ],
+   "src": "analysis"
+  },
+  "392": {
+   "handler": "Scrcmd_Gym_RollerCoasterCallSwitch",
+   "args": [
+    "u16"
+   ],
+   "src": "b2match:380"
+  },
+  "393": {
+   "handler": "bw1_393",
+   "args": [
+    "u16"
+   ],
+   "src": "analysis"
+  },
+  "394": {
+   "handler": "Scrcmd_Sound_SEStop?",
+   "args": [],
+   "src": "b2match:167,390,571,589,678,680,681"
+  },
+  "395": {
+   "handler": "Scrcmd_Sound_SEStop?",
+   "args": [],
+   "src": "b2match:167,390,571,589,678,680,681"
+  },
+  "396": {
+   "handler": "bw1_396",
+   "args": [
+    "var"
+   ],
+   "src": "analysis"
+  },
+  "397": {
+   "handler": "bw1_397",
+   "args": [
+    "var"
+   ],
+   "src": "analysis"
+  },
+  "398": {
+   "handler": "Scrcmd_Gym_IcirrusGymCallSwitchAnim?",
+   "args": [
+    "u16"
+   ],
+   "src": "b2match:399,400,677,679"
+  },
+  "399": {
+   "handler": "bw1_399",
+   "args": [
+    "var",
+    "var",
+    "var",
+    "var",
+    "var",
+    "var",
+    "var",
+    "var"
+   ],
+   "src": "analysis"
+  },
+  "400": {
+   "handler": "Scrcmd_Gym_IcirrusGymCallSwitchAnim?",
+   "args": [
+    "u16"
+   ],
+   "src": "b2match:399,400,677,679"
+  },
+  "401": {
+   "handler": "bw1_401",
+   "args": [
+    "u16"
+   ],
+   "src": "analysis"
+  },
+  "402": {
+   "handler": "bw1_402",
+   "args": [
+    "u16"
+   ],
+   "src": "analysis"
+  },
+  "403": {
+   "handler": "Scrcmd_Gym_IcirrusGymCallSwitchAnim?",
+   "args": [
+    "u16"
+   ],
+   "src": "b2match:399,400,677,679"
+  },
+  "404": {
+   "handler": "Scrcmd_Gym_IcirrusGymCallSwitchAnim?",
+   "args": [
+    "u16"
+   ],
+   "src": "b2match:399,400,677,679"
+  },
+  "405": {
+   "handler": "Scrcmd_Gym_DriftveilLiftPlaceAtBottom?",
+   "args": [
+    "u16"
+   ],
+   "src": "b2match:391,401"
+  },
+  "406": {
+   "handler": "Scrcmd_Proc_GimmickResetOpelucid",
+   "args": [],
+   "src": "b2match:676"
+  },
+  "407": {
+   "handler": "Scrcmd_Gym_DriftveilGymCallElevator",
+   "args": [
+    "u16",
+    "u16"
+   ],
+   "src": "b2match:396"
+  },
+  "408": {
+   "handler": "Scrcmd_Gym_IcirrusGymCallSwitchAnim?",
+   "args": [
+    "u16"
+   ],
+   "src": "b2match:399,400,677,679"
+  },
+  "409": {
+   "handler": "Scrcmd_SpPokeGimmick_SpPokeWaitAnimEnd?",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:528,529"
+  },
+  "410": {
+   "handler": "bw1_410",
+   "args": [
+    "any",
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "411": {
+   "handler": "Scrcmd_ProcFld_CGearPowerOn",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:407"
+  },
+  "412": {
+   "handler": "Scrcmd_Field_FieldSubscreenChange",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:408"
+  },
+  "413": {
+   "handler": "Scrcmd_Field_FieldSubscreenReturn",
+   "args": [],
+   "src": "b2match:409"
+  },
+  "414": {
+   "handler": "bw1_414",
+   "args": [
+    "u16"
+   ],
+   "src": "analysis"
+  },
+  "415": {
+   "handler": "bw1_415",
+   "args": [
+    "u16"
+   ],
+   "src": "analysis"
+  },
+  "416": {
+   "handler": "Scrcmd_FldWipe3dobj_PlayFieldEffect?",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:411,412"
+  },
+  "417": {
+   "handler": "Scrcmd_FldWipe3dobj_PlayAlderFlyEffect",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:413"
+  },
+  "418": {
+   "handler": "bw1_418",
+   "args": [
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "419": {
+   "handler": "bw1_419",
+   "args": [
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "420": {
+   "handler": "bw1_420",
+   "args": [
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "421": {
+   "handler": "bw1_421",
+   "args": [],
+   "src": "analysis"
+  },
+  "422": {
+   "handler": "bw1_422",
+   "args": [],
+   "src": "analysis"
+  },
+  "423": {
+   "handler": "bw1_423",
+   "args": [
+    "u16",
+    "var"
+   ],
+   "src": "analysis"
+  },
+  "424": {
+   "handler": "bw1_424",
+   "args": [
+    "u16",
+    "u16"
+   ],
+   "src": "analysis"
+  },
+  "425": {
+   "handler": "Scrcmd_RoyalUnova_PleasureBoatGetRoomInfo",
+   "args": [
+    "any",
+    "u16",
+    "any",
+    "var"
+   ],
+   "src": "b2match:417"
+  },
+  "426": {
+   "handler": "bw1_426",
+   "args": [
+    "any",
+    "u16",
+    "u16",
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "427": {
+   "handler": "Scrcmd_RoyalUnova_CallRoyalUnovaView",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:418"
+  },
+  "428": {
+   "handler": "bw1_428",
+   "args": [],
+   "src": "analysis"
+  },
+  "429": {
+   "handler": "Scrcmd_Fade_FadeInBlackQ?",
+   "args": [],
+   "src": "b2match:419,424"
+  },
+  "430": {
+   "handler": "Scrcmd_Fade_FadeOutBlackQ",
+   "args": [],
+   "src": "b2match:420"
+  },
+  "431": {
+   "handler": "Scrcmd_Fade_FadeInWhiteQ",
+   "args": [],
+   "src": "b2match:421"
+  },
+  "432": {
+   "handler": "Scrcmd_Fade_FadeOutWhiteQ",
+   "args": [],
+   "src": "b2match:422"
+  },
+  "433": {
+   "handler": "Scrcmd_Vm_ABKeyWait?",
+   "args": [],
+   "src": "b2match:49,50,75,101,160,168,170,172,180,423",
+   "flow": [
+    "wait"
+   ]
+  },
+  "434": {
+   "handler": "Scrcmd_Fade_FadeInBlackQ?",
+   "args": [],
+   "src": "b2match:419,424"
+  },
+  "436": {
+   "handler": "Scrcmd_Fade_CallSeasonBanner",
+   "args": [],
+   "src": "b2match:426"
+  },
+  "437": {
+   "handler": "Scrcmd_Fade_FadeInBlack",
+   "args": [],
+   "src": "b2match:427"
+  },
+  "438": {
+   "handler": "Scrcmd_Fade_FadeOutBlack",
+   "args": [],
+   "src": "b2match:428"
+  },
+  "439": {
+   "handler": "Scrcmd_Fade_FadeInWhite",
+   "args": [],
+   "src": "b2match:429"
+  },
+  "440": {
+   "handler": "Scrcmd_Fade_FadeOutWhite",
+   "args": [],
+   "src": "b2match:430"
+  },
+  "441": {
+   "handler": "Scrcmd_FldBattle_RegisterAllowedSpecies",
+   "args": [
+    "any",
+    "var"
+   ],
+   "src": "b2match:431"
+  },
+  "442": {
+   "handler": "Scrcmd_FldBattle_CheckPartyRegulation",
+   "args": [
+    "any",
+    "var"
+   ],
+   "src": "b2match:432"
+  },
+  "443": {
+   "handler": "Scrcmd_Proc_FieldClose?",
+   "args": [],
+   "src": "b2match:331,433"
+  },
+  "444": {
+   "handler": "Scrcmd_Encount_SpawnMovePokemonIfInactive",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:434"
+  },
+  "445": {
+   "handler": "Scrcmd_SpPokeGimmick_ReadSaveByte",
+   "args": [
+    "any",
+    "var"
+   ],
+   "src": "b2match:435"
+  },
+  "446": {
+   "handler": "Scrcmd_PokemonMisc_FieldTradeStart",
+   "args": [
+    "any",
+    "any"
+   ],
+   "src": "b2match:436"
+  },
+  "447": {
+   "handler": "bw1_447",
+   "args": [
+    "var",
+    "any",
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "448": {
+   "handler": "bw1_448",
+   "args": [],
+   "src": "analysis"
+  },
+  "449": {
+   "handler": "bw1_449",
+   "args": [
+    "u8",
+    "var"
+   ],
+   "src": "analysis"
+  },
+  "450": {
+   "handler": "bw1_450",
+   "args": [],
+   "src": "analysis"
+  },
+  "451": {
+   "handler": "bw1_451",
+   "args": [],
+   "src": "analysis"
+  },
+  "452": {
+   "handler": "bw1_452",
+   "args": [
+    "any",
+    "var"
+   ],
+   "src": "analysis"
+  },
+  "453": {
+   "handler": "bw1_453",
+   "args": [
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "454": {
+   "handler": "bw1_454",
+   "args": [
+    "var",
+    "var",
+    "var"
+   ],
+   "src": "analysis"
+  },
+  "455": {
+   "handler": "bw1_455",
+   "args": [],
+   "src": "analysis"
+  },
+  "456": {
+   "handler": "Scrcmd_Proc_FieldClose?",
+   "args": [],
+   "src": "b2match:331,433"
+  },
+  "457": {
+   "handler": "bw1_457",
+   "args": [
+    "var",
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "458": {
+   "handler": "Scrcmd_Proc_GimmickResetOpelucid",
+   "args": [],
+   "src": "b2match:676"
+  },
+  "459": {
+   "handler": "bw1_459",
+   "args": [
+    "u32"
+   ],
+   "src": "analysis"
+  },
+  "460": {
+   "handler": "Scrcmd_Misc_ElevatorBuildListMenu",
+   "args": [],
+   "src": "b2match:450"
+  },
+  "461": {
+   "handler": "Scrcmd_Misc_ElevatorChangeMap",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:451"
+  },
+  "462": {
+   "handler": "Scrcmd_PokemonMisc_PokeDexIsComplete",
+   "args": [
+    "var",
+    "any"
+   ],
+   "src": "b2match:452"
+  },
+  "463": {
+   "handler": "bw1_463",
+   "args": [
+    "any",
+    "var",
+    "var"
+   ],
+   "src": "analysis"
+  },
+  "464": {
+   "handler": "Scrcmd_Pokemon_PokePartyRecoverAll?",
+   "args": [],
+   "src": "b2match:260,456,572,603,617,720"
+  },
+  "465": {
+   "handler": "Scrcmd_Vm_FieldGetContinueFlag?",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:34,215,347,348,455,751"
+  },
+  "466": {
+   "handler": "Scrcmd_Pokemon_PokePartyRecoverAll?",
+   "args": [],
+   "src": "b2match:260,456,572,603,617,720"
+  },
+  "467": {
+   "handler": "Scrcmd_Ndemo_NDemoStart",
+   "args": [
+    "u16",
+    "u16",
+    "u16"
+   ],
+   "src": "b2match:457"
+  },
+  "468": {
+   "handler": "Scrcmd_Ndemo_NDemoEnd",
+   "args": [],
+   "src": "b2match:458"
+  },
+  "469": {
+   "handler": "Scrcmd_Ndemo_NDemoReadyTalkMotion",
+   "args": [],
+   "src": "b2match:459"
+  },
+  "470": {
+   "handler": "Scrcmd_Misc_ElevatorGetMysteryEntryCount",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:460"
+  },
+  "471": {
+   "handler": "Scrcmd_Misc_ElevatorRegisterBirthdayEntry",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:461"
+  },
+  "472": {
+   "handler": "Scrcmd_Leaves_GetWifiHistoryCountryCount",
+   "args": [
+    "any",
+    "var"
+   ],
+   "src": "b2match:727"
+  },
+  "473": {
+   "handler": "Scrcmd_Leaves_MarkPartnerCandidate",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:728"
+  },
+  "474": {
+   "handler": "Scrcmd_Leaves_UnityTowerGetVisitorParam",
+   "args": [
+    "any",
+    "var"
+   ],
+   "src": "b2match:729"
+  },
+  "475": {
+   "handler": "Scrcmd_Leaves_UnityTowerSetRatingLevel?",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:730,734"
+  },
+  "476": {
+   "handler": "Scrcmd_Leaves_UnityTowerSetFloor",
+   "args": [
+    "any",
+    "any"
+   ],
+   "src": "b2match:731"
+  },
+  "477": {
+   "handler": "Scrcmd_UnityTower_UnityTowerGetTrainerClass",
+   "args": [
+    "u16",
+    "var"
+   ],
+   "src": "b2match:462"
+  },
+  "478": {
+   "handler": "Scrcmd_UnityTower_UnityTowerGetStateParam",
+   "args": [
+    "any",
+    "var"
+   ],
+   "src": "b2match:463"
+  },
+  "479": {
+   "handler": "Scrcmd_Leaves_UnityTowerInitVisitorMessage",
+   "args": [
+    "any",
+    "u16",
+    "var"
+   ],
+   "src": "b2match:732"
+  },
+  "480": {
+   "handler": "Scrcmd_UnityTower_UnityTowerCallFloorSelect",
+   "args": [
+    "any",
+    "var",
+    "var",
+    "var"
+   ],
+   "src": "b2match:464"
+  },
+  "481": {
+   "handler": "Scrcmd_Leaves_UnityTowerGetVisitorCount?",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:733,735"
+  },
+  "482": {
+   "handler": "Scrcmd_Leaves_UnityTowerSetRatingLevel?",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:730,734"
+  },
+  "483": {
+   "handler": "Scrcmd_Leaves_UnityTowerGetVisitorCount?",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:733,735"
+  },
+  "484": {
+   "handler": "Scrcmd_PokemonMisc_MoveTutorCheckParty",
+   "args": [
+    "any",
+    "var"
+   ],
+   "src": "b2match:465"
+  },
+  "485": {
+   "handler": "Scrcmd_PokemonMisc_MoveTutorCheckPkm",
+   "args": [
+    "any",
+    "any",
+    "var"
+   ],
+   "src": "b2match:466"
+  },
+  "486": {
+   "handler": "Scrcmd_PokemonMisc_MoveTutorGetMoveID",
+   "args": [
+    "any",
+    "any",
+    "var"
+   ],
+   "src": "b2match:467"
+  },
+  "487": {
+   "handler": "bw1_487",
+   "args": [
+    "any",
+    "var",
+    "var"
+   ],
+   "src": "analysis"
+  },
+  "488": {
+   "handler": "Scrcmd_Pokemon_MoveReminderCheckPkm",
+   "args": [
+    "var",
+    "any"
+   ],
+   "src": "b2match:469"
+  },
+  "489": {
+   "handler": "Scrcmd_Proc_MoveReminderCallMoveSelect",
+   "args": [
+    "var",
+    "any"
+   ],
+   "src": "b2match:470"
+  },
+  "490": {
+   "handler": "Scrcmd_GameState_ObjInitPointGPos?",
+   "args": [
+    "any",
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "b2match:471,472"
+  },
+  "491": {
+   "handler": "Scrcmd_GameState_ObjInitPointGPos?",
+   "args": [
+    "any",
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "b2match:471,472"
+  },
+  "492": {
+   "handler": "Scrcmd_GameState_ObjInitNPCGPos",
+   "args": [
+    "any",
+    "any",
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "b2match:473"
+  },
+  "493": {
+   "handler": "Scrcmd_PhraseSelect_CallPhraseSelect",
+   "args": [
+    "any",
+    "var",
+    "var",
+    "var"
+   ],
+   "src": "b2match:474"
+  },
+  "494": {
+   "handler": "bw1_494",
+   "args": [
+    "any",
+    "var"
+   ],
+   "src": "analysis"
+  },
+  "495": {
+   "handler": "Scrcmd_Musical_DreamWorldItems",
+   "args": [
+    "any",
+    "var"
+   ],
+   "src": "b2match:476"
+  },
+  "496": {
+   "handler": "bw1_496",
+   "args": [
+    "any",
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "497": {
+   "handler": "Scrcmd_FldeffCut_PassPowerPopDepletedID",
+   "args": [
+    "var",
+    "var"
+   ],
+   "src": "b2match:478"
+  },
+  "498": {
+   "handler": "Scrcmd_Proc_FieldOpen?",
+   "args": [],
+   "src": "b2match:330,479,522,573,628,651"
+  },
+  "499": {
+   "handler": "Scrcmd_Stadium_StadiumSetupActorsDouble",
+   "args": [
+    "any",
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "b2match:480"
+  },
+  "500": {
+   "handler": "bw1_500",
+   "args": [],
+   "src": "analysis"
+  },
+  "501": {
+   "handler": "Scrcmd_Stadium_StadiumFreeTrainerTable",
+   "args": [],
+   "src": "b2match:482"
+  },
+  "502": {
+   "handler": "Scrcmd_Stadium_StadiumSetupActorSingle",
+   "args": [
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "b2match:483"
+  },
+  "503": {
+   "handler": "Scrcmd_Stadium_StadiumSetupActorsTriple",
+   "args": [
+    "any",
+    "any",
+    "any",
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "b2match:484"
+  },
+  "504": {
+   "handler": "bw1_504",
+   "args": [],
+   "src": "analysis"
+  },
+  "505": {
+   "handler": "Scrcmd_TrialHouse_TrialHouseWorkInit",
+   "args": [],
+   "src": "b2match:486"
+  },
+  "506": {
+   "handler": "Scrcmd_TrialHouse_TrialHouseWorkDelete",
+   "args": [],
+   "src": "b2match:487"
+  },
+  "507": {
+   "handler": "Scrcmd_TrialHouse_TrialHousePrepareParty?",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:488,493"
+  },
+  "508": {
+   "handler": "Scrcmd_TrialHouse_TrialHouseCallTeamSelect",
+   "args": [
+    "any",
+    "any",
+    "var"
+   ],
+   "src": "b2match:489"
+  },
+  "509": {
+   "handler": "Scrcmd_TrialHouse_TrialHouseSetTrainer",
+   "args": [
+    "any",
+    "var"
+   ],
+   "src": "b2match:490"
+  },
+  "510": {
+   "handler": "Scrcmd_TrialHouse_TrialHouseMsgDisp",
+   "args": [
+    "any",
+    "any"
+   ],
+   "src": "b2match:491"
+  },
+  "511": {
+   "handler": "Scrcmd_TrialHouse_TrialHouseStartBattle",
+   "args": [],
+   "src": "b2match:492"
+  },
+  "512": {
+   "handler": "Scrcmd_TrialHouse_TrialHousePrepareParty?",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:488,493"
+  },
+  "513": {
+   "handler": "Scrcmd_TrialHouse_TrialHouseSetBattleTestRank",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:494"
+  },
+  "514": {
+   "handler": "Scrcmd_TrialHouse_TrialHouseGetBattleTestRank",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:495"
+  },
+  "515": {
+   "handler": "bw1_515",
+   "args": [
+    "var"
+   ],
+   "src": "analysis"
+  },
+  "516": {
+   "handler": "Scrcmd_TrialHouse_TrialHouseCalcPointsStars",
+   "args": [
+    "var",
+    "var"
+   ],
+   "src": "b2match:497"
+  },
+  "517": {
+   "handler": "Scrcmd_TrialHouse_TrialHouseGetExaminationType",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:498"
+  },
+  "518": {
+   "handler": "bw1_518",
+   "args": [
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "519": {
+   "handler": "Scrcmd_TrialHouse_TrialHouseCallResults",
+   "args": [
+    "any",
+    "any"
+   ],
+   "src": "b2match:500"
+  },
+  "520": {
+   "handler": "Scrcmd_TrialHouse_TrialHouseGetRecordMask",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:501"
+  },
+  "521": {
+   "handler": "Scrcmd_PhraseInput_CheckWifiListFlags",
+   "args": [
+    "any",
+    "any",
+    "any",
+    "var"
+   ],
+   "src": "b2match:502"
+  },
+  "522": {
+   "handler": "Scrcmd_PhraseInput_WifiListOperation",
+   "args": [
+    "any",
+    "any",
+    "any",
+    "var"
+   ],
+   "src": "b2match:503"
+  },
+  "523": {
+   "handler": "Scrcmd_PhraseInput_SetWifiFriendNameWord",
+   "args": [
+    "any",
+    "any"
+   ],
+   "src": "b2match:504"
+  },
+  "524": {
+   "handler": "Scrcmd_Field_CheckPmsWordPair",
+   "args": [
+    "any",
+    "any",
+    "any",
+    "var"
+   ],
+   "src": "b2match:505"
+  },
+  "525": {
+   "handler": "Scrcmd_PepQuiz_PepQuizGenerate",
+   "args": [
+    "any",
+    "var",
+    "var",
+    "var"
+   ],
+   "src": "b2match:506"
+  },
+  "526": {
+   "handler": "bw1_526",
+   "args": [
+    "any",
+    "var"
+   ],
+   "src": "analysis"
+  },
+  "527": {
+   "handler": "bw1_527",
+   "args": [
+    "any",
+    "any",
+    "var"
+   ],
+   "src": "analysis"
+  },
+  "528": {
+   "handler": "Scrcmd_Survey_SurveyStart",
+   "args": [
+    "any",
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "b2match:509"
+  },
+  "529": {
+   "handler": "bw1_529",
+   "args": [],
+   "src": "analysis"
+  },
+  "530": {
+   "handler": "Scrcmd_Survey_SurveyGetCurrentQuestionID?",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:511,523"
+  },
+  "531": {
+   "handler": "Scrcmd_Survey_SurveyGetCurrentAnswerIDs",
+   "args": [
+    "var",
+    "var",
+    "var"
+   ],
+   "src": "b2match:512"
+  },
+  "532": {
+   "handler": "bw1_532",
+   "args": [
+    "any",
+    "var"
+   ],
+   "src": "analysis"
+  },
+  "533": {
+   "handler": "bw1_533",
+   "args": [
+    "any",
+    "var"
+   ],
+   "src": "analysis"
+  },
+  "534": {
+   "handler": "Scrcmd_Survey_SurveyGetCurrentRemaining",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:515"
+  },
+  "535": {
+   "handler": "Scrcmd_Survey_SurveyGetTime?",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:516,686"
+  },
+  "536": {
+   "handler": "Scrcmd_ProcFld_CallGreetingPhraseInput",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:517"
+  },
+  "537": {
+   "handler": "Scrcmd_ProcFld_CallThanksPhraseInput",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:518"
+  },
+  "538": {
+   "handler": "bw1_538",
+   "args": [
+    "u8"
+   ],
+   "src": "analysis"
+  },
+  "539": {
+   "handler": "bw1_539",
+   "args": [
+    "u8"
+   ],
+   "src": "analysis"
+  },
+  "540": {
+   "handler": "Scrcmd_Survey_SurveyWriteOwnAnswer",
+   "args": [
+    "any",
+    "any"
+   ],
+   "src": "b2match:521"
+  },
+  "541": {
+   "handler": "Scrcmd_Proc_FieldOpen?",
+   "args": [],
+   "src": "b2match:330,479,522,573,628,651"
+  },
+  "542": {
+   "handler": "Scrcmd_Survey_SurveyGetCurrentQuestionID?",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:511,523"
+  },
+  "543": {
+   "handler": "Scrcmd_Survey_SurveyRaiseRank",
+   "args": [],
+   "src": "b2match:524"
+  },
+  "544": {
+   "handler": "bw1_544",
+   "args": [
+    "any",
+    "any",
+    "var",
+    "var"
+   ],
+   "src": "analysis"
+  },
+  "545": {
+   "handler": "Scrcmd_SpPokeGimmick_SpPokeJump",
+   "args": [
+    "any",
+    "any",
+    "any",
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "b2match:526"
+  },
+  "546": {
+   "handler": "Scrcmd_SpPokeGimmick_SpPokeAppear",
+   "args": [
+    "any",
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "b2match:527"
+  },
+  "547": {
+   "handler": "Scrcmd_SpPokeGimmick_SpPokeWaitAnimEnd?",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:528,529"
+  },
+  "548": {
+   "handler": "Scrcmd_SpPokeGimmick_SpPokeWaitAnimEnd?",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:528,529"
+  },
+  "549": {
+   "handler": "Scrcmd_ActorMove_ActorMoveToHeight",
+   "args": [
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "b2match:530"
+  },
+  "550": {
+   "handler": "Scrcmd_ActorMove_ActorHoldPos",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:531"
+  },
+  "551": {
+   "handler": "bw1_551",
+   "args": [
+    "any",
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "552": {
+   "handler": "bw1_552",
+   "args": [
+    "any",
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "553": {
+   "handler": "Scrcmd_PokeDisp_IsOneShotDRObtained",
+   "args": [
+    "any",
+    "var"
+   ],
+   "src": "b2match:534"
+  },
+  "554": {
+   "handler": "bw1_554",
+   "args": [
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "555": {
+   "handler": "bw1_555",
+   "args": [
+    "any",
+    "var"
+   ],
+   "src": "analysis"
+  },
+  "556": {
+   "handler": "bw1_556",
+   "args": [
+    "any",
+    "var"
+   ],
+   "src": "analysis"
+  },
+  "557": {
+   "handler": "Scrcmd_EntreeForest_WordSetLoadEntreeForestPkmName",
+   "args": [
+    "any",
+    "any"
+   ],
+   "src": "b2match:538"
+  },
+  "558": {
+   "handler": "bw1_558",
+   "args": [],
+   "src": "analysis"
+  },
+  "559": {
+   "handler": "Scrcmd_EntreeForest_EntreeForestStartBattle",
+   "args": [
+    "any",
+    "var"
+   ],
+   "src": "b2match:540"
+  },
+  "560": {
+   "handler": "bw1_560",
+   "args": [
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "561": {
+   "handler": "bw1_561",
+   "args": [
+    "var"
+   ],
+   "src": "analysis"
+  },
+  "562": {
+   "handler": "Scrcmd_GameState_SeasonTrainerGetObjCode?",
+   "args": [
+    "any",
+    "var"
+   ],
+   "src": "b2match:543,544"
+  },
+  "563": {
+   "handler": "Scrcmd_GameState_SeasonTrainerGetObjCode?",
+   "args": [
+    "any",
+    "var"
+   ],
+   "src": "b2match:543,544"
+  },
+  "564": {
+   "handler": "Scrcmd_Misc_AnvilleTrainGetModelID",
+   "args": [
+    "any",
+    "var"
+   ],
+   "src": "b2match:545"
+  },
+  "565": {
+   "handler": "Scrcmd_Misc_AnvilleTrainGetDailyIndex",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:546"
+  },
+  "566": {
+   "handler": "Scrcmd_PokemonMisc_PokePartyGetHiddenPowerType",
+   "args": [
+    "var",
+    "any"
+   ],
+   "src": "b2match:547"
+  },
+  "567": {
+   "handler": "Scrcmd_PokemonMisc_PokePartyGetIV",
+   "args": [
+    "any",
+    "any",
+    "var"
+   ],
+   "src": "b2match:548"
+  },
+  "568": {
+   "handler": "Scrcmd_PokemonMisc_ItemGetRandomOwnedTMMove",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:549"
+  },
+  "569": {
+   "handler": "Scrcmd_Enceff_StartCountOtherOtIdsTask",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:550"
+  },
+  "570": {
+   "handler": "Scrcmd_PokeDisp_RecordAdd",
+   "args": [
+    "any",
+    "any"
+   ],
+   "src": "b2match:551"
+  },
+  "571": {
+   "handler": "Scrcmd_PokeDisp_RecordGet",
+   "args": [
+    "any",
+    "var"
+   ],
+   "src": "b2match:552"
+  },
+  "572": {
+   "handler": "Scrcmd_Sound_SEStop?",
+   "args": [],
+   "src": "b2match:167,390,571,589,678,680,681"
+  },
+  "573": {
+   "handler": "bw1_573",
+   "args": [
+    "any",
+    "var"
+   ],
+   "src": "analysis"
+  },
+  "574": {
+   "handler": "Scrcmd_PokeDisp_StartSwapNpcEvent",
+   "args": [
+    "any",
+    "any"
+   ],
+   "src": "b2match:555"
+  },
+  "575": {
+   "handler": "bw1_575",
+   "args": [],
+   "src": "analysis"
+  },
+  "576": {
+   "handler": "bw1_576",
+   "args": [
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "577": {
+   "handler": "Scrcmd_FieldActor_SetActorZoneDeleteOff",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:558"
+  },
+  "578": {
+   "handler": "Scrcmd_PokemonMisc_WordSetLoadPastTradePkmName",
+   "args": [
+    "any",
+    "any"
+   ],
+   "src": "b2match:559"
+  },
+  "579": {
+   "handler": "bw1_579",
+   "args": [
+    "u16",
+    "u16"
+   ],
+   "src": "analysis",
+   "flow": [
+    "wait"
+   ]
+  },
+  "580": {
+   "handler": "bw1_580",
+   "args": [
+    "var"
+   ],
+   "src": "analysis"
+  },
+  "581": {
+   "handler": "Scrcmd_PokemonMisc_ControlLegendMon",
+   "args": [
+    "any",
+    "var"
+   ],
+   "src": "b2match:562"
+  },
+  "582": {
+   "handler": "Scrcmd_Leaves_UnityTowerGetVisitorCountry",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:563"
+  },
+  "583": {
+   "handler": "Scrcmd_FieldActor_ActorFallDownToXZ",
+   "args": [
+    "any",
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "b2match:564"
+  },
+  "584": {
+   "handler": "Scrcmd_Sound_BGMPlayEx",
+   "args": [
+    "u16",
+    "u16"
+   ],
+   "src": "b2match:565"
+  },
+  "585": {
+   "handler": "bw1_585",
+   "args": [
+    "any",
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "586": {
+   "handler": "bw1_586",
+   "args": [
+    "any",
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "587": {
+   "handler": "Scrcmd_Sound_BGMChangeMapEx",
+   "args": [
+    "u16"
+   ],
+   "src": "b2match:568"
+  },
+  "588": {
+   "handler": "Scrcmd_FieldActor_CheckPlayerFormModel",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:569"
+  },
+  "589": {
+   "handler": "Scrcmd_Sound_PokeVoicePlay",
+   "args": [
+    "any",
+    "any"
+   ],
+   "src": "b2match:570"
+  },
+  "590": {
+   "handler": "Scrcmd_Sound_SEStop?",
+   "args": [],
+   "src": "b2match:167,390,571,589,678,680,681"
+  },
+  "591": {
+   "handler": "Scrcmd_Pokemon_PokePartyRecoverAll?",
+   "args": [],
+   "src": "b2match:260,456,572,603,617,720"
+  },
+  "592": {
+   "handler": "Scrcmd_Proc_FieldOpen?",
+   "args": [],
+   "src": "b2match:330,479,522,573,628,651"
+  },
+  "593": {
+   "handler": "Scrcmd_DayCare_DayCareGetSexForNamePrint",
+   "args": [
+    "var",
+    "any",
+    "any"
+   ],
+   "src": "b2match:574"
+  },
+  "594": {
+   "handler": "Scrcmd_PlaceName_CallPlaceNameDisp",
+   "args": [],
+   "src": "b2match:575"
+  },
+  "595": {
+   "handler": "Scrcmd_Sound_FadeBgmVolume",
+   "args": [
+    "any",
+    "any"
+   ],
+   "src": "b2match:576"
+  },
+  "596": {
+   "handler": "Scrcmd_Sound_RestoreBgmVolume",
+   "args": [
+    "any"
+   ],
+   "src": "b2match:577"
+  },
+  "597": {
+   "handler": "bw1_597",
+   "args": [
+    "any",
+    "any",
+    "any",
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "598": {
+   "handler": "bw1_598",
+   "args": [
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "analysis"
+  },
+  "599": {
+   "handler": "bw1_599",
+   "args": [],
+   "src": "analysis"
+  },
+  "600": {
+   "handler": "bw1_600",
+   "args": [],
+   "src": "analysis"
+  },
+  "601": {
+   "handler": "Scrcmd_Sound_BGMPlay?",
+   "args": [
+    "u16"
+   ],
+   "src": "b2match:152,582"
+  },
+  "602": {
+   "handler": "Scrcmd_Mapchange_MapChangeWarpRail?",
+   "args": [
+    "u16",
+    "u16",
+    "u16",
+    "u16",
+    "u16"
+   ],
+   "src": "b2match:192,583"
+  },
+  "603": {
+   "handler": "Scrcmd_FieldActor_PlayerMoveToYAsync?",
+   "args": [
+    "any",
+    "any",
+    "any",
+    "any"
+   ],
+   "src": "b2match:118,584"
+  },
+  "604": {
+   "handler": "bw1_604",
+   "args": [
+    "var",
+    "var",
+    "var",
+    "var",
+    "var",
+    "var"
+   ],
+   "src": "analysis"
+  },
+  "605": {
+   "handler": "Scrcmd_FieldActor_PlayerGetDir?",
+   "args": [
+    "var"
+   ],
+   "src": "b2match:110,205,206,207,586"
+  },
+  "606": {
+   "handler": "bw1_606",
+   "args": [],
+   "src": "analysis"
+  },
+  "607": {
+   "handler": "Scrcmd_Sound_BGMAmbienceResume",
+   "args": [],
+   "src": "b2match:588"
+  },
+  "608": {
+   "handler": "Scrcmd_Sound_SEStop?",
+   "args": [],
+   "src": "b2match:167,390,571,589,678,680,681"
+  }
+ }
+}

@@ -1,8 +1,34 @@
 # Platinum
 
-* `Platinum_UnNerf_Full.xdelta` — the full un-nerf build as a whole-ROM delta, made from the US `Platinum.nds` dump SHA-1 `c5072bf51a5ecc51ade99d3506c023f5bac3eeb3`; it also decodes from the No-Intro rev 0 dump (`ce81046eda7d232513069519cb2085349896dec7`, the same game with header padding filled) and gives the same ROM. Rev 1 is not supported.
-* `README_fullhackmons_allmodes.md`, `README_6pokemon.md`, `README_arceus_formtype.md` — what the build contains and the pret source patches (`*.patch`) it was built from.
-* `bps/` — the same target as a BPS keyed to the `c5072bf5...` dump (`Platinum_UnNerf_Full.bps`), a BPS keyed to the No-Intro rev 0 dump (`Platinum_UnNerf_Full.rev0.bps`), plus an xdelta without secondary compression that decodes from either. Expected dump and target hashes: `bps/SOURCES.md`.
+One patch, one ROM (UNTESTED DRAFT, 2026-12-08: built from the builders in one pass, checked on an emulator core and in an ARM emulator; nobody has played it).
+
+* `Platinum_UnNerf_Full.xdelta` - the whole ROM as a delta from the US `Platinum.nds` dump SHA-1 `c5072bf51a5ecc51ade99d3506c023f5bac3eeb3`; it also decodes from the No-Intro rev 0 dump (`ce81046eda7d232513069519cb2085349896dec7`) to the same ROM. Rev 1 is not supported.
+* `bps/Platinum_UnNerf_Full.bps` (from `c5072bf5`), `bps/Platinum_UnNerf_Full.rev0.bps` (from the No-Intro rev 0 dump), `bps/Platinum_UnNerf_Full.nocomp.xdelta` (no secondary compression, decodes from either).
+
+Output: `Platinum_UnNerf_Full.nds`, 134217728 bytes, SHA-1 `2bfb49df828b9e6ab2d154a932a8c58ef3849672`, CRC32 `6FF8D0E1` (was `1086d5dc4cda7206557ce8abb97deb88fa8b07cf`).
+
+## What is in it (one line each in `STEPS` of `../block-sources/nds-gen4-5/builders/unified/pt.py`; delete a line to leave that feature out)
+
+1. `UNNERF` - the full Un-Nerf (ban list, clauses, Soul Dew, Arceus form typing, 6-Pokemon Tower singles, AbilityLock, forme persistence; the pret source patches beside this file). The compiled build `15f1441d...` is kept as `unified/pt/Platinum_UnNerf_Full.15f1441d.xdelta`.
+2. `CATCHEVERY` - Diamond- and Pearl-only wild Pokemon are wild in Platinum (details below).
+3. `TAKEALL` - all three starters from the Route 201 briefcase; both fossils in the Underground.
+4. `SELFTRADE` - trade with yourself at the Oreburgh City trader (trade evolutions run).
+5. `POSTGAME` - after the Champion: TMs and items come back, legendaries and statics come back (Uxie, Azelf, Giratina, Regigigas, the Regis, Heatran, Dialga/Palkia, Mesprit, Cresselia, the birds, Rotom), the deliveryman gives the Member Card, Oak's Letter, Secret Key, Azure Flute and a Manaphy Egg, so Darkrai, Shaymin and Arceus open after the Champion. No National Dex gate. Rebuilt from the post-game script source over this ROM; the Route 201 and Oreburgh scripts keep the take-all changes.
+6. `LEVEL255` - levels up to 255; experience follows each curve. The summary and battle party screens show levels 128-255 correctly.
+7. `EVTOTAL` - the 510 EV total becomes 1530 (255 in every stat).
+8. `FACILITY255` - Battle Frontier singles/doubles at level 255 for both sides (multi keeps the retail rule).
+9. `FACILITYHACKMONS` - Frontier opponents get hackmons sets generated in the game (LIVE).
+10. `REMATCH` - after the Champion, gym leaders, Elite Four and Champion can be rebattled with generated teams (LIVE); team level by rematches won: 100, 100, 150, 200, 250, 255.
+11. `PCEVENTS` - the Poke Mart deliveryman hands out real English event Pokemon the save has not received (21 cards); after the Champion, when none is left, he gives the post-game items above.
+12. `GYMTEAMS` - first-fight type-themed hackmons teams for the 8 leaders, the Elite Four and the Champion, level 255.
+
+255 / EV bypass: in (steps 6 and 7).
+
+Rebuild: `python3 unified/pt.py <c5072bf5 or rev 0 dump> <out.nds> --work <dir> --pret <pret pokeplatinum 79f40c44 checkout> --pkl <PKHeX mgdb/wc4.pkl> --events <events folder> --xdelta3 <xdelta3>` with a python that has ndspy 4.2.0, plus arm-none-eabi tools and gcc; the REMATCH/FACILITYHACKMONS data folder `rematch/` (generator tables) must sit in `builders/`. Same input, same output.
+
+Old add-ons, post-game drafts, Un-Nerf C subsets and the PC events layer are in `history/`; they do not apply to this ROM.
+
+Below: history of the earlier steps.
 
 ## Take every choice and trade with yourself (2026-12-08, untested)
 

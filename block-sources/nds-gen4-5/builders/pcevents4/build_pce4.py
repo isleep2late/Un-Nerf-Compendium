@@ -52,17 +52,45 @@ def load_rows(tsv, pkl, synth_base=SYNTH_BASE, lang=None):
     return rows, dup
 
 
-def table_blob(rows, magic=MAGIC):
+def table_blob(rows, magic=MAGIC, ids_only=False):
     b = bytearray(struct.pack('<4I', magic, len(rows), 0, 0))
     for cid, typ, pgt, _, _ in rows:
-        b += struct.pack('<HH', cid, typ) + pgt
+        b += struct.pack('<HH', cid, typ) + (b'' if ids_only else pgt)
     return bytes(b)
 
 
-def compile_cave(g, cave, table, work):
+NREAD_BY_ID = bytes.fromhex('18b581b0049c00948c00')
+
+
+def narc_host(d, a, ram, path):
+    sys.path.insert(0, os.path.join(HERE, '..', 'postgame', 'dp'))
+    import romfs
+    hits = [o for o in range(0, len(a) - 0x18, 2) if a[o:o + 10] == NREAD_BY_ID and a[o + 10] == 3 and a[o + 11] == 0x49]
+    if len(hits) != 1:
+        raise SystemExit('ReadFromNarcMemberByIdPair found %d times' % len(hits))
+    o = hits[0]
+    lst = u32(a, ((o + 10 + 4) & ~3) + 3 * 4)
+    names = []
+    for k in range(0, 1000):
+        q = u32(a, lst - ram + 4 * k)
+        if not ram <= q < ram + len(a):
+            break
+        e = a.index(b'\0', q - ram)
+        names.append(bytes(a[q - ram:e]).decode('ascii', 'replace'))
+    if names.count(path) != 1:
+        raise SystemExit('%s is %d times in the NARC list' % (path, names.count(path)))
+    fid = romfs.fnt_lookup(d, path)
+    s, e = romfs.fat_entry(d, fid)
+    files, btnf, head = romfs.narc_unpack(bytes(d[s:e]))
+    return dict(nread=ram + o, narc_id=names.index(path), fid=fid, files=files, btnf=btnf, head=head, romfs=romfs)
+
+
+def compile_cave(g, cave, table, work, host=None):
     src = os.path.join(HERE, 'src', g.get('src', 'pce4.c'))
     obj = os.path.join(work, 'pce4.o')
     defs = ['-DA_SMG=0x%X' % g['smg'], '-DA_RANDOM=0x%X' % g['random'], '-DA_FREEINT=0x%X' % g['freeint']]
+    if host:
+        defs += ['-DA_NREAD=0x%X' % host['nread'], '-DNARC_ID=%d' % host['narc_id'], '-DNARC_FILE=%d' % len(host['files'])]
     if 'checksum' in g:
         defs += ['-DA_CHECKSUM=0x%X' % g['checksum'], '-DSAVE_ENTRY=%d' % g['save_entry'], '-DTYPE_MAX=%d' % g['type_max']]
     subprocess.run(['arm-none-eabi-gcc', '-mcpu=arm946e-s', '-mthumb', '-Os', '-ffreestanding', '-fno-builtin',
@@ -139,18 +167,26 @@ def thumb_jump(target):
     return bytes.fromhex('004b1847') + struct.pack('<I', target | 1)
 
 
-def build(rom, g, rows, work, plant=None):
+def build(rom, g, rows, work, plant=None, table_narc=None):
     d = bytearray(rom)
     h = header(d)
     ram = h['arm9_ram']
     a, mp = arm9_plain(d)
     a = bytearray(a)
+    host = None
+    if table_narc:
+        if g.get('src') != 'pce4dp.c':
+            raise SystemExit('--table-narc is only written for Diamond and Pearl')
+        host = narc_host(d, a, ram, table_narc)
+        narc = host['romfs'].narc_pack(host['files'] + [b''.join(r[2] for r in rows)], host['btnf'], host['head'])
+        d = bytearray(host['romfs'].replace_file(bytes(d), host['fid'], narc)[0])
+        h = header(d)
     for site in ('hook_get', 'hook_free'):
         o = g[site] - ram
         if o % 4:
             raise SystemExit('hook not word aligned')
     cave, lit = find_cave(a, ram)
-    blob, syms = compile_cave(g, cave, table_blob(rows, MAGIC ^ (plant == 'magic')), work)
+    blob, syms = compile_cave(g, cave, table_blob(rows, MAGIC ^ (plant == 'magic'), host is not None), work, host)
     lst = u32(a, mp) - ram
     start = u32(a, mp + 8) - ram
     dest, size, bss = struct.unpack_from('<3I', a, lst)
@@ -302,6 +338,7 @@ def main():
     ap.add_argument('--plant', choices=['nofree', 'magic'])
     ap.add_argument('--table-out')
     ap.add_argument('--lang')
+    ap.add_argument('--table-narc')
     args = ap.parse_args()
     rom = open(args.rom, 'rb').read()
     code = header(rom)['code']
@@ -315,7 +352,7 @@ def main():
     if args.only:
         rows = [r for r in rows if r[0] in args.only]
     with tempfile.TemporaryDirectory() as work:
-        out, info = build(rom, g, rows, work, args.plant)
+        out, info = build(rom, g, rows, work, args.plant, args.table_narc)
     open(args.out, 'wb').write(out)
     if args.bps:
         p = bps(rom, out)

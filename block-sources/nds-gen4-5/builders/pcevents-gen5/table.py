@@ -7,10 +7,8 @@ picked, seen = [], set()
 for r in rows:
     if r['pkhex_legal'] != 'yes' or (sys.argv[5] not in r['languages'].split(',')):
         continue
-    for ref in r['pkhex_ref'].split(';'):
-        ref = ref.strip()
-        if not ref.startswith('pgf.pkl#'):
-            continue
+    refs = sorted(int(x.strip()[8:]) for x in r['pkhex_ref'].split(';') if x.strip().startswith('pgf.pkl#'))
+    for ref in ['pgf.pkl#%d' % i for i in refs]:
         c = cards[int(ref[8:])]
         cid = struct.unpack_from('<H', c, 0xB0)[0]
         if c[0xB3] != 1 or c[0x1D] not in (0, lang) or cid in seen or cid >= 0x800:

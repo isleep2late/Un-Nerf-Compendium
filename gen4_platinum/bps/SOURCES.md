@@ -1,3 +1,5 @@
+Since 2026-12-08 (unified build) all three files and `../Platinum_UnNerf_Full.xdelta` give SHA-1 `2bfb49df828b9e6ab2d154a932a8c58ef3849672`, CRC32 `6FF8D0E1`, 134217728 bytes (`../README.md`). `Platinum_UnNerf_Full.bps` takes the `c5072bf5` dump, `Platinum_UnNerf_Full.rev0.bps` the No-Intro rev 0 dump; both xdeltas decode from either. The text below is the earlier history.
+
 # Platinum_UnNerf_Full as BPS and xdelta
 
 Since 2026-12-08 (take-all build) `Platinum_UnNerf_Full.bps`, `../Platinum_UnNerf_Full.xdelta` and `Platinum_UnNerf_Full.nocomp.xdelta` are made from the US `Platinum.nds` dump SHA-1 `c5072bf51a5ecc51ade99d3506c023f5bac3eeb3` (CRC32 `1D8A5220`), which is the No-Intro rev 0 dump with header bytes 0x378-0x39F and 0xF80-0xFFF zeroed. Both xdeltas also decode from the No-Intro rev 0 dump to the same ROM; `Platinum_UnNerf_Full.rev0.bps` is the BPS for the rev 0 dump. Target: SHA-1 `1086d5dc4cda7206557ce8abb97deb88fa8b07cf`, CRC32 `3B347CCF`, 134217728 bytes. Rev 1 is not supported. The xdeltas were made with `-B 134217728` (the scripts and messages archives moved to the ROM end). The text below is the earlier history.

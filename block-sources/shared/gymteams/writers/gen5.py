@@ -57,7 +57,7 @@ def leader_ids(rom, fam, L, names, T, S):
     if not first:
         raise SystemExit("no battle script for %s" % nm)
     cls = T[first[0]][1]
-    return [i for i in cand if T[i][1] == cls]
+    return [i for i in cand if T[i][1] == cls and scripted(S, i)]
 
 
 def mon_bytes(m, level):

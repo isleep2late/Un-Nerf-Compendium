@@ -89,7 +89,7 @@ def facts(c, gj, n_trainers):
     if len(lits) != 1 or A[lits[0] - back:lits[0] - back + len(head)] != head:
         raise SystemExit('GFL_RandomMT not found')
     mt = ram + lits[0] - back + (1 if fam == 'bw2' else 0)
-    J = json.load(open(os.path.join(B7.REMATCH_JSON, gj + '.json')))
+    J = json.load(open(B7.team_json(gj)))
     per = len(B7.tiers()[1]) * B7.N_TEAMS
     rem = []
     for li, L in enumerate(J['leaders']):

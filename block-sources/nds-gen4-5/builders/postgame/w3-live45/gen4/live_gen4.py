@@ -97,7 +97,7 @@ def game_facts(d, g, gj):
         raise SystemExit('MTRNG_Next not found')
     mt = ram + lits[0] - 0x10C + 1
     # rematch trainer ranges (same ids in every mix: appended after the base trainers, leader by leader)
-    J = json.load(open(os.path.join(REMATCH_JSON, gj + '.json')))
+    J = json.load(open(B7.team_json(gj)))
     n0 = len(Narc(read_file(d, fnt_id(d, eng['trdata']))).files)
     per = len(B7.tier_levels()) * B7.N_TEAMS
     rem = []

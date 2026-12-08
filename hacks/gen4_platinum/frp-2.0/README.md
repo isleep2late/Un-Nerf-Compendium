@@ -1,5 +1,41 @@
-**UNTESTED BETA (built 2026-10-23 with no in-game test; the owner asked for an untested beta first).**
-# Following Renegade Platinum v2.0
+**UNTESTED BETA (built 2026-12-08). Booted on libmds only; nobody has played it.**
+# Following Renegade Platinum v2.0: the one Un-Nerf patch
+
+Apply to the plain hack (`Pokemon Following Renegade Platinum (v2.0)`, SHA-1 `9fe37a855782265c8567d5d19aebe6a8ebae9bd6`). Result: SHA-1 `38851921fdc98474b037efff3c88ae0451ecba7c`, CRC-32 `0adc18f0`, 134217728 bytes.
+
+| file | format | apply |
+|---|---|---|
+| `FRP_UnNerf.xdelta` | VCDIFF (xdelta3 3.0.11, `-9 -S djw`) | `xdelta3 -d -B 134217728 -s <plain hack>.nds FRP_UnNerf.xdelta out.nds` |
+| `bps/FRP_UnNerf.bps` | BPS | `flips --apply bps/FRP_UnNerf.bps <plain hack>.nds out.nds` |
+
+The patch is built in one pass by `block-sources/nds-gen4-5/builders/unified/hacks.py` (STEPS list at the top; comment a
+line out to drop that feature and rebuild):
+
+| step | what it does |
+|---|---|
+| UNNERF | the hack's Un-Nerf set (ban list, clauses, rule caps, Soul Dew, Arceus typing, ...) |
+| PIECES | the retail Un-Nerf pieces carried to the hack (`builders/postgame/r8c-hacks45`) |
+| LEVEL255 | levels to 255, experience follows each curve; level display 128-255 fixed (summary, battle party, number widths) |
+| EVTOTAL | the 510 EV total is lifted (each stat still stops at 255) |
+| REMATCH | LIVE: after the first Champion win, leaders/E4/Champion offer a rematch with a team generated in the game from the hack's own data; team by won rematches (ladder pick: levels 100/100/150/200/250/255) |
+| FACILITY255 | facility opponents at level 255 |
+| FACILITYHACKMONS | LIVE: facility sets generated in the game (hackmons) |
+| POSTCREATE | REMATCH post-create step (EVs, nature, natural ability slot on the rematch members) |
+| GYMTEAMS / GYMTEAMS_ALTS | first-fight MultiBot type-themed Hackmons teams (Lv 255) for the gym leaders, Elite Four and Champion (`block-sources/shared/gymteams`) |
+
+Level 255: yes (display fixed, 35 sites). 510 EV total: lifted.
+Gym teams: written at the retail Platinum trainer ids (FRP keeps them); FRP picks each Elite Four member's and the
+Champion's team at run time from four trainers (`setvar 0x8004`), so the step GYMTEAMS_ALTS copies the written team to
+the three FRP alternates (981-995).
+The UNNERF step is `frp_unnerf.py` (this folder; its details follow below).
+Not run: no take-all, self-trade or catch-every exists for this hack. No in-game test of REMATCH, the facilities or the gym fights.
+
+Every earlier add-on, mix and +pieces build is in `history/` (no catalog lists it).
+
+## The UNNERF step (frp_unnerf.py), as written before the unification
+
+The patch files it names are now `history/FRP_UnNerf.xdelta` and `history/bps/FRP_UnNerf.bps` (Un-Nerf only, superseded).
+### Following Renegade Platinum v2.0
 
 **melonDS check (libmds, 2026-12-08), Battle Tower singles, plain hack as the control:**
 
