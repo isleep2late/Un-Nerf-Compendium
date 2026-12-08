@@ -67,3 +67,42 @@ ROM patch for it here. Your options:
 ## Files
 
 - `sv_denerf_personal.py` — the patcher (self-validating, in-place, idempotent).
+
+## `sv_catch_every.py` — catch every Pokémon: version exclusives spawn in both games (UNTESTED)
+
+Scarlet and Violet read their wild spawns from one shared table; each spawn entry carries a
+version table of two flags (Scarlet, Violet). An exclusive such as Larvitar has only the Scarlet
+flag, Bagon only the Violet flag. The script points every one-version entry at a single
+both-versions table appended to the end of the file, so every exclusive (Paradox Pokémon
+included) spawns in its usual places in **both** games. Nothing else in any entry changes.
+
+Files (inside `data.trpfs`), from Scarlet/Violet 3.0.1:
+
+| romfs path | one-version entries opened |
+|---|---|
+| `world/data/encount/pokedata/pokedata/pokedata_array.bin` (Paldea) | 46 (23 Scarlet, 23 Violet) |
+| `world/data/encount/pokedata/pokedata_su1/pokedata_su1_array.bin` (Kitakami) | 12 |
+| `world/data/encount/pokedata/pokedata_su2/pokedata_su2_array.bin` (Blueberry) | 8 |
+
+Usage:
+
+    python3 sv_catch_every.py pokedata_array.bin pokedata_su1_array.bin pokedata_su2_array.bin
+    python3 sv_catch_every.py --check pokedata_array.bin
+
+A timestamped `.bak` is written first; a second run reports "already open" and changes nothing.
+
+Install as LayeredFS: put the three edited files under
+`<load>/<title id>/CatchEvery/romfs/` at their romfs paths, and a copy of your own
+`arc/data.trpfd` edited so those three paths are read loose (pkNX, or `nxtool trpfd-loose`) at
+`<load>/<title id>/CatchEvery/romfs/arc/data.trpfd`. Make the trpfd from your own game and
+update; it is not shipped.
+
+**Legality (PKHeX.Core, checked 2026-12-08):** PKHeX holds the Scarlet/Violet wild slots as one
+shared `SV` list, so a Pokémon caught this way keeps the game it was caught in as its origin and is
+legal: Larvitar caught in Violet, Bagon in Scarlet, Great Tusk in Violet and Iron Treads in Scarlet
+all pass on every matching slot (82, 82, 1, 1 slots). Negative control: the same Larvitar marked as
+from Sword fails. No code patch is needed for this game.
+
+Not proven in game: there are no Switch emulator save states, so no live spawn has been seen.
+Scarlet 3.0.1 hashes: Paldea table clean `2dfa08c23aaf3304c3083ad4f15c71a2104bcf4d`, patched
+`880bb69274380eb41d22c7891d7f814158defa32`.

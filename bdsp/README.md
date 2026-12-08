@@ -121,3 +121,39 @@ BD→SP example). Emulator save export/import wraps it as a zip with the single 
 
 Banlist research building on isleep2late / ABZB (ProjectPokemon thread 60041). Clause + legend code
 patches reverse-engineered from the 1.3.0 binaries. Single-player / legally-dumped use.
+
+---
+
+## Catch every Pokemon (take-all, UNTESTED in game)
+
+Every Pokemon of both versions can be caught in either game, and each one the other version would have
+had keeps that version as its origin, so PKHeX calls it legal.
+
+Two parts, both needed:
+
+1. **ExeFS hook** (in the `.ips` above and in `catchevery.pchtxt`, 2 rows per game). `SetFromCapture`
+   (`poketool_poke_memo`) sets the origin with `SetCassetteVersion(PmlUse.CassetVersion)`; the `bl` now
+   goes through a 156-byte routine in main's .text padding (0x2CF6E00, after the live generator's rows)
+   that reads the species (`CoreParam.GetMonsNo`) and, for the other version's exclusives (a 512-bit
+   table, 32 species in Brilliant Diamond, 30 in Shining Pearl, the list PKHeX gates by version), passes
+   the other version (48 <-> 49). Eggs, gifts, trades and every other species are untouched.
+2. **RomFS tables**: `bdsp_catch_every.py` edits your own dumped `Dpr/scriptableobjects/gamesettings`
+   (same file in both games) and `UnderGround/data/ugdata`. Needs UnityPy (1.7.43 was used).
+   - `FieldEncountTable_d` gets Shining Pearl's exclusives and `FieldEncountTable_p` Brilliant
+     Diamond's, on the same zone, list and level range as the other version (69 slots). The slot taken
+     is a duplicate in that list, or a species the game still has elsewhere; nothing is lost.
+   - Grand Underground: every `UgEncount_*` row and every `UgSpecialPokemon` row becomes both-version
+     (rates = the higher of the two).
+   ```
+   python3 bdsp_catch_every.py <romfs>/Data/StreamingAssets/AssetAssistant/Dpr/scriptableobjects/gamesettings <romfs>/Data/StreamingAssets/AssetAssistant/UnderGround/data/ugdata
+   ```
+   Writes `.bak` copies, refuses files it does not recognise, and leaves an already-patched file alone.
+   Put both files in the LayeredFS `romfs/` of each game.
+
+Proof (host only): the patched routine was run in Unicorn for species 0-1024 in both games with the
+game's own call site: exactly the 32/30 listed species switch version, every other species and the
+retail code keep it. PKHeX legality: 84 of 84 placements (field slots and underground rows) are legal
+with the other version as origin, and all 84 are illegal with the host version (negative control).
+Re-applied to the clean 1.3.0 dump (decompressed main for the IPS; gamesettings and ugdata for the script): clean and result SHA-1 in `SHA1SUMS-unc-default.txt`.
+
+Not covered: the version-exclusive static legendaries (Dialga/Palkia, Ramanas Park slates).
