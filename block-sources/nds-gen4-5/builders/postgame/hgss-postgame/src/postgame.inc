@@ -6,6 +6,18 @@
 #include "constants/flags.h"
 #include "constants/items.h"
 
+#ifndef PG_CELEBI_GIFT
+#define PG_CELEBI_GIFT 0
+#endif
+
+#ifndef PG_JIRACHI_GIFT
+#define PG_JIRACHI_GIFT 0
+#endif
+
+#ifndef PG_ELM_PAD
+#define PG_ELM_PAD 0
+#endif
+
 #ifndef PG_ARCEUS_GIFT
 #define PG_ARCEUS_GIFT 1
 #endif

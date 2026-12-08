@@ -71,4 +71,4 @@ scr_seq_0776_T06.s (scr_seq_0549_T06_hdr.s): prepended to scr_seq_T06_009; 1 uni
 scr_seq_0133_D52R0101.s (scr_seq_0394_D52R0101_hdr.s): prepended to scr_seq_D52R0101_001; 1 units; maps MAP_EMBEDDED_TOWER_GROUDON_ROOM
 scr_seq_0134_D52R0102.s (scr_seq_0395_D52R0102_hdr.s): prepended to scr_seq_D52R0102_001; 1 units; maps MAP_EMBEDDED_TOWER_KYOGRE_ROOM
 event triggers loosened after the Champion: Spiky-eared Pichu, Celebi, 15 Arceus sites
-deliveryman (scr_seq_0144): post-game gifts Enigma Stone, Celebi Lv30, Jirachi Lv5, Manaphy Egg, Arceus Lv80
+deliveryman (scr_seq_0144): post-game gifts Enigma Stone, Manaphy Egg; Celebi Lv30 if PG_CELEBI_GIFT, Jirachi Lv5 if PG_JIRACHI_GIFT, Arceus Lv80 if PG_ARCEUS_GIFT
