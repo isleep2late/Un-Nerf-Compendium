@@ -77,7 +77,7 @@ Modified files from PKHeX master (net10): `PK3.cs`, `G3PKM.cs`, `EditPK3.cs`, `P
 
 ## BPS keyed to the No-Intro dump
 
-`bps/Emerald_UnNerf_Full.bps` is `Emerald_UnNerf_Full.xdelta` re-keyed to `Pokemon - Emerald Version (USA, Europe).gba` (CRC32 `1F1C08FB`), plus an xdelta without secondary compression; expected dump and target hashes are in `bps/SOURCES.md`.
+Since 2026-12-08 `bps/Emerald_UnNerf_Full.bps`, `bps/Emerald_UnNerf_Full.nocomp.xdelta` and `Emerald_UnNerf_Full.xdelta` give the same ROM as `3_Emerald_Full_Hackmons_v3.ips` (SHA-1 `7fbeb1e3...`), keyed to `Pokemon - Emerald Version (USA, Europe).gba` (CRC32 `1F1C08FB`). The earlier rebuilt decomp image with the Deoxys forms is kept in `bps/deoxys-forms-before-20261208/`; it has none of the 2026-12-08 features. Hashes: `bps/SOURCES.md`.
 
 ## Untested post-game draft (2026-12-01)
 
@@ -87,7 +87,7 @@ Modified files from PKHeX master (net10): `PK3.cs`, `G3PKM.cs`, `EditPK3.cs`, `P
 
 `3_Emerald_Full_Hackmons_v3.ips` now also carries: all three Hoenn starters from Birch's bag, all three Johto starters in Birch's lab, both Mirage Tower fossils (the tower falls after the second; the Desert Underpass still gives one more), both of Rydel's bikes, and both DEEPSEA items. Output SHA-1 `836d5e74d096d117754b2508ccf8166dffa16e11`, CRC32 `CE77E42F`.
 
-`Emerald_UnNerf_Full.xdelta` and `bps/Emerald_UnNerf_Full.*` are a rebuilt ROM whose scripts sit at other addresses, so they are unchanged and do not have these features (nor the event islands below) yet.
+`Emerald_UnNerf_Full.xdelta` and `bps/Emerald_UnNerf_Full.*` now give the same ROM as `3_Emerald_Full_Hackmons_v3.ips`, so they have these features too (see `bps/SOURCES.md`).
 
 Every one-of-N choice can be taken in full: the gift is added, never swapped (a full party sends a Pokemon to the PC box; a full box or a full bag pocket refuses and the offer stays).
 

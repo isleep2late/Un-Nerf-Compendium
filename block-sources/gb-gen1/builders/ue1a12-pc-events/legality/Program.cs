@@ -3,6 +3,7 @@ using PKHeX.Core;
 var sav = SaveUtil.GetSaveFile(File.ReadAllBytes(args[1]));
 ParseSettings.InitFromSaveFileData(sav);
 Console.WriteLine($"save {sav.Version} VC={ParseSettings.AllowGBVirtualConsole3DS} party={sav.PartyCount}");
+var jp = args.Length > 2 && args[2] == "jp";
 var lines = File.ReadAllLines(args[0]);
 int bad = 0;
 foreach (var line in lines)
@@ -10,7 +11,7 @@ foreach (var line in lines)
     var p = line.Split('\t');
     var raw = Convert.FromHexString(p[1]);
     var ot = Convert.FromHexString(p[2]);
-    var pk = new PK1(raw.ToArray());
+    var pk = new PK1(raw.ToArray(), jp);
     ot.AsSpan().CopyTo(pk.OriginalTrainerTrash);
     pk.ClearNickname();
     var la = new LegalityAnalysis(pk);

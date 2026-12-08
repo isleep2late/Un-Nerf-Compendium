@@ -91,34 +91,36 @@
         },
         {
           "path": "gen3_emerald/bps/Emerald_UnNerf_Full.bps",
-          "sha256": "4a056edca73cd476efd1878e4a1d14228858e2cfd1d62d6099e8f38744da49ec",
-          "size": 659408,
+          "sha256": "7dc5ff6ebb1d97f607edbef5b3eb8f5f1562e23e72f38f839464ad7d227e565e",
+          "size": 14038,
           "target": "rom",
           "format": "bps",
           "result": {
-            "sha1": "3c3efe151cd2d7935505038704ec47ddfc54a231",
-            "crc32": "54B752E3",
+            "sha1": "7fbeb1e36fc33abc081fd34cfdd1659ac40ba513",
+            "crc32": "C2DB7B1A",
             "size": 16777216
           },
-          "published_in": "9a550fe56b49"
+          "published_in": null,
+          "description": "The default (3_Emerald_Full_Hackmons_v3.ips) as a whole-ROM BPS, keyed to the No-Intro dump (rebuilt 2026-12-08; untested)"
         },
         {
           "path": "gen3_emerald/bps/Emerald_UnNerf_Full.nocomp.xdelta",
-          "sha256": "a27da871c04ab200f02f7906d83736a3fca28d11b9b5a2d058e005e31a804983",
-          "size": 690324,
+          "sha256": "c464433ab701f9ed98df92188878071ee41d2cc78c647564304e209d5c3830da",
+          "size": 9199,
           "target": "rom",
           "format": "xdelta3-nocomp",
           "result": {
-            "sha1": "3c3efe151cd2d7935505038704ec47ddfc54a231",
-            "crc32": "54B752E3",
+            "sha1": "7fbeb1e36fc33abc081fd34cfdd1659ac40ba513",
+            "crc32": "C2DB7B1A",
             "size": 16777216
           },
-          "published_in": "9a550fe56b49"
+          "published_in": null,
+          "description": "The default (3_Emerald_Full_Hackmons_v3.ips) as a whole-ROM xdelta without secondary compression, keyed to the No-Intro dump (rebuilt 2026-12-08; untested)"
         }
       ],
-      "notes": "Shipped xdelta was built against the owner's Emerald.gba (4c743011...) and also decodes against the No-Intro dump; BPS keyed to No-Intro. Features: gen3_emerald/README.md.",
+      "notes": "The BPS and the uncompressed xdelta are keyed to the No-Intro dump (1F1C08FB). Since 2026-12-08 they give the same ROM as 3_Emerald_Full_Hackmons_v3.ips; the earlier Deoxys-forms rebuild is kept in gen3_emerald/bps/deoxys-forms-before-20261208/. Features: gen3_emerald/README.md.",
       "sources_md": "gen3_emerald/bps/SOURCES.md",
-      "live_note": "The three top-level IPS are the in-place (live-safe) form of the Emerald un-nerf; bps/Emerald_UnNerf_Full.* is a rebuilt ROM (differs from the dump in ~490,000 places) and is never applied to a running game.",
+      "live_note": "The three top-level IPS are the in-place (live-safe) form of the Emerald un-nerf; bps/Emerald_UnNerf_Full.* give the same ROM as patch 3 but are applied to a file before boot only.",
       "offer": "switch",
       "recommended": [
         "gen3_emerald/bps/Emerald_UnNerf_Full.bps"
@@ -295,6 +297,128 @@
       ],
       "toggle": [
         "gen3_frlg/2_LeafGreen_UnNerf_live.ips"
+      ]
+    },
+    {
+      "game": "Pokemon Ruby",
+      "platform": "gba",
+      "base": {
+        "name": "Pokemon - Ruby Version (USA).gba",
+        "sha1": "f28b6ffc97847e94a6c21a63cacf633ee5c8df1e",
+        "crc32": "F0815EE7",
+        "size": 16777216
+      },
+      "files": [
+        {
+          "path": "gen3_rs/Ruby_UnNerf.ips",
+          "sha256": "3295b9fd4ab9eb34c6bba7b524c4707e0a4039b9674752f9f13b0fc1382bb7b2",
+          "size": 17638,
+          "result": {
+            "sha1": "b34f584dbaaa3e99ac563f7dc27367b9501cf19b",
+            "crc32": "26460A05",
+            "size": 16777216
+          },
+          "records": {
+            "count": 94,
+            "bytes": 17160,
+            "first_offset": 70752,
+            "end_offset": 15743568
+          },
+          "target": "rom",
+          "format": "ips",
+          "feature": "all",
+          "length_preserving": true,
+          "description": "Everything: the Battle Tower ban list, level-50 limit and Species/Item Clause removed, the Soul Dew gate removed, and any ability from PK3 byte 0x1E (2-77, set in PKHaX); in-place edits. After the Champion the post-game draft is part of the default (items, TMs, the Master Ball and legendaries come back; the EON TICKET at the Hall of Fame), and a delivery man in every Pokemon Center gives one random real event Pokemon the save has not had yet (untested)",
+          "published_in": null
+        },
+        {
+          "path": "gen3_rs/bps/Ruby_UnNerf.bps",
+          "sha256": "46f051fccda0ab9ec667ff7a7b507f5fde8d4d8a2c561e1704debef76fd117ef",
+          "size": 17835,
+          "result": {
+            "sha1": "b34f584dbaaa3e99ac563f7dc27367b9501cf19b",
+            "crc32": "26460A05",
+            "size": 16777216
+          },
+          "target": "rom",
+          "format": "bps",
+          "feature": "all",
+          "length_preserving": true,
+          "description": "Everything: the Battle Tower ban list, level-50 limit and Species/Item Clause removed, the Soul Dew gate removed, and any ability from PK3 byte 0x1E (2-77, set in PKHaX); in-place edits. After the Champion the post-game draft is part of the default (items, TMs, the Master Ball and legendaries come back; the EON TICKET at the Hall of Fame), and a delivery man in every Pokemon Center gives one random real event Pokemon the save has not had yet (untested)",
+          "published_in": null
+        }
+      ],
+      "notes": [
+        "UNTESTED BETA (2026-10-23), with the 2026-12-08 post-game and Pokemon Center delivery in the default. Same RAM and save layout as the clean game; patched for the next boot only."
+      ],
+      "sources_md": "gen3_rs/README.md",
+      "offer": "switch",
+      "recommended": [
+        "gen3_rs/bps/Ruby_UnNerf.bps"
+      ],
+      "toggle": [
+        "gen3_rs/bps/Ruby_UnNerf.bps"
+      ]
+    },
+    {
+      "game": "Pokemon Sapphire",
+      "platform": "gba",
+      "base": {
+        "name": "Pokemon - Sapphire Version (USA).gba",
+        "sha1": "3ccbbd45f8553c36463f13b938e833f652b793e4",
+        "crc32": "554DEDC4",
+        "size": 16777216
+      },
+      "files": [
+        {
+          "path": "gen3_rs/Sapphire_UnNerf.ips",
+          "sha256": "d838bd2e4c197e6074e1d9bcd706a8fb8cb2b6f5fddede62937316483bf79bf9",
+          "size": 17638,
+          "result": {
+            "sha1": "8964b37f42ab25313ed4d0bbdc08bade0d22c5d3",
+            "crc32": "CCB515DC",
+            "size": 16777216
+          },
+          "records": {
+            "count": 94,
+            "bytes": 17160,
+            "first_offset": 70752,
+            "end_offset": 15743568
+          },
+          "target": "rom",
+          "format": "ips",
+          "feature": "all",
+          "length_preserving": true,
+          "description": "Everything: the Battle Tower ban list, level-50 limit and Species/Item Clause removed, the Soul Dew gate removed, and any ability from PK3 byte 0x1E (2-77, set in PKHaX); in-place edits. After the Champion the post-game draft is part of the default (items, TMs, the Master Ball and legendaries come back; the EON TICKET at the Hall of Fame), and a delivery man in every Pokemon Center gives one random real event Pokemon the save has not had yet (untested)",
+          "published_in": null
+        },
+        {
+          "path": "gen3_rs/bps/Sapphire_UnNerf.bps",
+          "sha256": "227e5bb7bf24357b6aa463e43b459299a1f5814b6e5f6342a8e91a069aa0fe57",
+          "size": 17854,
+          "result": {
+            "sha1": "8964b37f42ab25313ed4d0bbdc08bade0d22c5d3",
+            "crc32": "CCB515DC",
+            "size": 16777216
+          },
+          "target": "rom",
+          "format": "bps",
+          "feature": "all",
+          "length_preserving": true,
+          "description": "Everything: the Battle Tower ban list, level-50 limit and Species/Item Clause removed, the Soul Dew gate removed, and any ability from PK3 byte 0x1E (2-77, set in PKHaX); in-place edits. After the Champion the post-game draft is part of the default (items, TMs, the Master Ball and legendaries come back; the EON TICKET at the Hall of Fame), and a delivery man in every Pokemon Center gives one random real event Pokemon the save has not had yet (untested)",
+          "published_in": null
+        }
+      ],
+      "notes": [
+        "UNTESTED BETA (2026-10-23), with the 2026-12-08 post-game and Pokemon Center delivery in the default. Same RAM and save layout as the clean game; patched for the next boot only."
+      ],
+      "sources_md": "gen3_rs/README.md",
+      "offer": "switch",
+      "recommended": [
+        "gen3_rs/bps/Sapphire_UnNerf.bps"
+      ],
+      "toggle": [
+        "gen3_rs/bps/Sapphire_UnNerf.bps"
       ]
     },
     {
@@ -2909,34 +3033,34 @@
       "files": [
         {
           "path": "gen2_gs/Gold_UnNerf.ips",
-          "sha256": "b46d5dcf4ebde8c197e8fe78cdfbae160abcc492a746b2d2b17adaf61a387718",
-          "size": 97622,
+          "sha256": "bac8f48a5fcbb9dbe49177c44bcfbb0575a937448e05eb29f4f17c1afb3c35d5",
+          "size": 98814,
           "result": {
-            "sha1": "774c9fbe2474234db88d5909d5916fb3b6c855a5",
-            "crc32": "FE384DDB",
+            "sha1": "dc667817d1f034835e6b6f0ab6b56324eab1dd6c",
+            "crc32": "7E443279",
             "size": 2097152
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Pikachu can learn Surf and Fly, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens; every Gold or Silver version exclusive is also in the wild on the maps where the other version has it (untested; the Pokemon that need a Gen 1 game are unchanged); a delivery man in every Pokemon Center gives one random real event Pokemon the save has not had yet; after the Elite Four the post-game draft is part of the default (TMs, vitamins and gifts come back, Lugia, Ho-Oh, the beasts, Snorlax and the Red Gyarados return)",
+          "description": "Pikachu can learn Surf and Fly, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens; every Gold or Silver version exclusive is also in the wild on the maps where the other version has it (untested; the Pokemon that need a Gen 1 game are unchanged); a delivery man in every Pokemon Center gives one random real event Pokemon the save has not had yet; after the Elite Four the post-game draft is part of the default (TMs, vitamins and gifts come back, Lugia, Ho-Oh, the beasts, Snorlax and the Red Gyarados return); the Ilex Forest shrine gives the Pokemon Center New York CELEBI once per Hall of Fame (PKHeX legal)",
           "published_in": null
         },
         {
           "path": "gen2_gs/bps/Gold_UnNerf.bps",
-          "sha256": "629400b945042ac493d03b2ab7c5c132daf4ecefb72e8ac0ecdf0d630723f8f2",
-          "size": 99870,
+          "sha256": "e7eb2dec6e428c2b2b8118e90c45cebdbbb52db061077cfde49868cf5e4d95a5",
+          "size": 101032,
           "result": {
-            "sha1": "774c9fbe2474234db88d5909d5916fb3b6c855a5",
-            "crc32": "FE384DDB",
+            "sha1": "dc667817d1f034835e6b6f0ab6b56324eab1dd6c",
+            "crc32": "7E443279",
             "size": 2097152
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Pikachu can learn Surf and Fly, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens; every Gold or Silver version exclusive is also in the wild on the maps where the other version has it (untested; the Pokemon that need a Gen 1 game are unchanged); a delivery man in every Pokemon Center gives one random real event Pokemon the save has not had yet; after the Elite Four the post-game draft is part of the default (TMs, vitamins and gifts come back, Lugia, Ho-Oh, the beasts, Snorlax and the Red Gyarados return)",
+          "description": "Pikachu can learn Surf and Fly, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens; every Gold or Silver version exclusive is also in the wild on the maps where the other version has it (untested; the Pokemon that need a Gen 1 game are unchanged); a delivery man in every Pokemon Center gives one random real event Pokemon the save has not had yet; after the Elite Four the post-game draft is part of the default (TMs, vitamins and gifts come back, Lugia, Ho-Oh, the beasts, Snorlax and the Red Gyarados return); the Ilex Forest shrine gives the Pokemon Center New York CELEBI once per Hall of Fame (PKHeX legal)",
           "published_in": null
         }
       ],
@@ -2964,34 +3088,34 @@
       "files": [
         {
           "path": "gen2_gs/Silver_UnNerf.ips",
-          "sha256": "6737b3ee3a3ca788cfed842d2f1ba9b8ff2abb188589506874b4f4a9ce73e56f",
-          "size": 97424,
+          "sha256": "510fb8b082bfb9f787f1d5b6035b72c9eafa531e2908dbb1d6722dcc739bf8d4",
+          "size": 98616,
           "result": {
-            "sha1": "e549ec3d9531fb5137c1ba7ceb90de46e6cbe8a8",
-            "crc32": "837C9002",
+            "sha1": "6ccdce01ffc8fba7ff048aff3f5a8dd39e644689",
+            "crc32": "0E1BB752",
             "size": 2097152
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Pikachu can learn Surf and Fly, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens; every Gold or Silver version exclusive is also in the wild on the maps where the other version has it (untested; the Pokemon that need a Gen 1 game are unchanged); a delivery man in every Pokemon Center gives one random real event Pokemon the save has not had yet; after the Elite Four the post-game draft is part of the default (TMs, vitamins and gifts come back, Lugia, Ho-Oh, the beasts, Snorlax and the Red Gyarados return)",
+          "description": "Pikachu can learn Surf and Fly, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens; every Gold or Silver version exclusive is also in the wild on the maps where the other version has it (untested; the Pokemon that need a Gen 1 game are unchanged); a delivery man in every Pokemon Center gives one random real event Pokemon the save has not had yet; after the Elite Four the post-game draft is part of the default (TMs, vitamins and gifts come back, Lugia, Ho-Oh, the beasts, Snorlax and the Red Gyarados return); the Ilex Forest shrine gives the Pokemon Center New York CELEBI once per Hall of Fame (PKHeX legal)",
           "published_in": null
         },
         {
           "path": "gen2_gs/bps/Silver_UnNerf.bps",
-          "sha256": "ec56127a9612992330519ee0a7a7fcdfdafbda79b93792245ed372bf062b9012",
-          "size": 99772,
+          "sha256": "feb8dced9254c824a0f083b08f3c4741f1248b0a68616907c76f257af7ce1bbf",
+          "size": 100935,
           "result": {
-            "sha1": "e549ec3d9531fb5137c1ba7ceb90de46e6cbe8a8",
-            "crc32": "837C9002",
+            "sha1": "6ccdce01ffc8fba7ff048aff3f5a8dd39e644689",
+            "crc32": "0E1BB752",
             "size": 2097152
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Pikachu can learn Surf and Fly, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens; every Gold or Silver version exclusive is also in the wild on the maps where the other version has it (untested; the Pokemon that need a Gen 1 game are unchanged); a delivery man in every Pokemon Center gives one random real event Pokemon the save has not had yet; after the Elite Four the post-game draft is part of the default (TMs, vitamins and gifts come back, Lugia, Ho-Oh, the beasts, Snorlax and the Red Gyarados return)",
+          "description": "Pikachu can learn Surf and Fly, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens; every Gold or Silver version exclusive is also in the wild on the maps where the other version has it (untested; the Pokemon that need a Gen 1 game are unchanged); a delivery man in every Pokemon Center gives one random real event Pokemon the save has not had yet; after the Elite Four the post-game draft is part of the default (TMs, vitamins and gifts come back, Lugia, Ho-Oh, the beasts, Snorlax and the Red Gyarados return); the Ilex Forest shrine gives the Pokemon Center New York CELEBI once per Hall of Fame (PKHeX legal)",
           "published_in": null
         }
       ],

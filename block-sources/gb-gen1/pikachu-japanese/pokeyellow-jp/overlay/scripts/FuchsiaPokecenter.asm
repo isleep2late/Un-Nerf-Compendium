@@ -1,0 +1,51 @@
+FuchsiaPokecenter_Script:
+	call Serial_TryEstablishingExternallyClockedConnection
+	jp EnableAutoTextBoxDrawing
+
+FuchsiaPokecenter_TextPointers:
+	def_text_pointers
+	dw_const FuchsiaPokecenterNurseText,            TEXT_FUCHSIAPOKECENTER_NURSE
+	dw_const FuchsiaPokecenterRockerText,           TEXT_FUCHSIAPOKECENTER_ROCKER
+	dw_const FuchsiaPokecenterCooltrainerFText,     TEXT_FUCHSIAPOKECENTER_COOLTRAINER_F
+	dw_const FuchsiaPokecenterLinkReceptionistText, TEXT_FUCHSIAPOKECENTER_LINK_RECEPTIONIST
+	dw_const FuchsiaPokecenterChanseyText,          TEXT_FUCHSIAPOKECENTER_CHANSEY
+IF DEF(UNC_PCEVENTS)
+	dw_const FuchsiaPokecenterUncDeliveryText, TEXT_FUCHSIAPOKECENTER_UNC_DELIVERY
+ENDC
+
+FuchsiaPokecenterNurseText:
+	script_pokecenter_nurse
+
+FuchsiaPokecenterRockerText:
+	text "１ぴきだけ　そだてても"
+	line "つよい　<TRAINER>に　なれない"
+
+	para "おおくの　#を　"
+	line "バランス　よく　そだてるのも"
+	cont "たいへん　だけどな"
+	done
+
+FuchsiaPokecenterCooltrainerFText:
+	text "トキワの　にしに"
+	line "ほそい　みちが　ある　でしょう"
+
+	para "その　おくに　たってるのが"
+	line "すべての　#　<TRAINER>を"
+	cont "まとめる　そしき　#　リーグよ"
+	done
+
+FuchsiaPokecenterLinkReceptionistText:
+	script_cable_club_receptionist
+
+FuchsiaPokecenterChanseyText:
+	text_asm
+	callfar PokecenterChanseyText
+	jp TextScriptEnd
+
+IF DEF(UNC_PCEVENTS)
+
+FuchsiaPokecenterUncDeliveryText:
+	text_asm
+	farcall UncPCDelivery
+	jp TextScriptEnd
+ENDC
