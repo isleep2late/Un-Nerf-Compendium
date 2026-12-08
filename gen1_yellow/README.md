@@ -1,6 +1,25 @@
 # Gen 1 - Pokemon Yellow: Pikachu Surf and Fly, the starter evolves and still follows, the truck, New York moves, battle Professor Oak, Route 1 side grass, post-game areas, regenerating items, Glitch City
 **UNTESTED DRAFT, now the default Yellow patch (2026-12-07, owner approved).** Build 16. No person has played it yet; keep a backup of your save.
 
+## 2026-12-08: one unified default patch (untested)
+
+The default patch is now the only patch for this game. On top of everything it already held (take every choice,
+trade with yourself, catch every Pokemon, the post-game, the event delivery man) it now builds in:
+
+- LEVEL255: levels go past 100 up to 255; experience follows each growth curve.
+- REMATCH (LIVE): after the first Hall of Fame every Gym Leader, the Elite Four and the Champion offer a rematch with a
+  team generated in the game. The level follows the leader's won rematches: 100, 100, 150, 200, 250, 255, then 255.
+- GYMTEAMS: the first battle with every Gym Leader, Elite Four member and the Champion uses a type-themed hackmons
+  team (MultiBot team builder, `block-sources/shared/gymteams/data/<game>/gym.json`), six Pokemon at level 255
+  (100 if LEVEL255 is out), with their moves, DVs 15 and Stat Exp 65535. The team is read from a table in the REMATCH
+  bank by a hook in ReadTrainer, so bank $0E (full in the Japanese builds) is not touched.
+- Gen 1 has no 510 EV total and no battle facility, so EVTOTAL, FACILITY255 and FACILITYHACKMONS do not apply.
+
+Each block is one `DEF` line in the switch file (`DEF UNC_LEVEL255`, `DEF UNC_REMATCH`, `DEF UNC_REMATCH_LIVE`,
+`DEF UNC_GYMTEAMS`). With those four lines commented out the build is the previous default byte for byte.
+`block-sources/unified-g123/build.sh <out>` rebuilds every Gen 1 and Gen 2 tree. The old post-game builds, caps and
+add-ons moved to `history/` (not in the catalog).
+
 
 
 ## 2026-12-08 update: Pokemon Center event delivery is part of the default (untested)

@@ -168,7 +168,11 @@ UncRematchBuildParty::
 	ld [wUncRematchActive], a
 	ld a, b
 	and a
+IF DEF(UNC_GYMTEAMS)
+	jp z, UncGymTeamParty
+ELSE
 	ret z
+ENDC
 	dec a
 	ld e, a
 	call UncRematchRow
@@ -210,14 +214,13 @@ UncRematchBuildParty::
 IF DEF(UNC_REMATCH_LIVE)
 	jp UncRematchLiveParty
 ELSE
-; team = Random mod N
 	push de
-	call Random
-.mod
-	cp UNC_RM_TEAMS
+	ld hl, wUncRematchCounts
+	add hl, de
+	ld a, [hl]
+	cp 5
 	jr c, .modDone
-	sub UNC_RM_TEAMS
-	jr .mod
+	ld a, 5
 .modDone
 	pop de
 	push af
