@@ -1,6 +1,40 @@
 # Gen 2 - Pokemon Crystal: Battle Tower rules removed and auto-level, Pikachu Surf and Fly, New York moves
 **UNTESTED BETA (build 4, 2026-11-23; no person has played a patched game yet).**
 
+## 2026-12-08 update: catch the Gold and Silver Pokemon Crystal lacks (untested, owner waived testing)
+
+The default Crystal 1.0 and 1.1 patches now put the Pokemon that Gold or Silver has in the wild and Crystal has nowhere
+(Mareep, Flaaffy, Girafarig, Mankey, Primeape, Vulpix) in the wild on the maps where Gold or Silver has them, in the
+same times of day and at the Gold or Silver level. Ampharos, Primeape and Ninetales also come from evolving them. Only
+wild encounter tables change; each Pokemon takes one slot from a Pokemon that is still found in the same time of day on
+that map, except Mareep on Route 42 in the morning and day (marked *): it takes a Spearow slot, and Spearow is then no
+longer on Route 42 but is still on many other routes. Crystal records where and at what level a Pokemon was caught but
+not the game, so a caught Pokemon looks like one caught in Crystal on that map. The Pokemon that only come from a Gen 1
+game and Celebi outside the GS Ball event are unchanged.
+
+The edited tables are in `block-sources/gb-gen2/crystal/pokecrystal/overlay/data/wild/`, written by
+`block-sources/gb-gen2/tools/gen2_catch_all.py c <pokegold tree> <pokecrystal tree> <out>` from the pret tables.
+
+| Map | Pokemon (level) and the slot it takes |
+|---|---|
+| Route 32 | morn Mareep Lv 6 for one Hoppip; day Mareep Lv 6 for one Hoppip; nite Mareep Lv 6 for one Gastly |
+| Route 42 | morn Flaaffy Lv 15 for one Fearow; morn Mankey Lv 15 for one Fearow; morn Mareep Lv 13 for one Spearow*; day Flaaffy Lv 15 for one Fearow; day Mankey Lv 15 for one Fearow; day Mareep Lv 13 for one Spearow*; nite Flaaffy Lv 15 for one Golbat; nite Mankey Lv 15 for one Golbat; nite Mareep Lv 13 for one Golbat |
+| Route 43 | morn Flaaffy Lv 15 for one Furret; morn Girafarig Lv 15 for one Furret; morn Mareep Lv 15 for one Furret; day Flaaffy Lv 15 for one Furret; day Girafarig Lv 15 for one Furret; day Mareep Lv 15 for one Furret; nite Flaaffy Lv 15 for one Venonat; nite Girafarig Lv 15 for one Raticate; nite Mareep Lv 15 for one Raticate |
+| Route 36 | morn Vulpix Lv 13 for one Pidgey; day Vulpix Lv 13 for one Pidgey; nite Vulpix Lv 13 for one Hoothoot |
+| Route 37 | morn Vulpix Lv 14 for one Growlithe; day Vulpix Lv 14 for one Growlithe; nite Vulpix Lv 14 for one Stantler |
+| Route 9 | morn Mankey Lv 13 for one Fearow; morn Primeape Lv 15 for one Marowak; day Mankey Lv 13 for one Fearow; day Primeape Lv 15 for one Marowak; nite Mankey Lv 13 for one Raticate; nite Primeape Lv 15 for one Raticate |
+| Route 7 | morn Vulpix Lv 18 for one Abra; day Vulpix Lv 18 for one Abra; nite Vulpix Lv 18 for one Abra |
+| Route 8 | morn Vulpix Lv 18 for one Kadabra; day Vulpix Lv 18 for one Kadabra; nite Vulpix Lv 18 for one Kadabra |
+
+| Game | Output SHA-1 | Output CRC32 |
+|---|---|---|
+| Crystal 1.0 | `3d2336a97e483a59f28db87e277ef83062486b1b` | `BD6C1AA6` |
+| Crystal 1.1 | `023fa31bb585705cd81c6ad1ba6253b6755b144f` | `9B2957BD` |
+
+Checked: the ROM assembles and links, each patch applies to its clean input and gives the output above, and only the
+wild tables (bank 10), the header checksum and the Stadium checksums at the end of the ROM differ from the take-all
+build below. Not checked: playing it.
+
 ## 2026-12-08 update: take-all and trading with yourself (untested, owner waived testing)
 
 The default patches here are now rebuilt from `block-sources/gb-gen2/crystal/pokecrystal/overlay/` (LEVEL255,

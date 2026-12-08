@@ -2791,34 +2791,34 @@
       "files": [
         {
           "path": "gen2_crystal/Crystal_UnNerf.ips",
-          "sha256": "569a9a30dda4337f5b571fe6f5cb7ca98da480f9ef22258a547adbf3f84cd2ce",
-          "size": 17140,
+          "sha256": "e1d991b6c4f4a758cb28b536ebf047b04dfe30aba0e9f4594b3ac17ce277c3c5",
+          "size": 17358,
           "result": {
-            "sha1": "40b1ed02e8153d743ac1c565c167844fbbf37104",
-            "crc32": "62EB7D5A",
+            "sha1": "3d2336a97e483a59f28db87e277ef83062486b1b",
+            "crc32": "BD6C1AA6",
             "size": 2097152
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Pikachu can learn Surf and Fly, the Battle Tower accepts any three Pokemon in every room, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. In Crystal the Day-Care man gives one ODD EGG of each of the 7 species, one per talk.",
+          "description": "Pikachu can learn Surf and Fly, the Battle Tower accepts any three Pokemon in every room, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. In Crystal the Day-Care man gives one ODD EGG of each of the 7 species, one per talk; the Pokemon Gold or Silver has in the wild and Crystal lacks (Mareep, Flaaffy, Girafarig, Mankey, Primeape, Vulpix) are also wild on the same maps (untested; the Pokemon that need a Gen 1 game are unchanged)",
           "published_in": null
         },
         {
           "path": "gen2_crystal/bps/Crystal_UnNerf.bps",
-          "sha256": "9f43c36a553adc1260d7e6218b4992b157b4a2729a9eaeb93980975c2274a802",
-          "size": 4593,
+          "sha256": "99be6ea1c0086a42503b197ba17f692d641f4997fbc608443a00d5815ac26766",
+          "size": 4732,
           "result": {
-            "sha1": "40b1ed02e8153d743ac1c565c167844fbbf37104",
-            "crc32": "62EB7D5A",
+            "sha1": "3d2336a97e483a59f28db87e277ef83062486b1b",
+            "crc32": "BD6C1AA6",
             "size": 2097152
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Pikachu can learn Surf and Fly, the Battle Tower accepts any three Pokemon in every room, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. In Crystal the Day-Care man gives one ODD EGG of each of the 7 species, one per talk.",
+          "description": "Pikachu can learn Surf and Fly, the Battle Tower accepts any three Pokemon in every room, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. In Crystal the Day-Care man gives one ODD EGG of each of the 7 species, one per talk; the Pokemon Gold or Silver has in the wild and Crystal lacks (Mareep, Flaaffy, Girafarig, Mankey, Primeape, Vulpix) are also wild on the same maps (untested; the Pokemon that need a Gen 1 game are unchanged)",
           "published_in": null
         }
       ],
@@ -2846,34 +2846,34 @@
       "files": [
         {
           "path": "gen2_crystal/Crystal11_UnNerf.ips",
-          "sha256": "a26f3577083dda48bfd44ba5d330bbf83cf3611f3047d7594a22b52f15b5f54e",
-          "size": 17140,
+          "sha256": "32459dbb68cc9f6249cf3eac1ed837bd69740d5e7b430916efef5d4ef4f4126f",
+          "size": 17358,
           "result": {
-            "sha1": "283aa7d8cec34d84a7abd1e62bdd6de06bb54908",
-            "crc32": "5CABA860",
+            "sha1": "023fa31bb585705cd81c6ad1ba6253b6755b144f",
+            "crc32": "9B2957BD",
             "size": 2097152
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Pikachu can learn Surf and Fly, the Battle Tower accepts any three Pokemon in every room, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. In Crystal the Day-Care man gives one ODD EGG of each of the 7 species, one per talk.",
+          "description": "Pikachu can learn Surf and Fly, the Battle Tower accepts any three Pokemon in every room, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. In Crystal the Day-Care man gives one ODD EGG of each of the 7 species, one per talk; the Pokemon Gold or Silver has in the wild and Crystal lacks (Mareep, Flaaffy, Girafarig, Mankey, Primeape, Vulpix) are also wild on the same maps (untested; the Pokemon that need a Gen 1 game are unchanged)",
           "published_in": null
         },
         {
           "path": "gen2_crystal/bps/Crystal11_UnNerf.bps",
-          "sha256": "5a0c366ef4806b2a067d8b67ba65e1141c197903d218fae33df250ecd627b61e",
-          "size": 4593,
+          "sha256": "c2dd7572f4eb97709a9da383443d938e2b5347387ec7381ceba134f176bafce6",
+          "size": 4732,
           "result": {
-            "sha1": "283aa7d8cec34d84a7abd1e62bdd6de06bb54908",
-            "crc32": "5CABA860",
+            "sha1": "023fa31bb585705cd81c6ad1ba6253b6755b144f",
+            "crc32": "9B2957BD",
             "size": 2097152
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Pikachu can learn Surf and Fly, the Battle Tower accepts any three Pokemon in every room, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. In Crystal the Day-Care man gives one ODD EGG of each of the 7 species, one per talk.",
+          "description": "Pikachu can learn Surf and Fly, the Battle Tower accepts any three Pokemon in every room, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. In Crystal the Day-Care man gives one ODD EGG of each of the 7 species, one per talk; the Pokemon Gold or Silver has in the wild and Crystal lacks (Mareep, Flaaffy, Girafarig, Mankey, Primeape, Vulpix) are also wild on the same maps (untested; the Pokemon that need a Gen 1 game are unchanged)",
           "published_in": null
         }
       ],
