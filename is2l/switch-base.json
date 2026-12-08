@@ -24,6 +24,12 @@
      "name": "dynamaxcandy.pchtxt",
      "path": "gen8_swsh/0100ABF008968000/DynamaxCandyAll/exefs/dynamaxcandy.pchtxt",
      "sha256": "e990fceaf587e1b73cefcdd27399cc49a3a08afa0ed0b3c969a9b425d62bebc5"
+    },
+    {
+     "mod": "CatchEvery",
+     "name": "catchevery.pchtxt",
+     "path": "gen8_swsh/0100ABF008968000/CatchEvery/exefs/catchevery.pchtxt",
+     "sha256": "badc26aaf7f91527144b5424b28ab6eed69df75ea1d2b74da5d822fb654533fc"
     }
    ]
   },
@@ -50,6 +56,12 @@
      "name": "dynamaxcandy.pchtxt",
      "path": "gen8_swsh/01008DB008C2C000/DynamaxCandyAll/exefs/dynamaxcandy.pchtxt",
      "sha256": "9b04c2711e496e33075dabfe48cf0c73cfcc322103f0195c53cb8f5a2077b999"
+    },
+    {
+     "mod": "CatchEvery",
+     "name": "catchevery.pchtxt",
+     "path": "gen8_swsh/01008DB008C2C000/CatchEvery/exefs/catchevery.pchtxt",
+     "sha256": "bc5b5c63452ba0c244ee2098dfada19b4912d36e5dafe53e766c9e6914c4f9e8"
     }
    ]
   },

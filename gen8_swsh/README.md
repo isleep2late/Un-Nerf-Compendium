@@ -28,6 +28,33 @@ duplicate-item flag for each party slot by looping `species_get`/`item_get` and 
 rest of the team. The patch forces both duplicate flags to always store 0 (and short-circuits the
 compare chains), so no slot is ever marked a duplicate.
 
+## Catch every Pokemon (`CatchEvery` + `catch_every/`, take-all, UNTESTED in game)
+
+Both parts are needed.
+
+- **RomFS** `catch_every/data_table.gfpak.bps`: apply to your own clean 1.3.1
+  `romfs/bin/archive/field/resident/data_table.gfpak` (the same file in both games; SHA-1 5efd7dcf...,
+  result 6dd6de7e...) and put the result at that path in a LayeredFS `romfs/` folder for each game. In
+  the four wild tables (`encount_k`/`encount_t` hidden, `encount_symbol_k`/`encount_symbol_t` overworld),
+  each game gets the other version's wild-only species on the same zone and weather, in a slot whose
+  species is a duplicate there or still found elsewhere (441 slots); the slot keeps its own level range,
+  which lies inside the other version's range for that zone and weather.
+- **ExeFS** `<title>/CatchEvery/exefs/` (`catchevery.pchtxt`, or the `<build id>.ips` for Atmosphere):
+  `CoreParam::SetCassetteVersion` (0x778A70, the setter behind every "set from capture / egg / ..."
+  routine) first reads the species and, when the incoming version is this game and the species is one
+  only the other game has (Sword gives Shield origin to 15 species, Shield gives Sword origin to 17;
+  a 1024-byte species table at 0x24DA400 in the rodata page padding), passes the other version. Code
+  sits in the wrapper's own padding and two gaps of the .text page (0x1900FA8, 0x1900FEC) left free
+  by the LEVEL255 and FACILITY255 add-ons, so they still stack.
+- Left out on purpose: Throh and Sawk (each game has the other one as an in-game trade, which this hook
+  would mislabel) and the form-only differences (Galarian Darmanitan, Meowstic, Alcremie), which need a
+  form check. Species the Max Lair already gives both games are not moved either.
+
+Proof (host only): the patched setter run in Unicorn from a real call site for species 0-1023 and three
+incoming versions: only the listed species flip, only when the incoming version is the game's own; the
+retail code never flips. PKHeX: 52 of 52 placed species/level ranges are legal with the other version as
+origin, and all 52 are illegal with the host version (negative control).
+
 ## Install (Eden / Yuzu LayeredFS)
 
 1. Open your load folder: `%APPDATA%\eden\load\` (Eden: right-click game → *Open Mod Data Location*).
