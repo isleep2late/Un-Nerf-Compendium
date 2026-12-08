@@ -42,6 +42,17 @@ def build(game, unc, clean, bdir):
     open(os.path.join(bdir, "man.bin"), "wb").write(clean[man:man + n])
     open(os.path.join(bdir, "show.bin"), "wb").write(clean[show:show + 5])
     D = {"PGE_MAN_RESUME": man + n + GBA, "PGE_SHOW_RESUME": show + 5 + GBA}
+    if fam == "em":
+        lab = S["FarawayIsland_Interior_EventScript_Mew"] - GBA
+        pat = b"\x16\x04\x80\x97\x00\x16\x05\x80\x1e\x00\x16\x06\x80\x00\x00\x25"
+        k = clean.find(pat, lab, lab + 0x100)
+        if k < 0 or clean.find(pat, k + 1, lab + 0x100) >= 0:
+            raise SystemExit("Faraway Island seteventmon MEW not found once")
+        mew = k + 10
+        open(os.path.join(bdir, "mew.bin"), "wb").write(clean[mew:mew + 8])
+        give = S["GiveMonToPlayer"] - GBA
+        C.expect(clean, give + 6, bytes.fromhex("22680721fff745fc22680832301c3121fff73ffc2268" "0a32301c0121fff739fc"),
+                 "GiveMonToPlayer SetMonData OT_NAME/OT_GENDER/OT_ID")
     if fam == "frlg":
         C.expect(clean, man + 3, b"\x21\x0d\x80\x02\x00\x06\x01", "MysteryGiftMan compare/goto_if_eq")
         C.expect(clean, man + 14, b"\x25", "MysteryGiftMan QuestLog_CutRecording")
@@ -55,6 +66,13 @@ def build(game, unc, clean, bdir):
     if fam == "em":
         f = S["IsMirageIslandPresent"] - GBA
         P.put(f, b"\x01\x20\x70\x47", "IsMirageIslandPresent -> return TRUE (Mirage Island is there every day)")
+        P.put(mew, b"\x04" + struct.pack("<I", syms["PgCh_MewJp"]) + b"\x00\x00\x00", "Faraway Island: seteventmon "
+              "MEW -> call PgCh_MewJp (the game's CreateEnemyEventMon, then language Japanese and nickname MEW in "
+              "Japanese)")
+        P.put(give + 6, bytes.fromhex("301c024b00f001f8") + b"\x0a\xe0\x18\x47\x00\x00"
+              + struct.pack("<I", syms["PgCh_GiveOt"] | 1) + b"\xc0\x46" * 7,
+              "GiveMonToPlayer: OT name/gender/ID through PgCh_GiveOt (a Japanese-language Pokemon gets the OT name "
+              "cut to 5 characters with Japanese padding)")
     co = CAVE[fam] - GBA
     if unc[co:co + C.CAVE_MAX] != b"\xff" * C.CAVE_MAX or clean[co:co + C.CAVE_MAX] != b"\xff" * C.CAVE_MAX:
         raise SystemExit("%s: events cave not free" % game)

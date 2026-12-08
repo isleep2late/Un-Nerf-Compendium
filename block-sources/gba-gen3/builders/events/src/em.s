@@ -67,4 +67,108 @@ PgCh_EvAny:
 PgCh_EvAnyEnd:
 	return
 
+	.global PgCh_MewJp
+PgCh_MewJp:
+	.incbin "mew.bin"
+	callnative PgCh_MewJpNative + 1
+	return
+
+	.align 2
+	.thumb
+	.syntax unified
+PgCh_MewJpNative:
+	push {r4, lr}
+	ldr r4, =gEnemyParty
+	adds r0, r4, #0
+	movs r1, #2
+	ldr r2, =PgCh_MewJpName
+	ldr r3, =SetMonData
+	bl PgCh_Bx3
+	adds r0, r4, #0
+	movs r1, #3
+	ldr r2, =PgCh_MewJpLang
+	ldr r3, =SetMonData
+	bl PgCh_Bx3
+	pop {r4}
+	pop {r0}
+	bx r0
+
+	.global PgCh_GiveOt
+PgCh_GiveOt:
+	push {r4, r5, lr}
+	sub sp, #8
+	adds r4, r0, #0
+	ldr r0, =gSaveBlock2Ptr
+	ldr r5, [r0]
+	movs r2, #0
+PgCh_GiveOtCopy:
+	ldrb r1, [r5, r2]
+	mov r0, sp
+	strb r1, [r0, r2]
+	adds r2, #1
+	cmp r2, #8
+	blt PgCh_GiveOtCopy
+	adds r0, r4, #0
+	movs r1, #3
+	movs r2, #0
+	ldr r3, =GetMonData3
+	bl PgCh_Bx3
+	cmp r0, #1
+	bne PgCh_GiveOtSet
+	mov r0, sp
+	movs r2, #0
+PgCh_GiveOtFind:
+	ldrb r1, [r0, r2]
+	cmp r1, #0xFF
+	beq PgCh_GiveOtPad
+	adds r2, #1
+	cmp r2, #5
+	blt PgCh_GiveOtFind
+PgCh_GiveOtPad:
+	movs r1, #0xFF
+	cmp r2, #6
+	bge PgCh_GiveOtZero
+	strb r1, [r0, r2]
+	adds r2, #1
+	b PgCh_GiveOtPad
+PgCh_GiveOtZero:
+	movs r1, #0
+	strb r1, [r0, #6]
+	strb r1, [r0, #7]
+PgCh_GiveOtSet:
+	adds r0, r4, #0
+	movs r1, #7
+	mov r2, sp
+	ldr r3, =SetMonData
+	bl PgCh_Bx3
+	adds r0, r4, #0
+	movs r1, #49
+	adds r2, r5, #0
+	adds r2, #8
+	ldr r3, =SetMonData
+	bl PgCh_Bx3
+	adds r0, r4, #0
+	movs r1, #1
+	adds r2, r5, #0
+	adds r2, #10
+	ldr r3, =SetMonData
+	bl PgCh_Bx3
+	add sp, #8
+	pop {r4, r5}
+	pop {r0}
+	bx r0
+
+PgCh_Bx3:
+	bx r3
+	.pool
+	.syntax divided
+	.arm
+	.align 2
+
+PgCh_MewJpName:
+	.byte 0x70, 0x85, 0x53, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF
+PgCh_MewJpLang:
+	.byte 1
+	.align 2
+
 	.include "pgtexts.inc"
