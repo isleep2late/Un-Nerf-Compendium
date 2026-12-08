@@ -3348,114 +3348,482 @@
           "published_in": "5deb5bf29804"
         },
         {
-          "path": "gen6_oras/azahar-mods/000400000011C400/all/exefs/code.ips",
-          "sha256": "c3acb3433f25055a882ba31beb7126a0c6c9a8a1e813f3d102ee3b50a25c3e4e",
-          "size": 555,
-          "target": "exefs/code",
-          "format": "ips",
-          "feature": "all",
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/exheader.bin.bps",
+          "sha256": "57d993606c0dee1d0796c2ce00f4f871b6ec126c0e9201e1b333ab2fda1823b4",
+          "size": 43,
           "result": {
-            "sha1": "105676dd88cdb5eb922a55ae98864b6d2caa4ada",
-            "crc32": "A51716CC",
-            "bytes_changed": 307
+            "sha1": "bf90ccac88a377a3eb8148d54a770ebca6cb7707",
+            "crc32": "321D2AA0",
+            "size": 2048
           },
-          "merges": [
-            "arceus",
-            "evcap",
-            "exclusives",
-            "formepersist",
-            "xerneas"
-          ],
-          "published_in": null
-        },
-        {
-          "path": "gen6_oras/azahar-mods/000400000011C400/all/exefs/code.bps",
-          "sha256": "0b47cebedbec279949e690c2302d87d5962ba888f7aba3e9c38ddf2d11609429",
-          "size": 496,
-          "target": "exefs/code",
+          "target": "exheader",
           "format": "bps",
           "feature": "all",
-          "result": {
-            "sha1": "105676dd88cdb5eb922a55ae98864b6d2caa4ada",
-            "crc32": "A51716CC",
-            "bytes_changed": 307
+          "over": "retail",
+          "source": {
+            "size": 2048,
+            "sha1": "6ee1831e651ce29ffd82f38bc786aac88d69461e",
+            "crc32": "6e728ec3"
           },
-          "merges": [
-            "arceus",
-            "evcap",
-            "exclusives",
-            "formepersist",
-            "xerneas"
-          ],
+          "description": "Exheader for the LIVE generator region (larger .bss) that this set's code patch needs (Azahar)",
           "published_in": null
         },
         {
-          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/1/7/0.ips",
-          "sha256": "5caf0136a2a72fa378f84dd100af1ec1e4ea2f475819778e1016c6b375ac30fb",
-          "size": 1569,
-          "target": "romfs_ext/a/1/7/0",
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/DllBattle.cro.ips",
+          "sha256": "139ae832e40c8fc7bf6d661f12f3beee2de1aab6dbbace6448af5e7239e69764",
+          "size": 45,
+          "result": {
+            "sha1": "740befd7cdebc2337f1e354b5fb120191fbbb7dd",
+            "crc32": "2CBB0D51",
+            "size": 1089536
+          },
+          "target": "romfs_ext/DllBattle.cro",
           "format": "ips",
           "feature": "all",
+          "description": "Un-Nerf battle changes plus the LEVEL255 and EVTOTAL battle limits",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/DllField.cro.ips",
+          "sha256": "b44c25a5e4f69623ac1aaaa447477f04e53499143fa17f1b13c31598e1294d10",
+          "size": 243,
           "result": {
-            "sha1": "412e7fffa8a5ae482f78c144c5d096bf7a9ceb95",
-            "crc32": "0A6B996A",
-            "bytes_changed": 402
+            "sha1": "de56d9dbc853f6288651358d54fdea08c2360673",
+            "crc32": "62A9D971",
+            "size": 1323008
           },
-          "merges": [
-            "no_restrictions"
-          ],
-          "published_in": "9a550fe56b49"
+          "target": "romfs_ext/DllField.cro",
+          "format": "ips",
+          "feature": "all",
+          "description": "Trade with yourself: field trade hooks",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/DllSparringMenu.cro.ips",
+          "sha256": "cefdd792f37a4833cd32d199eb120f4ed5285d6019aceacf93cc80664b7fc60c",
+          "size": 15,
+          "result": {
+            "sha1": "b78e31fe35838fa266564a7221ed7439bb0fa225",
+            "crc32": "18414204",
+            "size": 36864
+          },
+          "target": "romfs_ext/DllSparringMenu.cro",
+          "format": "ips",
+          "feature": "all",
+          "description": "Part of the unified default set",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/1/9/4.bps",
+          "sha256": "8c74495489627c586f558a51f84e2c6e73ce0c7804d3949d1c6077c16ef25863",
+          "size": 8440,
+          "result": {
+            "sha1": "6b6c051b40b469164a82938ec8222f9a6f35dfff",
+            "crc32": "D3E9A79A",
+            "size": 8416
+          },
+          "target": "romfs_ext/a/1/9/4",
+          "format": "bps",
+          "feature": "all",
+          "description": "Part of the unified default set",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/1/8/2.bps",
+          "sha256": "d369fed6056335ca4aaf6d8d8710a733ef787c7ae35cb0f7020f6e64b94f2bb8",
+          "size": 36054,
+          "result": {
+            "sha1": "f0c90d454583ae89402dbbc5d9cfaa30f7f54c1c",
+            "crc32": "214A8312",
+            "size": 36028
+          },
+          "target": "romfs_ext/a/1/8/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Battle Maison: FACILITYHACKMONS sets and trainers",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/1/8/3.bps",
+          "sha256": "303c230b70369f512d019baf0d507b9e20ba5779e809fd22ca431dd161af1763",
+          "size": 13804,
+          "result": {
+            "sha1": "13cddefc43ebc7d349b8cdd3832f4a758e248f6b",
+            "crc32": "F56D4E1B",
+            "size": 13780
+          },
+          "target": "romfs_ext/a/1/8/3",
+          "format": "bps",
+          "feature": "all",
+          "description": "Battle Maison: FACILITYHACKMONS sets and trainers",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/1/8/4.bps",
+          "sha256": "5269f9373c5959fc1747b24eab57453f9f0a101d176fe6c927dfdb45e164928b",
+          "size": 36054,
+          "result": {
+            "sha1": "f0c90d454583ae89402dbbc5d9cfaa30f7f54c1c",
+            "crc32": "214A8312",
+            "size": 36028
+          },
+          "target": "romfs_ext/a/1/8/4",
+          "format": "bps",
+          "feature": "all",
+          "description": "Battle Maison: FACILITYHACKMONS sets and trainers",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/1/8/5.bps",
+          "sha256": "26ecd64f28ac7ce902c415240341b93122b360e274729f43c0d3acfb2496c198",
+          "size": 31938,
+          "result": {
+            "sha1": "f1fbb2b455004502ed57e746d63fae04a7be4b19",
+            "crc32": "4D807168",
+            "size": 31912
+          },
+          "target": "romfs_ext/a/1/8/5",
+          "format": "bps",
+          "feature": "all",
+          "description": "Battle Maison: FACILITYHACKMONS sets and trainers",
+          "published_in": null
         },
         {
           "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/1/7/0.bps",
           "sha256": "28c4707714afb9dd1b9b97ba03a5acc5f1573de66598eb3bb4647397bba1a89e",
           "size": 184,
-          "target": "romfs_ext/a/1/7/0",
-          "format": "bps",
-          "feature": "all",
           "result": {
             "sha1": "412e7fffa8a5ae482f78c144c5d096bf7a9ceb95",
             "crc32": "0A6B996A",
-            "bytes_changed": 402
+            "size": 33136
           },
-          "merges": [
-            "no_restrictions"
-          ],
-          "published_in": "9a550fe56b49"
-        },
-        {
-          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/DllBattle.cro.ips",
-          "sha256": "4fef157618786cd437b716fc4ea770b17e02476ec5a52bb0256bff087d5765f3",
-          "size": 14,
-          "target": "romfs_ext/DllBattle.cro",
-          "format": "ips",
-          "feature": "all",
-          "result": {
-            "sha1": "c8706f7acf87cfb6168514da2ba5d4d56cbe3d3d",
-            "crc32": "F1C2F4EB",
-            "bytes_changed": 1
-          },
-          "merges": [
-            "hyperspacefury"
-          ],
-          "published_in": "5deb5bf29804"
-        },
-        {
-          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/DllBattle.cro.bps",
-          "sha256": "cedaf4f8084ec57cc6d71bde49645cce7bb105f82a6cee789f1cabc3458f7534",
-          "size": 32,
-          "target": "romfs_ext/DllBattle.cro",
+          "target": "romfs_ext/a/1/7/0",
           "format": "bps",
           "feature": "all",
+          "description": "Part of the unified default set",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/3/6.bps",
+          "sha256": "5463dd73eb354387fb1e96cf0f4dfd705af1e9550b6213229ad9130c01dc72e8",
+          "size": 45314,
           "result": {
-            "sha1": "c8706f7acf87cfb6168514da2ba5d4d56cbe3d3d",
-            "crc32": "F1C2F4EB",
-            "bytes_changed": 1
+            "sha1": "9a6d47633c2569037bf76af0a10af550f9fe04d8",
+            "crc32": "960B4A6C",
+            "size": 45288
           },
-          "merges": [
-            "hyperspacefury"
-          ],
-          "published_in": "5deb5bf29804"
+          "target": "romfs_ext/a/0/3/6",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trainer data: first-fight gym teams (party size) and the REMATCH ladder trainers",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/3/8.bps",
+          "sha256": "9ea7b139e7727208bf8f1153bbc6889a900a3240af87494447a263f68accfc9f",
+          "size": 47270,
+          "result": {
+            "sha1": "64a90fbcaef92d6bebbccbd61f162146f40f1e23",
+            "crc32": "2DC052FB",
+            "size": 47244
+          },
+          "target": "romfs_ext/a/0/3/8",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trainer parties: first-fight hackmons gym teams at level 255 and the REMATCH ladder parties",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/1/3.bps",
+          "sha256": "11cdd0871a822f003e8a8d515fcd79ec2e543986d7162cf7e13616fcdef7ca9c",
+          "size": 1042995,
+          "result": {
+            "sha1": "1de17c2bdfdecdf5ffae4277d590b0d273e0b077",
+            "crc32": "9C838DE1",
+            "size": 1042968
+          },
+          "target": "romfs_ext/a/0/1/3",
+          "format": "bps",
+          "feature": "all",
+          "description": "Zone archive: catch every Pokemon encounters, every choice, Master Ball again, trade with yourself, the post-game edits and the REMATCH hooks",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/0.bps",
+          "sha256": "a608a2dc6ec470a01225b02adf32baeb1b087225baa27716e50a2857dd756c0d",
+          "size": 19333,
+          "result": {
+            "sha1": "19ac450a70e7898d27806898b1c82d52bf7923ad",
+            "crc32": "E2502C78",
+            "size": 1696588
+          },
+          "target": "romfs_ext/a/0/8/0",
+          "format": "bps",
+          "feature": "all",
+          "description": "Story text: the trade-with-yourself line",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/1.bps",
+          "sha256": "67081cf749a97a5a5912ca8d4a74febc27a9dd9de01071857b66a2ea733ffe54",
+          "size": 18895,
+          "result": {
+            "sha1": "42ab7a93c4662c358d4c1f703fafbb9af70d92f6",
+            "crc32": "D3E52D29",
+            "size": 1654128
+          },
+          "target": "romfs_ext/a/0/8/1",
+          "format": "bps",
+          "feature": "all",
+          "description": "Story text: the trade-with-yourself line",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/2.bps",
+          "sha256": "d442dcab3cd69351c6c22ff6b9a0f57ed6b58de1ffe576a250e58e760fe67f7d",
+          "size": 19156,
+          "result": {
+            "sha1": "3d749e694442cbb030f6b18efc4670d8fea939cd",
+            "crc32": "A89634F7",
+            "size": 1719852
+          },
+          "target": "romfs_ext/a/0/8/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Story text: the trade-with-yourself line",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/3.bps",
+          "sha256": "bb35f46be3057e4a44aa32808fc44b3d6ac17fd2d0e3fbacb97096bf6ba51123",
+          "size": 18852,
+          "result": {
+            "sha1": "e765b6d5e393c7ff928e3b17877162a5342d0a83",
+            "crc32": "31A35893",
+            "size": 1627284
+          },
+          "target": "romfs_ext/a/0/8/3",
+          "format": "bps",
+          "feature": "all",
+          "description": "Story text: the trade-with-yourself line",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/4.bps",
+          "sha256": "aec41e0def38655f897395fa15168d2f8046e1fa45cb552fabbfde7cdec58e7b",
+          "size": 19674,
+          "result": {
+            "sha1": "48bc06bff2df4f93eaa0061893169737d93a903d",
+            "crc32": "98C504D2",
+            "size": 1976692
+          },
+          "target": "romfs_ext/a/0/8/4",
+          "format": "bps",
+          "feature": "all",
+          "description": "Story text: the trade-with-yourself line",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/5.bps",
+          "sha256": "cc53177b9e9303949be745c30ae3b37dadd4583f3e479c1c4b8c8f01e1a889b3",
+          "size": 19083,
+          "result": {
+            "sha1": "30bbb11e4b637510ffd11b32bb64d6203462e094",
+            "crc32": "7EFF9DA3",
+            "size": 1755192
+          },
+          "target": "romfs_ext/a/0/8/5",
+          "format": "bps",
+          "feature": "all",
+          "description": "Story text: the trade-with-yourself line",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/6.bps",
+          "sha256": "d17564a6bc258f8d554fd03824b2c53316b5793239cb80824718b3b07aaa2e83",
+          "size": 17247,
+          "result": {
+            "sha1": "02b85f5c859b5b0409e9a6a1a67c625207e46020",
+            "crc32": "40407E95",
+            "size": 884848
+          },
+          "target": "romfs_ext/a/0/8/6",
+          "format": "bps",
+          "feature": "all",
+          "description": "Story text: the trade-with-yourself line",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/1.bps",
+          "sha256": "94f42f43c9bc64ab556e25fe6310eedcb8a8258265bc1c455c381f877fef9d90",
+          "size": 3199092,
+          "result": {
+            "sha1": "c54a34d2e74497f9df95d7309aef7bd3971d074c",
+            "crc32": "450EAFAF",
+            "size": 3199052
+          },
+          "target": "romfs_ext/a/0/7/1",
+          "format": "bps",
+          "feature": "all",
+          "description": "Text: the REMATCH trainer names",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/2.bps",
+          "sha256": "540b5a42d3a40ed896f570573b1f0b3ac6f38ec16971aa1ec63ee05c48652fea",
+          "size": 2959681,
+          "result": {
+            "sha1": "695f5c3fd201d9cc9c1fd422393aad11a9c0c9b5",
+            "crc32": "36981F3D",
+            "size": 2959644
+          },
+          "target": "romfs_ext/a/0/7/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Text: the REMATCH trainer names",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/3.bps",
+          "sha256": "0dce5c7f078f730b5f0a650346a8833069570234aef5b1dfa1f33d6d7eef6387",
+          "size": 2960469,
+          "result": {
+            "sha1": "2aaeccc9bc9799c4fac4e3c11bfe66535d75d733",
+            "crc32": "4D96FA17",
+            "size": 2960432
+          },
+          "target": "romfs_ext/a/0/7/3",
+          "format": "bps",
+          "feature": "all",
+          "description": "Text: the REMATCH trainer names",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/4.bps",
+          "sha256": "dd2a9598beba78a960ccac44ec71ebe9a1c3e50cc72ec733f07992e4ceed771b",
+          "size": 3124013,
+          "result": {
+            "sha1": "b737f1b1d918bce9c89f2f70c250faae9269a3b9",
+            "crc32": "24EFB8D8",
+            "size": 3123976
+          },
+          "target": "romfs_ext/a/0/7/4",
+          "format": "bps",
+          "feature": "all",
+          "description": "Text: the REMATCH trainer names",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/5.bps",
+          "sha256": "3baae2987c0288f4e93502cf59db8526cc030a197216269761d8641c68dae67f",
+          "size": 3039809,
+          "result": {
+            "sha1": "d3edc4395c6c5a510273f7461df8fd3d534af77d",
+            "crc32": "42560167",
+            "size": 3039772
+          },
+          "target": "romfs_ext/a/0/7/5",
+          "format": "bps",
+          "feature": "all",
+          "description": "Text: the REMATCH trainer names",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/6.bps",
+          "sha256": "759516dd37ade37599ee050981bab582fe701cf44ec3023bc0882c7b2004d921",
+          "size": 3230652,
+          "result": {
+            "sha1": "9c24ac0d4196ee04636ea41c651c4e14f74da215",
+            "crc32": "CECF58DD",
+            "size": 3230612
+          },
+          "target": "romfs_ext/a/0/7/6",
+          "format": "bps",
+          "feature": "all",
+          "description": "Text: the REMATCH trainer names",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/7.bps",
+          "sha256": "d2a7f401303708c57e0e9e6b6796cca93400140545c8a5f36a18a07af8b9d350",
+          "size": 3160444,
+          "result": {
+            "sha1": "4cdaed1d928692a4ba3d80d6cb569b3933a994ce",
+            "crc32": "351AD21F",
+            "size": 3160404
+          },
+          "target": "romfs_ext/a/0/7/7",
+          "format": "bps",
+          "feature": "all",
+          "description": "Text: the REMATCH trainer names",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/8.bps",
+          "sha256": "2e29825d0dbd6d51c1cd4fde1691d32de885b8651ad9fe8639c7c9d2431d52f0",
+          "size": 1612143,
+          "result": {
+            "sha1": "69256e0413b344e3c16d50cfdbb4f3fc1f043594",
+            "crc32": "745625B0",
+            "size": 1612112
+          },
+          "target": "romfs_ext/a/0/7/8",
+          "format": "bps",
+          "feature": "all",
+          "description": "Text: the REMATCH trainer names",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/9.bps",
+          "sha256": "b200129012ff439d40517a534c2a15f871cd342c654a206f2e7a212a29279349",
+          "size": 19542,
+          "result": {
+            "sha1": "6af7cd7f1e63e19748c24ed3fc0fbd24e5ef0085",
+            "crc32": "B5D3CCC0",
+            "size": 1829672
+          },
+          "target": "romfs_ext/a/0/7/9",
+          "format": "bps",
+          "feature": "all",
+          "description": "Story text: the trade-with-yourself line",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/exefs/code.ips",
+          "sha256": "c25842dc263d835c3adee2da1b4ed5244811544c8248e9526a8d0a2beca51bc1",
+          "size": 23537,
+          "result": {
+            "sha1": "08df2ebc924157ce453ddc54875746f61d87e0a0",
+            "crc32": "B38C2EA1",
+            "size": 5988352
+          },
+          "target": "exefs/code",
+          "format": "ips",
+          "feature": "all",
+          "exclusive_group": "Pokemon Omega Ruby v1.0 code: one exefs/code patch",
+          "description": "The unified default: Un-Nerf, catch every Pokemon, every choice (X/Y: all Kalos and Kanto starters, both fossils, the three birds; OR/AS: all Hoenn starters, both desert fossils), Master Ball again, trade with yourself, the post-game (X/Y variant all, OR/AS variant all-optin with Cosplay Pikachu), LEVEL255 (levels to 255), EVTOTAL (no 510 EV total), FACILITY255 and FACILITYHACKMONS LIVE (Battle Maison opponents at 255 with generated hackmons sets), REMATCH LIVE (after the Champion, Gym Leaders, the Elite Four and the Champion rebattle; tier = min(won rematches, 5): levels 100, 100, 150, 200, 250, 255, then 255) and the MultiBot type-themed hackmons first-fight teams for Gym Leaders, the Elite Four and the Champion (level 255). One code patch: every code change of the set is in it, and the LIVE region makes it longer than the retail .code (needs this set's exheader)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/luma/exheader.bin.bps",
+          "sha256": "d7eea79054c35c33c92461721d0bf7ebd255d440e3420b0b5b15ae5897393c0c",
+          "size": 51,
+          "result": {
+            "sha1": "ec8fc718a6b522357e70f2785d800228ea7335d5",
+            "crc32": "4CA3200C",
+            "size": 2048
+          },
+          "target": "luma/exheader.bin",
+          "format": "bps",
+          "feature": "all",
+          "over": "retail",
+          "source": {
+            "size": 2048,
+            "sha1": "6ee1831e651ce29ffd82f38bc786aac88d69461e",
+            "crc32": "6e728ec3"
+          },
+          "description": "The same exheader change in Luma's layout (data segment grown); for Luma layeredfs only",
+          "published_in": null
         }
       ],
       "notes": [
@@ -3466,14 +3834,68 @@
       "readme": "gen6_oras/azahar-mods/README.md",
       "offer": "switch",
       "recommended": [
-        "gen6_oras/azahar-mods/000400000011C400/all/exefs/code.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/exheader.bin.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/DllBattle.cro.ips",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/DllField.cro.ips",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/DllSparringMenu.cro.ips",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/1/9/4.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/1/8/2.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/1/8/3.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/1/8/4.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/1/8/5.bps",
         "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/1/7/0.bps",
-        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/DllBattle.cro.bps"
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/3/6.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/3/8.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/1/3.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/0.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/1.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/2.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/3.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/4.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/5.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/6.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/1.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/2.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/3.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/4.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/5.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/6.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/7.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/8.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/9.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/exefs/code.ips"
       ],
       "toggle": [
-        "gen6_oras/azahar-mods/000400000011C400/all/exefs/code.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/exheader.bin.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/DllBattle.cro.ips",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/DllField.cro.ips",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/DllSparringMenu.cro.ips",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/1/9/4.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/1/8/2.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/1/8/3.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/1/8/4.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/1/8/5.bps",
         "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/1/7/0.bps",
-        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/DllBattle.cro.bps"
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/3/6.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/3/8.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/1/3.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/0.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/1.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/2.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/3.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/4.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/5.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/6.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/1.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/2.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/3.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/4.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/5.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/6.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/7.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/8.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/9.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/exefs/code.ips"
       ],
       "baked": [
         {
@@ -3759,118 +4181,482 @@
           "published_in": "5deb5bf29804"
         },
         {
-          "path": "gen6_oras/azahar-mods/000400000011C500/all/exefs/code.ips",
-          "sha256": "1789f8b900d8a5d2ea950c44a255ba8a13be97c8fd734bc6b4315e19ab4777bb",
-          "size": 556,
-          "target": "exefs/code",
-          "format": "ips",
-          "feature": "all",
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/exheader.bin.bps",
+          "sha256": "901ea068077a714b2b2c7b0af5ab9676081ad9ec195729f847eadbb4981789e3",
+          "size": 43,
           "result": {
-            "sha1": "9963ab0431697e9a03e39f3067b152bcdeda67a8",
-            "crc32": "48D7897F",
-            "bytes_changed": 308
+            "sha1": "ce2b642766a440e2da12587f8166d3964e9dad56",
+            "crc32": "DAF23371",
+            "size": 2048
           },
-          "merges": [
-            "arceus",
-            "evcap",
-            "exclusives",
-            "formepersist",
-            "no_restrictions",
-            "xerneas"
-          ],
-          "published_in": null
-        },
-        {
-          "path": "gen6_oras/azahar-mods/000400000011C500/all/exefs/code.bps",
-          "sha256": "fdfcd367a24454613af017b85871fe8f668099126e9e455c94285197e7679761",
-          "size": 497,
-          "target": "exefs/code",
+          "target": "exheader",
           "format": "bps",
           "feature": "all",
-          "result": {
-            "sha1": "9963ab0431697e9a03e39f3067b152bcdeda67a8",
-            "crc32": "48D7897F",
-            "bytes_changed": 308
+          "over": "retail",
+          "source": {
+            "size": 2048,
+            "sha1": "d922df51811c7aafd4792518e9e1df51ed101369",
+            "crc32": "869d9712"
           },
-          "merges": [
-            "arceus",
-            "evcap",
-            "exclusives",
-            "formepersist",
-            "no_restrictions",
-            "xerneas"
-          ],
+          "description": "Exheader for the LIVE generator region (larger .bss) that this set's code patch needs (Azahar)",
           "published_in": null
         },
         {
-          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/1/7/0.ips",
-          "sha256": "5caf0136a2a72fa378f84dd100af1ec1e4ea2f475819778e1016c6b375ac30fb",
-          "size": 1569,
-          "target": "romfs_ext/a/1/7/0",
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/DllBattle.cro.ips",
+          "sha256": "139ae832e40c8fc7bf6d661f12f3beee2de1aab6dbbace6448af5e7239e69764",
+          "size": 45,
+          "result": {
+            "sha1": "da76ad40792f5541f52b8e280b9a8f12129c2ccf",
+            "crc32": "CD641E9A",
+            "size": 1089536
+          },
+          "target": "romfs_ext/DllBattle.cro",
           "format": "ips",
           "feature": "all",
+          "description": "Un-Nerf battle changes plus the LEVEL255 and EVTOTAL battle limits",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/DllField.cro.ips",
+          "sha256": "6f880afa70476fc50a2a25f9aee5928a10ebf60bedb01943b5e3ebecaf42eccd",
+          "size": 243,
           "result": {
-            "sha1": "412e7fffa8a5ae482f78c144c5d096bf7a9ceb95",
-            "crc32": "0A6B996A",
-            "bytes_changed": 402
+            "sha1": "4ee91e6b84d6a6a2e4043a0424e66f5ec7a5387d",
+            "crc32": "9EC1FC14",
+            "size": 1323008
           },
-          "merges": [
-            "no_restrictions",
-            "nobanlist"
-          ],
-          "published_in": "9a550fe56b49"
+          "target": "romfs_ext/DllField.cro",
+          "format": "ips",
+          "feature": "all",
+          "description": "Trade with yourself: field trade hooks",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/DllSparringMenu.cro.ips",
+          "sha256": "cefdd792f37a4833cd32d199eb120f4ed5285d6019aceacf93cc80664b7fc60c",
+          "size": 15,
+          "result": {
+            "sha1": "009302208bbdb19e57348c596db4a47eb4151ed9",
+            "crc32": "632E2046",
+            "size": 36864
+          },
+          "target": "romfs_ext/DllSparringMenu.cro",
+          "format": "ips",
+          "feature": "all",
+          "description": "Part of the unified default set",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/1/9/4.bps",
+          "sha256": "8c74495489627c586f558a51f84e2c6e73ce0c7804d3949d1c6077c16ef25863",
+          "size": 8440,
+          "result": {
+            "sha1": "6b6c051b40b469164a82938ec8222f9a6f35dfff",
+            "crc32": "D3E9A79A",
+            "size": 8416
+          },
+          "target": "romfs_ext/a/1/9/4",
+          "format": "bps",
+          "feature": "all",
+          "description": "Part of the unified default set",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/1/8/2.bps",
+          "sha256": "c3c2c9a463d84ec1db4d9e1cc1720f5d071d7a033c444c6924721fdf08fa686d",
+          "size": 36054,
+          "result": {
+            "sha1": "f922a8f91a509efc3daf773f8e13122b50944db5",
+            "crc32": "2C011017",
+            "size": 36028
+          },
+          "target": "romfs_ext/a/1/8/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Battle Maison: FACILITYHACKMONS sets and trainers",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/1/8/3.bps",
+          "sha256": "ea44f4beb4d1a2609365124cceb194a2e219939c5b18d60b5eb8e0e6d291a487",
+          "size": 13804,
+          "result": {
+            "sha1": "0eb5ba3226b51154879f968a662e13311c136abb",
+            "crc32": "E713DD84",
+            "size": 13780
+          },
+          "target": "romfs_ext/a/1/8/3",
+          "format": "bps",
+          "feature": "all",
+          "description": "Battle Maison: FACILITYHACKMONS sets and trainers",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/1/8/4.bps",
+          "sha256": "8fd6d8bc1aea4dafed580e9c508bf582ffda31b256df1beceb76243890e466ed",
+          "size": 36054,
+          "result": {
+            "sha1": "f922a8f91a509efc3daf773f8e13122b50944db5",
+            "crc32": "2C011017",
+            "size": 36028
+          },
+          "target": "romfs_ext/a/1/8/4",
+          "format": "bps",
+          "feature": "all",
+          "description": "Battle Maison: FACILITYHACKMONS sets and trainers",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/1/8/5.bps",
+          "sha256": "51d1e4e78f9af12cfb7e742410fbabd9c18291931f3795a7d6887d45bf090e33",
+          "size": 31938,
+          "result": {
+            "sha1": "3435ba8240943e20459788239b122556529d3d87",
+            "crc32": "AE002301",
+            "size": 31912
+          },
+          "target": "romfs_ext/a/1/8/5",
+          "format": "bps",
+          "feature": "all",
+          "description": "Battle Maison: FACILITYHACKMONS sets and trainers",
+          "published_in": null
         },
         {
           "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/1/7/0.bps",
           "sha256": "28c4707714afb9dd1b9b97ba03a5acc5f1573de66598eb3bb4647397bba1a89e",
           "size": 184,
-          "target": "romfs_ext/a/1/7/0",
-          "format": "bps",
-          "feature": "all",
           "result": {
             "sha1": "412e7fffa8a5ae482f78c144c5d096bf7a9ceb95",
             "crc32": "0A6B996A",
-            "bytes_changed": 402
+            "size": 33136
           },
-          "merges": [
-            "no_restrictions",
-            "nobanlist"
-          ],
-          "published_in": "9a550fe56b49"
-        },
-        {
-          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/DllBattle.cro.ips",
-          "sha256": "4fef157618786cd437b716fc4ea770b17e02476ec5a52bb0256bff087d5765f3",
-          "size": 14,
-          "target": "romfs_ext/DllBattle.cro",
-          "format": "ips",
-          "feature": "all",
-          "result": {
-            "sha1": "1c4a69874822d74b009812fc8eb231b1ec0f9a53",
-            "crc32": "101DE720",
-            "bytes_changed": 1
-          },
-          "merges": [
-            "hyperspacefury"
-          ],
-          "published_in": "5deb5bf29804"
-        },
-        {
-          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/DllBattle.cro.bps",
-          "sha256": "9dbd4f1c31e2c7365b122f1c1cb47c22cc053473a96d219eae57ce8e11df250e",
-          "size": 32,
-          "target": "romfs_ext/DllBattle.cro",
+          "target": "romfs_ext/a/1/7/0",
           "format": "bps",
           "feature": "all",
+          "description": "Part of the unified default set",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/3/6.bps",
+          "sha256": "5463dd73eb354387fb1e96cf0f4dfd705af1e9550b6213229ad9130c01dc72e8",
+          "size": 45314,
           "result": {
-            "sha1": "1c4a69874822d74b009812fc8eb231b1ec0f9a53",
-            "crc32": "101DE720",
-            "bytes_changed": 1
+            "sha1": "9a6d47633c2569037bf76af0a10af550f9fe04d8",
+            "crc32": "960B4A6C",
+            "size": 45288
           },
-          "merges": [
-            "hyperspacefury"
-          ],
-          "published_in": "5deb5bf29804"
+          "target": "romfs_ext/a/0/3/6",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trainer data: first-fight gym teams (party size) and the REMATCH ladder trainers",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/3/8.bps",
+          "sha256": "1b8ce741cb6c47e9870cd2c2fe4340090cd0ed3b7905f415667749d88e3a86d0",
+          "size": 47270,
+          "result": {
+            "sha1": "2d051df5e3be997c31d24849c324ffcc97478402",
+            "crc32": "D6F728A3",
+            "size": 47244
+          },
+          "target": "romfs_ext/a/0/3/8",
+          "format": "bps",
+          "feature": "all",
+          "description": "Trainer parties: first-fight hackmons gym teams at level 255 and the REMATCH ladder parties",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/1/3.bps",
+          "sha256": "ab2765d5b56ada860e7915244a58a6d0edbd7dc784f1273f4db53995bb9d029a",
+          "size": 1042999,
+          "result": {
+            "sha1": "dcca4b40515d7439adf6a940c9a88147ff9e6e75",
+            "crc32": "BE699743",
+            "size": 1042972
+          },
+          "target": "romfs_ext/a/0/1/3",
+          "format": "bps",
+          "feature": "all",
+          "description": "Zone archive: catch every Pokemon encounters, every choice, Master Ball again, trade with yourself, the post-game edits and the REMATCH hooks",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/0.bps",
+          "sha256": "a608a2dc6ec470a01225b02adf32baeb1b087225baa27716e50a2857dd756c0d",
+          "size": 19333,
+          "result": {
+            "sha1": "19ac450a70e7898d27806898b1c82d52bf7923ad",
+            "crc32": "E2502C78",
+            "size": 1696588
+          },
+          "target": "romfs_ext/a/0/8/0",
+          "format": "bps",
+          "feature": "all",
+          "description": "Story text: the trade-with-yourself line",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/1.bps",
+          "sha256": "67081cf749a97a5a5912ca8d4a74febc27a9dd9de01071857b66a2ea733ffe54",
+          "size": 18895,
+          "result": {
+            "sha1": "42ab7a93c4662c358d4c1f703fafbb9af70d92f6",
+            "crc32": "D3E52D29",
+            "size": 1654128
+          },
+          "target": "romfs_ext/a/0/8/1",
+          "format": "bps",
+          "feature": "all",
+          "description": "Story text: the trade-with-yourself line",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/2.bps",
+          "sha256": "d442dcab3cd69351c6c22ff6b9a0f57ed6b58de1ffe576a250e58e760fe67f7d",
+          "size": 19156,
+          "result": {
+            "sha1": "3d749e694442cbb030f6b18efc4670d8fea939cd",
+            "crc32": "A89634F7",
+            "size": 1719852
+          },
+          "target": "romfs_ext/a/0/8/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Story text: the trade-with-yourself line",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/3.bps",
+          "sha256": "bb35f46be3057e4a44aa32808fc44b3d6ac17fd2d0e3fbacb97096bf6ba51123",
+          "size": 18852,
+          "result": {
+            "sha1": "e765b6d5e393c7ff928e3b17877162a5342d0a83",
+            "crc32": "31A35893",
+            "size": 1627284
+          },
+          "target": "romfs_ext/a/0/8/3",
+          "format": "bps",
+          "feature": "all",
+          "description": "Story text: the trade-with-yourself line",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/4.bps",
+          "sha256": "aec41e0def38655f897395fa15168d2f8046e1fa45cb552fabbfde7cdec58e7b",
+          "size": 19674,
+          "result": {
+            "sha1": "48bc06bff2df4f93eaa0061893169737d93a903d",
+            "crc32": "98C504D2",
+            "size": 1976692
+          },
+          "target": "romfs_ext/a/0/8/4",
+          "format": "bps",
+          "feature": "all",
+          "description": "Story text: the trade-with-yourself line",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/5.bps",
+          "sha256": "cc53177b9e9303949be745c30ae3b37dadd4583f3e479c1c4b8c8f01e1a889b3",
+          "size": 19083,
+          "result": {
+            "sha1": "30bbb11e4b637510ffd11b32bb64d6203462e094",
+            "crc32": "7EFF9DA3",
+            "size": 1755192
+          },
+          "target": "romfs_ext/a/0/8/5",
+          "format": "bps",
+          "feature": "all",
+          "description": "Story text: the trade-with-yourself line",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/6.bps",
+          "sha256": "d17564a6bc258f8d554fd03824b2c53316b5793239cb80824718b3b07aaa2e83",
+          "size": 17247,
+          "result": {
+            "sha1": "02b85f5c859b5b0409e9a6a1a67c625207e46020",
+            "crc32": "40407E95",
+            "size": 884848
+          },
+          "target": "romfs_ext/a/0/8/6",
+          "format": "bps",
+          "feature": "all",
+          "description": "Story text: the trade-with-yourself line",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/1.bps",
+          "sha256": "94f42f43c9bc64ab556e25fe6310eedcb8a8258265bc1c455c381f877fef9d90",
+          "size": 3199092,
+          "result": {
+            "sha1": "c54a34d2e74497f9df95d7309aef7bd3971d074c",
+            "crc32": "450EAFAF",
+            "size": 3199052
+          },
+          "target": "romfs_ext/a/0/7/1",
+          "format": "bps",
+          "feature": "all",
+          "description": "Text: the REMATCH trainer names",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/2.bps",
+          "sha256": "540b5a42d3a40ed896f570573b1f0b3ac6f38ec16971aa1ec63ee05c48652fea",
+          "size": 2959681,
+          "result": {
+            "sha1": "695f5c3fd201d9cc9c1fd422393aad11a9c0c9b5",
+            "crc32": "36981F3D",
+            "size": 2959644
+          },
+          "target": "romfs_ext/a/0/7/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Text: the REMATCH trainer names",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/3.bps",
+          "sha256": "0dce5c7f078f730b5f0a650346a8833069570234aef5b1dfa1f33d6d7eef6387",
+          "size": 2960469,
+          "result": {
+            "sha1": "2aaeccc9bc9799c4fac4e3c11bfe66535d75d733",
+            "crc32": "4D96FA17",
+            "size": 2960432
+          },
+          "target": "romfs_ext/a/0/7/3",
+          "format": "bps",
+          "feature": "all",
+          "description": "Text: the REMATCH trainer names",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/4.bps",
+          "sha256": "dd2a9598beba78a960ccac44ec71ebe9a1c3e50cc72ec733f07992e4ceed771b",
+          "size": 3124013,
+          "result": {
+            "sha1": "b737f1b1d918bce9c89f2f70c250faae9269a3b9",
+            "crc32": "24EFB8D8",
+            "size": 3123976
+          },
+          "target": "romfs_ext/a/0/7/4",
+          "format": "bps",
+          "feature": "all",
+          "description": "Text: the REMATCH trainer names",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/5.bps",
+          "sha256": "3baae2987c0288f4e93502cf59db8526cc030a197216269761d8641c68dae67f",
+          "size": 3039809,
+          "result": {
+            "sha1": "d3edc4395c6c5a510273f7461df8fd3d534af77d",
+            "crc32": "42560167",
+            "size": 3039772
+          },
+          "target": "romfs_ext/a/0/7/5",
+          "format": "bps",
+          "feature": "all",
+          "description": "Text: the REMATCH trainer names",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/6.bps",
+          "sha256": "759516dd37ade37599ee050981bab582fe701cf44ec3023bc0882c7b2004d921",
+          "size": 3230652,
+          "result": {
+            "sha1": "9c24ac0d4196ee04636ea41c651c4e14f74da215",
+            "crc32": "CECF58DD",
+            "size": 3230612
+          },
+          "target": "romfs_ext/a/0/7/6",
+          "format": "bps",
+          "feature": "all",
+          "description": "Text: the REMATCH trainer names",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/7.bps",
+          "sha256": "d2a7f401303708c57e0e9e6b6796cca93400140545c8a5f36a18a07af8b9d350",
+          "size": 3160444,
+          "result": {
+            "sha1": "4cdaed1d928692a4ba3d80d6cb569b3933a994ce",
+            "crc32": "351AD21F",
+            "size": 3160404
+          },
+          "target": "romfs_ext/a/0/7/7",
+          "format": "bps",
+          "feature": "all",
+          "description": "Text: the REMATCH trainer names",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/8.bps",
+          "sha256": "2e29825d0dbd6d51c1cd4fde1691d32de885b8651ad9fe8639c7c9d2431d52f0",
+          "size": 1612143,
+          "result": {
+            "sha1": "69256e0413b344e3c16d50cfdbb4f3fc1f043594",
+            "crc32": "745625B0",
+            "size": 1612112
+          },
+          "target": "romfs_ext/a/0/7/8",
+          "format": "bps",
+          "feature": "all",
+          "description": "Text: the REMATCH trainer names",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/9.bps",
+          "sha256": "b200129012ff439d40517a534c2a15f871cd342c654a206f2e7a212a29279349",
+          "size": 19542,
+          "result": {
+            "sha1": "6af7cd7f1e63e19748c24ed3fc0fbd24e5ef0085",
+            "crc32": "B5D3CCC0",
+            "size": 1829672
+          },
+          "target": "romfs_ext/a/0/7/9",
+          "format": "bps",
+          "feature": "all",
+          "description": "Story text: the trade-with-yourself line",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/exefs/code.ips",
+          "sha256": "b7277c7603ae572cdcf1683c1d5028e4e30c9fe96885b7a8ecf5e368710a0ff7",
+          "size": 23539,
+          "result": {
+            "sha1": "cb1d94098db96d9a500e979870c1bac78df4b045",
+            "crc32": "5B7FD384",
+            "size": 5988352
+          },
+          "target": "exefs/code",
+          "format": "ips",
+          "feature": "all",
+          "exclusive_group": "Pokemon Alpha Sapphire v1.0 code: one exefs/code patch",
+          "description": "The unified default: Un-Nerf, catch every Pokemon, every choice (X/Y: all Kalos and Kanto starters, both fossils, the three birds; OR/AS: all Hoenn starters, both desert fossils), Master Ball again, trade with yourself, the post-game (X/Y variant all, OR/AS variant all-optin with Cosplay Pikachu), LEVEL255 (levels to 255), EVTOTAL (no 510 EV total), FACILITY255 and FACILITYHACKMONS LIVE (Battle Maison opponents at 255 with generated hackmons sets), REMATCH LIVE (after the Champion, Gym Leaders, the Elite Four and the Champion rebattle; tier = min(won rematches, 5): levels 100, 100, 150, 200, 250, 255, then 255) and the MultiBot type-themed hackmons first-fight teams for Gym Leaders, the Elite Four and the Champion (level 255). One code patch: every code change of the set is in it, and the LIVE region makes it longer than the retail .code (needs this set's exheader)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/luma/exheader.bin.bps",
+          "sha256": "22ae762814ee642a2891eee08b407e1d49d82828bf60cdfc59b7d3b1d0a5ae3f",
+          "size": 51,
+          "result": {
+            "sha1": "247312556a399b0b82e724fc84beb0934d974f44",
+            "crc32": "A44C39DD",
+            "size": 2048
+          },
+          "target": "luma/exheader.bin",
+          "format": "bps",
+          "feature": "all",
+          "over": "retail",
+          "source": {
+            "size": 2048,
+            "sha1": "d922df51811c7aafd4792518e9e1df51ed101369",
+            "crc32": "869d9712"
+          },
+          "description": "The same exheader change in Luma's layout (data segment grown); for Luma layeredfs only",
+          "published_in": null
         }
       ],
       "notes": [
@@ -3881,14 +4667,68 @@
       "readme": "gen6_oras/azahar-mods/README.md",
       "offer": "switch",
       "recommended": [
-        "gen6_oras/azahar-mods/000400000011C500/all/exefs/code.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/exheader.bin.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/DllBattle.cro.ips",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/DllField.cro.ips",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/DllSparringMenu.cro.ips",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/1/9/4.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/1/8/2.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/1/8/3.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/1/8/4.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/1/8/5.bps",
         "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/1/7/0.bps",
-        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/DllBattle.cro.bps"
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/3/6.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/3/8.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/1/3.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/0.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/1.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/2.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/3.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/4.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/5.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/6.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/1.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/2.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/3.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/4.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/5.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/6.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/7.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/8.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/9.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/exefs/code.ips"
       ],
       "toggle": [
-        "gen6_oras/azahar-mods/000400000011C500/all/exefs/code.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/exheader.bin.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/DllBattle.cro.ips",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/DllField.cro.ips",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/DllSparringMenu.cro.ips",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/1/9/4.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/1/8/2.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/1/8/3.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/1/8/4.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/1/8/5.bps",
         "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/1/7/0.bps",
-        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/DllBattle.cro.bps"
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/3/6.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/3/8.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/1/3.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/0.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/1.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/2.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/3.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/4.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/5.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/6.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/1.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/2.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/3.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/4.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/5.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/6.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/7.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/8.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/9.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/exefs/code.ips"
       ],
       "baked": [
         {
@@ -24703,80 +25543,163 @@
             "size": 884368,
             "crc32": "AFF7DD4F",
             "sha1": "cdbb914dad6acda3a0375c56dda2d9400fc64a27"
+          },
+          "/DllSparringMenu.cro": {
+            "size": 36864,
+            "crc32": "29424ACC",
+            "sha1": "5532d0d7504829107fd89026ccace07f6203ae96"
+          },
+          "/a/1/9/4": {
+            "size": 3456,
+            "crc32": "BE6B0742",
+            "sha1": "8cddde09247a0e5d10ca430c5ab49468e300248e"
+          },
+          "/a/1/8/2": {
+            "size": 36028,
+            "crc32": "4212C03E",
+            "sha1": "2d2755e29ab0abe98bbc12b23a85e4747c1e09c3"
+          },
+          "/a/1/8/3": {
+            "size": 13780,
+            "crc32": "E24E1291",
+            "sha1": "0713edb4deadbf584d949f2ddd2b161d8183a320"
+          },
+          "/a/1/8/4": {
+            "size": 36028,
+            "crc32": "D4BAF8C2",
+            "sha1": "ac711c962ff6e7277e01918910eff5fd9d2919a9"
+          },
+          "/a/1/8/5": {
+            "size": 31912,
+            "crc32": "728A2957",
+            "sha1": "4af3f57fc81a4b6cafaa4ca117a79b10d92491ce"
+          },
+          "/a/0/3/6": {
+            "size": 41856,
+            "crc32": "F2F2FCFE",
+            "sha1": "8eef262198239a2e8a79d8dcb2ab33466c2a55ff"
+          },
+          "/a/0/3/8": {
+            "size": 36672,
+            "crc32": "9C55C332",
+            "sha1": "eaced0d25672bed86f568053c141408caf943382"
+          },
+          "/a/0/7/1": {
+            "size": 3197132,
+            "crc32": "3012FCBF",
+            "sha1": "a327670a773310876504fbd44912b69a3702dca7"
+          },
+          "/a/0/7/2": {
+            "size": 2957724,
+            "crc32": "75638696",
+            "sha1": "8359a090e54c8599b23e50d3d6cea43ebb7ef8c1"
+          },
+          "/a/0/7/3": {
+            "size": 2958512,
+            "crc32": "0EF80A2A",
+            "sha1": "ac77d2f7fd46c437568a0f5190042088a825688d"
+          },
+          "/a/0/7/4": {
+            "size": 3122056,
+            "crc32": "63BC908F",
+            "sha1": "fd14fb82b95c7e61e639e5d7c0cf2df342ea84aa"
+          },
+          "/a/0/7/5": {
+            "size": 3038020,
+            "crc32": "79E211CF",
+            "sha1": "196f438d85693e5aa5a8c5096b75ade3ff59663f"
+          },
+          "/a/0/7/6": {
+            "size": 3228740,
+            "crc32": "631C8EAA",
+            "sha1": "b7808dcaee95b41ddbeabcc82490fb27e6b9c0c2"
+          },
+          "/a/0/7/7": {
+            "size": 3158604,
+            "crc32": "3467A16A",
+            "sha1": "1bf320eb347d149d63c8cc745d318f469ac82e4c"
+          },
+          "/a/0/7/8": {
+            "size": 1610864,
+            "crc32": "29518B34",
+            "sha1": "d26a5fa1b8be163ef09d6faa8c8839404855586d"
           }
         }
       },
       "notes": [
         "UNTESTED (2026-12-08): nobody has booted or played it; checked byte for byte, by running the patched game code in Unicorn and by PKHeX legality only. Local branch, not on compendium main.",
-        "Azahar takes one code patch per boot: all/exefs/code carries the Un-Nerf code and the catch-every hooks together; features/exclusives.code is the hooks alone on a clean .code."
+        "Azahar takes one code patch per boot: all/exefs/code carries the Un-Nerf code and the catch-every hooks together; features/exclusives.code is the hooks alone on a clean .code.",
+        "Unified default (2026-12-08, UNTESTED in play): gen6_oras/azahar-mods/000400000011C400/all/ now carries one patch per file with every default feature, the post-game and the LEVEL255, EVTOTAL, FACILITY255, FACILITYHACKMONS and REMATCH blocks (LIVE) plus the hackmons gym teams. Built by block-sources/3ds-gen6-7/builders/unify-gen6/unify6.py; each feature is a builder switch."
       ],
       "readme": "gen6_oras/README.md",
       "draft": true,
       "offer": "switch",
       "recommended": [
-        "gen6_oras/azahar-mods/000400000011C400/all/exefs/code.bps",
-        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/1/3.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/exheader.bin.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/DllBattle.cro.ips",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/DllField.cro.ips",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/DllSparringMenu.cro.ips",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/1/9/4.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/1/8/2.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/1/8/3.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/1/8/4.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/1/8/5.bps",
         "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/1/7/0.bps",
-        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/DllBattle.cro.bps",
-        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/DllField.cro.bps",
-        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/9.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/3/6.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/3/8.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/1/3.bps",
         "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/0.bps",
         "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/1.bps",
         "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/2.bps",
         "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/3.bps",
         "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/4.bps",
         "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/5.bps",
-        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/6.bps"
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/6.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/1.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/2.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/3.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/4.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/5.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/6.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/7.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/8.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/9.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/exefs/code.ips"
       ],
       "toggle": [
-        "gen6_oras/azahar-mods/000400000011C400/all/exefs/code.bps",
-        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/1/3.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/exheader.bin.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/DllBattle.cro.ips",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/DllField.cro.ips",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/DllSparringMenu.cro.ips",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/1/9/4.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/1/8/2.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/1/8/3.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/1/8/4.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/1/8/5.bps",
         "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/1/7/0.bps",
-        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/DllBattle.cro.bps",
-        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/DllField.cro.bps",
-        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/9.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/3/6.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/3/8.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/1/3.bps",
         "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/0.bps",
         "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/1.bps",
         "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/2.bps",
         "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/3.bps",
         "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/4.bps",
         "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/5.bps",
-        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/6.bps"
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/8/6.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/1.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/2.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/3.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/4.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/5.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/6.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/7.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/8.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/9.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/exefs/code.ips"
       ],
       "baked": [],
       "files": [
-        {
-          "path": "gen6_oras/azahar-mods/000400000011C400/all/exefs/code.bps",
-          "sha256": "0b47cebedbec279949e690c2302d87d5962ba888f7aba3e9c38ddf2d11609429",
-          "size": 496,
-          "result": {
-            "sha1": "105676dd88cdb5eb922a55ae98864b6d2caa4ada",
-            "crc32": "A51716CC",
-            "size": 5439488
-          },
-          "target": "exefs/code",
-          "format": "bps",
-          "feature": "all",
-          "exclusive_group": "Pokemon Omega Ruby v1.0 code: one exefs/code patch",
-          "description": "The Un-Nerf code plus catch every Pokemon (the other version's wild exclusives are caught as the other version's Pokemon)",
-          "published_in": null
-        },
-        {
-          "path": "gen6_oras/azahar-mods/000400000011C400/all/exefs/code.ips",
-          "sha256": "c3acb3433f25055a882ba31beb7126a0c6c9a8a1e813f3d102ee3b50a25c3e4e",
-          "size": 555,
-          "result": {
-            "sha1": "105676dd88cdb5eb922a55ae98864b6d2caa4ada",
-            "crc32": "A51716CC",
-            "size": 5439488
-          },
-          "target": "exefs/code",
-          "format": "ips",
-          "feature": "all",
-          "exclusive_group": "Pokemon Omega Ruby v1.0 code: one exefs/code patch",
-          "description": "The Un-Nerf code plus catch every Pokemon (the other version's wild exclusives are caught as the other version's Pokemon)",
-          "published_in": null
-        },
         {
           "path": "gen6_oras/azahar-mods/000400000011C400/features/exclusives.code.bps",
           "sha256": "628ae00f489323fc4a33018e379ad681686efc36af66404eb37b6cdb305f4475",
@@ -24807,22 +25730,6 @@
           "feature": "exclusives",
           "exclusive_group": "Pokemon Omega Ruby v1.0 code: one exefs/code patch",
           "description": "Catch every Pokemon code alone: the five PokeGet origin setters give a Pokemon of the other version's exclusive species the other version as origin",
-          "published_in": null
-        },
-        {
-          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/1/3.bps",
-          "sha256": "683f66c139526ba851deded0ad71188b5fb0e2afc17af9361c486020fa1293d0",
-          "size": 950838,
-          "result": {
-            "sha1": "0da5d41f2011175f7679a2d96ee12ca1b09ded5b",
-            "crc32": "F98B9A31",
-            "size": 1042380
-          },
-          "target": "romfs_ext/a/0/1/3",
-          "format": "bps",
-          "feature": "all",
-          "exclusive_group": "Pokemon Omega Ruby v1.0 a/0/1/3: one patch",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35); after the Champion the hideout Master Ball (flag 1461) comes back once; plus trade with yourself: every in-game trader who is still offering a trade asks, after you decline, whether you want to trade with yourself (zones 256, 296, 303) -- requires this set's DllField.cro patch: without it the trader runs a real trade with no species check",
           "published_in": null
         },
         {
@@ -24858,22 +25765,6 @@
           "published_in": null
         },
         {
-          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/1/3.ips",
-          "sha256": "4575fa019ea03601956eaabd38c6591b3f2be0142978d52872daa68d11a8f4d6",
-          "size": 951800,
-          "result": {
-            "sha1": "0da5d41f2011175f7679a2d96ee12ca1b09ded5b",
-            "crc32": "F98B9A31",
-            "size": 1042380
-          },
-          "target": "romfs_ext/a/0/1/3",
-          "format": "ips",
-          "feature": "all",
-          "exclusive_group": "Pokemon Omega Ruby v1.0 a/0/1/3: one patch",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35); after the Champion the hideout Master Ball (flag 1461) comes back once; plus trade with yourself: every in-game trader who is still offering a trade asks, after you decline, whether you want to trade with yourself (zones 256, 296, 303) -- requires this set's DllField.cro patch: without it the trader runs a real trade with no species check",
-          "published_in": null
-        },
-        {
           "path": "gen6_oras/azahar-mods/000400000011C400/features/exclusives.a-0-1-3.ips",
           "sha256": "c0f2ccd0a40e7cca3094e56628d810dae7d336ea9f0e7cb481dc5b0e17e25ab6",
           "size": 211,
@@ -24906,6 +25797,147 @@
           "published_in": null
         },
         {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/exheader.bin.bps",
+          "sha256": "57d993606c0dee1d0796c2ce00f4f871b6ec126c0e9201e1b333ab2fda1823b4",
+          "size": 43,
+          "result": {
+            "sha1": "bf90ccac88a377a3eb8148d54a770ebca6cb7707",
+            "crc32": "321D2AA0",
+            "size": 2048
+          },
+          "target": "exheader",
+          "format": "bps",
+          "feature": "all",
+          "over": "retail",
+          "source": {
+            "size": 2048,
+            "sha1": "6ee1831e651ce29ffd82f38bc786aac88d69461e",
+            "crc32": "6e728ec3"
+          },
+          "description": "Exheader for the LIVE generator region (larger .bss) that this set's code patch needs (Azahar)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/DllBattle.cro.ips",
+          "sha256": "139ae832e40c8fc7bf6d661f12f3beee2de1aab6dbbace6448af5e7239e69764",
+          "size": 45,
+          "result": {
+            "sha1": "740befd7cdebc2337f1e354b5fb120191fbbb7dd",
+            "crc32": "2CBB0D51",
+            "size": 1089536
+          },
+          "target": "romfs_ext/DllBattle.cro",
+          "format": "ips",
+          "feature": "all",
+          "description": "Un-Nerf battle changes plus the LEVEL255 and EVTOTAL battle limits",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/DllField.cro.ips",
+          "sha256": "b44c25a5e4f69623ac1aaaa447477f04e53499143fa17f1b13c31598e1294d10",
+          "size": 243,
+          "result": {
+            "sha1": "de56d9dbc853f6288651358d54fdea08c2360673",
+            "crc32": "62A9D971",
+            "size": 1323008
+          },
+          "target": "romfs_ext/DllField.cro",
+          "format": "ips",
+          "feature": "all",
+          "description": "Trade with yourself: field trade hooks",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/DllSparringMenu.cro.ips",
+          "sha256": "cefdd792f37a4833cd32d199eb120f4ed5285d6019aceacf93cc80664b7fc60c",
+          "size": 15,
+          "result": {
+            "sha1": "b78e31fe35838fa266564a7221ed7439bb0fa225",
+            "crc32": "18414204",
+            "size": 36864
+          },
+          "target": "romfs_ext/DllSparringMenu.cro",
+          "format": "ips",
+          "feature": "all",
+          "description": "Part of the unified default set",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/1/9/4.bps",
+          "sha256": "8c74495489627c586f558a51f84e2c6e73ce0c7804d3949d1c6077c16ef25863",
+          "size": 8440,
+          "result": {
+            "sha1": "6b6c051b40b469164a82938ec8222f9a6f35dfff",
+            "crc32": "D3E9A79A",
+            "size": 8416
+          },
+          "target": "romfs_ext/a/1/9/4",
+          "format": "bps",
+          "feature": "all",
+          "description": "Part of the unified default set",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/1/8/2.bps",
+          "sha256": "d369fed6056335ca4aaf6d8d8710a733ef787c7ae35cb0f7020f6e64b94f2bb8",
+          "size": 36054,
+          "result": {
+            "sha1": "f0c90d454583ae89402dbbc5d9cfaa30f7f54c1c",
+            "crc32": "214A8312",
+            "size": 36028
+          },
+          "target": "romfs_ext/a/1/8/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Battle Maison: FACILITYHACKMONS sets and trainers",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/1/8/3.bps",
+          "sha256": "303c230b70369f512d019baf0d507b9e20ba5779e809fd22ca431dd161af1763",
+          "size": 13804,
+          "result": {
+            "sha1": "13cddefc43ebc7d349b8cdd3832f4a758e248f6b",
+            "crc32": "F56D4E1B",
+            "size": 13780
+          },
+          "target": "romfs_ext/a/1/8/3",
+          "format": "bps",
+          "feature": "all",
+          "description": "Battle Maison: FACILITYHACKMONS sets and trainers",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/1/8/4.bps",
+          "sha256": "5269f9373c5959fc1747b24eab57453f9f0a101d176fe6c927dfdb45e164928b",
+          "size": 36054,
+          "result": {
+            "sha1": "f0c90d454583ae89402dbbc5d9cfaa30f7f54c1c",
+            "crc32": "214A8312",
+            "size": 36028
+          },
+          "target": "romfs_ext/a/1/8/4",
+          "format": "bps",
+          "feature": "all",
+          "description": "Battle Maison: FACILITYHACKMONS sets and trainers",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/1/8/5.bps",
+          "sha256": "26ecd64f28ac7ce902c415240341b93122b360e274729f43c0d3acfb2496c198",
+          "size": 31938,
+          "result": {
+            "sha1": "f1fbb2b455004502ed57e746d63fae04a7be4b19",
+            "crc32": "4D807168",
+            "size": 31912
+          },
+          "target": "romfs_ext/a/1/8/5",
+          "format": "bps",
+          "feature": "all",
+          "description": "Battle Maison: FACILITYHACKMONS sets and trainers",
+          "published_in": null
+        },
+        {
           "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/1/7/0.bps",
           "sha256": "28c4707714afb9dd1b9b97ba03a5acc5f1573de66598eb3bb4647397bba1a89e",
           "size": 184,
@@ -24917,97 +25949,52 @@
           "target": "romfs_ext/a/1/7/0",
           "format": "bps",
           "feature": "all",
-          "description": "Un-Nerf RomFS file (unchanged by catch-every)",
+          "description": "Part of the unified default set",
           "published_in": null
         },
         {
-          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/1/7/0.ips",
-          "sha256": "5caf0136a2a72fa378f84dd100af1ec1e4ea2f475819778e1016c6b375ac30fb",
-          "size": 1569,
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/3/6.bps",
+          "sha256": "5463dd73eb354387fb1e96cf0f4dfd705af1e9550b6213229ad9130c01dc72e8",
+          "size": 45314,
           "result": {
-            "sha1": "412e7fffa8a5ae482f78c144c5d096bf7a9ceb95",
-            "crc32": "0A6B996A",
-            "size": 33136
+            "sha1": "9a6d47633c2569037bf76af0a10af550f9fe04d8",
+            "crc32": "960B4A6C",
+            "size": 45288
           },
-          "target": "romfs_ext/a/1/7/0",
-          "format": "ips",
-          "feature": "all",
-          "description": "Un-Nerf RomFS file (unchanged by catch-every)",
-          "published_in": null
-        },
-        {
-          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/DllBattle.cro.bps",
-          "sha256": "cedaf4f8084ec57cc6d71bde49645cce7bb105f82a6cee789f1cabc3458f7534",
-          "size": 32,
-          "result": {
-            "sha1": "c8706f7acf87cfb6168514da2ba5d4d56cbe3d3d",
-            "crc32": "F1C2F4EB",
-            "size": 1089536
-          },
-          "target": "romfs_ext/DllBattle.cro",
+          "target": "romfs_ext/a/0/3/6",
           "format": "bps",
           "feature": "all",
-          "description": "Un-Nerf RomFS file (unchanged by catch-every)",
+          "description": "Trainer data: first-fight gym teams (party size) and the REMATCH ladder trainers",
           "published_in": null
         },
         {
-          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/DllBattle.cro.ips",
-          "sha256": "4fef157618786cd437b716fc4ea770b17e02476ec5a52bb0256bff087d5765f3",
-          "size": 14,
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/3/8.bps",
+          "sha256": "9ea7b139e7727208bf8f1153bbc6889a900a3240af87494447a263f68accfc9f",
+          "size": 47270,
           "result": {
-            "sha1": "c8706f7acf87cfb6168514da2ba5d4d56cbe3d3d",
-            "crc32": "F1C2F4EB",
-            "size": 1089536
+            "sha1": "64a90fbcaef92d6bebbccbd61f162146f40f1e23",
+            "crc32": "2DC052FB",
+            "size": 47244
           },
-          "target": "romfs_ext/DllBattle.cro",
-          "format": "ips",
-          "feature": "all",
-          "description": "Un-Nerf RomFS file (unchanged by catch-every)",
-          "published_in": null
-        },
-        {
-          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/DllField.cro.bps",
-          "sha256": "933d1c46d67a2bd7778b6e8c143c06aacd76f6796344e2ee75a342aef09f6896",
-          "size": 229,
-          "result": {
-            "sha1": "7068fee686793a3b33575daedc8f1d92ba28d9f1",
-            "crc32": "D14BAF24",
-            "size": 1323008
-          },
-          "target": "romfs_ext/DllField.cro",
+          "target": "romfs_ext/a/0/3/8",
           "format": "bps",
           "feature": "all",
-          "description": "Trade with yourself: CallFieldTradeDemo in the field module copies your chosen Pokemon into the received one, skips registering the trader's Pokemon, and runs the game's own trade-evolution function (the one GTS and Wonder Trade use; held-item evolutions take the item). Only when the script passes the self bit (0x100) on the trade index; real in-game trades and link trades are unchanged",
+          "description": "Trainer parties: first-fight hackmons gym teams at level 255 and the REMATCH ladder parties",
           "published_in": null
         },
         {
-          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/DllField.cro.ips",
-          "sha256": "542d58cee9591be77dbda801645c7934251ebd2eaf8e0aeedae693fe2e437361",
-          "size": 215,
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/1/3.bps",
+          "sha256": "11cdd0871a822f003e8a8d515fcd79ec2e543986d7162cf7e13616fcdef7ca9c",
+          "size": 1042995,
           "result": {
-            "sha1": "7068fee686793a3b33575daedc8f1d92ba28d9f1",
-            "crc32": "D14BAF24",
-            "size": 1323008
+            "sha1": "1de17c2bdfdecdf5ffae4277d590b0d273e0b077",
+            "crc32": "9C838DE1",
+            "size": 1042968
           },
-          "target": "romfs_ext/DllField.cro",
-          "format": "ips",
-          "feature": "all",
-          "description": "Trade with yourself: CallFieldTradeDemo in the field module copies your chosen Pokemon into the received one, skips registering the trader's Pokemon, and runs the game's own trade-evolution function (the one GTS and Wonder Trade use; held-item evolutions take the item). Only when the script passes the self bit (0x100) on the trade index; real in-game trades and link trades are unchanged",
-          "published_in": null
-        },
-        {
-          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/9.bps",
-          "sha256": "b200129012ff439d40517a534c2a15f871cd342c654a206f2e7a212a29279349",
-          "size": 19542,
-          "result": {
-            "sha1": "6af7cd7f1e63e19748c24ed3fc0fbd24e5ef0085",
-            "crc32": "B5D3CCC0",
-            "size": 1829672
-          },
-          "target": "romfs_ext/a/0/7/9",
+          "target": "romfs_ext/a/0/1/3",
           "format": "bps",
           "feature": "all",
-          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "description": "Zone archive: catch every Pokemon encounters, every choice, Master Ball again, trade with yourself, the post-game edits and the REMATCH hooks",
           "published_in": null
         },
         {
@@ -25022,7 +26009,7 @@
           "target": "romfs_ext/a/0/8/0",
           "format": "bps",
           "feature": "all",
-          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "description": "Story text: the trade-with-yourself line",
           "published_in": null
         },
         {
@@ -25037,7 +26024,7 @@
           "target": "romfs_ext/a/0/8/1",
           "format": "bps",
           "feature": "all",
-          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "description": "Story text: the trade-with-yourself line",
           "published_in": null
         },
         {
@@ -25052,7 +26039,7 @@
           "target": "romfs_ext/a/0/8/2",
           "format": "bps",
           "feature": "all",
-          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "description": "Story text: the trade-with-yourself line",
           "published_in": null
         },
         {
@@ -25067,7 +26054,7 @@
           "target": "romfs_ext/a/0/8/3",
           "format": "bps",
           "feature": "all",
-          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "description": "Story text: the trade-with-yourself line",
           "published_in": null
         },
         {
@@ -25082,7 +26069,7 @@
           "target": "romfs_ext/a/0/8/4",
           "format": "bps",
           "feature": "all",
-          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "description": "Story text: the trade-with-yourself line",
           "published_in": null
         },
         {
@@ -25097,7 +26084,7 @@
           "target": "romfs_ext/a/0/8/5",
           "format": "bps",
           "feature": "all",
-          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "description": "Story text: the trade-with-yourself line",
           "published_in": null
         },
         {
@@ -25112,7 +26099,179 @@
           "target": "romfs_ext/a/0/8/6",
           "format": "bps",
           "feature": "all",
-          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "description": "Story text: the trade-with-yourself line",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/1.bps",
+          "sha256": "94f42f43c9bc64ab556e25fe6310eedcb8a8258265bc1c455c381f877fef9d90",
+          "size": 3199092,
+          "result": {
+            "sha1": "c54a34d2e74497f9df95d7309aef7bd3971d074c",
+            "crc32": "450EAFAF",
+            "size": 3199052
+          },
+          "target": "romfs_ext/a/0/7/1",
+          "format": "bps",
+          "feature": "all",
+          "description": "Text: the REMATCH trainer names",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/2.bps",
+          "sha256": "540b5a42d3a40ed896f570573b1f0b3ac6f38ec16971aa1ec63ee05c48652fea",
+          "size": 2959681,
+          "result": {
+            "sha1": "695f5c3fd201d9cc9c1fd422393aad11a9c0c9b5",
+            "crc32": "36981F3D",
+            "size": 2959644
+          },
+          "target": "romfs_ext/a/0/7/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Text: the REMATCH trainer names",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/3.bps",
+          "sha256": "0dce5c7f078f730b5f0a650346a8833069570234aef5b1dfa1f33d6d7eef6387",
+          "size": 2960469,
+          "result": {
+            "sha1": "2aaeccc9bc9799c4fac4e3c11bfe66535d75d733",
+            "crc32": "4D96FA17",
+            "size": 2960432
+          },
+          "target": "romfs_ext/a/0/7/3",
+          "format": "bps",
+          "feature": "all",
+          "description": "Text: the REMATCH trainer names",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/4.bps",
+          "sha256": "dd2a9598beba78a960ccac44ec71ebe9a1c3e50cc72ec733f07992e4ceed771b",
+          "size": 3124013,
+          "result": {
+            "sha1": "b737f1b1d918bce9c89f2f70c250faae9269a3b9",
+            "crc32": "24EFB8D8",
+            "size": 3123976
+          },
+          "target": "romfs_ext/a/0/7/4",
+          "format": "bps",
+          "feature": "all",
+          "description": "Text: the REMATCH trainer names",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/5.bps",
+          "sha256": "3baae2987c0288f4e93502cf59db8526cc030a197216269761d8641c68dae67f",
+          "size": 3039809,
+          "result": {
+            "sha1": "d3edc4395c6c5a510273f7461df8fd3d534af77d",
+            "crc32": "42560167",
+            "size": 3039772
+          },
+          "target": "romfs_ext/a/0/7/5",
+          "format": "bps",
+          "feature": "all",
+          "description": "Text: the REMATCH trainer names",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/6.bps",
+          "sha256": "759516dd37ade37599ee050981bab582fe701cf44ec3023bc0882c7b2004d921",
+          "size": 3230652,
+          "result": {
+            "sha1": "9c24ac0d4196ee04636ea41c651c4e14f74da215",
+            "crc32": "CECF58DD",
+            "size": 3230612
+          },
+          "target": "romfs_ext/a/0/7/6",
+          "format": "bps",
+          "feature": "all",
+          "description": "Text: the REMATCH trainer names",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/7.bps",
+          "sha256": "d2a7f401303708c57e0e9e6b6796cca93400140545c8a5f36a18a07af8b9d350",
+          "size": 3160444,
+          "result": {
+            "sha1": "4cdaed1d928692a4ba3d80d6cb569b3933a994ce",
+            "crc32": "351AD21F",
+            "size": 3160404
+          },
+          "target": "romfs_ext/a/0/7/7",
+          "format": "bps",
+          "feature": "all",
+          "description": "Text: the REMATCH trainer names",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/8.bps",
+          "sha256": "2e29825d0dbd6d51c1cd4fde1691d32de885b8651ad9fe8639c7c9d2431d52f0",
+          "size": 1612143,
+          "result": {
+            "sha1": "69256e0413b344e3c16d50cfdbb4f3fc1f043594",
+            "crc32": "745625B0",
+            "size": 1612112
+          },
+          "target": "romfs_ext/a/0/7/8",
+          "format": "bps",
+          "feature": "all",
+          "description": "Text: the REMATCH trainer names",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/7/9.bps",
+          "sha256": "b200129012ff439d40517a534c2a15f871cd342c654a206f2e7a212a29279349",
+          "size": 19542,
+          "result": {
+            "sha1": "6af7cd7f1e63e19748c24ed3fc0fbd24e5ef0085",
+            "crc32": "B5D3CCC0",
+            "size": 1829672
+          },
+          "target": "romfs_ext/a/0/7/9",
+          "format": "bps",
+          "feature": "all",
+          "description": "Story text: the trade-with-yourself line",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/exefs/code.ips",
+          "sha256": "c25842dc263d835c3adee2da1b4ed5244811544c8248e9526a8d0a2beca51bc1",
+          "size": 23537,
+          "result": {
+            "sha1": "08df2ebc924157ce453ddc54875746f61d87e0a0",
+            "crc32": "B38C2EA1",
+            "size": 5988352
+          },
+          "target": "exefs/code",
+          "format": "ips",
+          "feature": "all",
+          "exclusive_group": "Pokemon Omega Ruby v1.0 code: one exefs/code patch",
+          "description": "The unified default: Un-Nerf, catch every Pokemon, every choice (X/Y: all Kalos and Kanto starters, both fossils, the three birds; OR/AS: all Hoenn starters, both desert fossils), Master Ball again, trade with yourself, the post-game (X/Y variant all, OR/AS variant all-optin with Cosplay Pikachu), LEVEL255 (levels to 255), EVTOTAL (no 510 EV total), FACILITY255 and FACILITYHACKMONS LIVE (Battle Maison opponents at 255 with generated hackmons sets), REMATCH LIVE (after the Champion, Gym Leaders, the Elite Four and the Champion rebattle; tier = min(won rematches, 5): levels 100, 100, 150, 200, 250, 255, then 255) and the MultiBot type-themed hackmons first-fight teams for Gym Leaders, the Elite Four and the Champion (level 255). One code patch: every code change of the set is in it, and the LIVE region makes it longer than the retail .code (needs this set's exheader)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/luma/exheader.bin.bps",
+          "sha256": "d7eea79054c35c33c92461721d0bf7ebd255d440e3420b0b5b15ae5897393c0c",
+          "size": 51,
+          "result": {
+            "sha1": "ec8fc718a6b522357e70f2785d800228ea7335d5",
+            "crc32": "4CA3200C",
+            "size": 2048
+          },
+          "target": "luma/exheader.bin",
+          "format": "bps",
+          "feature": "all",
+          "over": "retail",
+          "source": {
+            "size": 2048,
+            "sha1": "6ee1831e651ce29ffd82f38bc786aac88d69461e",
+            "crc32": "6e728ec3"
+          },
+          "description": "The same exheader change in Luma's layout (data segment grown); for Luma layeredfs only",
           "published_in": null
         }
       ]
@@ -25187,80 +26346,163 @@
             "size": 884368,
             "crc32": "AFF7DD4F",
             "sha1": "cdbb914dad6acda3a0375c56dda2d9400fc64a27"
+          },
+          "/DllSparringMenu.cro": {
+            "size": 36864,
+            "crc32": "522D288E",
+            "sha1": "ee17bcba566b6b7e5a3981fb45258d57137bc146"
+          },
+          "/a/1/9/4": {
+            "size": 3456,
+            "crc32": "BE6B0742",
+            "sha1": "8cddde09247a0e5d10ca430c5ab49468e300248e"
+          },
+          "/a/1/8/2": {
+            "size": 36028,
+            "crc32": "4212C03E",
+            "sha1": "2d2755e29ab0abe98bbc12b23a85e4747c1e09c3"
+          },
+          "/a/1/8/3": {
+            "size": 13780,
+            "crc32": "E24E1291",
+            "sha1": "0713edb4deadbf584d949f2ddd2b161d8183a320"
+          },
+          "/a/1/8/4": {
+            "size": 36028,
+            "crc32": "D4BAF8C2",
+            "sha1": "ac711c962ff6e7277e01918910eff5fd9d2919a9"
+          },
+          "/a/1/8/5": {
+            "size": 31912,
+            "crc32": "728A2957",
+            "sha1": "4af3f57fc81a4b6cafaa4ca117a79b10d92491ce"
+          },
+          "/a/0/3/6": {
+            "size": 41856,
+            "crc32": "F2F2FCFE",
+            "sha1": "8eef262198239a2e8a79d8dcb2ab33466c2a55ff"
+          },
+          "/a/0/3/8": {
+            "size": 36672,
+            "crc32": "9C55C332",
+            "sha1": "eaced0d25672bed86f568053c141408caf943382"
+          },
+          "/a/0/7/1": {
+            "size": 3197132,
+            "crc32": "3012FCBF",
+            "sha1": "a327670a773310876504fbd44912b69a3702dca7"
+          },
+          "/a/0/7/2": {
+            "size": 2957724,
+            "crc32": "75638696",
+            "sha1": "8359a090e54c8599b23e50d3d6cea43ebb7ef8c1"
+          },
+          "/a/0/7/3": {
+            "size": 2958512,
+            "crc32": "0EF80A2A",
+            "sha1": "ac77d2f7fd46c437568a0f5190042088a825688d"
+          },
+          "/a/0/7/4": {
+            "size": 3122056,
+            "crc32": "63BC908F",
+            "sha1": "fd14fb82b95c7e61e639e5d7c0cf2df342ea84aa"
+          },
+          "/a/0/7/5": {
+            "size": 3038020,
+            "crc32": "79E211CF",
+            "sha1": "196f438d85693e5aa5a8c5096b75ade3ff59663f"
+          },
+          "/a/0/7/6": {
+            "size": 3228740,
+            "crc32": "631C8EAA",
+            "sha1": "b7808dcaee95b41ddbeabcc82490fb27e6b9c0c2"
+          },
+          "/a/0/7/7": {
+            "size": 3158604,
+            "crc32": "3467A16A",
+            "sha1": "1bf320eb347d149d63c8cc745d318f469ac82e4c"
+          },
+          "/a/0/7/8": {
+            "size": 1610864,
+            "crc32": "29518B34",
+            "sha1": "d26a5fa1b8be163ef09d6faa8c8839404855586d"
           }
         }
       },
       "notes": [
         "UNTESTED (2026-12-08): nobody has booted or played it; checked byte for byte, by running the patched game code in Unicorn and by PKHeX legality only. Local branch, not on compendium main.",
-        "Azahar takes one code patch per boot: all/exefs/code carries the Un-Nerf code and the catch-every hooks together; features/exclusives.code is the hooks alone on a clean .code."
+        "Azahar takes one code patch per boot: all/exefs/code carries the Un-Nerf code and the catch-every hooks together; features/exclusives.code is the hooks alone on a clean .code.",
+        "Unified default (2026-12-08, UNTESTED in play): gen6_oras/azahar-mods/000400000011C500/all/ now carries one patch per file with every default feature, the post-game and the LEVEL255, EVTOTAL, FACILITY255, FACILITYHACKMONS and REMATCH blocks (LIVE) plus the hackmons gym teams. Built by block-sources/3ds-gen6-7/builders/unify-gen6/unify6.py; each feature is a builder switch."
       ],
       "readme": "gen6_oras/README.md",
       "draft": true,
       "offer": "switch",
       "recommended": [
-        "gen6_oras/azahar-mods/000400000011C500/all/exefs/code.bps",
-        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/1/3.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/exheader.bin.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/DllBattle.cro.ips",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/DllField.cro.ips",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/DllSparringMenu.cro.ips",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/1/9/4.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/1/8/2.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/1/8/3.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/1/8/4.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/1/8/5.bps",
         "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/1/7/0.bps",
-        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/DllBattle.cro.bps",
-        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/DllField.cro.bps",
-        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/9.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/3/6.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/3/8.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/1/3.bps",
         "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/0.bps",
         "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/1.bps",
         "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/2.bps",
         "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/3.bps",
         "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/4.bps",
         "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/5.bps",
-        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/6.bps"
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/6.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/1.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/2.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/3.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/4.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/5.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/6.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/7.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/8.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/9.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/exefs/code.ips"
       ],
       "toggle": [
-        "gen6_oras/azahar-mods/000400000011C500/all/exefs/code.bps",
-        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/1/3.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/exheader.bin.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/DllBattle.cro.ips",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/DllField.cro.ips",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/DllSparringMenu.cro.ips",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/1/9/4.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/1/8/2.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/1/8/3.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/1/8/4.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/1/8/5.bps",
         "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/1/7/0.bps",
-        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/DllBattle.cro.bps",
-        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/DllField.cro.bps",
-        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/9.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/3/6.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/3/8.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/1/3.bps",
         "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/0.bps",
         "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/1.bps",
         "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/2.bps",
         "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/3.bps",
         "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/4.bps",
         "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/5.bps",
-        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/6.bps"
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/8/6.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/1.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/2.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/3.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/4.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/5.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/6.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/7.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/8.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/9.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/exefs/code.ips"
       ],
       "baked": [],
       "files": [
-        {
-          "path": "gen6_oras/azahar-mods/000400000011C500/all/exefs/code.bps",
-          "sha256": "fdfcd367a24454613af017b85871fe8f668099126e9e455c94285197e7679761",
-          "size": 497,
-          "result": {
-            "sha1": "9963ab0431697e9a03e39f3067b152bcdeda67a8",
-            "crc32": "48D7897F",
-            "size": 5439488
-          },
-          "target": "exefs/code",
-          "format": "bps",
-          "feature": "all",
-          "exclusive_group": "Pokemon Alpha Sapphire v1.0 code: one exefs/code patch",
-          "description": "The Un-Nerf code plus catch every Pokemon (the other version's wild exclusives are caught as the other version's Pokemon)",
-          "published_in": null
-        },
-        {
-          "path": "gen6_oras/azahar-mods/000400000011C500/all/exefs/code.ips",
-          "sha256": "1789f8b900d8a5d2ea950c44a255ba8a13be97c8fd734bc6b4315e19ab4777bb",
-          "size": 556,
-          "result": {
-            "sha1": "9963ab0431697e9a03e39f3067b152bcdeda67a8",
-            "crc32": "48D7897F",
-            "size": 5439488
-          },
-          "target": "exefs/code",
-          "format": "ips",
-          "feature": "all",
-          "exclusive_group": "Pokemon Alpha Sapphire v1.0 code: one exefs/code patch",
-          "description": "The Un-Nerf code plus catch every Pokemon (the other version's wild exclusives are caught as the other version's Pokemon)",
-          "published_in": null
-        },
         {
           "path": "gen6_oras/azahar-mods/000400000011C500/features/exclusives.code.bps",
           "sha256": "5b51584a1ed3e4968b428e4bfcbcc1bcd93981205cb7713961135a6988ebab67",
@@ -25291,22 +26533,6 @@
           "feature": "exclusives",
           "exclusive_group": "Pokemon Alpha Sapphire v1.0 code: one exefs/code patch",
           "description": "Catch every Pokemon code alone: the five PokeGet origin setters give a Pokemon of the other version's exclusive species the other version as origin",
-          "published_in": null
-        },
-        {
-          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/1/3.bps",
-          "sha256": "d49bb3468e84bf1614123148e0a62ac89425978fb879ed7f43a278c5022059c5",
-          "size": 950842,
-          "result": {
-            "sha1": "4fd868542ef84417c701dca433a42b8c6fe0b9a7",
-            "crc32": "C94A8AD7",
-            "size": 1042384
-          },
-          "target": "romfs_ext/a/0/1/3",
-          "format": "bps",
-          "feature": "all",
-          "exclusive_group": "Pokemon Alpha Sapphire v1.0 a/0/1/3: one patch",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35); after the Champion the hideout Master Ball (flag 1461) comes back once; plus trade with yourself: every in-game trader who is still offering a trade asks, after you decline, whether you want to trade with yourself (zones 256, 296, 303) -- requires this set's DllField.cro patch: without it the trader runs a real trade with no species check",
           "published_in": null
         },
         {
@@ -25342,22 +26568,6 @@
           "published_in": null
         },
         {
-          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/1/3.ips",
-          "sha256": "bb89cd1a99ece62fbf48a125c64857853e33c030b19c5a742d19e02e6d0e06c1",
-          "size": 951804,
-          "result": {
-            "sha1": "4fd868542ef84417c701dca433a42b8c6fe0b9a7",
-            "crc32": "C94A8AD7",
-            "size": 1042384
-          },
-          "target": "romfs_ext/a/0/1/3",
-          "format": "ips",
-          "feature": "all",
-          "exclusive_group": "Pokemon Alpha Sapphire v1.0 a/0/1/3: one patch",
-          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them; plus take every choice: the two Hoenn starters you did not pick (Birch's bag, zone 23) and both desert fossils, Root and Claw (zone 35); after the Champion the hideout Master Ball (flag 1461) comes back once; plus trade with yourself: every in-game trader who is still offering a trade asks, after you decline, whether you want to trade with yourself (zones 256, 296, 303) -- requires this set's DllField.cro patch: without it the trader runs a real trade with no species check",
-          "published_in": null
-        },
-        {
           "path": "gen6_oras/azahar-mods/000400000011C500/features/exclusives.a-0-1-3.ips",
           "sha256": "36658cad4bea39ed0ff53450b0661fb03d728750bfa1937a6e99f99039e43b36",
           "size": 211,
@@ -25390,6 +26600,147 @@
           "published_in": null
         },
         {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/exheader.bin.bps",
+          "sha256": "901ea068077a714b2b2c7b0af5ab9676081ad9ec195729f847eadbb4981789e3",
+          "size": 43,
+          "result": {
+            "sha1": "ce2b642766a440e2da12587f8166d3964e9dad56",
+            "crc32": "DAF23371",
+            "size": 2048
+          },
+          "target": "exheader",
+          "format": "bps",
+          "feature": "all",
+          "over": "retail",
+          "source": {
+            "size": 2048,
+            "sha1": "d922df51811c7aafd4792518e9e1df51ed101369",
+            "crc32": "869d9712"
+          },
+          "description": "Exheader for the LIVE generator region (larger .bss) that this set's code patch needs (Azahar)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/DllBattle.cro.ips",
+          "sha256": "139ae832e40c8fc7bf6d661f12f3beee2de1aab6dbbace6448af5e7239e69764",
+          "size": 45,
+          "result": {
+            "sha1": "da76ad40792f5541f52b8e280b9a8f12129c2ccf",
+            "crc32": "CD641E9A",
+            "size": 1089536
+          },
+          "target": "romfs_ext/DllBattle.cro",
+          "format": "ips",
+          "feature": "all",
+          "description": "Un-Nerf battle changes plus the LEVEL255 and EVTOTAL battle limits",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/DllField.cro.ips",
+          "sha256": "6f880afa70476fc50a2a25f9aee5928a10ebf60bedb01943b5e3ebecaf42eccd",
+          "size": 243,
+          "result": {
+            "sha1": "4ee91e6b84d6a6a2e4043a0424e66f5ec7a5387d",
+            "crc32": "9EC1FC14",
+            "size": 1323008
+          },
+          "target": "romfs_ext/DllField.cro",
+          "format": "ips",
+          "feature": "all",
+          "description": "Trade with yourself: field trade hooks",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/DllSparringMenu.cro.ips",
+          "sha256": "cefdd792f37a4833cd32d199eb120f4ed5285d6019aceacf93cc80664b7fc60c",
+          "size": 15,
+          "result": {
+            "sha1": "009302208bbdb19e57348c596db4a47eb4151ed9",
+            "crc32": "632E2046",
+            "size": 36864
+          },
+          "target": "romfs_ext/DllSparringMenu.cro",
+          "format": "ips",
+          "feature": "all",
+          "description": "Part of the unified default set",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/1/9/4.bps",
+          "sha256": "8c74495489627c586f558a51f84e2c6e73ce0c7804d3949d1c6077c16ef25863",
+          "size": 8440,
+          "result": {
+            "sha1": "6b6c051b40b469164a82938ec8222f9a6f35dfff",
+            "crc32": "D3E9A79A",
+            "size": 8416
+          },
+          "target": "romfs_ext/a/1/9/4",
+          "format": "bps",
+          "feature": "all",
+          "description": "Part of the unified default set",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/1/8/2.bps",
+          "sha256": "c3c2c9a463d84ec1db4d9e1cc1720f5d071d7a033c444c6924721fdf08fa686d",
+          "size": 36054,
+          "result": {
+            "sha1": "f922a8f91a509efc3daf773f8e13122b50944db5",
+            "crc32": "2C011017",
+            "size": 36028
+          },
+          "target": "romfs_ext/a/1/8/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Battle Maison: FACILITYHACKMONS sets and trainers",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/1/8/3.bps",
+          "sha256": "ea44f4beb4d1a2609365124cceb194a2e219939c5b18d60b5eb8e0e6d291a487",
+          "size": 13804,
+          "result": {
+            "sha1": "0eb5ba3226b51154879f968a662e13311c136abb",
+            "crc32": "E713DD84",
+            "size": 13780
+          },
+          "target": "romfs_ext/a/1/8/3",
+          "format": "bps",
+          "feature": "all",
+          "description": "Battle Maison: FACILITYHACKMONS sets and trainers",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/1/8/4.bps",
+          "sha256": "8fd6d8bc1aea4dafed580e9c508bf582ffda31b256df1beceb76243890e466ed",
+          "size": 36054,
+          "result": {
+            "sha1": "f922a8f91a509efc3daf773f8e13122b50944db5",
+            "crc32": "2C011017",
+            "size": 36028
+          },
+          "target": "romfs_ext/a/1/8/4",
+          "format": "bps",
+          "feature": "all",
+          "description": "Battle Maison: FACILITYHACKMONS sets and trainers",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/1/8/5.bps",
+          "sha256": "51d1e4e78f9af12cfb7e742410fbabd9c18291931f3795a7d6887d45bf090e33",
+          "size": 31938,
+          "result": {
+            "sha1": "3435ba8240943e20459788239b122556529d3d87",
+            "crc32": "AE002301",
+            "size": 31912
+          },
+          "target": "romfs_ext/a/1/8/5",
+          "format": "bps",
+          "feature": "all",
+          "description": "Battle Maison: FACILITYHACKMONS sets and trainers",
+          "published_in": null
+        },
+        {
           "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/1/7/0.bps",
           "sha256": "28c4707714afb9dd1b9b97ba03a5acc5f1573de66598eb3bb4647397bba1a89e",
           "size": 184,
@@ -25401,97 +26752,52 @@
           "target": "romfs_ext/a/1/7/0",
           "format": "bps",
           "feature": "all",
-          "description": "Un-Nerf RomFS file (unchanged by catch-every)",
+          "description": "Part of the unified default set",
           "published_in": null
         },
         {
-          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/1/7/0.ips",
-          "sha256": "5caf0136a2a72fa378f84dd100af1ec1e4ea2f475819778e1016c6b375ac30fb",
-          "size": 1569,
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/3/6.bps",
+          "sha256": "5463dd73eb354387fb1e96cf0f4dfd705af1e9550b6213229ad9130c01dc72e8",
+          "size": 45314,
           "result": {
-            "sha1": "412e7fffa8a5ae482f78c144c5d096bf7a9ceb95",
-            "crc32": "0A6B996A",
-            "size": 33136
+            "sha1": "9a6d47633c2569037bf76af0a10af550f9fe04d8",
+            "crc32": "960B4A6C",
+            "size": 45288
           },
-          "target": "romfs_ext/a/1/7/0",
-          "format": "ips",
-          "feature": "all",
-          "description": "Un-Nerf RomFS file (unchanged by catch-every)",
-          "published_in": null
-        },
-        {
-          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/DllBattle.cro.bps",
-          "sha256": "9dbd4f1c31e2c7365b122f1c1cb47c22cc053473a96d219eae57ce8e11df250e",
-          "size": 32,
-          "result": {
-            "sha1": "1c4a69874822d74b009812fc8eb231b1ec0f9a53",
-            "crc32": "101DE720",
-            "size": 1089536
-          },
-          "target": "romfs_ext/DllBattle.cro",
+          "target": "romfs_ext/a/0/3/6",
           "format": "bps",
           "feature": "all",
-          "description": "Un-Nerf RomFS file (unchanged by catch-every)",
+          "description": "Trainer data: first-fight gym teams (party size) and the REMATCH ladder trainers",
           "published_in": null
         },
         {
-          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/DllBattle.cro.ips",
-          "sha256": "4fef157618786cd437b716fc4ea770b17e02476ec5a52bb0256bff087d5765f3",
-          "size": 14,
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/3/8.bps",
+          "sha256": "1b8ce741cb6c47e9870cd2c2fe4340090cd0ed3b7905f415667749d88e3a86d0",
+          "size": 47270,
           "result": {
-            "sha1": "1c4a69874822d74b009812fc8eb231b1ec0f9a53",
-            "crc32": "101DE720",
-            "size": 1089536
+            "sha1": "2d051df5e3be997c31d24849c324ffcc97478402",
+            "crc32": "D6F728A3",
+            "size": 47244
           },
-          "target": "romfs_ext/DllBattle.cro",
-          "format": "ips",
-          "feature": "all",
-          "description": "Un-Nerf RomFS file (unchanged by catch-every)",
-          "published_in": null
-        },
-        {
-          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/DllField.cro.bps",
-          "sha256": "f643d53465c7256a592c07f9130494ace6f0d3ab60fd7eda7394949f9d6ec057",
-          "size": 229,
-          "result": {
-            "sha1": "db1eb78f6438e0ad66921bef76ce89635ce886ff",
-            "crc32": "2D238A41",
-            "size": 1323008
-          },
-          "target": "romfs_ext/DllField.cro",
+          "target": "romfs_ext/a/0/3/8",
           "format": "bps",
           "feature": "all",
-          "description": "Trade with yourself: CallFieldTradeDemo in the field module copies your chosen Pokemon into the received one, skips registering the trader's Pokemon, and runs the game's own trade-evolution function (the one GTS and Wonder Trade use; held-item evolutions take the item). Only when the script passes the self bit (0x100) on the trade index; real in-game trades and link trades are unchanged",
+          "description": "Trainer parties: first-fight hackmons gym teams at level 255 and the REMATCH ladder parties",
           "published_in": null
         },
         {
-          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/DllField.cro.ips",
-          "sha256": "5f944dfef88d7014655cea9898d8013ebe2b37629ef4d0e560299fcb1707c3e3",
-          "size": 215,
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/1/3.bps",
+          "sha256": "ab2765d5b56ada860e7915244a58a6d0edbd7dc784f1273f4db53995bb9d029a",
+          "size": 1042999,
           "result": {
-            "sha1": "db1eb78f6438e0ad66921bef76ce89635ce886ff",
-            "crc32": "2D238A41",
-            "size": 1323008
+            "sha1": "dcca4b40515d7439adf6a940c9a88147ff9e6e75",
+            "crc32": "BE699743",
+            "size": 1042972
           },
-          "target": "romfs_ext/DllField.cro",
-          "format": "ips",
-          "feature": "all",
-          "description": "Trade with yourself: CallFieldTradeDemo in the field module copies your chosen Pokemon into the received one, skips registering the trader's Pokemon, and runs the game's own trade-evolution function (the one GTS and Wonder Trade use; held-item evolutions take the item). Only when the script passes the self bit (0x100) on the trade index; real in-game trades and link trades are unchanged",
-          "published_in": null
-        },
-        {
-          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/9.bps",
-          "sha256": "b200129012ff439d40517a534c2a15f871cd342c654a206f2e7a212a29279349",
-          "size": 19542,
-          "result": {
-            "sha1": "6af7cd7f1e63e19748c24ed3fc0fbd24e5ef0085",
-            "crc32": "B5D3CCC0",
-            "size": 1829672
-          },
-          "target": "romfs_ext/a/0/7/9",
+          "target": "romfs_ext/a/0/1/3",
           "format": "bps",
           "feature": "all",
-          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "description": "Zone archive: catch every Pokemon encounters, every choice, Master Ball again, trade with yourself, the post-game edits and the REMATCH hooks",
           "published_in": null
         },
         {
@@ -25506,7 +26812,7 @@
           "target": "romfs_ext/a/0/8/0",
           "format": "bps",
           "feature": "all",
-          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "description": "Story text: the trade-with-yourself line",
           "published_in": null
         },
         {
@@ -25521,7 +26827,7 @@
           "target": "romfs_ext/a/0/8/1",
           "format": "bps",
           "feature": "all",
-          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "description": "Story text: the trade-with-yourself line",
           "published_in": null
         },
         {
@@ -25536,7 +26842,7 @@
           "target": "romfs_ext/a/0/8/2",
           "format": "bps",
           "feature": "all",
-          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "description": "Story text: the trade-with-yourself line",
           "published_in": null
         },
         {
@@ -25551,7 +26857,7 @@
           "target": "romfs_ext/a/0/8/3",
           "format": "bps",
           "feature": "all",
-          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "description": "Story text: the trade-with-yourself line",
           "published_in": null
         },
         {
@@ -25566,7 +26872,7 @@
           "target": "romfs_ext/a/0/8/4",
           "format": "bps",
           "feature": "all",
-          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "description": "Story text: the trade-with-yourself line",
           "published_in": null
         },
         {
@@ -25581,7 +26887,7 @@
           "target": "romfs_ext/a/0/8/5",
           "format": "bps",
           "feature": "all",
-          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "description": "Story text: the trade-with-yourself line",
           "published_in": null
         },
         {
@@ -25596,7 +26902,179 @@
           "target": "romfs_ext/a/0/8/6",
           "format": "bps",
           "feature": "all",
-          "description": "Trade with yourself: the question the in-game traders ask after you decline (English line added to this language's text)",
+          "description": "Story text: the trade-with-yourself line",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/1.bps",
+          "sha256": "94f42f43c9bc64ab556e25fe6310eedcb8a8258265bc1c455c381f877fef9d90",
+          "size": 3199092,
+          "result": {
+            "sha1": "c54a34d2e74497f9df95d7309aef7bd3971d074c",
+            "crc32": "450EAFAF",
+            "size": 3199052
+          },
+          "target": "romfs_ext/a/0/7/1",
+          "format": "bps",
+          "feature": "all",
+          "description": "Text: the REMATCH trainer names",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/2.bps",
+          "sha256": "540b5a42d3a40ed896f570573b1f0b3ac6f38ec16971aa1ec63ee05c48652fea",
+          "size": 2959681,
+          "result": {
+            "sha1": "695f5c3fd201d9cc9c1fd422393aad11a9c0c9b5",
+            "crc32": "36981F3D",
+            "size": 2959644
+          },
+          "target": "romfs_ext/a/0/7/2",
+          "format": "bps",
+          "feature": "all",
+          "description": "Text: the REMATCH trainer names",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/3.bps",
+          "sha256": "0dce5c7f078f730b5f0a650346a8833069570234aef5b1dfa1f33d6d7eef6387",
+          "size": 2960469,
+          "result": {
+            "sha1": "2aaeccc9bc9799c4fac4e3c11bfe66535d75d733",
+            "crc32": "4D96FA17",
+            "size": 2960432
+          },
+          "target": "romfs_ext/a/0/7/3",
+          "format": "bps",
+          "feature": "all",
+          "description": "Text: the REMATCH trainer names",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/4.bps",
+          "sha256": "dd2a9598beba78a960ccac44ec71ebe9a1c3e50cc72ec733f07992e4ceed771b",
+          "size": 3124013,
+          "result": {
+            "sha1": "b737f1b1d918bce9c89f2f70c250faae9269a3b9",
+            "crc32": "24EFB8D8",
+            "size": 3123976
+          },
+          "target": "romfs_ext/a/0/7/4",
+          "format": "bps",
+          "feature": "all",
+          "description": "Text: the REMATCH trainer names",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/5.bps",
+          "sha256": "3baae2987c0288f4e93502cf59db8526cc030a197216269761d8641c68dae67f",
+          "size": 3039809,
+          "result": {
+            "sha1": "d3edc4395c6c5a510273f7461df8fd3d534af77d",
+            "crc32": "42560167",
+            "size": 3039772
+          },
+          "target": "romfs_ext/a/0/7/5",
+          "format": "bps",
+          "feature": "all",
+          "description": "Text: the REMATCH trainer names",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/6.bps",
+          "sha256": "759516dd37ade37599ee050981bab582fe701cf44ec3023bc0882c7b2004d921",
+          "size": 3230652,
+          "result": {
+            "sha1": "9c24ac0d4196ee04636ea41c651c4e14f74da215",
+            "crc32": "CECF58DD",
+            "size": 3230612
+          },
+          "target": "romfs_ext/a/0/7/6",
+          "format": "bps",
+          "feature": "all",
+          "description": "Text: the REMATCH trainer names",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/7.bps",
+          "sha256": "d2a7f401303708c57e0e9e6b6796cca93400140545c8a5f36a18a07af8b9d350",
+          "size": 3160444,
+          "result": {
+            "sha1": "4cdaed1d928692a4ba3d80d6cb569b3933a994ce",
+            "crc32": "351AD21F",
+            "size": 3160404
+          },
+          "target": "romfs_ext/a/0/7/7",
+          "format": "bps",
+          "feature": "all",
+          "description": "Text: the REMATCH trainer names",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/8.bps",
+          "sha256": "2e29825d0dbd6d51c1cd4fde1691d32de885b8651ad9fe8639c7c9d2431d52f0",
+          "size": 1612143,
+          "result": {
+            "sha1": "69256e0413b344e3c16d50cfdbb4f3fc1f043594",
+            "crc32": "745625B0",
+            "size": 1612112
+          },
+          "target": "romfs_ext/a/0/7/8",
+          "format": "bps",
+          "feature": "all",
+          "description": "Text: the REMATCH trainer names",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/7/9.bps",
+          "sha256": "b200129012ff439d40517a534c2a15f871cd342c654a206f2e7a212a29279349",
+          "size": 19542,
+          "result": {
+            "sha1": "6af7cd7f1e63e19748c24ed3fc0fbd24e5ef0085",
+            "crc32": "B5D3CCC0",
+            "size": 1829672
+          },
+          "target": "romfs_ext/a/0/7/9",
+          "format": "bps",
+          "feature": "all",
+          "description": "Story text: the trade-with-yourself line",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/exefs/code.ips",
+          "sha256": "b7277c7603ae572cdcf1683c1d5028e4e30c9fe96885b7a8ecf5e368710a0ff7",
+          "size": 23539,
+          "result": {
+            "sha1": "cb1d94098db96d9a500e979870c1bac78df4b045",
+            "crc32": "5B7FD384",
+            "size": 5988352
+          },
+          "target": "exefs/code",
+          "format": "ips",
+          "feature": "all",
+          "exclusive_group": "Pokemon Alpha Sapphire v1.0 code: one exefs/code patch",
+          "description": "The unified default: Un-Nerf, catch every Pokemon, every choice (X/Y: all Kalos and Kanto starters, both fossils, the three birds; OR/AS: all Hoenn starters, both desert fossils), Master Ball again, trade with yourself, the post-game (X/Y variant all, OR/AS variant all-optin with Cosplay Pikachu), LEVEL255 (levels to 255), EVTOTAL (no 510 EV total), FACILITY255 and FACILITYHACKMONS LIVE (Battle Maison opponents at 255 with generated hackmons sets), REMATCH LIVE (after the Champion, Gym Leaders, the Elite Four and the Champion rebattle; tier = min(won rematches, 5): levels 100, 100, 150, 200, 250, 255, then 255) and the MultiBot type-themed hackmons first-fight teams for Gym Leaders, the Elite Four and the Champion (level 255). One code patch: every code change of the set is in it, and the LIVE region makes it longer than the retail .code (needs this set's exheader)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/luma/exheader.bin.bps",
+          "sha256": "22ae762814ee642a2891eee08b407e1d49d82828bf60cdfc59b7d3b1d0a5ae3f",
+          "size": 51,
+          "result": {
+            "sha1": "247312556a399b0b82e724fc84beb0934d974f44",
+            "crc32": "A44C39DD",
+            "size": 2048
+          },
+          "target": "luma/exheader.bin",
+          "format": "bps",
+          "feature": "all",
+          "over": "retail",
+          "source": {
+            "size": 2048,
+            "sha1": "d922df51811c7aafd4792518e9e1df51ed101369",
+            "crc32": "869d9712"
+          },
+          "description": "The same exheader change in Luma's layout (data segment grown); for Luma layeredfs only",
           "published_in": null
         }
       ]
