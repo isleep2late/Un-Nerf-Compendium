@@ -1,0 +1,42 @@
+{
+ "blocks": [
+  "LEVEL255",
+  "EVTOTAL"
+ ],
+ "build_id": "7222E13ECF6ADB3249B5DD5C57FA40B102245FCE",
+ "exefs": {
+  "is2l-unc.pchtxt": {
+   "sha1": "44195579eaa3514a22417f25bffd3f6563b1cad3",
+   "sha256": "bd7f459173c3131e50e34f1c60e1d9819ba362f9cdcd89d37890f380e876c89b",
+   "size": 1348
+  }
+ },
+ "game": "legends-z-a",
+ "ips": {
+  "name": "7222E13ECF6ADB3249B5DD5C57FA40B102245FCE.ips",
+  "sha1": "087edc8b0bfa401ad95bb95a379ce446d025f9eb",
+  "sha256": "d31df971e8e006253403b1e0cc5f97c8dfc5ea6521e6b717e8109c139a99a42a",
+  "size": 659
+ },
+ "main": {
+  "clean_sha1": "ac59cac0cc7e734061aed5c9f020a4be5eae7534",
+  "result_sha1": "69d731281a18dc74c07cb212d5ebd44619b56022",
+  "rows": 35
+ },
+ "romfs": {},
+ "sections": [
+  {
+   "block": "LEVEL255",
+   "bytes": 388,
+   "rows": 22,
+   "title": "Level255"
+  },
+  {
+   "block": "EVTOTAL",
+   "bytes": 52,
+   "rows": 13,
+   "title": "EvTotal"
+  }
+ ],
+ "title_id": "0100F43008C44000"
+}
