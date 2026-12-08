@@ -20,7 +20,7 @@ The v1.0.0 cartridge stats are the originals; only players who never updated eve
 |---|---|---|---|
 | Wo-Chien | 85/90/100/100/135/70 | 85/85/100/95/135/70 | +5 Atk, +5 SpA |
 | Chien-Pao | 80/130/80/90/65/135 | 80/120/80/90/65/135 | +10 Atk |
-| Ting-Lu | 165/110/130/55/80/45 | 155/110/125/60/80/45 | +10 HP, +5 Def (−5 SpA) |
+| Ting-Lu | 165/110/130/55/80/45 | 155/110/125/55/80/45 | +10 HP, +5 Def |
 | Chi-Yu | 55/80/80/145/120/100 | 55/80/80/135/120/100 | +10 SpA |
 
 ### Optional (`--gen8-legends`): Gen 8 → Gen 9 transition nerfs
@@ -106,3 +106,14 @@ from Sword fails. No code patch is needed for this game.
 Not proven in game: there are no Switch emulator save states, so no live spawn has been seen.
 Scarlet 3.0.1 hashes: Paldea table clean `2dfa08c23aaf3304c3083ad4f15c71a2104bcf4d`, patched
 `880bb69274380eb41d22c7891d7f814158defa32`.
+
+## Unified default (`unified/<title id>/`, unify-20261208, UNTESTED)
+
+One patch set per game, built by `block-sources/switch/builders/postgame/switch-gen89/sv-unify/build.sh` (one `BLOCKS+=` line per feature) and proven by `sv-unify/verify.py`:
+`exefs/is2l-unc.pchtxt` (sections Level255, EvTotal, LiveCore, LiveHook), `exefs/subsdk9` (LIVE generator), `ips/<build id>.ips` (IPS32),
+RomFS BPS files against the clean files inside `data.trpfs` plus `romfs/arc/data.trpfd.loose.json` (trpfd-loose rule), and the recipe
+`switch-recipes/unify-20261208/is2l-<game>-3.0.1-unify-20261208.recipe.zip`.
+Contents: this folder's de-nerf with `--gen8-legends`, catch every, b3-20261202 take every choice, LEVEL255, EVTOTAL, FACILITY255,
+FACILITYHACKMONS LIVE, REMATCH LIVE with the pick min(won,5) (100/100/150/200/250/255, then 255), and MultiBot Hackmons first-fight
+teams (Lv 255) for the 8 Gym Leaders, the 4 Elite Four, Geeta and Kieran (`brother_02_01`). Nemona's Champion battle and the four
+Blueberry Elite Four are already redirected by the FACILITYHACKMONS / REMATCH hook, so no first-fight team is written for them.

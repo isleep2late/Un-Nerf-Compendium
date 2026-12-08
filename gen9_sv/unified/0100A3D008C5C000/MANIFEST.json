@@ -1,0 +1,230 @@
+{
+ "blocks": [
+  "DENERF",
+  "CATCHEVERY",
+  "B3",
+  "LEVEL255",
+  "EVTOTAL",
+  "REMATCH",
+  "FACILITY255",
+  "FACILITYHACKMONS",
+  "GYMTEAMS"
+ ],
+ "build_id": "421C5411B487EB4D049DD065FEC9547773E8E598",
+ "exefs": {
+  "is2l-unc.pchtxt": {
+   "sha1": "a1dc1bd326a9ca18881b94741aa9b2edbd5f82ce",
+   "sha256": "013ae8c4bc9ab9629bd10c5ff604d8907d5392fc038d434794ffd724070d6dd3",
+   "size": 3084
+  },
+  "subsdk9": {
+   "sha1": "cdd399b4affc53a4351d5cf6091fa57ad7e7f44f",
+   "sha256": "cf7bd64d1e92681088eb7fa3c004223cf66bd3ad627cc4229f091aabf78b395c",
+   "size": 45312
+  }
+ },
+ "game": "scarlet",
+ "gym": {
+  "brassius": "gym_kusa_leader_01",
+  "champion": "chairperson_01",
+  "grusha": "gym_koori_leader_01",
+  "hassel": "e4_dragon_01",
+  "iono": "gym_denki_leader_01",
+  "katy": "gym_mushi_leader_01",
+  "kieran": "brother_02_01",
+  "kofu": "gym_mizu_leader_01",
+  "larry_e4": "e4_hikou_01",
+  "larry_gym": "gym_normal_leader_01",
+  "poppy": "e4_hagane_01",
+  "rika": "e4_jimen_01",
+  "ryme": "gym_ghost_leader_01",
+  "tulip": "gym_esper_leader_01"
+ },
+ "gym_not_written": {
+  "amarys": "hagane4_02_01 is a REMATCH id",
+  "crispin": "hono4_02_01 is a REMATCH id",
+  "drayton": "dragon4_02_01 is a REMATCH id",
+  "lacey": "fairy4_02_02 is a REMATCH id",
+  "nemona": "rival_07_* is a FACILITYHACKMONS tournament id, so the hook already gives that battle a LIVE team"
+ },
+ "ips": {
+  "name": "421C5411B487EB4D049DD065FEC9547773E8E598.ips",
+  "sha1": "ccb9e197240b96f1102bacb12823e5b05dd3f54a",
+  "sha256": "2a23be94757b5824e8913a8f63083abe56e3285b98a4e2135d08222caf928f46",
+  "size": 1541
+ },
+ "main": {
+  "clean_sha1": "a4e8ac337fcd53f6b63869d617a7cfa120d13f62",
+  "result_sha1": "68eaf73d1cf4a2582c366a356dd3bdbd298374f6",
+  "rows": 68
+ },
+ "recipe": {
+  "name": "is2l-scarlet-3.0.1-unify-20261208.recipe.zip",
+  "sha1": "6555c5a6f1960a2ec8da8f07f387751fb11fbb17",
+  "sha256": "d59530b154c34994850b70d828d99ffa4920650d08638f37597d43c8b5d35db6",
+  "size": 153270
+ },
+ "romfs": {
+  "romfs/arc/data.trpfd": {
+   "blocks": [
+    "B3",
+    "CATCHEVERY",
+    "DENERF",
+    "GYMTEAMS",
+    "REMATCH+FACILITY255+FACILITYHACKMONS",
+    "REMATCH+FACILITYHACKMONS"
+   ],
+   "kind": "trpfd-loose",
+   "loose": [
+    "avalon/data/personal_array.bin",
+    "script/lua/bin/release/main/main.blua",
+    "script/lua/bin/release/main_dynamic/main_dynamic.blua",
+    "world/data/encount/pokedata/pokedata/pokedata_array.bin",
+    "world/data/encount/pokedata/pokedata_su1/pokedata_su1_array.bin",
+    "world/data/encount/pokedata/pokedata_su2/pokedata_su2_array.bin",
+    "world/data/trainer/trdata/trdata_array.bin"
+   ],
+   "path": "romfs/arc/data.trpfd.loose.json",
+   "result_sha1": "d6b8867b9116e18fefc13c76ec2257c1bb56625d",
+   "result_sha256": "798b47f164a4636260f3682ed7a74a0cfbd20dd5dd42d47ac1ddbd43788d287d",
+   "result_size": 20266440,
+   "source_crc32": "e3449413",
+   "source_sha1": "4718cc9523efba1293c39b0f496e95bca965df27",
+   "source_size": 20266112
+  },
+  "romfs/avalon/data/personal_array.bin": {
+   "blocks": [
+    "DENERF"
+   ],
+   "container": "romfs/arc/data.trpfs",
+   "kind": "bps",
+   "patch_sha1": "d0658cc3ea2c75d8d4fc4e1d7e7fb5716f902e39",
+   "path": "romfs/avalon/data/personal_array.bin.bps",
+   "result_sha1": "79928e6fb76741fb5593c9e712d215f68a426002",
+   "result_sha256": "4526151ad38057f70f4d4f329ab09028551b13e82adefefc4f1396a0450ec08e",
+   "result_size": 412572,
+   "source_crc32": "4d68b407",
+   "source_sha1": "a8dd88b005a8c96168fc134130417fbedac2b8cd",
+   "source_size": 412572
+  },
+  "romfs/script/lua/bin/release/main/main.blua": {
+   "blocks": [
+    "B3"
+   ],
+   "container": "romfs/arc/data.trpfs",
+   "kind": "bps",
+   "patch_sha1": "3de8fd856963723f78543a7b699dbf5a7e969063",
+   "path": "romfs/script/lua/bin/release/main/main.blua.bps",
+   "result_sha1": "5745b0d25baec1a365e4911bd5e95cacdde65308",
+   "result_sha256": "0233f083c63559071aa0ba076ab82a94c1f2aae10be569e71dfb271070a1b5d7",
+   "result_size": 12915297,
+   "source_crc32": "12b166e1",
+   "source_sha1": "fbc90162499b24993f5f78669b3e4627a281a1a1",
+   "source_size": 12912264
+  },
+  "romfs/script/lua/bin/release/main_dynamic/main_dynamic.blua": {
+   "blocks": [
+    "B3",
+    "REMATCH+FACILITYHACKMONS"
+   ],
+   "container": "romfs/arc/data.trpfs",
+   "kind": "bps",
+   "patch_sha1": "f70a3a28dc42c117c504171e88057525b11c6d79",
+   "path": "romfs/script/lua/bin/release/main_dynamic/main_dynamic.blua.bps",
+   "result_sha1": "33900928bb2a9a20bed9a1354cb3fc88d3cc00e4",
+   "result_sha256": "db07981012ae286d37d05596ae2ab370c2817b3322386fc9edaf5eb70f109935",
+   "result_size": 5351026,
+   "source_crc32": "ba31065d",
+   "source_sha1": "925174170281075f902f7120db8ed98cba219086",
+   "source_size": 5342713
+  },
+  "romfs/world/data/encount/pokedata/pokedata/pokedata_array.bin": {
+   "blocks": [
+    "CATCHEVERY"
+   ],
+   "container": "romfs/arc/data.trpfs",
+   "kind": "bps",
+   "patch_sha1": "68fc578ec8a5fc63e3b8da80ea77beff3cd25843",
+   "path": "romfs/world/data/encount/pokedata/pokedata/pokedata_array.bin.bps",
+   "result_sha1": "880bb69274380eb41d22c7891d7f814158defa32",
+   "result_sha256": "f1b91b3145fad126ad013b52219bc3ec62f1d0740d935eb0e831b95c677b96ca",
+   "result_size": 59000,
+   "source_crc32": "53837e7a",
+   "source_sha1": "2dfa08c23aaf3304c3083ad4f15c71a2104bcf4d",
+   "source_size": 58984
+  },
+  "romfs/world/data/encount/pokedata/pokedata_su1/pokedata_su1_array.bin": {
+   "blocks": [
+    "CATCHEVERY"
+   ],
+   "container": "romfs/arc/data.trpfs",
+   "kind": "bps",
+   "patch_sha1": "78e7eb4b40aa7b7f3430dc72842202daf43aad0f",
+   "path": "romfs/world/data/encount/pokedata/pokedata_su1/pokedata_su1_array.bin.bps",
+   "result_sha1": "4708be6e79a1785c4c3a8c729d5489a3802dc9af",
+   "result_sha256": "2998094bde791776358b4def223b3921469467fafaf1841d982cd1f35d0d02ea",
+   "result_size": 34740,
+   "source_crc32": "a1060ee0",
+   "source_sha1": "a6df5831e912a53ac990f8a31dcd8026298a40c7",
+   "source_size": 34724
+  },
+  "romfs/world/data/encount/pokedata/pokedata_su2/pokedata_su2_array.bin": {
+   "blocks": [
+    "CATCHEVERY"
+   ],
+   "container": "romfs/arc/data.trpfs",
+   "kind": "bps",
+   "patch_sha1": "bf1e69877336ef7e6fab603051e273b5f80ae5b7",
+   "path": "romfs/world/data/encount/pokedata/pokedata_su2/pokedata_su2_array.bin.bps",
+   "result_sha1": "78027ea6f39b00b74827b9701873aa7f1197c4c4",
+   "result_sha256": "d9635bb9e8f29abe8fc1cf79de1c1769ffe25266f852b0b07fa6a3147f6b1825",
+   "result_size": 36800,
+   "source_crc32": "1625655c",
+   "source_sha1": "8d08fc29f348988616b799359634dfdf6e2f7763",
+   "source_size": 36784
+  },
+  "romfs/world/data/trainer/trdata/trdata_array.bin": {
+   "blocks": [
+    "REMATCH+FACILITY255+FACILITYHACKMONS",
+    "GYMTEAMS"
+   ],
+   "container": "romfs/arc/data.trpfs",
+   "kind": "bps",
+   "patch_sha1": "4ddbff1679cd7298f75925596a72706069d53ee9",
+   "path": "romfs/world/data/trainer/trdata/trdata_array.bin.bps",
+   "result_sha1": "7d1ab0710ca89c9a254760c7ed5c0e8249c5dcb3",
+   "result_sha256": "2b838a704f75f62ad8573c6b9a219225f1ed06837b3963e06da5a36b7bff7713",
+   "result_size": 651017,
+   "source_crc32": "51d7ff0c",
+   "source_sha1": "21e3ec74fa16db0e6a36d60849f8f66baa4c0c9b",
+   "source_size": 525736
+  }
+ },
+ "sections": [
+  {
+   "block": "LEVEL255",
+   "bytes": 1016,
+   "rows": 61,
+   "title": "Level255"
+  },
+  {
+   "block": "EVTOTAL",
+   "bytes": 16,
+   "rows": 4,
+   "title": "EvTotal"
+  },
+  {
+   "block": "LIVECORE",
+   "bytes": 88,
+   "rows": 2,
+   "title": "LiveCore"
+  },
+  {
+   "block": "LIVEHOOK",
+   "bytes": 4,
+   "rows": 1,
+   "title": "LiveHook"
+  }
+ ],
+ "title_id": "0100A3D008C5C000"
+}

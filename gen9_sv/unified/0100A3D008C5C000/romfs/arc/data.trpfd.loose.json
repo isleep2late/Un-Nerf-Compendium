@@ -1,0 +1,32 @@
+{
+ "loose": [
+  "1A2F5D933856D722",
+  "4A9C2CCE305B065C",
+  "68AB38E2CF1281ED",
+  "9486A89DCC92E372",
+  "AFB44A97ABCB6477",
+  "BE21E65463B9A98F",
+  "C9BA95BBE9B76E05"
+ ],
+ "names": {
+  "1A2F5D933856D722": "world/data/encount/pokedata/pokedata_su1/pokedata_su1_array.bin",
+  "4A9C2CCE305B065C": "world/data/encount/pokedata/pokedata_su2/pokedata_su2_array.bin",
+  "68AB38E2CF1281ED": "avalon/data/personal_array.bin",
+  "9486A89DCC92E372": "world/data/encount/pokedata/pokedata/pokedata_array.bin",
+  "AFB44A97ABCB6477": "script/lua/bin/release/main_dynamic/main_dynamic.blua",
+  "BE21E65463B9A98F": "script/lua/bin/release/main/main.blua",
+  "C9BA95BBE9B76E05": "world/data/trainer/trdata/trdata_array.bin"
+ },
+ "result": {
+  "sha1": "d6b8867b9116e18fefc13c76ec2257c1bb56625d",
+  "sha256": "798b47f164a4636260f3682ed7a74a0cfbd20dd5dd42d47ac1ddbd43788d287d",
+  "size": 20266440
+ },
+ "rule": "trpfd-loose",
+ "source": {
+  "crc32": "e3449413",
+  "sha1": "4718cc9523efba1293c39b0f496e95bca965df27",
+  "size": 20266112
+ },
+ "target": "romfs/arc/data.trpfd"
+}
