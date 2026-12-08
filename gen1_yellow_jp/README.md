@@ -2,6 +2,28 @@
 **UNTESTED DRAFT, now the default Pikachu patch (2026-12-07).** Build 13. No person has played it yet; keep a backup of your save.
 
 
+## 2026-12-08 update: trading with yourself (untested, owner waived testing)
+
+The default patches here are now build 13 plus one change, rebuilt from
+`block-sources/gb-gen1/pikachu-japanese/pokeyellow-jp/overlay/` (LEVEL255 and REMATCH off) on pokeyellow-jp `f282e72a`:
+talk to the Cable Club receptionist upstairs in any Pokemon Center. With a link cable and a second game it works as
+before. With nobody linked she asks whether you want to trade with yourself: pick a Pokemon, the normal trade
+animation plays, the same Pokemon comes back, and KADABRA, MACHOKE, GRAVELER and HAUNTER evolve as after a real
+trade. Nothing is added to or removed from the party. Already in build 13: the EEVEE and CLEFAIRY lab balls, both
+Mt. Moon fossils and both Fighting Dojo balls can be taken.
+
+| Revision | Patch | Output SHA-1 | Output CRC32 |
+|---|---|---|---|
+| Rev 0 | `Pikachu_UnNerf.ips` | `69318369b9fe74bc4420b8c4b70013883b40e4f4` | `E8570C0C` |
+| Rev 1 | `Pikachu11_UnNerf.ips` | `aab59e7e0b90984a911f26f82d6f98f5d510ee8a` | `C5012CD7` |
+| Rev 2 | `Pikachu12_UnNerf.ips` | `813d67754e459ad4748d6dab7c1313e6a389aee9` | `1E130504` |
+| Rev 3 | `Pikachu13_UnNerf.ips` | `8c88b0041c5cf04822500b4d32e5f46dbc93cf82` | `8805368A` |
+
+Checked: each patch applies to its clean input and gives the output above; the ROMs assemble and link. Not checked:
+playing them. The patches here are no longer the same files as `postgame-untested/b13/`, which is unchanged; the
+add-ons in `addons/pocket-monsters-pikachu-japan-*` are still built over build 13 and do not apply over these ROMs
+until they are rebuilt. Older hashes further down describe earlier builds.
+
 ## Default since 2026-12-07: build 13 replaces the beta
 
 Until 2026-12-07 this folder held the beta (798-byte IPS files). Build 13, which was the newest draft in
