@@ -716,3 +716,5 @@ ENDC
 IF DEF(UNC_FACILITYHACKMONS)
 INCLUDE "engine/unc/facility_hackmons.asm"
 ENDC
+
+INCLUDE "engine/link/unnerf_self_trade.asm"

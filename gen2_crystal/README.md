@@ -1,6 +1,36 @@
 # Gen 2 - Pokemon Crystal: Battle Tower rules removed and auto-level, Pikachu Surf and Fly, New York moves
 **UNTESTED BETA (build 4, 2026-11-23; no person has played a patched game yet).**
 
+## 2026-12-08 update: take-all and trading with yourself (untested, owner waived testing)
+
+The default patches here are now rebuilt from `block-sources/gb-gen2/crystal/pokecrystal/overlay/` (LEVEL255,
+REMATCH and the facility blocks left out) on the pret commit in its `UPSTREAM.txt`. They still contain everything
+below, plus:
+
+- **Every Elm's lab starter ball can be taken.** After your first pick the other two balls ask "Take it?". A full
+  party sends the Pokemon to the PC box; a full box refuses and the ball stays.
+- **Bill's EEVEE can be taken 5 times** (Goldenrod, Bill's family house), with the same party/box rule.
+- **Trading with yourself.** Talk to the trade receptionist upstairs in any Pokemon Center. With a link cable and a
+  second game it works as before. When no friend answers she asks "Trade by yourself?": pick a Pokemon, the normal
+  trade animation plays, the same Pokemon comes back, and trade evolutions happen (KADABRA, MACHOKE, GRAVELER, HAUNTER,
+  and ONIX, SCYTHER, SEADRA, POLIWHIRL, SLOWPOKE, PORYGON holding their item). Nothing else changes in the party. EGGS
+  cannot be traded this way.
+- **ODD EGG, all 7 kinds.** The Day-Care man (Route 34) gives the ODD EGG as before; talk to him again and he offers
+  another, one PICHU, CLEFFA, IGGLYBUFF, SMOOCHUM, MAGBY, ELEKID and TYROGUE egg in that order, each with the game's own
+  shiny chance for that species. Saying no gives the normal Day-Care talk. The egg needs a free party slot (a full
+  party refuses and the offer stays; it does not go to the box).
+
+| Game | Output SHA-1 | Output CRC32 |
+|---|---|---|
+| Crystal 1.0 | `40b1ed02e8153d743ac1c565c167844fbbf37104` | `62EB7D5A` |
+| Crystal 1.1 | `283aa7d8cec34d84a7abd1e62bdd6de06bb54908` | `5CABA860` |
+
+Checked: each patch applies to its clean input and gives the output above; the ROM assembles and links, and every
+byte of the earlier build 4 patch is still in it (only the header checksums differ). Not checked: playing it. The
+sizes, hashes and offsets further down describe build 4. The `postgame-untested/` patches and the add-ons are unchanged
+and are still built over build 4.
+
+
 Status: **not yet played by a person**. These patches were built from the pret disassembly (pret/pokecrystal): the unmodified build
 reproduces the clean dump byte for byte, the changes were made in the source, and the patch is the difference between
 the two builds. What was checked: every patch re-applies to its stated input and gives the stated output byte for
