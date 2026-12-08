@@ -1,10 +1,42 @@
 # Black / White
-**UNTESTED BETA (built 2026-10-23 with no in-game test; the owner asked for an untested beta first).**
+**UNTESTED IN PLAY (unified default, 2026-12-08).** One default patch per game; nothing here is an add-on, mix or variant.
 
-The Black 2 / White 2 Un-Nerf set (`../gen5_bw2/`) carried over to Pokemon Black and Pokemon White. Nothing here
-has been booted or played: each patch was only re-applied to its clean dump and compared byte for byte with the
-built ROM. Pokestar Studios and the PWT do not exist in Black / White, so this set is the ban list, the clauses
-and the Arceus typing.
+## The unified default (2026-12-08)
+
+`Black_UnNerf.xdelta`, `White_UnNerf.xdelta`, `bps/*_UnNerf.bps` and `bps/*_UnNerf.nocomp.xdelta` take the No-Intro dump to one ROM
+built in a single pass by `../block-sources/nds-gen4-5/builders/unified/bw.py`. Its `STEPS` list is one line per feature;
+remove a line and rebuild to leave that feature out:
+
+| Step | What |
+|---|---|
+| NOBANLIST | ban list and Species/Item clauses off (`bw_nobanlist.py`, below) |
+| ARCEUS | Arceus form typing (`bw_arceus_typefix.py`, below) |
+| EXCLUSIVES | catch every Pokemon (other version's wild entries, caught as that version; met wrapper at arm9 0x0200408C) |
+| TAKEALL | take every one-of choice, trade with yourself (Nacrene trader) |
+| POSTGAME | post-game rebuilt from source over this ROM: Liberty Pass, Mr. Lock TM95, recurring legendaries, the Zorua/Zoroark gates, roaming Tornadus/Thundurus, Darmanitan statues, gift re-gives (the q5 `gen5_postgame.py --no-choices` in `takeall-gen5/`) |
+| TWLMOVE | moves the two DSi (TWL) binaries to the last 512 KiB of the cartridge and raises the NTR region end (header 0x90) so new data can sit where the DSi area was (see below) |
+| LEVEL255 | levels to 255 (EXP curves extended; r8a display fixes for the battle party list and PC box, not yet seen in play) |
+| EVTOTAL | the 510 EV total lifted |
+| REMATCH | after the first Champion win, Gym Leaders / Elite Four / Champion rebattle with LIVE-generated Hackmons teams, ladder pick min(won,5) at levels 100/100/150/200/250/255 |
+| FACILITY255 | Battle Subway singles/doubles at level 255 for both sides |
+| FACILITYHACKMONS | Battle Subway sets generated LIVE (MultiBot rules) |
+| PCEVENTS | the Pokemon Center deliveryman hands out the 23 English/any-language legal PGF event cards once each (`pcevents-gen5/bw.py`) |
+| GYMTEAMS | type-themed Hackmons teams for every Gym Leader / Elite Four / Champion first fight (level 255), applied last |
+
+255 / EV bypass: in. Level 200 shown correctly on the party list and the summary screen in libmds (save edited in memory).
+
+| Game | Output SHA-1 | CRC32 | Size |
+|---|---|---|---|
+| Black | `10635f7e2812583ef968cc5eb9f775e5a93798aa` | `7B23C797` | 268435456 |
+| White | `c07ccd8fffbdda349ea1e0eb493935a887c88622` | `3826A4B0` | 268435456 |
+
+Inputs: Black `26ad0b9967aa279c4a266ee69f52b9b2332399a5`, White `bc696a0dfb448c7b3a8a206f0f8214411a039208` (No-Intro, NDSi Enhanced).
+
+**DSi mode / DS area.** A DS (NTR) mode read past the NTR region end (header 0x90, 0x0C400000 in retail) returns nothing:
+the earlier LEVEL255 / LIVE / PCEVENTS drafts put files there and never booted (black or white screen in libmds). TWLMOVE fixes
+that for DS mode. DSi mode is not supported by this ROM (signatures and digests were already invalid, and the DSi binaries moved).
+
+Old post-game drafts, caps and q5 files are in `history/` (not listed by any catalog; do not apply them over this ROM).
 
 ## What changes
 
@@ -92,19 +124,3 @@ Builder: `../block-sources/nds-gen4-5/builders/exclusives-gen5/`.
 * **Soul Dew, any ability, 6-Pokemon Subway:** not part of the Black 2 / White 2 set this one follows; the party
   sizes stay as in Black 2 / White 2.
 
-## Untested post-game draft (2026-12-01)
-
-`postgame-untested/` holds an **UNTESTED DRAFT**, written and built but never played. A post-game patch tool for the Un-Nerf Black and White ROM: Liberty Garden and Mr. Lock without the event items, recurring legendaries. Nothing above in this README changes. Read `postgame-untested/README.md` first and keep a backup of your save.
-
-## Take every choice and trade with yourself (2026-12-08, untested)
-
-The default patches now also:
-- **Take every one-of choice.** The gift-box starters in your room (after the first battles, check the box again for one you do not have), the Dreamyard woman's Pansage/Pansear/Panpour (talk again; she offers each of the others), the Relic Castle backpacker's Cover/Plume Fossil, the Nacrene warehouse Miracle Seed / Mystic Water / Charcoal and the Striaton Leaf / Fire / Water Stone. Each extra uses the game's own give step (a full party or bag refuses; no PC-box path); rivals keep the team of your first pick.
-- **Trade with yourself.** After the Nacrene City trader's trade, talk to him again: "Want to trade with yourself?" Yes lets you pick a party Pokemon; the game's trade demo runs, the same Pokemon comes back unchanged, and the game's own (normally unused) trade-evolution step runs (Everstone stops it; Karrablast/Shelmet need a partner and do not evolve). No gives his usual talk, including his later battle. Real NPC and link trades are unchanged.
-
-| Game | Output SHA-1 | Output CRC32 | Size |
-|---|---|---|---|
-| Black | `386476102a77f447e67e6de4a45b00d7814daeaa` | `0122A8BE` | 268435456 |
-| White | `d38102b43518c6a158896c63afbd1523245db3e8` | `74283167` | 268435456 |
-
-Checked: each patch applies to its No-Intro dump and gives the output above; Black boots on libmds from a save to the overworld; White runs the field and battle code from a save state (a cold boot of White from the test save shows a white screen in libmds with the unpatched base too); the changed trade callback was run from both patched ROMs in an ARM emulator. Not checked: playing it, or a PKHeX check of a Pokemon given in play. Builder: `block-sources/nds-gen4-5/builders/takeall-gen5/`.
