@@ -61,34 +61,6 @@ incoming versions: only the listed species flip, only when the incoming version 
 retail code never flips. PKHeX: 56 of 56 placed species/form/level ranges are legal with the other version as
 origin, and all 56 are illegal with the host version (negative control).
 
-## Take every choice (`take_choices/`, take-all, UNTESTED in game)
-
-Three event scripts, the same file in Sword and Shield 1.3.1. Apply each BPS to your own clean
-`romfs/bin/script/amx/<name>.amx` and put the result at that path in a LayeredFS `romfs/` folder.
-
-- `main_event_0080.amx.bps`, Galar starters: the one you pick is still added first, then the other two
-  (Grookey, Scorbunny, Sobble) through the same `PokePartyAddMember` gift records.
-- `rigel01_main_event_0080.amx.bps`, Isle of Armor: after picking Bulbasaur or Squirtle, the other one
-  is added too.
-- `rigel1_sub_event_011.amx.bps`, Isle of Armor Alolan Diglett reward: the game gives one of Rowlet,
-  Litten or Popplio by a work value; the patched reward calls the game's own reward routine for all three.
-
-How: the scripts are compact 64-bit Pawn. They are expanded, the call site is changed in place, a small
-function is appended after the code (the data section is DAT-relative and does not change), and the
-file is compacted again; the expand/compact pair gives back all 1906 retail scripts of both games byte
-for byte. The added Pokemon are the retail gift records, so they are what the game gives normally.
-
-Proof (host only): the patched files parse with the decompiler's disassembler and differ from retail
-only at the call sites and the new code; the data sections are byte-identical. A small interpreter runs
-each patched site for every pick: the starters give the pick then the other two, the Kanto gift gives
-both, the Diglett reward gives all three; the retail code gives only the pick.
-
-Not changed: fossils (Cara Liss restores any pair of fossils again and again, so there is no choice to
-take); Kubfu's tower (one Kubfu evolves one way; a second Kubfu is not given); Regieleki/Regidrago and
-Glastrier/Spectrier, which are wild battles behind story flags, not gifts; the Gigantamax Pikachu and
-Eevee, which depend on a Let's Go save, not a choice. A full party or box when several gifts are added
-is handled by the game's own add routine, not tested.
-
 ## Install (Eden / Yuzu LayeredFS)
 
 1. Open your load folder: `%APPDATA%\eden\load\` (Eden: right-click game → *Open Mod Data Location*).
