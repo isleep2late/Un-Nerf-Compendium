@@ -2,6 +2,30 @@
 **UNTESTED BETA (build 4, 2026-11-23; no person has played a patched game yet).**
 
 
+
+## 2026-12-08 update: the post-game is part of the default (untested)
+
+After the Elite Four: TMs, vitamins and gifts come back on each map entry (69 rows), Elm's Master Ball comes back, Lugia, Ho-Oh, the
+Vermilion Snorlax and the Red Gyarados come back, Raikou, Entei and Suicune are re-created when caught or defeated,
+and Falkner, the Route 31 man and Jasmine give their TMs again. This is the `variant-default` post-game tree merged into the take-all overlay
+(`block-sources/gb-gen2/*/overlay`); every post-game change is inside `IF DEF(UNC_POSTGAME)`. Comment out
+`DEF UNC_POSTGAME EQU 1` in `includes.asm` to leave it out: that build gives the previous default (995089f4... / c38efc0b...) byte
+for byte, which was checked.
+
+The post-game draft's Ilex Forest Celebi battle (a new placement) is **off**: a Celebi caught in Gold or Silver has
+no met data, which PKHeX reports as illegal. Remove the `;` from `;DEF UNC_GS_CELEBI EQU 1` in `includes.asm` to
+build it in.
+
+| Game | Output SHA-1 |
+|---|---|
+| Gold | `774c9fbe2474234db88d5909d5916fb3b6c855a5` |
+| Silver | `e549ec3d9531fb5137c1ba7ceb90de46e6cbe8a8` |
+
+Checked (mGBA core): on Crystal and Gold, three item flags set before the Elite Four stay set on entering their map,
+and are cleared on entering it after EVENT_BEAT_ELITE_FOUR (the build without the post-game leaves them set); the
+Pokemon Center delivery proof passes every check on Crystal, Gold and Silver; the patches re-apply to the clean dumps.
+Not checked: playing it, the legendaries, the roamers, the TM givers.
+
 ## 2026-12-08 update: Pokemon Center event delivery is part of the default (untested)
 
 A delivery man (scientist) stands in every Pokemon Center 1F. Each talk gives one random Pokemon Center New York event Pokemon or egg this save has not received. A full party gets nothing and nothing is recorded.

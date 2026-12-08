@@ -671,7 +671,7 @@ IlexForest_MapEvents:
 	bg_event 27,  1, BGEVENT_ITEM, IlexForestHiddenEther
 	bg_event 17,  7, BGEVENT_ITEM, IlexForestHiddenSuperPotion
 	bg_event  9, 17, BGEVENT_ITEM, IlexForestHiddenFullHeal
-IF DEF(UNC_POSTGAME)
+IF DEF(UNC_POSTGAME) && DEF(UNC_GS_CELEBI)
 	bg_event  8, 22, BGEVENT_READ, UnNerfIlexShrine
 ELSE
 	bg_event  8, 22, BGEVENT_READ, IlexForestShrineScript

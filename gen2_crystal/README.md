@@ -2,6 +2,26 @@
 **UNTESTED BETA (build 4, 2026-11-23; no person has played a patched game yet).**
 
 
+
+## 2026-12-08 update: the post-game is part of the default (untested)
+
+After the Elite Four: TMs, vitamins and gifts come back on each map entry (the 80 rows of `postgame-untested`, phone gifts not included),
+Lugia, Ho-Oh, the Vermilion Snorlax, the Red Gyarados and the Tin Tower Suicune come back, Raikou and Entei are
+re-created when caught or defeated, Falkner, the Route 31 man and Jasmine give their TMs again, and the GS Ball repeats. This is the `variant-default` post-game tree merged into the take-all overlay
+(`block-sources/gb-gen2/*/overlay`); every post-game change is inside `IF DEF(UNC_POSTGAME)`. Comment out
+`DEF UNC_POSTGAME EQU 1` in `includes.asm` to leave it out: that build gives the previous default (2a25a1d6... / 12ffce88...) byte
+for byte, which was checked.
+
+| Game | Output SHA-1 |
+|---|---|
+| Crystal | `c102e9bbf0d3060fccde6cc6aecb084b1529de62` |
+| Crystal 1.1 | `f26558c47e2055be56d42292ac88208635994e57` |
+
+Checked (mGBA core): on Crystal and Gold, three item flags set before the Elite Four stay set on entering their map,
+and are cleared on entering it after EVENT_BEAT_ELITE_FOUR (the build without the post-game leaves them set); the
+Pokemon Center delivery proof passes every check on Crystal, Gold and Silver; the patches re-apply to the clean dumps.
+Not checked: playing it, the legendaries, the roamers, the TM givers.
+
 ## 2026-12-08 update: Pokemon Center event delivery is part of the default (untested)
 
 A delivery man (scientist) stands in every Pokemon Center 1F (22 maps). Each talk gives one random Pokemon Center New York event Pokemon this save has not received: 17 Pokemon and 117 eggs. A full party gets nothing and nothing is recorded.

@@ -78,5 +78,6 @@ DEF UNC_LEVEL255 EQU 1
 DEF UNC_REMATCH EQU 1
 DEF UNC_PCEVENTS EQU 1
 DEF UNC_POSTGAME EQU 1
+;DEF UNC_GS_CELEBI EQU 1
 DEF UNC_REMATCH_LIVE EQU 1 ; LIVE (lane W1): teams generated in the game at battle start; comment out = POOL (baked teams)
 ;DEF UNC_RM_D2_COMPAT EQU 1 ; build check only (lane W1): on = the round 7 bytes without the level-255 party fix
