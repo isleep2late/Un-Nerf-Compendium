@@ -67,25 +67,25 @@
         },
         {
           "path": "gen3_emerald/3_Emerald_Full_Hackmons_v3.ips",
-          "sha256": "6fd0d849b6b39f7ff8b5021cde44fe5304dd866142603f6e9a6bf7d4aa1f5214",
-          "size": 2589,
+          "sha256": "7edfa48d07c761faeba21958365ad16aa4a5fc950726bcb0173fd1354d372b39",
+          "size": 2864,
           "result": {
-            "sha1": "f66390746e0bed03f67138f00da4ed72850278c9",
-            "crc32": "B3925F32",
+            "sha1": "d2566ac2e584679b65995a7ba1e55107c94f07f7",
+            "crc32": "5C384486",
             "size": 16777216
           },
           "records": {
-            "count": 93,
-            "bytes": 2116,
+            "count": 99,
+            "bytes": 2361,
             "first_offset": 241000,
-            "end_offset": 14995865
+            "end_offset": 14996080
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "live_safe": true,
           "length_preserving": true,
-          "description": "Everything: patch 1 + patch 2 + the flash save-reliability fix; in-place code edits only. Rebuilt 2026-12-08 with take-all choices (untested): every starter in Birch's bag, all three Johto starters, both Mirage Tower fossils, both bikes, the DEEPSEA TOOTH and SCALE can all be taken (a full party sends a Pokemon to the PC box, a full box or bag refuses and the offer stays), and with no link partner the Cable Club trade counter offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. Rebuilt 2026-12-08 with catch every Pokemon (untested): SURSKIT, MEDITITE, MEDICHAM, ROSELIA, ZANGOOSE, LUNATONE and DUSCLOPS, which Ruby or Sapphire has wild and Emerald lacks, are also wild on the same maps at the Ruby or Sapphire levels and are caught as Ruby or Sapphire Pokemon (legal in PKHeX), and LATIAS and LATIOS are both rare on Route 120 at level 40 as Emerald roamers. Rebuilt 2026-12-08 with the event islands (untested): after the Hall of Fame the Mystery Gift man gives the EON TICKET, AURORA TICKET, MYSTIC TICKET and OLD SEA MAP (each once; a full bag refuses and the rest stay), and Mirage Island is there every day.",
+          "description": "Everything: patch 1 + patch 2 + the flash save-reliability fix; in-place code edits only. Rebuilt 2026-12-08 with take-all choices (untested): every starter in Birch's bag, all three Johto starters, both Mirage Tower fossils, both bikes, the DEEPSEA TOOTH and SCALE can all be taken (a full party sends a Pokemon to the PC box, a full box or bag refuses and the offer stays), and with no link partner the Cable Club trade counter offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. Rebuilt 2026-12-08 with catch every Pokemon (untested): SURSKIT, MEDITITE, MEDICHAM, ROSELIA, ZANGOOSE, LUNATONE and DUSCLOPS, which Ruby or Sapphire has wild and Emerald lacks, are also wild on the same maps at the Ruby or Sapphire levels and are caught as Ruby or Sapphire Pokemon (legal in PKHeX), and LATIAS and LATIOS are both rare on Route 120 at level 40 as Emerald roamers. Rebuilt 2026-12-08 with the event islands (untested): after the Hall of Fame the Mystery Gift man gives the EON TICKET, AURORA TICKET, MYSTIC TICKET and OLD SEA MAP (each once; a full bag refuses and the rest stay), and Mirage Island is there every day. The Faraway Island MEW is made Japanese (Japanese language and name, OT name cut to 5 characters), so PKHeX reads it as a legal Japanese Old Sea Map MEW.",
           "container_note": "Classic IPS (24-bit offsets), in-place code edits only: no RLE, no truncation trailer, every record inside the 16 MiB image; the code cave at 0x37F260 lies in zero space. Same records for the No-Intro and the owner's dump (the README's md5 base).",
           "published_in": null
         },
@@ -356,27 +356,27 @@
       "files": [
         {
           "path": "gen5_bw2/bps/Black2_UnNerf_Pokestar.bps",
-          "sha256": "cb70c7dfd3f8e22e52f39cfdc97ccf7d861a6d56b04b7612f9a47d05607fd747",
-          "size": 2269698,
+          "sha256": "88c133f23af1346ef3707f6ef5d09c48f776c3271a8f6b5831ad6e35ec0168b1",
+          "size": 2175929,
           "target": "rom",
           "format": "bps",
           "result": {
-            "sha1": "80b10c4a81ae562eeb75e0701c7f4a2798a56d66",
-            "crc32": "0E39E108",
-            "size": 292960688
+            "sha1": "659d37ca14004cecfb8f819b3c121724970aa610",
+            "crc32": "6D0C6EE6",
+            "size": 288049760
           },
           "published_in": null
         },
         {
           "path": "gen5_bw2/bps/Black2_UnNerf_Pokestar.nocomp.xdelta",
-          "sha256": "58fdc0a01cfe1580fa2126325e5d6d83dc7cbd25dfe77eafec17a7ae3c86639c",
-          "size": 384814,
+          "sha256": "a4c71376a964d51fd8f08693f1dd44ea815c8f65ca27ad351f071a581fa3c392",
+          "size": 358492,
           "target": "rom",
           "format": "xdelta3-nocomp",
           "result": {
-            "sha1": "80b10c4a81ae562eeb75e0701c7f4a2798a56d66",
-            "crc32": "0E39E108",
-            "size": 292960688
+            "sha1": "659d37ca14004cecfb8f819b3c121724970aa610",
+            "crc32": "6D0C6EE6",
+            "size": 288049760
           },
           "published_in": "91dafe70c63a"
         },
@@ -458,27 +458,27 @@
       "files": [
         {
           "path": "gen5_bw2/bps/White2_UnNerf_Pokestar.bps",
-          "sha256": "2f07175915798ec39ff34f94251559a1bcb2f544b439fbbd4ecc047f8e3ce8ef",
-          "size": 2246335,
+          "sha256": "c333c3df35706c75a5cdeb1892bbd24ebf7d148f91787dc19b0195263a4cd90f",
+          "size": 2146578,
           "target": "rom",
           "format": "bps",
           "result": {
-            "sha1": "579015ed70a856dbaf696c4ba7665a2be0216c75",
-            "crc32": "90BFF123",
-            "size": 292621068
+            "sha1": "77c3231565bbb13d0890f4f642fd0ee79420ca33",
+            "crc32": "F672FFF2",
+            "size": 287710304
           },
           "published_in": null
         },
         {
           "path": "gen5_bw2/bps/White2_UnNerf_Pokestar.nocomp.xdelta",
-          "sha256": "de3b167be6e86a26b5142e160520eb4cbb3044e43edfa375d3dfe1099beb21ff",
-          "size": 356306,
+          "sha256": "0dd970c38640502fc0cd83247759c773eb35593016e3f007a8fa4fd8e6caac68",
+          "size": 330271,
           "target": "rom",
           "format": "xdelta3-nocomp",
           "result": {
-            "sha1": "579015ed70a856dbaf696c4ba7665a2be0216c75",
-            "crc32": "90BFF123",
-            "size": 292621068
+            "sha1": "77c3231565bbb13d0890f4f642fd0ee79420ca33",
+            "crc32": "F672FFF2",
+            "size": 287710304
           },
           "published_in": "91dafe70c63a"
         },

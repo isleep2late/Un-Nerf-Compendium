@@ -11,9 +11,9 @@ creating the patch and it is expected.
 | | name | size | SHA-1 | CRC32 |
 |---|---|---|---|---|
 | B2 source | `Pokemon - Black Version 2 (USA, Europe) (NDSi Enhanced).nds` (No-Intro) | 536870912 | `e51e6dfb8678a3d19dcd2a10691b96a569ca0abb` | `D4427FD1` |
-| B2 target | `Black2_UNNERF_NOCLAUSE_ARCEUSTYPE_POKESTAR.nds` | 292960688 | `80b10c4a81ae562eeb75e0701c7f4a2798a56d66` | `0E39E108` |
+| B2 target | `Black2_UNNERF_NOCLAUSE_ARCEUSTYPE_POKESTAR.nds` | 288049760 | `659d37ca14004cecfb8f819b3c121724970aa610` | `6D0C6EE6` |
 | W2 source | `Pokemon - White Version 2 (USA, Europe) (NDSi Enhanced).nds` (No-Intro) | 536870912 | `b5d7490be7b415b8f1e672a53e978a9cc667e56a` | `777EB04F` |
-| W2 target | `White2_UNNERF_NOCLAUSE_ARCEUSTYPE_POKESTAR.nds` | 292621068 | `579015ed70a856dbaf696c4ba7665a2be0216c75` | `90BFF123` |
+| W2 target | `White2_UNNERF_NOCLAUSE_ARCEUSTYPE_POKESTAR.nds` | 287710304 | `77c3231565bbb13d0890f4f642fd0ee79420ca33` | `F672FFF2` |
 
 Both targets are byte-for-byte what the shipped xdeltas produce from the owner's dumps and what
 `bw2_nobanlist.py` builds from them (the White 2 target is the same from the No-Intro dump). Feature list:
@@ -43,6 +43,4 @@ xdelta3 -e -S none -s "<No-Intro .nds>" <target> <name>.nocomp.xdelta
 xdelta3 -d -s "<No-Intro .nds>" <name>.nocomp.xdelta out.nds
 ```
 
-**2026-12-08:** the targets above add catch every Pokemon (see `../README.md`). The previous targets were B2 `ed5b3acc4cd78339d904a0ad8d6d313faa7e6ba7` (`C8601B65`, 288047304 bytes) and W2 `628b02e04ca4979fcf0889d8f66a47f6184df1ba` (`83133907`, 287707848 bytes). The BPS files were written by `tools/unnerf/deltalib.py` `bps_encode`, the xdeltas by xdelta3 3.0.11 (`-S none` / `-S djw`), all from the No-Intro dumps, and each was applied back and matched.
-
-**2026-12-08:** the targets above add the take-all choices and trading with yourself (`../README.md`, builder `block-sources/nds-gen4-5/builders/takeall-gen5/`) over the catch-every-Pokemon targets (B2 `6ef4112dff9525705d05b81a9428ee1bd6e1cdc3`, W2 `46644561d64e03f088f55bef274f6b3d7d4f813e`). The script and message archives no longer fit in place, so the targets are about 4.7 MiB larger (still below the DSi region).
+**2026-12-08:** the targets above add catch every Pokemon (see `../README.md`). The first catch-every-Pokemon targets (capture wrapper over a live secure-area stub at 0x02004700) were B2 `6ef4112dff9525705d05b81a9428ee1bd6e1cdc3` and W2 `46644561d64e03f088f55bef274f6b3d7d4f813e`. The targets before that were B2 `ed5b3acc4cd78339d904a0ad8d6d313faa7e6ba7` (`C8601B65`, 288047304 bytes) and W2 `628b02e04ca4979fcf0889d8f66a47f6184df1ba` (`83133907`, 287707848 bytes). The BPS files were written by `tools/unnerf/deltalib.py` `bps_encode`, the xdeltas by xdelta3 3.0.11 (`-S none` / `-S djw`), all from the No-Intro dumps, and each was applied back and matched.

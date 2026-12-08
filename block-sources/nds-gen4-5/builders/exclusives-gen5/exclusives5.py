@@ -30,8 +30,8 @@ GAMES = {
 }
 OTHER = {"white2": "black2", "black2": "white2", "white": "black", "black": "white"}
 DEBUG_FN = bytes.fromhex("38b5051c2888002805d169680e4a0020fff7eeff38bd012815d16968686a0968fff71cf86968041c686a4968fff716f8051c0648211c0022fff7daff0448024a291cfff7d5ff38bd")
-MCAVE_OFF = 0x700
-MCAVE_END = 0x780
+MCAVE_OFF = 0x8C
+MCAVE_END = 0xC8
 MARK = 0x10
 GROUPS = [range(0, 12), range(12, 24), range(24, 36), range(36, 41), range(41, 46), range(46, 51), range(51, 56)]
 GNAMES = ["grass", "dark_grass", "special", "surf", "surf_special", "fish", "fish_special"]
@@ -237,7 +237,9 @@ def build(game, own_clean, other_clean, base, out, report):
     m = met_wrapper(g, mcave)
     assert MCAVE_OFF + len(m) <= MCAVE_END
     c9 = struct.unpack_from("<I", clean.data, 0x20)[0]
-    assert rom.data[a9off + MCAVE_OFF:a9off + 0x800] == clean.data[c9 + MCAVE_OFF:c9 + 0x800]
+    win = bytes(clean.data[c9 + MCAVE_OFF - 2:c9 + MCAVE_END + 4])
+    assert not any(win[i + 1] == 0xDF and win[i + 2:i + 4] == b"\x70\x47" for i in range(0, len(win) - 3, 2))
+    assert rom.data[a9off + MCAVE_OFF:a9off + MCAVE_END] == clean.data[c9 + MCAVE_OFF:c9 + MCAVE_END]
     assert rom.data[a9off:a9off + 8] == bytes.fromhex("ffdeffe7ffdeffe7")
     rom.data[a9off + MCAVE_OFF:a9off + MCAVE_OFF + len(m)] = m
 
