@@ -93,3 +93,16 @@ Builder: `../block-sources/nds-gen4-5/builders/exclusives-gen5/`.
 ## Untested post-game draft (2026-12-01)
 
 `postgame-untested/` holds an **UNTESTED DRAFT**, written and built but never played. A post-game patch tool for the Un-Nerf Black and White ROM: Liberty Garden and Mr. Lock without the event items, recurring legendaries. Nothing above in this README changes. Read `postgame-untested/README.md` first and keep a backup of your save.
+
+## Take every choice and trade with yourself (2026-12-08, untested)
+
+The default patches now also:
+- **Take every one-of choice.** The gift-box starters in your room (after the first battles, check the box again for one you do not have), the Dreamyard woman's Pansage/Pansear/Panpour (talk again; she offers each of the others), the Relic Castle backpacker's Cover/Plume Fossil, the Nacrene warehouse Miracle Seed / Mystic Water / Charcoal and the Striaton Leaf / Fire / Water Stone. Each extra uses the game's own give step (a full party or bag refuses; no PC-box path); rivals keep the team of your first pick.
+- **Trade with yourself.** After the Nacrene City trader's trade, talk to him again: "Want to trade with yourself?" Yes lets you pick a party Pokemon; the game's trade demo runs, the same Pokemon comes back unchanged, and the game's own (normally unused) trade-evolution step runs (Everstone stops it; Karrablast/Shelmet need a partner and do not evolve). No gives his usual talk, including his later battle. Real NPC and link trades are unchanged.
+
+| Game | Output SHA-1 | Output CRC32 | Size |
+|---|---|---|---|
+| Black | `22dd01a2e47d1001e1879693b87b739b59db1322` | `2A91DCD4` | 268435456 |
+| White | `507a56e5c2e0adfb07f841c78cc5caa4f406d405` | `1E2C5F75` | 268435456 |
+
+Checked: each patch applies to its No-Intro dump and gives the output above; Black boots on libmds from a save to the overworld; White runs the field and battle code from a save state (a cold boot of White from the test save shows a white screen in libmds with the unpatched base too); the changed trade callback was run from both patched ROMs in an ARM emulator. Not checked: playing it, or a PKHeX check of a Pokemon given in play. Builder: `block-sources/nds-gen4-5/builders/takeall-gen5/`.
