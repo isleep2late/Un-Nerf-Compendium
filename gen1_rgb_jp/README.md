@@ -43,6 +43,32 @@ New Japanese text (form A), in the game's own kana:
 
 The sailor's own line (ふねは　しゅっこうしました) is unchanged. Form B uses the English lines of `gen1_rb`.
 
+## 2026-12-08: build 13 with take-all is now the default (untested, owner waived testing)
+
+Every patch in this folder now gives a build 13 ROM: the post-game, every starter ball in Professor Oak's lab, both
+Mt. Moon fossils and both Fighting Dojo balls can be taken. The build 2 beta described below is replaced.
+
+- **Japanese text (form A)**, `Midori_UnNerf.ips`, `Ao_UnNerf.ips` and their BPS: the same files as
+  `postgame-untested/b13/` (Midori output SHA-1 `3d9aaaea52d70fbfb06afbe15c583f7ad3ec4efa`, CRC32 `370A8B12`;
+  Ao `a472310f8154cb70aa859253e94e9fd11db239d0`, CRC32 `25E0B9AF`; the ROM grows to 1 MB). Form A does **not** have
+  trading with yourself: it is built from byte patches, not from a disassembly.
+- **English translation (form B)**, every `*_English*` file: build 13 plus **trading with yourself**, rebuilt from
+  `block-sources/gb-gen1/aka-midori-ao-english/pocketrgb-en/overlay/` (LEVEL255 and REMATCH off) on pocketrgb-en
+  `5ca72647` with rgbds 0.6.1. Talk to the Cable Club receptionist upstairs in any Pokemon Center: with a link cable
+  and a second game it works as before; with nobody linked she asks "Trade by yourself?", the chosen Pokemon goes
+  through the trade animation and comes back, and KADABRA, MACHOKE, GRAVELER and HAUNTER evolve.
+
+| Output | SHA-1 | CRC32 |
+|---|---|---|
+| Red translation + Un-Nerf | `1c26ff1b8549156cd185fd6e40d15c42a1253dee` | `2A91F0FC` |
+| Green translation + Un-Nerf | `2782e452dc58a89ef71d0d1626107874fa975a2f` | `32E4726C` |
+| Blue translation + Un-Nerf | `953ce8f06256b748315d15e54ed8991becbc6748` | `C2E9BCD0` |
+
+Checked: every patch applies to its stated input (translation, USA dump or Japanese dump) and gives the output above;
+the ROMs assemble and link. Not checked: playing them. The add-ons for the English translations in `addons/` are built
+over build 13 and do not apply over these ROMs until rebuilt. Sizes, hashes and the feature list further down
+describe the build 2 beta.
+
 ## Files
 
 | File | Input | Output | What |
