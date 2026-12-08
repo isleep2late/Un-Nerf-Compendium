@@ -1,6 +1,24 @@
 # Gen 1 - Pocket Monsters Pikachu (Japanese Yellow): Pikachu Surf and Fly, the starter evolves and still follows, the truck, New York moves
-**UNTESTED BETA (build 1, 2026-11-29; no person has played a patched game yet).**
+**UNTESTED DRAFT, now the default Pikachu patch (2026-12-07).** Build 13. No person has played it yet; keep a backup of your save.
 
+
+## Default since 2026-12-07: build 13 replaces the beta
+
+Until 2026-12-07 this folder held the beta (798-byte IPS files). Build 13, which was the newest draft in
+`postgame-untested/b13/`, is now the default for all four revisions. It contains everything below plus the post-game
+of builds 5 to 13, including the CLEFAIRY ball in Professor Oak's lab and the EEVEE ball that stays on the table. The
+build-by-build changes are listed in `postgame-untested/b13/README.md`, and the post-game itself in
+`postgame-untested/README.md`. The patches here and in `postgame-untested/b13/` are the same files. They were rebuilt
+from the Compendium's source overlay (`block-sources/gb-gen1/pikachu-japanese/pokeyellow-jp/overlay/`, with the LEVEL255
+and REMATCH add-ons off) on pokeyellow-jp `f282e72a`, whose unmodified build reproduces each clean dump, and gave the
+same four ROMs byte for byte. The ROM-offset table further down describes the beta changes only.
+
+**The lab balls, checked on an emulator core (libmgx, by key presses) on 2026-12-07** on all four revisions, each from
+a new game: Oak's intro, the rival takes EEVEE, the player gets PIKACHU; both balls stay on the table. The CLEFAIRY ball
+gives CLEFAIRY at level 5 and is gone afterwards; after the rival battle the EEVEE ball gives EEVEE at level 5 and is
+gone for good. Final party PIKACHU, CLEFAIRY, EEVEE; 9 of 9 checks passed on each revision. On a save whose rival scene
+was played on the beta, the EEVEE ball does not come back (that scene already removed it). Not checked: real
+cartridges, and playing the rest of the game to the end on this build.
 Status: **not yet played by a person**. This is the Japanese counterpart of `gen1_yellow`: the same changes, made in the
 Japanese game, with the game's text left in Japanese (the three new truck messages are written in kana). The patches
 were built from the disassembly of the Japanese game (Narishma-gb/pokeyellow-jp, commit f282e72a): the unmodified build
@@ -43,14 +61,14 @@ The three new messages on the truck:
 
 | File | For | What |
 |---|---|---|
-| `Pikachu_UnNerf.ips` | Rev 0 | everything above, IPS (798 bytes, 18 records) |
-| `bps/Pikachu_UnNerf.bps` | Rev 0 | the same change as a BPS (790 bytes, checks the input CRC32) |
-| `Pikachu11_UnNerf.ips` | Rev 1 | everything above, IPS (798 bytes, 18 records) |
-| `bps/Pikachu11_UnNerf.bps` | Rev 1 | the same change as a BPS (805 bytes, checks the input CRC32) |
-| `Pikachu12_UnNerf.ips` | Rev 2 | everything above, IPS (798 bytes, 18 records) |
-| `bps/Pikachu12_UnNerf.bps` | Rev 2 | the same change as a BPS (804 bytes, checks the input CRC32) |
-| `Pikachu13_UnNerf.ips` | Rev 3 | everything above, IPS (798 bytes, 18 records) |
-| `bps/Pikachu13_UnNerf.bps` | Rev 3 | the same change as a BPS (792 bytes, checks the input CRC32) |
+| `Pikachu_UnNerf.ips` | Rev 0 | everything above, IPS (5034 bytes, 64 records) |
+| `bps/Pikachu_UnNerf.bps` | Rev 0 | the same change as a BPS (5004 bytes, checks the input CRC32) |
+| `Pikachu11_UnNerf.ips` | Rev 1 | everything above, IPS (5035 bytes, 64 records) |
+| `bps/Pikachu11_UnNerf.bps` | Rev 1 | the same change as a BPS (5009 bytes, checks the input CRC32) |
+| `Pikachu12_UnNerf.ips` | Rev 2 | everything above, IPS (5035 bytes, 64 records) |
+| `bps/Pikachu12_UnNerf.bps` | Rev 2 | the same change as a BPS (5015 bytes, checks the input CRC32) |
+| `Pikachu13_UnNerf.ips` | Rev 3 | everything above, IPS (5024 bytes, 64 records) |
+| `bps/Pikachu13_UnNerf.bps` | Rev 3 | the same change as a BPS (5005 bytes, checks the input CRC32) |
 
 One patch per revision; a patch for one revision does not fit another.
 
@@ -58,10 +76,10 @@ One patch per revision; a patch for one revision does not fit another.
 
 | Game | Input SHA-1 | Input CRC32 | Output SHA-1 | Output CRC32 |
 |---|---|---|---|---|
-| Rev 0 | `1fb6c264e950d97ce3fd99b347e485b2150df4ff` | `4ec85504` | `2a59f6154451191721c394a3153d69a7c45dd584` | `0035e98b` |
-| Rev 1 | `28e4b8531ea4ea1de5a396fccb0cfba51b06b149` | `a2545d33` | `7bb051de5db10ff03ff62d68de3445851315faa7` | `2e359cb6` |
-| Rev 2 | `91864ecdf26d1c593bde4d9ed615520eb57d5e41` | `fd3da7ff` | `f72922e273d0aad715951253816a79f2121ff818` | `41406caf` |
-| Rev 3 | `a40298a8123613ee60cd7aab204d788b8425976e` | `e9e6483a` | `786b795504a318c3d8eefe08dcc6ac65191ff332` | `5ddef8bb` |
+| Rev 0 | `1fb6c264e950d97ce3fd99b347e485b2150df4ff` | `4ec85504` | `3ad3e7d7894815f7c22a88f6b198628118110bc6` | `0872c80a` |
+| Rev 1 | `28e4b8531ea4ea1de5a396fccb0cfba51b06b149` | `a2545d33` | `9df9802f939ad8c5436a31f2a91c1970426798cd` | `94569966` |
+| Rev 2 | `91864ecdf26d1c593bde4d9ed615520eb57d5e41` | `fd3da7ff` | `1b4fa1524d703c78795cfd1f794acab433c78752` | `584938a9` |
+| Rev 3 | `a40298a8123613ee60cd7aab204d788b8425976e` | `e9e6483a` | `51fe9f5625bbc9508635a487327d808b2f44e196` | `1980a763` |
 
 The inputs are the four revisions of ポケットモンスター ピカチュウ (Japan, Game Boy, SGB enhanced, 1,048,576 bytes),
 listed in the disassembly as "Pocket Monsters - Yellow (J) (V1.0)" to "(V1.3)". The header version byte at `0x14C` is
