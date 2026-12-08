@@ -10,6 +10,10 @@ typedef unsigned char u8;
 #define DADD(id) ((void)0)
 #endif
 #define F(addr, ret, ...) ((ret (*)(__VA_ARGS__))((addr) | 1))
+#ifndef FS_THUMB
+#define FS_THUMB 1
+#endif
+#define FS(addr, ret, ...) ((ret (*)(__VA_ARGS__))((addr) | FS_THUMB))
 
 
 static const char path[] = "is2l/pcevents.bin";
@@ -35,11 +39,11 @@ void *is2l_find(void *save, u32 *slot, u8 *gift)
     if (!F(A_HASFREE, int, void *)(save))
         return 0;
     u32 file[0x18];
-    F(A_FSINIT, void, void *)(file);
-    if (!F(A_FSOPEN, int, void *, const char *)(file, path))
+    FS(A_FSINIT, void, void *)(file);
+    if (!FS(A_FSOPEN, int, void *, const char *)(file, path))
         return 0;
     u32 n = 0;
-    F(A_FSREAD, int, void *, void *, u32)(file, &n, 4);
+    FS(A_FSREAD, int, void *, void *, u32)(file, &n, 4);
     D(3, n);
     if (n && n < 0x800) {
         u32 start = F(A_RAND, u32, u32)(n);
@@ -47,8 +51,8 @@ void *is2l_find(void *save, u32 *slot, u8 *gift)
             u32 i = start + k;
             if (i >= n)
                 i -= n;
-            F(A_FSSEEK, int, void *, u32, u32)(file, 4 + i * 0xCC, 0);
-            if (F(A_FSREAD, int, void *, void *, u32)(file, gift, 0xCC) != 0xCC)
+            FS(A_FSSEEK, int, void *, u32, u32)(file, 4 + i * 0xCC, 0);
+            if (FS(A_FSREAD, int, void *, void *, u32)(file, gift, 0xCC) != 0xCC)
                 break;
             u32 id = gift[0xB0] | (gift[0xB1] << 8);
             if (gift[0xB3] != 1 || id >= 0x800)
@@ -63,6 +67,6 @@ void *is2l_find(void *save, u32 *slot, u8 *gift)
             break;
         }
     }
-    F(A_FSCLOSE, int, void *)(file);
+    FS(A_FSCLOSE, int, void *)(file);
     return scan(save, slot, gift);
 }
