@@ -195,22 +195,24 @@ Both archives grow (a/0/9/2 by about 2 KB, the zone archive by a few hundred byt
 `complete_unnerf.py` now rebuilds the RomFS when a file changes size (moving the data and recomputing every hash
 level; with no edits the rebuilt RomFS is byte-identical to the dump's). Files: `all/romfs_ext/a/0/9/2.bps`, the
 zone archive's `all` patch (encounters plus Hala), `features/choices.a-0-9-2.bps`, `features/choices.<zone>.bps`
-(Hala zone script alone). Not done: the Route 8 fossil shop (both sets), the Master Ball again; Type: Null and Cosmog
+(Hala zone script alone). Not done: the Master Ball again; Type: Null and Cosmog
 are single gifts.
+
+Fossils (2026-12-08, same `a/0/9/2` patches): the fossil seller (global script 492, text 396: "Only one per customer") lists Skull, Cover, Plume and Armor Fossil in both versions. Retail adds two rows after a `RomGetVersion() == 30` test and two after `== 31`; both tests become `CONST.P.pri 1` (one word each, nothing else changes). Each fossil is still one per save (its own flag). Builder: `block-sources/3ds-gen6-7/builders/takeall-gen7/fossil7.py`.
 
 Checked: each patch re-applied to the clean files; images baked with `complete_unnerf.py` from the clean dumps, with
 `a/0/9/2` and the zone archive equal to the built files, every other RomFS file the dump's or the Un-Nerf's.
 
 | File | SHA-1 |
 |---|---|
-| Sun 1.0 `a/0/9/2` after `all` (`F9E9B05E`) | `b5e2a382e3b65cabe803b342573a88170fea0bd1` |
+| Sun 1.0 `a/0/9/2` after `all` (`A0C9D913`) | `af4b8b8bb34908558adaea06f8cb3343d9817f1e` |
 | Sun 1.0 zone archive after `all` (`C4FE5516`) | `e9d388f0bd9c29349b2c62fcf900e2957ccce51c` |
-| Sun 1.2 `a/0/9/2` after `all` (`F9E9B05E`) | `b5e2a382e3b65cabe803b342573a88170fea0bd1` |
-| Moon 1.0 `a/0/9/2` after `all` (`F9E9B05E`) | `b5e2a382e3b65cabe803b342573a88170fea0bd1` |
+| Sun 1.2 `a/0/9/2` after `all` (`A0C9D913`) | `af4b8b8bb34908558adaea06f8cb3343d9817f1e` |
+| Moon 1.0 `a/0/9/2` after `all` (`A0C9D913`) | `af4b8b8bb34908558adaea06f8cb3343d9817f1e` |
 | Moon 1.0 zone archive after `all` (`5FABE070`) | `3dc721120ec05ade732edc417e8b029e68eb6a43` |
-| Moon 1.2 `a/0/9/2` after `all` (`F9E9B05E`) | `b5e2a382e3b65cabe803b342573a88170fea0bd1` |
-| baked `Sun` image | `421123e15fdd79a91d31e45058f8c3adb7786b69` |
-| baked `Moon` image | `c3dd3a2e520247a95823c824ec58cf90548bb482` |
+| Moon 1.2 `a/0/9/2` after `all` (`A0C9D913`) | `af4b8b8bb34908558adaea06f8cb3343d9817f1e` |
+| baked `Sun` image | `2ff93b71c56c6a0a669b38891f6b8e9f3942a12d` |
+| baked `Moon` image | `14bda9b330e26b5f53bd488f848a4f97f703299f` |
 
 ## Untested post-game draft (2026-12-01)
 
