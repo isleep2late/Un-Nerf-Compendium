@@ -2,10 +2,12 @@ import sys, os, struct
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mdsrun import Core, K, tap
 from party import find_party, species
+from games import GAMES
 
 rom, sav, out, mode = sys.argv[1:5]
 diag = mode != 'release'
-PARTY = 0x221E424
+G = GAMES[os.environ.get('GAME', 'b2us')]
+PARTY = G['party']
 ok = fail = 0
 
 
@@ -59,7 +61,7 @@ for i in range(18):
 c.png(out + '-end.png')
 cnt = c.read(PARTY + 4, 1)[0]
 sp = [species(c.read(PARTY + 8 + k * 0xDC, 0xDC)) for k in range(cnt)]
-d = struct.unpack('<5I', c.read(0x217c820, 20)) if diag else None
+d = struct.unpack('<5I', c.read(G['diag'], 20)) if diag else None
 print('party', cnt, sp, 'diag', [hex(x) for x in d] if d else '-')
 tbl = {}
 if os.environ.get('TABLE'):

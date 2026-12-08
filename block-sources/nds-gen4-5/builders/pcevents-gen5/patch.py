@@ -1,12 +1,15 @@
 import sys, struct
 sys.path.insert(0, sys.argv[1])
 from nds import Nds, blz_decompress, blz_compress
+from games import GAMES
 
-src, hookbin, table, out = sys.argv[2:6]
-plant = sys.argv[6] if len(sys.argv) > 6 else ''
-OV, FIND, HOOK = 33, 0x021783f8, 0x0217c660
+game, src, hookbin, table, out = sys.argv[2:7]
+plant = sys.argv[7] if len(sys.argv) > 7 else ''
+G = GAMES[game]
+CODE, OV, FIND, HOOK = G['code'], G['ov'], G['find'], G['hook']
 r = Nds(open(src, 'rb').read())
 d = r.d
+assert bytes(d[0xc:0x10]) == CODE.encode(), 'game code is not ' + CODE
 FIND_STOCK = bytes.fromhex('f8b5061c0f1c151c0024301c211c2a1cfff7ceff002802d03c60281cf8bd641c0c2cf2db0020f8bd')
 
 
