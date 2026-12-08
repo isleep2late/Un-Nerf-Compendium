@@ -57,3 +57,15 @@ Modified files from PKHeX master (net10): `PK3.cs`, `G3PKM.cs`, `EditPK3.cs`, `P
 ## Untested post-game draft (2026-12-01)
 
 `postgame-untested/` holds an **UNTESTED DRAFT**, written and built but never played. A fourth IPS on top of `3_Emerald_Full_Hackmons_v3.ips` (and the choices patch in `postgame-untested/q4/`): TMs, vitamins, gifts and legendaries come back, the Mystery Gift man hands out the event tickets, Steven gives TM47 again, Mirage Island (three variants, all rebuilt on q4 on 2026-12-08). It boots on the mGBA core and its regeneration fires after the Champion; nothing else in it was run. Nothing above in this README changes. Read `postgame-untested/README.md` first and keep a backup of your save.
+
+## Take-all choices and trading with yourself (2026-12-08, untested)
+
+`3_Emerald_Full_Hackmons_v3.ips` now also carries: all three Hoenn starters from Birch's bag, all three Johto starters in Birch's lab, both Mirage Tower fossils (the tower falls after the second; the Desert Underpass still gives one more), both of Rydel's bikes, and both DEEPSEA items. Output SHA-1 `836d5e74d096d117754b2508ccf8166dffa16e11`, CRC32 `CE77E42F`.
+
+`Emerald_UnNerf_Full.xdelta` and `bps/Emerald_UnNerf_Full.*` are a rebuilt ROM whose scripts sit at other addresses, so they are unchanged and do not have these features yet.
+
+Every one-of-N choice can be taken in full: the gift is added, never swapped (a full party sends a Pokemon to the PC box; a full box or a full bag pocket refuses and the offer stays).
+
+Trading with yourself: at the Cable Club trade counter, if no other game answers (press B while it waits), the receptionist asks whether to trade with yourself. Pick a Pokemon; the same Pokemon comes back through the in-game trade scene, so a trade evolution (Kadabra, Machoke, Graveler, Haunter, and the held-item ones such as Onix with METAL COAT or Clamperl with a DEEPSEA item) happens. Its friendship becomes 70, as after any trade. A Pokemon holding MAIL is refused. A real link partner still works as before.
+
+Builder: `block-sources/gba-gen3/builders/takeall/` (`build_unc.py`, `choices.py`, `src/`).

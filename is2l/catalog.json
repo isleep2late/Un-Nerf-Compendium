@@ -67,27 +67,27 @@
         },
         {
           "path": "gen3_emerald/3_Emerald_Full_Hackmons_v3.ips",
-          "sha256": "ff3fb01442e0ea881a9452d64ee167777d7122e3c8331fc8af4e552f67c376f8",
-          "size": 375,
+          "sha256": "8996488b82e8212f2ac589d3e61968fe6531147d14a0c67310fc068a1cd7c8c9",
+          "size": 1749,
           "result": {
-            "sha1": "0bed831a1bcd82cab98e2f23fc0c40b7e27a885c",
-            "crc32": "0F940970",
+            "sha1": "836d5e74d096d117754b2508ccf8166dffa16e11",
+            "crc32": "CE77E42F",
             "size": 16777216
           },
           "records": {
-            "count": 34,
-            "bytes": 229,
+            "count": 59,
+            "bytes": 1446,
             "first_offset": 241000,
-            "end_offset": 6364316
+            "end_offset": 14980256
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "live_safe": true,
           "length_preserving": true,
-          "description": "Everything: patch 1 + patch 2 + the flash save-reliability fix; in-place code edits only",
+          "description": "Everything: patch 1 + patch 2 + the flash save-reliability fix; in-place code edits only. Rebuilt 2026-12-08 with take-all choices (untested): every starter in Birch's bag, all three Johto starters, both Mirage Tower fossils, both bikes, the DEEPSEA TOOTH and SCALE can all be taken (a full party sends a Pokemon to the PC box, a full box or bag refuses and the offer stays), and with no link partner the Cable Club trade counter offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens.",
           "container_note": "Classic IPS (24-bit offsets), in-place code edits only: no RLE, no truncation trailer, every record inside the 16 MiB image; the code cave at 0x37F260 lies in zero space. Same records for the No-Intro and the owner's dump (the README's md5 base).",
-          "published_in": "d7e79a83d7d9"
+          "published_in": null
         },
         {
           "path": "gen3_emerald/bps/Emerald_UnNerf_Full.bps",
@@ -139,25 +139,25 @@
       "files": [
         {
           "path": "gen3_frlg/1_FireRed_UnNerf.ips",
-          "sha256": "18d21714aa713dc8813f476547846e448752cc3bfce5a5b108ecb9d18ad8c055",
-          "size": 346,
+          "sha256": "28105a2a8b3c0031fba43f8b234650e503367da7c822a5496c5de6588075dab3",
+          "size": 1182,
           "result": {
-            "sha1": "cc8f0fa0a4fb3cb6f6c9c917ecc50d853dc3a57a",
-            "crc32": "B2CD20BB",
+            "sha1": "25b57c71311524779961d976d6e0a9ce56f881dc",
+            "crc32": "49855BCB",
             "size": 16777216
           },
           "records": {
-            "count": 21,
-            "bytes": 233,
+            "count": 40,
+            "bytes": 974,
             "first_offset": 78164,
-            "end_offset": 4202694
+            "end_offset": 13173420
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Everything: the Union Room level-30 limit lifted (inviting or accepting a battle, and the party menu), the unreachable Battle Tower's level-50 cap, ban list and Species/Item Clause opened, the Soul Dew gate removed, and any ability from PK3 byte 0x1E (2-77, set in PKHaX); in-place code edits",
-          "container_note": "Classic IPS (24-bit offsets), in-place edits only: 21 records, 233 bytes, no RLE, no truncation trailer, every record inside the 16 MiB image; the any-ability code sits in sUnusedWater (0x3E4874, 4 KiB of unreferenced data). Not live-safe: the recipe's live-safe subset is F1-F5 and the any-ability code (F6) is next boot only.",
+          "description": "Everything: the Union Room level-30 limit lifted (inviting or accepting a battle, and the party menu), the unreachable Battle Tower's level-50 cap, ban list and Species/Item Clause opened, the Soul Dew gate removed, and any ability from PK3 byte 0x1E (2-77, set in PKHaX); in-place code edits. Rebuilt 2026-12-08 with take-all choices (untested): every starter in Oak's lab, both Mt. Moon fossils, both Fighting Dojo Pokemon, and the Celadon EEVEE 5 times can all be taken (a full party sends a Pokemon to the PC box, a full box or bag refuses and the offer stays), and with no link partner the Cable Club trade counter offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens.",
+          "container_note": "Classic IPS (24-bit offsets), in-place edits only: 40 records, 974 bytes, no RLE, no truncation trailer, every record inside the 16 MiB image; the any-ability code sits in sUnusedWater (0x3E4874, 4 KiB of unreferenced data). Not live-safe: the recipe's live-safe subset is F1-F5 and the any-ability code (F6) is next boot only.",
           "published_in": null
         },
         {
@@ -185,19 +185,19 @@
         },
         {
           "path": "gen3_frlg/bps/FireRed_UnNerf.bps",
-          "sha256": "40aa821fdcbba922df438f4c2f205b264265c69b11954d2b41c01171f14955a9",
-          "size": 336,
+          "sha256": "22e2ad42a81a8c636b8d3a8b8a117f83dda7cd8355fffd9e4bbbfd69a42a54ff",
+          "size": 1142,
           "result": {
-            "sha1": "cc8f0fa0a4fb3cb6f6c9c917ecc50d853dc3a57a",
-            "crc32": "B2CD20BB",
+            "sha1": "25b57c71311524779961d976d6e0a9ce56f881dc",
+            "crc32": "49855BCB",
             "size": 16777216
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Everything, as in 1_FireRed_UnNerf.ips, as a BPS that checks the CRC-32 of the file it is applied to",
-          "container_note": "BPS keyed by CRC-32 to the clean rev 0 dump (source DD88761C, target B2CD20BB); same size in and out.",
+          "description": "Everything, as in 1_FireRed_UnNerf.ips, as a BPS that checks the CRC-32 of the file it is applied to. Rebuilt 2026-12-08 with take-all choices (untested): every starter in Oak's lab, both Mt. Moon fossils, both Fighting Dojo Pokemon, and the Celadon EEVEE 5 times can all be taken (a full party sends a Pokemon to the PC box, a full box or bag refuses and the offer stays), and with no link partner the Cable Club trade counter offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens.",
+          "container_note": "BPS keyed by CRC-32 to the clean rev 0 dump (source DD88761C, target 49855BCB); same size in and out.",
           "published_in": null
         }
       ],
@@ -224,25 +224,25 @@
       "files": [
         {
           "path": "gen3_frlg/1_LeafGreen_UnNerf.ips",
-          "sha256": "fc88ded855c13ec11fed47c0b20f820f26cf8262dcb0382c331a7eeeebfc020e",
-          "size": 346,
+          "sha256": "8a1b4e4f4b6d539b05841ca8c8084faf9498c8159a46cd4463a3d3d73cdafc07",
+          "size": 1182,
           "result": {
-            "sha1": "5e96c21a4cfd326cd380b47f2e2e738ee1a30516",
-            "crc32": "BB6FE9C8",
+            "sha1": "5ce1affb4d9beed3187b6fb0dd2dfee69f88c478",
+            "crc32": "8D5D5273",
             "size": 16777216
           },
           "records": {
-            "count": 21,
-            "bytes": 233,
+            "count": 40,
+            "bytes": 974,
             "first_offset": 78164,
-            "end_offset": 4202242
+            "end_offset": 13173420
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Everything: the Union Room level-30 limit lifted (inviting or accepting a battle, and the party menu), the unreachable Battle Tower's level-50 cap, ban list and Species/Item Clause opened, the Soul Dew gate removed, and any ability from PK3 byte 0x1E (2-77, set in PKHaX); in-place code edits",
-          "container_note": "Classic IPS (24-bit offsets), in-place edits only: 21 records, 233 bytes, no RLE, no truncation trailer, every record inside the 16 MiB image; the any-ability code sits in sUnusedWater (0x3E46B0, 4 KiB of unreferenced data). Not live-safe: the recipe's live-safe subset is F1-F5 and the any-ability code (F6) is next boot only.",
+          "description": "Everything: the Union Room level-30 limit lifted (inviting or accepting a battle, and the party menu), the unreachable Battle Tower's level-50 cap, ban list and Species/Item Clause opened, the Soul Dew gate removed, and any ability from PK3 byte 0x1E (2-77, set in PKHaX); in-place code edits. Rebuilt 2026-12-08 with take-all choices (untested): every starter in Oak's lab, both Mt. Moon fossils, both Fighting Dojo Pokemon, and the Celadon EEVEE 5 times can all be taken (a full party sends a Pokemon to the PC box, a full box or bag refuses and the offer stays), and with no link partner the Cable Club trade counter offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens.",
+          "container_note": "Classic IPS (24-bit offsets), in-place edits only: 40 records, 974 bytes, no RLE, no truncation trailer, every record inside the 16 MiB image; the any-ability code sits in sUnusedWater (0x3E46B0, 4 KiB of unreferenced data). Not live-safe: the recipe's live-safe subset is F1-F5 and the any-ability code (F6) is next boot only.",
           "published_in": null
         },
         {
@@ -270,19 +270,19 @@
         },
         {
           "path": "gen3_frlg/bps/LeafGreen_UnNerf.bps",
-          "sha256": "2c6af60561258d2390f56fef81fae1885ec5b462a0cd2c581452d66068a768fc",
-          "size": 336,
+          "sha256": "cd05bd83236be5746c2415c4e77125a0663165a434c6a735cfdb933e4595ce0d",
+          "size": 1142,
           "result": {
-            "sha1": "5e96c21a4cfd326cd380b47f2e2e738ee1a30516",
-            "crc32": "BB6FE9C8",
+            "sha1": "5ce1affb4d9beed3187b6fb0dd2dfee69f88c478",
+            "crc32": "8D5D5273",
             "size": 16777216
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Everything, as in 1_LeafGreen_UnNerf.ips, as a BPS that checks the CRC-32 of the file it is applied to",
-          "container_note": "BPS keyed by CRC-32 to the clean rev 0 dump (source D69C96CC, target BB6FE9C8); same size in and out.",
+          "description": "Everything, as in 1_LeafGreen_UnNerf.ips, as a BPS that checks the CRC-32 of the file it is applied to. Rebuilt 2026-12-08 with take-all choices (untested): every starter in Oak's lab, both Mt. Moon fossils, both Fighting Dojo Pokemon, and the Celadon EEVEE 5 times can all be taken (a full party sends a Pokemon to the PC box, a full box or bag refuses and the offer stays), and with no link partner the Cable Club trade counter offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens.",
+          "container_note": "BPS keyed by CRC-32 to the clean rev 0 dump (source D69C96CC, target 8D5D5273); same size in and out.",
           "published_in": null
         }
       ],
