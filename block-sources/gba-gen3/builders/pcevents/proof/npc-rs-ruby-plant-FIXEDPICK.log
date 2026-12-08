@@ -1,0 +1,2 @@
+P5_choice_varies_with_rng FAIL {"picks": [0, 0, 0, 0, 0, 0, 0, 0], "species": ["Gloom", "Gloom", "Gloom", "Gloom", "Gloom", "Gloom", "Gloom", "Gloom"]}
+SUMMARY FAIL P5_choice_varies_with_rng

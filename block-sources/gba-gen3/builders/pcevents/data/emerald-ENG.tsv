@@ -1,0 +1,62 @@
+slot	event_key	species	level	egg	ot	tid	moves	pkhex_ref	order_by_language
+0	emerald-0043	Metang	30	no	ROCKS	2005	Take Down / Confusion / Metal Claw / Refresh	EncountersWC3.International#56	ENG 1
+1	emerald-0044	Articuno	70	no	10ANIV / 10ANNI / 10ANNIV / 10JAHRE	6227	Agility / Mind Reader / Ice Beam / Reflect	EncountersWC3.International#17;EncountersWC3.International#27;EncountersWC3.International#37;EncountersWC3.International#47;EncountersWC3.International#7	ENG 2; FRE 1; GER 1; ITA 1; SPA 1
+2	emerald-0045	Charizard	70	no	10ANIV / 10ANNI / 10ANNIV / 10JAHRE	6227	Wing Attack / Slash / Dragon Rage / Fire Spin	EncountersWC3.International#15;EncountersWC3.International#25;EncountersWC3.International#35;EncountersWC3.International#45;EncountersWC3.International#5	ENG 3; FRE 2; GER 2; ITA 2; SPA 2
+3	emerald-0046	Entei	70	no	10ANIV / 10ANNI / 10ANNIV / 10JAHRE	6227	Fire Spin / Stomp / Flamethrower / Swagger	EncountersWC3.International#19;EncountersWC3.International#29;EncountersWC3.International#39;EncountersWC3.International#49;EncountersWC3.International#9	ENG 4; FRE 3; GER 3; ITA 3; SPA 3
+4	emerald-0047	Ho-Oh	70	no	10ANIV / 10ANNI / 10ANNIV / 10JAHRE	6227	Recover / Fire Blast / Sunny Day / Swift	EncountersWC3.International#12;EncountersWC3.International#22;EncountersWC3.International#32;EncountersWC3.International#42;EncountersWC3.International#52	ENG 5; FRE 4; GER 4; ITA 4; SPA 4
+5	emerald-0048	Latias	70	no	10ANIV / 10ANNI / 10ANNIV / 10JAHRE	6227	Mist Ball / Psychic / Recover / Charm	EncountersWC3.International#13;EncountersWC3.International#23;EncountersWC3.International#33;EncountersWC3.International#43;EncountersWC3.International#53	ENG 6; FRE 5; GER 5; ITA 5; SPA 5
+6	emerald-0049	Latios	70	no	10ANIV / 10ANNI / 10ANNIV / 10JAHRE	6227	Luster Purge / Psychic / Recover / Dragon Dance	EncountersWC3.International#14;EncountersWC3.International#24;EncountersWC3.International#34;EncountersWC3.International#44;EncountersWC3.International#54	ENG 7; FRE 6; GER 6; ITA 6; SPA 6
+7	emerald-0050	Lugia	70	no	10ANIV / 10ANNI / 10ANNIV / 10JAHRE	6227	Recover / Hydro Pump / Rain Dance / Swift	EncountersWC3.International#11;EncountersWC3.International#21;EncountersWC3.International#31;EncountersWC3.International#41;EncountersWC3.International#51	ENG 8; FRE 7; GER 7; ITA 7; SPA 7
+8	emerald-0051	Pikachu	70	no	10ANIV / 10ANNI / 10ANNIV / 10JAHRE	6227	Thunderbolt / Agility / Thunder / Light Screen	EncountersWC3.International#16;EncountersWC3.International#26;EncountersWC3.International#36;EncountersWC3.International#46;EncountersWC3.International#6	ENG 9; FRE 8; GER 8; ITA 8; SPA 8
+9	emerald-0052	Raikou	70	no	10ANIV / 10ANNI / 10ANNIV / 10JAHRE	6227	Quick Attack / Spark / Reflect / Crunch	EncountersWC3.International#18;EncountersWC3.International#28;EncountersWC3.International#38;EncountersWC3.International#48;EncountersWC3.International#8	ENG 10; FRE 9; GER 9; ITA 9; SPA 9
+10	emerald-0053	Suicune	70	no	10ANIV / 10ANNI / 10ANNIV / 10JAHRE	6227	Gust / Aurora Beam / Mist / Mirror Coat	EncountersWC3.International#10;EncountersWC3.International#20;EncountersWC3.International#30;EncountersWC3.International#40;EncountersWC3.International#50	ENG 11; FRE 10; GER 10; ITA 10; SPA 10
+11	emerald-0055	Absol	70	no	10 ANIV	10	Double Team / Slash / Future Sight / Perish Song	EncountersWC3.International#97	ENG 12
+12	emerald-0054	Absol	70	no	10 ANIV	6808	Double Team / Slash / Future Sight / Perish Song	EncountersWC3.International#76	ENG 13
+13	emerald-0057	Alakazam	70	no	10 ANIV	10	Future Sight / Calm Mind / Psychic / Trick	EncountersWC3.International#83	ENG 14
+14	emerald-0056	Alakazam	70	no	10 ANIV	6808	Future Sight / Calm Mind / Psychic / Trick	EncountersWC3.International#63	ENG 15
+15	emerald-0059	Articuno	70	no	10 ANIV	10	Agility / Mind Reader / Ice Beam / Reflect	EncountersWC3.International#84	ENG 16
+16	emerald-0058	Articuno	70	no	10 ANIV	6808	Agility / Mind Reader / Ice Beam / Reflect	EncountersWC3.International#64	ENG 17
+17	emerald-0061	Blastoise	70	no	10 ANIV	10	Protect / Rain Dance / Skull Bash / Hydro Pump	EncountersWC3.International#81	ENG 18
+18	emerald-0060	Blastoise	70	no	10 ANIV	6808	Protect / Rain Dance / Skull Bash / Hydro Pump	EncountersWC3.International#61	ENG 19
+19	emerald-0063	Blaziken	70	no	10 ANIV	10	Blaze Kick / Slash / Mirror Move / Sky Uppercut	EncountersWC3.International#96	ENG 20
+20	emerald-0062	Blaziken	70	no	10 ANIV	6808	Blaze Kick / Slash / Mirror Move / Sky Uppercut	EncountersWC3.International#75	ENG 21
+21	emerald-0065	Bulbasaur	70	no	10 ANIV	10	Sweet Scent / Growth / Solar Beam / Synthesis	EncountersWC3.International#79	ENG 22
+22	emerald-0064	Bulbasaur	70	no	10 ANIV	6808	Sweet Scent / Growth / Solar Beam / Synthesis	EncountersWC3.International#59	ENG 23
+23	emerald-0066	Celebi	70	no	10 ANIV	10	Ancient Power / Future Sight / Baton Pass / Perish Song	EncountersWC3.International#95	ENG 24
+24	emerald-0068	Charizard	70	no	10 ANIV	10	Wing Attack / Slash / Dragon Rage / Fire Spin	EncountersWC3.International#80	ENG 25
+25	emerald-0067	Charizard	70	no	10 ANIV	6808	Wing Attack / Slash / Dragon Rage / Fire Spin	EncountersWC3.International#60	ENG 26
+26	emerald-0070	Dragonite	70	no	10 ANIV	10	Agility / Safeguard / Wing Attack / Outrage	EncountersWC3.International#87	ENG 27
+27	emerald-0069	Dragonite	70	no	10 ANIV	6808	Agility / Safeguard / Wing Attack / Outrage	EncountersWC3.International#67	ENG 28
+28	emerald-0072	Entei	70	no	10 ANIV	10	Fire Spin / Stomp / Flamethrower / Swagger	EncountersWC3.International#92	ENG 29
+29	emerald-0071	Entei	70	no	10 ANIV	6808	Fire Spin / Stomp / Flamethrower / Swagger	EncountersWC3.International#72	ENG 30
+30	emerald-0074	Espeon	70	no	10 ANIV	10	Psybeam / Psych Up / Psychic / Morning Sun	EncountersWC3.International#89	ENG 31
+31	emerald-0073	Espeon	70	no	10 ANIV	6808	Psybeam / Psych Up / Psychic / Morning Sun	EncountersWC3.International#69	ENG 32
+32	emerald-0076	Latias	70	no	10 ANIV	10	Mist Ball / Psychic / Recover / Charm	EncountersWC3.International#98	ENG 33
+33	emerald-0075	Latias	70	no	10 ANIV	6808	Mist Ball / Psychic / Recover / Charm	EncountersWC3.International#77	ENG 34
+34	emerald-0078	Latios	70	no	10 ANIV	10	Luster Purge / Psychic / Recover / Dragon Dance	EncountersWC3.International#99	ENG 35
+35	emerald-0077	Latios	70	no	10 ANIV	6808	Luster Purge / Psychic / Recover / Dragon Dance	EncountersWC3.International#78	ENG 36
+36	emerald-0080	Moltres	70	no	10 ANIV	10	Agility / Endure / Flamethrower / Safeguard	EncountersWC3.International#86	ENG 37
+37	emerald-0079	Moltres	70	no	10 ANIV	6808	Agility / Endure / Flamethrower / Safeguard	EncountersWC3.International#66	ENG 38
+38	emerald-0081	Pikachu	70	no	10 ANIV	10	Thunderbolt / Agility / Thunder / Light Screen	EncountersWC3.International#82	ENG 39
+39	emerald-0083	Raikou	70	no	10 ANIV	10	Quick Attack / Spark / Reflect / Crunch	EncountersWC3.International#91	ENG 40
+40	emerald-0082	Raikou	70	no	10 ANIV	6808	Quick Attack / Spark / Reflect / Crunch	EncountersWC3.International#71	ENG 41
+41	emerald-0085	Suicune	70	no	10 ANIV	10	Gust / Aurora Beam / Mist / Mirror Coat	EncountersWC3.International#93	ENG 42
+42	emerald-0084	Suicune	70	no	10 ANIV	6808	Gust / Aurora Beam / Mist / Mirror Coat	EncountersWC3.International#73	ENG 43
+43	emerald-0087	Typhlosion	70	no	10 ANIV	10	Quick Attack / Flame Wheel / Swift / Flamethrower	EncountersWC3.International#88	ENG 44
+44	emerald-0086	Typhlosion	70	no	10 ANIV	6808	Quick Attack / Flame Wheel / Swift / Flamethrower	EncountersWC3.International#68	ENG 45
+45	emerald-0089	Tyranitar	70	no	10 ANIV	10	Thrash / Scary Face / Crunch / Earthquake	EncountersWC3.International#94	ENG 46
+46	emerald-0088	Tyranitar	70	no	10 ANIV	6808	Thrash / Scary Face / Crunch / Earthquake	EncountersWC3.International#74	ENG 47
+47	emerald-0091	Umbreon	70	no	10 ANIV	10	Feint Attack / Mean Look / Screech / Moonlight	EncountersWC3.International#90	ENG 48
+48	emerald-0090	Umbreon	70	no	10 ANIV	6808	Feint Attack / Mean Look / Screech / Moonlight	EncountersWC3.International#70	ENG 49
+49	emerald-0093	Zapdos	70	no	10 ANIV	10	Agility / Detect / Drill Peck / Charge	EncountersWC3.International#85	ENG 50
+50	emerald-0092	Zapdos	70	no	10 ANIV	6808	Agility / Detect / Drill Peck / Charge	EncountersWC3.International#65	ENG 51
+51	emerald-0094	Deoxys	70	no	SPACE C	10	Cosmic Power / Recover / Psycho Boost / Hyper Beam	EncountersWC3.International#58	ENG 52
+52	emerald-0096	Deoxys	70	no	DOEL	28606	Cosmic Power / Recover / Psycho Boost / Hyper Beam	EncountersWC3.International#57	ENG 53
+53	emerald-0102	Pikachu	70	no	10 ANIV	6808	Thunderbolt / Thunder / Light Screen / Fly	EncountersWC3.International#62	ENG 54
+54	emerald-0103	Mew	10	no	MYSTRY	6930	Pound / Transform	EncountersWC3.Common#0	ENG 55
+55	emerald-0104	Mew	10	no	Aura	20078	Pound / Transform	EncountersWC3.International#55	ENG 56; FRE 11; GER 11; ITA 11; SPA 11
+56	emerald-0111	Jirachi	5	no	CHANNEL	40122	Wish / Confusion / Rest	EncountersWC3.Common#2	ENG 60; FRE 12; GER 12; ITA 13; SPA 12
+57	emerald-0119	Pichu	5	yes	ＡＺＵＳＡ	(recipient/any)	Thunder Shock / Charm / Surf	EncountersWC3.Eggs#126	ALL 8
+58	emerald-0123	Skitty	5	yes	ＡＺＵＳＡ	(recipient/any)	Growl / Tackle / Tail Whip / Pay Day	EncountersWC3.Eggs#125	ALL 9
+59	emerald-0124	Swablu	5	yes	ＡＺＵＳＡ	(recipient/any)	Peck / Growl / False Swipe	EncountersWC3.Eggs#123	ALL 10
+60	emerald-0126	Zigzagoon	5	yes	ＡＺＵＳＡ	(recipient/any)	Tackle / Growl / Tail Whip / Extreme Speed	EncountersWC3.Eggs#124	ALL 11

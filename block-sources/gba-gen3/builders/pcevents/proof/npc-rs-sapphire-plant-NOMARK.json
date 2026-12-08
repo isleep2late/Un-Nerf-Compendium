@@ -1,0 +1,819 @@
+{
+ "rom": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/rs/roms/sapphire-npcplant-NOMARK.gba",
+ "romSha1": "cfa6d362571fa5759423804b0c7e974c1e9a2745",
+ "checks": {
+  "P1_talk_gives_exactly_one_gift": {
+   "settle": 305,
+   "scriptRan": true,
+   "result": "FAIL",
+   "countBefore": 1,
+   "countAfter": 2,
+   "bitsBefore": 0,
+   "bitsAfter": 0,
+   "new": []
+  },
+  "P7_all_gifts_once_each_then_short_nothing_line": {
+   "delivered": 0,
+   "distinct": 0,
+   "lastTalk": [
+    {
+     "talk": 0,
+     "result": 1,
+     "new": [],
+     "count": 2,
+     "scriptRan": true
+    },
+    {
+     "talk": 1,
+     "result": 1,
+     "new": [],
+     "count": 3,
+     "scriptRan": true
+    },
+    {
+     "talk": 2,
+     "result": 1,
+     "new": [],
+     "count": 4,
+     "scriptRan": true
+    },
+    {
+     "talk": 3,
+     "result": 1,
+     "new": [],
+     "count": 5,
+     "scriptRan": true
+    },
+    {
+     "talk": 4,
+     "result": 1,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 5,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 6,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 7,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 8,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 9,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 10,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 11,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 12,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 13,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 14,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 15,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 16,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 17,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 18,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 19,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 20,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 21,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 22,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 23,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 24,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 25,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 26,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 27,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 28,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 29,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 30,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 31,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 32,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 33,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 34,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 35,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 36,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 37,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 38,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 39,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 40,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 41,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 42,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 43,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 44,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 45,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 46,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 47,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 48,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 49,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 50,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 51,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 52,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 53,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 54,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 55,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 56,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 57,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 58,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 59,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 60,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 61,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 62,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 63,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 64,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 65,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 66,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 67,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 68,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 69,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 70,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 71,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 72,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 73,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 74,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 75,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 76,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 77,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 78,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 79,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 80,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 81,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 82,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 83,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 84,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 85,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 86,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 87,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 88,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 89,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 90,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 91,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 92,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 93,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 94,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 95,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 96,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 97,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 98,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 99,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 100,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 101,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 102,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 103,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 104,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 105,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 106,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 107,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 108,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 109,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 110,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 111,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    },
+    {
+     "talk": 112,
+     "result": 2,
+     "new": [],
+     "count": 6,
+     "scriptRan": true
+    }
+   ],
+   "result": "FAIL"
+  },
+  "P8_every_delivered_gift_pkhex_legal_and_matches_template": {
+   "checked": 0,
+   "bad": [],
+   "result": "FAIL"
+  }
+ }
+}

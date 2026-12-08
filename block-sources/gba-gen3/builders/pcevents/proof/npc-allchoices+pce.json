@@ -1,0 +1,293 @@
+{
+ "rom": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/emerald/roms/allchoices+pce.gba",
+ "romSha1": "e0da65ea810991e1e2a1e8ad1f575e6410966315",
+ "checks": {
+  "P0_entry_has_no_auto_message_and_npc_present": {
+   "entry": {
+    "walkFrames": 94,
+    "settle": 61,
+    "scriptRanOnEntry": false,
+    "result": 48879,
+    "countSame": true,
+    "bitsSame": true,
+    "pos": [
+     7,
+     8
+    ]
+   },
+   "npc": {
+    "i": 5,
+    "gfx": 223,
+    "localId": 5,
+    "x": 9,
+    "y": 8,
+    "invisible": false,
+    "offScreen": false,
+    "sprite": 5,
+    "facing": 3
+   },
+   "result": "PASS"
+  },
+  "P1_talk_gives_exactly_one_gift": {
+   "settle": 321,
+   "scriptRan": true,
+   "result": "PASS",
+   "countBefore": 2,
+   "countAfter": 3,
+   "bitsBefore": 0,
+   "bitsAfter": 131072,
+   "new": [
+    17
+   ]
+  },
+  "P2_gift_matches_template_and_pkhex_legal": {
+   "slot": 17,
+   "eventKey": "emerald-0061",
+   "species": "Blastoise",
+   "valid": true,
+   "diff": {},
+   "pidiv": "BACD",
+   "encounter": "Event Gift",
+   "result": "PASS"
+  },
+  "P3_talking_again_gives_a_different_one": {
+   "first": 17,
+   "second": [
+    9
+   ],
+   "result": "PASS",
+   "countBefore": 3,
+   "countAfter": 4
+  },
+  "P4_upstairs_and_back_no_auto_gift_npc_still_there": {
+   "warp2F": 71,
+   "warp1F": 86,
+   "map": [
+    2,
+    2
+   ],
+   "npc": {
+    "i": 5,
+    "gfx": 223,
+    "localId": 5,
+    "x": 9,
+    "y": 8,
+    "invisible": false,
+    "offScreen": false,
+    "sprite": 5,
+    "facing": 3
+   },
+   "result": "PASS"
+  },
+  "P5_choice_varies_with_rng": {
+   "picks": [
+    7,
+    58,
+    31,
+    59,
+    18,
+    1,
+    51,
+    13
+   ],
+   "species": [
+    "Lugia",
+    "Skitty",
+    "Espeon",
+    "Swablu",
+    "Blastoise",
+    "Articuno",
+    "Deoxys",
+    "Alakazam"
+   ],
+   "result": "PASS"
+  },
+  "P6_full_party_waits_then_delivers": {
+   "fullResult": 2,
+   "partyUnchanged": true,
+   "bitsUnchanged": true,
+   "afterRoom": 1,
+   "newSlot": [
+    41
+   ],
+   "result": "PASS"
+  },
+  "P7_all_gifts_once_each_then_short_nothing_line": {
+   "delivered": 61,
+   "distinct": 61,
+   "lastTalk": [
+    {
+     "talk": 61,
+     "result": 0,
+     "new": [],
+     "count": 2,
+     "scriptRan": true
+    }
+   ],
+   "result": "PASS"
+  },
+  "P8_every_delivered_gift_pkhex_legal_and_matches_template": {
+   "checked": 61,
+   "bad": [],
+   "result": "PASS"
+  },
+  "P9_old_save_loads": {
+   "patched": {
+    "overworldFrame": 3785,
+    "pos": [
+     2,
+     2,
+     25,
+     40
+    ],
+    "vars": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "party": 0
+   },
+   "clean": {
+    "overworldFrame": 3785,
+    "pos": [
+     2,
+     2,
+     25,
+     40
+    ],
+    "vars": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "party": 0
+   },
+   "result": "PASS"
+  },
+  "P9b_state_made_inside_center_on_clean_rom_then_patched": {
+   "objsBefore": [
+    [
+     0,
+     7,
+     8
+    ],
+    [
+     58,
+     7,
+     2
+    ],
+    [
+     48,
+     4,
+     4
+    ],
+    [
+     7,
+     10,
+     6
+    ],
+    [
+     14,
+     3,
+     7
+    ]
+   ],
+   "objsAfter": [
+    [
+     0,
+     7,
+     8
+    ],
+    [
+     58,
+     7,
+     2
+    ],
+    [
+     48,
+     4,
+     4
+    ],
+    [
+     7,
+     10,
+     6
+    ],
+    [
+     14,
+     3,
+     7
+    ]
+   ],
+   "npcAfterReentry": {
+    "i": 5,
+    "gfx": 223,
+    "localId": 5,
+    "x": 9,
+    "y": 8,
+    "invisible": false,
+    "offScreen": false,
+    "sprite": 5,
+    "facing": 3
+   },
+   "result": "PASS"
+  },
+  "P10_npc_visible_in_screenshot": {
+   "npc": {
+    "i": 5,
+    "gfx": 223,
+    "localId": 5,
+    "x": 9,
+    "y": 8,
+    "invisible": false,
+    "offScreen": false,
+    "sprite": 5,
+    "facing": 3
+   },
+   "player": [
+    7,
+    8
+   ],
+   "box": [
+    144,
+    64
+   ],
+   "changedPixelsAtNpc": 184,
+   "changedPixelsElsewhere": 0,
+   "shots": [
+    "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/emerald/proof-npc/allchoices+pce.json.npc.png",
+    "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/emerald/proof-npc/allchoices+pce.json.clean.png",
+    "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/emerald/proof-npc/allchoices+pce.json.message.png"
+   ],
+   "result": "PASS"
+  },
+  "P11_every_center_has_visible_npc_that_gives": {
+   "maps": 17,
+   "bad": {},
+   "result": "PASS"
+  },
+  "P12_counter_pc_stairs_door_still_work": {
+   "entry": [
+    7,
+    8
+   ],
+   "counter": [
+    7,
+    4
+   ],
+   "nurseScriptRan": true,
+   "pc": [
+    10,
+    2
+   ],
+   "pcScriptRan": true,
+   "reached2F": true,
+   "outThroughDoor": 82,
+   "result": "PASS"
+  }
+ }
+}

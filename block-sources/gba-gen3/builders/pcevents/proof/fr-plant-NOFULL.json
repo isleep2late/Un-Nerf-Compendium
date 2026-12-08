@@ -1,0 +1,16 @@
+{
+ "rom": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/frlg/roms/fr-plant-NOFULL.gba",
+ "romSha1": "7260da18e3a035c485288ef37ef5581cf174ab10",
+ "checks": {
+  "P6_full_party_waits_then_delivers": {
+   "fullResult": 1,
+   "partyUnchanged": false,
+   "bitsUnchanged": false,
+   "afterRoom": 1,
+   "newSlot": [
+    54
+   ],
+   "result": "FAIL"
+  }
+ }
+}

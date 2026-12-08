@@ -1,0 +1,218 @@
+{
+ "rom": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/frlg/roms/fr-postgame+pce.gba",
+ "romSha1": "065b906c355e9ddba7dd5b779b1574aa3adff24b",
+ "checks": {
+  "P1_entry_gives_one_gift": {
+   "walkFrames": 94,
+   "settle": 385,
+   "scriptRan": true,
+   "result": "PASS",
+   "countBefore": 1,
+   "countAfter": 2,
+   "bitsBefore": 0,
+   "bitsAfter": 16777216,
+   "new": [
+    24
+   ]
+  },
+  "P2_gift_matches_template_and_pkhex_legal": {
+   "slot": 24,
+   "eventKey": "firered-leafgreen-0083",
+   "species": "Blastoise",
+   "ot": "10 ANIV",
+   "tid": 6808,
+   "moves": [
+    "Protect",
+    "Rain Dance",
+    "Skull Bash",
+    "Hydro Pump"
+   ],
+   "ribbons": [],
+   "pidiv": "BACD",
+   "encounter": "Event Gift",
+   "valid": true,
+   "diff": {},
+   "result": "PASS"
+  },
+  "P3_next_entry_gives_a_different_one": {
+   "first": 24,
+   "second": [
+    58
+   ],
+   "result": "PASS",
+   "countBefore": 2,
+   "countAfter": 3
+  },
+  "P4_upstairs_and_back_is_same_visit": {
+   "warp2F": 75,
+   "warp1F": 91,
+   "map": [
+    5,
+    4
+   ],
+   "bitsSame": true,
+   "result": "PASS"
+  },
+  "P5_choice_varies_with_rng": {
+   "picks": [
+    32,
+    14,
+    22,
+    62,
+    51,
+    0,
+    55,
+    16
+   ],
+   "species": [
+    "Dragonite",
+    "Pikachu",
+    "Articuno",
+    "Jirachi",
+    "Tyranitar",
+    "Chansey",
+    "Zapdos",
+    "Suicune"
+   ],
+   "result": "PASS"
+  },
+  "P6_full_party_waits_then_delivers": {
+   "fullResult": 2,
+   "partyUnchanged": true,
+   "bitsUnchanged": true,
+   "afterRoom": 1,
+   "newSlot": [
+    18
+   ],
+   "result": "PASS"
+  },
+  "P7_all_gifts_once_each_no_repeat_then_nothing": {
+   "delivered": 67,
+   "distinct": 67,
+   "order": [
+    24,
+    58,
+    23,
+    27,
+    3,
+    32,
+    59,
+    26,
+    8,
+    22,
+    31,
+    4,
+    34,
+    10,
+    57,
+    45,
+    47,
+    2,
+    25,
+    64,
+    40,
+    33,
+    35,
+    15,
+    12,
+    38,
+    54,
+    60,
+    9,
+    66,
+    42,
+    44,
+    53,
+    65,
+    0,
+    56,
+    46,
+    41,
+    11,
+    52,
+    19,
+    48,
+    18,
+    14,
+    16,
+    7,
+    5,
+    6,
+    36,
+    21,
+    1,
+    28,
+    55,
+    13,
+    37,
+    51,
+    49,
+    61,
+    30,
+    17,
+    63,
+    29,
+    50,
+    43,
+    39,
+    20,
+    62
+   ],
+   "lastEntry": [
+    {
+     "entry": 67,
+     "result": 48879,
+     "new": [],
+     "count": 1
+    }
+   ],
+   "result": "PASS"
+  },
+  "P8_every_delivered_gift_pkhex_legal_and_matches_template": {
+   "checked": 67,
+   "bad": [],
+   "result": "PASS"
+  },
+  "P9_old_save_loads": {
+   "patched": {
+    "overworldFrame": 4202,
+    "pos": [
+     6,
+     6,
+     4,
+     1
+    ],
+    "vars": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "party": 0
+   },
+   "clean": {
+    "overworldFrame": 4202,
+    "pos": [
+     6,
+     6,
+     4,
+     1
+    ],
+    "vars": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "party": 0
+   },
+   "result": "PASS"
+  },
+  "P10_screenshot_written": {
+   "path": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/frlg/proof/fr-postgame+pce.json.message.png",
+   "result": "PASS"
+  }
+ }
+}

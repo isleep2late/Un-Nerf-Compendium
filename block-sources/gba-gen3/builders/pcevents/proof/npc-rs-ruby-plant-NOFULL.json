@@ -1,0 +1,16 @@
+{
+ "rom": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/rs/roms/ruby-npcplant-NOFULL.gba",
+ "romSha1": "c99bd97f130a4aca24ffafb13f3fca16e1941d14",
+ "checks": {
+  "P6_full_party_waits_then_delivers": {
+   "fullResult": 1,
+   "partyUnchanged": false,
+   "bitsUnchanged": false,
+   "afterRoom": 1,
+   "newSlot": [
+    4
+   ],
+   "result": "FAIL"
+  }
+ }
+}

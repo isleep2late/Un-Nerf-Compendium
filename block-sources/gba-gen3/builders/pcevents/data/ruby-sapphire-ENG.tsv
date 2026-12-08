@@ -1,0 +1,114 @@
+slot	event_key	species	level	egg	ot	tid	moves	pkhex_ref	order_by_language
+0	ruby-sapphire-0012	Gloom	50	no	PCNY trainer names (see Distribution3NY)		Sleep Powder / Acid / Moonlight / Petal Dance	EncountersWC3.PCNY#178	ENG 1
+1	ruby-sapphire-0013	Pikachu	50	no	PCNY trainer names (see Distribution3NY)		Thunderbolt / Agility / Thunder / Light Screen	EncountersWC3.PCNY#177	ENG 2
+2	ruby-sapphire-0014	Staryu	50	no	PCNY trainer names (see Distribution3NY)		Minimize / Light Screen / Cosmic Power / Hydro Pump	EncountersWC3.PCNY#179	ENG 3
+3	ruby-sapphire-0016	Altaria	45	no	PCNY trainer names (see Distribution3NY)		Take Down / Dragon Breath / Dragon Dance / Ice Beam	EncountersWC3.PCNY#184	ENG 4
+4	ruby-sapphire-0015	Altaria	45	no	PCNY trainer names (see Distribution3NY)		Aerial Ace / Dragon Breath / Dragon Dance / Flamethrower	EncountersWC3.PCNY#183	ENG 5
+5	ruby-sapphire-0017	Flygon	45	no	PCNY trainer names (see Distribution3NY)		Sand Tomb / Crunch / Dragon Breath / Flamethrower	EncountersWC3.PCNY#182	ENG 6
+6	ruby-sapphire-0018	Salamence	50	no	PCNY trainer names (see Distribution3NY)		Protect / Dragon Breath / Thrash / Fly	EncountersWC3.PCNY#185	ENG 7
+7	ruby-sapphire-0020	Seadra	45	no	PCNY trainer names (see Distribution3NY)		Dragon Rage / Hydro Pump / Twister / Leer	EncountersWC3.PCNY#181	ENG 8
+8	ruby-sapphire-0019	Seadra	45	no	PCNY trainer names (see Distribution3NY)		Dragon Rage / Hydro Pump / Twister / Ice Beam	EncountersWC3.PCNY#180	ENG 9
+9	ruby-sapphire-0021	Cacturne	50	no	PCNY trainer names (see Distribution3NY)		Feint Attack / Spikes / Needle Arm / Cotton Spore	EncountersWC3.PCNY#187	ENG 10
+10	ruby-sapphire-0022	Duskull	25	no	PCNY trainer names (see Distribution3NY)		Disable / Foresight / Astonish / Confuse Ray	EncountersWC3.PCNY#189	ENG 11
+11	ruby-sapphire-0023	Shedinja	50	no	PCNY trainer names (see Distribution3NY)		Spite / Confuse Ray / Shadow Ball / Grudge	EncountersWC3.PCNY#186	ENG 12
+12	ruby-sapphire-0024	Shuppet	25	no	PCNY trainer names (see Distribution3NY)		Screech / Night Shade / Curse / Spite	EncountersWC3.PCNY#188	ENG 13
+13	ruby-sapphire-0026	Aggron	100	no	PCNY trainer names (see Distribution3NY)		Iron Tail / Dragon Claw / Ice Beam / Double-Edge	EncountersWC3.PCNY#193	ENG 14
+14	ruby-sapphire-0025	Aggron	50	no	PCNY trainer names (see Distribution3NY)		Taunt / Iron Tail / Protect / Metal Claw	EncountersWC3.PCNY#192	ENG 15
+15	ruby-sapphire-0028	Crawdaunt	100	no	PCNY trainer names (see Distribution3NY)		Toxic / Crabhammer / Hail / Guillotine	EncountersWC3.PCNY#197	ENG 16
+16	ruby-sapphire-0027	Crawdaunt	50	no	PCNY trainer names (see Distribution3NY)		Dig / Bubble Beam / Crabhammer / Swords Dance	EncountersWC3.PCNY#196	ENG 17
+17	ruby-sapphire-0030	Exploud	100	no	PCNY trainer names (see Distribution3NY)		Roar / Shadow Ball / Brick Break / Hyper Voice	EncountersWC3.PCNY#191	ENG 18
+18	ruby-sapphire-0029	Exploud	50	no	PCNY trainer names (see Distribution3NY)		Stomp / Hyper Voice / Shadow Ball / Roar	EncountersWC3.PCNY#190	ENG 19
+19	ruby-sapphire-0032	Wailord	100	no	PCNY trainer names (see Distribution3NY)		Blizzard / Water Spout / Earthquake / Hydro Pump	EncountersWC3.PCNY#195	ENG 20
+20	ruby-sapphire-0031	Wailord	50	no	PCNY trainer names (see Distribution3NY)		Water Pulse / Blizzard / Rest / Water Spout	EncountersWC3.PCNY#194	ENG 21
+21	ruby-sapphire-0033	Altaria	45	no	PCNY trainer names (see Distribution3NY)		Take Down / Dragon Breath / Dragon Dance / Refresh	EncountersWC3.PCNY#198	ENG 22
+22	ruby-sapphire-0034	Flygon	45	no	PCNY trainer names (see Distribution3NY)		Sand Tomb / Crunch / Dragon Breath / Screech	EncountersWC3.PCNY#199;EncountersWC3.PCNY#207	ENG 23
+23	ruby-sapphire-0035	Salamence	50	no	PCNY trainer names (see Distribution3NY)		Protect / Dragon Breath / Scary Face / Fly	EncountersWC3.PCNY#201;EncountersWC3.PCNY#204	ENG 24
+24	ruby-sapphire-0036	Seadra	32	no	PCNY trainer names (see Distribution3NY)		Smokescreen / Leer / Water Gun / Twister	EncountersWC3.PCNY#200	ENG 25
+25	ruby-sapphire-0038	Zigzagoon	5	no	RUBY	30317	Tackle / Growl / Tail Whip	EncountersWC3.International#3	ENG 26
+26	ruby-sapphire-0039	Zigzagoon	5	no	SAPHIRE	30317	Tackle / Growl / Tail Whip	EncountersWC3.International#4	ENG 27
+27	ruby-sapphire-0040	Houndour	5	no	PCNY trainer names (see Distribution3NY)		Leer / Ember	EncountersWC3.PCNY#205	ENG 28
+28	ruby-sapphire-0041	Mareep	5	no	PCNY trainer names (see Distribution3NY)		Tackle / Growl	EncountersWC3.PCNY#206	ENG 29
+29	ruby-sapphire-0044	Absol	35	no	PCNY trainer names (see Distribution3NY)		Razor Wind / Bite / Swords Dance / Wish	EncountersWC3.PCNY#210	ENG 30
+30	ruby-sapphire-0043	Absol	35	no	PCNY trainer names (see Distribution3NY)		Razor Wind / Bite / Swords Dance / Spite	EncountersWC3.PCNY#209	ENG 31
+31	ruby-sapphire-0001	Absol	5	yes	オヤＮＡＭＥ	(recipient/any)	Scratch / Leer / Spite	EncountersWC3.Eggs#133	ENG 32; JPN 2
+32	ruby-sapphire-0045	Seviper	30	no	PCNY trainer names (see Distribution3NY)		Poison Tail / Screech / Glare / Crunch	EncountersWC3.PCNY#208	ENG 33
+33	ruby-sapphire-0046	Azurill	5	no	PCNY trainer names (see Distribution3NY)		Splash / Charm	EncountersWC3.PCNY#211	ENG 34
+34	ruby-sapphire-0047	Gorebyss	20	no	PCNY trainer names (see Distribution3NY)		Whirlpool / Confusion / Agility	EncountersWC3.PCNY#214	ENG 35
+35	ruby-sapphire-0048	Huntail	20	no	PCNY trainer names (see Distribution3NY)		Whirlpool / Bite / Screech	EncountersWC3.PCNY#213	ENG 36
+36	ruby-sapphire-0049	Wynaut	5	no	PCNY trainer names (see Distribution3NY)		Splash / Charm / Encore	EncountersWC3.PCNY#212	ENG 37
+37	ruby-sapphire-0050	Kingdra	35	no	PCNY trainer names (see Distribution3NY)		Smokescreen / Leer / Water Gun / Twister	EncountersWC3.PCNY#215	ENG 38
+38	ruby-sapphire-0051	Milotic	35	no	PCNY trainer names (see Distribution3NY)		Water Pulse / Twister / Recover / Rain Dance	EncountersWC3.PCNY#218	ENG 39
+39	ruby-sapphire-0052	Seviper	18	no	PCNY trainer names (see Distribution3NY)		Wrap / Lick / Bite / Poison Tail	EncountersWC3.PCNY#217	ENG 40
+40	ruby-sapphire-0053	Zangoose	18	no	PCNY trainer names (see Distribution3NY)		Leer / Quick Attack / Swords Dance / Fury Cutter	EncountersWC3.PCNY#216	ENG 41
+41	ruby-sapphire-0054	Armaldo	40	no	PCNY trainer names (see Distribution3NY)		Water Gun / Metal Claw / Protect / Ancient Power	EncountersWC3.PCNY#222	ENG 42
+42	ruby-sapphire-0055	Cradily	40	no	PCNY trainer names (see Distribution3NY)		Acid / Ingrain / Confuse Ray / Amnesia	EncountersWC3.PCNY#221	ENG 43
+43	ruby-sapphire-0056	Mawile	18	no	PCNY trainer names (see Distribution3NY)		Astonish / Fake Tears / Bite / Sweet Scent	EncountersWC3.PCNY#220	ENG 44
+44	ruby-sapphire-0057	Sableye	18	no	PCNY trainer names (see Distribution3NY)		Foresight / Night Shade / Astonish / Fury Swipes	EncountersWC3.PCNY#219	ENG 45
+45	ruby-sapphire-0058	Golem	30	no	PCNY trainer names (see Distribution3NY)		Rock Throw / Magnitude / Self-Destruct / Rollout	EncountersWC3.PCNY#224	ENG 46
+46	ruby-sapphire-0059	Ludicolo	20	no	PCNY trainer names (see Distribution3NY)		Astonish / Growl / Absorb / Nature Power	EncountersWC3.PCNY#225	ENG 47
+47	ruby-sapphire-0060	Machamp	30	no	PCNY trainer names (see Distribution3NY)		Karate Chop / Seismic Toss / Foresight / Revenge	EncountersWC3.PCNY#223	ENG 48
+48	ruby-sapphire-0061	Shiftry	20	no	PCNY trainer names (see Distribution3NY)		Pound / Harden / Growth / Nature Power	EncountersWC3.PCNY#226	ENG 49
+49	ruby-sapphire-0062	Jirachi	5	no	WISHMKR	20043	Wish / Confusion / Rest	EncountersWC3.Common#1	ENG 50
+50	ruby-sapphire-0090	Metang	30	no	ROCKS	2005	Take Down / Confusion / Metal Claw / Refresh	EncountersWC3.International#56	ENG 51
+51	ruby-sapphire-0091	Articuno	70	no	10ANIV / 10ANNI / 10ANNIV / 10JAHRE	6227	Agility / Mind Reader / Ice Beam / Reflect	EncountersWC3.International#17;EncountersWC3.International#27;EncountersWC3.International#37;EncountersWC3.International#47;EncountersWC3.International#7	ENG 52; FRE 1; GER 1; ITA 1; SPA 1
+52	ruby-sapphire-0092	Charizard	70	no	10ANIV / 10ANNI / 10ANNIV / 10JAHRE	6227	Wing Attack / Slash / Dragon Rage / Fire Spin	EncountersWC3.International#15;EncountersWC3.International#25;EncountersWC3.International#35;EncountersWC3.International#45;EncountersWC3.International#5	ENG 53; FRE 2; GER 2; ITA 2; SPA 2
+53	ruby-sapphire-0093	Entei	70	no	10ANIV / 10ANNI / 10ANNIV / 10JAHRE	6227	Fire Spin / Stomp / Flamethrower / Swagger	EncountersWC3.International#19;EncountersWC3.International#29;EncountersWC3.International#39;EncountersWC3.International#49;EncountersWC3.International#9	ENG 54; FRE 3; GER 3; ITA 3; SPA 3
+54	ruby-sapphire-0094	Ho-Oh	70	no	10ANIV / 10ANNI / 10ANNIV / 10JAHRE	6227	Recover / Fire Blast / Sunny Day / Swift	EncountersWC3.International#12;EncountersWC3.International#22;EncountersWC3.International#32;EncountersWC3.International#42;EncountersWC3.International#52	ENG 55; FRE 4; GER 4; ITA 4; SPA 4
+55	ruby-sapphire-0095	Latias	70	no	10ANIV / 10ANNI / 10ANNIV / 10JAHRE	6227	Mist Ball / Psychic / Recover / Charm	EncountersWC3.International#13;EncountersWC3.International#23;EncountersWC3.International#33;EncountersWC3.International#43;EncountersWC3.International#53	ENG 56; FRE 5; GER 5; ITA 5; SPA 5
+56	ruby-sapphire-0096	Latios	70	no	10ANIV / 10ANNI / 10ANNIV / 10JAHRE	6227	Luster Purge / Psychic / Recover / Dragon Dance	EncountersWC3.International#14;EncountersWC3.International#24;EncountersWC3.International#34;EncountersWC3.International#44;EncountersWC3.International#54	ENG 57; FRE 6; GER 6; ITA 6; SPA 6
+57	ruby-sapphire-0097	Lugia	70	no	10ANIV / 10ANNI / 10ANNIV / 10JAHRE	6227	Recover / Hydro Pump / Rain Dance / Swift	EncountersWC3.International#11;EncountersWC3.International#21;EncountersWC3.International#31;EncountersWC3.International#41;EncountersWC3.International#51	ENG 58; FRE 7; GER 7; ITA 7; SPA 7
+58	ruby-sapphire-0098	Pikachu	70	no	10ANIV / 10ANNI / 10ANNIV / 10JAHRE	6227	Thunderbolt / Agility / Thunder / Light Screen	EncountersWC3.International#16;EncountersWC3.International#26;EncountersWC3.International#36;EncountersWC3.International#46;EncountersWC3.International#6	ENG 59; FRE 8; GER 8; ITA 8; SPA 8
+59	ruby-sapphire-0099	Raikou	70	no	10ANIV / 10ANNI / 10ANNIV / 10JAHRE	6227	Quick Attack / Spark / Reflect / Crunch	EncountersWC3.International#18;EncountersWC3.International#28;EncountersWC3.International#38;EncountersWC3.International#48;EncountersWC3.International#8	ENG 60; FRE 9; GER 9; ITA 9; SPA 9
+60	ruby-sapphire-0100	Suicune	70	no	10ANIV / 10ANNI / 10ANNIV / 10JAHRE	6227	Gust / Aurora Beam / Mist / Mirror Coat	EncountersWC3.International#10;EncountersWC3.International#20;EncountersWC3.International#30;EncountersWC3.International#40;EncountersWC3.International#50	ENG 61; FRE 10; GER 10; ITA 10; SPA 10
+61	ruby-sapphire-0102	Absol	70	no	10 ANIV	10	Double Team / Slash / Future Sight / Perish Song	EncountersWC3.International#97	ENG 62
+62	ruby-sapphire-0101	Absol	70	no	10 ANIV	6808	Double Team / Slash / Future Sight / Perish Song	EncountersWC3.International#76	ENG 63
+63	ruby-sapphire-0104	Alakazam	70	no	10 ANIV	10	Future Sight / Calm Mind / Psychic / Trick	EncountersWC3.International#83	ENG 64
+64	ruby-sapphire-0103	Alakazam	70	no	10 ANIV	6808	Future Sight / Calm Mind / Psychic / Trick	EncountersWC3.International#63	ENG 65
+65	ruby-sapphire-0106	Articuno	70	no	10 ANIV	10	Agility / Mind Reader / Ice Beam / Reflect	EncountersWC3.International#84	ENG 66
+66	ruby-sapphire-0105	Articuno	70	no	10 ANIV	6808	Agility / Mind Reader / Ice Beam / Reflect	EncountersWC3.International#64	ENG 67
+67	ruby-sapphire-0108	Blastoise	70	no	10 ANIV	10	Protect / Rain Dance / Skull Bash / Hydro Pump	EncountersWC3.International#81	ENG 68
+68	ruby-sapphire-0107	Blastoise	70	no	10 ANIV	6808	Protect / Rain Dance / Skull Bash / Hydro Pump	EncountersWC3.International#61	ENG 69
+69	ruby-sapphire-0110	Blaziken	70	no	10 ANIV	10	Blaze Kick / Slash / Mirror Move / Sky Uppercut	EncountersWC3.International#96	ENG 70
+70	ruby-sapphire-0109	Blaziken	70	no	10 ANIV	6808	Blaze Kick / Slash / Mirror Move / Sky Uppercut	EncountersWC3.International#75	ENG 71
+71	ruby-sapphire-0112	Bulbasaur	70	no	10 ANIV	10	Sweet Scent / Growth / Solar Beam / Synthesis	EncountersWC3.International#79	ENG 72
+72	ruby-sapphire-0111	Bulbasaur	70	no	10 ANIV	6808	Sweet Scent / Growth / Solar Beam / Synthesis	EncountersWC3.International#59	ENG 73
+73	ruby-sapphire-0113	Celebi	70	no	10 ANIV	10	Ancient Power / Future Sight / Baton Pass / Perish Song	EncountersWC3.International#95	ENG 74
+74	ruby-sapphire-0115	Charizard	70	no	10 ANIV	10	Wing Attack / Slash / Dragon Rage / Fire Spin	EncountersWC3.International#80	ENG 75
+75	ruby-sapphire-0114	Charizard	70	no	10 ANIV	6808	Wing Attack / Slash / Dragon Rage / Fire Spin	EncountersWC3.International#60	ENG 76
+76	ruby-sapphire-0117	Dragonite	70	no	10 ANIV	10	Agility / Safeguard / Wing Attack / Outrage	EncountersWC3.International#87	ENG 77
+77	ruby-sapphire-0116	Dragonite	70	no	10 ANIV	6808	Agility / Safeguard / Wing Attack / Outrage	EncountersWC3.International#67	ENG 78
+78	ruby-sapphire-0119	Entei	70	no	10 ANIV	10	Fire Spin / Stomp / Flamethrower / Swagger	EncountersWC3.International#92	ENG 79
+79	ruby-sapphire-0118	Entei	70	no	10 ANIV	6808	Fire Spin / Stomp / Flamethrower / Swagger	EncountersWC3.International#72	ENG 80
+80	ruby-sapphire-0121	Espeon	70	no	10 ANIV	10	Psybeam / Psych Up / Psychic / Morning Sun	EncountersWC3.International#89	ENG 81
+81	ruby-sapphire-0120	Espeon	70	no	10 ANIV	6808	Psybeam / Psych Up / Psychic / Morning Sun	EncountersWC3.International#69	ENG 82
+82	ruby-sapphire-0123	Latias	70	no	10 ANIV	10	Mist Ball / Psychic / Recover / Charm	EncountersWC3.International#98	ENG 83
+83	ruby-sapphire-0122	Latias	70	no	10 ANIV	6808	Mist Ball / Psychic / Recover / Charm	EncountersWC3.International#77	ENG 84
+84	ruby-sapphire-0125	Latios	70	no	10 ANIV	10	Luster Purge / Psychic / Recover / Dragon Dance	EncountersWC3.International#99	ENG 85
+85	ruby-sapphire-0124	Latios	70	no	10 ANIV	6808	Luster Purge / Psychic / Recover / Dragon Dance	EncountersWC3.International#78	ENG 86
+86	ruby-sapphire-0127	Moltres	70	no	10 ANIV	10	Agility / Endure / Flamethrower / Safeguard	EncountersWC3.International#86	ENG 87
+87	ruby-sapphire-0126	Moltres	70	no	10 ANIV	6808	Agility / Endure / Flamethrower / Safeguard	EncountersWC3.International#66	ENG 88
+88	ruby-sapphire-0128	Pikachu	70	no	10 ANIV	10	Thunderbolt / Agility / Thunder / Light Screen	EncountersWC3.International#82	ENG 89
+89	ruby-sapphire-0130	Raikou	70	no	10 ANIV	10	Quick Attack / Spark / Reflect / Crunch	EncountersWC3.International#91	ENG 90
+90	ruby-sapphire-0129	Raikou	70	no	10 ANIV	6808	Quick Attack / Spark / Reflect / Crunch	EncountersWC3.International#71	ENG 91
+91	ruby-sapphire-0132	Suicune	70	no	10 ANIV	10	Gust / Aurora Beam / Mist / Mirror Coat	EncountersWC3.International#93	ENG 92
+92	ruby-sapphire-0131	Suicune	70	no	10 ANIV	6808	Gust / Aurora Beam / Mist / Mirror Coat	EncountersWC3.International#73	ENG 93
+93	ruby-sapphire-0134	Typhlosion	70	no	10 ANIV	10	Quick Attack / Flame Wheel / Swift / Flamethrower	EncountersWC3.International#88	ENG 94
+94	ruby-sapphire-0133	Typhlosion	70	no	10 ANIV	6808	Quick Attack / Flame Wheel / Swift / Flamethrower	EncountersWC3.International#68	ENG 95
+95	ruby-sapphire-0136	Tyranitar	70	no	10 ANIV	10	Thrash / Scary Face / Crunch / Earthquake	EncountersWC3.International#94	ENG 96
+96	ruby-sapphire-0135	Tyranitar	70	no	10 ANIV	6808	Thrash / Scary Face / Crunch / Earthquake	EncountersWC3.International#74	ENG 97
+97	ruby-sapphire-0138	Umbreon	70	no	10 ANIV	10	Feint Attack / Mean Look / Screech / Moonlight	EncountersWC3.International#90	ENG 98
+98	ruby-sapphire-0137	Umbreon	70	no	10 ANIV	6808	Feint Attack / Mean Look / Screech / Moonlight	EncountersWC3.International#70	ENG 99
+99	ruby-sapphire-0140	Zapdos	70	no	10 ANIV	10	Agility / Detect / Drill Peck / Charge	EncountersWC3.International#85	ENG 100
+100	ruby-sapphire-0139	Zapdos	70	no	10 ANIV	6808	Agility / Detect / Drill Peck / Charge	EncountersWC3.International#65	ENG 101
+101	ruby-sapphire-0141	Deoxys	70	no	SPACE C	10	Cosmic Power / Recover / Psycho Boost / Hyper Beam	EncountersWC3.International#58	ENG 102
+102	ruby-sapphire-0143	Deoxys	70	no	DOEL	28606	Cosmic Power / Recover / Psycho Boost / Hyper Beam	EncountersWC3.International#57	ENG 103
+103	ruby-sapphire-0149	Pikachu	70	no	10 ANIV	6808	Thunderbolt / Thunder / Light Screen / Fly	EncountersWC3.International#62	ENG 104
+104	ruby-sapphire-0150	Mew	10	no	MYSTRY	6930	Pound / Transform	EncountersWC3.Common#0	ENG 105
+105	ruby-sapphire-0151	Mew	10	no	Aura	20078	Pound / Transform	EncountersWC3.International#55	ENG 106; FRE 11; GER 11; ITA 11; SPA 11
+106	ruby-sapphire-0166	Gardevoir	35	no	PCNY trainer names (see Distribution3NY)		Teleport / Calm Mind / Psychic / Imprison	EncountersWC3.PCNY#202	ENG 107
+107	ruby-sapphire-0174	Jirachi	5	no	CHANNEL	40122	Wish / Confusion / Rest	EncountersWC3.Common#2	ENG 111; FRE 12; GER 12; ITA 13; SPA 12
+108	ruby-sapphire-0229	Tropius	30	no	PCNY trainer names (see Distribution3NY)		Razor Leaf / Stomp / Sweet Scent / Whirlwind	EncountersWC3.PCNY#203	ENG 112
+109	ruby-sapphire-0193	Pichu	5	yes	ＡＺＵＳＡ	(recipient/any)	Thunder Shock / Charm / Surf	EncountersWC3.Eggs#126	ALL 4
+110	ruby-sapphire-0211	Skitty	5	yes	ＡＺＵＳＡ	(recipient/any)	Growl / Tackle / Tail Whip / Pay Day	EncountersWC3.Eggs#125	ALL 5
+111	ruby-sapphire-0222	Swablu	5	yes	ＡＺＵＳＡ	(recipient/any)	Peck / Growl / False Swipe	EncountersWC3.Eggs#123	ALL 6
+112	ruby-sapphire-0233	Zigzagoon	5	yes	ＡＺＵＳＡ	(recipient/any)	Tackle / Growl / Tail Whip / Extreme Speed	EncountersWC3.Eggs#124	ALL 7

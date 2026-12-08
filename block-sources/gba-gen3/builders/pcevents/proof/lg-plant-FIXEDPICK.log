@@ -1,0 +1,2 @@
+P5_choice_varies_with_rng FAIL {"picks": [0, 0, 0, 0, 0, 0, 0, 0], "species": ["Chansey", "Chansey", "Chansey", "Chansey", "Chansey", "Chansey", "Chansey", "Chansey"]}
+SUMMARY FAIL P5_choice_varies_with_rng

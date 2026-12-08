@@ -1,0 +1,17 @@
+{
+ "rom": "/home/gyarados/AI/is2l-cloud/results-logs/v105/ue1a3/work/rs/roms/ruby-clean.gba",
+ "romSha1": "f28b6ffc97847e94a6c21a63cacf633ee5c8df1e",
+ "checks": {
+  "P1_entry_gives_one_gift": {
+   "walkFrames": 94,
+   "settle": 61,
+   "scriptRan": false,
+   "result": "FAIL",
+   "countBefore": 1,
+   "countAfter": 1,
+   "bitsBefore": 0,
+   "bitsAfter": 0,
+   "new": []
+  }
+ }
+}
