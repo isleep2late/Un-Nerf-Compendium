@@ -212,6 +212,20 @@ UNCRematch_RewardToScriptVar:
 	ld [wScriptVar], a
 	ret
 
+UNCRematch_JumpLeader:
+	ld a, [wUNCRematchPending]
+	dec a
+	call UNCRematch_Entry
+	ld de, UNC_RM_SCRIPT
+	add hl, de
+	ld a, [hli]
+	ld [wScriptBank], a
+	ld a, [hli]
+	ld [wScriptPos], a
+	ld a, [hl]
+	ld [wScriptPos + 1], a
+	ret
+
 UNCRematch_JumpOriginal:
 	ld a, [wUNCRematchOrigScript]
 	ld [wScriptBank], a
@@ -623,10 +637,12 @@ UNCRematchTalkScript:
 	promptbutton
 	verbosegiveitem ITEM_FROM_MEM
 	closetext
+	callasm UNCRematch_JumpLeader
 	end
 .no_item
 	waitbutton
 	closetext
+	callasm UNCRematch_JumpLeader
 	end
 .no
 	closetext

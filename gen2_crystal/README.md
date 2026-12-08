@@ -9,8 +9,9 @@ trade with yourself, catch every Pokemon, the post-game, the event delivery man,
 - LEVEL255: levels go past 100 up to 255; experience follows each growth curve.
 - REMATCH (LIVE): after the Elite Four every Gym Leader, the Elite Four, the Champion and Red offer a rematch with a
   team generated in the game. The level follows the leader's won rematches: 100, 100, 150, 200, 250, 255, then 255.
-  Talking to Falkner or Jasmine after the Elite Four opens the rematch offer first, so the "TM again" check of
-  g2verify (which answers yes) no longer sees the TM; whether declining the offer still gives it is NOT VERIFIED.
+  Talking to a leader after the Elite Four opens the rematch offer first. Saying no runs the leader's own script
+  (the post-game TM again); after a won rematch the reward item comes first and then the leader's own script runs
+  too (g2verify checks both paths for Falkner and Jasmine).
 - GYMTEAMS: the first battle with every Gym Leader, Elite Four member, the Champion and Red uses a type-themed
   hackmons team (MultiBot team builder, `block-sources/shared/gymteams/data/<game>/gym.json`), six Pokemon at level
   255 (100 if LEVEL255 is out) with item and four moves. The team is filled in by the REMATCH ReadTrainer hook from a

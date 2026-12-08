@@ -4918,11 +4918,11 @@
       "files": [
         {
           "path": "gen2_gs/Gold_UnNerf.ips",
-          "sha256": "03a1c69586381d655c53ba81c8860cd1e4252bc6e2e794c53c0313a96735a16d",
-          "size": 111233,
+          "sha256": "89c8812124ac3b7b3dfd555ade0a40536570beef1ea1c3119cfe99fe96a2879f",
+          "size": 111265,
           "result": {
-            "sha1": "f3df40bc8d6d7005d671260443a0f38855219f47",
-            "crc32": "EDD5A626",
+            "sha1": "759c4620da95c3cec26a41c5c976cdb10adfcacb",
+            "crc32": "44BB461E",
             "size": 2097152
           },
           "target": "rom",
@@ -4934,11 +4934,11 @@
         },
         {
           "path": "gen2_gs/bps/Gold_UnNerf.bps",
-          "sha256": "4663ee55a69a4e56ca088e70e07ca402fd52187017f8edff0d2a5a2fb4f302d7",
-          "size": 112874,
+          "sha256": "70166ffafcc9932ad41438d693e14950340ad98158d1cc131971afc095e8d11c",
+          "size": 112905,
           "result": {
-            "sha1": "f3df40bc8d6d7005d671260443a0f38855219f47",
-            "crc32": "EDD5A626",
+            "sha1": "759c4620da95c3cec26a41c5c976cdb10adfcacb",
+            "crc32": "44BB461E",
             "size": 2097152
           },
           "target": "rom",
@@ -4973,11 +4973,11 @@
       "files": [
         {
           "path": "gen2_gs/Silver_UnNerf.ips",
-          "sha256": "68164c97019b7652c62778880e5d9363eba3c45ed5b60cb2b195583211e25c1b",
-          "size": 111035,
+          "sha256": "28593fc7de3b62dd955c87aaf3047e9ae47938678ad327fbc02af6da0298dcf0",
+          "size": 111067,
           "result": {
-            "sha1": "475805c3d72a46a6d5a8c530d866cf85136fcf0b",
-            "crc32": "4968CF84",
+            "sha1": "768862306c909322904ee7c87dae37cca4995639",
+            "crc32": "4628A023",
             "size": 2097152
           },
           "target": "rom",
@@ -4989,11 +4989,11 @@
         },
         {
           "path": "gen2_gs/bps/Silver_UnNerf.bps",
-          "sha256": "bd9edd68cba6be6182e8be4253cc72bc1d6b38736d74daa46fcaa5a21996d470",
-          "size": 112778,
+          "sha256": "f1005cd7a5076c7fad88d3e2c68d16353585086f61ac738c989de34f8f18e852",
+          "size": 112809,
           "result": {
-            "sha1": "475805c3d72a46a6d5a8c530d866cf85136fcf0b",
-            "crc32": "4968CF84",
+            "sha1": "768862306c909322904ee7c87dae37cca4995639",
+            "crc32": "4628A023",
             "size": 2097152
           },
           "target": "rom",
@@ -5028,11 +5028,11 @@
       "files": [
         {
           "path": "gen2_crystal/Crystal_UnNerf.ips",
-          "sha256": "c8b1ed03176e198fb540c52c33e68bed8beea80eeb75701a1a2288eff0369ea5",
-          "size": 154793,
+          "sha256": "a8f4ddc2bf3151abc869a2c09c7a61f86a902ae5fa594220370acd159208dced",
+          "size": 154826,
           "result": {
-            "sha1": "aa07a09c9a213eb349e279b69d5704463a6b194f",
-            "crc32": "24995B2D",
+            "sha1": "9e11d3aed7713c19219b29d3e7f7b81d64bc2109",
+            "crc32": "0283A517",
             "size": 2097152
           },
           "target": "rom",
@@ -5044,11 +5044,11 @@
         },
         {
           "path": "gen2_crystal/bps/Crystal_UnNerf.bps",
-          "sha256": "440d6cd7031458fcb2407329470b25b184013d66169bfb8de6a97611058244e5",
-          "size": 157192,
+          "sha256": "5ed3ca242e16ace2f15a2dc726fd81015985fe36bf47b76751df8633266663b5",
+          "size": 157219,
           "result": {
-            "sha1": "aa07a09c9a213eb349e279b69d5704463a6b194f",
-            "crc32": "24995B2D",
+            "sha1": "9e11d3aed7713c19219b29d3e7f7b81d64bc2109",
+            "crc32": "0283A517",
             "size": 2097152
           },
           "target": "rom",
@@ -5083,11 +5083,11 @@
       "files": [
         {
           "path": "gen2_crystal/Crystal11_UnNerf.ips",
-          "sha256": "9ba191433bdfd80f10323a1704216a9e3a12f8c968a78f331c95f660373be05b",
-          "size": 154794,
+          "sha256": "51ce68913e8ed8b4d948f912e19cfc25ad7fba19ffc6b5036e2476f732a2c5bf",
+          "size": 154827,
           "result": {
-            "sha1": "5c8fb9468b9e349bdf0db229ba13f214c365bdee",
-            "crc32": "06D2DD00",
+            "sha1": "da2ca1443cb962b5dbefcef51e823b6595807695",
+            "crc32": "0AB6A265",
             "size": 2097152
           },
           "target": "rom",
@@ -5099,11 +5099,11 @@
         },
         {
           "path": "gen2_crystal/bps/Crystal11_UnNerf.bps",
-          "sha256": "f258373e85978e77f249d33d0a03674741899c2b5a9e46f8e11a686a5b12e556",
-          "size": 157193,
+          "sha256": "9510f7871eaa4771c5fa280730f3e2194d890c7de2c32fbfda857256100c6bf5",
+          "size": 157220,
           "result": {
-            "sha1": "5c8fb9468b9e349bdf0db229ba13f214c365bdee",
-            "crc32": "06D2DD00",
+            "sha1": "da2ca1443cb962b5dbefcef51e823b6595807695",
+            "crc32": "0AB6A265",
             "size": 2097152
           },
           "target": "rom",
