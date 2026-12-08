@@ -1,6 +1,61 @@
 # Gen 1 - Pokemon Red / Blue: Pikachu Surf and Fly, the truck, New York moves, every starter, both fossils, both Dojo balls, the post-game
 **UNTESTED DRAFT, now the default Red / Blue patch (2026-12-08, owner approved).** Build 16. No person has played it yet; keep a backup of your save.
 
+## 2026-12-08 update: catch every Pokemon (untested, owner waived testing)
+
+The default Red and Blue patches now put every version exclusive in the wild on the maps where the other version has
+it, so the Pokedex can be completed in one game (Mew stays an event Pokemon; the starters, fossils and trade
+evolutions come from take-all and trading with yourself). Only wild encounter tables change: each other-version
+Pokemon takes one slot, at the other version's level, from a Pokemon that is still found elsewhere on that map, or,
+where the map has no spare slot, elsewhere in the game. Gen 1 records no origin game, so a caught Pokemon is the same
+as one from the other version. Rebuilt from `block-sources/gb-gen1/red-blue/pokered/overlay/` (the changed files are
+in `data/wild/maps/`) on pret pokered `ba9c0568`.
+
+| Map | Red | Blue |
+|---|---|---|
+| Cerulean Cave 1F | Sandslash (in place of one Arbok slot) | Arbok (in place of one Sandslash slot) |
+| Cerulean Cave B1F | Sandslash (in place of one Arbok slot) | Arbok (in place of one Sandslash slot) |
+| Pokemon Mansion 1F | Vulpix (in place of one Ponyta slot) | Growlithe (in place of one Ponyta slot) |
+| Pokemon Mansion 2F | Vulpix (in place of one Koffing slot) | Growlithe (in place of one Grimer slot) |
+| Pokemon Mansion 3F | Vulpix (in place of one Ponyta slot), Magmar (in place of one Ponyta slot) | Growlithe (in place of one Grimer slot) |
+| Pokemon Mansion B1F | Vulpix (in place of one Koffing slot), Magmar (in place of one Weezing slot) | Growlithe (in place of one Grimer slot) |
+| Power Plant | - | Electabuzz (in place of one Raichu slot) |
+| Route 10 | Sandshrew (in place of one Ekans slot) | Ekans (in place of one Sandshrew slot) |
+| Route 11 | Sandshrew (in place of one Ekans slot) | Ekans (in place of one Sandshrew slot) |
+| Route 12 | Bellsprout (in place of one Oddish slot), Weepinbell (in place of one Gloom slot) | Oddish (in place of one Bellsprout slot), Gloom (in place of one Weepinbell slot) |
+| Route 13 | Bellsprout (in place of one Oddish slot), Weepinbell (in place of one Gloom slot) | Oddish (in place of one Bellsprout slot), Gloom (in place of one Weepinbell slot) |
+| Route 14 | Bellsprout (in place of one Oddish slot), Weepinbell (in place of one Venonat slot) | Oddish (in place of one Bellsprout slot), Gloom (in place of one Venonat slot) |
+| Route 15 | Bellsprout (in place of one Oddish slot), Weepinbell (in place of one Venonat slot) | Oddish (in place of one Bellsprout slot), Gloom (in place of one Venonat slot) |
+| Route 23 | Sandshrew (in place of one Ekans slot) | Ekans (in place of one Sandshrew slot) |
+| Route 24 | Bellsprout (in place of one Oddish slot) | Oddish (in place of one Bellsprout slot) |
+| Route 25 | Bellsprout (in place of one Oddish slot) | Oddish (in place of one Bellsprout slot) |
+| Route 4 | Sandshrew (in place of one Ekans slot) | Ekans (in place of one Sandshrew slot) |
+| Route 5 | Bellsprout (in place of one Oddish slot), Meowth (in place of one Mankey slot) | Oddish (in place of one Bellsprout slot), Mankey (in place of one Meowth slot) |
+| Route 6 | Bellsprout (in place of one Oddish slot), Meowth (in place of one Mankey slot) | Oddish (in place of one Bellsprout slot), Mankey (in place of one Meowth slot) |
+| Route 7 | Bellsprout (in place of one Oddish slot), Meowth (in place of one Mankey slot), Vulpix (in place of one Growlithe slot) | Oddish (in place of one Bellsprout slot), Mankey (in place of one Meowth slot), Growlithe (in place of one Vulpix slot) |
+| Route 8 | Meowth (in place of one Mankey slot), Sandshrew (in place of one Ekans slot), Vulpix (in place of one Growlithe slot) | Mankey (in place of one Meowth slot), Ekans (in place of one Sandshrew slot), Growlithe (in place of one Vulpix slot) |
+| Route 9 | Sandshrew (in place of one Ekans slot) | Ekans (in place of one Sandshrew slot) |
+| Safari Zone Center | Pinsir (in place of one Exeggcute slot) | Scyther (in place of one Exeggcute slot) |
+| Safari Zone East | Pinsir (in place of one Exeggcute slot) | Scyther (in place of one Exeggcute slot) |
+| Seafoam Islands 1F | Krabby (in place of one Horsea slot) | Horsea (in place of one Krabby slot) |
+| Seafoam Islands B1F | Krabby (in place of one Horsea slot), Kingler (in place of one Slowpoke slot) | Horsea (in place of one Krabby slot), Seadra (in place of one Psyduck slot) |
+| Seafoam Islands B2F | Krabby (in place of one Horsea slot) | Horsea (in place of one Krabby slot) |
+| Seafoam Islands B3F | Krabby (in place of one Horsea slot), Kingler (in place of one Slowpoke slot) | Horsea (in place of one Krabby slot), Seadra (in place of one Psyduck slot) |
+| Seafoam Islands B4F | Krabby (in place of one Horsea slot) | Horsea (in place of one Krabby slot) |
+
+Route 23 keeps its own Arbok or Sandslash slot (the other one is in Cerulean Cave); in Cerulean Cave 1F and B1F the
+single Arbok (Red) or Sandslash (Blue) slot became the other version's, so that species is caught on Route 23 there.
+Every species except Mew is now wild, a gift, a fossil, a trade evolution or an evolution in each game. The Game Corner
+prizes are unchanged.
+
+| Game | Output SHA-1 | Output CRC32 |
+|---|---|---|
+| Red | `a1572cd4192b64a2de67b3f4c252f41368a42bcb` | `8CA6F19E` |
+| Blue | `b878f7b1a17c5422347773da811618845e11f433` | `D1299B07` |
+
+Checked: the ROM assembles and links, each patch applies to its clean input and gives the output above, and only the
+wild tables (52 bytes) and the header checksum differ from the take-all build below. Not checked: playing it.
+
 ## 2026-12-08 update: take-all and trading with yourself (untested, owner waived testing)
 
 The default patches here are now build 16 plus two changes, rebuilt from `block-sources/gb-gen1/red-blue/pokered/overlay/`

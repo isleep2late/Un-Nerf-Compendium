@@ -2516,34 +2516,34 @@
       "files": [
         {
           "path": "gen1_rb/Red_UnNerf.ips",
-          "sha256": "da99015477092284c17e083c0a9746f0e866afc172bb7b1c1bc897006457f461",
-          "size": 17465,
+          "sha256": "227bd413f4bfa99dc7cb6aeaed89e0ce6c106cbb573ec3f1cc8a9d55dee2588a",
+          "size": 17708,
           "result": {
-            "sha1": "5643aa6a62d1c38f16fe99586dc87afe7d8be14c",
-            "crc32": "5229C026",
+            "sha1": "a1572cd4192b64a2de67b3f4c252f41368a42bcb",
+            "crc32": "8CA6F19E",
             "size": 1048576
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf build 16 (default since 2026-12-08): Pikachu can learn Surf and Fly, Mew waits behind the truck at the Vermilion dock, wild Pokemon can know Pokemon Center New York moves, all three starter balls in Professor Oak's lab, both Mt. Moon fossils and both Fighting Dojo balls can be taken, and after the Hall of Fame: battle Professor Oak, the post-game areas, regenerating items and gifts, and Glitch City; the Celadon Mansion EEVEE can be taken 3 times, and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens.",
+          "description": "Un-Nerf build 16 (default since 2026-12-08): Pikachu can learn Surf and Fly, Mew waits behind the truck at the Vermilion dock, wild Pokemon can know Pokemon Center New York moves, all three starter balls in Professor Oak's lab, both Mt. Moon fossils and both Fighting Dojo balls can be taken, and after the Hall of Fame: battle Professor Oak, the post-game areas, regenerating items and gifts, and Glitch City; the Celadon Mansion EEVEE can be taken 3 times, and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens; every version exclusive is also in the wild on the maps where the other version has it, so every Pokemon except Mew can be caught in one game (untested)",
           "published_in": null
         },
         {
           "path": "gen1_rb/bps/Red_UnNerf.bps",
-          "sha256": "db8a31675a189e298f0127dc7d8ddae4b8a539304e601c7a84d918e016330509",
-          "size": 7224,
+          "sha256": "0050eef9b335c5749f7a6e018f5c06d3c98e9fde39a658aa048170f771f98866",
+          "size": 7362,
           "result": {
-            "sha1": "5643aa6a62d1c38f16fe99586dc87afe7d8be14c",
-            "crc32": "5229C026",
+            "sha1": "a1572cd4192b64a2de67b3f4c252f41368a42bcb",
+            "crc32": "8CA6F19E",
             "size": 1048576
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf build 16 (default since 2026-12-08): Pikachu can learn Surf and Fly, Mew waits behind the truck at the Vermilion dock, wild Pokemon can know Pokemon Center New York moves, all three starter balls in Professor Oak's lab, both Mt. Moon fossils and both Fighting Dojo balls can be taken, and after the Hall of Fame: battle Professor Oak, the post-game areas, regenerating items and gifts, and Glitch City; the Celadon Mansion EEVEE can be taken 3 times, and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens.",
+          "description": "Un-Nerf build 16 (default since 2026-12-08): Pikachu can learn Surf and Fly, Mew waits behind the truck at the Vermilion dock, wild Pokemon can know Pokemon Center New York moves, all three starter balls in Professor Oak's lab, both Mt. Moon fossils and both Fighting Dojo balls can be taken, and after the Hall of Fame: battle Professor Oak, the post-game areas, regenerating items and gifts, and Glitch City; the Celadon Mansion EEVEE can be taken 3 times, and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens; every version exclusive is also in the wild on the maps where the other version has it, so every Pokemon except Mew can be caught in one game (untested)",
           "published_in": null
         }
       ],
@@ -2571,34 +2571,34 @@
       "files": [
         {
           "path": "gen1_rb/Blue_UnNerf.ips",
-          "sha256": "a48af1a69d4216cecb52aad44ad14295d8d123e014006edd1a0c11ff53f40beb",
-          "size": 17463,
+          "sha256": "196504520ccc250a5f794dd981b7f14c021cc39956fb0849da3630fc79adb74d",
+          "size": 17703,
           "result": {
-            "sha1": "b48744f9eff94066024b499684f8a9858d494448",
-            "crc32": "F49CD0B5",
+            "sha1": "b878f7b1a17c5422347773da811618845e11f433",
+            "crc32": "D1299B07",
             "size": 1048576
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf build 16 (default since 2026-12-08): Pikachu can learn Surf and Fly, Mew waits behind the truck at the Vermilion dock, wild Pokemon can know Pokemon Center New York moves, all three starter balls in Professor Oak's lab, both Mt. Moon fossils and both Fighting Dojo balls can be taken, and after the Hall of Fame: battle Professor Oak, the post-game areas, regenerating items and gifts, and Glitch City; the Celadon Mansion EEVEE can be taken 3 times, and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens.",
+          "description": "Un-Nerf build 16 (default since 2026-12-08): Pikachu can learn Surf and Fly, Mew waits behind the truck at the Vermilion dock, wild Pokemon can know Pokemon Center New York moves, all three starter balls in Professor Oak's lab, both Mt. Moon fossils and both Fighting Dojo balls can be taken, and after the Hall of Fame: battle Professor Oak, the post-game areas, regenerating items and gifts, and Glitch City; the Celadon Mansion EEVEE can be taken 3 times, and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens; every version exclusive is also in the wild on the maps where the other version has it, so every Pokemon except Mew can be caught in one game (untested)",
           "published_in": null
         },
         {
           "path": "gen1_rb/bps/Blue_UnNerf.bps",
-          "sha256": "6a0dfd737dbdf9110ff964c4f7fa3303efdddb7c73cf31da61e4ff4ee746dab3",
-          "size": 7221,
+          "sha256": "a8c47187d1bc1c7edebe505f183299cb7a0776775e7a8efddbd4baa53e47fbd2",
+          "size": 7356,
           "result": {
-            "sha1": "b48744f9eff94066024b499684f8a9858d494448",
-            "crc32": "F49CD0B5",
+            "sha1": "b878f7b1a17c5422347773da811618845e11f433",
+            "crc32": "D1299B07",
             "size": 1048576
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf build 16 (default since 2026-12-08): Pikachu can learn Surf and Fly, Mew waits behind the truck at the Vermilion dock, wild Pokemon can know Pokemon Center New York moves, all three starter balls in Professor Oak's lab, both Mt. Moon fossils and both Fighting Dojo balls can be taken, and after the Hall of Fame: battle Professor Oak, the post-game areas, regenerating items and gifts, and Glitch City; the Celadon Mansion EEVEE can be taken 3 times, and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens.",
+          "description": "Un-Nerf build 16 (default since 2026-12-08): Pikachu can learn Surf and Fly, Mew waits behind the truck at the Vermilion dock, wild Pokemon can know Pokemon Center New York moves, all three starter balls in Professor Oak's lab, both Mt. Moon fossils and both Fighting Dojo balls can be taken, and after the Hall of Fame: battle Professor Oak, the post-game areas, regenerating items and gifts, and Glitch City; the Celadon Mansion EEVEE can be taken 3 times, and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens; every version exclusive is also in the wild on the maps where the other version has it, so every Pokemon except Mew can be caught in one game (untested)",
           "published_in": null
         }
       ],
