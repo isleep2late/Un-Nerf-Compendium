@@ -1,6 +1,25 @@
 # Gen 2 - Pokemon Gold / Silver: Pikachu Surf and Fly, New York moves
 **UNTESTED BETA (build 4, 2026-11-23; no person has played a patched game yet).**
 
+## 2026-12-08: one unified default patch (untested)
+
+The default patch is now the only patch for this game. On top of everything it already held (take every choice,
+trade with yourself, catch every Pokemon, the post-game, the event delivery man) it now builds in:
+
+- LEVEL255: levels go past 100 up to 255; experience follows each growth curve.
+- REMATCH (LIVE): after the Elite Four every Gym Leader, the Elite Four, the Champion and Red offer a rematch with a
+  team generated in the game. The level follows the leader's won rematches: 100, 100, 150, 200, 250, 255, then 255.
+  Talking to Falkner or Jasmine after the Elite Four opens the rematch offer first, so the "TM again" check of
+  g2verify (which answers yes) no longer sees the TM; whether declining the offer still gives it is NOT VERIFIED.
+- GYMTEAMS: the first battle with every Gym Leader, Elite Four member, the Champion and Red uses a type-themed
+  hackmons team (MultiBot team builder, `block-sources/shared/gymteams/data/<game>/gym.json`), six Pokemon at level
+  255 (100 if LEVEL255 is out) with item and four moves. The team is filled in by the REMATCH ReadTrainer hook from a
+  table in the REMATCH bank; link battles are left alone.
+- Gen 2 has no 510 EV total, so EVTOTAL does not apply.
+
+Each block is one `DEF` line in `includes.asm` (`UNC_LEVEL255`, `UNC_REMATCH`, `UNC_REMATCH_LIVE`, `UNC_GYMTEAMS`). With those lines
+commented out the build is the previous default byte for byte. `block-sources/unified-g123/build.sh <out>` rebuilds
+every Gen 1 and Gen 2 tree. The old post-game builds, caps and add-ons moved to `history/` (not in the catalog).
 
 
 ## 2026-12-08 update: the post-game is part of the default (untested)

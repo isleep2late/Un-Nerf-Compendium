@@ -272,12 +272,7 @@ UNCRematch_FillBuffer:
 IF DEF(UNC_REMATCH_LIVE)
 	jp UNCRematch_LiveBuffer
 ELSE
-	call Random
-.mod
-	cp UNC_RM_TEAMS
-	jr c, .got_team
-	sub UNC_RM_TEAMS
-	jr .mod
+	ld a, e
 .got_team
 	ld b, UNC_RM_TEAMS
 .mul
@@ -695,6 +690,10 @@ UNCRematchReadPartyStub::
 	and a
 	jr nz, .rematch
 	ld [wUNCRematchInBattle], a
+IF DEF(UNC_GYMTEAMS)
+	farcall UNCGym_FillBuffer
+	jr c, .gym
+ENDC
 IF DEF(_GOLD) || DEF(_SILVER)
 	ld a, [wLinkMode]
 ELSE
@@ -706,6 +705,20 @@ ENDC
 	ld [wUNCRematchInBattle], a
 	xor a
 	ld [wUNCRematchArmed], a
+IF DEF(UNC_GYMTEAMS)
+	farcall UNCRematch_FillBuffer
+.gym
+	pop af
+	ld hl, wOTPartyCount
+	xor a
+	ld [hli], a
+	dec a
+	ld [hl], a
+	ld hl, wOTPartyMons
+	ld bc, PARTYMON_STRUCT_LENGTH * PARTY_LENGTH
+	xor a
+	call ByteFill
+ELSE
 	pop af ; leave ReadTrainerParty: this path builds the whole party
 	ld hl, wOTPartyCount
 	xor a
@@ -717,6 +730,7 @@ ENDC
 	xor a
 	call ByteFill
 	farcall UNCRematch_FillBuffer
+ENDC
 	ld de, wUNCRematchBuffer
 	call TrainerType4
 	farcall UNCRematch_FixStats
