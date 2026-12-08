@@ -43,11 +43,11 @@ Order of a live write does not matter for 1 + 2 (disjoint offsets); writing 3 al
 Reversing a live patch means writing the original bytes back (the same offsets, the retail values), which
 the app can take from its copy of the untouched image; there is no truncation to undo.
 
-## The whole-ROM BPS / xdelta: NOT live-safe
+## The whole-ROM BPS / xdelta
 
-`bps/Emerald_UnNerf_Full.bps`, `bps/Emerald_UnNerf_Full.nocomp.xdelta` and `Emerald_UnNerf_Full.xdelta`
-produce the Deoxys-forms build, which is a **rebuilt decomp image** (pret `pokeemerald` compiled with the
-changes). The linker relaid the whole ROM: functions, tables and strings sit at different addresses from
-retail, so the delta is 650 KB of moves and rewrites, not a handful of in-place edits. Writing that over a
-running game's cartridge image would pull the code out from under every return address and pointer the
-game is holding. Apply it only to a file before boot, and only to the dump named in `bps/SOURCES.md`.
+Since 2026-12-08 `bps/Emerald_UnNerf_Full.bps`, `bps/Emerald_UnNerf_Full.nocomp.xdelta` and
+`Emerald_UnNerf_Full.xdelta` give the same ROM as patch 3 (`7fbeb1e3...`), so the result is the in-place image;
+the app still applies them to a file before boot only. The old Deoxys-forms build in
+`bps/deoxys-forms-before-20261208/` is a **rebuilt decomp image**: functions, tables and strings sit at other
+addresses from retail, so it must never be written over a running game. Apply it only to a file before boot, and
+only to the dump named in its `SOURCES.md`.
