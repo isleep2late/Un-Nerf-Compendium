@@ -2,6 +2,46 @@
 **UNTESTED DRAFT, now the default Yellow patch (2026-12-07, owner approved).** Build 16. No person has played it yet; keep a backup of your save.
 
 
+## 2026-12-08 update: catch every Pokemon (untested, owner waived testing)
+
+The default Yellow patch now has the Pokemon Yellow lacks, on the maps where Red or Blue has them, so the Pokedex can
+be completed in one game (Mew stays an event Pokemon; the starters, fossils and trade evolutions come from take-all
+and trading with yourself). Each one takes one wild slot, at the Red or Blue level, from a Pokemon that is still found
+elsewhere on that map. JYNX, which Red and Blue only give in a trade, comes from the same place: a man in Melanie's
+house in Cerulean City (the Red / Blue trade house) trades his JYNX "LOLA" for a POLIWHIRL, once, as in Red and Blue.
+Melanie and her BULBASAUR are unchanged. Gen 1 records no origin game. Rebuilt from
+`block-sources/gb-gen1/yellow/pokeyellow/overlay/` (changed: `data/wild/maps/`, `data/events/trades.asm`, the
+house's object and script files, `constants/script_constants.asm`) on pret pokeyellow `b452f2ab`.
+
+| Map | Yellow |
+|---|---|
+| Cerulean Cave 1F | Arbok (in place of one Golbat slot) |
+| Cerulean Cave B1F | Arbok (in place of one Golbat slot) |
+| Pokemon Mansion 1F | Koffing (in place of one Growlithe slot), Weezing (in place of one Growlithe slot) |
+| Pokemon Mansion 2F | Koffing (in place of one Grimer slot), Weezing (in place of one Grimer slot) |
+| Pokemon Mansion 3F | Koffing (in place of one Grimer slot), Weezing (in place of one Grimer slot), Magmar (in place of one Rattata slot) |
+| Pokemon Mansion B1F | Koffing (in place of one Raticate slot), Weezing (in place of one Raticate slot), Magmar (in place of one Ditto slot) |
+| Power Plant | Electabuzz (in place of one Magnemite slot) |
+| Route 1 0 | Ekans (in place of one Magnemite slot) |
+| Route 1 1 | Ekans (in place of one Drowzee slot) |
+| Route 2 | Weedle (in place of one Pidgey slot) |
+| Route 2 3 | Ekans (in place of one Nidorino slot), Arbok (in place of one Nidorina slot) |
+| Route 2 4 | Weedle (in place of one Pidgey slot), Kakuna (in place of one Oddish slot) |
+| Route 2 5 | Weedle (in place of one Pidgey slot), Kakuna (in place of one Oddish slot) |
+| Route 4 | Ekans (in place of one Spearow slot) |
+| Route 8 | Ekans (in place of one Pidgey slot) |
+| Route 9 | Ekans (in place of one Nidoran♂ slot) |
+| Viridian Forest | Weedle (in place of one Caterpie slot), Kakuna (in place of one Caterpie slot) |
+
+Every species except Mew is now wild, a gift, a fossil, an in-game trade, a trade evolution or an evolution.
+
+| Game | Output SHA-1 | Output CRC32 |
+|---|---|---|
+| Yellow | `66c1ecc998655312b269c576efbb73d4a332cf73` | `1395A10B` |
+
+Checked: the ROM assembles and links and the patch applies to the clean input and gives the output above. Not
+checked: playing it, including the new trade.
+
 ## 2026-12-08 update: take-all and trading with yourself (untested, owner waived testing)
 
 The default patches here are now build 16 plus two changes, rebuilt from `block-sources/gb-gen1/yellow/pokeyellow/overlay/`

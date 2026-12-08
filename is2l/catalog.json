@@ -2626,34 +2626,34 @@
       "files": [
         {
           "path": "gen1_yellow/Yellow_UnNerf.ips",
-          "sha256": "328e465454cdaa0cf9bf12e450bcefd9373a10c560acbff1b3e45a01d3ad7d83",
-          "size": 19663,
+          "sha256": "fef8fc4209204b2fdb916a217e6b4af9692b0c6fe00e9a788036212661fc794e",
+          "size": 19874,
           "result": {
-            "sha1": "4453b6c80118ae99b60913d31ff54753b0f7b51c",
-            "crc32": "5C7DC43A",
+            "sha1": "66c1ecc998655312b269c576efbb73d4a332cf73",
+            "crc32": "1395A10B",
             "size": 1048576
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf build 16 (default since 2026-12-07): Pikachu can learn Surf and Fly, your starter can evolve and still follows you, Mew waits behind the truck at the Vermilion dock, wild Pokemon can know Pokemon Center New York moves, the EEVEE and CLEFAIRY balls in Professor Oak's lab can be taken, and after the Hall of Fame: battle Professor Oak, the post-game areas, regenerating items and gifts, and Glitch City; the Celadon Mansion EEVEE can be taken 3 times, and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens.",
+          "description": "Un-Nerf build 16 (default since 2026-12-07): Pikachu can learn Surf and Fly, your starter can evolve and still follows you, Mew waits behind the truck at the Vermilion dock, wild Pokemon can know Pokemon Center New York moves, the EEVEE and CLEFAIRY balls in Professor Oak's lab can be taken, and after the Hall of Fame: battle Professor Oak, the post-game areas, regenerating items and gifts, and Glitch City; the Celadon Mansion EEVEE can be taken 3 times, and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens; the Pokemon Yellow lacks are wild on the maps where Red or Blue has them and JYNX is traded for a POLIWHIRL in Melanie's house, so every Pokemon except Mew can be caught in one game (untested)",
           "published_in": null
         },
         {
           "path": "gen1_yellow/bps/Yellow_UnNerf.bps",
-          "sha256": "59aa5fb37dbfe1e3ab12b1aef97936f88242a689dcb21875ed9a613cba302a70",
-          "size": 7708,
+          "sha256": "2291f6d01d8606145d2989028f928d9c7885be52d3796471c07b346ec163abdf",
+          "size": 7870,
           "result": {
-            "sha1": "4453b6c80118ae99b60913d31ff54753b0f7b51c",
-            "crc32": "5C7DC43A",
+            "sha1": "66c1ecc998655312b269c576efbb73d4a332cf73",
+            "crc32": "1395A10B",
             "size": 1048576
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf build 16 (default since 2026-12-07): Pikachu can learn Surf and Fly, your starter can evolve and still follows you, Mew waits behind the truck at the Vermilion dock, wild Pokemon can know Pokemon Center New York moves, the EEVEE and CLEFAIRY balls in Professor Oak's lab can be taken, and after the Hall of Fame: battle Professor Oak, the post-game areas, regenerating items and gifts, and Glitch City; the Celadon Mansion EEVEE can be taken 3 times, and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens.",
+          "description": "Un-Nerf build 16 (default since 2026-12-07): Pikachu can learn Surf and Fly, your starter can evolve and still follows you, Mew waits behind the truck at the Vermilion dock, wild Pokemon can know Pokemon Center New York moves, the EEVEE and CLEFAIRY balls in Professor Oak's lab can be taken, and after the Hall of Fame: battle Professor Oak, the post-game areas, regenerating items and gifts, and Glitch City; the Celadon Mansion EEVEE can be taken 3 times, and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens; the Pokemon Yellow lacks are wild on the maps where Red or Blue has them and JYNX is traded for a POLIWHIRL in Melanie's house, so every Pokemon except Mew can be caught in one game (untested)",
           "published_in": null
         }
       ],
