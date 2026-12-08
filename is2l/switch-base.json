@@ -72,16 +72,16 @@
    "build_id": "94CEAE325C205C4B9D6F7235552F28FD",
    "files": [
     {
-     "mod": "NoTowerClause",
-     "name": "noclause.pchtxt",
-     "path": "bdsp/BrilliantDiamond/exefs/noclause.pchtxt",
-     "sha256": "3be15586c41e1534733ee7d7a9fec2593e4dcbe73eeff35d1ea0f6ac919cfd5a"
+     "mod": "UNC",
+     "name": "unc.pchtxt",
+     "path": "bdsp/BrilliantDiamond/exefs/unc.pchtxt",
+     "sha256": "e88b280176193a2b5651a39d623d647f1ae457b1f6e65a4942cc2df23df26e98"
     },
     {
-     "mod": "CatchEvery",
-     "name": "catchevery.pchtxt",
-     "path": "bdsp/BrilliantDiamond/exefs/catchevery.pchtxt",
-     "sha256": "62ebf0ba5f55c6cb6e8dd8cf344149ac1d1722f5b5da3afeea1ca39b5f9af773"
+     "mod": "UNC",
+     "name": "subsdk9",
+     "path": "bdsp/BrilliantDiamond/exefs/subsdk9",
+     "sha256": "ee81fd979f9ec426fce47d68d73d5064469a2733da56038a35facd547a3610fb"
     }
    ]
   },
@@ -92,16 +92,16 @@
    "build_id": "38F59CBDA2EB9C44B72F94C4D25935A2",
    "files": [
     {
-     "mod": "NoTowerClause",
-     "name": "noclause.pchtxt",
-     "path": "bdsp/ShiningPearl/exefs/noclause.pchtxt",
-     "sha256": "c7134f17c84382ecad806d092faccd0a9b22099e4020ad8be37fb21976cac9a3"
+     "mod": "UNC",
+     "name": "unc.pchtxt",
+     "path": "bdsp/ShiningPearl/exefs/unc.pchtxt",
+     "sha256": "c093bb14e8ffa558bc422f1a372e90fbdaef808b289435a6dde97ca432ce49a1"
     },
     {
-     "mod": "CatchEvery",
-     "name": "catchevery.pchtxt",
-     "path": "bdsp/ShiningPearl/exefs/catchevery.pchtxt",
-     "sha256": "3ac165c2233cbac420a9eff6ee973041b78d11577e93df8b67fd853222681670"
+     "mod": "UNC",
+     "name": "subsdk9",
+     "path": "bdsp/ShiningPearl/exefs/subsdk9",
+     "sha256": "ed1c1c676b04e836c8fac6cb19e65eee3adab75101d909496330b171b0c07009"
     }
    ]
   },
