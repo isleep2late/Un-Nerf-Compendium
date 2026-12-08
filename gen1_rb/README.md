@@ -1,6 +1,30 @@
 # Gen 1 - Pokemon Red / Blue: Pikachu Surf and Fly, the truck, New York moves, every starter, both fossils, both Dojo balls, the post-game
 **UNTESTED DRAFT, now the default Red / Blue patch (2026-12-08, owner approved).** Build 16. No person has played it yet; keep a backup of your save.
 
+## 2026-12-08 update: take-all and trading with yourself (untested, owner waived testing)
+
+The default patches here are now build 16 plus two changes, rebuilt from `block-sources/gb-gen1/red-blue/pokered/overlay/`
+(LEVEL255, REMATCH and PC events left out) on pret pokered `ba9c0568`:
+
+- **The Celadon Mansion EEVEE ball can be taken 3 times.** A full party sends it to the PC box; a full box refuses
+  and the ball stays. (Build 16 as shipped earlier today did not contain this, although the change was described.)
+- **Trading with yourself.** Talk to the Cable Club receptionist upstairs in any Pokemon Center. With a link cable and
+  a second game it works as before. With nobody linked she asks "Trade by yourself?": pick a Pokemon, the normal trade
+  animation plays, the same Pokemon comes back, and KADABRA, MACHOKE, GRAVELER and HAUNTER evolve as after a real
+  trade. Nothing is added to or removed from the party.
+
+Already in build 16: all three starter balls, both Mt. Moon fossils and both Fighting Dojo balls can be taken.
+
+| Game | Output SHA-1 | Output CRC32 |
+|---|---|---|
+| Red | `5643aa6a62d1c38f16fe99586dc87afe7d8be14c` | `5229C026` |
+| Blue | `b48744f9eff94066024b499684f8a9858d494448` | `F49CD0B5` |
+
+Checked: each patch applies to its clean input and gives the output above; the ROM assembles and links. Not checked:
+playing it. The LEVEL255 / REMATCH add-ons in `addons/` are still built over build 16 (`ffb93427...`, `8cf3b30f...`) and
+do not apply over this ROM until they are rebuilt; the build 16 patches in `postgame-untested/b16/` are unchanged.
+Older hashes and sizes further down describe earlier builds.
+
 ## Default since 2026-12-08: build 16 replaces build 4
 
 Until 2026-12-08 this folder held build 4 (826-byte IPS, Red output `4719f60e...`, Blue output `3b1f69cc...`). Build 16,

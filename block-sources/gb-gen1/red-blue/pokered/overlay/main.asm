@@ -387,3 +387,5 @@ INCLUDE "engine/unc_rematch_tree.asm"
 
 
 INCLUDE "engine/events/unc_pc_events.asm"
+
+INCLUDE "engine/link/unnerf_self_trade.asm"

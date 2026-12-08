@@ -2,6 +2,29 @@
 **UNTESTED DRAFT, now the default Yellow patch (2026-12-07, owner approved).** Build 16. No person has played it yet; keep a backup of your save.
 
 
+## 2026-12-08 update: take-all and trading with yourself (untested, owner waived testing)
+
+The default patches here are now build 16 plus two changes, rebuilt from `block-sources/gb-gen1/yellow/pokeyellow/overlay/`
+(LEVEL255, REMATCH and PC events left out) on pret pokeyellow `b452f2ab`:
+
+- **The Celadon Mansion EEVEE ball can be taken 3 times.** A full party sends it to the PC box; a full box refuses
+  and the ball stays. (The build 16 default shipped on 2026-12-07 did not contain this.)
+- **Trading with yourself.** Talk to the Cable Club receptionist upstairs in any Pokemon Center. With a link cable and
+  a second game it works as before. With nobody linked she asks "Trade by yourself?": pick a Pokemon, the normal trade
+  animation plays, the same Pokemon comes back, and KADABRA, MACHOKE, GRAVELER and HAUNTER evolve as after a real
+  trade. Nothing is added to or removed from the party.
+
+Already in build 16: the EEVEE and CLEFAIRY lab balls, both Mt. Moon fossils and both Fighting Dojo balls can be taken.
+
+| Game | Output SHA-1 | Output CRC32 |
+|---|---|---|
+| Yellow | `4453b6c80118ae99b60913d31ff54753b0f7b51c` | `5C7DC43A` |
+
+Checked: each patch applies to its clean input and gives the output above; the ROM assembles and links. Not checked:
+playing it. The LEVEL255 / REMATCH add-ons in `addons/` are still built over build 16 (`bf24678b...`) and
+do not apply over this ROM until they are rebuilt; the build 16 patches in `postgame-untested/b16/` are unchanged.
+Older hashes and sizes further down describe earlier builds.
+
 ## Default since 2026-12-07: build 16 replaces build 4
 
 Until 2026-12-07 this folder held build 4 (880-byte IPS, output `e504570d...`). Build 16, which was the newest draft in
