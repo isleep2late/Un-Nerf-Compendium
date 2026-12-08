@@ -2,6 +2,46 @@
 **UNTESTED DRAFT, now the default Pikachu patch (2026-12-07).** Build 13. No person has played it yet; keep a backup of your save.
 
 
+## 2026-12-08 update: catch every Pokemon (untested, owner waived testing)
+
+All four Pikachu patches (Rev 0 to Rev 3) now have the Pokemon the game lacks, on the maps where Red or Green has them,
+so the Pokedex can be completed in one game (Mew stays an event Pokemon). The placements are the same as in
+`gen1_yellow`: each takes one wild slot, at the Red / Green level, from a Pokemon still found elsewhere on that map.
+JYNX comes from a man in Melanie's house in Cerulean City who trades his JYNX まさこ for a POLIWHIRL, once (Melanie and
+her BULBASAUR are unchanged). To make room, Melanie's house (its header, script, objects and a copy of the house
+blocks) moved to its own section, `Un-Nerf Cerulean Melanies House`, in free space. Gen 1 records no origin game.
+Rebuilt from `block-sources/gb-gen1/pikachu-japanese/pokeyellow-jp/overlay/` on pokeyellow-jp `f282e72a`.
+
+| Map | Pikachu (all revisions) |
+|---|---|
+| Cerulean Cave 1F | Arbok (in place of one Golbat slot) |
+| Cerulean Cave B1F | Arbok (in place of one Golbat slot) |
+| Pokemon Mansion 1F | Koffing (in place of one Growlithe slot), Weezing (in place of one Growlithe slot) |
+| Pokemon Mansion 2F | Koffing (in place of one Grimer slot), Weezing (in place of one Grimer slot) |
+| Pokemon Mansion 3F | Koffing (in place of one Grimer slot), Weezing (in place of one Grimer slot), Magmar (in place of one Rattata slot) |
+| Pokemon Mansion B1F | Koffing (in place of one Raticate slot), Weezing (in place of one Raticate slot), Magmar (in place of one Ditto slot) |
+| Power Plant | Electabuzz (in place of one Magnemite slot) |
+| Route 1 0 | Ekans (in place of one Magnemite slot) |
+| Route 1 1 | Ekans (in place of one Drowzee slot) |
+| Route 2 | Weedle (in place of one Pidgey slot) |
+| Route 2 3 | Ekans (in place of one Nidorino slot), Arbok (in place of one Nidorina slot) |
+| Route 2 4 | Weedle (in place of one Pidgey slot), Kakuna (in place of one Oddish slot) |
+| Route 2 5 | Weedle (in place of one Pidgey slot), Kakuna (in place of one Oddish slot) |
+| Route 4 | Ekans (in place of one Spearow slot) |
+| Route 8 | Ekans (in place of one Pidgey slot) |
+| Route 9 | Ekans (in place of one Nidoran♂ slot) |
+| Viridian Forest | Weedle (in place of one Caterpie slot), Kakuna (in place of one Caterpie slot) |
+
+| Revision | Output SHA-1 | Output CRC32 |
+|---|---|---|
+| Rev 0 | `182cddc648e360c9affb2a0c90ad021583b283fc` | `BF4DA145` |
+| Rev 1 | `882da4dd0ba163d6343b0155f3d16054e246e9bf` | `1ACCA767` |
+| Rev 2 | `b7cea30d8a5976e04f187ee8ffa45fcdb3ebfca5` | `14AE70E5` |
+| Rev 3 | `148a4986be5c99dac1609490a97f098b41b9a2b7` | `EA4275BF` |
+
+Checked: every revision assembles and links, and each IPS and BPS applies to its clean input and gives the output
+above. Not checked: playing it, including the new trade.
+
 ## 2026-12-08 update: trading with yourself (untested, owner waived testing)
 
 The default patches here are now build 13 plus one change, rebuilt from

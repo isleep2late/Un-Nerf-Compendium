@@ -93,7 +93,6 @@ Route2TradeHouse_Blocks:
 SaffronPidgeyHouse_Blocks:
 VermilionPidgeyHouse_Blocks:
 LavenderCuboneHouse_Blocks:
-CeruleanMelaniesHouse_Blocks:
 PewterNidoranHouse_Blocks:
 PewterSpeechHouse_Blocks:
 ViridianNicknameHouse_Blocks: INCBIN "maps/_House1.blk"
@@ -142,10 +141,6 @@ INCLUDE "data/maps/objects/PewterSpeechHouse.asm"
 INCLUDE "data/maps/headers/CeruleanTrashedHouse.asm"
 INCLUDE "scripts/CeruleanTrashedHouse.asm"
 INCLUDE "data/maps/objects/CeruleanTrashedHouse.asm"
-
-INCLUDE "data/maps/headers/CeruleanMelaniesHouse.asm"
-INCLUDE "scripts/CeruleanMelaniesHouse.asm"
-INCLUDE "data/maps/objects/CeruleanMelaniesHouse.asm"
 
 INCLUDE "data/maps/headers/BikeShop.asm"
 INCLUDE "scripts/BikeShop.asm"
@@ -1331,3 +1326,12 @@ INCLUDE "scripts/MtMoonB2FUnNerf.asm"
 	ASSERT UNNERF_BANK12_ACTUAL == UNNERF_BANK12_SIZE, "size {d:UNNERF_BANK12_ACTUAL}"
 	ASSERT BANK(UnNerfRoofRefund) == BANK(CeladonMartRoof_Script)
 	ASSERT BANK(MtMoonB2FUnNerfSetScript) == BANK(MtMoonB2F_Script)
+
+
+SECTION "Un-Nerf Cerulean Melanies House", ROMX
+
+CeruleanMelaniesHouse_Blocks: INCBIN "maps/_House1.blk"
+
+INCLUDE "data/maps/headers/CeruleanMelaniesHouse.asm"
+INCLUDE "scripts/CeruleanMelaniesHouse.asm"
+INCLUDE "data/maps/objects/CeruleanMelaniesHouse.asm"
