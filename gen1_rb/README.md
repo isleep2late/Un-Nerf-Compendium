@@ -1,5 +1,17 @@
-# Gen 1 - Pokemon Red / Blue: Pikachu Surf and Fly, the truck, New York moves
-**UNTESTED BETA (build 4, 2026-11-23; no person has played a patched game yet).**
+# Gen 1 - Pokemon Red / Blue: Pikachu Surf and Fly, the truck, New York moves, every starter, both fossils, both Dojo balls, the post-game
+**UNTESTED DRAFT, now the default Red / Blue patch (2026-12-08, owner approved).** Build 16. No person has played it yet; keep a backup of your save.
+
+## Default since 2026-12-08: build 16 replaces build 4
+
+Until 2026-12-08 this folder held build 4 (826-byte IPS, Red output `4719f60e...`, Blue output `3b1f69cc...`). Build 16,
+the newest draft in `postgame-untested/b16/`, is now the default: it is build 4 plus the post-game of builds 5 to 11
+(see `postgame-untested/README.md`), all three starter balls in Professor Oak's lab, both Mt. Moon fossils, both
+Fighting Dojo balls, and every gift Pokemon, both fossils and the Old Amber given again each time their map is entered
+after the Hall of Fame. The patches here and `postgame-untested/b16/` give the same ROM byte for byte (Red output
+SHA-1 `ffb93427...`, CRC-32 `DD77BA59`; Blue output SHA-1 `8cf3b30f...`, CRC-32 `A2D4D52A`). The IPS files were made
+from the b16 BPS output against a clean build of pret pokered `ba9c0568`, which reproduces the clean dumps.
+Not checked for this promotion (the owner waived testing): playing the game on this build.
+
 
 Status: **not yet played by a person**. These patches were built from the pret disassembly (pret/pokered): the unmodified build
 reproduces the clean dump byte for byte, the changes were made in the source, and the patch is the difference between

@@ -2516,39 +2516,39 @@
       "files": [
         {
           "path": "gen1_rb/Red_UnNerf.ips",
-          "sha256": "9a6d5726acd2dac82816b981754e45d648f3969591b0573d68f51d7d0d7fc4f6",
-          "size": 826,
+          "sha256": "f9e3d023f9391cbbb7ae1aaa595625fefb41de0b03eaf78516cef69352a3f77c",
+          "size": 14702,
           "result": {
-            "sha1": "4719f60ec6fe1f0785dce0477d378ac14a41a182",
-            "crc32": "052CB98D",
+            "sha1": "ffb93427ff73c42732b4d1b55c5f43a4e2d87658",
+            "crc32": "DD77BA59",
             "size": 1048576
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Pikachu can learn Surf and Fly, Mew waits behind the truck at the Vermilion dock, and wild Pokemon can know Pokemon Center New York moves.",
-          "published_in": "320991f46d7d"
+          "description": "Un-Nerf build 16 (default since 2026-12-08): Pikachu can learn Surf and Fly, Mew waits behind the truck at the Vermilion dock, wild Pokemon can know Pokemon Center New York moves, all three starter balls in Professor Oak's lab, both Mt. Moon fossils and both Fighting Dojo balls can be taken, and after the Hall of Fame: battle Professor Oak, the post-game areas, regenerating items and gifts, and Glitch City.",
+          "published_in": null
         },
         {
           "path": "gen1_rb/bps/Red_UnNerf.bps",
-          "sha256": "86acb637677a1ad77f52b1a59aeb72c8f30224c211d1acbd34552b4a896b21f0",
-          "size": 778,
+          "sha256": "8ca504b6a017ee6fb9caa08c52c7bf25d326defbef75fa48ed9d84c4fdd067eb",
+          "size": 8223,
           "result": {
-            "sha1": "4719f60ec6fe1f0785dce0477d378ac14a41a182",
-            "crc32": "052CB98D",
+            "sha1": "ffb93427ff73c42732b4d1b55c5f43a4e2d87658",
+            "crc32": "DD77BA59",
             "size": 1048576
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Pikachu can learn Surf and Fly, Mew waits behind the truck at the Vermilion dock, and wild Pokemon can know Pokemon Center New York moves.",
-          "published_in": "320991f46d7d"
+          "description": "Un-Nerf build 16 (default since 2026-12-08): Pikachu can learn Surf and Fly, Mew waits behind the truck at the Vermilion dock, wild Pokemon can know Pokemon Center New York moves, all three starter balls in Professor Oak's lab, both Mt. Moon fossils and both Fighting Dojo balls can be taken, and after the Hall of Fame: battle Professor Oak, the post-game areas, regenerating items and gifts, and Glitch City.",
+          "published_in": null
         }
       ],
       "notes": [
-        "UNTESTED BETA (compendium build 4, 2026-11-23, pull request 60). Same RAM symbols and save format as the clean game; a Game Boy cartridge is patched for the next boot only."
+        "UNTESTED DRAFT made the default on 2026-12-08 (owner approved): compendium build 16, the same ROM as gen1_rb/postgame-untested/b16. Same RAM symbols and save format as the clean game; a Game Boy cartridge is patched for the next boot only."
       ],
       "sources_md": "gen1_rb/README.md",
       "offer": "switch",
@@ -2571,39 +2571,39 @@
       "files": [
         {
           "path": "gen1_rb/Blue_UnNerf.ips",
-          "sha256": "d65223d95c495f9c8ef192f43689755cf54cff7824ac66921ad02379ea3ffbb9",
-          "size": 826,
+          "sha256": "512a1052c63830584d93a57a1e50c1b7c7827a2adab58632f88a54ebd258c7e2",
+          "size": 14700,
           "result": {
-            "sha1": "3b1f69cc4ecf8452d03a11acec69620c5e39119f",
-            "crc32": "28510095",
+            "sha1": "8cf3b30f569de47b7364a0916680ed126d566df3",
+            "crc32": "A2D4D52A",
             "size": 1048576
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Pikachu can learn Surf and Fly, Mew waits behind the truck at the Vermilion dock, and wild Pokemon can know Pokemon Center New York moves.",
-          "published_in": "320991f46d7d"
+          "description": "Un-Nerf build 16 (default since 2026-12-08): Pikachu can learn Surf and Fly, Mew waits behind the truck at the Vermilion dock, wild Pokemon can know Pokemon Center New York moves, all three starter balls in Professor Oak's lab, both Mt. Moon fossils and both Fighting Dojo balls can be taken, and after the Hall of Fame: battle Professor Oak, the post-game areas, regenerating items and gifts, and Glitch City.",
+          "published_in": null
         },
         {
           "path": "gen1_rb/bps/Blue_UnNerf.bps",
-          "sha256": "e1c9550c593fde4748187c790709847ba8082411fadfde8505171af9b4a9b1d4",
-          "size": 778,
+          "sha256": "68d825be0c7bbdbe8e50c54de09416a4d4492fa03c33cbe7c44ce612b00e49b5",
+          "size": 8221,
           "result": {
-            "sha1": "3b1f69cc4ecf8452d03a11acec69620c5e39119f",
-            "crc32": "28510095",
+            "sha1": "8cf3b30f569de47b7364a0916680ed126d566df3",
+            "crc32": "A2D4D52A",
             "size": 1048576
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Pikachu can learn Surf and Fly, Mew waits behind the truck at the Vermilion dock, and wild Pokemon can know Pokemon Center New York moves.",
-          "published_in": "320991f46d7d"
+          "description": "Un-Nerf build 16 (default since 2026-12-08): Pikachu can learn Surf and Fly, Mew waits behind the truck at the Vermilion dock, wild Pokemon can know Pokemon Center New York moves, all three starter balls in Professor Oak's lab, both Mt. Moon fossils and both Fighting Dojo balls can be taken, and after the Hall of Fame: battle Professor Oak, the post-game areas, regenerating items and gifts, and Glitch City.",
+          "published_in": null
         }
       ],
       "notes": [
-        "UNTESTED BETA (compendium build 4, 2026-11-23, pull request 60). Same RAM symbols and save format as the clean game; a Game Boy cartridge is patched for the next boot only."
+        "UNTESTED DRAFT made the default on 2026-12-08 (owner approved): compendium build 16, the same ROM as gen1_rb/postgame-untested/b16. Same RAM symbols and save format as the clean game; a Game Boy cartridge is patched for the next boot only."
       ],
       "sources_md": "gen1_rb/README.md",
       "offer": "switch",
