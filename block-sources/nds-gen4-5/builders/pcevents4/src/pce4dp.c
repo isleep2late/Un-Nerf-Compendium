@@ -13,11 +13,19 @@ struct pce4_table {
     u32 pad[2];
 };
 
+#ifdef A_NREAD
+struct pce4_entry {
+    u16 cardId;
+    u16 type;
+};
+#define pce4_Read ((void (*)(void *, int, int, u32, u32))(A_NREAD | 1))
+#else
 struct pce4_entry {
     u16 cardId;
     u16 type;
     u8 pgt[PGT_SIZE];
 };
+#endif
 
 extern struct pce4_table pce4_tab;
 #define pce4_sMysteryGift (*(u8 **)A_SMG)
@@ -55,8 +63,12 @@ int pce4_TryGetFirstValidPgtSlot(void)
             break;
     }
     p = pgt(0);
+#ifdef A_NREAD
+    pce4_Read(p, NARC_ID, NARC_FILE, (u32)i * PGT_SIZE, PGT_SIZE);
+#else
     for (s = 0; s < PGT_SIZE; s++)
         p[s] = ent(i)->pgt[s];
+#endif
     w = (u16)((ent(i)->cardId + 1) << TAG_SHIFT);
     p[2] = (u8)w;
     p[3] = (u8)(w >> 8);

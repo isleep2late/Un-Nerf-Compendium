@@ -1,0 +1,5868 @@
+{
+"0": {
+"name": "ScrCmd_Nop",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"1": {
+"name": "ScrCmd_Dummy",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"2": {
+"name": "ScrCmd_End",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"3": {
+"name": "ScrCmd_Wait",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"4": {
+"name": "ScrCmd_LoadByte",
+"sizes": [
+1,
+1
+],
+"sure": true,
+"src": "c"
+},
+"5": {
+"name": "ScrCmd_LoadWord",
+"sizes": [
+1,
+4
+],
+"sure": true,
+"src": "c"
+},
+"6": {
+"name": "ScrCmd_LoadByteFromAddr",
+"sizes": [
+1,
+4
+],
+"sure": true,
+"src": "c"
+},
+"7": {
+"name": "ScrCmd_WriteByteToAddr",
+"sizes": [
+4,
+1
+],
+"sure": true,
+"src": "c"
+},
+"8": {
+"name": "ScrCmd_SetPtrByte",
+"sizes": [
+4,
+1
+],
+"sure": true,
+"src": "c"
+},
+"9": {
+"name": "ScrCmd_CopyLocal",
+"sizes": [
+1,
+1
+],
+"sure": true,
+"src": "c"
+},
+"10": {
+"name": "ScrCmd_CopyByte",
+"sizes": [
+4,
+4
+],
+"sure": true,
+"src": "c"
+},
+"11": {
+"name": "ScrCmd_CompareLocalToLocal",
+"sizes": [
+1,
+1
+],
+"sure": true,
+"src": "c"
+},
+"12": {
+"name": "ScrCmd_CompareLocalToValue",
+"sizes": [
+1,
+1
+],
+"sure": true,
+"src": "c"
+},
+"13": {
+"name": "ScrCmd_CompareLocalToAddr",
+"sizes": [
+1,
+4
+],
+"sure": true,
+"src": "c"
+},
+"14": {
+"name": "ScrCmd_CompareAddrToLocal",
+"sizes": [
+4,
+1
+],
+"sure": true,
+"src": "c"
+},
+"15": {
+"name": "ScrCmd_CompareAddrToValue",
+"sizes": [
+4,
+1
+],
+"sure": true,
+"src": "c"
+},
+"16": {
+"name": "ScrCmd_CompareAddrToAddr",
+"sizes": [
+4,
+4
+],
+"sure": true,
+"src": "c"
+},
+"17": {
+"name": "ScrCmd_CompareVarToValue",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"18": {
+"name": "ScrCmd_CompareVarToVar",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"19": {
+"name": "ScrCmd_RunScript",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"20": {
+"name": "ScrCmd_RunScriptWait",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"21": {
+"name": "ScrCmd_RestartCurrentScript",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"22": {
+"name": "ScrCmd_GoTo",
+"sizes": [
+4
+],
+"sure": false,
+"src": "c"
+},
+"23": {
+"name": "ScrCmd_ObjectGoTo",
+"sizes": [
+1,
+4
+],
+"sure": false,
+"src": "c"
+},
+"24": {
+"name": "ScrCmd_BgGoTo",
+"sizes": [
+1,
+4
+],
+"sure": false,
+"src": "c"
+},
+"25": {
+"name": "ScrCmd_DirectionGoTo",
+"sizes": [
+1,
+4
+],
+"sure": false,
+"src": "c"
+},
+"26": {
+"name": "ScrCmd_Call",
+"sizes": [
+4
+],
+"sure": false,
+"src": "c"
+},
+"27": {
+"name": "ScrCmd_Return",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"28": {
+"name": "ScrCmd_GoToIf",
+"sizes": [
+1,
+4
+],
+"sure": false,
+"src": "c"
+},
+"29": {
+"name": "ScrCmd_CallIf",
+"sizes": [
+1,
+4
+],
+"sure": false,
+"src": "c"
+},
+"30": {
+"name": "ScrCmd_SetFlag",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"31": {
+"name": "ScrCmd_ClearFlag",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"32": {
+"name": "ScrCmd_CheckFlag",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"33": {
+"name": "ScrCmd_CheckFlagVar",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"34": {
+"name": "ScrCmd_SetFlagVar",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"35": {
+"name": "ScrCmd_SetTrainerFlag",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"36": {
+"name": "ScrCmd_ClearTrainerFlag",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"37": {
+"name": "ScrCmd_CheckTrainerFlag",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"38": {
+"name": "ScrCmd_AddVar",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"39": {
+"name": "ScrCmd_SubVar",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"40": {
+"name": "ScrCmd_SetVar",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"41": {
+"name": "ScrCmd_CopyVar",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"42": {
+"name": "ScrCmd_SetOrCopyVar",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"43": {
+"name": "ScrCmd_Message",
+"sizes": [
+1
+],
+"sure": true,
+"src": "c"
+},
+"44": {
+"name": "ScrCmd_Unk002C",
+"sizes": [
+1
+],
+"sure": true,
+"src": "c"
+},
+"45": {
+"name": "ScrCmd_Unk002D",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"46": {
+"name": "ScrCmd_Unk002E",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"47": {
+"name": "ScrCmd_Unk002F",
+"sizes": [
+1
+],
+"sure": true,
+"src": "c"
+},
+"48": {
+"name": "ScrCmd_WaitButtonAB",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"49": {
+"name": "ScrCmd_WaitButton",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"50": {
+"name": "ScrCmd_WaitButtonABPad",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"51": {
+"name": "ScrCmd_Unk0033",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"52": {
+"name": "ScrCmd_CloseMessageBox",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"53": {
+"name": "ScrCmd_Unk0035",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"54": {
+"name": "ScrCmd_CreateMessageBox",
+"sizes": [
+1,
+1,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"55": {
+"name": "ScrCmd_Unk0037",
+"sizes": [
+1,
+2
+],
+"sure": true,
+"src": "c"
+},
+"56": {
+"name": "ScrCmd_Unk0038",
+"sizes": [
+1
+],
+"sure": true,
+"src": "c"
+},
+"57": {
+"name": "ScrCmd_Unk0039",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"58": {
+"name": "ScrCmd_Unk003A",
+"sizes": [
+1,
+2
+],
+"sure": true,
+"src": "c"
+},
+"59": {
+"name": "ScrCmd_Unk003B",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"60": {
+"name": "ScrCmd_Menu",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"61": {
+"name": "ScrCmd_ScrollBg",
+"sizes": [
+1,
+1,
+1,
+1,
+1,
+1
+],
+"sure": true,
+"src": "c"
+},
+"62": {
+"name": "ScrCmd_YesNoMenu",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"63": {
+"name": "ScrCmd_Unk003F",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"64": {
+"name": "ScrCmd_Unk0040",
+"sizes": [
+1,
+1,
+1,
+1,
+2
+],
+"sure": true,
+"src": "c"
+},
+"65": {
+"name": "ScrCmd_Unk0041",
+"sizes": [
+1,
+1,
+1,
+1,
+2
+],
+"sure": true,
+"src": "c"
+},
+"66": {
+"name": "ScrCmd_Unk0042",
+"sizes": [
+1,
+1
+],
+"sure": true,
+"src": "c"
+},
+"67": {
+"name": "ScrCmd_Unk0043",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"68": {
+"name": "ScrCmd_Unk0044",
+"sizes": [
+1,
+1,
+1,
+1,
+2
+],
+"sure": true,
+"src": "c"
+},
+"69": {
+"name": "ScrCmd_Unk0045",
+"sizes": [
+1,
+1,
+1,
+1,
+2
+],
+"sure": true,
+"src": "c"
+},
+"70": {
+"name": "ScrCmd_Unk0046",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"71": {
+"name": "ScrCmd_Unk0047",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"72": {
+"name": "ScrCmd_Unk0048",
+"sizes": [
+1
+],
+"sure": true,
+"src": "c"
+},
+"73": {
+"name": "ScrCmd_PlayFanfare",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"74": {
+"name": "ScrCmd_StopFanfare",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"75": {
+"name": "ScrCmd_PlayFanfareWait",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"76": {
+"name": "ScrCmd_PlayCry",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"77": {
+"name": "ScrCmd_PlayCryWait",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"78": {
+"name": "ScrCmd_PlaySound",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"79": {
+"name": "ScrCmd_PlaySoundWait",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"80": {
+"name": "ScrCmd_PlayBgm",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"81": {
+"name": "ScrCmd_StopBgm",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"82": {
+"name": "ScrCmd_PlayDefaultBgm",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"83": {
+"name": "ScrCmd_Unk0053",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"84": {
+"name": "ScrCmd_FadeOutBgm",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"85": {
+"name": "ScrCmd_FadeInBgm",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"86": {
+"name": "ScrCmd_Unk0056",
+"sizes": [
+1,
+1
+],
+"sure": true,
+"src": "c"
+},
+"87": {
+"name": "ScrCmd_Unk0057",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"88": {
+"name": "ScrCmd_Unk0058",
+"sizes": [
+1
+],
+"sure": true,
+"src": "c"
+},
+"89": {
+"name": "ScrCmd_CheckChatotCry",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"90": {
+"name": "ScrCmd_StartChatotRecord",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"91": {
+"name": "ScrCmd_StopChatotRecord",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"92": {
+"name": "ScrCmd_SaveChatotCry",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"93": {
+"name": "ScrCmd_Unk005D",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"94": {
+"name": "ScrCmd_Unk005E",
+"sizes": [
+2,
+4
+],
+"sure": false,
+"src": "c"
+},
+"95": {
+"name": "ScrCmd_WaitForMovement",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"96": {
+"name": "ScrCmd_LockAllEvents",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"97": {
+"name": "ScrCmd_ReleaseAllEvents",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"98": {
+"name": "ScrCmd_LockEvent",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"99": {
+"name": "ScrCmd_ReleaseEvent",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"100": {
+"name": "ScrCmd_AddEvent",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"101": {
+"name": "ScrCmd_RemoveEvent",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"102": {
+"name": "ScrCmd_LockCamera",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"103": {
+"name": "ScrCmd_ReleaseCamera",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"104": {
+"name": "ScrCmd_FacePlayer",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"105": {
+"name": "ScrCmd_GetPlayerPosition",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"106": {
+"name": "ScrCmd_GetEventPosition",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"107": {
+"name": "ScrCmd_Unk006B",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"108": {
+"name": "ScrCmd_KeepEvent",
+"sizes": [
+2,
+1
+],
+"sure": true,
+"src": "c"
+},
+"109": {
+"name": "ScrCmd_SetEventMovement",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"110": {
+"name": "ScrCmd_EventStopFollowing",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"111": {
+"name": "ScrCmd_GiveMoney",
+"sizes": [
+4
+],
+"sure": true,
+"src": "c"
+},
+"112": {
+"name": "ScrCmd_TakeMoneyImmediate",
+"sizes": [
+4
+],
+"sure": true,
+"src": "c"
+},
+"113": {
+"name": "ScrCmd_HasEnoughMoneyImmediate",
+"sizes": [
+2,
+4
+],
+"sure": true,
+"src": "c"
+},
+"114": {
+"name": "ScrCmd_ShowMoneyBox",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"115": {
+"name": "ScrCmd_HideMoneyBox",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"116": {
+"name": "ScrCmd_UpdateMoneyBox",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"117": {
+"name": "ScrCmd_ShowCoinBox",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"118": {
+"name": "ScrCmd_HideCoinBox",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"119": {
+"name": "ScrCmd_UpdateCoinBox",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"120": {
+"name": "ScrCmd_GetCoins",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"121": {
+"name": "ScrCmd_GiveCoins",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"122": {
+"name": "ScrCmd_TakeCoinsImmediate",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"123": {
+"name": "ScrCmd_GiveItem",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"124": {
+"name": "ScrCmd_TakeItem",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"125": {
+"name": "ScrCmd_HasSpaceForItem",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"126": {
+"name": "ScrCmd_HasItem",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"127": {
+"name": "ScrCmd_ItemIdIsTMOrHM",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"128": {
+"name": "ScrCmd_GetItemPocketId",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"129": {
+"name": "ScrCmd_Unk0081",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"130": {
+"name": "ScrCmd_Unk0082",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"131": {
+"name": "ScrCmd_GiveSecretBaseDecoration",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"132": {
+"name": "ScrCmd_TakeSecretBaseDecoration",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"133": {
+"name": "ScrCmd_HasSpaceForDecoration",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"134": {
+"name": "ScrCmd_GetDecorationCount",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"135": {
+"name": "ScrCmd_GiveUndergroundTrap",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"136": {
+"name": "ScrCmd_TakeUndergroundTrap",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"137": {
+"name": "ScrCmd_HasSpaceForTrap",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"138": {
+"name": "ScrCmd_GetTrapCount",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"139": {
+"name": "ScrCmd_GiveTreasure",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"140": {
+"name": "ScrCmd_TakeTreasure",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"141": {
+"name": "ScrCmd_HasSpaceForTreasure",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"142": {
+"name": "ScrCmd_GetTreasureCount",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"143": {
+"name": "ScrCmd_GiveUndergroundSphere",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"144": {
+"name": "ScrCmd_TakeUndergroundSphere",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"145": {
+"name": "ScrCmd_HasSpaceForSphere",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"146": {
+"name": "ScrCmd_GetSphereCount",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"147": {
+"name": "ScrCmd_GetSealCountFromId",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"148": {
+"name": "ScrCmd_GiveSeals",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"149": {
+"name": "ScrCmd_GetPokemonForm",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"150": {
+"name": "ScrCmd_GiveMon",
+"sizes": [
+2,
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"151": {
+"name": "ScrCmd_GiveEgg",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"152": {
+"name": "ScrCmd_SetPartyMonMove",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"153": {
+"name": "ScrCmd_PartyMonHasMove",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"154": {
+"name": "ScrCmd_FindPartyMonWithMove",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"155": {
+"name": "ScrCmd_Unk009B",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"156": {
+"name": "ScrCmd_DummySetWeather",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"157": {
+"name": "ScrCmd_DummyInitWeather",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"158": {
+"name": "ScrCmd_DummyUpdateWeather",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"159": {
+"name": "ScrCmd_DummyGetMapPosition",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"160": {
+"name": "ScrCmd_Unk00A0",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"161": {
+"name": "ScrCmd_RestoreOverworld",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"162": {
+"name": "ScrCmd_Unk00A2",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"163": {
+"name": "ScrCmd_Unk00A3",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"164": {
+"name": "ScrCmd_GetDressupPortraitSlot",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"165": {
+"name": "ScrCmd_Unk00A5",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"166": {
+"name": "ScrCmd_DressupPokemon",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"167": {
+"name": "ScrCmd_ShowDressedPokemon",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"168": {
+"name": "ScrCmd_ShowContestPokemon",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"169": {
+"name": "ScrCmd_ShowSealCapsuleEditor",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"170": {
+"name": "ScrCmd_ShowTownMapScreen",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"171": {
+"name": "ScrCmd_ShowPCBoxScreen",
+"sizes": [
+1
+],
+"sure": true,
+"src": "c"
+},
+"172": {
+"name": "ScrCmd_Unk00AC",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"173": {
+"name": "ScrCmd_Unk00AD",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"174": {
+"name": "ScrCmd_Unk00AE",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"175": {
+"name": "ScrCmd_Unk00AF",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"176": {
+"name": "ScrCmd_ShowEndGameScreen",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"177": {
+"name": "ScrCmd_InitHallOfFame",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"178": {
+"name": "ScrCmd_Unk00B2",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"179": {
+"name": "ScrCmd_Unk00B3",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"180": {
+"name": "ScrCmd_StarterSelectionScreen",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"181": {
+"name": "ScrCmd_EndStarterSelectionScreen",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"182": {
+"name": "ScrCmd_Unk00B6",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"183": {
+"name": "ScrCmd_Unk00B7",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"184": {
+"name": "ScrCmd_Unk00B8",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"185": {
+"name": "ScrCmd_Unk00B9",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"186": {
+"name": "ScrCmd_NamePlayerScreen",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"187": {
+"name": "ScrCmd_NamePokemonScreen",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"188": {
+"name": "ScrCmd_FadeScreen",
+"sizes": [
+2,
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"189": {
+"name": "ScrCmd_WaitFadeScreen",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"190": {
+"name": "ScrCmd_Warp",
+"sizes": [
+2,
+2,
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"191": {
+"name": "ScrCmd_RockClimb",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"192": {
+"name": "ScrCmd_Surf",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"193": {
+"name": "ScrCmd_Waterfall",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"194": {
+"name": "ScrCmd_Fly",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"195": {
+"name": "ScrCmd_Flash",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"196": {
+"name": "ScrCmd_Defog",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"197": {
+"name": "ScrCmd_Cut",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"198": {
+"name": "ScrCmd_ApplyContestDress",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"199": {
+"name": "ScrCmd_CheckBike",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"200": {
+"name": "ScrCmd_RideBike",
+"sizes": [
+1
+],
+"sure": true,
+"src": "c"
+},
+"201": {
+"name": "ScrCmd_CyclingRoad",
+"sizes": [
+1
+],
+"sure": true,
+"src": "c"
+},
+"202": {
+"name": "ScrCmd_GetPlayerState",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"203": {
+"name": "ScrCmd_SetPlayerState",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"204": {
+"name": "ScrCmd_ApplyPlayerState",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"205": {
+"name": "ScrCmd_GetPlayerName",
+"sizes": [
+1
+],
+"sure": true,
+"src": "c"
+},
+"206": {
+"name": "ScrCmd_GetRivalName",
+"sizes": [
+1
+],
+"sure": true,
+"src": "c"
+},
+"207": {
+"name": "ScrCmd_GetFriendName",
+"sizes": [
+1
+],
+"sure": true,
+"src": "c"
+},
+"208": {
+"name": "ScrCmd_GetPokemonName",
+"sizes": [
+1,
+2
+],
+"sure": true,
+"src": "c"
+},
+"209": {
+"name": "ScrCmd_GetItemName",
+"sizes": [
+1,
+2
+],
+"sure": true,
+"src": "c"
+},
+"210": {
+"name": "ScrCmd_GetPocketName",
+"sizes": [
+1,
+2
+],
+"sure": true,
+"src": "c"
+},
+"211": {
+"name": "ScrCmd_GetTMHMMoveName",
+"sizes": [
+1,
+2
+],
+"sure": true,
+"src": "c"
+},
+"212": {
+"name": "ScrCmd_GetMoveName",
+"sizes": [
+1,
+2
+],
+"sure": true,
+"src": "c"
+},
+"213": {
+"name": "ScrCmd_Unk00D5",
+"sizes": [
+1,
+2
+],
+"sure": true,
+"src": "c"
+},
+"214": {
+"name": "ScrCmd_GetPokemonNickname",
+"sizes": [
+1,
+2
+],
+"sure": true,
+"src": "c"
+},
+"215": {
+"name": "ScrCmd_GetPoketchAppName",
+"sizes": [
+1,
+2
+],
+"sure": true,
+"src": "c"
+},
+"216": {
+"name": "ScrCmd_GetTrainerClassName",
+"sizes": [
+1,
+2
+],
+"sure": true,
+"src": "c"
+},
+"217": {
+"name": "ScrCmd_Unk00D9",
+"sizes": [
+1
+],
+"sure": true,
+"src": "c"
+},
+"218": {
+"name": "ScrCmd_Unk00DA",
+"sizes": [
+1,
+2,
+2,
+1
+],
+"sure": true,
+"src": "c"
+},
+"219": {
+"name": "ScrCmd_GetPlayerStarterName",
+"sizes": [
+1
+],
+"sure": true,
+"src": "c"
+},
+"220": {
+"name": "ScrCmd_GetRivalStarterName",
+"sizes": [
+1
+],
+"sure": true,
+"src": "c"
+},
+"221": {
+"name": "ScrCmd_GetCounterpartStarterName",
+"sizes": [
+1
+],
+"sure": true,
+"src": "c"
+},
+"222": {
+"name": "ScrCmd_GetStarter",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"223": {
+"name": "ScrCmd_GetDecorationName",
+"sizes": [
+1,
+2
+],
+"sure": true,
+"src": "c"
+},
+"224": {
+"name": "ScrCmd_GetUndergroundTrapName",
+"sizes": [
+1,
+2
+],
+"sure": true,
+"src": "c"
+},
+"225": {
+"name": "ScrCmd_GetUndergroundItemName",
+"sizes": [
+1,
+2
+],
+"sure": true,
+"src": "c"
+},
+"226": {
+"name": "ScrCmd_GetMapName",
+"sizes": [
+1,
+2
+],
+"sure": true,
+"src": "c"
+},
+"227": {
+"name": "ScrCmd_GetSwarmInfo",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"228": {
+"name": "ScrCmd_Unk00E4",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"229": {
+"name": "ScrCmd_Unk00E5",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"230": {
+"name": "ScrCmd_TrainerMessage",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"231": {
+"name": "ScrCmd_Unk00E7",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"232": {
+"name": "ScrCmd_Unk00E8",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"233": {
+"name": "ScrCmd_Unk00E9",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"234": {
+"name": "ScrCmd_Unk00EA",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"235": {
+"name": "ScrCmd_Unk00EB",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"236": {
+"name": "ScrCmd_Unk00EC",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"237": {
+"name": "ScrCmd_Unk00ED",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"238": {
+"name": "ScrCmd_Unk00EE",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"239": {
+"name": "ScrCmd_Unk00EF",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"240": {
+"name": "ScrCmd_Unk00F0",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"241": {
+"name": "ScrCmd_Unk00F1",
+"sizes": [
+4
+],
+"sure": false,
+"src": "c"
+},
+"242": {
+"name": "ScrCmd_Unk00F2",
+"sizes": [
+2,
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"243": {
+"name": "ScrCmd_Unk00F3",
+"sizes": [
+2,
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"244": {
+"name": "ScrCmd_Unk00F4",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"245": {
+"name": "ScrCmd_Unk00F5",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"246": {
+"name": "ScrCmd_Unk00F6",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"247": {
+"name": "ScrCmd_Unk00F7",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"248": {
+"name": "ScrCmd_Unk00F8",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"249": {
+"name": "ScrCmd_Unk00F9",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"250": {
+"name": "ScrCmd_Unk00FA",
+"sizes": [
+2,
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"251": {
+"name": "ScrCmd_Unk00FB",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"252": {
+"name": "ScrCmd_Unk00FC",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"253": {
+"name": "ScrCmd_Unk00FD",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"254": {
+"name": "ScrCmd_Unk00FE",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"255": {
+"name": "ScrCmd_Unk00FF",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"256": {
+"name": "ScrCmd_Unk0100",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"257": {
+"name": "ScrCmd_Unk0101",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"258": {
+"name": "ScrCmd_Unk0102",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"259": {
+"name": "ScrCmd_Unk0103",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"260": {
+"name": "ScrCmd_Unk0104",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"261": {
+"name": "ScrCmd_Unk0105",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"262": {
+"name": "ScrCmd_Unk0106",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"263": {
+"name": "ScrCmd_Unk0107",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"264": {
+"name": "ScrCmd_Unk0108",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"265": {
+"name": "ScrCmd_Unk0109",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"266": {
+"name": "ScrCmd_Unk010A",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"267": {
+"name": "ScrCmd_Unk010B",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"268": {
+"name": "ScrCmd_Unk010C",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"269": {
+"name": "ScrCmd_Unk010D",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"270": {
+"name": "ScrCmd_Unk010E",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"271": {
+"name": "ScrCmd_Unk010F",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"272": {
+"name": "ScrCmd_Unk0110",
+"sizes": [
+2,
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"273": {
+"name": "ScrCmd_Unk0111",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"274": {
+"name": "ScrCmd_Unk0112",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"275": {
+"name": "ScrCmd_Unk0113",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"276": {
+"name": "ScrCmd_Unk0114",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"277": {
+"name": "ScrCmd_Unk0115",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"278": {
+"name": "ScrCmd_Unk0116",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"279": {
+"name": "ScrCmd_Unk0117",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"280": {
+"name": "ScrCmd_Unk0118",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"281": {
+"name": "ScrCmd_CheckPartyForPokerus",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"282": {
+"name": "ScrCmd_GetPartyMonGender",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"283": {
+"name": "ScrCmd_SetDynamicWarp",
+"sizes": [
+2,
+2,
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"284": {
+"name": "ScrCmd_GetDynamicWarpFloorNumber",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"285": {
+"name": "ScrCmd_ShowCurrentFloorNumber",
+"sizes": [
+1,
+1,
+2
+],
+"sure": true,
+"src": "c"
+},
+"286": {
+"name": "ScrCmd_CountSinnohDexSeen",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"287": {
+"name": "ScrCmd_CountSinnohDexOwned",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"288": {
+"name": "ScrCmd_CountNationalDexSeen",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"289": {
+"name": "ScrCmd_CountNationalDexOwned",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"290": {
+"name": "ScrCmd_DummyDexCheck",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"291": {
+"name": "ScrCmd_GetDexEvaluationMessage",
+"sizes": [
+1,
+2
+],
+"sure": true,
+"src": "c"
+},
+"292": {
+"name": "ScrCmd_WildBattle",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"293": {
+"name": "ScrCmd_FirstBattle",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"294": {
+"name": "ScrCmd_CatchTutorial",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"295": {
+"name": "ScrCmd_UpdateHoneyTree",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"296": {
+"name": "ScrCmd_CheckHoneyTree",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"297": {
+"name": "ScrCmd_HoneyTreeBattle",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"298": {
+"name": "ScrCmd_StopHoneyTreeAnimation",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"299": {
+"name": "ScrCmd_ShowSignatureScreen",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"300": {
+"name": "ScrCmd_CheckSaveStatus",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"301": {
+"name": "ScrCmd_SaveGame",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"302": {
+"name": "ScrCmd_CheckPortraitSlot",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"303": {
+"name": "ScrCmd_CheckContestPortraitSlot",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"304": {
+"name": "ScrCmd_Unk0130",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"305": {
+"name": "ScrCmd_GivePoketch",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"306": {
+"name": "ScrCmd_CheckPoketch",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"307": {
+"name": "ScrCmd_UnlockPoketchApp",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"308": {
+"name": "ScrCmd_CheckPoketchApp",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"309": {
+"name": "ScrCmd_Unk0135",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"310": {
+"name": "ScrCmd_Unk0136",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"311": {
+"name": "ScrCmd_Unk0137",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"312": {
+"name": "ScrCmd_Unk0138",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"313": {
+"name": "ScrCmd_Unk0139",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"314": {
+"name": "ScrCmd_Unk013A",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"315": {
+"name": "ScrCmd_Unk013B",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"316": {
+"name": "ScrCmd_Unk013C",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"317": {
+"name": "ScrCmd_Unk013D",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"318": {
+"name": "ScrCmd_Unk013E",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"319": {
+"name": "ScrCmd_Unk013F",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"320": {
+"name": "ScrCmd_Unk0140",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"321": {
+"name": "ScrCmd_Unk0141",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"322": {
+"name": "ScrCmd_Unk0142",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"323": {
+"name": "ScrCmd_Unk0143",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"324": {
+"name": "ScrCmd_Unk0144",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"325": {
+"name": "ScrCmd_Unk0145",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"326": {
+"name": "ScrCmd_Unk0146",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"327": {
+"name": "ScrCmd_NormalMart",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"328": {
+"name": "ScrCmd_SpecialMart",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"329": {
+"name": "ScrCmd_GoodsMart",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"330": {
+"name": "ScrCmd_SealsMart",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"331": {
+"name": "ScrCmd_DummyBlackout",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"332": {
+"name": "ScrCmd_SetSpawn",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"333": {
+"name": "ScrCmd_GetPlayerGender",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"334": {
+"name": "ScrCmd_HealParty",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"335": {
+"name": "ScrCmd_Unk014F",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"336": {
+"name": "ScrCmd_Unk0150",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"337": {
+"name": "ScrCmd_Unk0151",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"338": {
+"name": "ScrCmd_Unk0152",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"339": {
+"name": "ScrCmd_Unk0153",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"340": {
+"name": "ScrCmd_Unk0154",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"341": {
+"name": "ScrCmd_Unk0155",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"342": {
+"name": "ScrCmd_SetPlayerAvatar",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"343": {
+"name": "ScrCmd_HasSinnohDex",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"344": {
+"name": "ScrCmd_GiveSinnohDex",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"345": {
+"name": "ScrCmd_HasRunningShoes",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"346": {
+"name": "ScrCmd_GiveRunningShoes",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"347": {
+"name": "ScrCmd_HasBadge",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"348": {
+"name": "ScrCmd_GiveBadge",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"349": {
+"name": "ScrCmd_GetTotalEarnedBadges",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"350": {
+"name": "ScrCmd_HasBag",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"351": {
+"name": "ScrCmd_GiveBag",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"352": {
+"name": "ScrCmd_Unk0160",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"353": {
+"name": "ScrCmd_Unk0161",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"354": {
+"name": "ScrCmd_Unk0162",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"355": {
+"name": "ScrCmd_Unk0163",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"356": {
+"name": "ScrCmd_Unk0164",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"357": {
+"name": "ScrCmd_Unk0165",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"358": {
+"name": "ScrCmd_CheckGameCompleted",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"359": {
+"name": "ScrCmd_SetGameCompleted",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"360": {
+"name": "ScrCmd_PrepareDoorAnimation",
+"sizes": [
+2,
+2,
+2,
+2,
+1
+],
+"sure": true,
+"src": "c"
+},
+"361": {
+"name": "ScrCmd_WaitDoorAnimation",
+"sizes": [
+1
+],
+"sure": true,
+"src": "c"
+},
+"362": {
+"name": "ScrCmd_FreeDoorAnimation",
+"sizes": [
+1
+],
+"sure": true,
+"src": "c"
+},
+"363": {
+"name": "ScrCmd_OpenDoorAnimation",
+"sizes": [
+1
+],
+"sure": true,
+"src": "c"
+},
+"364": {
+"name": "ScrCmd_CloseDoorAnimation",
+"sizes": [
+1
+],
+"sure": true,
+"src": "c"
+},
+"365": {
+"name": "ScrCmd_GetDaycarePokemonNames",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"366": {
+"name": "ScrCmd_GetDaycareStatus",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"367": {
+"name": "ScrCmd_InitPastoriaGym",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"368": {
+"name": "ScrCmd_CheckPastoriaGymButton",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"369": {
+"name": "ScrCmd_InitHearthomeGym",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"370": {
+"name": "ScrCmd_MoveHearthomeGymElevator",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"371": {
+"name": "ScrCmd_InitCanalaveGym",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"372": {
+"name": "ScrCmd_InitVeilstoneGym",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"373": {
+"name": "ScrCmd_InitSunyshoreGym",
+"sizes": [
+1
+],
+"sure": true,
+"src": "c"
+},
+"374": {
+"name": "ScrCmd_RotateSunyshoreGymGear",
+"sizes": [
+1
+],
+"sure": true,
+"src": "c"
+},
+"375": {
+"name": "ScrCmd_CountPartyMons",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"376": {
+"name": "ScrCmd_ShowBagScreen",
+"sizes": [
+1
+],
+"sure": true,
+"src": "c"
+},
+"377": {
+"name": "ScrCmd_GetBagScreenSelection",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"378": {
+"name": "ScrCmd_CheckPocketNotEmpty",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"379": {
+"name": "ScrCmd_GetBerryName",
+"sizes": [
+1,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"380": {
+"name": "ScrCmd_GetNatureName",
+"sizes": [
+1,
+2
+],
+"sure": true,
+"src": "c"
+},
+"381": {
+"name": "ScrCmd_GetBerryTreeGrowth",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"382": {
+"name": "ScrCmd_GetBerryTreeType",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"383": {
+"name": "ScrCmd_GetBerryTreeMulch",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"384": {
+"name": "ScrCmd_GetBerryTreeWater",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"385": {
+"name": "ScrCmd_GetBerryTreeAmount",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"386": {
+"name": "ScrCmd_SetBerryTreeMulch",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"387": {
+"name": "ScrCmd_SetBerryTreeType",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"388": {
+"name": "ScrCmd_Unk0184",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"389": {
+"name": "ScrCmd_TakeBerryTreeBerries",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"390": {
+"name": "ScrCmd_SetEventDefaultPosition",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"391": {
+"name": "ScrCmd_SetEventPosition",
+"sizes": [
+2,
+2,
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"392": {
+"name": "ScrCmd_SetEventDefaultMovement",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"393": {
+"name": "ScrCmd_SetEventDefaultDirection",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"394": {
+"name": "ScrCmd_SetWarpPosition",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"395": {
+"name": "ScrCmd_SetBgEventPosition",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"396": {
+"name": "ScrCmd_SetEventDirection",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"397": {
+"name": "ScrCmd_ShowWaitingIcon",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"398": {
+"name": "ScrCmd_HideWaitingIcon",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"399": {
+"name": "ScrCmd_Unk018F",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"400": {
+"name": "ScrCmd_WaitButtonABTime",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"401": {
+"name": "ScrCmd_ChoosePokemonMenu",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"402": {
+"name": "ScrCmd_UnionChoosePokemonMenu",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"403": {
+"name": "ScrCmd_GetSelectedPartySlot",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"404": {
+"name": "ScrCmd_Unk0194",
+"sizes": [
+2,
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"405": {
+"name": "ScrCmd_Unk0195",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"406": {
+"name": "ScrCmd_Unk0196",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"407": {
+"name": "ScrCmd_Unk0197",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"408": {
+"name": "ScrCmd_GetPartyMonSpecies",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"409": {
+"name": "ScrCmd_CheckPartyMonOTID",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"410": {
+"name": "ScrCmd_CountPartyMons_OmitEggs",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"411": {
+"name": "ScrCmd_CountAvailablePartyMons_IgnoreSlot",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"412": {
+"name": "ScrCmd_CountAvailablePartyAndPCMons",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"413": {
+"name": "ScrCmd_GetPartyEggCount",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"414": {
+"name": "ScrCmd_Unk019E",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"415": {
+"name": "ScrCmd_Unk019F",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"416": {
+"name": "ScrCmd_Unk01A0",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"417": {
+"name": "ScrCmd_Unk01A1",
+"sizes": [
+1,
+2
+],
+"sure": true,
+"src": "c"
+},
+"418": {
+"name": "ScrCmd_Unk01A2",
+"sizes": [
+1,
+2
+],
+"sure": true,
+"src": "c"
+},
+"419": {
+"name": "ScrCmd_TakeMoneyAddress",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"420": {
+"name": "ScrCmd_Unk01A4",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"421": {
+"name": "ScrCmd_Unk01A5",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"422": {
+"name": "ScrCmd_Unk01A6",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"423": {
+"name": "ScrCmd_Unk01A7",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"424": {
+"name": "ScrCmd_DeleteDaycareEgg",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"425": {
+"name": "ScrCmd_GiveDaycareEgg",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"426": {
+"name": "ScrCmd_Unk01AA",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"427": {
+"name": "ScrCmd_HasEnoughMoneyAddress",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"428": {
+"name": "ScrCmd_HatchEgg",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"429": {
+"name": "ScrCmd_Unk01AD",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"430": {
+"name": "ScrCmd_GetDaycareLevel",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"431": {
+"name": "ScrCmd_Unk01AF",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"432": {
+"name": "ScrCmd_Unk01B0",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"433": {
+"name": "ScrCmd_HideEvent",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"434": {
+"name": "ScrCmd_ShowEvent",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"435": {
+"name": "ScrCmd_ShowMailbox",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"436": {
+"name": "ScrCmd_CountMail",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"437": {
+"name": "ScrCmd_Unk01B5",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"438": {
+"name": "ScrCmd_GetTimeOfDay",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"439": {
+"name": "ScrCmd_Random",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"440": {
+"name": "ScrCmd_DummyRandom",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"441": {
+"name": "ScrCmd_GetPartyMonFriendship",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"442": {
+"name": "ScrCmd_AddPartyMonFriendship",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"443": {
+"name": "ScrCmd_SubtractPartyMonFriendship",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"444": {
+"name": "ScrCmd_Unk01BC",
+"sizes": [
+2,
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"445": {
+"name": "ScrCmd_GetPlayerDirection",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"446": {
+"name": "ScrCmd_Unk01BE",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"447": {
+"name": "ScrCmd_Unk01BF",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"448": {
+"name": "ScrCmd_CheckPartyForSpecies",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"449": {
+"name": "ScrCmd_CheckPokemonSizeRecord",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"450": {
+"name": "ScrCmd_SetPokemonSizeRecord",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"451": {
+"name": "ScrCmd_BufferPartyPokemonSize",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"452": {
+"name": "ScrCmd_BufferPokemonRecordSize",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"453": {
+"name": "ScrCmd_InitPokemonRecordSize",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"454": {
+"name": "ScrCmd_Unk01C6",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"455": {
+"name": "ScrCmd_Unk01C7",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"456": {
+"name": "ScrCmd_CountPartyMonMoves",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"457": {
+"name": "ScrCmd_ForgetPartyMonMove",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"458": {
+"name": "ScrCmd_GetPartyMonMove",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"459": {
+"name": "ScrCmd_GetPokemonMoveName",
+"sizes": [
+1,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"460": {
+"name": "ScrCmd_Unk01CC",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"461": {
+"name": "ScrCmd_Unk01CD",
+"sizes": [
+2,
+2,
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"462": {
+"name": "ScrCmd_Unk01CE",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"463": {
+"name": "ScrCmd_GetSetStrength",
+"sizes": [
+1,
+2
+],
+"sure": true,
+"src": "c"
+},
+"464": {
+"name": "ScrCmd_GetSetFlash",
+"sizes": [
+1,
+2
+],
+"sure": true,
+"src": "c"
+},
+"465": {
+"name": "ScrCmd_GetSetDefog",
+"sizes": [
+1,
+2
+],
+"sure": true,
+"src": "c"
+},
+"466": {
+"name": "ScrCmd_Unk01D2",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"467": {
+"name": "ScrCmd_Unk01D3",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"468": {
+"name": "ScrCmd_Unk01D4",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"469": {
+"name": "ScrCmd_Unk01D5",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"470": {
+"name": "ScrCmd_Unk01D6",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"471": {
+"name": "ScrCmd_Unk01D7",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"472": {
+"name": "ScrCmd_Unk01D8",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"473": {
+"name": "ScrCmd_Unk01D9",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"474": {
+"name": "ScrCmd_Unk01DA",
+"sizes": [],
+"sure": true,
+"src": "asm"
+},
+"475": {
+"name": "ScrCmd_Unk01DB",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "asm"
+},
+"476": {
+"name": "ScrCmd_Unk01DC",
+"sizes": [],
+"sure": true,
+"src": "asm"
+},
+"477": {
+"name": "ScrCmd_Unk01DD",
+"sizes": [
+2,
+2,
+2
+],
+"sure": false,
+"src": "asm"
+},
+"478": {
+"name": "ScrCmd_Unk01DE",
+"sizes": [
+2,
+2,
+2,
+2
+],
+"sure": true,
+"src": "asm"
+},
+"479": {
+"name": "ScrCmd_Unk01DF",
+"sizes": [
+2
+],
+"sure": true,
+"src": "asm"
+},
+"480": {
+"name": "ScrCmd_Unk01E0",
+"sizes": [
+2
+],
+"sure": true,
+"src": "asm"
+},
+"481": {
+"name": "ScrCmd_Unk01E1",
+"sizes": [
+2,
+2
+],
+"sure": false,
+"src": "asm"
+},
+"482": {
+"name": "ScrCmd_Unk01E2",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "asm"
+},
+"483": {
+"name": "ScrCmd_Unk01E3",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "asm"
+},
+"484": {
+"name": "ScrCmd_Unk01E4",
+"sizes": [
+2
+],
+"sure": true,
+"src": "asm"
+},
+"485": {
+"name": "ScrCmd_IncrementGameStat",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"486": {
+"name": "ScrCmd_GetGameStat",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"487": {
+"name": "ScrCmd_SetGameStat",
+"sizes": [
+2,
+2,
+2,
+1
+],
+"sure": true,
+"src": "c"
+},
+"488": {
+"name": "ScrCmd_CheckSinnohDexComplete",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"489": {
+"name": "ScrCmd_CheckNationalDexComplete",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"490": {
+"name": "ScrCmd_RegisterSinnohPokedex",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"491": {
+"name": "ScrCmd_RegisterNationalPokedex",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"492": {
+"name": "ScrCmd_Unk01EC",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"493": {
+"name": "ScrCmd_Unk01ED",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"494": {
+"name": "ScrCmd_GetPartyMonHeldItem",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"495": {
+"name": "ScrCmd_Unk01EF",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"496": {
+"name": "ScrCmd_ResetPartyMonHeldItem",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"497": {
+"name": "ScrCmd_CountFossils",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"498": {
+"name": "ScrCmd_Unk01F2",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"499": {
+"name": "ScrCmd_Unk01F3",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"500": {
+"name": "ScrCmd_GetFossilPokemon",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"501": {
+"name": "ScrCmd_GetFossilMinimumAmount",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"502": {
+"name": "ScrCmd_CountPartyMonsAtOrBelowLevel",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"503": {
+"name": "ScrCmd_SurvivePsn",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"504": {
+"name": "ScrCmd_TerminateOverworldProcess",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"505": {
+"name": "ScrCmd_DebugWatch",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"506": {
+"name": "ScrCmd_MessageFrom",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"507": {
+"name": "ScrCmd_MessageFrom2",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"508": {
+"name": "ScrCmd_Unk01FC",
+"sizes": [
+2,
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"509": {
+"name": "ScrCmd_Unk01FD",
+"sizes": [
+2,
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"510": {
+"name": "ScrCmd_Unk01FE",
+"sizes": [
+1
+],
+"sure": true,
+"src": "c"
+},
+"511": {
+"name": "ScrCmd_Unk01FF",
+"sizes": [
+1,
+2,
+2,
+1
+],
+"sure": true,
+"src": "c"
+},
+"512": {
+"name": "ScrCmd_GetPreviousMapID",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"513": {
+"name": "ScrCmd_GetCurrentMapID",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"514": {
+"name": "ScrCmd_EnableDisableSafariZone",
+"sizes": [
+1
+],
+"sure": true,
+"src": "c"
+},
+"515": {
+"name": "ScrCmd_BattleRoomWarp",
+"sizes": [
+2,
+2,
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"516": {
+"name": "ScrCmd_ExitBattleRoom",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"517": {
+"name": "ScrCmd_ShowGeonetScreen",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"518": {
+"name": "ScrCmd_UseGreatMarshBinoculars",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"519": {
+"name": "ScrCmd_Unk0207",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"520": {
+"name": "ScrCmd_ShowPokemonPic",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"521": {
+"name": "ScrCmd_Unk0209",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"522": {
+"name": "ScrCmd_Unk020A",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"523": {
+"name": "ScrCmd_Unk020B",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"524": {
+"name": "ScrCmd_Unk020C",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"525": {
+"name": "ScrCmd_SpearPillarSequence",
+"sizes": [
+1,
+2
+],
+"sure": true,
+"src": "c"
+},
+"526": {
+"name": "ScrCmd_KeepSafariTrain",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"527": {
+"name": "ScrCmd_MoveSafariTrain",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"528": {
+"name": "ScrCmd_CheckSafariTrainPosition",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"529": {
+"name": "ScrCmd_IgnoreHeights",
+"sizes": [
+1
+],
+"sure": true,
+"src": "c"
+},
+"530": {
+"name": "ScrCmd_GetPartyMonNature",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"531": {
+"name": "ScrCmd_FindPartyMonWithNature",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"532": {
+"name": "ScrCmd_GetSpiritombTalkCounter",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"533": {
+"name": "ScrCmd_ClearAmitySquareSteps",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"534": {
+"name": "ScrCmd_CheckAmitySquareSteps",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"535": {
+"name": "ScrCmd_GetAmitySquareAccessory",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"536": {
+"name": "ScrCmd_Unk0218",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"537": {
+"name": "ScrCmd_Unk0219",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"538": {
+"name": "ScrCmd_Unk021A",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"539": {
+"name": "ScrCmd_Unk021B",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"540": {
+"name": "ScrCmd_CreateRoamer",
+"sizes": [
+1
+],
+"sure": true,
+"src": "c"
+},
+"541": {
+"name": "ScrCmd_UnionGroup",
+"sizes": [
+2,
+2,
+2,
+2,
+2,
+2,
+2,
+2,
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"542": {
+"name": "ScrCmd_Unk021E",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"543": {
+"name": "ScrCmd_Unk021F",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"544": {
+"name": "ScrCmd_Unk0220",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"545": {
+"name": "ScrCmd_Unk0221",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"546": {
+"name": "ScrCmd_Unk0222",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"547": {
+"name": "ScrCmd_Unk0223",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"548": {
+"name": "ScrCmd_Unk0224",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"549": {
+"name": "ScrCmd_Unk0225",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"550": {
+"name": "ScrCmd_NPCTradeInit",
+"sizes": [
+1
+],
+"sure": true,
+"src": "c"
+},
+"551": {
+"name": "ScrCmd_NPCTradeGetOfferedSpecies",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"552": {
+"name": "ScrCmd_NPCTradeGetRequestedSpecies",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"553": {
+"name": "ScrCmd_NPCTradeExecute",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"554": {
+"name": "ScrCmd_NPCTradeEnd",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"555": {
+"name": "ScrCmd_UnlockForeignEntries",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"556": {
+"name": "ScrCmd_UnlockGenderEntries",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"557": {
+"name": "ScrCmd_NationalDex",
+"sizes": [
+1,
+2
+],
+"sure": true,
+"src": "c"
+},
+"558": {
+"name": "ScrCmd_CountPartyMonRibbons",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"559": {
+"name": "ScrCmd_CountTotalPartyRibbons",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"560": {
+"name": "ScrCmd_PartyMonHasRibbon",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"561": {
+"name": "ScrCmd_GivePartyMonRibbon",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"562": {
+"name": "ScrCmd_GetRibbonName",
+"sizes": [
+1,
+2
+],
+"sure": true,
+"src": "c"
+},
+"563": {
+"name": "ScrCmd_GetTotalPokemonEVs",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"564": {
+"name": "ScrCmd_GetDayOfWeek",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"565": {
+"name": "ScrCmd_Unk0235",
+"sizes": [
+2,
+2,
+2,
+2,
+2,
+2,
+2,
+2,
+2,
+2,
+2,
+2,
+2,
+2
+],
+"sure": false,
+"src": "asm"
+},
+"566": {
+"name": "ScrCmd_Unk0236",
+"sizes": [
+2
+],
+"sure": true,
+"src": "asm"
+},
+"567": {
+"name": "ScrCmd_Unk0237",
+"sizes": [
+2,
+2,
+2,
+2,
+2,
+2,
+2
+],
+"sure": false,
+"src": "asm"
+},
+"568": {
+"name": "ScrCmd_Unk0238",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "asm"
+},
+"569": {
+"name": "ScrCmd_Unk0239",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"570": {
+"name": "ScrCmd_GetPokemonFootprint",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"571": {
+"name": "ScrCmd_PokecenterHealAnimation",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"572": {
+"name": "ScrCmd_ElevatorAnimation",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"573": {
+"name": "ScrCmd_ShipAnimation",
+"sizes": [
+1,
+1,
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"574": {
+"name": "ScrCmd_Unk023E",
+"sizes": [
+2,
+2,
+2,
+2,
+2,
+2,
+2,
+2
+],
+"sure": false,
+"src": "asm"
+},
+"575": {
+"name": "ScrCmd_Unk023F",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"576": {
+"name": "ScrCmd_Unk0240",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"577": {
+"name": "ScrCmd_Unk0241",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"578": {
+"name": "ScrCmd_Unk0242",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"579": {
+"name": "ScrCmd_Unk0243",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"580": {
+"name": "ScrCmd_Unk0244",
+"sizes": [
+2,
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"581": {
+"name": "ScrCmd_Unk0245",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"582": {
+"name": "ScrCmd_GetGameVersion",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"583": {
+"name": "ScrCmd_GetLeadingPartyMonSlot",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"584": {
+"name": "ScrCmd_GetPartyMonTypes",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"585": {
+"name": "ScrCmd_GiveWallpaper",
+"sizes": [
+2,
+2,
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"586": {
+"name": "ScrCmd_Unk024A",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"587": {
+"name": "ScrCmd_Unk024B",
+"sizes": [
+1
+],
+"sure": true,
+"src": "c"
+},
+"588": {
+"name": "ScrCmd_Unk024C",
+"sizes": [
+1
+],
+"sure": true,
+"src": "c"
+},
+"589": {
+"name": "ScrCmd_Unk024D",
+"sizes": [
+1
+],
+"sure": true,
+"src": "c"
+},
+"590": {
+"name": "ScrCmd_Unk024E",
+"sizes": [
+2
+],
+"sure": true,
+"src": "asm"
+},
+"591": {
+"name": "ScrCmd_Unk024F",
+"sizes": [
+2,
+2,
+2,
+2
+],
+"sure": false,
+"src": "asm"
+},
+"592": {
+"name": "ScrCmd_Unk0250",
+"sizes": [],
+"sure": true,
+"src": "asm"
+},
+"593": {
+"name": "ScrCmd_Unk0251",
+"sizes": [
+1,
+2
+],
+"sure": true,
+"src": "c"
+},
+"594": {
+"name": "ScrCmd_CountPCFreeSpace",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"595": {
+"name": "ScrCmd_Unk0253",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"596": {
+"name": "ScrCmd_Unk0254",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"597": {
+"name": "ScrCmd_Unk0255",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"598": {
+"name": "ScrCmd_Unk0256",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"599": {
+"name": "ScrCmd_AccessoriesShop",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"600": {
+"name": "ScrCmd_Unk0258",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"601": {
+"name": "ScrCmd_Unk0259",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"602": {
+"name": "ScrCmd_Unk025A",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"603": {
+"name": "ScrCmd_Unk025B",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"604": {
+"name": "ScrCmd_Unk025C",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"605": {
+"name": "ScrCmd_Unk025D",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"606": {
+"name": "ScrCmd_Unk025E",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"607": {
+"name": "ScrCmd_Unk025F",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"608": {
+"name": "ScrCmd_AddSpecialGameStat",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"609": {
+"name": "ScrCmd_GetFashionName",
+"sizes": [
+1,
+2
+],
+"sure": true,
+"src": "c"
+},
+"610": {
+"name": "ScrCmd_CheckPokemonInParty",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"611": {
+"name": "ScrCmd_SetDeoxysForm",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"612": {
+"name": "ScrCmd_CheckBurmyForms",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"613": {
+"name": "ScrCmd_Unk0265",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"614": {
+"name": "ScrCmd_Unk0266",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"615": {
+"name": "ScrCmd_SlotMachine",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"616": {
+"name": "ScrCmd_GetHour",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"617": {
+"name": "ScrCmd_ShakeEvent",
+"sizes": [
+2,
+2,
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"618": {
+"name": "ScrCmd_BlinkEvent",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"619": {
+"name": "ScrCmd_CheckRegis",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"620": {
+"name": "ScrCmd_Unk026C",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"621": {
+"name": "ScrCmd_MessageUnown",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"622": {
+"name": "ScrCmd_CheckGBACartridge",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"623": {
+"name": "ScrCmd_ResetSpiritombTalkCounter",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"624": {
+"name": "ScrCmd_Unk0270",
+"sizes": [
+2,
+1
+],
+"sure": true,
+"src": "c"
+},
+"625": {
+"name": "ScrCmd_WriteWhiteRockInscription",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"626": {
+"name": "ScrCmd_GetWhiteRockInscription",
+"sizes": [
+1
+],
+"sure": true,
+"src": "c"
+},
+"627": {
+"name": "ScrCmd_BufferContestBackgroundName",
+"sizes": [
+1,
+2
+],
+"sure": true,
+"src": "c"
+},
+"628": {
+"name": "ScrCmd_HasEnoughCoinsImmediate",
+"sizes": [
+2,
+4
+],
+"sure": true,
+"src": "c"
+},
+"629": {
+"name": "ScrCmd_Unk0275",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"630": {
+"name": "ScrCmd_CanGiveCoins",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"631": {
+"name": "ScrCmd_Unk0277",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"632": {
+"name": "ScrCmd_GetPartyMonLevel",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"633": {
+"name": "ScrCmd_Unk0279",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"634": {
+"name": "ScrCmd_UseSunyshoreBinoculars",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"635": {
+"name": "ScrCmd_Unk027B",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"636": {
+"name": "ScrCmd_Unk027C",
+"sizes": [
+2,
+2,
+2,
+2
+],
+"sure": false,
+"src": "asm"
+},
+"637": {
+"name": "ScrCmd_BufferRandomTrendySaying",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"638": {
+"name": "ScrCmd_Unk027E",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"639": {
+"name": "ScrCmd_Unk027F",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"640": {
+"name": "ScrCmd_Unk0280",
+"sizes": [
+1,
+2,
+1,
+1
+],
+"sure": true,
+"src": "c"
+},
+"641": {
+"name": "ScrCmd_GetPartyMonContestCondition",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"642": {
+"name": "ScrCmd_CheckBirthday",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"643": {
+"name": "ScrCmd_SetVolume",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"644": {
+"name": "ScrCmd_CountSeenUnown",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"645": {
+"name": "ScrCmd_Unk0285",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"646": {
+"name": "ScrCmd_Unk0286",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"647": {
+"name": "ScrCmd_Unk0287",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"648": {
+"name": "ScrCmd_Unk0288",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"649": {
+"name": "ScrCmd_Unk0289",
+"sizes": [
+2,
+1,
+1
+],
+"sure": true,
+"src": "c"
+},
+"650": {
+"name": "ScrCmd_Unk028A",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"651": {
+"name": "ScrCmd_CheckEventValidity",
+"sizes": [
+1,
+2
+],
+"sure": true,
+"src": "c"
+},
+"652": {
+"name": "ScrCmd_ShowPartyPokemonPic",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"653": {
+"name": "ScrCmd_Unk028D",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"654": {
+"name": "ScrCmd_Unk028E",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"655": {
+"name": "ScrCmd_Unk028F",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"656": {
+"name": "ScrCmd_Unk0290",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"657": {
+"name": "ScrCmd_Unk0291",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"658": {
+"name": "ScrCmd_Unk0292",
+"sizes": [
+1,
+2
+],
+"sure": true,
+"src": "c"
+},
+"659": {
+"name": "ScrCmd_Unk0293",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"660": {
+"name": "ScrCmd_Unk0294",
+"sizes": [],
+"sure": false,
+"src": "asm"
+},
+"661": {
+"name": "ScrCmd_Unk0295",
+"sizes": [],
+"sure": true,
+"src": "asm"
+},
+"662": {
+"name": "ScrCmd_Unk0296",
+"sizes": [],
+"sure": true,
+"src": "asm"
+},
+"663": {
+"name": "ScrCmd_Unk0297",
+"sizes": [
+2
+],
+"sure": true,
+"src": "asm"
+},
+"664": {
+"name": "ScrCmd_Unk0298",
+"sizes": [
+2
+],
+"sure": true,
+"src": "asm"
+},
+"665": {
+"name": "ScrCmd_Unk0299",
+"sizes": [
+2
+],
+"sure": true,
+"src": "asm"
+},
+"666": {
+"name": "ScrCmd_Unk029A",
+"sizes": [
+2,
+2
+],
+"sure": false,
+"src": "asm"
+},
+"667": {
+"name": "ScrCmd_Unk029B",
+"sizes": [
+2,
+2,
+2,
+2
+],
+"sure": false,
+"src": "asm"
+},
+"668": {
+"name": "ScrCmd_Unk029C",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"669": {
+"name": "ScrCmd_Unk029D",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"670": {
+"name": "ScrCmd_Unk029E",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"671": {
+"name": "ScrCmd_ShakeCamera",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"672": {
+"name": "ScrCmd_Unk02A0",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"673": {
+"name": "ScrCmd_Unk02A1",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"674": {
+"name": "ScrCmd_Unk02A2",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"675": {
+"name": "ScrCmd_Unk02A3",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"676": {
+"name": "ScrCmd_Unk02A4",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"677": {
+"name": "ScrCmd_OpenTradeScreen",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"678": {
+"name": "ScrCmd_GetPrizeItemIdAndCost",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"679": {
+"name": "ScrCmd_Unk02A7",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"680": {
+"name": "ScrCmd_TakeCoinsAddress",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"681": {
+"name": "ScrCmd_HasEnoughCoinsAddress",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"682": {
+"name": "ScrCmd_CompareMysteryGiftEasyChatInput",
+"sizes": [
+2,
+2,
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"683": {
+"name": "ScrCmd_Unk02AB",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"684": {
+"name": "ScrCmd_ActivateMysteryGift",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"685": {
+"name": "ScrCmd_GetEventMovement",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"686": {
+"name": "ScrCmd_Unk02AE",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"687": {
+"name": "ScrCmd_Unk02AF",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"688": {
+"name": "ScrCmd_Unk02B0",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"689": {
+"name": "ScrCmd_Unk02B1",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"690": {
+"name": "ScrCmd_Unk02B2",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"691": {
+"name": "ScrCmd_GetSealName",
+"sizes": [
+1,
+2
+],
+"sure": true,
+"src": "c"
+},
+"692": {
+"name": "ScrCmd_LockAllEvents2",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"693": {
+"name": "ScrCmd_Unk02B5",
+"sizes": [
+2,
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"694": {
+"name": "ScrCmd_Unk02B6",
+"sizes": [
+2,
+1
+],
+"sure": true,
+"src": "c"
+},
+"695": {
+"name": "ScrCmd_CheckPartyForBadEgg",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"696": {
+"name": "ScrCmd_Unk02B8",
+"sizes": [
+2
+],
+"sure": true,
+"src": "asm"
+},
+"697": {
+"name": "ScrCmd_Unk02B9",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"698": {
+"name": "ScrCmd_Unk02BA",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"699": {
+"name": "ScrCmd_Unk02BB",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"700": {
+"name": "ScrCmd_Unk02BC",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"701": {
+"name": "ScrCmd_LegendaryBattle",
+"sizes": [
+2,
+2
+],
+"sure": true,
+"src": "c"
+},
+"702": {
+"name": "ScrCmd_GetTrainerCardLevel",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"703": {
+"name": "ScrCmd_DummyRideBike",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"704": {
+"name": "ScrCmd_Unk02C0",
+"sizes": [
+2
+],
+"sure": true,
+"src": "c"
+},
+"705": {
+"name": "ScrCmd_ShowSaveStats",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"706": {
+"name": "ScrCmd_HideSaveStats",
+"sizes": [],
+"sure": true,
+"src": "c"
+},
+"707": {
+"name": "ScrCmd_ScopeMode",
+"sizes": [
+1
+],
+"sure": true,
+"src": "c"
+},
+"708": {
+"name": "ScrCmd_GetItemNameWithIndefArticle",
+"sizes": [
+1,
+2
+],
+"sure": true,
+"src": "c"
+},
+"709": {
+"name": "ScrCmd_GetItemNamePlural",
+"sizes": [
+1,
+2
+],
+"sure": true,
+"src": "c"
+},
+"710": {
+"name": "ScrCmd_GetDecorationNameWithArticle",
+"sizes": [
+1,
+2
+],
+"sure": true,
+"src": "c"
+},
+"711": {
+"name": "ScrCmd_GetUndergroundTrapNameWithArticle",
+"sizes": [
+1,
+2
+],
+"sure": true,
+"src": "c"
+},
+"712": {
+"name": "ScrCmd_GetUndergroundItemNameWithArticle",
+"sizes": [
+1,
+2
+],
+"sure": true,
+"src": "c"
+},
+"713": {
+"name": "ScrCmd_Unk02C9",
+"sizes": [
+1,
+2,
+2,
+1
+],
+"sure": true,
+"src": "c"
+},
+"714": {
+"name": "ScrCmd_Unk02CA",
+"sizes": [
+1
+],
+"sure": true,
+"src": "c"
+},
+"715": {
+"name": "ScrCmd_GetFashionNameWithArticle",
+"sizes": [
+1,
+2
+],
+"sure": true,
+"src": "c"
+},
+"716": {
+"name": "ScrCmd_Unk02CC",
+"sizes": [
+1,
+2
+],
+"sure": true,
+"src": "c"
+},
+"717": {
+"name": "ScrCmd_GetSealNamePlural",
+"sizes": [
+1,
+2
+],
+"sure": true,
+"src": "c"
+},
+"718": {
+"name": "ScrCmd_CapitalizeFirstChar",
+"sizes": [
+1
+],
+"sure": true,
+"src": "c"
+},
+"719": {
+"name": "ScrCmd_Unk02CF",
+"sizes": [
+1
+],
+"sure": true,
+"src": "c"
+},
+"720": {
+"name": "ScrCmd_Unk02D0",
+"sizes": [
+1
+],
+"sure": true,
+"src": "c"
+}
+}

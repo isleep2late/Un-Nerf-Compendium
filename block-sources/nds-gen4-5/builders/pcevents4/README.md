@@ -53,6 +53,12 @@ it writes the picked card into slot 0, sets the slot mark, tags the card ID the 
 bits at 0 (D/P frees PGTs whose low bits match a deleted Wonder Card slot 1-3). Code and table go in the same ITCM cave
 (0x01FF8720), nothing in the ARM9 secure area. `--lang ENG` keeps only cards distributed in English.
 
+`--table-narc PATH` (Diamond and Pearl only; off by default, so every other output is unchanged): the PGTs go into a new
+last member of that NARC and only the card IDs stay in ITCM; the hook reads the picked PGT straight into slot 0 with the
+game's `ReadFromNarcMemberByIdPair` (0x02006548, found by code shape; the NARC id comes from the game's NARC list). The
+unified D/P default uses `fielddata/script/scr_seq_release.narc`, because the LIVE generator leaves too little ITCM for
+the 35-card table (cave 0x200 bytes instead of 0x25A0).
+
 ## Rebuild commands (run from this folder; BASE = the game's current Un-Nerf default output)
 ```
 python3 build_pce4.py BASE --out OUT.nds --bps Platinum_UnNerf_Full.PCEVENTS.bps --pkl ../../../../PKHaX/PKHeX.Core/Resources/legality/mgdb/wc4.pkl --table-out table.tsv

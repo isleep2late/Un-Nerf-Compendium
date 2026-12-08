@@ -1,6 +1,50 @@
 # Diamond / Pearl
-**UNTESTED BETA (built 2026-10-23; the Battle Tower checks pass on the melonDS core since 2026-12-07, see Core check;
-not played through and not run on hardware).**
+**UNTESTED BETA (one default, built 2026-12-08; checked on the melonDS core only, see "One default"; not played through
+and not run on hardware).**
+
+## One default (2026-12-08)
+
+`Diamond_UnNerf.xdelta` / `Pearl_UnNerf.xdelta` and `bps/*_UnNerf.bps` are the only patches for these games. There are no
+add-ons, mixes or variants any more: everything below is in the one patch. The older post-game drafts, caps, AllStarters,
+add-ons and PC-event layers are kept unchanged in `history/` (no catalog lists them; they do not apply to this output).
+
+The patch is built in one pass from the clean dump by `../block-sources/nds-gen4-5/builders/unified/dp.py`. Its `STEPS`
+list (top of the file) has one line per feature; comment a line out to build without it:
+
+| step | what |
+|---|---|
+| `UNNERF` | the 16 Un-Nerf sites below (`dp_unnerf.py`) |
+| `CATCHEVERY` | the other version's wild Pokemon, caught with the other version as origin (below) |
+| `TAKEALL` | every starter from Rowan's briefcase, both fossils, trading with yourself at the Oreburgh trader (below) |
+| `POSTGAME` | after the Champion: the 45 single TMs, vitamins and hidden TM/vitamin items come back, gift TMs and story gift items are given again, Cyrus's Master Ball (with a bag-full message), legendaries and statics return (Darkrai, Shaymin, Arceus, Giratina, Regigigas, Azelf, Uxie, Mesprit, Cresselia, Rotom, Dialga/Palkia), four "already caught" checks relaxed. Rebuilt from source over the take-all output (`../block-sources/nds-gen4-5/builders/postgame/dp/build_postgame.py`); it leaves the Lake Verity briefcase, Oreburgh trader and Underground edits alone |
+| `LEVEL255` | levels up to 255 (experience follows the growth curves); the summary and battle party screens show levels 128-255 |
+| `EVTOTAL` | the 510 EV total is lifted (vitamins and battle EVs; each stat still stops at 255) |
+| `FACILITY255` | Battle Tower singles and doubles: both sides at level 255 |
+| `FACILITYHACKMONS` | Battle Tower sets generated in the game (LIVE generator), 255 EVs per flagged stat |
+| `REMATCH` | after the Champion, leaders, Elite Four and Champion rebattle with LIVE type-themed teams; level ladder 100/100/150/200/250/255 by rematches won |
+| `PCEVENTS` | the Poke Mart deliveryman hands out every English-distributed Diamond/Pearl event (35 cards, one per card ID, each once) |
+| `GYMTEAMS` | first-fight leaders, Elite Four and Champion use MultiBot type-themed Hackmons teams |
+
+The deliveryman: after the Champion he first gives the Member Card, Oak's Letter and the Azure Flute (one per talk,
+until you hold each), then the PC event cards. The post-game draft's new-placement Manaphy Egg is left out, because the
+event table already carries the real Manaphy Egg cards.
+
+Levels and EVs: the level cap and the EV-total cap are bypassed in the patch; levels 128-255 show correctly on the summary
+screen (checked, Lv.200 and Lv.255).
+
+Checked (2026-12-08, libmds melonDS core and an ARM emulator, both games):
+* each patch (xdelta and BPS) re-applies to the clean dump and gives the output below; a second build gives the same bytes;
+* the patched ROM loads a save into the overworld and the deliveryman gives event cards (22 of 22 checks for Diamond;
+  Pearl 21 of 22: the one fail is the harness reading the party while the Manaphy Egg was being written; the saved
+  game holds the Manaphy);
+* the self-trade wrapper, the catch-every origin wrapper and the LIVE generator pass their unicorn tests from the
+  patched ROMs;
+* every gym leader, Elite Four member and the Champion read back with their new team;
+* the summary screen shows Lv.200 and Lv.255 (the same save on a build without LEVEL255 shows Lv.72 and Lv.127).
+Not checked: the post-game scripts after a real Champion win, a rematch battle, a Battle Tower battle with the
+generated sets, the take-all scripts in play, hardware.
+
+## Un-Nerf
 
 The Platinum Un-Nerf set (`../gen4_platinum/`) carried over to Pokemon Diamond and Pokemon Pearl (USA, Rev 5).
 It has not been played through. The Battle Tower checks were run on the melonDS core (see Core check below).
@@ -92,7 +136,7 @@ clause-4, level-1, level-2: the Tower does not reach them), link rulesets, Battl
 | `Pearl_UnNerf.xdelta` | the same for Pearl | `xdelta3 -d -s "<clean Pearl>.nds" Pearl_UnNerf.xdelta out.nds` |
 | `bps/Diamond_UnNerf.bps` | BPS, no metadata, same source and target as the xdelta | `flips --apply bps/Diamond_UnNerf.bps "<clean Diamond>.nds" out.nds` |
 | `bps/Pearl_UnNerf.bps` | the same for Pearl | `flips --apply bps/Pearl_UnNerf.bps "<clean Pearl>.nds" out.nds` |
-| `dp_unnerf.py` | the 16 Un-Nerf sites on your own `.nds`, Python 3 standard library only; it does not add the catch-every-Pokemon change, the patches above do | `python3 dp_unnerf.py game.nds` |
+| `dp_unnerf.py` | only the 16 Un-Nerf sites on your own `.nds`, Python 3 standard library only; the patches above carry every step of the one default | `python3 dp_unnerf.py game.nds` |
 
 `dp_unnerf.py` reads the game code (`ADAE` Diamond, `APAE` Pearl) and the revision byte (Rev 5 only), finds
 each site through the ROM's own header, FAT and overlay table, checks the original bytes of every site (by
@@ -106,12 +150,12 @@ it gives the Un-Nerf build without the catch-every-Pokemon change (Diamond `597a
 | | file | size | SHA-1 | CRC32 |
 |---|---|---|---|---|
 | Diamond input | `Pokemon - Diamond Version (USA) (Rev 5).nds` | 67108864 | `a46233d8b79a69ea87aa295a0efad5237d02841e` | `84427823` |
-| Diamond output | `Pokemon - Diamond Version (USA) (Rev 5) [Un-Nerf UNTESTED].nds` | 67108864 | `dd5bc37dd0d6e2f51edf9fcad14e5e3e201f02cc` | `598420CB` |
+| Diamond output | `Pokemon - Diamond Version (USA) (Rev 5) [Un-Nerf UNTESTED].nds` | 67108864 | `5359795cdb87f21555247dd43334308ffdb8e347` | `32A2E12B` |
 | Pearl input | `Pokemon - Pearl Version (USA) (Rev 5).nds` | 67108864 | `99083bf15ec7c6b81b4ba241ee10abd9e80999ac` | `E2D87EBF` |
-| Pearl output | `Pokemon - Pearl Version (USA) (Rev 5) [Un-Nerf UNTESTED].nds` | 67108864 | `d5dfa77796627a1b07525e8e3a8c87d3fdcf1acb` | `76A63C30` |
+| Pearl output | `Pokemon - Pearl Version (USA) (Rev 5) [Un-Nerf UNTESTED].nds` | 67108864 | `92443397bf53b7b76849b920818a285444c7c86c` | `23C724B0` |
 
 The BPS files refuse any other source CRC32. Diamond and Pearl patches are not interchangeable, and earlier
-revisions of either game are not supported.
+revisions of either game are not supported. The xdelta files are made with `xdelta3 -e -9 -B 134217728`.
 
 ## Take every choice and trade with yourself (2026-12-08, untested)
 
@@ -138,8 +182,6 @@ Checked: each patch applies to its clean dump and gives the output above; the or
 
 Builder: `../block-sources/nds-gen4-5/builders/exclusives-gen4/` (`exclusives4.py`, run on the `dp_unnerf.py` output).
 
-The `postgame-untested/` files that stack on the Un-Nerf build were made for the earlier output (`597a6f77...`, `861cffe7...`); they take that build, not this one. `delivery/` was rebuilt over the take-all output.
-
 ## Not in this set
 
 * **6-Pokemon Tower:** Platinum's 1-6 party widens Battle Tower arrays and cannot be an in-place edit; it is a
@@ -152,7 +194,3 @@ The `postgame-untested/` files that stack on the Un-Nerf build were made for the
   so it is not mapped.
 * **Other battle-rule restrictions:** the Platinum full build also drops the evolution, height and weight rules of
   its rule validator; those are not part of the Diamond / Pearl feature list and stay as they are.
-
-## Untested post-game draft (2026-12-01)
-
-`postgame-untested/` holds an **UNTESTED DRAFT**, written and built but never played. Post-game BPS patches for Diamond and Pearl Rev 5, on top of the Un-Nerf output above or from the clean dump: TMs and items come back, the deliveryman gives the event items and a Manaphy Egg, legendaries come back. Nothing above in this README changes. Those post-game patches were built on the earlier 15-site Un-Nerf output (`382215d7...` / `d625d95f...`) and were not rebuilt: they do not carry clause-6, and the `_over_UnNerf` ones refuse the new output. Read `postgame-untested/README.md` first and keep a backup of your save.
