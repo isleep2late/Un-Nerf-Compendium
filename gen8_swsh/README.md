@@ -34,27 +34,32 @@ Both parts are needed.
 
 - **RomFS** `catch_every/data_table.gfpak.bps`: apply to your own clean 1.3.1
   `romfs/bin/archive/field/resident/data_table.gfpak` (the same file in both games; SHA-1 5efd7dcf...,
-  result 6dd6de7e...) and put the result at that path in a LayeredFS `romfs/` folder for each game. In
+  result 472f99c7...) and put the result at that path in a LayeredFS `romfs/` folder for each game. In
   the four wild tables (`encount_k`/`encount_t` hidden, `encount_symbol_k`/`encount_symbol_t` overworld),
   each game gets the other version's wild-only species on the same zone and weather, in a slot whose
-  species is a duplicate there or still found elsewhere (441 slots); the slot keeps its own level range,
+  species is a duplicate there or still found elsewhere (459 slots); the slot keeps its own level range,
   which lies inside the other version's range for that zone and weather.
 - **ExeFS** `<title>/CatchEvery/exefs/` (`catchevery.pchtxt`, or the `<build id>.ips` for Atmosphere):
   `CoreParam::SetCassetteVersion` (0x778A70, the setter behind every "set from capture / egg / ..."
   routine) first reads the species and, when the incoming version is this game and the species is one
   only the other game has (Sword gives Shield origin to 15 species, Shield gives Sword origin to 17;
-  a 1024-byte species table at 0x24DA400 in the rodata page padding), passes the other version. The
-  code sits in the wrapper's own padding and eight 8-byte padding gaps of the neighbouring wrappers
-  (0x778A88 to 0x778BC8), chained by branches, because the .text page padding is full once the
-  LEVEL255, FACILITY255 and FACILITYHACKMONS add-ons are in; none of their rows overlap.
-- Left out on purpose: Throh and Sawk (each game has the other one as an in-game trade, which this hook
-  would mislabel) and the form-only differences (Galarian Darmanitan, Meowstic, Alcremie), which need a
-  form check. Species the Max Lair already gives both games are not moved either.
+  a table of 900 u32 form masks at 0x24DA170 in the rodata page padding, indexed by species and
+  tested with the form from `GetFormNo` 0x7783C0), passes the other version. The code sits in the
+  wrapper's own padding and sixteen 8-byte padding gaps of the neighbouring wrappers (0x778A88 to
+  0x7793C8), chained by branches, because the .text page padding is full once the LEVEL255, FACILITY255
+  and FACILITYHACKMONS add-ons are in; none of their rows overlap.
+- Forms: Meowstic is placed (female in Sword, male in Shield, levels 36-40 and 40-45 only, the ranges
+  PKHeX knows) and flips by form. Galarian Darmanitan and the Alcremie forms of the other version are
+  in the mask too, but have no wild slot in either game (raid or gift only), so nothing places them.
+- Left out: Throh and Sawk. Each game has the other one as an in-game trade; skipping a Pokemon that
+  already carries a trade OT or met location was not proven (the order in which the trade path sets
+  OT, met data and version was not traced), so they are neither placed nor flipped. Species the Max
+  Lair already gives both games are not moved either.
 
-Proof (host only): the patched setter run in Unicorn from a real call site for species 0-1023 and three
+Proof (host only): the patched setter run in Unicorn from a real call site for species 0-899, forms 0-9 and three
 incoming versions: only the listed species flip, only when the incoming version is the game's own; the
-retail code never flips. PKHeX: 52 of 52 placed species/level ranges are legal with the other version as
-origin, and all 52 are illegal with the host version (negative control).
+retail code never flips. PKHeX: 56 of 56 placed species/form/level ranges are legal with the other version as
+origin, and all 56 are illegal with the host version (negative control).
 
 ## Install (Eden / Yuzu LayeredFS)
 
