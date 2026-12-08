@@ -43,9 +43,10 @@ Both parts are needed.
   `CoreParam::SetCassetteVersion` (0x778A70, the setter behind every "set from capture / egg / ..."
   routine) first reads the species and, when the incoming version is this game and the species is one
   only the other game has (Sword gives Shield origin to 15 species, Shield gives Sword origin to 17;
-  a 1024-byte species table at 0x24DA400 in the rodata page padding), passes the other version. Code
-  sits in the wrapper's own padding and two gaps of the .text page (0x1900FA8, 0x1900FEC) left free
-  by the LEVEL255 and FACILITY255 add-ons, so they still stack.
+  a 1024-byte species table at 0x24DA400 in the rodata page padding), passes the other version. The
+  code sits in the wrapper's own padding and eight 8-byte padding gaps of the neighbouring wrappers
+  (0x778A88 to 0x778BC8), chained by branches, because the .text page padding is full once the
+  LEVEL255, FACILITY255 and FACILITYHACKMONS add-ons are in; none of their rows overlap.
 - Left out on purpose: Throh and Sawk (each game has the other one as an in-game trade, which this hook
   would mislabel) and the form-only differences (Galarian Darmanitan, Meowstic, Alcremie), which need a
   form check. Species the Max Lair already gives both games are not moved either.

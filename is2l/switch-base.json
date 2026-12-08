@@ -29,7 +29,7 @@
      "mod": "CatchEvery",
      "name": "catchevery.pchtxt",
      "path": "gen8_swsh/0100ABF008968000/CatchEvery/exefs/catchevery.pchtxt",
-     "sha256": "badc26aaf7f91527144b5424b28ab6eed69df75ea1d2b74da5d822fb654533fc"
+     "sha256": "49d0d947ae94144039060ceb6762c34b54b21a853d6f73c6466aac4bcd643168"
     }
    ]
   },
@@ -61,7 +61,7 @@
      "mod": "CatchEvery",
      "name": "catchevery.pchtxt",
      "path": "gen8_swsh/01008DB008C2C000/CatchEvery/exefs/catchevery.pchtxt",
-     "sha256": "bc5b5c63452ba0c244ee2098dfada19b4912d36e5dafe53e766c9e6914c4f9e8"
+     "sha256": "fc9227314ed6c687b3c0ab7ca26383d22ea45ca1ae858aeca568f0d6b77775d0"
     }
    ]
   },
