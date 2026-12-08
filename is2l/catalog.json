@@ -67,25 +67,25 @@
         },
         {
           "path": "gen3_emerald/3_Emerald_Full_Hackmons_v3.ips",
-          "sha256": "59d819d262a6b508ed582d4fc6053d2e713929cd6d8ac4cfe4f43da25c3a2498",
-          "size": 2142,
+          "sha256": "6fd0d849b6b39f7ff8b5021cde44fe5304dd866142603f6e9a6bf7d4aa1f5214",
+          "size": 2589,
           "result": {
-            "sha1": "43d074dd0bfa1fb179afd432312e94107992010e",
-            "crc32": "BCD88D19",
+            "sha1": "f66390746e0bed03f67138f00da4ed72850278c9",
+            "crc32": "B3925F32",
             "size": 16777216
           },
           "records": {
-            "count": 88,
-            "bytes": 1694,
+            "count": 93,
+            "bytes": 2116,
             "first_offset": 241000,
-            "end_offset": 14991536
+            "end_offset": 14995865
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "live_safe": true,
           "length_preserving": true,
-          "description": "Everything: patch 1 + patch 2 + the flash save-reliability fix; in-place code edits only. Rebuilt 2026-12-08 with take-all choices (untested): every starter in Birch's bag, all three Johto starters, both Mirage Tower fossils, both bikes, the DEEPSEA TOOTH and SCALE can all be taken (a full party sends a Pokemon to the PC box, a full box or bag refuses and the offer stays), and with no link partner the Cable Club trade counter offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. Rebuilt 2026-12-08 with catch every Pokemon (untested): SURSKIT, MEDITITE, MEDICHAM, ROSELIA, ZANGOOSE, LUNATONE and DUSCLOPS, which Ruby or Sapphire has wild and Emerald lacks, are also wild on the same maps at the Ruby or Sapphire levels and are caught as Ruby or Sapphire Pokemon (legal in PKHeX), and LATIAS and LATIOS are both rare on Route 120 at level 40 as Emerald roamers.",
+          "description": "Everything: patch 1 + patch 2 + the flash save-reliability fix; in-place code edits only. Rebuilt 2026-12-08 with take-all choices (untested): every starter in Birch's bag, all three Johto starters, both Mirage Tower fossils, both bikes, the DEEPSEA TOOTH and SCALE can all be taken (a full party sends a Pokemon to the PC box, a full box or bag refuses and the offer stays), and with no link partner the Cable Club trade counter offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. Rebuilt 2026-12-08 with catch every Pokemon (untested): SURSKIT, MEDITITE, MEDICHAM, ROSELIA, ZANGOOSE, LUNATONE and DUSCLOPS, which Ruby or Sapphire has wild and Emerald lacks, are also wild on the same maps at the Ruby or Sapphire levels and are caught as Ruby or Sapphire Pokemon (legal in PKHeX), and LATIAS and LATIOS are both rare on Route 120 at level 40 as Emerald roamers. Rebuilt 2026-12-08 with the event islands (untested): after the Hall of Fame the Mystery Gift man gives the EON TICKET, AURORA TICKET, MYSTIC TICKET and OLD SEA MAP (each once; a full bag refuses and the rest stay), and Mirage Island is there every day.",
           "container_note": "Classic IPS (24-bit offsets), in-place code edits only: no RLE, no truncation trailer, every record inside the 16 MiB image; the code cave at 0x37F260 lies in zero space. Same records for the No-Intro and the owner's dump (the README's md5 base).",
           "published_in": null
         },
@@ -139,25 +139,25 @@
       "files": [
         {
           "path": "gen3_frlg/1_FireRed_UnNerf.ips",
-          "sha256": "debe5cb917a0b632f397cd33866ab0de7fc56818bb77786831af0b0b755d15a6",
-          "size": 2599,
+          "sha256": "0bd7c4908b9d7176487c3f2e71eb73a10db6e037b5ccb20f8041cc7a89207864",
+          "size": 2987,
           "result": {
-            "sha1": "bb94ff918d7f0d93030f36d3e366a8c4c557d9eb",
-            "crc32": "0F59B66D",
+            "sha1": "ba92a4a09bc847a6f719810b58547e75bff78f81",
+            "crc32": "B011A033",
             "size": 16777216
           },
           "records": {
-            "count": 217,
-            "bytes": 1506,
+            "count": 222,
+            "bytes": 1869,
             "first_offset": 78164,
-            "end_offset": 13185240
+            "end_offset": 13189466
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Everything: the Union Room level-30 limit lifted (inviting or accepting a battle, and the party menu), the unreachable Battle Tower's level-50 cap, ban list and Species/Item Clause opened, the Soul Dew gate removed, and any ability from PK3 byte 0x1E (2-77, set in PKHaX); in-place code edits. Rebuilt 2026-12-08 with take-all choices (untested): every starter in Oak's lab, both Mt. Moon fossils, both Fighting Dojo Pokemon, and the Celadon EEVEE 5 times can all be taken (a full party sends a Pokemon to the PC box, a full box or bag refuses and the offer stays), and with no link partner the Cable Club trade counter offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. Rebuilt 2026-12-08 with catch every Pokemon (untested): each LeafGreen exclusive is also wild on the maps where LeafGreen has it, at the LeafGreen levels, and is caught as a LeafGreen Pokemon (legal in PKHeX).",
-          "container_note": "Classic IPS (24-bit offsets), in-place edits only: 217 records, 1506 bytes, no RLE, no truncation trailer, every record inside the 16 MiB image; the any-ability code sits in sUnusedWater (0x3E4874, 4 KiB of unreferenced data). Not live-safe: the recipe's live-safe subset is F1-F5 and the any-ability code (F6) is next boot only.",
+          "description": "Everything: the Union Room level-30 limit lifted (inviting or accepting a battle, and the party menu), the unreachable Battle Tower's level-50 cap, ban list and Species/Item Clause opened, the Soul Dew gate removed, and any ability from PK3 byte 0x1E (2-77, set in PKHaX); in-place code edits. Rebuilt 2026-12-08 with take-all choices (untested): every starter in Oak's lab, both Mt. Moon fossils, both Fighting Dojo Pokemon, and the Celadon EEVEE 5 times can all be taken (a full party sends a Pokemon to the PC box, a full box or bag refuses and the offer stays), and with no link partner the Cable Club trade counter offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. Rebuilt 2026-12-08 with catch every Pokemon (untested): each LeafGreen exclusive is also wild on the maps where LeafGreen has it, at the LeafGreen levels, and is caught as a LeafGreen Pokemon (legal in PKHeX). Rebuilt 2026-12-08 with the event islands (untested): after the Hall of Fame the Mystery Gift man gives the MYSTIC TICKET and AURORA TICKET (each once; a full bag refuses and the ticket stays).",
+          "container_note": "Classic IPS (24-bit offsets), in-place edits only: 222 records, 1869 bytes, no RLE, no truncation trailer, every record inside the 16 MiB image; the any-ability code sits in sUnusedWater (0x3E4874, 4 KiB of unreferenced data). Not live-safe: the recipe's live-safe subset is F1-F5 and the any-ability code (F6) is next boot only.",
           "published_in": null
         },
         {
@@ -185,18 +185,18 @@
         },
         {
           "path": "gen3_frlg/bps/FireRed_UnNerf.bps",
-          "sha256": "45409d68f6e75f9ed27b6762db0be4832ae489057c7458f48c58c021e62ec2b1",
-          "size": 2137,
+          "sha256": "53827a116212c10ed3958e0891ce054f1d8d9ba58d9b867b8b561435cd1540e8",
+          "size": 2514,
           "result": {
-            "sha1": "bb94ff918d7f0d93030f36d3e366a8c4c557d9eb",
-            "crc32": "0F59B66D",
+            "sha1": "ba92a4a09bc847a6f719810b58547e75bff78f81",
+            "crc32": "B011A033",
             "size": 16777216
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Everything, as in 1_FireRed_UnNerf.ips, as a BPS that checks the CRC-32 of the file it is applied to. Rebuilt 2026-12-08 with take-all choices (untested): every starter in Oak's lab, both Mt. Moon fossils, both Fighting Dojo Pokemon, and the Celadon EEVEE 5 times can all be taken (a full party sends a Pokemon to the PC box, a full box or bag refuses and the offer stays), and with no link partner the Cable Club trade counter offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. Rebuilt 2026-12-08 with catch every Pokemon (untested): each LeafGreen exclusive is also wild on the maps where LeafGreen has it, at the LeafGreen levels, and is caught as a LeafGreen Pokemon (legal in PKHeX).",
+          "description": "Everything, as in 1_FireRed_UnNerf.ips, as a BPS that checks the CRC-32 of the file it is applied to. Rebuilt 2026-12-08 with take-all choices (untested): every starter in Oak's lab, both Mt. Moon fossils, both Fighting Dojo Pokemon, and the Celadon EEVEE 5 times can all be taken (a full party sends a Pokemon to the PC box, a full box or bag refuses and the offer stays), and with no link partner the Cable Club trade counter offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. Rebuilt 2026-12-08 with catch every Pokemon (untested): each LeafGreen exclusive is also wild on the maps where LeafGreen has it, at the LeafGreen levels, and is caught as a LeafGreen Pokemon (legal in PKHeX). Rebuilt 2026-12-08 with the event islands (untested): after the Hall of Fame the Mystery Gift man gives the MYSTIC TICKET and AURORA TICKET (each once; a full bag refuses and the ticket stays).",
           "container_note": "BPS keyed by CRC-32 to the clean rev 0 dump (source DD88761C, target 49855BCB); same size in and out.",
           "published_in": null
         }
@@ -224,25 +224,25 @@
       "files": [
         {
           "path": "gen3_frlg/1_LeafGreen_UnNerf.ips",
-          "sha256": "8b56432b6f174d0459b9e574237089ee79dbf5048a9c72df3d236c52eb193bc6",
-          "size": 2599,
+          "sha256": "e354f3fa476b09f7011db71540f379603fdc94c4f7230e7237df9925a1402498",
+          "size": 2987,
           "result": {
-            "sha1": "153b01f30a574dde29131633e14b9e404986be53",
-            "crc32": "CD50C7D9",
+            "sha1": "90f68422d39b108c6ef46fa6bca3a560ff5d9fa1",
+            "crc32": "1BC891C0",
             "size": 16777216
           },
           "records": {
-            "count": 216,
-            "bytes": 1511,
+            "count": 221,
+            "bytes": 1874,
             "first_offset": 78164,
-            "end_offset": 13185240
+            "end_offset": 13189466
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Everything: the Union Room level-30 limit lifted (inviting or accepting a battle, and the party menu), the unreachable Battle Tower's level-50 cap, ban list and Species/Item Clause opened, the Soul Dew gate removed, and any ability from PK3 byte 0x1E (2-77, set in PKHaX); in-place code edits. Rebuilt 2026-12-08 with take-all choices (untested): every starter in Oak's lab, both Mt. Moon fossils, both Fighting Dojo Pokemon, and the Celadon EEVEE 5 times can all be taken (a full party sends a Pokemon to the PC box, a full box or bag refuses and the offer stays), and with no link partner the Cable Club trade counter offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. Rebuilt 2026-12-08 with catch every Pokemon (untested): each FireRed exclusive is also wild on the maps where FireRed has it, at the FireRed levels, and is caught as a FireRed Pokemon (legal in PKHeX).",
-          "container_note": "Classic IPS (24-bit offsets), in-place edits only: 216 records, 1511 bytes, no RLE, no truncation trailer, every record inside the 16 MiB image; the any-ability code sits in sUnusedWater (0x3E46B0, 4 KiB of unreferenced data). Not live-safe: the recipe's live-safe subset is F1-F5 and the any-ability code (F6) is next boot only.",
+          "description": "Everything: the Union Room level-30 limit lifted (inviting or accepting a battle, and the party menu), the unreachable Battle Tower's level-50 cap, ban list and Species/Item Clause opened, the Soul Dew gate removed, and any ability from PK3 byte 0x1E (2-77, set in PKHaX); in-place code edits. Rebuilt 2026-12-08 with take-all choices (untested): every starter in Oak's lab, both Mt. Moon fossils, both Fighting Dojo Pokemon, and the Celadon EEVEE 5 times can all be taken (a full party sends a Pokemon to the PC box, a full box or bag refuses and the offer stays), and with no link partner the Cable Club trade counter offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. Rebuilt 2026-12-08 with catch every Pokemon (untested): each FireRed exclusive is also wild on the maps where FireRed has it, at the FireRed levels, and is caught as a FireRed Pokemon (legal in PKHeX). Rebuilt 2026-12-08 with the event islands (untested): after the Hall of Fame the Mystery Gift man gives the MYSTIC TICKET and AURORA TICKET (each once; a full bag refuses and the ticket stays).",
+          "container_note": "Classic IPS (24-bit offsets), in-place edits only: 221 records, 1874 bytes, no RLE, no truncation trailer, every record inside the 16 MiB image; the any-ability code sits in sUnusedWater (0x3E46B0, 4 KiB of unreferenced data). Not live-safe: the recipe's live-safe subset is F1-F5 and the any-ability code (F6) is next boot only.",
           "published_in": null
         },
         {
@@ -270,18 +270,18 @@
         },
         {
           "path": "gen3_frlg/bps/LeafGreen_UnNerf.bps",
-          "sha256": "bf397041a0f28280c680edb54df7f58bd3696cfdd9d3b524b4b890a299918df7",
-          "size": 2140,
+          "sha256": "62a9548be9ca4c83eabecae8e175b408c0cd4eabbe5d0d3406e1a6afcb4db038",
+          "size": 2517,
           "result": {
-            "sha1": "153b01f30a574dde29131633e14b9e404986be53",
-            "crc32": "CD50C7D9",
+            "sha1": "90f68422d39b108c6ef46fa6bca3a560ff5d9fa1",
+            "crc32": "1BC891C0",
             "size": 16777216
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Everything, as in 1_LeafGreen_UnNerf.ips, as a BPS that checks the CRC-32 of the file it is applied to. Rebuilt 2026-12-08 with take-all choices (untested): every starter in Oak's lab, both Mt. Moon fossils, both Fighting Dojo Pokemon, and the Celadon EEVEE 5 times can all be taken (a full party sends a Pokemon to the PC box, a full box or bag refuses and the offer stays), and with no link partner the Cable Club trade counter offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. Rebuilt 2026-12-08 with catch every Pokemon (untested): each FireRed exclusive is also wild on the maps where FireRed has it, at the FireRed levels, and is caught as a FireRed Pokemon (legal in PKHeX).",
+          "description": "Everything, as in 1_LeafGreen_UnNerf.ips, as a BPS that checks the CRC-32 of the file it is applied to. Rebuilt 2026-12-08 with take-all choices (untested): every starter in Oak's lab, both Mt. Moon fossils, both Fighting Dojo Pokemon, and the Celadon EEVEE 5 times can all be taken (a full party sends a Pokemon to the PC box, a full box or bag refuses and the offer stays), and with no link partner the Cable Club trade counter offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. Rebuilt 2026-12-08 with catch every Pokemon (untested): each FireRed exclusive is also wild on the maps where FireRed has it, at the FireRed levels, and is caught as a FireRed Pokemon (legal in PKHeX). Rebuilt 2026-12-08 with the event islands (untested): after the Hall of Fame the Mystery Gift man gives the MYSTIC TICKET and AURORA TICKET (each once; a full bag refuses and the ticket stays).",
           "container_note": "BPS keyed by CRC-32 to the clean rev 0 dump (source D69C96CC, target 8D5D5273); same size in and out.",
           "published_in": null
         }
@@ -2791,34 +2791,34 @@
       "files": [
         {
           "path": "gen2_crystal/Crystal_UnNerf.ips",
-          "sha256": "e1d991b6c4f4a758cb28b536ebf047b04dfe30aba0e9f4594b3ac17ce277c3c5",
-          "size": 17358,
+          "sha256": "6cc4b3c10fbffcb38d45296aa884a1c6b87ce5c43a0000a6a6e3e22e63dc03bc",
+          "size": 19939,
           "result": {
-            "sha1": "3d2336a97e483a59f28db87e277ef83062486b1b",
-            "crc32": "BD6C1AA6",
+            "sha1": "2fce923c582468343f3ab7c778cec043f9e29032",
+            "crc32": "55B8F68B",
             "size": 2097152
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Pikachu can learn Surf and Fly, the Battle Tower accepts any three Pokemon in every room, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. In Crystal the Day-Care man gives one ODD EGG of each of the 7 species, one per talk; the Pokemon Gold or Silver has in the wild and Crystal lacks (Mareep, Flaaffy, Girafarig, Mankey, Primeape, Vulpix) are also wild on the same maps (untested; the Pokemon that need a Gen 1 game are unchanged)",
+          "description": "Pikachu can learn Surf and Fly, the Battle Tower accepts any three Pokemon in every room, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. In Crystal the Day-Care man gives one ODD EGG of each of the 7 species, one per talk; the Pokemon Gold or Silver has in the wild and Crystal lacks (Mareep, Flaaffy, Girafarig, Mankey, Primeape, Vulpix) are also wild on the same maps (untested; the Pokemon that need a Gen 1 game are unchanged) After the Elite Four the GS Ball event runs (Goldenrod Pokemon Center, Kurt, the Ilex Forest shrine CELEBI), as on the 3DS Virtual Console (untested).",
           "published_in": null
         },
         {
           "path": "gen2_crystal/bps/Crystal_UnNerf.bps",
-          "sha256": "99be6ea1c0086a42503b197ba17f692d641f4997fbc608443a00d5815ac26766",
-          "size": 4732,
+          "sha256": "a33e1c8547d8a17b2202aaa5c20fdd88b6ff32694111c4d2190464d9e2070b87",
+          "size": 17770,
           "result": {
-            "sha1": "3d2336a97e483a59f28db87e277ef83062486b1b",
-            "crc32": "BD6C1AA6",
+            "sha1": "2fce923c582468343f3ab7c778cec043f9e29032",
+            "crc32": "55B8F68B",
             "size": 2097152
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Pikachu can learn Surf and Fly, the Battle Tower accepts any three Pokemon in every room, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. In Crystal the Day-Care man gives one ODD EGG of each of the 7 species, one per talk; the Pokemon Gold or Silver has in the wild and Crystal lacks (Mareep, Flaaffy, Girafarig, Mankey, Primeape, Vulpix) are also wild on the same maps (untested; the Pokemon that need a Gen 1 game are unchanged)",
+          "description": "Pikachu can learn Surf and Fly, the Battle Tower accepts any three Pokemon in every room, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. In Crystal the Day-Care man gives one ODD EGG of each of the 7 species, one per talk; the Pokemon Gold or Silver has in the wild and Crystal lacks (Mareep, Flaaffy, Girafarig, Mankey, Primeape, Vulpix) are also wild on the same maps (untested; the Pokemon that need a Gen 1 game are unchanged) After the Elite Four the GS Ball event runs (Goldenrod Pokemon Center, Kurt, the Ilex Forest shrine CELEBI), as on the 3DS Virtual Console (untested).",
           "published_in": null
         }
       ],
@@ -2846,34 +2846,34 @@
       "files": [
         {
           "path": "gen2_crystal/Crystal11_UnNerf.ips",
-          "sha256": "32459dbb68cc9f6249cf3eac1ed837bd69740d5e7b430916efef5d4ef4f4126f",
-          "size": 17358,
+          "sha256": "f6cd2c42207432268d54b812ac3be51dac3caf73070de05da7cc69d1e0106d56",
+          "size": 19938,
           "result": {
-            "sha1": "023fa31bb585705cd81c6ad1ba6253b6755b144f",
-            "crc32": "9B2957BD",
+            "sha1": "1e87ee4e80a1c1b55b9409bbaff66e93bf4218bc",
+            "crc32": "DCAE4022",
             "size": 2097152
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Pikachu can learn Surf and Fly, the Battle Tower accepts any three Pokemon in every room, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. In Crystal the Day-Care man gives one ODD EGG of each of the 7 species, one per talk; the Pokemon Gold or Silver has in the wild and Crystal lacks (Mareep, Flaaffy, Girafarig, Mankey, Primeape, Vulpix) are also wild on the same maps (untested; the Pokemon that need a Gen 1 game are unchanged)",
+          "description": "Pikachu can learn Surf and Fly, the Battle Tower accepts any three Pokemon in every room, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. In Crystal the Day-Care man gives one ODD EGG of each of the 7 species, one per talk; the Pokemon Gold or Silver has in the wild and Crystal lacks (Mareep, Flaaffy, Girafarig, Mankey, Primeape, Vulpix) are also wild on the same maps (untested; the Pokemon that need a Gen 1 game are unchanged) After the Elite Four the GS Ball event runs (Goldenrod Pokemon Center, Kurt, the Ilex Forest shrine CELEBI), as on the 3DS Virtual Console (untested).",
           "published_in": null
         },
         {
           "path": "gen2_crystal/bps/Crystal11_UnNerf.bps",
-          "sha256": "c2dd7572f4eb97709a9da383443d938e2b5347387ec7381ceba134f176bafce6",
-          "size": 4732,
+          "sha256": "9360c8308d610db9322f7789a2cc000768d289d69d158caaae6adb73df4daf7d",
+          "size": 17769,
           "result": {
-            "sha1": "023fa31bb585705cd81c6ad1ba6253b6755b144f",
-            "crc32": "9B2957BD",
+            "sha1": "1e87ee4e80a1c1b55b9409bbaff66e93bf4218bc",
+            "crc32": "DCAE4022",
             "size": 2097152
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Pikachu can learn Surf and Fly, the Battle Tower accepts any three Pokemon in every room, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. In Crystal the Day-Care man gives one ODD EGG of each of the 7 species, one per talk; the Pokemon Gold or Silver has in the wild and Crystal lacks (Mareep, Flaaffy, Girafarig, Mankey, Primeape, Vulpix) are also wild on the same maps (untested; the Pokemon that need a Gen 1 game are unchanged)",
+          "description": "Pikachu can learn Surf and Fly, the Battle Tower accepts any three Pokemon in every room, and wild and hatched Pokemon can know Pokemon Center New York moves. Rebuilt 2026-12-08 from the block sources (untested): every Elm's lab starter ball can be taken and Bill's EEVEE 5 times (a full party sends it to the PC box, a full box refuses), and with no link partner the Cable Club receptionist offers a trade with yourself: the chosen Pokemon comes back and a trade evolution happens. In Crystal the Day-Care man gives one ODD EGG of each of the 7 species, one per talk; the Pokemon Gold or Silver has in the wild and Crystal lacks (Mareep, Flaaffy, Girafarig, Mankey, Primeape, Vulpix) are also wild on the same maps (untested; the Pokemon that need a Gen 1 game are unchanged) After the Elite Four the GS Ball event runs (Goldenrod Pokemon Center, Kurt, the Ilex Forest shrine CELEBI), as on the 3DS Virtual Console (untested).",
           "published_in": null
         }
       ],

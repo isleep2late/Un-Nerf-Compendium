@@ -1,6 +1,23 @@
 # Gen 2 - Pokemon Crystal: Battle Tower rules removed and auto-level, Pikachu Surf and Fly, New York moves
 **UNTESTED BETA (build 4, 2026-11-23; no person has played a patched game yet).**
 
+## 2026-12-08 update: the GS Ball event after the Elite Four (untested, owner waived testing)
+
+The default Crystal 1.0 and 1.1 patches now carry the GS Ball gate (`UnNerfGSBallGate`, until now only in the
+`all_optin` and `elm_everstone` variants). Once you have beaten the Elite Four, walking into the Goldenrod Pokemon
+Center brings the receptionist with the GS BALL, as on the 3DS Virtual Console; give it to Kurt in Azalea Town, then
+put it in the Ilex Forest shrine and CELEBI appears. The rest of the chain is the cartridge's own script, so the GS
+BALL is given once. Before the Elite Four nothing changes.
+
+| Game | Output SHA-1 | Output CRC32 |
+|---|---|---|
+| Crystal 1.0 | `2fce923c582468343f3ab7c778cec043f9e29032` | `55B8F68B` |
+| Crystal 1.1 | `1e87ee4e80a1c1b55b9409bbaff66e93bf4218bc` | `DCAE4022` |
+
+Checked: the block-source tree without the gate rebuilds the previous outputs byte for byte; with it, 36 (1.0) and 37
+(1.1) bytes change: the gate routine, the call in `BattleTowerAction_GSBall`, and the header and Pokemon Stadium 2
+checksums. Each patch applies to its clean input and gives the output above. Not checked: playing it.
+
 ## 2026-12-08 update: catch the Gold and Silver Pokemon Crystal lacks (untested, owner waived testing)
 
 The default Crystal 1.0 and 1.1 patches now put the Pokemon that Gold or Silver has in the wild and Crystal has nowhere
@@ -10,7 +27,7 @@ wild encounter tables change; each Pokemon takes one slot from a Pokemon that is
 that map, except Mareep on Route 42 in the morning and day (marked *): it takes a Spearow slot, and Spearow is then no
 longer on Route 42 but is still on many other routes. Crystal records where and at what level a Pokemon was caught but
 not the game, so a caught Pokemon looks like one caught in Crystal on that map. The Pokemon that only come from a Gen 1
-game and Celebi outside the GS Ball event are unchanged.
+game are unchanged; Celebi comes from the GS Ball event, which the default patches now open (below).
 
 The edited tables are in `block-sources/gb-gen2/crystal/pokecrystal/overlay/data/wild/`, written by
 `block-sources/gb-gen2/tools/gen2_catch_all.py c <pokegold tree> <pokecrystal tree> <out>` from the pret tables.

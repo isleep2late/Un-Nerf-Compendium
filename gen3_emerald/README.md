@@ -62,7 +62,7 @@ Modified files from PKHeX master (net10): `PK3.cs`, `G3PKM.cs`, `EditPK3.cs`, `P
 
 `3_Emerald_Full_Hackmons_v3.ips` now also carries: all three Hoenn starters from Birch's bag, all three Johto starters in Birch's lab, both Mirage Tower fossils (the tower falls after the second; the Desert Underpass still gives one more), both of Rydel's bikes, and both DEEPSEA items. Output SHA-1 `836d5e74d096d117754b2508ccf8166dffa16e11`, CRC32 `CE77E42F`.
 
-`Emerald_UnNerf_Full.xdelta` and `bps/Emerald_UnNerf_Full.*` are a rebuilt ROM whose scripts sit at other addresses, so they are unchanged and do not have these features yet.
+`Emerald_UnNerf_Full.xdelta` and `bps/Emerald_UnNerf_Full.*` are a rebuilt ROM whose scripts sit at other addresses, so they are unchanged and do not have these features (nor the event islands below) yet.
 
 Every one-of-N choice can be taken in full: the gift is added, never swapped (a full party sends a Pokemon to the PC box; a full box or a full bag pocket refuses and the offer stays).
 
@@ -88,3 +88,16 @@ Builder: `block-sources/gba-gen3/builders/takeall/` (`build_unc.py`, `choices.py
 Output SHA-1 `43d074dd0bfa1fb179afd432312e94107992010e`, CRC32 `BCD88D19`. Checked: the patch applies to the clean dump and gives that output; the hook was run on the patched ROM code in an ARM emulator for every added species and the Pokemon it made passed PKHeX legality. Not checked: playing it. With a CUTE CHARM lead, Emerald's wild code can give these Pokemon a Cute Charm PID, which PKHeX may not accept for a Ruby or Sapphire Pokemon (only the plain path was checked); lead with another ability for these.
 
 Builder: `block-sources/gba-gen3/builders/exclusives/`.
+
+## Event islands and Mirage Island (2026-12-08, untested)
+
+`3_Emerald_Full_Hackmons_v3.ips` now also opens every event island:
+
+- **The Mystery Gift man hands out the tickets.** After the Hall of Fame he stands upstairs in every Pokemon Center while a ticket is still to give. Talk to him and he gives the EON TICKET (Southern Island: LATIOS or LATIAS), AURORA TICKET (Birth Island: DEOXYS), MYSTIC TICKET (Navel Rock: LUGIA and HO-OH) and OLD SEA MAP (Faraway Island: MEW), each once. They are added to the bag, nothing is taken away; if the bag is full he stops, and the tickets not yet given stay for the next talk. Show them to the sailor at Lilycove City's harbor, as with the real distributions. With a Wonder Card saved he still delivers it once all four are given.
+- **Mirage Island is there every day** (`IsMirageIslandPresent` returns true), no matching PID needed.
+
+The island Pokemon are made by the game's own event code (`CreateEnemyEventMon`), so DEOXYS, MEW, LUGIA, HO-OH, LATIOS and LATIAS carry the fateful-encounter flag exactly as on the real events.
+
+Output SHA-1 `f66390746e0bed03f67138f00da4ed72850278c9`, CRC32 `B3925F32`. Checked: the patch applies to the clean dump and gives that output; the event-Pokemon code of the patched ROM was run in an ARM emulator (8 RNG seeds each) and PKHeX legality was run on the results: LATIOS, LATIAS, DEOXYS, LUGIA and HO-OH legal (40 of 40). PKHeX flags every MEW: "Non Japanese Mew from Faraway Island. Unreleased event." The Old Sea Map was only given out in Japan, so an English-game MEW from Faraway Island is one PKHeX treats as never released; the MEW itself is the game's own. The CUTE CHARM lead case noted above was also run (273 Ruby/Sapphire-origin wild Pokemon, Cute Charm path taken about 82 % of the time): all legal in PKHeX. Not checked: playing it.
+
+Builder: `block-sources/gba-gen3/builders/events/` (`events.py`, `src/em.s`), layered on the patch above.

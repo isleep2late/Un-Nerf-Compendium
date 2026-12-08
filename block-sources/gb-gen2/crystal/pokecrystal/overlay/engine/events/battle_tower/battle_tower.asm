@@ -1190,7 +1190,7 @@ BattleTowerAction_0A:
 BattleTowerAction_GSBall:
 	ld a, BANK(sGSBallFlag)
 	call OpenSRAM
-	ld a, [sGSBallFlag]
+	call UnNerfGSBallGate
 	ld [wScriptVar], a
 	call CloseSRAM
 	ret

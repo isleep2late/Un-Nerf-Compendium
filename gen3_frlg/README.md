@@ -53,3 +53,18 @@ The default patches (`1_*_UnNerf.ips` and `bps/*_UnNerf.bps`) now also put each 
 Checked: each patch applies to its clean dump and gives the output above; the hook was run on the patched ROM code in an ARM emulator for every added species and the Pokemon it made passed PKHeX legality. Not checked: playing it. The `2_*_live.ips` patches and the add-on rows keyed to the older default output are unchanged.
 
 Builder: `block-sources/gba-gen3/builders/exclusives/`.
+
+## Event islands (2026-12-08, untested)
+
+`1_FireRed_UnNerf.ips`, `1_LeafGreen_UnNerf.ips` and their BPS files now also open Navel Rock and Birth Island. After the Hall of Fame the Mystery Gift man stands upstairs in every Pokemon Center while a ticket is still to give; talk to him and he gives the MYSTIC TICKET (Navel Rock: LUGIA and HO-OH) and the AURORA TICKET (Birth Island: DEOXYS), each once. They are added to the bag, nothing is taken away; if the bag is full he stops and the ticket stays for the next talk. Show them to the SEAGALLOP sailor at Vermilion City's harbor once the Rainbow Pass is yours, as with the real distributions. With a Wonder Card saved he still delivers it once both tickets are given.
+
+The island Pokemon are made by the game's own event code (`CreateEnemyEventMon`), so they carry the fateful-encounter flag as on the real events.
+
+| Game | Output SHA-1 | Output CRC32 |
+|---|---|---|
+| FireRed | `ba92a4a09bc847a6f719810b58547e75bff78f81` | `B011A033` |
+| LeafGreen | `90f68422d39b108c6ef46fa6bca3a560ff5d9fa1` | `1BC891C0` |
+
+Checked: each patch applies to the clean dump and gives that output; the event-Pokemon code of each patched ROM was run in an ARM emulator (8 RNG seeds each for DEOXYS, LUGIA and HO-OH) and PKHeX legality passed all 48. Not checked: playing it.
+
+Builder: `block-sources/gba-gen3/builders/events/` (`events.py`, `src/frlg.s`).
