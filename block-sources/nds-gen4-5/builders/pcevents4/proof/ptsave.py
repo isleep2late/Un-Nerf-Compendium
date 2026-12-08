@@ -3,6 +3,7 @@ import struct
 LAYOUTS = {
     'PT': dict(foot=0x14, gen=0xCF2C, loc=0x1280, mg=0xB4C0, party=0x98),
     'HG': dict(foot=0x10, gen=0xF628, loc=0x1234, mg=0x9D3C, party=0x90),
+    'DP': dict(foot=0x14, gen=0xC100, loc=0x1238, mg=0xA6D0, party=0x90, pgt=0x12C, mark=0x100),
 }
 L = dict(LAYOUTS['PT'])
 
@@ -75,14 +76,18 @@ def received(d):
 
 def pgt_slot0(d):
     base = slot(d)
-    return d[base + L['mg'] + 256:base + L['mg'] + 256 + 260]
+    o = base + L['mg'] + L.get('pgt', 256)
+    return d[o:o + 260]
 
 
 def clear_pgts(d):
     d = bytearray(d)
     base = slot(d)
     for k in range(8):
-        o = base + L['mg'] + 256 + 260 * k
+        o = base + L['mg'] + L.get('pgt', 256) + 260 * k
         d[o:o + 4] = b'\0\0\0\0'
+        if 'mark' in L:
+            o = base + L['mg'] + L['mark'] + 4 * k
+            d[o:o + 4] = b'\0\0\0\0'
     fix(d, base)
     return bytes(d)

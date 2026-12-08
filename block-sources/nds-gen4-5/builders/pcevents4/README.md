@@ -1,9 +1,9 @@
-UNTESTED ON HARDWARE (2026-12-07, lane gen4 round 2): proven on the libmds core only. Nothing went to the Compendium.
+UNTESTED ON HARDWARE (2026-12-07 lane gen4 round 2; Diamond/Pearl 2026-12-08): proven on the libmds core only. Nothing went to the Compendium.
 
 # PC events for Gen 4: the Mystery Gift deliveryman hands out a random event the save has not received
 
-Games (USA dumps only, checked by SHA-1 in `games.py`): Platinum (rev 0), HeartGold, SoulSilver. Diamond/Pearl: not done
-(see "Diamond and Pearl" below).
+Games (USA dumps only, checked by SHA-1 in `games.py`): Platinum (rev 0), HeartGold, SoulSilver, Diamond and Pearl (Rev 5,
+see "Diamond and Pearl" below).
 
 ## How it works
 - The game shows its own deliveryman (Poke Mart in Platinum and in HG/SS) when `TryGetFirstValidPgtSlot` finds a gift.
@@ -44,6 +44,20 @@ Found by code shape (MysteryGift_SaveSize literal 0x1328, then the functions in 
 pokeplatinum `src/mystery_gift.c`; HG/SS by the same byte signatures). HG and SS have the same addresses.
 
 ## Diamond and Pearl
-Different code: `TryGet` returns slot+1 (0 = none), slots are marked by a u32 per slot at +0x100, PGTs start at +0x12C,
-no per-entry checksum. sMysteryGift 0x021C59D4, TryGet 0x0202AF9C, Free 0x0202B020 (US rev 5, same for both). Needs
-its own variant of `pce4.c`; not written.
+Different code: `TryGet` (0x0202AF9C) returns slot+1 (0 = none), slots are marked by a u32 per slot at +0x100
+(0xEDB88320), PGTs start at +0x12C, the free function (0x0202B020) takes slot+1 and calls 0x0202AD94, no per-entry
+checksum. sMysteryGift 0x021C59D4, LCRandom 0x0201B9EC (US Rev 5, same for both). `src/pce4dp.c` is the D/P variant:
+it writes the picked card into slot 0, sets the slot mark, tags the card ID the same way and leaves the Wonder Card
+bits at 0 (D/P frees PGTs whose low bits match a deleted Wonder Card slot 1-3). Code and table go in the same ITCM cave
+(0x01FF8720), nothing in the ARM9 secure area. `--lang ENG` keeps only cards distributed in English.
+
+## Rebuild commands (run from this folder; BASE = the game's current Un-Nerf default output)
+```
+python3 build_pce4.py BASE --out OUT.nds --bps Platinum_UnNerf_Full.PCEVENTS.bps --pkl ../../../../PKHaX/PKHeX.Core/Resources/legality/mgdb/wc4.pkl --table-out table.tsv
+python3 build_pce4.py BASE --out OUT.nds --bps HeartGold_UnNerf.PCEVENTS.bps --pkl ../../../../PKHaX/PKHeX.Core/Resources/legality/mgdb/wc4.pkl --table-out table.tsv
+python3 build_pce4.py BASE --out OUT.nds --bps SoulSilver_UnNerf.PCEVENTS.bps --pkl ../../../../PKHaX/PKHeX.Core/Resources/legality/mgdb/wc4.pkl --table-out table.tsv
+python3 build_pce4.py BASE --out OUT.nds --bps Diamond_UnNerf.PCEVENTS.bps --pkl ../../../../PKHaX/PKHeX.Core/Resources/legality/mgdb/wc4.pkl --lang ENG --table-out table.tsv
+python3 build_pce4.py BASE --out OUT.nds --bps Pearl_UnNerf.PCEVENTS.bps --pkl ../../../../PKHaX/PKHeX.Core/Resources/legality/mgdb/wc4.pkl --lang ENG --table-out table.tsv
+python3 proof/prove_g4.py DP|PT|HG OUT.nds BASE SAVE table.tsv WORKDIR [SHOTS]
+```
+The builder refuses a base whose hooked functions no longer match the signatures in `games.py`.

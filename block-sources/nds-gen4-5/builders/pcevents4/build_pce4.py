@@ -17,15 +17,18 @@ def sha1(b):
     return hashlib.sha1(b).hexdigest()
 
 
-def load_rows(tsv, pkl, synth_base=SYNTH_BASE):
+def load_rows(tsv, pkl, synth_base=SYNTH_BASE, lang=None):
     db = open(pkl, 'rb').read()
     lines = open(tsv, encoding='utf-8').read().splitlines()
     cols = lines[0].split('\t')
     ref = cols.index('pkhex_ref')
+    lcol = cols.index('languages')
     rows, seen, synth, dup = [], set(), synth_base, []
     for ln in lines[1:]:
         f = ln.split('\t')
         if len(f) <= ref or not f[ref].startswith('wc4.pkl#'):
+            continue
+        if lang and lang not in f[lcol].split(','):
             continue
         for part in f[ref].split(';'):
             k = int(part.split('#')[1])
@@ -57,10 +60,11 @@ def table_blob(rows, magic=MAGIC):
 
 
 def compile_cave(g, cave, table, work):
-    src = os.path.join(HERE, 'src', 'pce4.c')
+    src = os.path.join(HERE, 'src', g.get('src', 'pce4.c'))
     obj = os.path.join(work, 'pce4.o')
-    defs = ['-DA_SMG=0x%X' % g['smg'], '-DA_RANDOM=0x%X' % g['random'], '-DA_CHECKSUM=0x%X' % g['checksum'],
-            '-DA_FREEINT=0x%X' % g['freeint'], '-DSAVE_ENTRY=%d' % g['save_entry'], '-DTYPE_MAX=%d' % g['type_max']]
+    defs = ['-DA_SMG=0x%X' % g['smg'], '-DA_RANDOM=0x%X' % g['random'], '-DA_FREEINT=0x%X' % g['freeint']]
+    if 'checksum' in g:
+        defs += ['-DA_CHECKSUM=0x%X' % g['checksum'], '-DSAVE_ENTRY=%d' % g['save_entry'], '-DTYPE_MAX=%d' % g['type_max']]
     subprocess.run(['arm-none-eabi-gcc', '-mcpu=arm946e-s', '-mthumb', '-Os', '-ffreestanding', '-fno-builtin',
                     '-nostdlib', '-fno-common'] + defs + ['-c', src, '-o', obj], check=True)
     size = None
@@ -117,7 +121,7 @@ def sig_mask(a, o, n=SIG_LEN):
 
 
 def resolve(a, ram, g):
-    bad = [k for k in SIG_FUNCS if sha1(sig_mask(a, g[k] - ram)) != g['sig'][k]]
+    bad = [k for k in SIG_FUNCS if k in g['sig'] and sha1(sig_mask(a, g[k] - ram)) != g['sig'][k]]
     if bad:
         raise SystemExit('hooked functions do not match the %s signatures: %s' % (g['name'], ', '.join(bad)))
     smg = {u32(a, g['hook_get'] - ram + o) for o in g['smg_lit']}
@@ -296,6 +300,7 @@ def main():
     ap.add_argument('--only', type=int, nargs='*')
     ap.add_argument('--plant', choices=['nofree', 'magic'])
     ap.add_argument('--table-out')
+    ap.add_argument('--lang')
     args = ap.parse_args()
     rom = open(args.rom, 'rb').read()
     code = header(rom)['code']
@@ -305,7 +310,7 @@ def main():
     g = resolve(a, header(rom)['arm9_ram'], GAMES[code])
     if sha1(rom) != g['sha1']:
         print('base is not the clean dump; signatures match, sMysteryGift at 0x%08X' % g['smg'])
-    rows, dup = load_rows(os.path.join(args.events, g['tsv']), args.pkl)
+    rows, dup = load_rows(os.path.join(args.events, g['tsv']), args.pkl, lang=args.lang)
     if args.only:
         rows = [r for r in rows if r[0] in args.only]
     with tempfile.TemporaryDirectory() as work:
