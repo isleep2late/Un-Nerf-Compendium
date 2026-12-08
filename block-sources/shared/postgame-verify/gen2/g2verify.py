@@ -76,19 +76,51 @@ lv = [t.r8(r1 + i * step + 1) for i in range(len(tab))]
 ok('roamer levels 40', all(x == 40 for x in lv), str(lv))
 def tms():
     return sum(t.rd(t.a('wTMsHMs'), 50))
-def talk_at(mp, x, y):
+def talk_at(mp, x, y, presses='AAAAAAAAAABBBBBB', win=False):
     t.e.load_state(BASE)
     setf('EVENT_BEAT_ELITE_FOUR', 1)
     for f, v in PRE.get(mp, []): setf(f, v)
     if mp == 'VIOLET_GYM': t.wr(t.a('wJohtoBadges'), [0xff])
     go(mp, x, y)
     b = tms()
-    t.talk('%s' % mp, 'AAAAAAAAAABBBBBB')
+    t.talk('%s' % mp, presses)
+    if win:
+        fought = False
+        for i in range(1500):
+            if t.r8(t.a('wBattleMode')):
+                fought = True
+                n = t.r8(t.a('wOTPartyCount'))
+                for k in range(n):
+                    o = t.a('wOTPartyMon1HP') + k * (t.a('wOTPartyMon2') - t.a('wOTPartyMon1'))
+                    t.wr(o, [0, 0])
+                t.wr(t.a('wEnemyMonHP'), [0, 1])
+                t.wr(t.a('wBattleMonHP'), [0x03, 0xE7])
+                t.wr(t.a('wBattleMonMaxHP'), [0x03, 0xE7])
+                t.wr(t.a('wBattleMonMoves'), [33, 33, 33, 33])
+                t.wr(t.a('wBattleMonPP'), [30, 30, 30, 30])
+                if i > 60:
+                    t.wr(t.a('wBattleResult'), [0])
+                    t.wr(t.a('wBattleEnded'), [1])
+                t.keys('A', gap=30)
+            elif fought:
+                t.keys('B', gap=60)
+                if i > 0 and tms() != b: break
+            else:
+                t.keys('A', gap=60)
+        if not fought: return -1
+        if t.r8(t.a('wBattleResult')) & 0x3F: return -2
     return tms() - b
+REM = 'UNCRematchTalkScript' in open(sym).read()
 PRE = {'VIOLET_GYM': [('EVENT_BEAT_FALKNER', 1), ('EVENT_GOT_TM31_MUD_SLAP', 1)],
        'OLIVINE_GYM': [('EVENT_BEAT_JASMINE', 1), ('EVENT_GOT_TM23_IRON_TAIL', 1), ('EVENT_OLIVINE_GYM_JASMINE', 0)],
        'ROUTE_31': [('EVENT_GOT_TM50_NIGHTMARE', 1)]}
-ok('Falkner gives TM31 again after the Elite Four', talk_at('VIOLET_GYM', 5, 2) == 1)
-ok('Jasmine gives a TM again after the Elite Four', talk_at('OLIVINE_GYM', 5, 4) == 1)
+if not REM:
+    ok('Falkner gives TM31 again after the Elite Four', talk_at('VIOLET_GYM', 5, 2) == 1)
+    ok('Jasmine gives a TM again after the Elite Four', talk_at('OLIVINE_GYM', 5, 4) == 1)
+if REM:
+    for nm, mp, x, y in (('Falkner', 'VIOLET_GYM', 5, 2), ('Jasmine', 'OLIVINE_GYM', 5, 4)):
+        ok('%s: rematch declined, TM given' % nm, talk_at(mp, x, y, 'B' * 16) == 1)
+        r = talk_at(mp, x, y, 'A' * 4, win=True)
+        ok('%s: rematch won, TM given' % nm, r == 1, str(r))
 ok('Route 31 man gives TM50 again after the Elite Four', talk_at('ROUTE_31', 17, 8) == 1)
 print('RESULT', label, 'FAIL' if fails else 'PASS', fails)

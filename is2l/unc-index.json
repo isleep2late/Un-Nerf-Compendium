@@ -5,8 +5,8 @@
  "data": {
   "catalog": {
    "path": "is2l/catalog.json",
-   "size": 949732,
-   "sha256": "d814587f8ae941537233f1b7ad8170f52c89de6b4cc185de2e75953cfa9dc730"
+   "size": 948053,
+   "sha256": "995693d459490830a63a84ca6a0f1cfff33760bd98ef6c523adf63e8cb34a584"
   },
   "addons": {
    "path": "is2l/addons.json",
