@@ -61,6 +61,30 @@ incoming versions: only the listed species flip, only when the incoming version 
 retail code never flips. PKHeX: 56 of 56 placed species/form/level ranges are legal with the other version as
 origin, and all 56 are illegal with the host version (negative control).
 
+## Isle of Armor Diglett reward: the other Alola starters (`take_choices/`, part of the default, UNTESTED in game)
+
+`take_choices/rigel1_sub_event_011.amx.bps`: apply to your own clean 1.3.1
+`romfs/bin/script/amx/rigel1_sub_event_011.amx` (the same file in Sword and Shield) and put the result at
+that path in the LayeredFS `romfs/` folder, next to `catch_every/`'s data_table.gfpak.
+
+The Diglett man's reward gives one of Rowlet, Litten or Popplio, picked by your Galar starter. Optional
+and quiet: once that reward is given (reward stage 9 or more), talking to him again runs his normal talk
+first, then asks with his own line "I'd like to give this Pokemon to you!" and, on Yes, gives one of the
+two you did not get (the game's own gift entries, through the same give routine as the b3 offers, with the
+game's "Boxes are full" line when party and Boxes are full). One per talk, until you have all three. "No"
+gives nothing and he asks again next time. Taken markers: `FE_R1_GYMLEADERS_FIRST_BEET`, `_HOP`, `_KABU`
+(Rowlet, Litten, Popplio), flags no script and no code reads.
+
+Compatible with the b3 package: b3 does not replace this file, and none of the b3 files
+(`init_z_d0811`, `rigel01_main_event_0080`, `rigel1_sub_event_006`, `rigel1_sub_event_023`, `z_d0102`,
+`z_d0602`, `z_d0701`, `z_t0101_i0101`, `event_encount_data.bin`, `placement.gfpak`) is touched; its markers
+are not ones b3 uses. Built with b3's own tools (`block-sources/switch/builders/postgame/switch-gen89/swsh-mod/tools/p_diglett.py`).
+
+Proof (host only): b3's verify (decomp disassembler: only the one talk-case CALL cell changed, data
+section unchanged, every native resolves) and `tools/test_choices.py` (b3's stub interpreter): no offer
+before the reward; for each Galar starter three talks give exactly the two missing Alola starters, one per
+talk, then nothing; No gives nothing; full Boxes give nothing and set no marker.
+
 ## Install (Eden / Yuzu LayeredFS)
 
 1. Open your load folder: `%APPDATA%\eden\load\` (Eden: right-click game → *Open Mod Data Location*).
