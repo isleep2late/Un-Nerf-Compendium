@@ -1,0 +1,16 @@
+Y_GAINS=[14,120,121,127,228,262,304,305,367,539,684,692,693]
+X_GAINS=[11,90,91,214,246,247,309,368,510,538,682,690,691]
+OR_GAINS=[270,271,302,336,337,539,692]
+AS_GAINS=[273,274,303,335,338,538,690]
+XY10=dict(setv=0x168560,getv=0x4A05A0,mons=0x152FD8,sites=[0x431FFC,0x440064,0x4401A8,0x44028C,0x44033C],cave=0x53BF40)
+XY15=dict(setv=0x168784,getv=0x4A2024,mons=0x1532B4,sites=[0x433A30,0x441AB4,0x441BF8,0x441CDC,0x441D8C],cave=0x53EF40)
+OR10=dict(setv=0x168DEC,getv=0x4D1DAC,mons=0x1532D8,sites=[0x460034,0x46F3B0,0x46F4F4,0x46F5D8,0x46F688],cave=0x579F40)
+AS10=dict(OR10,getv=0x4D1DA4,sites=[0x46002C,0x46F3A8,0x46F4EC,0x46F5D0,0x46F680])
+G={
+ ('X','1.0'):dict(XY10,own=24,other=25,species=X_GAINS),
+ ('Y','1.0'):dict(XY10,own=25,other=24,species=Y_GAINS),
+ ('X','1.5'):dict(XY15,own=24,other=25,species=X_GAINS),
+ ('Y','1.5'):dict(XY15,own=25,other=24,species=Y_GAINS),
+ ('OR','1.0'):dict(OR10,own=27,other=26,species=OR_GAINS),
+ ('AS','1.0'):dict(AS10,own=26,other=27,species=AS_GAINS),
+}

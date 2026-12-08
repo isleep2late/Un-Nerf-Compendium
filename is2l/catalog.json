@@ -2076,43 +2076,45 @@
         },
         {
           "path": "gen6_oras/azahar-mods/000400000011C400/all/exefs/code.ips",
-          "sha256": "f1c3919b14fb51e107a89592c5f15296952a746ccf34647b13bed5bd2274023a",
-          "size": 416,
+          "sha256": "c3acb3433f25055a882ba31beb7126a0c6c9a8a1e813f3d102ee3b50a25c3e4e",
+          "size": 555,
           "target": "exefs/code",
           "format": "ips",
           "feature": "all",
           "result": {
-            "sha1": "2813cd508f0a14e14e0bc5a2f6995b6c531c06b4",
-            "crc32": "5B3445C5",
-            "bytes_changed": 211
+            "sha1": "105676dd88cdb5eb922a55ae98864b6d2caa4ada",
+            "crc32": "A51716CC",
+            "bytes_changed": 307
           },
           "merges": [
             "arceus",
             "evcap",
+            "exclusives",
             "formepersist",
             "xerneas"
           ],
-          "published_in": "9a550fe56b49"
+          "published_in": null
         },
         {
           "path": "gen6_oras/azahar-mods/000400000011C400/all/exefs/code.bps",
-          "sha256": "2cc3892e45699287bc5715b26a797ac13a7ca9091eba5cf90569554ba2ffcdff",
-          "size": 310,
+          "sha256": "0b47cebedbec279949e690c2302d87d5962ba888f7aba3e9c38ddf2d11609429",
+          "size": 496,
           "target": "exefs/code",
           "format": "bps",
           "feature": "all",
           "result": {
-            "sha1": "2813cd508f0a14e14e0bc5a2f6995b6c531c06b4",
-            "crc32": "5B3445C5",
-            "bytes_changed": 211
+            "sha1": "105676dd88cdb5eb922a55ae98864b6d2caa4ada",
+            "crc32": "A51716CC",
+            "bytes_changed": 307
           },
           "merges": [
             "arceus",
             "evcap",
+            "exclusives",
             "formepersist",
             "xerneas"
           ],
-          "published_in": "9a550fe56b49"
+          "published_in": null
         },
         {
           "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/1/7/0.ips",
@@ -2485,45 +2487,47 @@
         },
         {
           "path": "gen6_oras/azahar-mods/000400000011C500/all/exefs/code.ips",
-          "sha256": "c9c8c9640efe39d724071b731e7c4cb3233ca6aafb73e1216ea586e3531d483e",
-          "size": 417,
+          "sha256": "1789f8b900d8a5d2ea950c44a255ba8a13be97c8fd734bc6b4315e19ab4777bb",
+          "size": 556,
           "target": "exefs/code",
           "format": "ips",
           "feature": "all",
           "result": {
-            "sha1": "ebd793b0799a6a4da907ab585212dffca6a5396a",
-            "crc32": "B721A5D5",
-            "bytes_changed": 212
+            "sha1": "9963ab0431697e9a03e39f3067b152bcdeda67a8",
+            "crc32": "48D7897F",
+            "bytes_changed": 308
           },
           "merges": [
             "arceus",
             "evcap",
+            "exclusives",
             "formepersist",
             "no_restrictions",
             "xerneas"
           ],
-          "published_in": "9a550fe56b49"
+          "published_in": null
         },
         {
           "path": "gen6_oras/azahar-mods/000400000011C500/all/exefs/code.bps",
-          "sha256": "eb44d20fcd74f13812ec7d810dc126acc4f93969f6e9a2b40df67446a1a3cd72",
-          "size": 312,
+          "sha256": "fdfcd367a24454613af017b85871fe8f668099126e9e455c94285197e7679761",
+          "size": 497,
           "target": "exefs/code",
           "format": "bps",
           "feature": "all",
           "result": {
-            "sha1": "ebd793b0799a6a4da907ab585212dffca6a5396a",
-            "crc32": "B721A5D5",
-            "bytes_changed": 212
+            "sha1": "9963ab0431697e9a03e39f3067b152bcdeda67a8",
+            "crc32": "48D7897F",
+            "bytes_changed": 308
           },
           "merges": [
             "arceus",
             "evcap",
+            "exclusives",
             "formepersist",
             "no_restrictions",
             "xerneas"
           ],
-          "published_in": "9a550fe56b49"
+          "published_in": null
         },
         {
           "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/1/7/0.ips",
@@ -26370,11 +26374,1202 @@
           "published_in": null
         }
       ]
+    },
+    {
+      "game": "Pokemon X catch every Pokemon v1.0 (untested)",
+      "platform": "3ds",
+      "base": {
+        "titleId": "0004000000055D00",
+        "code": {
+          "size": 5156864,
+          "crc32": "3778C475",
+          "sha1": "cee48dc75e0711de439954f34158fa42281234e2"
+        },
+        "romfs": {
+          "/a/0/1/2": {
+            "size": 865160,
+            "crc32": "F0617248",
+            "sha1": "0b41a616e32d50250e3776ae51ac8dedc605d0b0"
+          },
+          "/a/1/8/9": {
+            "size": 23776,
+            "crc32": "51C67A3F",
+            "sha1": "8126e28efa78ad0e76d6fd6d9627cf63be2f6c36"
+          }
+        }
+      },
+      "notes": [
+        "UNTESTED (2026-12-08): nobody has booted or played it; checked byte for byte, by running the patched game code in Unicorn and by PKHeX legality only. Local branch, not on compendium main.",
+        "Azahar takes one code patch per boot: all/exefs/code carries the Un-Nerf code and the catch-every hooks together; features/exclusives.code is the hooks alone on a clean .code."
+      ],
+      "readme": "gen6_xy/README.md",
+      "draft": true,
+      "offer": "switch",
+      "recommended": [
+        "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/exefs/code.bps",
+        "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/0/1/2.bps",
+        "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/1/8/9.bps"
+      ],
+      "toggle": [
+        "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/exefs/code.bps",
+        "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/0/1/2.bps",
+        "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/1/8/9.bps"
+      ],
+      "baked": [],
+      "files": [
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/exefs/code.bps",
+          "sha256": "9c26003135187f71e3f64ee96b476c5f0dd0b0c77b2bac9626b567433c5f694a",
+          "size": 428,
+          "result": {
+            "sha1": "1a52ad4db0b91c409bc05d5e38453615239fd32d",
+            "crc32": "AA7673C9",
+            "size": 5156864
+          },
+          "target": "exefs/code",
+          "format": "bps",
+          "feature": "all",
+          "exclusive_group": "Pokemon X v1.0 code: one exefs/code patch",
+          "description": "The Un-Nerf code plus catch every Pokemon (the other version's wild exclusives are caught as the other version's Pokemon)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/exefs/code.ips",
+          "sha256": "830f2ebc759343f4047e26266bcba400ed6e8048ef995f759dda450f626c5a5f",
+          "size": 462,
+          "result": {
+            "sha1": "1a52ad4db0b91c409bc05d5e38453615239fd32d",
+            "crc32": "AA7673C9",
+            "size": 5156864
+          },
+          "target": "exefs/code",
+          "format": "ips",
+          "feature": "all",
+          "exclusive_group": "Pokemon X v1.0 code: one exefs/code patch",
+          "description": "The Un-Nerf code plus catch every Pokemon (the other version's wild exclusives are caught as the other version's Pokemon)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055D00/v1.0/features/exclusives.code.bps",
+          "sha256": "519279e0183117e28f2fe67fe43ab66c0e3a2167d2730882d3da246d5669bb31",
+          "size": 174,
+          "result": {
+            "sha1": "0fc33017f5f81ee45aa69ace9fdc2ae5b0477ffa",
+            "crc32": "381F4AA8",
+            "size": 5156864
+          },
+          "target": "exefs/code",
+          "format": "bps",
+          "feature": "exclusives",
+          "exclusive_group": "Pokemon X v1.0 code: one exefs/code patch",
+          "description": "Catch every Pokemon code alone: the five PokeGet origin setters give a Pokemon of the other version's exclusive species the other version as origin",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055D00/v1.0/features/exclusives.code.ips",
+          "sha256": "e6bd84e8f6e6611458d05ffe08e90b05ac00e36222a5804cfb9bc2736ca997bc",
+          "size": 159,
+          "result": {
+            "sha1": "0fc33017f5f81ee45aa69ace9fdc2ae5b0477ffa",
+            "crc32": "381F4AA8",
+            "size": 5156864
+          },
+          "target": "exefs/code",
+          "format": "ips",
+          "feature": "exclusives",
+          "exclusive_group": "Pokemon X v1.0 code: one exefs/code patch",
+          "description": "Catch every Pokemon code alone: the five PokeGet origin setters give a Pokemon of the other version's exclusive species the other version as origin",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/0/1/2.bps",
+          "sha256": "a716b50169ea18a26fef45fb8d26e0c2f3c913859cc58c0e10ffa0097f814c2d",
+          "size": 215391,
+          "result": {
+            "sha1": "39d28e43ae123e439962e418b9f6a7c4d943ffbe",
+            "crc32": "E7531459",
+            "size": 865160
+          },
+          "target": "romfs_ext/a/0/1/2",
+          "format": "bps",
+          "feature": "exclusives",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055D00/v1.0/features/exclusives.a-0-1-2.bps",
+          "sha256": "a716b50169ea18a26fef45fb8d26e0c2f3c913859cc58c0e10ffa0097f814c2d",
+          "size": 215391,
+          "result": {
+            "sha1": "39d28e43ae123e439962e418b9f6a7c4d943ffbe",
+            "crc32": "E7531459",
+            "size": 865160
+          },
+          "target": "romfs_ext/a/0/1/2",
+          "format": "bps",
+          "feature": "exclusives",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/0/1/2.ips",
+          "sha256": "4d50c7634e388c39b2d01e9d17fd219cb52de53663d89e04abd490e6cf6aa818",
+          "size": 215576,
+          "result": {
+            "sha1": "39d28e43ae123e439962e418b9f6a7c4d943ffbe",
+            "crc32": "E7531459",
+            "size": 865160
+          },
+          "target": "romfs_ext/a/0/1/2",
+          "format": "ips",
+          "feature": "exclusives",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055D00/v1.0/features/exclusives.a-0-1-2.ips",
+          "sha256": "4d50c7634e388c39b2d01e9d17fd219cb52de53663d89e04abd490e6cf6aa818",
+          "size": 215576,
+          "result": {
+            "sha1": "39d28e43ae123e439962e418b9f6a7c4d943ffbe",
+            "crc32": "E7531459",
+            "size": 865160
+          },
+          "target": "romfs_ext/a/0/1/2",
+          "format": "ips",
+          "feature": "exclusives",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/1/8/9.bps",
+          "sha256": "1b10f3ffd55ab42eec09328e71ae96e3a508a817ea33e0f129377b665e3f7f16",
+          "size": 800,
+          "result": {
+            "sha1": "bf08110d3e5bdf367a31d9dda7e63ccd660c5d55",
+            "crc32": "ACF2AA78",
+            "size": 23776
+          },
+          "target": "romfs_ext/a/1/8/9",
+          "format": "bps",
+          "feature": "all",
+          "description": "Un-Nerf RomFS file (unchanged by catch-every)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/a/1/8/9.ips",
+          "sha256": "068c4e170688c38ed60722a11c914bc4e0b9ce9a3177e58155972839610dc31b",
+          "size": 1346,
+          "result": {
+            "sha1": "bf08110d3e5bdf367a31d9dda7e63ccd660c5d55",
+            "crc32": "ACF2AA78",
+            "size": 23776
+          },
+          "target": "romfs_ext/a/1/8/9",
+          "format": "ips",
+          "feature": "all",
+          "description": "Un-Nerf RomFS file (unchanged by catch-every)",
+          "published_in": null
+        }
+      ]
+    },
+    {
+      "game": "Pokemon X catch every Pokemon v1.5 (untested)",
+      "platform": "3ds",
+      "base": {
+        "titleId": "0004000000055D00",
+        "code": {
+          "size": 5169152,
+          "crc32": "BA7B14F7",
+          "sha1": "e0343026b064bb30f43e6c401c308d56d5b9cf31"
+        },
+        "romfs": {
+          "/a/0/1/2": {
+            "size": 865160,
+            "crc32": "52071B78",
+            "sha1": "402f81795a77a480ca9a73554938b427d1d82710"
+          }
+        }
+      },
+      "notes": [
+        "UNTESTED (2026-12-08): nobody has booted or played it; checked byte for byte, by running the patched game code in Unicorn and by PKHeX legality only. Local branch, not on compendium main.",
+        "Azahar takes one code patch per boot: all/exefs/code carries the Un-Nerf code and the catch-every hooks together; features/exclusives.code is the hooks alone on a clean .code.",
+        "The 1.5 update ships its own a/0/1/2; this set is built on the update's file and the 1.5 .code. Use v1.0/ without the update."
+      ],
+      "readme": "gen6_xy/README.md",
+      "draft": true,
+      "offer": "switch",
+      "recommended": [
+        "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/exefs/code.bps",
+        "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/romfs_ext/a/0/1/2.bps"
+      ],
+      "toggle": [
+        "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/exefs/code.bps",
+        "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/romfs_ext/a/0/1/2.bps"
+      ],
+      "baked": [],
+      "files": [
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/exefs/code.bps",
+          "sha256": "d730bae24a5af190e0656d278375303169db850b01c9c9a50a53b0b2f28502f3",
+          "size": 428,
+          "result": {
+            "sha1": "603a67862ae76ecebaf974b9a7a3a29f370ba6c0",
+            "crc32": "8707E556",
+            "size": 5169152
+          },
+          "target": "exefs/code",
+          "format": "bps",
+          "feature": "all",
+          "exclusive_group": "Pokemon X v1.5 code: one exefs/code patch",
+          "description": "The Un-Nerf code plus catch every Pokemon (the other version's wild exclusives are caught as the other version's Pokemon)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/exefs/code.ips",
+          "sha256": "d32615a5ed2cb8628ff6e024d74ab6f0a3f1008ed81817b94404d04465be9da3",
+          "size": 462,
+          "result": {
+            "sha1": "603a67862ae76ecebaf974b9a7a3a29f370ba6c0",
+            "crc32": "8707E556",
+            "size": 5169152
+          },
+          "target": "exefs/code",
+          "format": "ips",
+          "feature": "all",
+          "exclusive_group": "Pokemon X v1.5 code: one exefs/code patch",
+          "description": "The Un-Nerf code plus catch every Pokemon (the other version's wild exclusives are caught as the other version's Pokemon)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055D00/v1.5/features/exclusives.code.bps",
+          "sha256": "d8dbbe032b6e2dbdae8baa70aa3cf3e3b502e16d36ed994b7b95b03f9927c938",
+          "size": 174,
+          "result": {
+            "sha1": "5791fc77266faece0f251ae1108b2f04443ed136",
+            "crc32": "A66806E4",
+            "size": 5169152
+          },
+          "target": "exefs/code",
+          "format": "bps",
+          "feature": "exclusives",
+          "exclusive_group": "Pokemon X v1.5 code: one exefs/code patch",
+          "description": "Catch every Pokemon code alone: the five PokeGet origin setters give a Pokemon of the other version's exclusive species the other version as origin",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055D00/v1.5/features/exclusives.code.ips",
+          "sha256": "aea80a83b9b31e56558ae6a0ac6fdc7c7708b75bf3d9ffb09db5c7110c39f64d",
+          "size": 159,
+          "result": {
+            "sha1": "5791fc77266faece0f251ae1108b2f04443ed136",
+            "crc32": "A66806E4",
+            "size": 5169152
+          },
+          "target": "exefs/code",
+          "format": "ips",
+          "feature": "exclusives",
+          "exclusive_group": "Pokemon X v1.5 code: one exefs/code patch",
+          "description": "Catch every Pokemon code alone: the five PokeGet origin setters give a Pokemon of the other version's exclusive species the other version as origin",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/romfs_ext/a/0/1/2.bps",
+          "sha256": "d78e376f8517078bfb98eedc45aef7f272f020c47ac07a3c13f717d181d402f9",
+          "size": 215391,
+          "result": {
+            "sha1": "0f03542fa78bad79c839a0d2d00d4c09ceadf0a0",
+            "crc32": "45357D69",
+            "size": 865160
+          },
+          "target": "romfs_ext/a/0/1/2",
+          "format": "bps",
+          "feature": "exclusives",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055D00/v1.5/features/exclusives.a-0-1-2.bps",
+          "sha256": "d78e376f8517078bfb98eedc45aef7f272f020c47ac07a3c13f717d181d402f9",
+          "size": 215391,
+          "result": {
+            "sha1": "0f03542fa78bad79c839a0d2d00d4c09ceadf0a0",
+            "crc32": "45357D69",
+            "size": 865160
+          },
+          "target": "romfs_ext/a/0/1/2",
+          "format": "bps",
+          "feature": "exclusives",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/romfs_ext/a/0/1/2.ips",
+          "sha256": "4d50c7634e388c39b2d01e9d17fd219cb52de53663d89e04abd490e6cf6aa818",
+          "size": 215576,
+          "result": {
+            "sha1": "0f03542fa78bad79c839a0d2d00d4c09ceadf0a0",
+            "crc32": "45357D69",
+            "size": 865160
+          },
+          "target": "romfs_ext/a/0/1/2",
+          "format": "ips",
+          "feature": "exclusives",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055D00/v1.5/features/exclusives.a-0-1-2.ips",
+          "sha256": "4d50c7634e388c39b2d01e9d17fd219cb52de53663d89e04abd490e6cf6aa818",
+          "size": 215576,
+          "result": {
+            "sha1": "0f03542fa78bad79c839a0d2d00d4c09ceadf0a0",
+            "crc32": "45357D69",
+            "size": 865160
+          },
+          "target": "romfs_ext/a/0/1/2",
+          "format": "ips",
+          "feature": "exclusives",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
+          "published_in": null
+        }
+      ]
+    },
+    {
+      "game": "Pokemon Y catch every Pokemon v1.0 (untested)",
+      "platform": "3ds",
+      "base": {
+        "titleId": "0004000000055E00",
+        "code": {
+          "size": 5156864,
+          "crc32": "46BDAD57",
+          "sha1": "4a0c0b79fdfa68d383cf55eca1969b6a7e0316bf"
+        },
+        "romfs": {
+          "/a/0/1/2": {
+            "size": 865144,
+            "crc32": "C4BF77F6",
+            "sha1": "eb1824e142b924dbc4d7892dfb31f5f447f87534"
+          },
+          "/a/1/8/9": {
+            "size": 23776,
+            "crc32": "51C67A3F",
+            "sha1": "8126e28efa78ad0e76d6fd6d9627cf63be2f6c36"
+          }
+        }
+      },
+      "notes": [
+        "UNTESTED (2026-12-08): nobody has booted or played it; checked byte for byte, by running the patched game code in Unicorn and by PKHeX legality only. Local branch, not on compendium main.",
+        "Azahar takes one code patch per boot: all/exefs/code carries the Un-Nerf code and the catch-every hooks together; features/exclusives.code is the hooks alone on a clean .code."
+      ],
+      "readme": "gen6_xy/README.md",
+      "draft": true,
+      "offer": "switch",
+      "recommended": [
+        "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/exefs/code.bps",
+        "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/0/1/2.bps",
+        "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/1/8/9.bps"
+      ],
+      "toggle": [
+        "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/exefs/code.bps",
+        "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/0/1/2.bps",
+        "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/1/8/9.bps"
+      ],
+      "baked": [],
+      "files": [
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/exefs/code.bps",
+          "sha256": "0c81c0e2aa4a5338781f3792580393eb1dd9145f087120854566478dbbc5dcf3",
+          "size": 428,
+          "result": {
+            "sha1": "40bc144de5fca40ab4f86924dec105609147d866",
+            "crc32": "36280566",
+            "size": 5156864
+          },
+          "target": "exefs/code",
+          "format": "bps",
+          "feature": "all",
+          "exclusive_group": "Pokemon Y v1.0 code: one exefs/code patch",
+          "description": "The Un-Nerf code plus catch every Pokemon (the other version's wild exclusives are caught as the other version's Pokemon)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/exefs/code.ips",
+          "sha256": "28faebb9af8e8d17d4be59cea08d2a77a866040e1367fa48f749fb9fc547bd89",
+          "size": 462,
+          "result": {
+            "sha1": "40bc144de5fca40ab4f86924dec105609147d866",
+            "crc32": "36280566",
+            "size": 5156864
+          },
+          "target": "exefs/code",
+          "format": "ips",
+          "feature": "all",
+          "exclusive_group": "Pokemon Y v1.0 code: one exefs/code patch",
+          "description": "The Un-Nerf code plus catch every Pokemon (the other version's wild exclusives are caught as the other version's Pokemon)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055E00/v1.0/features/exclusives.code.bps",
+          "sha256": "c67738ee4242598fae38415b5c4192879d953c750c1cff0da5c10d266d211851",
+          "size": 174,
+          "result": {
+            "sha1": "b8c640cf8e476ed78a618d4bd566fc59cfbf4eed",
+            "crc32": "A4413C07",
+            "size": 5156864
+          },
+          "target": "exefs/code",
+          "format": "bps",
+          "feature": "exclusives",
+          "exclusive_group": "Pokemon Y v1.0 code: one exefs/code patch",
+          "description": "Catch every Pokemon code alone: the five PokeGet origin setters give a Pokemon of the other version's exclusive species the other version as origin",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055E00/v1.0/features/exclusives.code.ips",
+          "sha256": "e7bb691fed8223b7de8b522ec68d29c55afef6bc22f8cdb9c78c9c20f42408d5",
+          "size": 159,
+          "result": {
+            "sha1": "b8c640cf8e476ed78a618d4bd566fc59cfbf4eed",
+            "crc32": "A4413C07",
+            "size": 5156864
+          },
+          "target": "exefs/code",
+          "format": "ips",
+          "feature": "exclusives",
+          "exclusive_group": "Pokemon Y v1.0 code: one exefs/code patch",
+          "description": "Catch every Pokemon code alone: the five PokeGet origin setters give a Pokemon of the other version's exclusive species the other version as origin",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/0/1/2.bps",
+          "sha256": "ab81fd24d7008cf19b36e8a892fa2fbc0227b877ceb66f768617e9f6631e6da9",
+          "size": 454297,
+          "result": {
+            "sha1": "a55c1dc952ac0e5fe3829e01307691cd4d7ff818",
+            "crc32": "E2744B22",
+            "size": 865144
+          },
+          "target": "romfs_ext/a/0/1/2",
+          "format": "bps",
+          "feature": "exclusives",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055E00/v1.0/features/exclusives.a-0-1-2.bps",
+          "sha256": "ab81fd24d7008cf19b36e8a892fa2fbc0227b877ceb66f768617e9f6631e6da9",
+          "size": 454297,
+          "result": {
+            "sha1": "a55c1dc952ac0e5fe3829e01307691cd4d7ff818",
+            "crc32": "E2744B22",
+            "size": 865144
+          },
+          "target": "romfs_ext/a/0/1/2",
+          "format": "bps",
+          "feature": "exclusives",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/0/1/2.ips",
+          "sha256": "ecc59e474847362978f8b8020175263b784500cdc5f4b1d43bacd0f5725388e6",
+          "size": 455087,
+          "result": {
+            "sha1": "a55c1dc952ac0e5fe3829e01307691cd4d7ff818",
+            "crc32": "E2744B22",
+            "size": 865144
+          },
+          "target": "romfs_ext/a/0/1/2",
+          "format": "ips",
+          "feature": "exclusives",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055E00/v1.0/features/exclusives.a-0-1-2.ips",
+          "sha256": "ecc59e474847362978f8b8020175263b784500cdc5f4b1d43bacd0f5725388e6",
+          "size": 455087,
+          "result": {
+            "sha1": "a55c1dc952ac0e5fe3829e01307691cd4d7ff818",
+            "crc32": "E2744B22",
+            "size": 865144
+          },
+          "target": "romfs_ext/a/0/1/2",
+          "format": "ips",
+          "feature": "exclusives",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/1/8/9.bps",
+          "sha256": "1b10f3ffd55ab42eec09328e71ae96e3a508a817ea33e0f129377b665e3f7f16",
+          "size": 800,
+          "result": {
+            "sha1": "bf08110d3e5bdf367a31d9dda7e63ccd660c5d55",
+            "crc32": "ACF2AA78",
+            "size": 23776
+          },
+          "target": "romfs_ext/a/1/8/9",
+          "format": "bps",
+          "feature": "all",
+          "description": "Un-Nerf RomFS file (unchanged by catch-every)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/a/1/8/9.ips",
+          "sha256": "068c4e170688c38ed60722a11c914bc4e0b9ce9a3177e58155972839610dc31b",
+          "size": 1346,
+          "result": {
+            "sha1": "bf08110d3e5bdf367a31d9dda7e63ccd660c5d55",
+            "crc32": "ACF2AA78",
+            "size": 23776
+          },
+          "target": "romfs_ext/a/1/8/9",
+          "format": "ips",
+          "feature": "all",
+          "description": "Un-Nerf RomFS file (unchanged by catch-every)",
+          "published_in": null
+        }
+      ]
+    },
+    {
+      "game": "Pokemon Y catch every Pokemon v1.5 (untested)",
+      "platform": "3ds",
+      "base": {
+        "titleId": "0004000000055E00",
+        "code": {
+          "size": 5169152,
+          "crc32": "3E056C1E",
+          "sha1": "df2fa3527a73cd0b5d61816385c4c3fb6fa52e39"
+        },
+        "romfs": {
+          "/a/0/1/2": {
+            "size": 865144,
+            "crc32": "82D947B5",
+            "sha1": "a682b9e5975cd8037c9317d8245e4994c62493ea"
+          }
+        }
+      },
+      "notes": [
+        "UNTESTED (2026-12-08): nobody has booted or played it; checked byte for byte, by running the patched game code in Unicorn and by PKHeX legality only. Local branch, not on compendium main.",
+        "Azahar takes one code patch per boot: all/exefs/code carries the Un-Nerf code and the catch-every hooks together; features/exclusives.code is the hooks alone on a clean .code.",
+        "The 1.5 update ships its own a/0/1/2; this set is built on the update's file and the 1.5 .code. Use v1.0/ without the update."
+      ],
+      "readme": "gen6_xy/README.md",
+      "draft": true,
+      "offer": "switch",
+      "recommended": [
+        "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/exefs/code.bps",
+        "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/romfs_ext/a/0/1/2.bps"
+      ],
+      "toggle": [
+        "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/exefs/code.bps",
+        "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/romfs_ext/a/0/1/2.bps"
+      ],
+      "baked": [],
+      "files": [
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/exefs/code.bps",
+          "sha256": "b62532ae24af104da591971289b46e8c5760e4f1327737274ae17620ec3f1139",
+          "size": 428,
+          "result": {
+            "sha1": "7b223e0abb4a03e7b236edef18a0a69ceb46cb22",
+            "crc32": "EEE28232",
+            "size": 5169152
+          },
+          "target": "exefs/code",
+          "format": "bps",
+          "feature": "all",
+          "exclusive_group": "Pokemon Y v1.5 code: one exefs/code patch",
+          "description": "The Un-Nerf code plus catch every Pokemon (the other version's wild exclusives are caught as the other version's Pokemon)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/exefs/code.ips",
+          "sha256": "9bf3f9ad2111dddf4a04604cca087daeef97e4fd0fb5c43208a4cfe8ca7a1747",
+          "size": 462,
+          "result": {
+            "sha1": "7b223e0abb4a03e7b236edef18a0a69ceb46cb22",
+            "crc32": "EEE28232",
+            "size": 5169152
+          },
+          "target": "exefs/code",
+          "format": "ips",
+          "feature": "all",
+          "exclusive_group": "Pokemon Y v1.5 code: one exefs/code patch",
+          "description": "The Un-Nerf code plus catch every Pokemon (the other version's wild exclusives are caught as the other version's Pokemon)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055E00/v1.5/features/exclusives.code.bps",
+          "sha256": "fcac5ae5f1f9172921d9351c1036f9b03ec31d4de4327d0e365d8914b6836d86",
+          "size": 174,
+          "result": {
+            "sha1": "a073ecd0835b6d0c1d7cf0506556142e18a7ab77",
+            "crc32": "CF8D6180",
+            "size": 5169152
+          },
+          "target": "exefs/code",
+          "format": "bps",
+          "feature": "exclusives",
+          "exclusive_group": "Pokemon Y v1.5 code: one exefs/code patch",
+          "description": "Catch every Pokemon code alone: the five PokeGet origin setters give a Pokemon of the other version's exclusive species the other version as origin",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055E00/v1.5/features/exclusives.code.ips",
+          "sha256": "f8684ea0600c21127c24521f0c54ea4373c69586f51beea7c0de1bb496f8ac2b",
+          "size": 159,
+          "result": {
+            "sha1": "a073ecd0835b6d0c1d7cf0506556142e18a7ab77",
+            "crc32": "CF8D6180",
+            "size": 5169152
+          },
+          "target": "exefs/code",
+          "format": "ips",
+          "feature": "exclusives",
+          "exclusive_group": "Pokemon Y v1.5 code: one exefs/code patch",
+          "description": "Catch every Pokemon code alone: the five PokeGet origin setters give a Pokemon of the other version's exclusive species the other version as origin",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/romfs_ext/a/0/1/2.bps",
+          "sha256": "f5213c4c7d2c0aa5bc622ebe5444efc33977f96ab4f5a0098931163470704184",
+          "size": 454297,
+          "result": {
+            "sha1": "fe68245e47a65cbcef29a48a14e828a77246fc01",
+            "crc32": "A4127B61",
+            "size": 865144
+          },
+          "target": "romfs_ext/a/0/1/2",
+          "format": "bps",
+          "feature": "exclusives",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055E00/v1.5/features/exclusives.a-0-1-2.bps",
+          "sha256": "f5213c4c7d2c0aa5bc622ebe5444efc33977f96ab4f5a0098931163470704184",
+          "size": 454297,
+          "result": {
+            "sha1": "fe68245e47a65cbcef29a48a14e828a77246fc01",
+            "crc32": "A4127B61",
+            "size": 865144
+          },
+          "target": "romfs_ext/a/0/1/2",
+          "format": "bps",
+          "feature": "exclusives",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/romfs_ext/a/0/1/2.ips",
+          "sha256": "ecc59e474847362978f8b8020175263b784500cdc5f4b1d43bacd0f5725388e6",
+          "size": 455087,
+          "result": {
+            "sha1": "fe68245e47a65cbcef29a48a14e828a77246fc01",
+            "crc32": "A4127B61",
+            "size": 865144
+          },
+          "target": "romfs_ext/a/0/1/2",
+          "format": "ips",
+          "feature": "exclusives",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
+          "published_in": null
+        },
+        {
+          "path": "gen6_xy/azahar-mods/0004000000055E00/v1.5/features/exclusives.a-0-1-2.ips",
+          "sha256": "ecc59e474847362978f8b8020175263b784500cdc5f4b1d43bacd0f5725388e6",
+          "size": 455087,
+          "result": {
+            "sha1": "fe68245e47a65cbcef29a48a14e828a77246fc01",
+            "crc32": "A4127B61",
+            "size": 865144
+          },
+          "target": "romfs_ext/a/0/1/2",
+          "format": "ips",
+          "feature": "exclusives",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
+          "published_in": null
+        }
+      ]
+    },
+    {
+      "game": "Pokemon Omega Ruby catch every Pokemon v1.0 (untested)",
+      "platform": "3ds",
+      "base": {
+        "titleId": "000400000011C400",
+        "code": {
+          "size": 5439488,
+          "crc32": "4D9BBCE3",
+          "sha1": "f0a007360be0e6ea096bb0518cef52c93cf4e165"
+        },
+        "romfs": {
+          "/a/0/1/3": {
+            "size": 1042380,
+            "crc32": "BD3DF991",
+            "sha1": "334d790d7009108969338ffcee56e63ce20e9205"
+          },
+          "/a/1/7/0": {
+            "size": 33136,
+            "crc32": "A1623931",
+            "sha1": "ca155dc5122a796bed745f5e838a281a6c711a28"
+          },
+          "/DllBattle.cro": {
+            "size": 1089536,
+            "crc32": "E78107DF",
+            "sha1": "d032c148e8553185b24adf6f4f96abf6c64f7416"
+          }
+        }
+      },
+      "notes": [
+        "UNTESTED (2026-12-08): nobody has booted or played it; checked byte for byte, by running the patched game code in Unicorn and by PKHeX legality only. Local branch, not on compendium main.",
+        "Azahar takes one code patch per boot: all/exefs/code carries the Un-Nerf code and the catch-every hooks together; features/exclusives.code is the hooks alone on a clean .code."
+      ],
+      "readme": "gen6_oras/README.md",
+      "draft": true,
+      "offer": "switch",
+      "recommended": [
+        "gen6_oras/azahar-mods/000400000011C400/all/exefs/code.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/1/3.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/1/7/0.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/DllBattle.cro.bps"
+      ],
+      "toggle": [
+        "gen6_oras/azahar-mods/000400000011C400/all/exefs/code.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/1/3.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/1/7/0.bps",
+        "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/DllBattle.cro.bps"
+      ],
+      "baked": [],
+      "files": [
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/exefs/code.bps",
+          "sha256": "0b47cebedbec279949e690c2302d87d5962ba888f7aba3e9c38ddf2d11609429",
+          "size": 496,
+          "result": {
+            "sha1": "105676dd88cdb5eb922a55ae98864b6d2caa4ada",
+            "crc32": "A51716CC",
+            "size": 5439488
+          },
+          "target": "exefs/code",
+          "format": "bps",
+          "feature": "all",
+          "exclusive_group": "Pokemon Omega Ruby v1.0 code: one exefs/code patch",
+          "description": "The Un-Nerf code plus catch every Pokemon (the other version's wild exclusives are caught as the other version's Pokemon)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/exefs/code.ips",
+          "sha256": "c3acb3433f25055a882ba31beb7126a0c6c9a8a1e813f3d102ee3b50a25c3e4e",
+          "size": 555,
+          "result": {
+            "sha1": "105676dd88cdb5eb922a55ae98864b6d2caa4ada",
+            "crc32": "A51716CC",
+            "size": 5439488
+          },
+          "target": "exefs/code",
+          "format": "ips",
+          "feature": "all",
+          "exclusive_group": "Pokemon Omega Ruby v1.0 code: one exefs/code patch",
+          "description": "The Un-Nerf code plus catch every Pokemon (the other version's wild exclusives are caught as the other version's Pokemon)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/features/exclusives.code.bps",
+          "sha256": "628ae00f489323fc4a33018e379ad681686efc36af66404eb37b6cdb305f4475",
+          "size": 162,
+          "result": {
+            "sha1": "3e2b328c15fcb37dd5eb9ba467b2e93d2a91ba15",
+            "crc32": "B3B8EFEA",
+            "size": 5439488
+          },
+          "target": "exefs/code",
+          "format": "bps",
+          "feature": "exclusives",
+          "exclusive_group": "Pokemon Omega Ruby v1.0 code: one exefs/code patch",
+          "description": "Catch every Pokemon code alone: the five PokeGet origin setters give a Pokemon of the other version's exclusive species the other version as origin",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/features/exclusives.code.ips",
+          "sha256": "8e82b6fc6b21178487db20edf7943fe5921a694b4fb2ed02b146503f3e228199",
+          "size": 147,
+          "result": {
+            "sha1": "3e2b328c15fcb37dd5eb9ba467b2e93d2a91ba15",
+            "crc32": "B3B8EFEA",
+            "size": 5439488
+          },
+          "target": "exefs/code",
+          "format": "ips",
+          "feature": "exclusives",
+          "exclusive_group": "Pokemon Omega Ruby v1.0 code: one exefs/code patch",
+          "description": "Catch every Pokemon code alone: the five PokeGet origin setters give a Pokemon of the other version's exclusive species the other version as origin",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/1/3.bps",
+          "sha256": "c955462fcd574e8eb8a1b73ef9761dfe26c397bdc90a05e499ed5adcb008acc9",
+          "size": 170,
+          "result": {
+            "sha1": "5dcf9c11c03278e4fa5d423d42ff2cb4e4794d21",
+            "crc32": "67B110F9",
+            "size": 1042380
+          },
+          "target": "romfs_ext/a/0/1/3",
+          "format": "bps",
+          "feature": "exclusives",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/features/exclusives.a-0-1-3.bps",
+          "sha256": "c955462fcd574e8eb8a1b73ef9761dfe26c397bdc90a05e499ed5adcb008acc9",
+          "size": 170,
+          "result": {
+            "sha1": "5dcf9c11c03278e4fa5d423d42ff2cb4e4794d21",
+            "crc32": "67B110F9",
+            "size": 1042380
+          },
+          "target": "romfs_ext/a/0/1/3",
+          "format": "bps",
+          "feature": "exclusives",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/0/1/3.ips",
+          "sha256": "c0f2ccd0a40e7cca3094e56628d810dae7d336ea9f0e7cb481dc5b0e17e25ab6",
+          "size": 211,
+          "result": {
+            "sha1": "5dcf9c11c03278e4fa5d423d42ff2cb4e4794d21",
+            "crc32": "67B110F9",
+            "size": 1042380
+          },
+          "target": "romfs_ext/a/0/1/3",
+          "format": "ips",
+          "feature": "exclusives",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/features/exclusives.a-0-1-3.ips",
+          "sha256": "c0f2ccd0a40e7cca3094e56628d810dae7d336ea9f0e7cb481dc5b0e17e25ab6",
+          "size": 211,
+          "result": {
+            "sha1": "5dcf9c11c03278e4fa5d423d42ff2cb4e4794d21",
+            "crc32": "67B110F9",
+            "size": 1042380
+          },
+          "target": "romfs_ext/a/0/1/3",
+          "format": "ips",
+          "feature": "exclusives",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/1/7/0.bps",
+          "sha256": "28c4707714afb9dd1b9b97ba03a5acc5f1573de66598eb3bb4647397bba1a89e",
+          "size": 184,
+          "result": {
+            "sha1": "412e7fffa8a5ae482f78c144c5d096bf7a9ceb95",
+            "crc32": "0A6B996A",
+            "size": 33136
+          },
+          "target": "romfs_ext/a/1/7/0",
+          "format": "bps",
+          "feature": "all",
+          "description": "Un-Nerf RomFS file (unchanged by catch-every)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/a/1/7/0.ips",
+          "sha256": "5caf0136a2a72fa378f84dd100af1ec1e4ea2f475819778e1016c6b375ac30fb",
+          "size": 1569,
+          "result": {
+            "sha1": "412e7fffa8a5ae482f78c144c5d096bf7a9ceb95",
+            "crc32": "0A6B996A",
+            "size": 33136
+          },
+          "target": "romfs_ext/a/1/7/0",
+          "format": "ips",
+          "feature": "all",
+          "description": "Un-Nerf RomFS file (unchanged by catch-every)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/DllBattle.cro.bps",
+          "sha256": "cedaf4f8084ec57cc6d71bde49645cce7bb105f82a6cee789f1cabc3458f7534",
+          "size": 32,
+          "result": {
+            "sha1": "c8706f7acf87cfb6168514da2ba5d4d56cbe3d3d",
+            "crc32": "F1C2F4EB",
+            "size": 1089536
+          },
+          "target": "romfs_ext/DllBattle.cro",
+          "format": "bps",
+          "feature": "all",
+          "description": "Un-Nerf RomFS file (unchanged by catch-every)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/DllBattle.cro.ips",
+          "sha256": "4fef157618786cd437b716fc4ea770b17e02476ec5a52bb0256bff087d5765f3",
+          "size": 14,
+          "result": {
+            "sha1": "c8706f7acf87cfb6168514da2ba5d4d56cbe3d3d",
+            "crc32": "F1C2F4EB",
+            "size": 1089536
+          },
+          "target": "romfs_ext/DllBattle.cro",
+          "format": "ips",
+          "feature": "all",
+          "description": "Un-Nerf RomFS file (unchanged by catch-every)",
+          "published_in": null
+        }
+      ]
+    },
+    {
+      "game": "Pokemon Alpha Sapphire catch every Pokemon v1.0 (untested)",
+      "platform": "3ds",
+      "base": {
+        "titleId": "000400000011C500",
+        "code": {
+          "size": 5439488,
+          "crc32": "72B62B7F",
+          "sha1": "8819d013d63a184d01954eed2f30eea68b9582c5"
+        },
+        "romfs": {
+          "/a/0/1/3": {
+            "size": 1042384,
+            "crc32": "6C80A38D",
+            "sha1": "09168eb295afc0b8ba4f867de4ef0a4e6d06aa83"
+          },
+          "/a/1/7/0": {
+            "size": 33136,
+            "crc32": "A1623931",
+            "sha1": "ca155dc5122a796bed745f5e838a281a6c711a28"
+          },
+          "/DllBattle.cro": {
+            "size": 1089536,
+            "crc32": "065E1414",
+            "sha1": "492124d5e311d58bfe6c5bd4668b7fe92db50be2"
+          }
+        }
+      },
+      "notes": [
+        "UNTESTED (2026-12-08): nobody has booted or played it; checked byte for byte, by running the patched game code in Unicorn and by PKHeX legality only. Local branch, not on compendium main.",
+        "Azahar takes one code patch per boot: all/exefs/code carries the Un-Nerf code and the catch-every hooks together; features/exclusives.code is the hooks alone on a clean .code."
+      ],
+      "readme": "gen6_oras/README.md",
+      "draft": true,
+      "offer": "switch",
+      "recommended": [
+        "gen6_oras/azahar-mods/000400000011C500/all/exefs/code.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/1/3.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/1/7/0.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/DllBattle.cro.bps"
+      ],
+      "toggle": [
+        "gen6_oras/azahar-mods/000400000011C500/all/exefs/code.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/1/3.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/1/7/0.bps",
+        "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/DllBattle.cro.bps"
+      ],
+      "baked": [],
+      "files": [
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/exefs/code.bps",
+          "sha256": "fdfcd367a24454613af017b85871fe8f668099126e9e455c94285197e7679761",
+          "size": 497,
+          "result": {
+            "sha1": "9963ab0431697e9a03e39f3067b152bcdeda67a8",
+            "crc32": "48D7897F",
+            "size": 5439488
+          },
+          "target": "exefs/code",
+          "format": "bps",
+          "feature": "all",
+          "exclusive_group": "Pokemon Alpha Sapphire v1.0 code: one exefs/code patch",
+          "description": "The Un-Nerf code plus catch every Pokemon (the other version's wild exclusives are caught as the other version's Pokemon)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/exefs/code.ips",
+          "sha256": "1789f8b900d8a5d2ea950c44a255ba8a13be97c8fd734bc6b4315e19ab4777bb",
+          "size": 556,
+          "result": {
+            "sha1": "9963ab0431697e9a03e39f3067b152bcdeda67a8",
+            "crc32": "48D7897F",
+            "size": 5439488
+          },
+          "target": "exefs/code",
+          "format": "ips",
+          "feature": "all",
+          "exclusive_group": "Pokemon Alpha Sapphire v1.0 code: one exefs/code patch",
+          "description": "The Un-Nerf code plus catch every Pokemon (the other version's wild exclusives are caught as the other version's Pokemon)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/features/exclusives.code.bps",
+          "sha256": "5b51584a1ed3e4968b428e4bfcbcc1bcd93981205cb7713961135a6988ebab67",
+          "size": 162,
+          "result": {
+            "sha1": "d261d7b484ba6d8b123e78aa9a241a052103f5bd",
+            "crc32": "8D4007D5",
+            "size": 5439488
+          },
+          "target": "exefs/code",
+          "format": "bps",
+          "feature": "exclusives",
+          "exclusive_group": "Pokemon Alpha Sapphire v1.0 code: one exefs/code patch",
+          "description": "Catch every Pokemon code alone: the five PokeGet origin setters give a Pokemon of the other version's exclusive species the other version as origin",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/features/exclusives.code.ips",
+          "sha256": "2aaa49824b63054df9eb2668acc2114d5f3f2306c592cfbef7fb75f867b3843b",
+          "size": 147,
+          "result": {
+            "sha1": "d261d7b484ba6d8b123e78aa9a241a052103f5bd",
+            "crc32": "8D4007D5",
+            "size": 5439488
+          },
+          "target": "exefs/code",
+          "format": "ips",
+          "feature": "exclusives",
+          "exclusive_group": "Pokemon Alpha Sapphire v1.0 code: one exefs/code patch",
+          "description": "Catch every Pokemon code alone: the five PokeGet origin setters give a Pokemon of the other version's exclusive species the other version as origin",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/1/3.bps",
+          "sha256": "fad378e5206355a3437274a69093b73dcd75e9942801f3f81e86ae66a2284897",
+          "size": 170,
+          "result": {
+            "sha1": "8c9a6bb1aad64a7e02cf309840325decc3cfce8e",
+            "crc32": "4C67E017",
+            "size": 1042384
+          },
+          "target": "romfs_ext/a/0/1/3",
+          "format": "bps",
+          "feature": "exclusives",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/features/exclusives.a-0-1-3.bps",
+          "sha256": "fad378e5206355a3437274a69093b73dcd75e9942801f3f81e86ae66a2284897",
+          "size": 170,
+          "result": {
+            "sha1": "8c9a6bb1aad64a7e02cf309840325decc3cfce8e",
+            "crc32": "4C67E017",
+            "size": 1042384
+          },
+          "target": "romfs_ext/a/0/1/3",
+          "format": "bps",
+          "feature": "exclusives",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/0/1/3.ips",
+          "sha256": "36658cad4bea39ed0ff53450b0661fb03d728750bfa1937a6e99f99039e43b36",
+          "size": 211,
+          "result": {
+            "sha1": "8c9a6bb1aad64a7e02cf309840325decc3cfce8e",
+            "crc32": "4C67E017",
+            "size": 1042384
+          },
+          "target": "romfs_ext/a/0/1/3",
+          "format": "ips",
+          "feature": "exclusives",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/features/exclusives.a-0-1-3.ips",
+          "sha256": "36658cad4bea39ed0ff53450b0661fb03d728750bfa1937a6e99f99039e43b36",
+          "size": 211,
+          "result": {
+            "sha1": "8c9a6bb1aad64a7e02cf309840325decc3cfce8e",
+            "crc32": "4C67E017",
+            "size": 1042384
+          },
+          "target": "romfs_ext/a/0/1/3",
+          "format": "ips",
+          "feature": "exclusives",
+          "description": "Catch every Pokemon encounter tables: the other version's exclusives added in the same table and slot position where that version has them",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/1/7/0.bps",
+          "sha256": "28c4707714afb9dd1b9b97ba03a5acc5f1573de66598eb3bb4647397bba1a89e",
+          "size": 184,
+          "result": {
+            "sha1": "412e7fffa8a5ae482f78c144c5d096bf7a9ceb95",
+            "crc32": "0A6B996A",
+            "size": 33136
+          },
+          "target": "romfs_ext/a/1/7/0",
+          "format": "bps",
+          "feature": "all",
+          "description": "Un-Nerf RomFS file (unchanged by catch-every)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/a/1/7/0.ips",
+          "sha256": "5caf0136a2a72fa378f84dd100af1ec1e4ea2f475819778e1016c6b375ac30fb",
+          "size": 1569,
+          "result": {
+            "sha1": "412e7fffa8a5ae482f78c144c5d096bf7a9ceb95",
+            "crc32": "0A6B996A",
+            "size": 33136
+          },
+          "target": "romfs_ext/a/1/7/0",
+          "format": "ips",
+          "feature": "all",
+          "description": "Un-Nerf RomFS file (unchanged by catch-every)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/DllBattle.cro.bps",
+          "sha256": "9dbd4f1c31e2c7365b122f1c1cb47c22cc053473a96d219eae57ce8e11df250e",
+          "size": 32,
+          "result": {
+            "sha1": "1c4a69874822d74b009812fc8eb231b1ec0f9a53",
+            "crc32": "101DE720",
+            "size": 1089536
+          },
+          "target": "romfs_ext/DllBattle.cro",
+          "format": "bps",
+          "feature": "all",
+          "description": "Un-Nerf RomFS file (unchanged by catch-every)",
+          "published_in": null
+        },
+        {
+          "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/DllBattle.cro.ips",
+          "sha256": "4fef157618786cd437b716fc4ea770b17e02476ec5a52bb0256bff087d5765f3",
+          "size": 14,
+          "result": {
+            "sha1": "1c4a69874822d74b009812fc8eb231b1ec0f9a53",
+            "crc32": "101DE720",
+            "size": 1089536
+          },
+          "target": "romfs_ext/DllBattle.cro",
+          "format": "ips",
+          "feature": "all",
+          "description": "Un-Nerf RomFS file (unchanged by catch-every)",
+          "published_in": null
+        }
+      ]
     }
   ],
   "published_main": "00fffb470ee3",
   "rows_note": "2026-10-24 (S8-27-c): the FireRed and LeafGreen rev 0 rows (3 files each) added from the hack-unnerf patch files; they are not on compendium main, so published_in is null and the app lists them as waiting for GIGA (no switch) until the compendium is published and mark-published.py runs again.",
   "draft_note": "2026-12-02 (v104 quant6 merge 6): 218 post-game and draft entries (868 files) from the unc-gbjp work folders, all published_in null; the newest build of each game comes first and every earlier build stays, so an image patched with it is still recognised; the level 255 and EV total builds (48 entries in folders named postgame-untested/caps, and 144 files with a caps feature inside the Gens 6-7 entries) come after every other draft and are never the recommended pick, so the pick for a clean game is unchanged; the Space World files live under gen2_spaceworld/postgame-untested. Left out: NovaSun q7 (azahar-mods/all/hack-NovaSun/0004000000164800): the hack ships the clean game's code (S v1.0), so it gets no entry of its own and the clean game's entries describe its files byte for byte: exefs/code.ips is a row of Pokemon Sun post-game v1.0 (untested); romfs_ext/a/0/9/2.bps is a row of Pokemon Sun post-game v1.0 (untested); UmbraMoon q7 (azahar-mods/all/hack-UmbraMoon/0004000000175E00): the hack ships the clean game's code (M v1.0), so it gets no entry of its own and the clean game's entries describe its files byte for byte: exefs/code.ips is a row of Pokemon Moon post-game v1.0 (untested); romfs_ext/a/0/9/2.bps is a row of Pokemon Moon post-game v1.0 (untested); SupernovaSun q7 (azahar-mods/all/hack-SupernovaSun/00040000001B5000): the hack ships the clean game's code (US v1.0), so it gets no entry of its own and the clean game's entries describe its files byte for byte: exefs/code.ips is a row of Pokemon Ultra Sun post-game v1.0 (untested); romfs_ext-for-v1.0/a/0/9/2.bps is a row of Pokemon Ultra Sun post-game v1.0 (untested); romfs_ext/a/0/9/2.bps is a row of Pokemon Ultra Sun post-game v1.2 (untested); PenumbraMoon q7 (azahar-mods/all/hack-PenumbraMoon/00040000001B5100): the hack ships the clean game's code (UM v1.0), so it gets no entry of its own and the clean game's entries describe its files byte for byte: exefs/code.ips is a row of Pokemon Ultra Moon post-game v1.0 (untested); romfs_ext-for-v1.0/a/0/9/2.bps is a row of Pokemon Ultra Moon post-game v1.0 (untested); romfs_ext/a/0/9/2.bps is a row of Pokemon Ultra Moon post-game v1.2 (untested)",
   "wave3_note": "2026-12-08 (UNC wave 3 item 11): 6 untested entries (34 files): the Un-Nerf ported to the Ultra Sun / Ultra Moon v1.2 update (Supernova Sun / Penumbra Moon), and the OR/AS set for Rising Ruby, Rutile Ruby, Sinking Sapphire and Star Sapphire; published_in null.",
-  "takeall_gen67_note": "2026-12-08 (take-all Gen 6-7): untested catch-every entries for Gen 7 (Sun/Moon v1.0 and v1.2, Ultra Sun/Ultra Moon v1.2 update); the Ultra Sun / Ultra Moon v1.0 entries now carry catch every Pokemon in all/ (code rows re-hashed, published_in null), published_in null."
+  "takeall_gen67_note": "2026-12-08 (take-all Gen 6-7): untested catch-every entries for Gen 7 (Sun/Moon v1.0 and v1.2, Ultra Sun/Ultra Moon v1.2 update); the Ultra Sun / Ultra Moon v1.0 entries now carry catch every Pokemon in all/ (code rows re-hashed, published_in null), published_in null.",
+  "takeall_gen6_note": "2026-12-08 (take-all Gen 6): untested catch-every entries for X/Y (1.0 and 1.5) and Omega Ruby/Alpha Sapphire, published_in null; the OR/AS Un-Nerf entries' all/exefs/code rows re-hashed (they now carry the catch-every hooks)."
 }

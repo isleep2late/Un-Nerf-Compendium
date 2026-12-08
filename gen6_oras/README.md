@@ -13,6 +13,39 @@ Windows wrappers. The repo root README describes each feature.
 running these scripts and diffing the files they change; its README has the layout, the base-file hashes and the
 update caveat.
 
+## Catch every Pokemon (UNTESTED, 2026-12-08)
+
+Part of `all` since 2026-12-08 (local branch, not on compendium main): the other version's wild exclusives are
+wild in this one, in the same table and slot position the other version has them, and are caught as the other
+version's Pokemon, so PKHeX takes them as legal.
+
+* **Omega Ruby gains** Lotad, Lombre, Sableye, Seviper, Lunatone, Sawk, Clauncher; **Alpha Sapphire gains**
+  Seedot, Nuzleaf, Mawile, Zangoose, Solrock, Throh, Skrelp (32 slots in 24 zones each).
+* **Encounter tables** (`a/0/1/3`, the last file, an `EN` pack of 260-byte zone tables: 12 grass, 12 long grass,
+  3 DexNav, 5 surf, 5 rock smash, 3+3+3 rods, 3 hordes of 5). Same placement rule as X/Y: a duplicated slot in the
+  same table, else a slot whose species stays wild elsewhere; Sawk/Throh and Clauncher/Skrelp are on DexNav tables
+  only, and take the slot of a species found elsewhere. Same size as the clean file (IPS and BPS).
+* **Origin** (`.code`): the five PokeGet setters (OR `0x460034`, `0x46F3B0`, `0x46F4F4`, `0x46F5D8`, `0x46F688`;
+  AS `0x46002C`, `0x46F3A8`, `0x46F4EC`, `0x46F5D0`, `0x46F680`) call a 96-byte cave at `0x579F40` (`.text`
+  page padding) that calls GetMonsNo (`0x1532D8`) and passes the other version (26/27) to SetCassetteVersion
+  (`0x168DEC`) when the species is in the list. A traded-in exclusive hatched from an egg here also gets the
+  other version.
+* **Files**: `all/exefs/code.*` (Un-Nerf + hooks; the `Pokemon Omega Ruby`/`Pokemon Alpha Sapphire` catalog rows
+  were re-hashed), `all/romfs_ext/a/0/1/3.*`, `features/exclusives.code.*`, `features/exclusives.a-0-1-3.*`.
+* **Checks**: Unicorn with the game's own GetMonsNo/SetCassetteVersion/PK6 encode (14 cases each, 0 bad; 16
+  own-version-illegal Pokemon per game come out LEGAL); PKHeX legality of every placed species/level as the other
+  version 16/16, negative control 28/28 illegal; images baked with `complete_unnerf.py` from the clean Rev 2
+  dumps, `.code` and `a/0/1/3` match. Builder: `block-sources/3ds-gen6-7/builders/exclusives-gen6/`.
+
+| File | SHA-1 |
+|---|---|
+| OR `.code` after `all` (`A51716CC`) | `105676dd88cdb5eb922a55ae98864b6d2caa4ada` |
+| AS `.code` after `all` (`48D7897F`) | `9963ab0431697e9a03e39f3067b152bcdeda67a8` |
+| OR `a/0/1/3` after `all` (`67B110F9`) | `5dcf9c11c03278e4fa5d423d42ff2cb4e4794d21` |
+| AS `a/0/1/3` after `all` (`4C67E017`) | `8c9a6bb1aad64a7e02cf309840325decc3cfce8e` |
+| baked Omega Ruby Rev 2 image | starts `49da26aa` |
+| baked Alpha Sapphire Rev 2 image | starts `e915f5fe` |
+
 ## Untested post-game draft (2026-12-01)
 
 `postgame-untested/` holds an **UNTESTED DRAFT**, written and built but never played. Azahar mod folders (Un-Nerf plus a post-game code cave): 65 legendaries, statics and gifts recur after the Champion; two variants for the Eon Ticket. Nothing above in this README changes. Read `postgame-untested/README.md` first and keep a backup of your save.

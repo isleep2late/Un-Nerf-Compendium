@@ -103,7 +103,8 @@ bytes and refuses a file where any site holds something else. Patched results:
 | `a/1/8/9` | `ACF2AA78` | `bf08110d3e5bdf367a31d9dda7e63ccd660c5d55` |
 
 Any IPS/BPS tool (Floating IPS, Rom Patcher JS) applies the `azahar-mods` files to the extracted files with the same
-results.
+results. Exception since 2026-12-08: `all/exefs/code` also carries catch every Pokemon (hashes in that section below);
+the `.code` rows above are the four Un-Nerf features alone.
 
 ## Skipped, and why
 
@@ -118,6 +119,54 @@ results.
 - **A `.cia` whose `.code` is compressed** is refused by `complete_unnerf.py` (as in OR/AS); extract and use
   `xy_unnerf.py`, or use the `.3ds`.
 - Nothing was tested in game or in an emulator.
+
+## Catch every Pokemon (UNTESTED, 2026-12-08)
+
+Part of `all` since 2026-12-08 (local branch, not on compendium main): the other version's wild exclusives are
+wild in this one, in the same table and slot position the other version has them, and are caught as the other
+version's Pokemon, so PKHeX takes them as legal.
+
+* **X gains** Metapod, Shellder, Heracross, Larvitar, Pupitar, Electrike, Gorebyss, Liepard, Throh, Spritzee,
+  Skrelp, Dragalge (32 slots in 15 zones). **Y gains** Kakuna, Staryu, Pinsir, Houndour, Mightyena, Aron, Lairon,
+  Huntail, Sawk, Swirlix, Clauncher, Clawitzer (32 slots in 15 zones). Cloyster (X) and Starmie (Y) are only on one
+  Super Rod table with no free slot; they come from the added Shellder/Staryu.
+* **Encounter tables** (`a/0/1/2`, the zone packs' fourth file: 5 x 12 grass/flower/rough slots, 5 surf, 5 rock
+  smash, 3+3+3 rods, 3 hordes of 5). Each exclusive takes a slot in the same table whose species is listed twice
+  there (preferring the slot the other version uses), at the other version's level. Where a table has no
+  duplicate, it takes the slot of a species that stays wild elsewhere in the game (own exclusives are kept where
+  possible; Clawitzer and Clauncher each lose one rod slot but stay wild). The repacked archive is the clean
+  file's size (the rebuilt GARC is padded), so `complete_unnerf.py` can write it in place.
+* **Origin** (`.code`): the five PokeGet setters that write the game's own version (`mov r0,#24/#25; mov r1,r0;
+  bl SetCassetteVersion`, 1.0 `0x431FFC`, `0x440064`, `0x4401A8`, `0x44028C`, `0x44033C`; 1.5 `0x433A30`,
+  `0x441AB4`, `0x441BF8`, `0x441CDC`, `0x441D8C`) call a 108-byte cave in the `.text` page padding (1.0
+  `0x53BF40`, 1.5 `0x53EF40`, after the Arceus cave) that calls GetMonsNo (`0x152FD8` / 1.5 `0x1532B4`) and passes
+  the other version to SetCassetteVersion (`0x168560` / `0x168784`) when the species is in the list. These are the
+  same five setters as Sun/Moon's UpdatePokeAtPokeGet (same function shape). A traded-in exclusive hatched from an
+  egg here also gets the other version (the setter cannot tell capture from hatch).
+* **Files**: `v1.0|v1.5/all/exefs/code.*` (Un-Nerf + hooks), `v1.0|v1.5/all/romfs_ext/a/0/1/2.*`,
+  `features/exclusives.code.*` (hooks alone on a clean `.code`), `features/exclusives.a-0-1-2.*`. The 1.5 update
+  ships its own `a/0/1/2`; the 1.5 set is built on that file. The post-game draft's `a/0/1/2` is a different
+  patch of the same file: Azahar takes one, so the two cannot be used together.
+* **Checks**: the hooks run in Unicorn with the game's own GetMonsNo/SetCassetteVersion and PK6 encode on
+  PKHeX-made Pokemon in the game's memory layout (14 cases per game and version, 0 bad); a Pokemon made with its
+  own version at a placed species/level/location (PKHeX: illegal) leaves the hook with the other version and is
+  LEGAL (18 rows per game, 0 bad); natives untouched. PKHeX legality of every placed species/level as the other
+  version: 18/18 per game, negative control (own version) 24/24 illegal. Images baked with `complete_unnerf.py`
+  from the clean dumps; `.code` and `a/0/1/2` in them match the built files. Builder:
+  `block-sources/3ds-gen6-7/builders/exclusives-gen6/`.
+
+| File | SHA-1 |
+|---|---|
+| X 1.0 `.code` after `all` (`AA7673C9`) | `1a52ad4db0b91c409bc05d5e38453615239fd32d` |
+| Y 1.0 `.code` after `all` (`36280566`) | `40bc144de5fca40ab4f86924dec105609147d866` |
+| X 1.5 `.code` after `all` (`8707E556`) | `603a67862ae76ecebaf974b9a7a3a29f370ba6c0` |
+| Y 1.5 `.code` after `all` (`EEE28232`) | `7b223e0abb4a03e7b236edef18a0a69ceb46cb22` |
+| X `a/0/1/2` after `all` (`E7531459`) | `39d28e43ae123e439962e418b9f6a7c4d943ffbe` |
+| Y `a/0/1/2` after `all` (`E2744B22`) | `a55c1dc952ac0e5fe3829e01307691cd4d7ff818` |
+| X 1.5 update `a/0/1/2` after `all` (`45357D69`) | `0f03542fa78bad79c839a0d2d00d4c09ceadf0a0` |
+| Y 1.5 update `a/0/1/2` after `all` (`A4127B61`) | `fe68245e47a65cbcef29a48a14e828a77246fc01` |
+| `Pokemon X (USA) (En,Ja,Fr,De,Es,It,Ko) [Un-Nerf UNTESTED].3ds` | starts `af7f80d0` |
+| `Pokemon Y (USA) (En,Ja,Fr,De,Es,It,Ko) [Un-Nerf UNTESTED].3ds` | starts `e673155a` |
 
 ## Untested post-game draft (2026-12-01)
 
