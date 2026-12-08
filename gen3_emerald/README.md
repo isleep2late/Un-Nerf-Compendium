@@ -1,5 +1,28 @@
 # Gen 3 — Pokémon Emerald: Hackmons / No-Ban-List + Any-Ability
 
+## 2026-12-08: one unified default patch (untested)
+
+The default patch is now the only patch for this game: `3_Emerald_Full_Hackmons_v3.ips` (IPS from the clean dump) and its `bps/` form. On top of
+everything it already held (take every choice, trade with yourself, catch every Pokemon, the post-game, the event
+delivery) it now builds in:
+
+- LEVEL255: levels go past 100 up to 255 (experience table with 256 levels per curve).
+- EVTOTAL: the 510 EV total is raised to 1536, so every stat can reach 255 EVs.
+- REMATCH (LIVE): after the Champion every Gym Leader, the Elite Four and the Champion offer a rematch with a team
+  generated in the game. The level follows the leader's won rematches: 100, 100, 150, 200, 250, 255, then 255.
+- FACILITY255 and FACILITYHACKMONS (LIVE): the battle facility runs at level 255 with generated hackmons opponents.
+- GYMTEAMS: the first battle with every Gym Leader, Elite Four member and the Champion uses a type-themed hackmons
+  team (MultiBot team builder, `block-sources/shared/gymteams/data/<game>/gym.json`), six Pokemon at level 255 with
+  item, four moves and IVs 31, written into `gTrainers` by `block-sources/shared/gymteams/apply.py`.
+
+Build: `q7.py` from `block-sources/gba-gen3/builders/postgame/gen3-live-r1-l2` with
+`--blocks "LEVEL255 EVTOTAL REMATCH FACILITY255 FACILITYHACKMONS"` over the previous default, then `apply.py <game>`.
+Each block is one word in `--blocks`; with none of them and without `apply.py` the result is the previous default
+byte for byte. The live-safe and step IPS (`1_Emerald_FrontierUnlock_SoulDew.ips`, `2_Emerald_AnyAbility.ips` and the two xdelta forms) no longer match the default and moved to `history/` with the old
+post-game builds, caps and add-ons (not in the catalog).
+
+
+
 Brings Gen-3 Emerald in line with the rest of the Compendium: removes every Battle
 Frontier entry restriction, un-nerfs Soul Dew inside the Frontier, and — new for Gen 3 —
 lets **any Pokémon have any ability**, set in PKHeX.
