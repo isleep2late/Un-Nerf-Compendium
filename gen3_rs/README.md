@@ -20,8 +20,8 @@ clean game):
 
 | File | For | What |
 |---|---|---|
-| `Ruby_UnNerf.ips` | Ruby | everything above, IPS (359 bytes, 26 records) |
-| `Sapphire_UnNerf.ips` | Sapphire | everything above, IPS (359 bytes, 26 records) |
+| `Ruby_UnNerf.ips` | Ruby | everything above, IPS |
+| `Sapphire_UnNerf.ips` | Sapphire | everything above, IPS |
 | `bps/Ruby_UnNerf.bps` | Ruby | the same change as a BPS (checks the input CRC32) |
 | `bps/Sapphire_UnNerf.bps` | Sapphire | the same change as a BPS (checks the input CRC32) |
 
@@ -29,8 +29,8 @@ clean game):
 
 | Game | Clean input (No-Intro) | Input SHA-1 | Input CRC32 | Output SHA-1 | Output CRC32 |
 |---|---|---|---|---|---|
-| Ruby | `Pokemon - Ruby Version (USA).gba` (rev 0) | `f28b6ffc97847e94a6c21a63cacf633ee5c8df1e` | `f0815ee7` | `3875e1f705d98a582b075c16653385733a13d9cc` | `02550727` |
-| Sapphire | `Pokemon - Sapphire Version (USA).gba` (rev 0) | `3ccbbd45f8553c36463f13b938e833f652b793e4` | `554dedc4` | `a6cc34bba09524007314b14864e26fa245281786` | `18f3a9b8` |
+| Ruby | `Pokemon - Ruby Version (USA).gba` (rev 0) | `f28b6ffc97847e94a6c21a63cacf633ee5c8df1e` | `f0815ee7` | `8f5f4e5155976fc68a043140cb1808ba90fc06d4` | `fa04abfb` |
+| Sapphire | `Pokemon - Sapphire Version (USA).gba` (rev 0) | `3ccbbd45f8553c36463f13b938e833f652b793e4` | `554dedc4` | `b2a3e5a423bf1afef327c29a1941e250454ad276` | `c974edc8` |
 
 Only rev 0 is supported. Rev 1 and rev 2 dumps (and European or Japanese ones) have different code addresses; check your
 dump's SHA-1 first. The IPS files do not check the input; the BPS files refuse a wrong input.
@@ -92,3 +92,13 @@ Ability box and save. Picking one of the species' own two abilities clears the o
 ## Untested post-game draft (2026-12-01)
 
 `postgame-untested/` holds an **UNTESTED DRAFT**, written and built but never played. Post-game for Ruby and Sapphire rev 0. It fits on the patches above (`Ruby_Postgame_over_UnNerf.ips`, `Sapphire_Postgame_over_UnNerf.ips`), on their all-choices builds in `postgame-untested/q3/`, and on the in-place pipeline builds. It boots on the mGBA core and its regeneration fires after the Champion (2026-12-08); nothing else in it was run. It has: regeneration, the Eon Ticket at the Hall of Fame, the roaming Lati, Steven, the Cave of Origin legendary, Mirage Island. Nothing above in this README changes. Read `postgame-untested/README.md` first and keep a backup of your save.
+
+## Take-all choices and trading with yourself (2026-12-08, untested)
+
+The default patches above now also carry: all three starters from Birch's bag on Route 101 (after the first, the bag stays and offers the other two), both Route 111 fossils, both of Rydel's bikes, and both the DEEPSEA TOOTH and DEEPSEA SCALE from Capt. Stern.
+
+Every one-of-N choice can be taken in full: the gift is added, never swapped (a full party sends a Pokemon to the PC box; a full box or a full bag pocket refuses and the offer stays).
+
+Trading with yourself: at the Cable Club trade counter, if no other game answers (press B while it waits), the receptionist asks whether to trade with yourself. Pick a Pokemon; the same Pokemon comes back through the in-game trade scene, so a trade evolution (Kadabra, Machoke, Graveler, Haunter, and the held-item ones such as Onix with METAL COAT or Clamperl with a DEEPSEA item) happens. Its friendship becomes 70, as after any trade. A Pokemon holding MAIL is refused. A real link partner still works as before.
+
+Builder: `block-sources/gba-gen3/builders/takeall/` (`build_unc.py`, `choices.py`, `src/`).
