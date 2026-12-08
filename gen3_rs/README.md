@@ -102,3 +102,27 @@ Every one-of-N choice can be taken in full: the gift is added, never swapped (a 
 Trading with yourself: at the Cable Club trade counter, if no other game answers (press B while it waits), the receptionist asks whether to trade with yourself. Pick a Pokemon; the same Pokemon comes back through the in-game trade scene, so a trade evolution (Kadabra, Machoke, Graveler, Haunter, and the held-item ones such as Onix with METAL COAT or Clamperl with a DEEPSEA item) happens. Its friendship becomes 70, as after any trade. A Pokemon holding MAIL is refused. A real link partner still works as before.
 
 Builder: `block-sources/gba-gen3/builders/takeall/` (`build_unc.py`, `choices.py`, `src/`).
+
+## Catch every Pokemon (2026-12-08, untested)
+
+The default patches above now also put each version exclusive on the maps where the other version has it, at the other version's levels, in one wild slot whose species is still found elsewhere on that map (no species leaves the wild). A Pokemon caught there is marked as caught in the other version (Ruby gets Sapphire Pokemon, Sapphire gets Ruby Pokemon); its met location is the map it was caught on and its PID, IVs and nature come from the game's own wild generation, so PKHeX reads it as a legal wild Pokemon of that game.
+
+| Ruby gains (caught as Sapphire) | Sapphire gains (caught as Ruby) | Where |
+|---|---|---|
+| LOTAD | SEEDOT | Route 102 (level 3), Route 114 (level 16) |
+| LOMBRE | NUZLEAF | Route 114 (level 16) |
+| SEVIPER | ZANGOOSE | Route 114 (level 16) |
+| SABLEYE | MAWILE | Granite Cave B1F and B2F, Cave of Origin, Victory Road B2F, Sky Pillar |
+| LUNATONE | SOLROCK | Meteor Falls (walking and surfing) |
+| BANETTE | DUSCLOPS | Sky Pillar 1F, 3F, 5F |
+| LATIAS | LATIOS | Route 120, level 40, rare (the roamer's IV bug is copied, as PKHeX requires) |
+| KYOGRE | GROUDON | Cave of Origin 1F, level 45, rare |
+
+| Game | Output SHA-1 | Output CRC32 |
+|---|---|---|
+| Ruby | `f809c3f8cd3667ac8dbaa54785f424f2ff2e6da3` | `0DE28CF0` |
+| Sapphire | `8e7612489a5aa36e2acc69885aa27c01702118f0` | `4BE24990` |
+
+A 12-byte hook at the start of `CreateWildMon` runs the game's own code, then for these species only sets the met game (and, for the roamer, keeps the roamer's 8 IV bits). Checked: each patch applies to its clean dump and gives the output above; the hook was run on the patched ROM code in an ARM emulator for every added species and the Pokemon it made passed PKHeX legality. Not checked: playing it.
+
+Builder: `block-sources/gba-gen3/builders/exclusives/` (`exclusives.py`, `src/hook.s`, `tests/unit_hook.py`).
