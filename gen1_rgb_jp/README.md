@@ -21,7 +21,13 @@ Each block is one `DEF` line in the switch file (`DEF UNC_LEVEL255`, `DEF UNC_RE
 add-ons moved to `history/` (not in the catalog).
 
 Form A (the Japanese-text Midori_UnNerf / Ao_UnNerf) is a byte patch, not a decomp build, so it did not get the
-blocks above; it stays the build 13 default with catch every Pokemon.
+blocks above; it stays the build 13 default with catch every Pokemon. Checked 2026-12-08 (round 2): there is no
+decomp of the Japanese Midori or Ao to build them from. pret has none (`~/AI/pret/pokejp` is a pokered fork whose
+`roms.sha1` lists the English Red and Blue), and the pocketrgb-en tree is the English translation (form B, which
+has the blocks). LEVEL255, REMATCH and GYMTEAMS are about 6 KB of code across the battle, experience, party and
+trainer engines, written against pokered's symbols; porting them to form A means locating each site by hand in the
+two Japanese ROMs, the way `tools/discover.py` found the catch-every sites. That is not done: form A keeps the old
+patches (Midori 96034aa3, Ao e570f03c).
 
 **There is no Japanese-text Aka (Red) patch in this folder.** No clean dump of the Japanese Aka was available, so
 none could be built or tested. Japanese-text patches exist for Midori and Ao only. Every file here whose name starts
