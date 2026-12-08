@@ -36,6 +36,8 @@ Members carry species, moves, item, ability, nature, IVs/EVs (or DVs/Stat Exp) a
 | `writers/gen3.py` | ruby, sapphire, emerald, firered, leafgreen | `gTrainers` (40-byte entries) | flags 3 (item + custom moves), size 6, party of 16-byte members written at the top of the ROM's trailing 0xFF space, pointer repointed; FRLG Champion: all three starter variants | IV 255 (= 31 in every stat); no EVs, nature or ability in Gen 3 trainer data (ability and nature come from the personality the game derives) |
 | `writers/gen5.py` | black, white, black2, white2 | trdata/trpoke NARCs (`a/0/9/2`,`a/0/9/3` BW; `a/0/9/1`,`a/0/9/2` B2W2) | every trainer id with the leader's name and class (first fight and the Elite Four's post-game entries): flags 3, six 18-byte members, ROM file table updated with the builders' `gen5_postgame.Rom` (`--builders`, default `unc-gbjp/work/postgame/gen5/bcaps`) | IV 255; ability is a slot (`ability_natural.slot`), not the hackmons ability; no EVs or nature in the format |
 
+Switch writers are builder blocks, not `apply.py` writers: `GYMTEAMS` in `switch/builders/postgame/switch-gen89/unify-bdsp-lgpe/bdsp-u` (BDSP `TrainerTable` rows LEADER1-8_01, BIGFOUR1-4_01, CHAMPION_01) and `lgpe-u` (Let's Go `trainer_poke_<id>.bin` and party count of trainer ids 5, 9, 15, 18, 35-38, 41-46). Both write species, level (255 with LEVEL255, else 100), nature, ability (BDSP), moves, item, IVs and EVs/AVs as listed, and are read back by each builder's `tools/verify_u.py`.
+
 Not written (data only): Gen 4 (no Gen 4 ROM in the default set yet; the trdata/trpoke layout is the Gen 5 one with 16-byte members), Gens 6-9 (GARC or Switch trainer tables; the 3DS and Switch lanes' builders own those formats).
 
 ## REMATCH ladder

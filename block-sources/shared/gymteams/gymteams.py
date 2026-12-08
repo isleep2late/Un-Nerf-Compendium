@@ -12,7 +12,7 @@ JP = {"aka": "red", "midori": "blue", "ao": "blue", "pikachujp": "yellow"}
 UNC = ["red", "blue", "yellow", "gold", "silver", "crystal", "ruby", "sapphire", "emerald", "firered",
        "leafgreen", "diamond", "pearl", "platinum", "heartgold", "soulsilver", "black", "white", "black2",
        "white2", "x", "y", "omegaruby", "alphasapphire", "sun", "moon", "ultrasun", "ultramoon", "sword",
-       "shield", "brilliantdiamond", "shiningpearl", "scarlet", "violet"]
+       "shield", "brilliantdiamond", "shiningpearl", "scarlet", "violet", "letsgopikachu", "letsgoeevee"]
 
 
 def load_gen(path):

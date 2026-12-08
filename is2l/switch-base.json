@@ -112,10 +112,16 @@
    "build_id": "C208DB6A4EF4361F28B8402BE0F7CD9A00000000",
    "files": [
     {
-     "mod": "CatchEvery",
-     "name": "catchevery.pchtxt",
-     "path": "lgpe/LetsGoPikachu/010003F003A34000/CatchEvery/exefs/catchevery.pchtxt",
-     "sha256": "66ef2760b55cbf34c8fc5abeba32ac6135a8d0b3446176e86d91e19429e93a99"
+     "mod": "UNC",
+     "name": "unc.pchtxt",
+     "path": "lgpe/LetsGoPikachu/010003F003A34000/UNC/exefs/unc.pchtxt",
+     "sha256": "ab6846260a16619093a1477e35059d3a77d4608775e6943e20f9fb93432a671d"
+    },
+    {
+     "mod": "UNC",
+     "name": "subsdk9",
+     "path": "lgpe/LetsGoPikachu/010003F003A34000/UNC/exefs/subsdk9",
+     "sha256": "f4829ff3f0afde92d3376187c5ced22c9b7d91c4ebafd130ae939ab702d8b468"
     }
    ]
   },
@@ -126,10 +132,16 @@
    "build_id": "5831EC64D6B696FD69E69505821B97B100000000",
    "files": [
     {
-     "mod": "CatchEvery",
-     "name": "catchevery.pchtxt",
-     "path": "lgpe/LetsGoEevee/0100187003A36000/CatchEvery/exefs/catchevery.pchtxt",
-     "sha256": "ff549b314ce6605dbd606b37ce50a59259bd2793dab61378dabea070b01b6f69"
+     "mod": "UNC",
+     "name": "unc.pchtxt",
+     "path": "lgpe/LetsGoEevee/0100187003A36000/UNC/exefs/unc.pchtxt",
+     "sha256": "8792a019dd0d6f58e423ba22de2f67e7421d3dce72d61c7020997ffa96a52acc"
+    },
+    {
+     "mod": "UNC",
+     "name": "subsdk9",
+     "path": "lgpe/LetsGoEevee/0100187003A36000/UNC/exefs/subsdk9",
+     "sha256": "9853bfa68f608f846267b121b79da9dba26be54839433e2211dc0fcb8a93fb5d"
     }
    ]
   }
