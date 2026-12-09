@@ -1,7 +1,7 @@
-**UNTESTED BETA (built 2026-12-08). Booted on libmds only; nobody has played it.**
+**UNTESTED BETA (rebuilt 2026-12-09 with the event deliveryman). Booted on libmds only (an existing save loads into the overworld); nobody has played it.**
 # Following Renegade Platinum v2.0: the one Un-Nerf patch
 
-Apply to the plain hack (`Pokemon Following Renegade Platinum (v2.0)`, SHA-1 `9fe37a855782265c8567d5d19aebe6a8ebae9bd6`). Result: SHA-1 `38851921fdc98474b037efff3c88ae0451ecba7c`, CRC-32 `0adc18f0`, 134217728 bytes.
+Apply to the plain hack (`Pokemon Following Renegade Platinum (v2.0)`, SHA-1 `9fe37a855782265c8567d5d19aebe6a8ebae9bd6`). Result: SHA-1 `5531863e868ede0ba627c5b97b42f07f2f551168`, CRC-32 `d615307b`, 134217728 bytes (the 2026-12-08 build without the deliveryman was `38851921fdc98474b037efff3c88ae0451ecba7c`; its patch is `history/FRP_UnNerf.20261208-before-pcevents.xdelta`).
 
 | file | format | apply |
 |---|---|---|
@@ -22,12 +22,14 @@ line out to drop that feature and rebuild):
 | FACILITYHACKMONS | LIVE: facility sets generated in the game (hackmons) |
 | POSTCREATE | REMATCH post-create step (EVs, nature, natural ability slot on the rematch members) |
 | GYMTEAMS / GYMTEAMS_ALTS | first-fight MultiBot type-themed Hackmons teams (Lv 255) for the gym leaders, Elite Four and Champion (`block-sources/shared/gymteams`) |
+| PCEVENTS | the Poke Mart deliveryman hands out real English event Pokemon the save has not received, one random card per talk until none is left (21 cards, the same table and code as the Platinum default: `builders/pcevents4/build_pce4.py --lang ENG`); a full party makes him wait; a real queued Mystery Gift still comes first |
 
 Level 255: yes (display fixed, 35 sites). 510 EV total: lifted.
 Gym teams: written at the retail Platinum trainer ids (FRP keeps them); FRP picks each Elite Four member's and the
 Champion's team at run time from four trainers (`setvar 0x8004`), so the step GYMTEAMS_ALTS copies the written team to
 the three FRP alternates (981-995).
 The UNNERF step is `frp_unnerf.py` (this folder; its details follow below).
+PCEVENTS on this hack (2026-12-09): the builder's five function signatures (Mystery Gift get/free hooks, FreePgtSlotInternal, LCRNG, save checksum) match the hack's ARM9, so the Platinum code was placed unchanged; the ARM9 is BLZ-compressed as in the Platinum default. Checked: both patches re-apply to the plain hack and give the result SHA-1; the ROM boots on libmds and a Platinum save loads into the overworld. NOT checked: an event actually handed out in this hack (the Platinum proof save was not at hand; the same code is proven on the Platinum default only).
 Not run: no take-all, self-trade or catch-every exists for this hack. No in-game test of REMATCH, the facilities or the gym fights.
 
 Every earlier add-on, mix and +pieces build is in `history/` (no catalog lists it).
