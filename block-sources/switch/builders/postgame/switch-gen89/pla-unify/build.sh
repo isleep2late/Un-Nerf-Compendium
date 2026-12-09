@@ -13,5 +13,6 @@ BLOCKS+=(FACILITYHACKMONS)
 BLOCKS+=(TEAMS)
 BLOCKS+=(REMATCH)
 BLOCKS+=(PCEVENTS)
+BLOCKS+=(RESPAWNPLUS)
 BLOCKS+=(RANKFILTER)
 PYTHONPATH="$WORK/tools/scripts" python3 unify.py --extract "$WORK/extract/pla" --out "$OUT" --recipes "$REC" --tag "${PLA_TAG:-unify-20261209}" "${BLOCKS[@]}"

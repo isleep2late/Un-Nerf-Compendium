@@ -16,14 +16,31 @@ TID = '01001F5010DFA000'
 BID = 'AEE8F150DDA1B5A838806E1A5EA6827AD9F3C51E'
 VER = '1.1.1'
 GAME = 'legends-arceus'
-ALL_BLOCKS = ['B3', 'LEVEL255', 'EFFORT', 'FACILITY255', 'FACILITYHACKMONS', 'TEAMS', 'REMATCH', 'PCEVENTS', 'RANKFILTER']
-REQUIRES = {'PCEVENTS': ['B3'], 'FACILITY255': ['LEVEL255'], 'TEAMS': ['LEVEL255'], 'REMATCH': ['LEVEL255']}
+ALL_BLOCKS = ['B3', 'LEVEL255', 'EFFORT', 'FACILITY255', 'FACILITYHACKMONS', 'TEAMS', 'REMATCH', 'PCEVENTS', 'RESPAWNPLUS', 'RANKFILTER']
+REQUIRES = {'PCEVENTS': ['B3'], 'RESPAWNPLUS': ['B3'], 'FACILITY255': ['LEVEL255'], 'TEAMS': ['LEVEL255'], 'REMATCH': ['LEVEL255']}
 TITLES = {'LEVEL255': 'Level255', 'EFFORT': 'Effort', 'LIVECORE': 'LiveCore', 'LIVEHOOK': 'LiveHook'}
 P_EE = 'romfs/bin/pokemon/data/poke_event_encount.bin'
 P_RC = 'romfs/bin/haxe/release/event/arceuschallenge.blua'
 P_SUB199 = 'romfs/bin/event/event_progress/trigger/trigger_quest_sub199.bin'
 P_BODY = 'romfs/bin/haxe/release/event/ev_sub199_0000.blua'
 P_ADD = 'romfs/bin/pokemon/data/poke_add.bin'
+P_PAK = 'romfs/bin/archive/field/resident_release.gfpak'
+PLA_WORK = os.environ.get('PLA_WORK', '/home/gyarados/AI/is2l-cloud/unc-gbjp/work/postgame/switch-gen89')
+
+
+def respawnplus(b3_pak):
+    import tempfile, subprocess, shutil
+    tmp = tempfile.mkdtemp(prefix='pla-respawn-')
+    try:
+        b3r = os.path.join(PLA_WORK, 'pla-mod', 'work', 'resident')
+        chk = os.path.join(tmp, 'b3.gfpak')
+        subprocess.run([os.path.join(PLA_WORK, 'tools', 'nxtool.sh'), 'gfpak-repack', os.path.join(PLA_WORK, 'extract', 'pla', 'romfs', 'bin', 'archive', 'field', 'resident_release.gfpak'), b3r, chk], check=True, stdout=subprocess.DEVNULL)
+        assert open(chk, 'rb').read() == b3_pak, 'B3 resident dir does not rebuild the B3 gfpak'
+        o = os.path.join(tmp, 'out')
+        subprocess.run(['bash', os.path.join(SG, 'pla-v106', 'respawn', 'build.sh'), o, b3r], check=True, stdout=subprocess.DEVNULL)
+        return open(os.path.join(o, 'resident_release.gfpak'), 'rb').read()
+    finally:
+        shutil.rmtree(tmp)
 
 
 def pcevents(b3_sub199):
@@ -82,6 +99,10 @@ def build(ext, blocks, out, recipe_dir, tag):
             assert SU.sha1(b) == r['result_sha1']
             put('B3', r['target'], b)
             b3p[r['target']] = z.read(pre + r['patch'])
+    if 'RESPAWNPLUS' in blocks:
+        files[P_PAK] = respawnplus(files[P_PAK])
+        owner[P_PAK] = ['B3', 'RESPAWNPLUS']
+        b3p.pop(P_PAK)
     pcev = []
     if 'PCEVENTS' in blocks:
         ev = pcevents(files[P_SUB199])

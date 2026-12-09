@@ -8,6 +8,7 @@
   "TEAMS",
   "REMATCH",
   "PCEVENTS",
+  "RESPAWNPLUS",
   "RANKFILTER"
  ],
  "build_id": "AEE8F150DDA1B5A838806E1A5EA6827AD9F3C51E",
@@ -338,21 +339,22 @@
  ],
  "recipe": {
   "name": "is2l-legends-arceus-1.1.1-unify-20261209.recipe.zip",
-  "sha1": "5d0a31d6bdb2c2a9209ff14e00c5263616f148b8",
-  "sha256": "2bdee117b4a5de4f23073e6ddb90f7e03287082c39024fb7b99908b5e96c0e69",
-  "size": 248766
+  "sha1": "2635f3b9ee4e333345e3660a35aa1b981a7e16d9",
+  "sha256": "8621cec39e1161819964cb26a60a399e83ca59b715a6533a7fac288deca3f88d",
+  "size": 353467
  },
  "romfs": {
   "romfs/bin/archive/field/resident_release.gfpak": {
    "blocks": [
-    "B3"
+    "B3",
+    "RESPAWNPLUS"
    ],
    "kind": "bps",
-   "patch_sha1": "a7778195d41f2b80eaebf809c7b64d6116c667e6",
+   "patch_sha1": "fd279c6850823875e5df1408a5fd4368e51b06a9",
    "path": "romfs/bin/archive/field/resident_release.gfpak.bps",
-   "result_sha1": "aeea6d88e70c7f7d1f60127ee7b363db1f5dceaf",
-   "result_sha256": "8003719ba7e96b17e03d9343e0e986a7c44bd087532ec244b58bb350fa596d19",
-   "result_size": 4247328,
+   "result_sha1": "2e9c0185f9e4782c3a5c2ac6e0dc313eb4b82807",
+   "result_sha256": "d8ee76c475a60a84b2129d49637f6ecb50b3971d4b980ce77047927a7be6cd53",
+   "result_size": 4253376,
    "source_crc32": "63dde6bf",
    "source_sha1": "9513bbf7e58451df325733d17d031c8276295bfe",
    "source_size": 4236992

@@ -42,6 +42,8 @@ def main():
     for r in json.loads(b3.read(pre + 'is2l-delta/deltas.json'))['deltas']:
         if r['target'] in (U.P_SUB199, U.P_BODY) and 'PCEVENTS' in m['blocks']:
             continue
+        if r['target'] == U.P_PAK and 'RESPAWNPLUS' in m['blocks']:
+            continue
         check(f'b3 file {r["target"]} unchanged in the default', m['romfs'][r['target']]['result_sha1'] == r['result_sha1'])
     comb = os.path.join(U.layer('COMBINED-LEVEL255+FACILITY255+FACILITYHACKMONS'), 'atmosphere', 'contents', U.TID, U.P_EE + '.bps')
     check('poke_event_encount.bin equals the COMBINED-LEVEL255+FACILITY255+FACILITYHACKMONS add-on',
