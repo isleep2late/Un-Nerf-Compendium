@@ -36,12 +36,30 @@ def cards():
     return out
 
 
+def item_cards():
+    d = open(WA8, 'rb').read()
+    out = []
+    for i in range(len(d) // SIZE):
+        c = d[i * SIZE:(i + 1) * SIZE]
+        if c[0x0F] != 2:
+            continue
+        items = []
+        for k in range(6):
+            it, n = struct.unpack_from('<HH', c, 0x18 + 4 * k)
+            if it and n:
+                items.append([it, n])
+        if items:
+            out.append(dict(card=struct.unpack_from('<H', c, 0x08)[0], items=items))
+    out.sort(key=lambda x: x['card'])
+    return out
+
+
 def poke_add(c):
     ab = {0: 2, 1: 3, 2: 4, 3: 0, 4: 1}[c['ability']]
     sh = {0: 2, 1: 0, 2: 1, 3: 1, 4: 2}[c['pidtype']]
     iv = c['ivs']
     fixed = all(x <= 31 for x in iv)
-    perfect = max(0, max(iv) - 0xFB) if not fixed and max(iv) in (0xFC, 0xFD, 0xFE) else 0
+    perfect = iv[0] - 0xFB if not fixed and iv[0] in (0xFC, 0xFD, 0xFE) else 0
     r = {'Field00': f'is2l_pcev_{c["card"]}', 'Species': c['species'], 'Form': c['form'],
          'Gender': -1 if c['gender'] > 2 else c['gender'], 'ShinyLock': sh, 'Level': c['level'], 'Ability': ab,
          'Nature': -1 if c['nature'] > 24 else c['nature'], 'Height': 127, 'Weight': 127, 'IsOybn': False}
@@ -58,10 +76,10 @@ def poke_add(c):
     return r
 
 
-def trigger_spec(cs):
+def trigger_spec(cs, its):
     app = [{'meta': {'type': ENTER_META, 'args': ['ha_area00', 'noFade', '']},
             'conds': [{'ctype': C_PHASE[0], 'cond': C_PHASE[1], 'args': ['WPHA_STORY', str(PHASE), '']},
-                      {'ctype': C_WORK_NE[0], 'cond': C_WORK_NE[1], 'args': [WORK, str((1 << len(cs)) - 1), '']}],
+                      {'ctype': C_WORK_NE[0], 'cond': C_WORK_NE[1], 'args': [WORK, str((1 << (len(cs) + len(its))) - 1), '']}],
             'cmds': [{'type': RUN_CMD, 'args': ['Ev_sub199_0000', str(EV_WORK)]}]}]
     for i, c in enumerate(cs):
         app.append({'meta': {'type': RESULT_META, 'args': ['Ev_sub199_0000', '', '']},
@@ -70,18 +88,57 @@ def trigger_spec(cs):
     return {'append': app}
 
 
-def lua_branch(cs):
+def lua_branch(cs, its):
     sp = ', '.join(str(c['species']) for c in cs)
+    ip = ', '.join('{' + ', '.join(f'{a}, {b}' for a, b in c['items']) + '}' for c in its)
     return f'''  if work == {EV_WORK} then
     local mons = {{{sp}}}
+    local items = {{{ip}}}
     local mask = ew:GetEventWork("{WORK}")
     local left = {{}}
-    for i = 1, #mons do
+    for i = 1, #mons + #items do
       if (mask >> (i - 1)) & 1 == 0 then
         left[#left + 1] = i
       end
     end
     if #left == 0 then
+      return 0
+    end
+    local r = _G.math.floor(L19_1.CommonCommand.GetPublicRand(99999))
+    local pick = left[(r % #left) + 1]
+    if pick > #mons then
+      local it = items[pick - #mons]
+      local bag = Global.GetSaveSystem():Bag()
+      local mw = Global.GetFieldMessageWindowManager()
+      local ie = L19_1._FnvHash.FnvHash_Impl_._new(FnvHash64.new("ItemEvent"))
+      L19_1.MessageCommand.ExtraMsgLoad(ie, "script/fld_item.dat")
+      L19_1.MessageCommand.ExtraMsgLoadWait(ie)
+      for j = 1, #it, 2 do
+        if not bag:IsAddItem(it[j], it[j + 1], -1) then
+          mw:WordSetItemName(0, it[j], it[j + 1])
+          L19_1.MessageCommand.SysMsgExtra(ie, L19_1._FnvHash.FnvHash_Impl_._new(FnvHash64.new("msg_item_get_fail_nowait")), nil, false)
+          L19_1.MessageCommand.MsgClose()
+          L19_1.MessageCommand.ExtraMsgUnload(ie)
+          return 0
+        end
+      end
+      ew:SetEventWork("{WORK}", mask | (1 << (pick - 1)))
+      for j = 1, #it, 2 do
+        bag:AddItemToLimit(it[j], it[j + 1])
+        L19_1.SoundCommand.PlayME("PLAY_ME_HA_EV_GET_ITEM", false)
+        mw:WordSetPlayerName(0)
+        mw:WordSetItemName(1, it[j], it[j + 1])
+        local key = "msg_item_get_06"
+        if it[j + 1] > 1 then
+          mw:WordSetNumber(2, it[j + 1], 3, 0)
+          key = "msg_item_get_05"
+        end
+        L19_1.MessageCommand.SysMsgExtra(ie, L19_1._FnvHash.FnvHash_Impl_._new(FnvHash64.new(key)), nil, false)
+        L19_1.SoundCommand.WaitME()
+        L19_1.MessageCommand.MsgKeyWait()
+      end
+      L19_1.MessageCommand.MsgClose()
+      L19_1.MessageCommand.ExtraMsgUnload(ie)
       return 0
     end
     if L19_1.PokemonCommand.PokeIsPlayerPartyAndBoxFull() then
@@ -94,8 +151,6 @@ def lua_branch(cs):
       L19_1.MessageCommand.ExtraMsgUnload(fe)
       return 0
     end
-    local r = _G.math.floor(L19_1.CommonCommand.GetPublicRand(99999))
-    local pick = left[(r % #left) + 1]
     ew:SetEventWork("{WORK}", mask | (1 << (pick - 1)))
     local cs = L19_1._FnvHash.FnvHash_Impl_._new(FnvHash64.new("common_scr"))
     L19_1.MessageCommand.WordSetMonsName(1, mons[pick])
@@ -112,11 +167,11 @@ def lua_branch(cs):
 '''
 
 
-def body(b3_src, cs):
+def body(b3_src, cs, its):
     s = open(b3_src).read()
     anchor = '  local ew = Global.GetSaveSystem():EventWork()\n'
     assert s.count(anchor) == 1
-    return s.replace(anchor, anchor + lua_branch(cs))
+    return s.replace(anchor, anchor + lua_branch(cs, its))
 
 
 def main():
@@ -126,6 +181,8 @@ def main():
     ap.add_argument('--out', required=True)
     a = ap.parse_args()
     cs = cards()
+    its = item_cards()
+    assert len(cs) + len(its) <= 30
     os.makedirs(a.out, exist_ok=True)
     pa = json.load(open(a.pokeadd_json))
     names = {r['Field00'] for r in pa['Table']}
@@ -134,11 +191,14 @@ def main():
         assert r['Field00'] not in names
         pa['Table'].append(r)
     json.dump(pa, open(os.path.join(a.out, 'poke_add.json'), 'w'))
-    json.dump(trigger_spec(cs), open(os.path.join(a.out, 'sub199-pcevents.json'), 'w'), indent=1)
-    open(os.path.join(a.out, 'body199.lua'), 'w').write(body(a.b3_body, cs))
+    json.dump(trigger_spec(cs, its), open(os.path.join(a.out, 'sub199-pcevents.json'), 'w'), indent=1)
+    open(os.path.join(a.out, 'body199.lua'), 'w').write(body(a.b3_body, cs, its))
     json.dump(cs, open(os.path.join(a.out, 'cards.json'), 'w'), indent=1)
+    json.dump(its, open(os.path.join(a.out, 'item_cards.json'), 'w'), indent=1)
     for c in cs:
         print(c['card'], c['species'], c['form'], c['level'])
+    for c in its:
+        print(c['card'], c['items'])
 
 
 if __name__ == '__main__':

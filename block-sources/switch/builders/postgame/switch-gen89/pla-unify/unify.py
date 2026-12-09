@@ -53,6 +53,7 @@ def pcevents(b3_sub199):
         subprocess.run(['bash', os.path.join(SG, 'pla-v106', 'events', 'build.sh'), o], check=True, env=dict(os.environ, B3_SUB199=t), stdout=subprocess.DEVNULL)
         r = {k: open(os.path.join(o, os.path.basename(k)), 'rb').read() for k in (P_SUB199, P_BODY, P_ADD)}
         r['cards'] = json.load(open(os.path.join(o, 'work', 'cards.json')))
+        r['item_cards'] = json.load(open(os.path.join(o, 'work', 'item_cards.json')))
         return r
     finally:
         shutil.rmtree(tmp)
@@ -104,6 +105,7 @@ def build(ext, blocks, out, recipe_dir, tag):
         owner[P_PAK] = ['B3', 'RESPAWNPLUS']
         b3p.pop(P_PAK)
     pcev = []
+    pcev_items = []
     if 'PCEVENTS' in blocks:
         ev = pcevents(files[P_SUB199])
         for t in (P_SUB199, P_BODY):
@@ -112,6 +114,7 @@ def build(ext, blocks, out, recipe_dir, tag):
             b3p.pop(t)
         put('PCEVENTS', P_ADD, ev[P_ADD])
         pcev = ev['cards']
+        pcev_items = ev['item_cards']
     if 'LEVEL255' in blocks:
         section('LEVEL255', SU.find_one(os.path.join(layer('LEVEL255'), 'emulator'), '.pchtxt'))
     if 'EFFORT' in blocks:
@@ -144,7 +147,7 @@ def build(ext, blocks, out, recipe_dir, tag):
     man = {'game': GAME, 'title_id': TID, 'build_id': BID, 'blocks': blocks,
            'main': {'clean_sha1': SU.sha1(bytes(img)), 'result_sha1': SU.sha1(bytes(pimg)), 'rows': n},
            'sections': [{'title': TITLES[k], 'block': k, 'rows': len(r), 'bytes': sum(len(d) for _, d in r)} for k, r in sections],
-           'exefs': {}, 'romfs': {}, 'optional': {}, 'trainers': tnotes, 'pcevents': pcev}
+           'exefs': {}, 'romfs': {}, 'optional': {}, 'trainers': tnotes, 'pcevents': pcev, 'pcevents_items': pcev_items}
     os.makedirs(os.path.join(root, 'exefs'))
     out_txt = [f'@nsobid-{BID}', '@flag offset_shift 0x100', '']
     for k, r in sections:
