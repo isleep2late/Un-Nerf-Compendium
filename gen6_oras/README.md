@@ -129,8 +129,18 @@ decide whether she stands there, so she is present from the first Pokemon Center
   and mark-used code: all 467 cards are delivered exactly once, each equal to its table entry, each mark set; a
   waiting gift is left alone; an exhausted list changes nothing; a full album stays at 24. `complete_unnerf.py --verify`
   applies every patch of both sets to the clean Rev 2 dumps.
-* **Not done**: no boot, no in-game pick-up, no PKHeX run on a delivered Pokemon. The Pokemon is built by the game's own
-  Wonder Card code from unmodified database cards, which is what PKHeX checks against.
+* **PKHeX check** (2026-12-09, `pcevents-gen6/wccheck/`: `dump.py <dir>` writes the card tables, then
+  `dotnet run -- <dir>/OR.bin 27 270,271,302,336,337,539,692` and `<dir>/AS.bin 26 273,274,303,335,338,538,690`): every
+  Pokemon card is turned into a PK6 by PKHeX's own `WC6.ConvertToPKM` for this version, and a second time stamped with
+  the other version when the species is one the catch-every setters restamp (event Sableye in Omega Ruby, Mawile in
+  Alpha Sapphire and the other listed species, card origin unset). Omega Ruby 442 legal, Alpha Sapphire 433 legal; the
+  only flags (10 per game) are the five card-142 eggs, where PKHeX's own converter gives an unhatched egg a met date
+  with met location 0. The card bytes of those eggs are unchanged retail bytes and the game fills the egg the retail way;
+  a hatched egg gets a real met location and date.
+* **Boot smoke test** (2026-12-09, Azahar 2125, `all` baked into a copy of the Omega Ruby Rev 2 dump with
+  `complete_unnerf.py`): the grown exheader is accepted, the patched `.code` starts, the language-select module
+  (`DllLangSelect.cro`) loads at 4.7 s, and the game ran 135 s with no crash or exception in the log. No save was used,
+  so the field, the Pokemon Center and the delivery girl were not reached: in-game pick-up is still UNTESTED.
 * **Rebuild**: `python3 pcevents-gen6/extract6.py OR <Omega Ruby .3ds> <inputs>` (and `AS`), then
   `python3 pcevents-gen6/build6.py --inputs <inputs>`: it reads the current `all` patches, removes an earlier PCEVENTS
   layer if there is one, and writes `exefs/code.ips`, `exheader.bin.bps`, `luma/exheader.bin.bps` and
