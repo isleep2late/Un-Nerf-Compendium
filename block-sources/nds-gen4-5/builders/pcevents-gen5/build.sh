@@ -17,7 +17,7 @@ for v in release diag; do
   arm-none-eabi-objcopy -O binary "$OUT/hook-$v.elf" "$OUT/hook-$v.bin"
 done
 python3 -I -c "import sys; b=open(sys.argv[1],'rb').read(); assert len(b) <= 0x1c0; open(sys.argv[1],'wb').write(b + bytes(0x1e0 - len(b)))" "$OUT/hook-diag.bin"
-python3 -I "$H/table.py" "$PGF" "$TSV" 2 "$OUT/$GAME.bin" ENG > "$OUT/table.log"
+python3 -I "$H/table.py" "$PGF" "$TSV" 2 "$OUT/$GAME.bin" ENG $([ $GAME = b2us ] && echo 23 || echo 22) > "$OUT/table.log"
 python3 -I "$H/patch.py" "$H" $GAME "$ROM" "$OUT/hook-release.bin" "$OUT/$GAME.bin" "$OUT/$GAME-release.nds"
 python3 -I "$H/patch.py" "$H" $GAME "$ROM" "$OUT/hook-diag.bin" "$OUT/$GAME.bin" "$OUT/$GAME-diag.nds"
 for p in no-trampoline empty-table wrong-name; do

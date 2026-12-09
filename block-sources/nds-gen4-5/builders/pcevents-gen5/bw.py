@@ -19,6 +19,7 @@ from gen5_postgame import Rom
 C6 = LV.C6
 
 GAMES = {'IRBO': dict(defs='bus.defs', find=0x021B7834), 'IRAO': dict(defs='wus.defs', find=0x021B784C)}
+VERSION = {'IRBO': 21, 'IRAO': 20}
 FIND_OV = 21
 FIND_STOCK = bytes.fromhex('f8b5061c0f1c151c0024301c211c2a1cfff7ceff002802d03c60281cf8bd641c0c2cf2db0020f8bd')
 ITCM = 0x01FF8000
@@ -114,7 +115,7 @@ def build(src, pgf, tsv, work):
     moved = LV.make_room(rom, c, u32(rom.d, 0x20) + u32(rom.d, 0x2C) + n + 0x400)
     LV._orig_wb(c)
     tbl = os.path.join(work, 'pcevents.bin')
-    log = subprocess.run([sys.executable, '-I', os.path.join(H, 'table.py'), pgf, tsv, '2', tbl, 'ENG'], check=True,
+    log = subprocess.run([sys.executable, '-I', os.path.join(H, 'table.py'), pgf, tsv, '2', tbl, 'ENG', str(VERSION[rom.code])], check=True,
                          capture_output=True, text=True).stdout
     table = open(tbl, 'rb').read()
     rom = Rom(rom.d)

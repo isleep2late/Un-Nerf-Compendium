@@ -308,6 +308,26 @@ def edit_tower_catch():
                      "\tSetVar VAR_SCENE_EMBEDDED_TOWER, 4\n_pg_tower_keep:\n\tSetFlag FLAG_CAUGHT_%s\n" % mon)
 
 
+def edit_other_tower():
+    for f, mon, jump in (("scr_seq_0133_D52R0101.s", "GROUDON", "GoToIfNe"), ("scr_seq_0134_D52R0102.s", "KYOGRE", "GoToIfEq")):
+        room = f[13:21]
+        replace_once(f, "scr_seq_%s_001:\n" % room,
+                     "scr_seq_%s_001:\n\tGetGameVersion VAR_TEMP_x4000\n\tCompare VAR_TEMP_x4000, 7\n\t%s _xs_end\n"
+                     "\tCompare VAR_SCENE_EMBEDDED_TOWER, 4\n\tGoToIfNe _xs_end\n\tGoToIfSet FLAG_CAUGHT_%s, _xs_end\n"
+                     "\tGoTo _0072\n_xs_end:\n" % (room, jump, mon))
+    f = "scr_seq_0260_R47.s"
+    for tag, other, join in (("a", "_004F", "_0067"), ("b", "_0148", "_0160")):
+        old = ("\tGetGameVersion VAR_TEMP_x4000\n\tCompare VAR_TEMP_x4000, 7\n\tGoToIfNe %s\n"
+               "\tMoveWarp 4, 87, 385\n\tMoveWarp 5, 87, 389\n\tMoveWarp 6, 87, 385\n\tGoTo %s\n" % (other, join))
+        new = ("\tGetGameVersion VAR_TEMP_x4000\n\tCompare VAR_SCENE_EMBEDDED_TOWER, 4\n\tGoToIfNe _xs_%s0\n"
+               "\tCompare VAR_TEMP_x4000, 7\n\tGoToIfNe _xs_%s1\n\tGoToIfSet FLAG_CAUGHT_GROUDON, _xs_%s0\n\tGoTo %s\n"
+               "_xs_%s1:\n\tGoToIfSet FLAG_CAUGHT_KYOGRE, _xs_%s0\n\tGoTo _xs_%s2\n"
+               "_xs_%s0:\n\tCompare VAR_TEMP_x4000, 7\n\tGoToIfNe %s\n_xs_%s2:\n"
+               "\tMoveWarp 4, 87, 385\n\tMoveWarp 5, 87, 389\n\tMoveWarp 6, 87, 385\n\tGoTo %s\n"
+               % (tag, tag, tag, other, tag, tag, tag, tag, other, tag, join))
+        replace_once(f, old, new)
+
+
 def edit_events():
     f = "scr_seq_0092_D36R0101.s"
     add_include(f)
@@ -584,6 +604,7 @@ def main():
     collect_legends()
     insert_transitions()
     edit_tower_catch()
+    edit_other_tower()
     edit_events()
     edit_pryce()
     edit_falkner()
