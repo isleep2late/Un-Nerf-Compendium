@@ -814,6 +814,7 @@ ROMX $34
 	"scripts/SilentHillLabBack.asm"
 	"data/maps/objects/UnusedMap13.asm"
 	"scripts/UnusedMap13.asm"
+	"scripts/UnNerfStarters.asm"
 
 ROMX $36
 	org $4000
