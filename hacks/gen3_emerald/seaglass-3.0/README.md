@@ -68,3 +68,22 @@ Every reader of this flag in the expansion source is a Battle Frontier check (re
 ## Notes
 
 - Whether the hack lets you reach its Battle Frontier in normal play is the hack's own story; this patch only changes the entry rules.
+
+## Add-on blocks (in `addons/hack-b9f4d332d30f/`)
+
+**UNTESTED (build gate only; nothing was booted).** These optional blocks were already in the Compendium; this list was added on 2026-12-09 so the hack folder points at them. Each file is made against the plain hack (the input SHA-1 above, whose first 12 digits name the folder) and they stack with each other and with the Un-Nerf patch. Use one of a block and its `-POOL` twin, not both.
+
+| File | Block | Bytes | SHA-1 |
+|---|---|---|---|
+| `Pokemon Emerald Seaglass (v3.0) [Emerald].EVTOTAL.ips` | EVTOTAL | 92 | `012bb417c5656762dd111b122cd312e9027a2102` |
+| `Pokemon Emerald Seaglass (v3.0) [Emerald].LEVEL255.bps` | LEVEL255 | 5424 | `fc04f29c5360d85e4add3c680be15dab881355a8` |
+| `seaglass.FACILITY255.ips` | FACILITY255 | 584 | `24738cea1705b235c125d19fa67a1ab2ad38cc55` |
+| `seaglass.FACILITYHACKMONS-POOL.ips` | FACILITYHACKMONS-POOL | 39396 | `1173f95f85f47980ca2b14e155e361023a251e5d` |
+| `seaglass.FACILITYHACKMONS.ips` | FACILITYHACKMONS | 57035 | `83171020cf90198d6b97507e38d315ebcbd5f743` |
+| `seaglass.PIECES.ips` | PIECES | 1998 | `ebc24d60067430af3f79a30c589e0023eda80b98` |
+| `seaglass.REMATCH-POOL.ips` | REMATCH-POOL | 18207 | `00e6032431d0acd7648803f5382563fbc42b01f8` |
+| `seaglass.REMATCH.ips` | REMATCH | 19722 | `05363ed839c7745d6d325ac116071047e12991c0` |
+
+No CHOICES file: the Emerald-family builder (`gen3-hacks-live-l2/em`) has no CHOICES step; the FireRed and CFRU families have one.
+
+Builders: `block-sources/gba-gen3-hacks/builders/postgame/` (see `block-sources/gba-gen3-hacks/<hack>/README.md` for which family folder builds each block).

@@ -69,3 +69,22 @@ Every reader of this flag in the expansion source is a Battle Frontier check (re
 
 - Lazarus bans its own short list (the 17 rows listed above, without Mewtwo, Mew, Jirachi or Deoxys); the list is cleared exactly as the hack defines it.
 - Whether the hack lets you reach its Battle Frontier in normal play is the hack's own story; this patch only changes the entry rules.
+
+## Add-on blocks (in `addons/hack-7dcdc7e280bc/`)
+
+**UNTESTED (build gate only; nothing was booted).** These optional blocks were already in the Compendium; this list was added on 2026-12-09 so the hack folder points at them. Each file is made against the plain hack (the input SHA-1 above, whose first 12 digits name the folder) and they stack with each other and with the Un-Nerf patch. Use one of a block and its `-POOL` twin, not both.
+
+| File | Block | Bytes | SHA-1 |
+|---|---|---|---|
+| `Pokemon Lazarus (v2.0) [Emerald].EVTOTAL.ips` | EVTOTAL | 92 | `9ec35591d0d3150df494f7c90b3f475ab33921e1` |
+| `Pokemon Lazarus (v2.0) [Emerald].LEVEL255.bps` | LEVEL255 | 5797 | `08738e8dc363aa724d2f3f676fa3d24322832f3f` |
+| `lazarus.FACILITY255.ips` | FACILITY255 | 608 | `b3e9264e1b66df278ce8c4951bda14401b88624b` |
+| `lazarus.FACILITYHACKMONS-POOL.ips` | FACILITYHACKMONS-POOL | 44640 | `6a958fb75d458ecae074c84a0e2266c873619dea` |
+| `lazarus.FACILITYHACKMONS.ips` | FACILITYHACKMONS | 62746 | `e822295fd929d2aeea8d9cbce5560f2ea0adefbc` |
+| `lazarus.PIECES.ips` | PIECES | 3375 | `611f5e1a2894c0290ab13ff522aa391aabf02c9c` |
+| `lazarus.REMATCH-POOL.ips` | REMATCH-POOL | 32355 | `731297055920238fe01bd9633b7088b9d2a25a25` |
+| `lazarus.REMATCH.ips` | REMATCH | 22703 | `a44f947026ebfcb1f70693d62e2bd8eec2c2f2eb` |
+
+No CHOICES file: the Emerald-family builder (`gen3-hacks-live-l2/em`) has no CHOICES step; the FireRed and CFRU families have one.
+
+Builders: `block-sources/gba-gen3-hacks/builders/postgame/` (see `block-sources/gba-gen3-hacks/<hack>/README.md` for which family folder builds each block).
