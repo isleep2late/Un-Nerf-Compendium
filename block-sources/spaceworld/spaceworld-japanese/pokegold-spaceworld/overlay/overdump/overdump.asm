@@ -1045,19 +1045,25 @@ SECTION "Bank 35 Overdump", ROMX
 rept 23
 	ret
 endr
+IF DEF(UNC_STARTERS)
+INCLUDE "engine/unnerf/starters.asm"
+DEF UNC_ST_SIZE EQU UnNerfStartersEnd - UnNerfStartersStart
+ELSE
+DEF UNC_ST_SIZE EQU 0
+ENDC
 if DEF(_DEBUG)
 	if DEF(_GOLD)
-	INCBIN "overdump/debug/bank35_gold.2bpp", 23
+	INCBIN "overdump/debug/bank35_gold.2bpp", 23 + UNC_ST_SIZE
 	endc
 	if DEF(_SILVER)
-	INCBIN "overdump/debug/bank35_silver.2bpp", 23
+	INCBIN "overdump/debug/bank35_silver.2bpp", 23 + UNC_ST_SIZE
 	endc
 else
 	if DEF(_GOLD)
-	INCBIN "overdump/bank35_gold.2bpp", 23
+	INCBIN "overdump/bank35_gold.2bpp", 23 + UNC_ST_SIZE
 	endc
 	if DEF(_SILVER)
-	INCBIN "overdump/bank35_silver.2bpp", 23
+	INCBIN "overdump/bank35_silver.2bpp", 23 + UNC_ST_SIZE
 	endc
 endc
 
