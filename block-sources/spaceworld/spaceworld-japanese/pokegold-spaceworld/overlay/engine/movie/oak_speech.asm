@@ -220,6 +220,21 @@ GiveRandomPokemon::
 	ret
 
 GiveRandomJohtoStarter::
+IF DEF(UNC_STARTERS)
+	ld a, NUM_KANTO_POKEMON + 1
+.loop
+	push af
+	ld b, 8
+	call GivePokemon
+	pop af
+	add a, 3
+	cp NUM_KANTO_POKEMON + 10
+	jr c, .loop
+	ld a, ITEM_BERRY
+	ld [wPartyMon1 + 1], a
+	ret
+	ds 3, 0
+ELSE
 	; Pick a random number from 1 to 3
 .loop
 	call Random
@@ -236,6 +251,7 @@ GiveRandomJohtoStarter::
 	ld a, ITEM_BERRY
 	ld [wPartyMon1 + 1], a
 	ret
+ENDC
 
 GiveKantoStarters:: ; unreferenced
 	ld a, DEX_VENUSAUR

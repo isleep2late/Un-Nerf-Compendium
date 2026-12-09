@@ -271,33 +271,41 @@ Not tested:
 
 `postgame-untested/` holds an **UNTESTED DRAFT**, written and built but never played. Un-Nerf on top of Save and Continue: Route 23 open, its gate door locked, trade-evolution data fixed, the debug box up to 251 species, the shiny sparkle. Nothing above in this README changes. Read `postgame-untested/README.md` first and keep a backup of your save.
 
-## Optional add-on blocks: LEVEL255 and STARTERS (UNTESTED, 2026-12-09)
+## Optional add-on blocks: LEVEL255 and STARTERS (2026-12-09; STARTERS checked in an emulator)
 
 Both add-ons apply to the Un-Nerf output of `postgame-untested/` (the base build) and sit in
-`addons/<game>-<base SHA-1 first 8>/` at the top of the Compendium, one folder per ROM. Neither was booted in an
-emulator or played.
+`addons/<game>-<base SHA-1 first 8>/` at the top of the Compendium, one folder per ROM. LEVEL255 was not booted.
 
 - **LEVEL255** (`LEVEL255.ips`): levels up to 255 (Medium Slow 245, Slow 237, the last levels whose experience fits).
   Source: `block-sources/spaceworld/builders/spaceworld-level255-r1/`.
-- **STARTERS** (`STARTERS.ips`): when you take your starter in the lab, the other two starters (HONOGUMA, CRUISE and
-  HAPPA, the demo's fire, water and grass starters) join your party too, each at level 5 with no held item. Your
-  rival's choice and battle are unchanged. Japanese builds: the code sits over unreferenced overdump bytes at the start
-  of bank $35; English build: in free space at the end of bank $34. The lab's one call to the give-Pokemon routine
-  calls the new routine instead (same size). Source: `block-sources/spaceworld/builders/spaceworld-starters/` and the
-  `UNC_STARTERS` switch in `constants/battle_constants.asm` of both overlay trees (comment it out and the build is the
-  base build byte for byte).
+- **STARTERS** (`STARTERS.ips`): you get all three Johto starters (HAPPA, HONOGUMA and CRUISE, #152, #155 and #158).
+  The demo's normal new game (PLAY POKeMON) never visits the lab: Oak's short intro gives one random starter at level
+  8. With STARTERS that intro gives all three at level 8 (the first holds the BERRY, as the one starter did). The
+  first build of this add-on (round 1, earlier the same night) only changed the lab script, which the demo start does
+  not reach, so it did nothing in a normal game; it was rebuilt. The lab script change is kept for the full-game
+  start: taking a starter there also gives the other two at level 5 with no held item. Your rival is unchanged.
+  Japanese builds: the lab routine sits over unreferenced overdump bytes at the start of bank $35; English build: at
+  the end of bank $34. The intro routine is rewritten in place at the same size (`engine/movie/oak_speech.asm` of
+  both overlay trees). Source: `block-sources/spaceworld/builders/spaceworld-starters/` and the `UNC_STARTERS` switch
+  in `constants/battle_constants.asm` of both overlay trees (comment it out and the build is the base build byte for
+  byte).
+  Checked in the libmgx emulator on the all-on builds of Gold English, Gold Japanese (non-debug) and Silver Japanese
+  (debug): new game, after the intro the party is #152, #155, #158 in the player's room. Not checked: the lab path,
+  the add-on applied alone (same code), Silver non-debug and Gold debug.
 
 The two can be stacked in either order; the result equals the build with both switches on except for the two header
 global-checksum bytes, which the Game Boy does not check.
 
 | Base build (input) SHA-1 | Add-on folder | STARTERS.ips SHA-1 | Result SHA-1 |
 |---|---|---|---|
-| `cfe4935e6d99cb334ce1faddc578be8dd0108d8d` Gold (debug) | `...-japan-save-un-nerf-...-cfe4935e` | `9942bae62d17952a9045b1a2532f3185172b8346` | `5e50b2d44286c58fa7e3db199367538ec266c26b` |
-| `4b3fb1876f80626720507be90ee73e780773544e` Silver (debug) | `...-japan-save-un-nerf-...-4b3fb187` | `a2ab22b6c0c561262ae99e306a3845c82d5909ea` | `da948df8c22cb1ae9264cf6ce3581cc2dd10dc52` |
-| `d8d07adea5d2f9e1fa8c9352b667a0dd3f7fbc94` Gold (non-debug) | `...-non-debug-build-...-d8d07ade` | `c0d247157c3a897f88dddcbdef3dfd21379534a3` | `43a7ee8c03f81a64680601e163e3eaab015124ca` |
-| `ea6b024ebb55b1dba9911de23e71edc548d0b965` Silver (non-debug) | `...-non-debug-build-...-ea6b024e` | `8e082c3e2321e6a6dfd603337fbbcb1c44c3c1ef` | `6d9632f62d1d5b0aa2df11937fcc05679b9de220` |
-| `7078204ef34f581deeaff319d33ddcd6e477225d` Gold English | `...-english-...-7078204e` | `daab0a6b99512bcc9c1ddfe3997a24d5d7d88242` | `2e73bca08e2d93957c407d2bcb103d01386d7d38` |
+| `cfe4935e6d99cb334ce1faddc578be8dd0108d8d` Gold (debug) | `...-japan-save-un-nerf-...-cfe4935e` | `b6a4c7e3bb7c0796409bc5723928aaf18891a469` | `c7c81e79b4aa07faf3fb23154c4edeebeb3e860d` |
+| `4b3fb1876f80626720507be90ee73e780773544e` Silver (debug) | `...-japan-save-un-nerf-...-4b3fb187` | `54ac1d476158335e2452a5e665ef355089824107` | `4615ed9d51eea5b532aa28ff1910037528344bef` |
+| `d8d07adea5d2f9e1fa8c9352b667a0dd3f7fbc94` Gold (non-debug) | `...-non-debug-build-...-d8d07ade` | `f41aff9662ecd001ff4d36f5cadd3bc260ef8433` | `78523aff6d6a3ad0febefef3e42406b839a88ebd` |
+| `ea6b024ebb55b1dba9911de23e71edc548d0b965` Silver (non-debug) | `...-non-debug-build-...-ea6b024e` | `795d14c314d80f9b20a403a223210a0a55e53121` | `9fae27bb2352dcccb423ae2be03317750d5f7115` |
+| `7078204ef34f581deeaff319d33ddcd6e477225d` Gold English | `...-english-...-7078204e` | `eef19924ffb23e64c902e5ab2e97e2b674242e82` | `4b775f59d75d7eb5917703048c14a7c300926eaa` |
 
 Not feasible in this demo, so not offered: EVTOTAL (Gen 2 uses Stat Experience, no 510 total); REMATCH, FACILITY255 and
 FACILITYHACKMONS (no Elite Four, Champion or battle facility); PCEVENTS (the demo has no event distributions to hand
-out). Trading with yourself was not written for the demo.
+out). Trading with yourself was not written for the demo: the Old City Pokemon Center 2F receptionists exist, but
+the demo's evolution code needs a link mode set and its own party menu and screen restore, and none of it could be
+checked in an emulator in the time; left out rather than shipped blind.
