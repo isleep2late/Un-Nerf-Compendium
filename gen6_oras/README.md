@@ -94,8 +94,10 @@ Part of `all` (local branch `local/20261209-unc-oras`). The game's own Mystery G
 a Pokemon Center while a Wonder Card gift waits) now has a gift on every visit: when no gift is waiting, one random event
 that this save has not received yet is put into the save's Wonder Card album as if it had just been downloaded, and she
 hands it over the usual way (party or box for a Pokemon, the bag for an item; her own "no room" lines apply, nothing is
-replaced). One gift per visit: collect it, leave and re-enter any Pokemon Center for the next one. When every event has
-been received she is gone again, as in the retail game.
+replaced). One gift per talk: her talk script (global script 66, id 10400) asks the game for a waiting gift each time,
+so talking to her again gives the next one. When every event has been received she says she has nothing, and she is
+gone on the next visit, as in the retail game. The Pokemon Center start script (12 zones) asks the same question to
+decide whether she stands there, so she is present from the first Pokemon Center on.
 
 * **Events**: 467 cards per game (442 Pokemon and eggs, 25 item cards, the Eon Ticket
   card included), taken from PKHeX's own event database (`PKHaX/PKHeX.Core/Resources/legality/mgdb/wc6full.pkl` and
