@@ -98,6 +98,41 @@ Checked: each patch re-applied to the clean files; images baked with `complete_u
 | baked `Ultra Sun` image | `897a0ec918ae6ecd1fed99f5c8cc3a290b5ce3c3` |
 | baked `Ultra Moon` image | `a3f8d9639ae81c3491d2e685adb73d1855366079` |
 
+## Event delivery (PCEVENTS, UNTESTED, 2026-12-09)
+
+Part of `all` and `update-1.2` since 2026-12-09 (code and exheader patches only). The deliveryman in every Pokemon
+Center hands out the legal Mystery Gift event Pokemon of the game: each talk gives one random event that this save
+has not had yet, until none remain (102 per game). Nobody has booted it.
+
+* How: the game's own delivery flow is kept. The script asks the save how many undelivered Pokemon Wonder Cards it
+  holds (`PostmanGetGiftCount`); when that query finds none, a cave copies one Wonder Card from a table in the code
+  image into the save's card album (first empty slot, or the first already-delivered slot when all 48 are used) and
+  marks the event as given. The deliveryman then delivers it the normal way (the game builds the Pokemon from the
+  card, it goes to the party or the PC, the card shows in the album as received).
+* Given events are remembered in the save's Mystery Gift received flags, bits 1792 to 1893 (one per table row).
+  No retail card uses those numbers. Real Wonder Cards still work and are delivered first.
+* The list is every Pokemon card of PKHeX's Gen 7 event database that an Ultra Sun (or Ultra Moon) save can receive
+  and that PKHeX's legality check accepts for an English save on an American console: 282 cards per game, one per
+  event after dropping the other-language copies (the English card where there is one). Version-locked cards go to
+  their own version only (for example Palkia, Entei, Lunala in Ultra Sun; Dialga, Raikou, Solgaleo in Ultra Moon).
+  The list with titles is `block-sources/3ds-gen6-7/builders/pcevents-gen7/cards-usum.json`.
+* Random pick: the system tick, then the next free row.
+* The table is 7 pages after the LIVE region (address `0x6E6000`); both exheaders grow by 7 pages (Azahar: bss,
+  Luma: data). Items, Battle Points and Poke Bean cards are not in the table.
+* Builder: `block-sources/3ds-gen6-7/builders/pcevents-gen7/` (`pcevents7.py` applies it on top of the unified
+  default, `pcevents7.s` is the cave, `select7.py` and `wc7legal/` make the list, `ut_pce7.py` is the check).
+
+Checked: `ut_pce7.py` runs the patched counter of all four code files in Unicorn: 102 of 102 events delivered once
+each, none before the delivery query, the album stays at 48 cards, flags 1792 to 1893 set and nothing else.
+Not checked: a boot, the deliveryman's talk on screen, the legality of a Pokemon the game itself builds from a card.
+
+| code | counter | delivery query | cave | table | `.code` SHA-1 after the patch |
+|---|---|---|---|---|---|
+| Ultra Sun 1.0 | `0x4519AC` | `0x38107C` | `0x5B9B90` | `0x6E6000` | `ecec3c69a9977a914ce5fca487c15fa99da9fdaf` |
+| Ultra Moon 1.0 | `0x4519B0` | `0x38107C` | `0x5B9BA0` | `0x6E6000` | `b01b8886aae80fb2c214c77ef305aaa58ded33e8` |
+| Ultra Sun 1.2 | `0x4534F8` | `0x3820DC` | `0x5BB9C0` | `0x6E6000` | `43607b9b665f309903e51279f8bfd1762603b228` |
+| Ultra Moon 1.2 | `0x4534FC` | `0x3820DC` | `0x5BB9C0` | `0x6E6000` | `8172ec762cdeafc9f6024fe23c6dc8019c8c5d81` |
+
 ## Untested post-game draft (2026-12-01)
 
 `postgame-untested/` holds an **UNTESTED DRAFT**, written and built but never played. Azahar mod folders (Un-Nerf plus a post-game code cave): the wormhole and island legendaries, the Tapus and Zygarde recur, gifts repeat. Nothing above in this README changes. Read `postgame-untested/README.md` first and keep a backup of your save.
