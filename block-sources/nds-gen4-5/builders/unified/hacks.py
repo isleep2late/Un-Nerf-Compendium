@@ -10,6 +10,7 @@ STEPS = [
     "POSTCREATE",
     "GYMTEAMS",
     "GYMTEAMS_ALTS",
+    "PCEVENTS",
 ]
 
 import hashlib, os, subprocess, sys
@@ -23,21 +24,21 @@ UH = os.environ.get('UNNERF_HACKS', '/home/gyarados/AI/Games/Pokemon/Pokemon ROM
 BLOCK_STEPS = ["LEVEL255", "EVTOTAL", "REMATCH", "FACILITY255", "FACILITYHACKMONS"]
 
 HACKS = {
-    'frp': dict(gen=4, plain='9fe37a855782265c8567d5d19aebe6a8ebae9bd6', gym='platinum',
+    'frp': dict(gen=4, plain='9fe37a855782265c8567d5d19aebe6a8ebae9bd6', gym='platinum', pce=True,
                 unnerf=('script', os.path.join(ROOT, 'hacks', 'gen4_platinum', 'frp-2.0', 'frp_unnerf.py'),
                         '2202d71070369c53099639fd6ef6c201b7f26bde'),
                 alts={261: [981, 982, 983], 262: [984, 985, 986], 263: [987, 988, 989], 264: [990, 991, 992],
                       267: [993, 994, 995]}),
-    'bb2r': dict(gen=5, plain='3a51c56e46280edc9bac1c30d0d1ab899b760076', gym='black2',
+    'bb2r': dict(gen=5, pce=True, plain='3a51c56e46280edc9bac1c30d0d1ab899b760076', gym='black2',
                  unnerf=('rom', UH + 'Pokemon Black 2 Redux Complete (v1.4.1) [Un-Nerf].nds',
                          'f29ab681b6930d2b61b77e1073dde4d6a849ec97')),
-    'bb2r-evless': dict(gen=5, plain='4e7401bc9cc5564f7d7d3d9e6da184b54601fc6d', gym='black2',
+    'bb2r-evless': dict(gen=5, pce=True, plain='4e7401bc9cc5564f7d7d3d9e6da184b54601fc6d', gym='black2',
                         unnerf=('rom', UH + 'Pokemon Black 2 Redux Complete EVless (v1.4.1) [Un-Nerf].nds',
                                 '61bdf9d88d9126450b85c0dc32719b4a6b83bb62')),
-    'vw2r': dict(gen=5, plain='5019476ed4241cfaa66306424a9ba5fd5bd1b053', gym='white2',
+    'vw2r': dict(gen=5, pce=True, plain='5019476ed4241cfaa66306424a9ba5fd5bd1b053', gym='white2',
                  unnerf=('rom', UH + 'Pokemon Volt White 2 Redux Complete (v1.4.1) [Un-Nerf].nds',
                          '5d9898d237f03cca4d10dc6f956fefc189a759cf')),
-    'vw2r-evless': dict(gen=5, plain='9cb100024fc19c0e932eac4a4b67b7beccdabb46', gym='white2',
+    'vw2r-evless': dict(gen=5, pce=True, plain='9cb100024fc19c0e932eac4a4b67b7beccdabb46', gym='white2',
                         unnerf=('rom', UH + 'Pokemon Volt White 2 Redux Complete EVless (v1.4.1) [Un-Nerf].nds',
                                 '218ef32b2fbaa852db199f03a8a71b3a0286fdc6')),
     'ohg': dict(gen='ohg', plain='a54a647599d59ed0060dfc4375c289d6e041318a', gym=None),
@@ -161,6 +162,29 @@ def gym_alts(key, rom):
     return bytes(d)
 
 
+def pcevents(key, rom, work):
+    g = HACKS[key]['gen']
+    i = os.path.join(work, 'pre-pce.nds')
+    open(i, 'wb').write(rom)
+    if g == 4:
+        o = os.path.join(work, 'pce.nds')
+        if os.path.exists(o):
+            os.remove(o)
+        pkl = os.environ.get('PCE_PKL', os.path.join(ROOT, 'PKHaX', 'PKHeX.Core', 'Resources', 'legality', 'mgdb', 'wc4.pkl'))
+        cmd = [sys.executable, os.path.join(BUILDERS, 'pcevents4', 'build_pce4.py'), i, '--out', o, '--pkl', pkl, '--lang', 'ENG',
+               '--table-out', os.path.join(work, 'pce.tsv')]
+        if os.environ.get('PCE_EVENTS'):
+            cmd += ['--events', os.environ['PCE_EVENTS']]
+        subprocess.check_call(cmd)
+        return open(o, 'rb').read()
+    game = {'black2': 'b2us', 'white2': 'w2us'}[HACKS[key]['gym']]
+    pd = os.path.join(work, 'pce')
+    pgf = os.environ.get('PCE_PGF', os.path.join(ROOT, 'PKHaX', 'PKHeX.Core', 'Resources', 'legality', 'mgdb', 'pgf.pkl'))
+    tsv = os.path.join(os.environ.get('PCE_EVENTS', '/home/gyarados/AI/is2l-cloud/results-logs/v105/events'), 'events-black2-white2.tsv')
+    subprocess.check_call(['sh', os.path.join(BUILDERS, 'pcevents-gen5', 'build.sh'), pd, i, tsv], env=dict(os.environ, GAME=game, PGF=pgf))
+    return open(os.path.join(pd, game + '-release.nds'), 'rb').read()
+
+
 def main():
     if len(sys.argv) != 5 or sys.argv[1] not in HACKS:
         raise SystemExit('usage: hacks.py <%s> <plain hack ROM> <work dir> <out ROM>' % '|'.join(HACKS))
@@ -202,6 +226,9 @@ def main():
     if 'GYMTEAMS_ALTS' in STEPS:
         rom = gym_alts(key, rom)
         print('GYMTEAMS_ALTS', sha1(rom))
+    if 'PCEVENTS' in STEPS and HACKS[key].get('pce'):
+        rom = pcevents(key, rom, work)
+        print('PCEVENTS', sha1(rom))
     open(out, 'wb').write(rom)
     print('final', sha1(rom), len(rom))
 

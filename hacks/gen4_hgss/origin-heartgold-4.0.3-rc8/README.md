@@ -14,3 +14,8 @@ Not built, because no builder supports this hack: REMATCH (the hack replaces the
 and FACILITYHACKMONS (the Frontier code changed), gym teams (the HGSS writer takes USA IPKE/IPGE only; this hack is IPKJ with its
 own trainer data), PIECES, take-all, self-trade, catch every.
 Earlier add-ons are in `history/`.
+
+PCEVENTS (the event deliveryman, in the HeartGold / SoulSilver defaults) was tried on 2026-12-09 and is not in this patch:
+the hack's header is IPKJ and none of the five functions the builder hooks (Mystery Gift get/free, FreePgtSlotInternal,
+LCRNG, save checksum) is at the HeartGold address or has the retail bytes there (`builders/pcevents4/build_pce4.py`
+stops at its signature check), so the hack's own rebuilt code would need its addresses found first.

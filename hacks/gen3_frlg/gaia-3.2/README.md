@@ -62,6 +62,19 @@ Write the ability id into byte `0x1E` of the Pokemon's PK3 data (outside the che
 - Link battles and trades with a custom-ability Pokemon need both players on this patched file; an unpatched game uses the normal ability and a link battle can desync. The enemy AI still guesses abilities from the species.
 - The Union Room attendant still explains the old Lv 30 rule; the text is unchanged.
 
+## Add-on blocks (in `addons/hack-d5b1e77975fc/`)
+
+**UNTESTED (build gate only; nothing was booted).** Every file is made against the plain hack (SHA-1 `d5b1e77975fcda831e0e9a7b527906bf3f40ecd0`) and they stack with each other. The EVTOTAL file was added here on 2026-12-09 (the index used the FireRed file, which is the same 79 bytes; it applies to a copy of the plain hack: 11 records, size unchanged). Gaia has no reachable battle facility, so there is no FACILITY255 or FACILITYHACKMONS file (see below).
+
+| File | Block | Bytes | SHA-1 |
+|---|---|---|---|
+| `Pokemon Gaia (v3.2) [FireRed].EVTOTAL.ips` | EVTOTAL | 79 | `62472d95a7a2326457df6b2b6a1234e830b2d120` |
+| `Pokemon Gaia (v3.2) [FireRed].LEVEL255.bps` | LEVEL255 | 4204 | `fd2524aa005f49d9785a13301701f1adecf1b0dc` |
+| `gaia.CHOICES.ips` | CHOICES | 1019 | `ab084e8db0bd736bcdfc704636142c5437cc8d5a` |
+| `gaia.PIECES.ips` | PIECES | 192 | `7ac05051e2f7ba46892a85d5b4b3c46ef75ab9ee` |
+| `gaia.REMATCH-POOL.ips` | REMATCH-POOL | 19665 | `22fa9f197e625032dad0927f88047a938785b189` |
+| `gaia.REMATCH.ips` | REMATCH | 23023 | `b8eacca7c2c81c3e0aecfe56fb42c1e3342f8bd5` |
+
 ## Not in this beta (skipped, and why)
 
 - **Deoxys formes**: Gaia already has the Deoxys formes as separate species (DESIGN-8 3.7: `N/A-native`).
