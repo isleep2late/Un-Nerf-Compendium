@@ -7,6 +7,7 @@
   "FACILITYHACKMONS",
   "TEAMS",
   "REMATCH",
+  "PCEVENTS",
   "RANKFILTER"
  ],
  "build_id": "AEE8F150DDA1B5A838806E1A5EA6827AD9F3C51E",
@@ -47,11 +48,299 @@
    "target": "romfs/bin/haxe/release/event/arceuschallenge.blua"
   }
  },
+ "pcevents": [
+  {
+   "ability": 2,
+   "ball": 28,
+   "card": 138,
+   "form": 0,
+   "gender": 1,
+   "ivs": [
+    255,
+    255,
+    255,
+    255,
+    255,
+    255
+   ],
+   "level": 5,
+   "location": 40012,
+   "moves": [
+    608,
+    577,
+    135,
+    156
+   ],
+   "nature": 0,
+   "pidtype": 0,
+   "species": 440
+  },
+  {
+   "ability": 0,
+   "ball": 28,
+   "card": 151,
+   "form": 0,
+   "gender": 0,
+   "ivs": [
+    255,
+    255,
+    255,
+    255,
+    255,
+    255
+   ],
+   "level": 15,
+   "location": 40001,
+   "moves": [
+    129,
+    585,
+    428,
+    247
+   ],
+   "nature": 15,
+   "pidtype": 0,
+   "species": 35
+  },
+  {
+   "ability": 2,
+   "ball": 28,
+   "card": 301,
+   "form": 0,
+   "gender": 0,
+   "ivs": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    28
+   ],
+   "level": 15,
+   "location": 40001,
+   "moves": [
+    145,
+    608,
+    355,
+    38
+   ],
+   "nature": 0,
+   "pidtype": 0,
+   "species": 393
+  },
+  {
+   "ability": 2,
+   "ball": 28,
+   "card": 801,
+   "form": 1,
+   "gender": 3,
+   "ivs": [
+    255,
+    255,
+    255,
+    255,
+    255,
+    255
+   ],
+   "level": 26,
+   "location": 40001,
+   "moves": [
+    583,
+    44,
+    424,
+    157
+   ],
+   "nature": 255,
+   "pidtype": 0,
+   "species": 58
+  },
+  {
+   "ability": 0,
+   "ball": 28,
+   "card": 1201,
+   "form": 0,
+   "gender": 2,
+   "ivs": [
+    254,
+    255,
+    255,
+    255,
+    255,
+    255
+   ],
+   "level": 100,
+   "location": 40003,
+   "moves": [
+    442,
+    157,
+    196,
+    462
+   ],
+   "nature": 255,
+   "pidtype": 0,
+   "species": 486
+  },
+  {
+   "ability": 0,
+   "ball": 28,
+   "card": 1202,
+   "form": 0,
+   "gender": 0,
+   "ivs": [
+    255,
+    255,
+    255,
+    255,
+    255,
+    255
+   ],
+   "level": 50,
+   "location": 40003,
+   "moves": [
+    710,
+    145,
+    352,
+    332
+   ],
+   "nature": 0,
+   "pidtype": 0,
+   "species": 393
+  },
+  {
+   "ability": 0,
+   "ball": 28,
+   "card": 1203,
+   "form": 1,
+   "gender": 0,
+   "ivs": [
+    255,
+    255,
+    255,
+    255,
+    255,
+    255
+   ],
+   "level": 30,
+   "location": 40011,
+   "moves": [
+    424,
+    157,
+    249,
+    242
+   ],
+   "nature": 0,
+   "pidtype": 0,
+   "species": 58
+  },
+  {
+   "ability": 2,
+   "ball": 28,
+   "card": 9018,
+   "form": 0,
+   "gender": 0,
+   "ivs": [
+    20,
+    31,
+    20,
+    31,
+    20,
+    20
+   ],
+   "level": 5,
+   "location": 30018,
+   "moves": [
+    16,
+    0,
+    0,
+    0
+   ],
+   "nature": 13,
+   "pidtype": 4,
+   "species": 722
+  },
+  {
+   "ability": 2,
+   "ball": 28,
+   "card": 9019,
+   "form": 0,
+   "gender": 0,
+   "ivs": [
+    20,
+    20,
+    20,
+    31,
+    31,
+    20
+   ],
+   "level": 5,
+   "location": 30018,
+   "moves": [
+    98,
+    0,
+    0,
+    0
+   ],
+   "nature": 15,
+   "pidtype": 4,
+   "species": 155
+  },
+  {
+   "ability": 2,
+   "ball": 28,
+   "card": 9020,
+   "form": 0,
+   "gender": 0,
+   "ivs": [
+    20,
+    31,
+    20,
+    20,
+    31,
+    20
+   ],
+   "level": 5,
+   "location": 30018,
+   "moves": [
+    33,
+    0,
+    0,
+    0
+   ],
+   "nature": 19,
+   "pidtype": 4,
+   "species": 501
+  },
+  {
+   "ability": 0,
+   "ball": 16,
+   "card": 9027,
+   "form": 0,
+   "gender": 1,
+   "ivs": [
+    20,
+    31,
+    20,
+    31,
+    31,
+    20
+   ],
+   "level": 50,
+   "location": 40086,
+   "moves": [
+    577,
+    326,
+    242,
+    585
+   ],
+   "nature": 14,
+   "pidtype": 4,
+   "species": 905
+  }
+ ],
  "recipe": {
   "name": "is2l-legends-arceus-1.1.1-unify-20261209.recipe.zip",
-  "sha1": "a32e75b4b2d03bb983920eea215f4106c0d779ce",
-  "sha256": "6bc9bfb7df6af8d10be814cf29c92c7d808cc6727f0324c0a81569445a28c450",
-  "size": 246948
+  "sha1": "5d0a31d6bdb2c2a9209ff14e00c5263616f148b8",
+  "sha256": "2bdee117b4a5de4f23073e6ddb90f7e03287082c39024fb7b99908b5e96c0e69",
+  "size": 248766
  },
  "romfs": {
   "romfs/bin/archive/field/resident_release.gfpak": {
@@ -98,31 +387,47 @@
   },
   "romfs/bin/event/event_progress/trigger/trigger_quest_sub199.bin": {
    "blocks": [
-    "B3"
+    "B3",
+    "PCEVENTS"
    ],
    "kind": "bps",
-   "patch_sha1": "fdff69b6534e089aaa68fa953fa11bf60e800574",
+   "patch_sha1": "813e9cedefa201cb513660e07afe192a304bdc6d",
    "path": "romfs/bin/event/event_progress/trigger/trigger_quest_sub199.bin.bps",
-   "result_sha1": "81da8652a3c2fbce7eb1dbfeaf89be1eaaf31c7c",
-   "result_sha256": "e36fdb519a09b1e8c0b49e22d593a12ae594dea580e9c29b3ccd9869b1cef4c3",
-   "result_size": 5279,
+   "result_sha1": "2d1f1f72f29c7ba95f54826de0904821185cfb6e",
+   "result_sha256": "6188cdacfa9583deb5c7f7f07ae52ff60f6bec226bf8e20b151903d6b2ef9915",
+   "result_size": 8023,
    "source_crc32": "5728ff1d",
    "source_sha1": "a70dd9bbd8ef3da64f72f9451e2cd8c611b6c0e4",
    "source_size": 2520
   },
   "romfs/bin/haxe/release/event/ev_sub199_0000.blua": {
    "blocks": [
-    "B3"
+    "B3",
+    "PCEVENTS"
    ],
    "kind": "bps",
-   "patch_sha1": "0c4fe0dfcda2667ff66285b9c42b024aa6d1a739",
+   "patch_sha1": "d66f6dc49f172c8972616fb821e540de4e9f99de",
    "path": "romfs/bin/haxe/release/event/ev_sub199_0000.blua.bps",
-   "result_sha1": "a96a7b8e33b794f2de87b736efb8ef72bc78a24c",
-   "result_sha256": "f9cfcba996d529bc0084b4396b4f64595bdd9e6e2c9c2cfe5c7f62658d151ff2",
-   "result_size": 119051,
+   "result_sha1": "baad4bc8e8b370a3efe3351a7a1315e9359e0208",
+   "result_sha256": "f59bf880deffa916c96bbdd3e076364ae4abb8808472b459b8d0e92fad669488",
+   "result_size": 119832,
    "source_crc32": "b6708993",
    "source_sha1": "e6f3d76c12a62d7a29abcf6e2f89b972bd4a218c",
    "source_size": 118068
+  },
+  "romfs/bin/pokemon/data/poke_add.bin": {
+   "blocks": [
+    "PCEVENTS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "165e1b81203d398094cc0666a34223db3b43e4ac",
+   "path": "romfs/bin/pokemon/data/poke_add.bin.bps",
+   "result_sha1": "a023fba19934e7a25974717255e8ce08997dcc38",
+   "result_sha256": "d8bb292daede1a6587bbe8b955008ec540ab8d478d36bb06790b3a3cc8426989",
+   "result_size": 2679,
+   "source_crc32": "0a400c70",
+   "source_sha1": "356a5f17e2eaf8d4271af4bf5dbf7b0bdb4ace13",
+   "source_size": 1008
   },
   "romfs/bin/pokemon/data/poke_event_encount.bin": {
    "blocks": [

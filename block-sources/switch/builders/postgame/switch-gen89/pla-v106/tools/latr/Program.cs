@@ -13,7 +13,9 @@ static class P
             o => W(LA.TrainerData.Serializer, (LA.TrainerData)o), typeof(LA.TrainerData)),
         "la-eventencount" => (b => LA.EventEncountArchive.Serializer.Parse(b, FlatBufferDeserializationOption.GreedyMutable),
             o => W(LA.EventEncountArchive.Serializer, (LA.EventEncountArchive)o), typeof(LA.EventEncountArchive)),
-        _ => throw new ArgumentException("kind: la-trdata | la-eventencount"),
+        "la-pokeadd" => (b => LA.PokeAddArchive.Serializer.Parse(b, FlatBufferDeserializationOption.GreedyMutable),
+            o => W(LA.PokeAddArchive.Serializer, (LA.PokeAddArchive)o), typeof(LA.PokeAddArchive)),
+        _ => throw new ArgumentException("kind: la-trdata | la-eventencount | la-pokeadd"),
     };
 
     static byte[] W<T>(ISerializer<T> s, T o) where T : class

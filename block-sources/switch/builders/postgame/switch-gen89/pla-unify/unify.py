@@ -16,11 +16,29 @@ TID = '01001F5010DFA000'
 BID = 'AEE8F150DDA1B5A838806E1A5EA6827AD9F3C51E'
 VER = '1.1.1'
 GAME = 'legends-arceus'
-ALL_BLOCKS = ['B3', 'LEVEL255', 'EFFORT', 'FACILITY255', 'FACILITYHACKMONS', 'TEAMS', 'REMATCH', 'RANKFILTER']
-REQUIRES = {'FACILITY255': ['LEVEL255'], 'TEAMS': ['LEVEL255'], 'REMATCH': ['LEVEL255']}
+ALL_BLOCKS = ['B3', 'LEVEL255', 'EFFORT', 'FACILITY255', 'FACILITYHACKMONS', 'TEAMS', 'REMATCH', 'PCEVENTS', 'RANKFILTER']
+REQUIRES = {'PCEVENTS': ['B3'], 'FACILITY255': ['LEVEL255'], 'TEAMS': ['LEVEL255'], 'REMATCH': ['LEVEL255']}
 TITLES = {'LEVEL255': 'Level255', 'EFFORT': 'Effort', 'LIVECORE': 'LiveCore', 'LIVEHOOK': 'LiveHook'}
 P_EE = 'romfs/bin/pokemon/data/poke_event_encount.bin'
 P_RC = 'romfs/bin/haxe/release/event/arceuschallenge.blua'
+P_SUB199 = 'romfs/bin/event/event_progress/trigger/trigger_quest_sub199.bin'
+P_BODY = 'romfs/bin/haxe/release/event/ev_sub199_0000.blua'
+P_ADD = 'romfs/bin/pokemon/data/poke_add.bin'
+
+
+def pcevents(b3_sub199):
+    import tempfile, subprocess, shutil
+    tmp = tempfile.mkdtemp(prefix='pla-pcev-')
+    try:
+        t = os.path.join(tmp, 'b3_sub199.bin')
+        open(t, 'wb').write(b3_sub199)
+        o = os.path.join(tmp, 'out')
+        subprocess.run(['bash', os.path.join(SG, 'pla-v106', 'events', 'build.sh'), o], check=True, env=dict(os.environ, B3_SUB199=t), stdout=subprocess.DEVNULL)
+        r = {k: open(os.path.join(o, os.path.basename(k)), 'rb').read() for k in (P_SUB199, P_BODY, P_ADD)}
+        r['cards'] = json.load(open(os.path.join(o, 'work', 'cards.json')))
+        return r
+    finally:
+        shutil.rmtree(tmp)
 
 
 def layer(block):
@@ -64,6 +82,15 @@ def build(ext, blocks, out, recipe_dir, tag):
             assert SU.sha1(b) == r['result_sha1']
             put('B3', r['target'], b)
             b3p[r['target']] = z.read(pre + r['patch'])
+    pcev = []
+    if 'PCEVENTS' in blocks:
+        ev = pcevents(files[P_SUB199])
+        for t in (P_SUB199, P_BODY):
+            files[t] = ev[t]
+            owner[t] = ['B3', 'PCEVENTS']
+            b3p.pop(t)
+        put('PCEVENTS', P_ADD, ev[P_ADD])
+        pcev = ev['cards']
     if 'LEVEL255' in blocks:
         section('LEVEL255', SU.find_one(os.path.join(layer('LEVEL255'), 'emulator'), '.pchtxt'))
     if 'EFFORT' in blocks:
@@ -96,7 +123,7 @@ def build(ext, blocks, out, recipe_dir, tag):
     man = {'game': GAME, 'title_id': TID, 'build_id': BID, 'blocks': blocks,
            'main': {'clean_sha1': SU.sha1(bytes(img)), 'result_sha1': SU.sha1(bytes(pimg)), 'rows': n},
            'sections': [{'title': TITLES[k], 'block': k, 'rows': len(r), 'bytes': sum(len(d) for _, d in r)} for k, r in sections],
-           'exefs': {}, 'romfs': {}, 'optional': {}, 'trainers': tnotes}
+           'exefs': {}, 'romfs': {}, 'optional': {}, 'trainers': tnotes, 'pcevents': pcev}
     os.makedirs(os.path.join(root, 'exefs'))
     out_txt = [f'@nsobid-{BID}', '@flag offset_shift 0x100', '']
     for k, r in sections:

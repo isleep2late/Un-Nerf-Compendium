@@ -40,6 +40,8 @@ def main():
           SU.sha1(b) == o['result_sha1'] and len(b) == len(src) and diff == [o['instruction_offset'] + 2] and o['enabled'] is False)
     b3 = zipfile.ZipFile(os.path.join(U.REPO, 'switch-recipes', 'b3-20261202', 'is2l-legends-arceus-1.1.1-b3-20261202.recipe.zip'))
     for r in json.loads(b3.read(pre + 'is2l-delta/deltas.json'))['deltas']:
+        if r['target'] in (U.P_SUB199, U.P_BODY) and 'PCEVENTS' in m['blocks']:
+            continue
         check(f'b3 file {r["target"]} unchanged in the default', m['romfs'][r['target']]['result_sha1'] == r['result_sha1'])
     comb = os.path.join(U.layer('COMBINED-LEVEL255+FACILITY255+FACILITYHACKMONS'), 'atmosphere', 'contents', U.TID, U.P_EE + '.bps')
     check('poke_event_encount.bin equals the COMBINED-LEVEL255+FACILITY255+FACILITYHACKMONS add-on',
@@ -75,6 +77,8 @@ def main():
     check('IPS32 on clean main gives the same image', q == p)
     check('subsdk9 is the FACILITYHACKMONS LIVE module', open(os.path.join(gr, 'exefs', 'subsdk9'), 'rb').read() == open(
         os.path.join(U.layer('FACILITYHACKMONS'), 'atmosphere', 'contents', U.TID, 'exefs', 'subsdk9'), 'rb').read())
+    if m.get('pcevents'):
+        check(f'PCEVENTS: {len(m["pcevents"])} Pokemon cards, poke_add/trigger/script written', all(m['romfs'][t]['blocks'][-1] == 'PCEVENTS' for t in (U.P_ADD, U.P_SUB199, U.P_BODY)))
     for t, r in sorted(m.get('trainers', {}).items()):
         f = f'romfs/bin/trainer/trdata_{t}.bin'
         check(f'{f} is a {r["block"]} file at Lv {r["level"]}', f in m['romfs'] and m['romfs'][f]['blocks'] == [r['block']] and r['level'] <= 255)
