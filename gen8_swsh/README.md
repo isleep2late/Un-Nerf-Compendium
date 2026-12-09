@@ -7,6 +7,28 @@ the emulator/CFW applies them at load). Built and **confirmed working on Eden v0
 
 Title IDs: **Sword `0100ABF008968000`**, **Shield `01008DB008C2C000`**.
 
+## Unified default: one patch set per game (`unified/`, UNTESTED in game)
+
+`unified/<title id>/` is the whole default in one LayeredFS set (game 1.3.1). Each feature is still its own part, so it can be switched off.
+
+- `exefs/is2l-unc.pchtxt`: one IPSwitch file. It has one `@enabled` section per feature: `Forme`, `NoClause`, `DynaCandy`, `CatchEvery`, `Level255`, `EvTotal`, `Fac255`, `LiveCore`, `FacHackmon`, `RematchHk`, `RematchIds`. To turn a feature off, change its `@enabled` to `@disabled`. `Fac255` needs `Level255`. `FacHackmon` and both `Rematch` sections need `LiveCore` and `exefs/subsdk9`.
+- `exefs/subsdk9`: the is2l LIVE module. It builds the Hackmons teams and sets in the game at battle start. Put it next to the pchtxt.
+- `ips/<build id>.ips`: the same code rows as one IPS32, for Atmosphere (`atmosphere/exefs_patches/<name>/`). Use either the pchtxt or the IPS, not both.
+- `romfs/...`: `.bps` = apply it to your own clean file at that path. Files without `.bps` are new trainer files, used as they are. The is2l app does this for you from `switch-recipes/unify-20261208/is2l-<game>-1.3.1-unify-20261208.recipe.zip`.
+- `MANIFEST.json`: for every file, its blocks, kind and SHA-1/SHA-256, with the clean and patched `main` SHA-1.
+
+What is in it:
+- The parts above: FormePersist, NoTowerClause, DynamaxCandyAll, Catch every (code and `data_table.gfpak`) and the Diglett reward extra.
+- The b3-20261202 take-every-choice package. That is Mum's other starters, Honey's other Kanto starter, a second Kubfu, the other steed, the Calyrex and Zacian/Zamazenta re-battles, the Regi re-arm and Eternatus at the Tower Summit (10 romfs files).
+- RETURNS. After the Champion, the Regis, Regigigas, Spiritomb and the Galarian birds come back. `init_z_d0811` is the RETURNS build of b3's file: it holds both, and only the call cell 0x150 differs.
+- LEVEL255 and EVTOTAL (the 510 limit lifted).
+- FACILITY255: Battle Tower and Restricted Sparring at level 255, for both sides.
+- FACILITYHACKMONS in its LIVE form, for the Battle Tower and Restricted Sparring.
+- REMATCH, LIVE. For Champion Cup rematches, the team is `min(won, 5)` for each leader, at levels 100/100/150/200/250/255. After that it stays at 255. Trainer ids are `437 + 40 * leader + round`, in the LIVE module's leader order. The level comes from `block-sources/shared/gymteams/data/<game>/ladder.json`, and the LIVE module rebuilds the team, type-themed, at battle start. The TM prize and the per-leader counters (capped at 6) are the same as before.
+- GYMTEAMS. First-fight teams are MultiBot type-themed Hackmons teams from `gymteams/data/<game>/gym.json`. There are 6 Pokemon at level 255 on each first-fight trainer: the gym battles (Milo 32, Nessa 36, Kabu 37, Bea 77 or Allister 78, Opal 108, Gordie 135 or Melony 136, Piers 107, Raihan 144) and the first Champion Cup (Marnie 268, Bede 269, Hop 252-257, Leon 249-251).
+
+Built by `block-sources/switch/builders/postgame/switch-gen89/swsh-unify/build.sh` (one `BLOCKS+=` line per feature; comment one out to leave it out) and proven by `verify.py` there. `swsh_dynamax_unlock.py` stays a separate, optional script.
+
 ## Available
 
 ### 1. Battle-only forme PERSISTENCE  (`FormePersist`)
@@ -27,6 +49,63 @@ checks are the entirety of the restriction — so this lifts it completely. Ever
 duplicate-item flag for each party slot by looping `species_get`/`item_get` and comparing against the
 rest of the team. The patch forces both duplicate flags to always store 0 (and short-circuits the
 compare chains), so no slot is ever marked a duplicate.
+
+## Catch every Pokemon (`CatchEvery` + `catch_every/`, take-all, UNTESTED in game)
+
+Both parts are needed.
+
+- **RomFS** `catch_every/data_table.gfpak.bps`: apply to your own clean 1.3.1
+  `romfs/bin/archive/field/resident/data_table.gfpak` (the same file in both games; SHA-1 5efd7dcf...,
+  result 472f99c7...) and put the result at that path in a LayeredFS `romfs/` folder for each game. In
+  the four wild tables (`encount_k`/`encount_t` hidden, `encount_symbol_k`/`encount_symbol_t` overworld),
+  each game gets the other version's wild-only species on the same zone and weather, in a slot whose
+  species is a duplicate there or still found elsewhere (459 slots); the slot keeps its own level range,
+  which lies inside the other version's range for that zone and weather.
+- **ExeFS** `<title>/CatchEvery/exefs/` (`catchevery.pchtxt`, or the `<build id>.ips` for Atmosphere):
+  `CoreParam::SetCassetteVersion` (0x778A70, the setter behind every "set from capture / egg / ..."
+  routine) first reads the species and, when the incoming version is this game and the species is one
+  only the other game has (Sword gives Shield origin to 15 species, Shield gives Sword origin to 17;
+  a table of 900 u32 form masks at 0x24DA170 in the rodata page padding, indexed by species and
+  tested with the form from `GetFormNo` 0x7783C0), passes the other version. The code sits in the
+  wrapper's own padding and sixteen 8-byte padding gaps of the neighbouring wrappers (0x778A88 to
+  0x7793C8), chained by branches, because the .text page padding is full once the LEVEL255, FACILITY255
+  and FACILITYHACKMONS add-ons are in; none of their rows overlap.
+- Forms: Meowstic is placed (female in Sword, male in Shield, levels 36-40 and 40-45 only, the ranges
+  PKHeX knows) and flips by form. Galarian Darmanitan and the Alcremie forms of the other version are
+  in the mask too, but have no wild slot in either game (raid or gift only), so nothing places them.
+- Left out: Throh and Sawk. Each game has the other one as an in-game trade; skipping a Pokemon that
+  already carries a trade OT or met location was not proven (the order in which the trade path sets
+  OT, met data and version was not traced), so they are neither placed nor flipped. Species the Max
+  Lair already gives both games are not moved either.
+
+Proof (host only): the patched setter run in Unicorn from a real call site for species 0-899, forms 0-9 and three
+incoming versions: only the listed species flip, only when the incoming version is the game's own; the
+retail code never flips. PKHeX: 56 of 56 placed species/form/level ranges are legal with the other version as
+origin, and all 56 are illegal with the host version (negative control).
+
+## Isle of Armor Diglett reward: the other Alola starters (`take_choices/`, part of the default, UNTESTED in game)
+
+`take_choices/rigel1_sub_event_011.amx.bps`: apply to your own clean 1.3.1
+`romfs/bin/script/amx/rigel1_sub_event_011.amx` (the same file in Sword and Shield) and put the result at
+that path in the LayeredFS `romfs/` folder, next to `catch_every/`'s data_table.gfpak.
+
+The Diglett man's reward gives one of Rowlet, Litten or Popplio, picked by your Galar starter. Optional
+and quiet: once that reward is given (reward stage 9 or more), talking to him again runs his normal talk
+first, then asks with his own line "I'd like to give this Pokemon to you!" and, on Yes, gives one of the
+two you did not get (the game's own gift entries, through the same give routine as the b3 offers, with the
+game's "Boxes are full" line when party and Boxes are full). One per talk, until you have all three. "No"
+gives nothing and he asks again next time. Taken markers: `FE_R1_GYMLEADERS_FIRST_BEET`, `_HOP`, `_KABU`
+(Rowlet, Litten, Popplio), flags no script and no code reads.
+
+Compatible with the b3 package: b3 does not replace this file, and none of the b3 files
+(`init_z_d0811`, `rigel01_main_event_0080`, `rigel1_sub_event_006`, `rigel1_sub_event_023`, `z_d0102`,
+`z_d0602`, `z_d0701`, `z_t0101_i0101`, `event_encount_data.bin`, `placement.gfpak`) is touched; its markers
+are not ones b3 uses. Built with b3's own tools (`block-sources/switch/builders/postgame/switch-gen89/swsh-mod/tools/p_diglett.py`).
+
+Proof (host only): b3's verify (decomp disassembler: only the one talk-case CALL cell changed, data
+section unchanged, every native resolves) and `tools/test_choices.py` (b3's stub interpreter): no offer
+before the reward; for each Galar starter three talks give exactly the two missing Alola starters, one per
+talk, then nothing; No gives nothing; full Boxes give nothing and set no marker.
 
 ## Install (Eden / Yuzu LayeredFS)
 

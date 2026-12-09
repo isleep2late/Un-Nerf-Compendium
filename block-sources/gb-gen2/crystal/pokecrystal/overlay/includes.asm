@@ -75,8 +75,12 @@ INCLUDE "macros/legacy.asm"
 DEF UNC_LEVEL255 EQU 1
 ; --- round 7 blocks (lane D2-gen2): comment a line out to drop that block ---
 DEF UNC_REMATCH EQU 1
+DEF UNC_PCEVENTS EQU 1
+DEF UNC_POSTGAME EQU 1
 DEF UNC_REMATCH_LIVE EQU 1 ; LIVE (lane W1): teams generated in the game at battle start; comment out = POOL (baked teams)
+DEF UNC_GYMTEAMS EQU 1
 ;DEF UNC_RM_D2_COMPAT EQU 1 ; build check only (lane W1): on = the round 7 bytes without the level-255 party fix
 DEF UNC_FACILITY255 EQU 1
+DEF UNC_FACILITY255_ROOM EQU 1
 DEF UNC_FACILITYHACKMONS EQU 1
 DEF UNC_FACILITYHACKMONS_LIVE EQU 1 ; LIVE (lane W1): sets generated in the game; comment out = POOL (300-set pool)

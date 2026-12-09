@@ -17,15 +17,18 @@ def sha1(b):
     return hashlib.sha1(b).hexdigest()
 
 
-def load_rows(tsv, pkl, synth_base=SYNTH_BASE):
+def load_rows(tsv, pkl, synth_base=SYNTH_BASE, lang=None):
     db = open(pkl, 'rb').read()
     lines = open(tsv, encoding='utf-8').read().splitlines()
     cols = lines[0].split('\t')
     ref = cols.index('pkhex_ref')
+    lcol = cols.index('languages')
     rows, seen, synth, dup = [], set(), synth_base, []
     for ln in lines[1:]:
         f = ln.split('\t')
         if len(f) <= ref or not f[ref].startswith('wc4.pkl#'):
+            continue
+        if lang and lang not in f[lcol].split(','):
             continue
         for part in f[ref].split(';'):
             k = int(part.split('#')[1])
@@ -49,18 +52,47 @@ def load_rows(tsv, pkl, synth_base=SYNTH_BASE):
     return rows, dup
 
 
-def table_blob(rows, magic=MAGIC):
+def table_blob(rows, magic=MAGIC, ids_only=False):
     b = bytearray(struct.pack('<4I', magic, len(rows), 0, 0))
     for cid, typ, pgt, _, _ in rows:
-        b += struct.pack('<HH', cid, typ) + pgt
+        b += struct.pack('<HH', cid, typ) + (b'' if ids_only else pgt)
     return bytes(b)
 
 
-def compile_cave(g, cave, table, work):
-    src = os.path.join(HERE, 'src', 'pce4.c')
+NREAD_BY_ID = bytes.fromhex('18b581b0049c00948c00')
+
+
+def narc_host(d, a, ram, path):
+    sys.path.insert(0, os.path.join(HERE, '..', 'postgame', 'dp'))
+    import romfs
+    hits = [o for o in range(0, len(a) - 0x18, 2) if a[o:o + 10] == NREAD_BY_ID and a[o + 10] == 3 and a[o + 11] == 0x49]
+    if len(hits) != 1:
+        raise SystemExit('ReadFromNarcMemberByIdPair found %d times' % len(hits))
+    o = hits[0]
+    lst = u32(a, ((o + 10 + 4) & ~3) + 3 * 4)
+    names = []
+    for k in range(0, 1000):
+        q = u32(a, lst - ram + 4 * k)
+        if not ram <= q < ram + len(a):
+            break
+        e = a.index(b'\0', q - ram)
+        names.append(bytes(a[q - ram:e]).decode('ascii', 'replace'))
+    if names.count(path) != 1:
+        raise SystemExit('%s is %d times in the NARC list' % (path, names.count(path)))
+    fid = romfs.fnt_lookup(d, path)
+    s, e = romfs.fat_entry(d, fid)
+    files, btnf, head = romfs.narc_unpack(bytes(d[s:e]))
+    return dict(nread=ram + o, narc_id=names.index(path), fid=fid, files=files, btnf=btnf, head=head, romfs=romfs)
+
+
+def compile_cave(g, cave, table, work, host=None):
+    src = os.path.join(HERE, 'src', g.get('src', 'pce4.c'))
     obj = os.path.join(work, 'pce4.o')
-    defs = ['-DA_SMG=0x%X' % g['smg'], '-DA_RANDOM=0x%X' % g['random'], '-DA_CHECKSUM=0x%X' % g['checksum'],
-            '-DA_FREEINT=0x%X' % g['freeint'], '-DSAVE_ENTRY=%d' % g['save_entry'], '-DTYPE_MAX=%d' % g['type_max']]
+    defs = ['-DA_SMG=0x%X' % g['smg'], '-DA_RANDOM=0x%X' % g['random'], '-DA_FREEINT=0x%X' % g['freeint']]
+    if host:
+        defs += ['-DA_NREAD=0x%X' % host['nread'], '-DNARC_ID=%d' % host['narc_id'], '-DNARC_FILE=%d' % len(host['files'])]
+    if 'checksum' in g:
+        defs += ['-DA_CHECKSUM=0x%X' % g['checksum'], '-DSAVE_ENTRY=%d' % g['save_entry'], '-DTYPE_MAX=%d' % g['type_max']]
     subprocess.run(['arm-none-eabi-gcc', '-mcpu=arm946e-s', '-mthumb', '-Os', '-ffreestanding', '-fno-builtin',
                     '-nostdlib', '-fno-common'] + defs + ['-c', src, '-o', obj], check=True)
     size = None
@@ -117,7 +149,7 @@ def sig_mask(a, o, n=SIG_LEN):
 
 
 def resolve(a, ram, g):
-    bad = [k for k in SIG_FUNCS if sha1(sig_mask(a, g[k] - ram)) != g['sig'][k]]
+    bad = [k for k in SIG_FUNCS if k in g['sig'] and sha1(sig_mask(a, g[k] - ram)) != g['sig'][k]]
     if bad:
         raise SystemExit('hooked functions do not match the %s signatures: %s' % (g['name'], ', '.join(bad)))
     smg = {u32(a, g['hook_get'] - ram + o) for o in g['smg_lit']}
@@ -135,18 +167,26 @@ def thumb_jump(target):
     return bytes.fromhex('004b1847') + struct.pack('<I', target | 1)
 
 
-def build(rom, g, rows, work, plant=None):
+def build(rom, g, rows, work, plant=None, table_narc=None):
     d = bytearray(rom)
     h = header(d)
     ram = h['arm9_ram']
     a, mp = arm9_plain(d)
     a = bytearray(a)
+    host = None
+    if table_narc:
+        if g.get('src') != 'pce4dp.c':
+            raise SystemExit('--table-narc is only written for Diamond and Pearl')
+        host = narc_host(d, a, ram, table_narc)
+        narc = host['romfs'].narc_pack(host['files'] + [b''.join(r[2] for r in rows)], host['btnf'], host['head'])
+        d = bytearray(host['romfs'].replace_file(bytes(d), host['fid'], narc)[0])
+        h = header(d)
     for site in ('hook_get', 'hook_free'):
         o = g[site] - ram
         if o % 4:
             raise SystemExit('hook not word aligned')
     cave, lit = find_cave(a, ram)
-    blob, syms = compile_cave(g, cave, table_blob(rows, MAGIC ^ (plant == 'magic')), work)
+    blob, syms = compile_cave(g, cave, table_blob(rows, MAGIC ^ (plant == 'magic'), host is not None), work, host)
     lst = u32(a, mp) - ram
     start = u32(a, mp + 8) - ram
     dest, size, bss = struct.unpack_from('<3I', a, lst)
@@ -178,16 +218,17 @@ def build(rom, g, rows, work, plant=None):
         raise SystemExit('arm9 recompression check failed')
     need = h['arm9_off'] + len(packed)
     moved = []
-    if need > h['ovt9']:
-        fat = h['fat']
+    fat = h['fat']
+    spans = [(u32(d, fat + 8 * i), u32(d, fat + 8 * i + 4)) for i in range(h['fat_size'] // 8)]
+    lo = min([st for st, en in spans if en > st and st > h['arm9_off']] + [h['ovt9']] * (h['ovt9'] > h['arm9_off']))
+    if need > lo:
         cur = (u32(d, 0x80) + 0x1FF) & ~0x1FF
-        items = [('ovt', None, h['ovt9'], h['ovt9'] + h['ovt9_size'])]
-        for i in range(h['fat_size'] // 8):
-            st, en = u32(d, fat + 8 * i), u32(d, fat + 8 * i + 4)
-            if en > st and st < need and st >= h['ovt9']:
+        items = [('ovt', None, h['ovt9'], h['ovt9'] + h['ovt9_size'])] if lo <= h['ovt9'] < need else []
+        for i, (st, en) in enumerate(spans):
+            if en > st and lo <= st < need:
                 items.append(('file', i, st, en))
         fixed = [h['fnt'], h['fat'], u32(d, 0x30), u32(d, 0x68)]
-        if any(h['ovt9'] <= x < need for x in fixed):
+        if any(lo <= x < need for x in fixed):
             raise SystemExit('a fixed ROM item sits where ARM9 must grow')
         for kind, i, st, en in sorted(items, key=lambda t: t[2]):
             blob = bytes(d[st:en])
@@ -296,6 +337,8 @@ def main():
     ap.add_argument('--only', type=int, nargs='*')
     ap.add_argument('--plant', choices=['nofree', 'magic'])
     ap.add_argument('--table-out')
+    ap.add_argument('--lang')
+    ap.add_argument('--table-narc')
     args = ap.parse_args()
     rom = open(args.rom, 'rb').read()
     code = header(rom)['code']
@@ -305,11 +348,11 @@ def main():
     g = resolve(a, header(rom)['arm9_ram'], GAMES[code])
     if sha1(rom) != g['sha1']:
         print('base is not the clean dump; signatures match, sMysteryGift at 0x%08X' % g['smg'])
-    rows, dup = load_rows(os.path.join(args.events, g['tsv']), args.pkl)
+    rows, dup = load_rows(os.path.join(args.events, g['tsv']), args.pkl, lang=args.lang)
     if args.only:
         rows = [r for r in rows if r[0] in args.only]
     with tempfile.TemporaryDirectory() as work:
-        out, info = build(rom, g, rows, work, args.plant)
+        out, info = build(rom, g, rows, work, args.plant, args.table_narc)
     open(args.out, 'wb').write(out)
     if args.bps:
         p = bps(rom, out)

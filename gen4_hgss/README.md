@@ -1,15 +1,70 @@
-# HeartGold / SoulSilver Un-Nerf
-**CORE-PROVEN on melonDS (libmds), Battle Tower only, 2026-12-07; not run on hardware.** Built 2026-10-23 as an untested beta; see "Core proof" below for what the game itself accepted and what is still unchecked.
+# HeartGold / SoulSilver Un-Nerf (the one UNC default)
+**UNTESTED ON HARDWARE (2026-12-08).** One patch per game, built in one pass from the clean USA dump. Everything that
+used to be an add-on, mix or draft (post-game, PC events, LEVEL255, EVTOTAL, FACILITY255, FACILITYHACKMONS, REMATCH,
+LIVE, gym teams) is now inside the default. The older add-ons and drafts are in `history/` and are not offered.
 
-Platinum's Un-Nerf set carried over to HeartGold and SoulSilver as in-place edits on the retail game. Every
-change was found in the pret `pokeheartgold` decompilation, whose build reproduces both dumps byte for byte,
-and is written only where the retail bytes match what the decompilation says should be there. RAM layout,
-save format and every address outside the edited instructions stay as retail, so cheats and save editing keep
-working. It has been booted and checked on the melonDS core (below); report what misbehaves.
+## Files
+
+| file | what |
+|---|---|
+| `HeartGold_UnNerf.xdelta`, `HeartGold_UnNerf.bps` | clean HeartGold (USA) -> the default (xdelta3 / BPS, same output) |
+| `SoulSilver_UnNerf.xdelta`, `SoulSilver_UnNerf.bps` | clean SoulSilver (USA) -> the default |
+| `hgss_unnerf.py` | the Un-Nerf step only (ban list, clauses, Soul Dew, Arceus typing, formes, catch every, take every choice); first step of the builder |
+| `../block-sources/nds-gen4-5/builders/unified/hgss.py` | the builder: runs every step below from the clean dump and writes the ROM the patches give |
+| `history/` | old post-game drafts (`postgame-untested/`) and the old PCEVENTS add-on (`delivery/`); not part of the default |
+
+## Exact inputs and outputs
+
+| | file | size | SHA-1 | CRC32 |
+|---|---|---|---|---|
+| HeartGold input | `Pokemon - HeartGold Version (USA).nds` | 134217728 | `4fcded0e2713dc03929845de631d0932ea2b5a37` | `C180A0E9` |
+| HeartGold output | `Pokemon - HeartGold Version (USA) [Un-Nerf].nds` | 134217728 | `e7455b67a793345f039d35e3c822b281c603fd58` | `7006B34E` |
+| SoulSilver input | `Pokemon - SoulSilver Version (USA).nds` | 134217728 | `f8dc38ea20c17541a43b58c5e6d18c1732c7e582` | `D8EA6090` |
+| SoulSilver output | `Pokemon - SoulSilver Version (USA) [Un-Nerf].nds` | 134217728 | `b302cf0f9254d89ae76753df71a0bf01635d9c76` | `CD4C7B89` |
+
+Both the xdelta and the BPS were re-applied to the clean dumps and give these SHA-1s.
+
+## What is in it (the builder's STEPS, one switch per line)
+
+Comment a line out of `STEPS` in `unified/hgss.py` and rebuild to leave that feature out (a different SHA-1 then).
+
+| step | what |
+|---|---|
+| UNNERF | Frontier ban list off, Species/Item clauses off, Soul Dew in the Frontier, Arceus form typing, forme persistence (details below) |
+| EXCLUSIVES | catch every Pokemon: the other version's wild exclusives, caught with the other version as origin |
+| TAKEALL | every starter from Elm, Oak and Steven; Kyle in Violet City trades with yourself (trade evolution included) |
+| POSTGAME | after the Champion (FLAG_GAME_CLEAR): 54 item balls and 20 TM/gift givers come back, legendaries/statics re-armed, Elm gives a Master Ball each visit, the Spiky-eared Pichu, Celebi (Ilex Forest shrine) and Arceus (Sinjoh) events open for any Pichu/Celebi/Arceus in the party, the Mart deliveryman gives an Enigma Stone, a Manaphy Egg and Arceus Lv 80. Rebuilt from source (pret pokeheartgold scripts) |
+| LEVEL255 | levels up to 255; summary, battle party and level-up screens show levels 128-255 and wider numbers |
+| EVTOTAL | the 510 EV total is lifted (255 in every stat) |
+| REMATCH | gym leaders, Elite Four, Champion, Kanto leaders, Red and Blue offer rematches after the Champion; team from the gymteams ladder, levels 100/100/150/200/250/255 by won rematches |
+| FACILITY255 | Frontier singles/doubles at Lv 255 for both sides (multi keeps the retail rule) |
+| FACILITYHACKMONS | Frontier sets with 255 EVs in every flagged stat |
+| LIVE | REMATCH teams and Frontier sets are generated in the game (MultiBot rules) instead of baked pools |
+| PCEVENTS | the Mart deliveryman hands out the 17 English-distributed event cards the save has not received (Mew, Celebi, Jirachi, Deoxys, Darkrai, Shaymin, Heatran, Raikou/Entei/Suicune, Pikachu x2, Eevee, Crobat, Riolu, Electivire, Magmortar), real event data |
+| GYMTEAMS | first-fight gym leader teams: MultiBot type-themed Hackmons teams |
+
+Post-game deliveryman and the PC event cards: the cards cover Celebi and Jirachi, so the post-game new-placement
+Celebi Lv 30 and Jirachi Lv 5 are off (`PG_CELEBI_GIFT 0`, `PG_JIRACHI_GIFT 0` in `POSTGAME_GIFTS`). No English card
+gives Arceus or Manaphy, so the post-game Arceus Lv 80 and the Manaphy Egg stay; the Champion-gated Celebi and Arceus
+events stay reachable (Celebi from the card, Arceus from the deliveryman). The deliveryman hands out the event cards
+first; once those are all received (or none is pending) he gives the post-game gifts.
+
+255 / EV bypass: LEVEL255 and EVTOTAL are on. Levels 128-255 are drawn by the R8a display fix (static check of all 35
+sites on both games; no screen with a level above 127 has been looked at yet).
+
+## Building it yourself
+
+Needs Python 3 with ndspy 4.2.0, `arm-none-eabi-gcc` (post-game scripts, PC events and LIVE code), a checkout of
+pret `pokeheartgold` (scripts are assembled from it; pass `--pret`), and the PKHeX.Core `wc4.pkl` in `../PKHaX`.
+Build `../block-sources/nds-gen4-5/builders/rematch/livegen` first if `build/ds-thumb/livegen.o` is missing.
+```
+python3 ../block-sources/nds-gen4-5/builders/unified/hgss.py "Pokemon - HeartGold Version (USA).nds" --out HG.nds --work scratch-hg
+```
+Same input, same output (built twice, same SHA-1).
 
 ## Core proof (melonDS / libmds, 2026-12-07)
 
-The patched HeartGold and SoulSilver ROMs (SHA-1s in the table above) were run on the libmds melonDS core with a
+The Un-Nerf-only HeartGold and SoulSilver ROMs of that day (before catch every, take every choice and the unified build) were run on the libmds melonDS core with a
 SoulSilver save edited in PKHeX (party set, player put in the Battle Tower lobby). Each check was also run on the clean
 ROM as a control where one exists. What the game itself did:
 
@@ -27,77 +82,6 @@ ROM as a control where one exists. What the game itself did:
 Not checked yet: the Battle Factory, Hall, Castle and Arcade (only the Tower); Arceus's type inside battle; the
 Shaymin-Sky freeze in battle; the Day Care and pre-communication form resets; Rotom (no test that tells patched from
 clean); hardware.
-
-## Files
-
-| file | what |
-|---|---|
-| `hgss_unnerf.py` | applies all 23 edits to your own clean HeartGold or SoulSilver dump; Python 3 and ndspy 4.2.0 |
-| `README.md` | this file |
-
-There is no `.xdelta`, `.bps` or `.ips` here; see the next section.
-
-## Why there is no xdelta or BPS
-
-On the HG/SS cartridge the ARM9 and nearly all overlays (127 of 129, including 1 and 12) are stored compressed.
-Changing even one instruction inside them re-encodes and shifts most of the compressed stream, so a whole-ROM patch (xdelta, BPS or IPS) for these
-edits has to carry about 320-430 KB of recompressed retail ARM9 and overlay 1/12 code.
-That is the game's own code, and the Compendium does not distribute game code ("Nothing copyrighted is
-distributed here"). The script does the same work on your machine instead, the way `../gen4_dp/dp_unnerf.py`
-and `../hacks/gen4_platinum/frp-2.0/frp_unnerf.py` do: it holds only the addresses, a SHA-1 of the original
-bytes at each address, and the new bytes (new Thumb code written for this patch), and it rebuilds the
-compressed code from your dump. With ndspy 4.2.0 its output is byte for byte the Un-Nerf build (SHA-1s below).
-
-## How to run
-
-Requirements: Python 3.7 or newer and ndspy 4.2.0 (the library the `gen5_bw2` tools already use).
-
-```
-pip install ndspy==4.2.0
-python3 hgss_unnerf.py "Pokemon - HeartGold Version (USA).nds"
-python3 hgss_unnerf.py "Pokemon - SoulSilver Version (USA).nds"
-```
-
-On Windows use `py -3` instead of `python3`. Each run takes about 10 seconds on a desktop PC and writes
-`<input name> [Un-Nerf UNTESTED].nds` next to the input (`--out <file>` picks another name). It never
-overwrites its input, and it prints the output SHA-1 and whether it matches the table below.
-
-What the script does, in order:
-
-1. Reads the game code (`IPKE` HeartGold, `IPGE` SoulSilver) and the revision byte (0), and checks the SHA-1 of
-   the whole dump against the clean one below. Any other dump is refused (`--allow-other-sha1` tries anyway; every
-   site is still checked); a ROM that is already patched is refused.
-2. Decompresses the ARM9, overlay 1 (`field`) and overlay 12 (battle) with ndspy, and a second time in place the
-   way the game's own loader does it; both must agree.
-3. Checks the original bytes at every edit site (by SHA-1). If any site differs, nothing is written.
-4. Writes the edits into the decompressed code, and one word into the battle-subscript archive `a/0/0/1`
-   (member 293, which is not compressed).
-5. Recompresses with ndspy 4.2.0 and puts each module back where it was. The ARM9 and overlay 1 keep their exact
-   retail size: the unused room is taken up by extra `0xFF` padding inside the compression footer, so the header,
-   secure area, header CRC and the ARM9's own size fields are unchanged. Overlay 12 comes out 4 bytes longer in
-   both games; it stays at its retail ROM offset and grows into the free `0xFF` padding of its own 0x200-byte
-   slot, and its FAT end and overlay-table compressed size are updated. No file moves. Every new stream is
-   decompressed again both ways and must equal the edited code before anything is written.
-
-`--list` prints every site. `--features banlist,clauses,souldew,arceus,formes` (all five by default) keeps some
-features and drops others; a partial set gives a different SHA-1 than the table below. All 31 feature sets were
-tried on both games and each fits in place; if a set ever did not fit, the script says so and writes nothing.
-
-Patch the ROM file before you boot it; this is not a live (mid-game) patch. Your save keeps working: nothing in
-the save layout changes.
-
-## Exact inputs and outputs
-
-| | file name | size | SHA-1 | CRC32 |
-|---|---|---|---|---|
-| HeartGold input | `Pokemon - HeartGold Version (USA).nds` | 134217728 | `4fcded0e2713dc03929845de631d0932ea2b5a37` | `C180A0E9` |
-| HeartGold output | `Pokemon - HeartGold Version (USA) [Un-Nerf UNTESTED].nds` | 134217728 | `93f950590eff7bb492c10853d87998b1d668399e` | `D46A71ED` |
-| SoulSilver input | `Pokemon - SoulSilver Version (USA).nds` | 134217728 | `f8dc38ea20c17541a43b58c5e6d18c1732c7e582` | `D8EA6090` |
-| SoulSilver output | `Pokemon - SoulSilver Version (USA) [Un-Nerf UNTESTED].nds` | 134217728 | `587ecbb100f4e92528d3aa6e3a4b2f4ac7ded8f0` | `37C7A6BF` |
-
-The inputs are the USA retail dumps (the same images pret `pokeheartgold` builds). Check yours with `sha1sum`
-before patching. The output SHA-1s hold for ndspy 4.2.0; another ndspy version may compress differently, which
-gives a different but still checked file, and the script prints a note when the installed version is not 4.2.0.
 
 ## What changes
 
@@ -169,6 +153,36 @@ bag there). Once Origin or Sky, a Pokemon stays that way until you change it in 
 | forme-5 | formes | overlay 1 | `ScrCmd_CommSanitizeParty` | `0x022013D4` | 2 | form reset skipped |
 | forme-6 | formes | `a/0/0/1` member 293 | `CheckShayminForm` battle subscript | word 0 | 4 | `0x20` -> `0xE0`, the subscript ends at once |
 
+## Take every starter and trade with yourself (2026-12-08, untested)
+
+The script's `takeall` feature (on by default; it needs `exclusives`) adds:
+
+* Elm's lab: after you have your starter, the starter machine offers the other two Johto starters (a menu of the ones not yet taken, then the game's own give). Once all three are taken it says what it said before.
+* Oak's lab: taking one Kanto starter no longer hides the other two balls or blocks them; each ball can be taken once.
+* Steven in Saffron City: after you take a Hoenn starter he stays and asks you to come back; talking to him again shows a menu of the starters not taken yet. He leaves (as before) after the third.
+* Violet City, Kyle: after his Bellsprout-for-Onix trade he offers to trade again; you pick a party Pokemon and get it back through the game's own trade scene. A Pokemon that evolves by trading (with its held item where needed) evolves, the same way as a link trade. Eggs are refused.
+
+How: script edits in `a/0/1/2` members 740, 837, 843, 864 (in-place overwrites plus code appended to the member) and new lines appended to `a/0/2/7` banks 537, 543, 562; both archives grow and are moved to the free space at the ROM end. The trade wrapper (268 bytes) goes into ITCM right after the `exclusives` wrappers (0x01FF86A0); the `CallTask_NPCTrade` task literal (0x02067A5C) points to it. The grown ARM9 no longer fits before the ARM9 overlay table, so the table moves to the ROM end. New flags 0x18C-0x18E (Johto) and 0x230-0x232 (Hoenn), unused by the game. HeartGold and SoulSilver get the same edits. HG/SS has no fossil choice (Rock Smash gives fossils at random).
+
+Checked (2026-12-08, on the `hgss_unnerf.py` output): the script gives `bed05fd1...` / `76f8e0e8...` from the clean dumps (`--features` without `takeall` still gives the catch-every-Pokemon output `115d2614...` / `715b4923...`); the edited archive members equal the ones the builder makes; the trade wrapper was run from both patched ROMs in an ARM emulator (other trades untouched, self-trade copy, trade evolution started and finished); both ROMs boot on libmds to the opening and load a completed save into the overworld. Not checked: playing through the four scripts, a PKHeX check of a Pokemon they give, a console.
+
+Builder: `../block-sources/nds-gen4-5/builders/takeall-gen4/takeall_hgss.py` (writes the recipe that is in `hgss_unnerf.py` as `TAKEALL`).
+
+## Catch every Pokemon (2026-12-08, untested)
+
+The script's `exclusives` feature (on by default) puts every wild Pokemon the other version has and this one lacks into this version's own encounter tables, on the same map, encounter type (morning, day and night grass, surfing, rock smash, the three rods) and slot, at the other version's levels. A Pokemon of such a species is caught as a Pokemon of the other version (origin game SoulSilver in HeartGold, HeartGold in SoulSilver), so it is legal; every other Pokemon keeps this version as its origin. The two origin wrappers (one around adding a caught wild Pokemon to the party, one around the capture writing the origin game) sit in free ITCM space; the encounter edits are same-size writes into `a/0/3/7` (HeartGold) or `a/1/3/6` (SoulSilver). No species of this version leaves the wild.
+
+| HeartGold gains (caught as SoulSilver) | SoulSilver gains (caught as HeartGold) |
+|---|---|
+| Vulpix, Meowth, Persian, Ledyba, Ledian, Teddiursa, Ursaring, Delibird, Skarmory (143 slots) | Mankey, Primeape, Growlithe, Spinarak, Ariados, Gligar, Mantine, Phanpy, Donphan (99 slots) |
+| not added: Mawile, Gulpin (swarm only in SoulSilver) | not added: Sableye, Baltoy (swarm only in HeartGold) |
+
+Headbutt trees are not changed. `hgss_unnerf.py --features` without `exclusives` still gives the earlier output (`93f95059...`, `587ecbb1...`).
+
+Checked (on the `hgss_unnerf.py` output): the origin wrappers were run from the patched ROMs in an ARM emulator for every species and origin value; a Pokemon built for every placed slot passes PKHeX legality as a wild Pokemon of the other version (242 of 242) and fails as one of this version (242 of 242); both ROMs boot on libmds to the opening, and a completed HeartGold save loads into Ice Path and gives wild battles whose Pokemon carry HeartGold as origin. Not checked: playing, catching a placed Pokemon on a console.
+
+Analysis tool: `../block-sources/nds-gen4-5/builders/exclusives-gen4/hgss4.py`.
+
 ## Skipped, and why
 
 | feature | why |
@@ -181,10 +195,7 @@ bag there). Once Origin or Sky, a Pokemon stays that way until you change it in 
 | Link/Wi-Fi rulesets | the Soul Dew rule, Ubers clause and two-legendary limit of the link rulesets are not Frontier rules and stay as retail |
 | Receptionist's list of banned Pokemon | text only; it can still name legendaries when you have too few eligible Pokemon for other reasons |
 
-## Untested post-game draft (2026-12-01)
+## Older Un-Nerf-only builds
 
-`postgame-untested/` holds an **UNTESTED DRAFT**, written and built but never played. Post-game for HeartGold and SoulSilver as source only (script diff and build scripts; the draft made whole ROMs, no patch): items and TM givers again, legendaries again, event triggers, the deliveryman with new-placement Celebi, Jirachi, Manaphy and Arceus. Nothing above in this README changes. Read `postgame-untested/README.md` first and keep a backup of your save.
-
-## PC events delivery add-on (untested on hardware, 2026-12-07)
-
-`delivery/` holds a BPS that adds the Mystery Gift deliveryman, who hands out real event Pokemon the save has not received. Apply it to this folder's Un-Nerf output. The core proof and hashes are in `delivery/README.md`.
+`python3 hgss_unnerf.py <clean dump>` still writes the Un-Nerf + catch every + take every choice ROM
+(`bed05fd1...` HeartGold, `76f8e0e8...` SoulSilver), which is the first step of the builder; it is not the default.

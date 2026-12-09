@@ -1,6 +1,187 @@
 # Gen 2 - Pokemon Gold / Silver: Pikachu Surf and Fly, New York moves
 **UNTESTED BETA (build 4, 2026-11-23; no person has played a patched game yet).**
 
+## 2026-12-08: one unified default patch (untested)
+
+The default patch is now the only patch for this game. On top of everything it already held (take every choice,
+trade with yourself, catch every Pokemon, the post-game, the event delivery man) it now builds in:
+
+- LEVEL255: levels go past 100 up to 255; experience follows each growth curve.
+- REMATCH (LIVE): after the Elite Four every Gym Leader, the Elite Four, the Champion and Red offer a rematch with a
+  team generated in the game. The level follows the leader's won rematches: 100, 100, 150, 200, 250, 255, then 255.
+  Talking to a leader after the Elite Four opens the rematch offer first. Saying no runs the leader's own script
+  (the post-game TM again); after a won rematch the reward item comes first and then the leader's own script runs
+  too (g2verify checks both paths for Falkner and Jasmine).
+- GYMTEAMS: the first battle with every Gym Leader, Elite Four member, the Champion and Red uses a type-themed
+  hackmons team (MultiBot team builder, `block-sources/shared/gymteams/data/<game>/gym.json`), six Pokemon at level
+  255 (100 if LEVEL255 is out) with item and four moves. The team is filled in by the REMATCH ReadTrainer hook from a
+  table in the REMATCH bank; link battles are left alone.
+- Gen 2 has no 510 EV total, so EVTOTAL does not apply.
+
+Each block is one `DEF` line in `includes.asm` (`UNC_LEVEL255`, `UNC_REMATCH`, `UNC_REMATCH_LIVE`, `UNC_GYMTEAMS`). With those lines
+commented out the build is the previous default byte for byte. `block-sources/unified-g123/build.sh <out>` rebuilds
+every Gen 1 and Gen 2 tree. The old post-game builds, caps and add-ons moved to `history/` (not in the catalog).
+
+
+## 2026-12-08 update: the post-game is part of the default (untested)
+
+After the Elite Four: TMs, vitamins and gifts come back on each map entry (69 rows), Elm's Master Ball comes back, Lugia, Ho-Oh, the
+Vermilion Snorlax and the Red Gyarados come back, Raikou, Entei and Suicune are re-created when caught or defeated,
+and Falkner, the Route 31 man and Jasmine give their TMs again. This is the `variant-default` post-game tree merged into the take-all overlay
+(`block-sources/gb-gen2/*/overlay`); every post-game change is inside `IF DEF(UNC_POSTGAME)`. Comment out
+`DEF UNC_POSTGAME EQU 1` in `includes.asm` to leave it out: that build gives the previous default (995089f4... / c38efc0b...) byte
+for byte, which was checked.
+
+After the Elite Four the Ilex Forest shrine gives a CELEBI once per Hall of Fame (a full party gets nothing and it
+waits). On a Gold or Silver cartridge save PKHeX accepts only one Celebi: the Pokemon Center New York gift (level 5,
+LEECH SEED, CONFUSION, RECOVER, HEAL BELL, OT PCNYa, met level 5 at location 127); a Crystal-style Ilex Forest
+Celebi is legal only on a Virtual Console save. The shrine gives that Celebi, so it is legal. Each Hall of Fame entry
+clears its flag (EVENT_ERIN_READY_FOR_REMATCH + 1, unused). Comment out `DEF UNC_GS_CELEBI EQU 1` in `includes.asm`
+to leave it out: that build gives 774c9fbe... / e549ec3d... byte for byte (checked). Checked on the mGBA core for
+Gold and Silver: nothing before the Elite Four; after it the gift matches the template; a second visit gives
+nothing; a full party gets nothing; the Hall of Fame clears the flag. PKHeX 26.12.02 reports the given CELEBI legal
+on the saved file; with its met data cleared it is illegal.
+
+| Game | Output SHA-1 |
+|---|---|
+| Gold | `dc667817d1f034835e6b6f0ab6b56324eab1dd6c` |
+| Silver | `6ccdce01ffc8fba7ff048aff3f5a8dd39e644689` |
+
+Checked (mGBA core): on Crystal and Gold, three item flags set before the Elite Four stay set on entering their map,
+and are cleared on entering it after EVENT_BEAT_ELITE_FOUR (the build without the post-game leaves them set); the
+Pokemon Center delivery proof passes every check on Crystal, Gold and Silver; the patches re-apply to the clean dumps.
+Not checked: playing it, the legendaries, the roamers, the TM givers.
+
+## 2026-12-08 update: Pokemon Center event delivery is part of the default (untested)
+
+A delivery man (scientist) stands in every Pokemon Center 1F. Each talk gives one random Pokemon Center New York event Pokemon or egg this save has not received. A full party gets nothing and nothing is recorded.
+This was the separate PCEVENTS layer of branch `local/20261208-takeall-delivery` (commit df59a7f41); it is now built
+into the default patch. To leave it out, comment out `DEF UNC_PCEVENTS EQU 1` in `includes.asm` and rebuild: that build gives the previous default
+(Gold `4a8db72f...`, Silver `acb725fb...`) byte for byte, which was checked.
+
+| Game | Output SHA-1 |
+|---|---|
+| Gold | `995089f41859e5aca143f6812858b4fd3e54ffb1` |
+| Silver | `c38efc0bed3dd2671ac95db0aca2bdc308ebb915` |
+
+Checked: rgbds 1.0.3 builds of the block-source overlay with the switch on give these outputs, the same ROMs as the
+delivery layer; every IPS and BPS here re-applies to its clean input and gives them. Not checked: playing it.
+
+## 2026-12-08 update: catch every version exclusive (untested, owner waived testing)
+
+The default Gold and Silver patches now put each version exclusive in the wild on the maps where the other version has
+it, in the same times of day and at the other version's level, so neither game needs the other one: Gold gets Ekans,
+Arbok, Vulpix, Meowth, Persian, Ledyba, Ledian, Delibird, Phanpy, Donphan and Skarmory; Silver gets Sandshrew, Sandslash,
+Growlithe, Mankey, Primeape, Spinarak, Ariados, Gligar, Teddiursa, Ursaring and Mantine. Ninetales, Arcanine and the
+other evolutions come from evolving them. The Caterpie and Weedle lines are left alone because the Bug-Catching Contest
+has both in both games. Gen 2 records no origin game, so a caught Pokemon is the same as one from the other version.
+Only wild encounter tables change; each Pokemon takes one slot from a Pokemon that is still found in the same time of
+day on that map. Where none was spare (marked *), it takes the slot the other version uses for it, and that Pokemon is
+then found at the other times of day or on other maps. The Pokemon that only come from a Gen 1 game (the Kanto
+starters, the Kanto legendary birds, Mewtwo, Mew, the Kanto fossils) and Celebi are unchanged.
+
+The edited tables are in `block-sources/gb-gen2/gold-silver/pokegold/overlay/data/wild/`, written by
+`block-sources/gb-gen2/tools/gen2_catch_all.py gs <pokegold tree> - <out>` from the pret tables.
+
+Gold:
+
+| Map | Pokemon (level) and the slot it takes |
+|---|---|
+| Ice Path 1F | morn Delibird Lv 22 for one Zubat; day Delibird Lv 22 for one Swinub; nite Delibird Lv 22 for one Zubat |
+| Ice Path B1F | morn Delibird Lv 22 for one Zubat; day Delibird Lv 22 for one Swinub; nite Delibird Lv 22 for one Zubat |
+| Ice Path B2F Mahogany Side | morn Delibird Lv 23 for one Zubat; day Delibird Lv 23 for one Swinub; nite Delibird Lv 23 for one Zubat |
+| Ice Path B2F Blackthorn Side | morn Delibird Lv 23 for one Zubat; day Delibird Lv 23 for one Swinub; nite Delibird Lv 23 for one Zubat |
+| Ice Path B3F | morn Delibird Lv 24 for one Zubat; day Delibird Lv 24 for one Swinub; nite Delibird Lv 24 for one Zubat |
+| Silver Cave Room 1 | morn Donphan Lv 44 for one Graveler; day Donphan Lv 44 for one Graveler; nite Donphan Lv 44 for one Graveler |
+| Silver Cave Room 2 | morn Donphan Lv 47 for one Quagsire; day Donphan Lv 47 for one Quagsire; nite Donphan Lv 47 for one Larvitar |
+| Silver Cave Room 3 | morn Donphan Lv 50 for one Golbat; day Donphan Lv 50 for one Golbat; nite Donphan Lv 50 for one Golbat |
+| Silver Cave Item Rooms | morn Donphan Lv 47 for one Quagsire; day Donphan Lv 47 for one Quagsire; nite Donphan Lv 47 for one Larvitar |
+| Route 30 | morn Ledyba Lv 3 for one Pidgey |
+| Route 31 | morn Ledyba Lv 4 for one Pidgey* |
+| Route 32 | morn Ekans Lv 4 for one Rattata; day Ekans Lv 4 for one Rattata; nite Ekans Lv 4 for one Wooper |
+| Route 33 | morn Ekans Lv 7 for one Rattata; day Ekans Lv 7 for one Rattata; nite Ekans Lv 7 for one Rattata |
+| Route 36 | morn Vulpix Lv 13 for one Pidgey; day Vulpix Lv 13 for one Nidoran M*; nite Vulpix Lv 13 for one Hoothoot |
+| Route 37 | morn Ledyba Lv 13 for one Pidgey; morn Vulpix Lv 14 for one Pidgey; day Vulpix Lv 14 for one Pidgey; nite Vulpix Lv 14 for one Stantler* |
+| Route 38 | morn Meowth Lv 16 for one Rattata*; day Meowth Lv 16 for one Rattata*; nite Meowth Lv 16 for one Rattata |
+| Route 39 | morn Meowth Lv 16 for one Tauros; day Meowth Lv 16 for one Tauros; nite Meowth Lv 16 for one Rattata |
+| Route 45 | morn Phanpy Lv 20 for one Graveler; morn Skarmory Lv 27 for one Graveler; day Phanpy Lv 20 for one Graveler; day Skarmory Lv 27 for one Graveler; nite Phanpy Lv 20 for one Graveler; nite Skarmory Lv 27 for one Graveler |
+| Silver Cave Outside | morn Donphan Lv 42 for one Dodrio; day Donphan Lv 42 for one Dodrio; nite Donphan Lv 42 for one Sneasel |
+| Victory Road | morn Donphan Lv 33 for one Onix; day Donphan Lv 33 for one Onix; nite Donphan Lv 33 for one Onix |
+| Route 2 | morn Ledian Lv 7 for one Pikachu; morn Ledyba Lv 3 for one Pikachu |
+| Route 3 | morn Arbok Lv 10 for one Rattata; morn Ekans Lv 8 for one Spearow; day Arbok Lv 10 for one Rattata; day Ekans Lv 8 for one Spearow; nite Arbok Lv 10 for one Rattata; nite Ekans Lv 8 for one Rattata |
+| Route 4 | morn Arbok Lv 10 for one Rattata; morn Ekans Lv 8 for one Spearow; day Arbok Lv 10 for one Rattata; day Ekans Lv 8 for one Spearow; nite Arbok Lv 10 for one Rattata; nite Ekans Lv 8 for one Rattata |
+| Route 5 | morn Meowth Lv 14 for one Pidgey; day Meowth Lv 14 for one Pidgey; nite Meowth Lv 14 for one Oddish |
+| Route 6 | morn Meowth Lv 14 for one Pidgey; day Meowth Lv 14 for one Pidgey; nite Meowth Lv 14 for one Oddish |
+| Route 7 | morn Meowth Lv 17 for one Rattata; morn Persian Lv 19 for one Rattata; morn Vulpix Lv 18 for one Rattata; day Meowth Lv 17 for one Rattata; day Persian Lv 19 for one Rattata; day Vulpix Lv 18 for one Spearow*; nite Meowth Lv 17 for one Murkrow; nite Persian Lv 19 for one Murkrow; nite Vulpix Lv 18 for one Houndour |
+| Route 8 | morn Meowth Lv 17 for one Pidgeotto; morn Vulpix Lv 18 for one Pidgeotto; day Meowth Lv 17 for one Pidgeotto; day Vulpix Lv 18 for one Pidgeotto; nite Meowth Lv 17 for one Noctowl; nite Vulpix Lv 18 for one Noctowl |
+| Route 26 | morn Arbok Lv 30 for one Doduo; day Arbok Lv 30 for one Dodrio; nite Arbok Lv 30 for one Quagsire |
+| Route 27 | morn Arbok Lv 28 for one Doduo; day Arbok Lv 28 for one Raticate; nite Arbok Lv 28 for one Raticate |
+| Route 28 | morn Donphan Lv 40 for one Dodrio; day Donphan Lv 40 for one Dodrio; nite Donphan Lv 40 for one Rapidash |
+| Route 38 (swarm table) | morn Meowth Lv 16 for one Tauros; day Meowth Lv 16 for one Tauros; nite Meowth Lv 16 for one Tauros |
+
+Silver:
+
+| Map | Pokemon (level) and the slot it takes |
+|---|---|
+| Union Cave 1F | morn Sandshrew Lv 6 for one Rattata; day Sandshrew Lv 6 for one Rattata; nite Sandshrew Lv 6 for one Rattata |
+| Union Cave B1F | morn Sandshrew Lv 8 for one Rattata; day Sandshrew Lv 8 for one Rattata; nite Sandshrew Lv 8 for one Rattata |
+| Silver Cave Room 1 | morn Ursaring Lv 44 for one Graveler; day Ursaring Lv 44 for one Graveler; nite Ursaring Lv 44 for one Graveler |
+| Silver Cave Room 2 | morn Ursaring Lv 47 for one Quagsire; day Ursaring Lv 47 for one Quagsire; nite Ursaring Lv 47 for one Larvitar |
+| Silver Cave Room 3 | morn Ursaring Lv 50 for one Golbat; day Ursaring Lv 50 for one Golbat; nite Ursaring Lv 50 for one Golbat |
+| Silver Cave Item Rooms | morn Ursaring Lv 47 for one Quagsire; day Ursaring Lv 47 for one Quagsire; nite Ursaring Lv 47 for one Larvitar |
+| Route 30 | nite Spinarak Lv 3 for one Hoothoot |
+| Route 31 | nite Spinarak Lv 4 for one Hoothoot |
+| Route 36 | morn Growlithe Lv 13 for one Pidgey; day Growlithe Lv 13 for one Nidoran F*; nite Growlithe Lv 13 for one Hoothoot |
+| Route 37 | morn Growlithe Lv 14 for one Stantler*; day Growlithe Lv 14 for one Pidgey; nite Growlithe Lv 14 for one Hoothoot; nite Spinarak Lv 13 for one Hoothoot |
+| Route 42 | morn Mankey Lv 15 for one Mareep; day Mankey Lv 15 for one Mareep; nite Mankey Lv 15 for one Mareep |
+| Route 45 | morn Gligar Lv 24 for one Graveler; morn Teddiursa Lv 20 for one Graveler; day Gligar Lv 24 for one Graveler; day Teddiursa Lv 20 for one Graveler; nite Gligar Lv 24 for one Graveler; nite Teddiursa Lv 20 for one Graveler |
+| Silver Cave Outside | morn Ursaring Lv 42 for one Dodrio; day Ursaring Lv 42 for one Dodrio; nite Ursaring Lv 42 for one Sneasel |
+| Mount Moon | morn Sandshrew Lv 8 for one Zubat; morn Sandslash Lv 10 for one Geodude; day Sandshrew Lv 8 for one Zubat; day Sandslash Lv 10 for one Geodude; nite Sandshrew Lv 8 for one Zubat; nite Sandslash Lv 10 for one Geodude |
+| Victory Road | morn Ursaring Lv 33 for one Onix; day Ursaring Lv 33 for one Onix; nite Ursaring Lv 33 for one Onix |
+| Route 2 | nite Ariados Lv 7 for one Noctowl; nite Spinarak Lv 3 for one Hoothoot |
+| Route 7 | morn Growlithe Lv 18 for one Rattata; day Growlithe Lv 18 for one Spearow*; nite Growlithe Lv 18 for one Houndour |
+| Route 8 | morn Growlithe Lv 18 for one Pidgeotto; day Growlithe Lv 18 for one Pidgeotto; nite Growlithe Lv 18 for one Kadabra |
+| Route 9 | morn Mankey Lv 13 for one Spearow; morn Primeape Lv 15 for one Raticate; day Mankey Lv 13 for one Spearow; day Primeape Lv 15 for one Raticate; nite Mankey Lv 13 for one Rattata; nite Primeape Lv 15 for one Raticate |
+| Route 26 | morn Sandslash Lv 28 for one Raticate; day Sandslash Lv 28 for one Raticate; nite Sandslash Lv 28 for one Raticate |
+| Route 27 | morn Sandslash Lv 30 for one Dodrio; day Sandslash Lv 30 for one Dodrio; nite Sandslash Lv 30 for one Quagsire |
+| Route 28 | morn Ursaring Lv 40 for one Dodrio; day Ursaring Lv 40 for one Dodrio; nite Ursaring Lv 40 for one Rapidash |
+| Route 41 (water) | any Mantine Lv 20 for one Tentacool |
+
+| Game | Output SHA-1 | Output CRC32 |
+|---|---|---|
+| Gold | `4a8db72f2cf89cf5687c7477809a87e041e60eec` | `D88C044D` |
+| Silver | `acb725fb2ca41c49eb667b81e18b0fea0df5173e` | `BAEFE699` |
+
+Checked: the ROM assembles and links, each patch applies to its clean input and gives the output above, and only the
+wild tables (bank 10), the header checksum and the Stadium checksums at the end of the ROM differ from the take-all
+build below. Not checked: playing it.
+
+## 2026-12-08 update: take-all and trading with yourself (untested, owner waived testing)
+
+The default patches here are now rebuilt from `block-sources/gb-gen2/gold-silver/pokegold/overlay/` (LEVEL255,
+REMATCH and the facility blocks left out) on the pret commit in its `UPSTREAM.txt`. They still contain everything
+below, plus:
+
+- **Every Elm's lab starter ball can be taken.** After your first pick the other two balls ask "Take it?". A full
+  party sends the Pokemon to the PC box; a full box refuses and the ball stays.
+- **Bill's EEVEE can be taken 5 times** (Goldenrod, Bill's family house), with the same party/box rule.
+- **Trading with yourself.** Talk to the trade receptionist upstairs in any Pokemon Center. With a link cable and a
+  second game it works as before. When no friend answers she asks "Trade by yourself?": pick a Pokemon, the normal
+  trade animation plays, the same Pokemon comes back, and trade evolutions happen (KADABRA, MACHOKE, GRAVELER, HAUNTER,
+  and ONIX, SCYTHER, SEADRA, POLIWHIRL, SLOWPOKE, PORYGON holding their item). Nothing else changes in the party. EGGS
+  cannot be traded this way.
+
+| Game | Output SHA-1 | Output CRC32 |
+|---|---|---|
+| Gold | `d7aacbaa7beeb7d7c93de89aff597363a3838786` | `E3FDD4C9` |
+| Silver | `3a7b178baf291983d48f4b4dc4b49462214f19e8` | `57430DFE` |
+
+Checked: each patch applies to its clean input and gives the output above; the ROM assembles and links, and every
+byte of the earlier build 4 patch is still in it (only the header checksums differ). Not checked: playing it. The
+sizes, hashes and offsets further down describe build 4. The `postgame-untested/` patches and the add-ons are unchanged
+and are still built over build 4.
+
+
 Status: **not yet played by a person**. These patches were built from the pret disassembly (pret/pokegold): the unmodified build
 reproduces the clean dump byte for byte, the changes were made in the source, and the patch is the difference between
 the two builds. What was checked: every patch re-applies to its stated input and gives the stated output byte for

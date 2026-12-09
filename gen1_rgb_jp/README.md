@@ -1,6 +1,34 @@
 # Gen 1 - Pocket Monsters Aka / Midori / Ao (Japan): Pikachu Surf and Fly, the truck, New York moves
 **UNTESTED BETA (build 2, 2026-11-29; no person has played a patched game yet).**
 
+## 2026-12-08: one unified default patch (untested)
+
+The default patch is now the only patch for this game. On top of everything it already held (take every choice,
+trade with yourself, catch every Pokemon, the post-game, the event delivery man) it now builds in:
+
+- LEVEL255: levels go past 100 up to 255; experience follows each growth curve.
+- REMATCH (LIVE): after the first Hall of Fame every Gym Leader, the Elite Four and the Champion offer a rematch with a
+  team generated in the game. The level follows the leader's won rematches: 100, 100, 150, 200, 250, 255, then 255.
+- GYMTEAMS: the first battle with every Gym Leader, Elite Four member and the Champion uses a type-themed hackmons
+  team (MultiBot team builder, `block-sources/shared/gymteams/data/<game>/gym.json`), six Pokemon at level 255
+  (100 if LEVEL255 is out), with their moves, DVs 15 and Stat Exp 65535. The team is read from a table in the REMATCH
+  bank by a hook in ReadTrainer, so bank $0E (full in the Japanese builds) is not touched.
+- Gen 1 has no 510 EV total and no battle facility, so EVTOTAL, FACILITY255 and FACILITYHACKMONS do not apply.
+
+Each block is one `DEF` line in the switch file (`DEF UNC_LEVEL255`, `DEF UNC_REMATCH`, `DEF UNC_REMATCH_LIVE`,
+`DEF UNC_GYMTEAMS`). With those four lines commented out the build is the previous default byte for byte.
+`block-sources/unified-g123/build.sh <out>` rebuilds every Gen 1 and Gen 2 tree. The old post-game builds, caps and
+add-ons moved to `history/` (not in the catalog).
+
+Form A (the Japanese-text Midori_UnNerf / Ao_UnNerf) is a byte patch, not a decomp build, so it did not get the
+blocks above; it stays the build 13 default with catch every Pokemon. Checked 2026-12-08 (round 2): there is no
+decomp of the Japanese Midori or Ao to build them from. pret has none (`~/AI/pret/pokejp` is a pokered fork whose
+`roms.sha1` lists the English Red and Blue), and the pocketrgb-en tree is the English translation (form B, which
+has the blocks). LEVEL255, REMATCH and GYMTEAMS are about 6 KB of code across the battle, experience, party and
+trainer engines, written against pokered's symbols; porting them to form A means locating each site by hand in the
+two Japanese ROMs, the way `tools/discover.py` found the catch-every sites. That is not done: form A keeps the old
+patches (Midori 96034aa3, Ao e570f03c).
+
 **There is no Japanese-text Aka (Red) patch in this folder.** No clean dump of the Japanese Aka was available, so
 none could be built or tested. Japanese-text patches exist for Midori and Ao only. Every file here whose name starts
 with `Aka_` is for the English translation of Red, not for the Japanese Aka cartridge.
@@ -42,6 +70,97 @@ New Japanese text (form A), in the game's own kana:
 | Truck, after Mew was caught | ただの　ふるい　トラックだ |
 
 The sailor's own line (ふねは　しゅっこうしました) is unchanged. Form B uses the English lines of `gen1_rb`.
+
+## 2026-12-08: catch every Pokemon (untested, owner waived testing)
+
+Every patch in this folder (both forms, every input) now also puts each version exclusive in the wild on the maps where
+another of Red, Green and Blue has it, so the Pokedex can be completed in one game (Mew stays an event Pokemon). Only
+wild encounter tables change: each missing Pokemon takes one slot, at the other version's level, from a Pokemon that
+is still found elsewhere on that map, or, where the map has no spare slot, from one found elsewhere in the game. Gen 1
+records no origin game, so a caught Pokemon is the same as one from the other version.
+
+- **English translation (form B)**: rebuilt from `block-sources/gb-gen1/aka-midori-ao-english/pocketrgb-en/overlay/`
+  (the changed files are in `data/wild/maps/`) on pocketrgb-en `5ca72647` with rgbds 0.6.1.
+- **Japanese text (form A, Midori and Ao)**: the build 13 ROM with its wild tables replaced in place by the same
+  tables, byte for byte, by `tools/wild_union.py` (it finds each original table in the ROM and writes the new one of
+  the same length; only bank 3 and the header checksum change).
+
+Four tables in pocketrgb-en did not match the real cartridges, and were corrected to the bytes found in the Japanese
+Midori and Ao dumps before the merge: Route 6 (Green read a second, Blue-only block, so Green's table was 20 slots
+long and Blue's was empty), Route 7 in Blue (a missing level 22 PIDGEY slot), and the Pokemon Mansion 3F (slot 7 is
+KOFFING) and B1F (slot 9 is a level 38 MUK) tables in Blue. Every Red, Green and Blue table in the overlay was then
+checked against the USA Red, Japanese Midori and Japanese Ao dumps and all matched.
+
+| Map | Red | Green | Blue |
+|---|---|---|---|
+| Cerulean Cave 1F | Rapidash (in place of one Dodrio slot), Sandslash (in place of one Arbok slot) | Rapidash (in place of one Dodrio slot), Arbok (in place of one Sandslash slot) | Arbok (in place of one Sandslash slot) |
+| Cerulean Cave B1F | Sandslash (in place of one Arbok slot) | Arbok (in place of one Sandslash slot) | Arbok (in place of one Sandslash slot) |
+| Pokemon Mansion 1F | Vulpix (in place of one Ponyta slot) | Growlithe (in place of one Ponyta slot) | Vulpix (in place of one Ponyta slot) |
+| Pokemon Mansion 2F | Vulpix (in place of one Koffing slot) | Growlithe (in place of one Grimer slot) | Vulpix (in place of one Grimer slot) |
+| Pokemon Mansion 3F | Vulpix (in place of one Ponyta slot), Magmar (in place of one Ponyta slot) | Growlithe (in place of one Grimer slot) | Vulpix (in place of one Ponyta slot), Magmar (in place of one Ponyta slot) |
+| Pokemon Mansion B1F | Vulpix (in place of one Koffing slot), Magmar (in place of one Weezing slot) | Growlithe (in place of one Grimer slot) | Vulpix (in place of one Grimer slot), Magmar (in place of one Muk slot) |
+| Power Plant | - | Electabuzz (in place of one Raichu slot) | Electabuzz (in place of one Raichu slot) |
+| Route 1 0 | Sandshrew (in place of one Ekans slot) | Ekans (in place of one Sandshrew slot) | Ekans (in place of one Sandshrew slot) |
+| Route 1 1 | Sandshrew (in place of one Ekans slot) | Ekans (in place of one Sandshrew slot) | Ekans (in place of one Sandshrew slot) |
+| Route 1 2 | Bellsprout (in place of one Oddish slot), Weepinbell (in place of one Gloom slot) | Oddish (in place of one Bellsprout slot), Gloom (in place of one Weepinbell slot) | Bellsprout (in place of one Oddish slot), Weepinbell (in place of one Gloom slot) |
+| Route 1 3 | Bellsprout (in place of one Oddish slot), Weepinbell (in place of one Gloom slot) | Oddish (in place of one Bellsprout slot), Gloom (in place of one Weepinbell slot) | Bellsprout (in place of one Oddish slot), Weepinbell (in place of one Gloom slot) |
+| Route 1 4 | Bellsprout (in place of one Oddish slot), Weepinbell (in place of one Venonat slot) | Oddish (in place of one Bellsprout slot), Gloom (in place of one Venonat slot) | Bellsprout (in place of one Oddish slot), Weepinbell (in place of one Venonat slot) |
+| Route 1 5 | Bellsprout (in place of one Oddish slot), Weepinbell (in place of one Venonat slot) | Oddish (in place of one Bellsprout slot), Gloom (in place of one Venonat slot) | Bellsprout (in place of one Oddish slot), Weepinbell (in place of one Venonat slot) |
+| Route 2 3 | Sandshrew (in place of one Ekans slot) | Ekans (in place of one Sandshrew slot) | Ekans (in place of one Sandshrew slot) |
+| Route 2 4 | Bellsprout (in place of one Oddish slot) | Oddish (in place of one Bellsprout slot) | Bellsprout (in place of one Oddish slot) |
+| Route 2 5 | Bellsprout (in place of one Oddish slot) | Oddish (in place of one Bellsprout slot) | Bellsprout (in place of one Oddish slot) |
+| Route 4 | Sandshrew (in place of one Ekans slot) | Ekans (in place of one Sandshrew slot) | Ekans (in place of one Sandshrew slot) |
+| Route 5 | Bellsprout (in place of one Oddish slot), Meowth (in place of one Mankey slot) | Oddish (in place of one Bellsprout slot), Mankey (in place of one Meowth slot) | Mankey (in place of one Meowth slot), Bellsprout (in place of one Oddish slot) |
+| Route 6 | Bellsprout (in place of one Oddish slot), Meowth (in place of one Mankey slot) | Oddish (in place of one Bellsprout slot), Mankey (in place of one Meowth slot) | Mankey (in place of one Meowth slot), Bellsprout (in place of one Oddish slot) |
+| Route 7 | Bellsprout (in place of one Oddish slot), Meowth (in place of one Mankey slot), Vulpix (in place of one Growlithe slot) | Oddish (in place of one Bellsprout slot), Mankey (in place of one Meowth slot), Growlithe (in place of one Vulpix slot) | Mankey (in place of one Meowth slot), Bellsprout (in place of one Oddish slot), Vulpix (in place of one Growlithe slot) |
+| Route 8 | Meowth (in place of one Mankey slot), Sandshrew (in place of one Ekans slot), Vulpix (in place of one Growlithe slot) | Mankey (in place of one Meowth slot), Ekans (in place of one Sandshrew slot), Growlithe (in place of one Vulpix slot) | Mankey (in place of one Meowth slot), Ekans (in place of one Sandshrew slot), Vulpix (in place of one Growlithe slot) |
+| Route 9 | Sandshrew (in place of one Ekans slot) | Ekans (in place of one Sandshrew slot) | Ekans (in place of one Sandshrew slot) |
+| Safari Zone Center | Pinsir (in place of one Exeggcute slot) | Scyther (in place of one Exeggcute slot) | - |
+| Safari Zone East | Pinsir (in place of one Exeggcute slot), Lickitung (in place of one Kangaskhan slot) | Scyther (in place of one Exeggcute slot), Lickitung (in place of one Kangaskhan slot) | Kangaskhan (in place of one Exeggcute slot) |
+| Safari Zone North | Pinsir (in place of one Tauros slot) | - | Tauros (in place of one Pinsir slot) |
+| Safari Zone West | - | - | Kangaskhan (in place of one Lickitung slot) |
+| Seafoam Islands 1F | Krabby (in place of one Horsea slot) | Horsea (in place of one Krabby slot) | Psyduck (in place of one Staryu slot), Golduck (in place of one Krabby slot) |
+| Seafoam Islands B1F | Krabby (in place of one Horsea slot), Kingler (in place of one Slowpoke slot) | Horsea (in place of one Krabby slot), Seadra (in place of one Psyduck slot) | Seadra (in place of one Krabby slot), Psyduck (in place of one Horsea slot) |
+| Seafoam Islands B2F | Krabby (in place of one Horsea slot), Jynx (in place of one Slowpoke slot) | Horsea (in place of one Psyduck slot), Jynx (in place of one Seel slot) | Psyduck (in place of one Horsea slot), Golduck (in place of one Seel slot) |
+| Seafoam Islands B3F | Krabby (in place of one Horsea slot), Kingler (in place of one Slowpoke slot) | Horsea (in place of one Psyduck slot), Seadra (in place of one Seel slot) | Seadra (in place of one Horsea slot), Psyduck (in place of one Seel slot) |
+| Seafoam Islands B4F | Krabby (in place of one Horsea slot), Jynx (in place of one Shellder slot) | Horsea (in place of one Krabby slot), Jynx (in place of one Staryu slot) | Psyduck (in place of one Horsea slot), Golduck (in place of one Krabby slot) |
+
+| Output | SHA-1 | CRC32 |
+|---|---|---|
+| Red, English (form B) | `0b1656a1671edb2e7b89e6f0e1b802df9db44957` | `C3E137F2` |
+| Green, English (form B) | `1d11d5537fa737120a83c6cd69eb868e73146550` | `532AF5CD` |
+| Blue, English (form B) | `5c4c1efc98a3a649273e3c6e10c622656784f8ca` | `DDC1CE99` |
+| Midori, Japanese (form A) | `96034aa326dabc7858f40b97c9a4dd0b79b3076f` | `17B7F16E` |
+| Ao, Japanese (form A) | `e570f03c34ed045341c037facb44522f47170d16` | `4712BF0C` |
+
+Checked: form B assembles and links; every IPS and BPS here applies to each clean input it names and gives the output
+above. Not checked: playing any of them. The `postgame-untested/b13/` files are unchanged.
+
+## 2026-12-08: build 13 with take-all is now the default (untested, owner waived testing)
+
+Every patch in this folder now gives a build 13 ROM: the post-game, every starter ball in Professor Oak's lab, both
+Mt. Moon fossils and both Fighting Dojo balls can be taken. The build 2 beta described below is replaced.
+
+- **Japanese text (form A)**, `Midori_UnNerf.ips`, `Ao_UnNerf.ips` and their BPS: the same files as
+  `postgame-untested/b13/` (Midori output SHA-1 `3d9aaaea52d70fbfb06afbe15c583f7ad3ec4efa`, CRC32 `370A8B12`;
+  Ao `a472310f8154cb70aa859253e94e9fd11db239d0`, CRC32 `25E0B9AF`; the ROM grows to 1 MB). Form A does **not** have
+  trading with yourself: it is built from byte patches, not from a disassembly.
+- **English translation (form B)**, every `*_English*` file: build 13 plus **trading with yourself**, rebuilt from
+  `block-sources/gb-gen1/aka-midori-ao-english/pocketrgb-en/overlay/` (LEVEL255 and REMATCH off) on pocketrgb-en
+  `5ca72647` with rgbds 0.6.1. Talk to the Cable Club receptionist upstairs in any Pokemon Center: with a link cable
+  and a second game it works as before; with nobody linked she asks "Trade by yourself?", the chosen Pokemon goes
+  through the trade animation and comes back, and KADABRA, MACHOKE, GRAVELER and HAUNTER evolve.
+
+| Output | SHA-1 | CRC32 |
+|---|---|---|
+| Red translation + Un-Nerf | `1c26ff1b8549156cd185fd6e40d15c42a1253dee` | `2A91F0FC` |
+| Green translation + Un-Nerf | `2782e452dc58a89ef71d0d1626107874fa975a2f` | `32E4726C` |
+| Blue translation + Un-Nerf | `953ce8f06256b748315d15e54ed8991becbc6748` | `C2E9BCD0` |
+
+Checked: every patch applies to its stated input (translation, USA dump or Japanese dump) and gives the output above;
+the ROMs assemble and link. Not checked: playing them. The add-ons for the English translations in `addons/` are built
+over build 13 and do not apply over these ROMs until rebuilt. Sizes, hashes and the feature list further down
+describe the build 2 beta.
 
 ## Files
 

@@ -74,4 +74,6 @@ DEF UNC_REMATCH EQU 1
 ; the game at battle start (rematch/livegen); comment the next line out for
 ; POOL (the baked round 7 teams).
 DEF UNC_REMATCH_LIVE EQU 1
+DEF UNC_GYMTEAMS EQU 1
+DEF UNC_PCEVENTS EQU 1
 

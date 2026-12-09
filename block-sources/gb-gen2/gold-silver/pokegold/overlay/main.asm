@@ -408,4 +408,28 @@ INCLUDE "engine/unnerf_level255.asm"
 ; --- round 7 blocks (lane D2-gen2) ---
 IF DEF(UNC_REMATCH)
 INCLUDE "engine/unc/rematch.asm"
+INCLUDE "engine/unc/gymteams.asm"
+ENDC
+IF DEF(UNC_PCEVENTS)
+INCLUDE "engine/unc/pc_events.asm"
+ENDC
+
+INCLUDE "engine/link/unnerf_self_trade.asm"
+
+IF DEF(UNC_POSTGAME)
+
+SECTION "Un-Nerf Postgame Hook", ROM0
+
+INCLUDE "engine/overworld/unnerf_postgame_hook.asm"
+
+
+SECTION "Un-Nerf Postgame", ROMX, BANK[$41]
+
+INCLUDE "engine/overworld/unnerf_postgame.asm"
+
+
+SECTION "Un-Nerf Mystery Gift", ROMX, BANK[$09]
+
+INCLUDE "engine/link/unnerf_mystery_gift.asm"
+
 ENDC

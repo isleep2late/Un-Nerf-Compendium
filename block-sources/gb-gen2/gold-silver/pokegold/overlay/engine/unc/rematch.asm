@@ -212,6 +212,20 @@ UNCRematch_RewardToScriptVar:
 	ld [wScriptVar], a
 	ret
 
+UNCRematch_JumpLeader:
+	ld a, [wUNCRematchPending]
+	dec a
+	call UNCRematch_Entry
+	ld de, UNC_RM_SCRIPT
+	add hl, de
+	ld a, [hli]
+	ld [wScriptBank], a
+	ld a, [hli]
+	ld [wScriptPos], a
+	ld a, [hl]
+	ld [wScriptPos + 1], a
+	ret
+
 UNCRematch_JumpOriginal:
 	ld a, [wUNCRematchOrigScript]
 	ld [wScriptBank], a
@@ -263,21 +277,22 @@ UNCRematch_FillBuffer:
 	add hl, de
 	ld a, [hl]
 	ld [wUNCRematchLevel], a
+IF DEF(UNC_POSTGAME)
+	ld a, [$0063] ; LEVEL255 block code starts ld a, [wBaseGrowthRate] ($FA)
+	cp $fa ; E3: in the post-game variants $0063 holds the Un-Nerf map-entry hook when LEVEL255 is out, so test the opcode
+	jr z, .level_ok
+ELSE
 	ld a, [$0063] ; LEVEL255 block code (zero when the block is not in the ROM)
 	and a
 	jr nz, .level_ok
+ENDC
 	ld a, UNC_RM_LEVEL_NO255
 	ld [wUNCRematchLevel], a
 .level_ok
 IF DEF(UNC_REMATCH_LIVE)
 	jp UNCRematch_LiveBuffer
 ELSE
-	call Random
-.mod
-	cp UNC_RM_TEAMS
-	jr c, .got_team
-	sub UNC_RM_TEAMS
-	jr .mod
+	ld a, e
 .got_team
 	ld b, UNC_RM_TEAMS
 .mul
@@ -622,10 +637,12 @@ UNCRematchTalkScript:
 	promptbutton
 	verbosegiveitem ITEM_FROM_MEM
 	closetext
+	callasm UNCRematch_JumpLeader
 	end
 .no_item
 	waitbutton
 	closetext
+	callasm UNCRematch_JumpLeader
 	end
 .no
 	closetext
@@ -699,6 +716,10 @@ UNCRematchReadPartyStub::
 	and a
 	jr nz, .rematch
 	ld [wUNCRematchInBattle], a
+IF DEF(UNC_GYMTEAMS)
+	farcall UNCGym_FillBuffer
+	jr c, .gym
+ENDC
 IF DEF(_GOLD) || DEF(_SILVER)
 	ld a, [wLinkMode]
 ELSE
@@ -710,6 +731,20 @@ ENDC
 	ld [wUNCRematchInBattle], a
 	xor a
 	ld [wUNCRematchArmed], a
+IF DEF(UNC_GYMTEAMS)
+	farcall UNCRematch_FillBuffer
+.gym
+	pop af
+	ld hl, wOTPartyCount
+	xor a
+	ld [hli], a
+	dec a
+	ld [hl], a
+	ld hl, wOTPartyMons
+	ld bc, PARTYMON_STRUCT_LENGTH * PARTY_LENGTH
+	xor a
+	call ByteFill
+ELSE
 	pop af ; leave ReadTrainerParty: this path builds the whole party
 	ld hl, wOTPartyCount
 	xor a
@@ -721,6 +756,7 @@ ENDC
 	xor a
 	call ByteFill
 	farcall UNCRematch_FillBuffer
+ENDC
 	ld de, wUNCRematchBuffer
 	call TrainerType4
 	farcall UNCRematch_FixStats

@@ -1,0 +1,2678 @@
+{
+ "blocks": [
+  "FORMEPERSIST",
+  "NOTOWERCLAUSE",
+  "DYNAMAXCANDY",
+  "CATCHEVERY",
+  "DIGLETT",
+  "B3",
+  "RETURNS",
+  "LEVEL255",
+  "EVTOTAL",
+  "FACILITY255",
+  "FACILITYHACKMONS",
+  "REMATCH",
+  "GYMTEAMS"
+ ],
+ "build_id": "4628A512B1D93D37EB7984406770F38F9291C09C",
+ "chained": [
+  {
+   "block": "RETURNS",
+   "changed_cells": [
+    "0x150"
+   ],
+   "over": [
+    "B3"
+   ],
+   "target": "romfs/bin/script/amx/init_z_d0811.amx"
+  }
+ ],
+ "exefs": {
+  "is2l-unc.pchtxt": {
+   "sha1": "4bbab04d64797e78ded6e58e2dcc340788232154",
+   "sha256": "d8204c07f5afa13a46c9607f446bb7e95d9482f5ec46dc5bd2dc72c324baa673",
+   "size": 10278
+  },
+  "subsdk9": {
+   "sha1": "2c114715b4613a4ab2d79841f58152aebbdcd1ce",
+   "sha256": "2a5f83870b7449eedca2c33d607e9be5f61c0355d059c6468bfd4508b87f4b66",
+   "size": 41216
+  }
+ },
+ "game": "sword",
+ "ips": {
+  "name": "4628A512B1D93D37EB7984406770F38F9291C09C.ips",
+  "sha1": "f0edcc4d5c1353eb455a591df3432819d42b9cce",
+  "sha256": "03fd915d5833ff4eab22155f1107a47f06154ca200d6e2ac4a737d6d5bc2aebb",
+  "size": 5111
+ },
+ "main": {
+  "clean_sha1": "9950693d99e0c70253a4ce7376078cb6b6095d05",
+  "result_sha1": "c10147a078405e6bca42fc02687edaf0f1d97765",
+  "rows": 109
+ },
+ "recipe": {
+  "name": "is2l-sword-1.3.1-unify-20261208.recipe.zip",
+  "sha1": "40455554c48d67bf7bdd3317bdbfaadec891214e",
+  "sha256": "3faf6dde5e3f873ee00cea2d29425f182efef267c3b06cca545165f1f6666624",
+  "size": 308667
+ },
+ "romfs": {
+  "romfs/bin/appli/kumite/bin/fb_pokemon.bin": {
+   "blocks": [
+    "FACILITYHACKMONS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "dbe65cf101ba05e5a3c357538ff9477122b1c784",
+   "path": "romfs/bin/appli/kumite/bin/fb_pokemon.bin.bps",
+   "result_sha1": "a37a586c3ae0a422c978209442d23368af09b491",
+   "result_sha256": "70907d0ce617fd5e908f045c7a87bfe7118139c17c9e2a9393be6994b81f8977",
+   "result_size": 17724,
+   "source_crc32": "0ed6c31b",
+   "source_sha1": "719f5dbcea2294bcc64c6ea89b4c8d016d3a50cc",
+   "source_size": 17724
+  },
+  "romfs/bin/archive/field/resident/data_table.gfpak": {
+   "blocks": [
+    "CATCHEVERY"
+   ],
+   "kind": "bps",
+   "patch_sha1": "abe45fcb1f040382b00ea169194f05a3ef2a3bff",
+   "path": "romfs/bin/archive/field/resident/data_table.gfpak.bps",
+   "result_sha1": "472f99c74b686bd32b59e62a3951b9f58ff93085",
+   "result_sha256": "92bbf2533542954981ea2512195607e3240897bf4145c20baeb96b94068bd023",
+   "result_size": 310080,
+   "source_crc32": "e037e4c4",
+   "source_sha1": "5efd7dcf2da96d087cdedab9f410f05d7148414e",
+   "source_size": 295904
+  },
+  "romfs/bin/archive/field/resident/placement.gfpak": {
+   "blocks": [
+    "B3"
+   ],
+   "kind": "bps",
+   "patch_sha1": "a3f9508ed44487f282ef4410af783adfc9f2999d",
+   "path": "romfs/bin/archive/field/resident/placement.gfpak.bps",
+   "result_sha1": "99478bb1220ac3c44ce246aa1abe8f49afad1b21",
+   "result_sha256": "aaeb3328759f4d400ea329223b4be098a7ee591c0e818548c8ad1fd483cfad5c",
+   "result_size": 1532288,
+   "source_crc32": "5a42d9c7",
+   "source_sha1": "bbf75f4b2f42f9c16d8ccb1b70acb029fc3ebc77",
+   "source_size": 1531712
+  },
+  "romfs/bin/field/param/battle_tower/battle_tower_poke_table.bin": {
+   "blocks": [
+    "FACILITYHACKMONS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "73fb101431ce4c4f049b327eed55d617c6190431",
+   "path": "romfs/bin/field/param/battle_tower/battle_tower_poke_table.bin.bps",
+   "result_sha1": "e27ac44909e793a8c2f5432d6c605210eb9feac2",
+   "result_sha256": "0bdc51369d19bd291e91682f3307a5cce6aa36edc4bb6fe635a08c0c666d781c",
+   "result_size": 103344,
+   "source_crc32": "24c80de4",
+   "source_sha1": "3e7066d238136c509c523cd74d4306da3e7bd917",
+   "source_size": 73428
+  },
+  "romfs/bin/message/English/common/trname.dat": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "bps",
+   "patch_sha1": "3b9ded14ea6a36a5ca9f9ac9418d0590bbae8afb",
+   "path": "romfs/bin/message/English/common/trname.dat.bps",
+   "result_sha1": "26ea28d8bd390a9de7430223106d81e4d80980bd",
+   "result_sha256": "74a0f08a06773c2eb3c2c63827427133632779cbd21124681077599a38e081df",
+   "result_size": 18936,
+   "source_crc32": "12e4e8db",
+   "source_sha1": "a7396a2f3de8698301eba94793f729e54bedf56b",
+   "source_size": 16036
+  },
+  "romfs/bin/message/English/common/trname.tbl": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "bps",
+   "patch_sha1": "c84c26d21013b5ef7cc0b540d415197d9dba3641",
+   "path": "romfs/bin/message/English/common/trname.tbl.bps",
+   "result_sha1": "c92b36f8236ef11b96e4088a2da4bcc110ee0d6d",
+   "result_sha256": "7e8106be1b28038c2ee10ff196c41dd271feab8e35e8adb5aaff1cad65ed8363",
+   "result_size": 20514,
+   "source_crc32": "3c44eb25",
+   "source_sha1": "3b9cdada3a78e6bee209a35e61b47ed2c69b638b",
+   "source_size": 16541
+  },
+  "romfs/bin/message/French/common/trname.dat": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "bps",
+   "patch_sha1": "c800d599864d764c8a26239dcb6327b0566f935d",
+   "path": "romfs/bin/message/French/common/trname.dat.bps",
+   "result_sha1": "9672e714ed38b38dffaeb85dbecb3d97769ef9ee",
+   "result_sha256": "eba8a51c0c7badd6722bf76d64c6b377829c1dc6828118fb01d58686d8bec69d",
+   "result_size": 20200,
+   "source_crc32": "7ff7f6f7",
+   "source_sha1": "bc01dfd43ea0d21fae26868581cbf589b6a4439f",
+   "source_size": 16820
+  },
+  "romfs/bin/message/French/common/trname.tbl": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "bps",
+   "patch_sha1": "c84c26d21013b5ef7cc0b540d415197d9dba3641",
+   "path": "romfs/bin/message/French/common/trname.tbl.bps",
+   "result_sha1": "c92b36f8236ef11b96e4088a2da4bcc110ee0d6d",
+   "result_sha256": "7e8106be1b28038c2ee10ff196c41dd271feab8e35e8adb5aaff1cad65ed8363",
+   "result_size": 20514,
+   "source_crc32": "3c44eb25",
+   "source_sha1": "3b9cdada3a78e6bee209a35e61b47ed2c69b638b",
+   "source_size": 16541
+  },
+  "romfs/bin/message/German/common/trname.dat": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "bps",
+   "patch_sha1": "0219b0c087fd6a8cb85c140e277109e118cc3f92",
+   "path": "romfs/bin/message/German/common/trname.dat.bps",
+   "result_sha1": "2f7ed3fd0984c97c07aec861958595d8bbd3e1fd",
+   "result_sha256": "7beb2a6e687c6f4ac3661802a2475ba2cb6c92def93c40a503c6b6cea54d3224",
+   "result_size": 18788,
+   "source_crc32": "1bb34055",
+   "source_sha1": "a110d5e0c62e18358d463b61e0aff1d48f3a5119",
+   "source_size": 16208
+  },
+  "romfs/bin/message/German/common/trname.tbl": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "bps",
+   "patch_sha1": "c84c26d21013b5ef7cc0b540d415197d9dba3641",
+   "path": "romfs/bin/message/German/common/trname.tbl.bps",
+   "result_sha1": "c92b36f8236ef11b96e4088a2da4bcc110ee0d6d",
+   "result_sha256": "7e8106be1b28038c2ee10ff196c41dd271feab8e35e8adb5aaff1cad65ed8363",
+   "result_size": 20514,
+   "source_crc32": "3c44eb25",
+   "source_sha1": "3b9cdada3a78e6bee209a35e61b47ed2c69b638b",
+   "source_size": 16541
+  },
+  "romfs/bin/message/Italian/common/trname.dat": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "bps",
+   "patch_sha1": "30187dee45838ef3eb65de385287aecfc60df192",
+   "path": "romfs/bin/message/Italian/common/trname.dat.bps",
+   "result_sha1": "499609f644fabc57c57ccc5de958abdd691d1a4e",
+   "result_sha256": "eb6067d8c5de87794559f0e91b63dedece4d6787c692828450d6c13435ad78d6",
+   "result_size": 19756,
+   "source_crc32": "086b1bdc",
+   "source_sha1": "9ec2faa5287d709a27feaef1ce45e08656a42bdc",
+   "source_size": 16376
+  },
+  "romfs/bin/message/Italian/common/trname.tbl": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "bps",
+   "patch_sha1": "c84c26d21013b5ef7cc0b540d415197d9dba3641",
+   "path": "romfs/bin/message/Italian/common/trname.tbl.bps",
+   "result_sha1": "c92b36f8236ef11b96e4088a2da4bcc110ee0d6d",
+   "result_sha256": "7e8106be1b28038c2ee10ff196c41dd271feab8e35e8adb5aaff1cad65ed8363",
+   "result_size": 20514,
+   "source_crc32": "3c44eb25",
+   "source_sha1": "3b9cdada3a78e6bee209a35e61b47ed2c69b638b",
+   "source_size": 16541
+  },
+  "romfs/bin/message/JPN/common/trname.dat": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "bps",
+   "patch_sha1": "59e96ba4a3c7522f5b33b64fec193659f1a76a20",
+   "path": "romfs/bin/message/JPN/common/trname.dat.bps",
+   "result_sha1": "01cc8c4962ef1aaeab9e82244d1ce4cf2870c242",
+   "result_sha256": "68069cf3d6075e0634b6767d7a596f614721671d32763de7dd1c6c988b7bf28f",
+   "result_size": 22480,
+   "source_crc32": "dfd283ba",
+   "source_sha1": "bced4c12b0bb7cc0b09f8426a096c863a1ef150a",
+   "source_size": 20724
+  },
+  "romfs/bin/message/JPN/common/trname.tbl": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "bps",
+   "patch_sha1": "c84c26d21013b5ef7cc0b540d415197d9dba3641",
+   "path": "romfs/bin/message/JPN/common/trname.tbl.bps",
+   "result_sha1": "c92b36f8236ef11b96e4088a2da4bcc110ee0d6d",
+   "result_sha256": "7e8106be1b28038c2ee10ff196c41dd271feab8e35e8adb5aaff1cad65ed8363",
+   "result_size": 20514,
+   "source_crc32": "3c44eb25",
+   "source_sha1": "3b9cdada3a78e6bee209a35e61b47ed2c69b638b",
+   "source_size": 16541
+  },
+  "romfs/bin/message/JPN_KANJI/common/trname.dat": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "bps",
+   "patch_sha1": "59e96ba4a3c7522f5b33b64fec193659f1a76a20",
+   "path": "romfs/bin/message/JPN_KANJI/common/trname.dat.bps",
+   "result_sha1": "01cc8c4962ef1aaeab9e82244d1ce4cf2870c242",
+   "result_sha256": "68069cf3d6075e0634b6767d7a596f614721671d32763de7dd1c6c988b7bf28f",
+   "result_size": 22480,
+   "source_crc32": "dfd283ba",
+   "source_sha1": "bced4c12b0bb7cc0b09f8426a096c863a1ef150a",
+   "source_size": 20724
+  },
+  "romfs/bin/message/JPN_KANJI/common/trname.tbl": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "bps",
+   "patch_sha1": "c84c26d21013b5ef7cc0b540d415197d9dba3641",
+   "path": "romfs/bin/message/JPN_KANJI/common/trname.tbl.bps",
+   "result_sha1": "c92b36f8236ef11b96e4088a2da4bcc110ee0d6d",
+   "result_sha256": "7e8106be1b28038c2ee10ff196c41dd271feab8e35e8adb5aaff1cad65ed8363",
+   "result_size": 20514,
+   "source_crc32": "3c44eb25",
+   "source_sha1": "3b9cdada3a78e6bee209a35e61b47ed2c69b638b",
+   "source_size": 16541
+  },
+  "romfs/bin/message/Korean/common/trname.dat": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "bps",
+   "patch_sha1": "eee2650f360c971cc6c979d67df9631fbcc8d74e",
+   "path": "romfs/bin/message/Korean/common/trname.dat.bps",
+   "result_sha1": "948d53be88b5d1869e00e5a330dd321a1f8eba62",
+   "result_sha256": "b49cb904fa552e60b1be78130460eb7569034296e066f9a96db0d76134d8e8cb",
+   "result_size": 14876,
+   "source_crc32": "9c7d5d62",
+   "source_sha1": "b0b0c5f43a3a8e1845b91470851a5bd425d56b25",
+   "source_size": 14056
+  },
+  "romfs/bin/message/Korean/common/trname.tbl": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "bps",
+   "patch_sha1": "c84c26d21013b5ef7cc0b540d415197d9dba3641",
+   "path": "romfs/bin/message/Korean/common/trname.tbl.bps",
+   "result_sha1": "c92b36f8236ef11b96e4088a2da4bcc110ee0d6d",
+   "result_sha256": "7e8106be1b28038c2ee10ff196c41dd271feab8e35e8adb5aaff1cad65ed8363",
+   "result_size": 20514,
+   "source_crc32": "3c44eb25",
+   "source_sha1": "3b9cdada3a78e6bee209a35e61b47ed2c69b638b",
+   "source_size": 16541
+  },
+  "romfs/bin/message/Simp_Chinese/common/trname.dat": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "bps",
+   "patch_sha1": "071b6e25bd38d69e9738fa7652ee125fe36f9c2e",
+   "path": "romfs/bin/message/Simp_Chinese/common/trname.dat.bps",
+   "result_sha1": "e58a559c5d40932ce382ab93b20753e4bbb812fd",
+   "result_sha256": "d892a1fa7e9fe50e80c6298754fc48f59e8f322e1bd6b227a59f96512ef5677d",
+   "result_size": 14716,
+   "source_crc32": "39000b13",
+   "source_sha1": "2fe5ecae683b87a72742689e88f7ac9823e85520",
+   "source_size": 13896
+  },
+  "romfs/bin/message/Simp_Chinese/common/trname.tbl": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "bps",
+   "patch_sha1": "c84c26d21013b5ef7cc0b540d415197d9dba3641",
+   "path": "romfs/bin/message/Simp_Chinese/common/trname.tbl.bps",
+   "result_sha1": "c92b36f8236ef11b96e4088a2da4bcc110ee0d6d",
+   "result_sha256": "7e8106be1b28038c2ee10ff196c41dd271feab8e35e8adb5aaff1cad65ed8363",
+   "result_size": 20514,
+   "source_crc32": "3c44eb25",
+   "source_sha1": "3b9cdada3a78e6bee209a35e61b47ed2c69b638b",
+   "source_size": 16541
+  },
+  "romfs/bin/message/Spanish/common/trname.dat": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "bps",
+   "patch_sha1": "b6587c2d1a3cfef767f636c96f92dd43a0800dad",
+   "path": "romfs/bin/message/Spanish/common/trname.dat.bps",
+   "result_sha1": "508615734db78c00665f84aab59c6b8f5e17675e",
+   "result_sha256": "c83585e86401587643a56d73b20fa80e32a0d003cd70354cc354b9e734d6e259",
+   "result_size": 19636,
+   "source_crc32": "f5710a16",
+   "source_sha1": "6f2bd62624959649478d94d953cff35936af1b75",
+   "source_size": 16416
+  },
+  "romfs/bin/message/Spanish/common/trname.tbl": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "bps",
+   "patch_sha1": "c84c26d21013b5ef7cc0b540d415197d9dba3641",
+   "path": "romfs/bin/message/Spanish/common/trname.tbl.bps",
+   "result_sha1": "c92b36f8236ef11b96e4088a2da4bcc110ee0d6d",
+   "result_sha256": "7e8106be1b28038c2ee10ff196c41dd271feab8e35e8adb5aaff1cad65ed8363",
+   "result_size": 20514,
+   "source_crc32": "3c44eb25",
+   "source_sha1": "3b9cdada3a78e6bee209a35e61b47ed2c69b638b",
+   "source_size": 16541
+  },
+  "romfs/bin/message/Trad_Chinese/common/trname.dat": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "bps",
+   "patch_sha1": "99230824a7ed88e7ca2a0dadfe25db0952e665ef",
+   "path": "romfs/bin/message/Trad_Chinese/common/trname.dat.bps",
+   "result_sha1": "54aa3b27dd530da1f31a60d1989e216ca85a7f99",
+   "result_sha256": "6d99f1a0b57111a151ded8983a1f927a2e7b4715b52cc44b755f67a97001ca63",
+   "result_size": 14716,
+   "source_crc32": "c1e42894",
+   "source_sha1": "3bde377f4a8aa65a0565305e0b170b3b406959e4",
+   "source_size": 13896
+  },
+  "romfs/bin/message/Trad_Chinese/common/trname.tbl": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "bps",
+   "patch_sha1": "c84c26d21013b5ef7cc0b540d415197d9dba3641",
+   "path": "romfs/bin/message/Trad_Chinese/common/trname.tbl.bps",
+   "result_sha1": "c92b36f8236ef11b96e4088a2da4bcc110ee0d6d",
+   "result_sha256": "7e8106be1b28038c2ee10ff196c41dd271feab8e35e8adb5aaff1cad65ed8363",
+   "result_size": 20514,
+   "source_crc32": "3c44eb25",
+   "source_sha1": "3b9cdada3a78e6bee209a35e61b47ed2c69b638b",
+   "source_size": 16541
+  },
+  "romfs/bin/script/amx/init_z_d0801.amx": {
+   "blocks": [
+    "RETURNS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "138c36e5a7095df11ffcc5e0558288dda5b150e0",
+   "path": "romfs/bin/script/amx/init_z_d0801.amx.bps",
+   "result_sha1": "03d7fdc77229607f3e19aa0783a865fe930a0bef",
+   "result_sha256": "86dc4e324fd745f03751e9e9eb3e4e81c63c2cce634550079648cb1ae8640779",
+   "result_size": 1454,
+   "source_crc32": "be186302",
+   "source_sha1": "3c6cc9cf1626e39b7ca5b44b40a45e7064c8c445",
+   "source_size": 1368
+  },
+  "romfs/bin/script/amx/init_z_d0802.amx": {
+   "blocks": [
+    "RETURNS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "c6753f820ab5b7d74c1cea61bfbe81fb2d5c9eab",
+   "path": "romfs/bin/script/amx/init_z_d0802.amx.bps",
+   "result_sha1": "b1c45b96731eb1a5bc8bda5e6beb9f10bd8546a7",
+   "result_sha256": "ce5dfcdc994686c94f40eb7cfee6231a76c016bcaec2dc9f993b1d775ae60ba9",
+   "result_size": 1454,
+   "source_crc32": "56d5f2c3",
+   "source_sha1": "1603abac5dacff3308327ab8c372512693ca11e5",
+   "source_size": 1370
+  },
+  "romfs/bin/script/amx/init_z_d0803.amx": {
+   "blocks": [
+    "RETURNS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "ca40d253a3a0f505d7e2ac49422fcf3756da5f0e",
+   "path": "romfs/bin/script/amx/init_z_d0803.amx.bps",
+   "result_sha1": "488662d8ecbef2ce1749985fb4192ff237dc6333",
+   "result_sha256": "2da76ccc55f273d5a9e1533a70f23655bcf29660d437853321650463c94938ac",
+   "result_size": 1455,
+   "source_crc32": "bcc0b2dc",
+   "source_sha1": "da439b6610a5073757ffcdf3015e54f7a2aea4e1",
+   "source_size": 1371
+  },
+  "romfs/bin/script/amx/init_z_d0811.amx": {
+   "blocks": [
+    "B3",
+    "RETURNS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "5a69bbdb01153eee789c0bc16456020ef00899c9",
+   "path": "romfs/bin/script/amx/init_z_d0811.amx.bps",
+   "result_sha1": "88c05cdd26772b79cfc864c1e5c6bb77952acb1e",
+   "result_sha256": "70bd6f80c6fcfb4762863313eeb38902e57c4cc8c6b1ce7677e4e9807fdb49ba",
+   "result_size": 2521,
+   "source_crc32": "6f0b90ad",
+   "source_sha1": "b417fd001d6e098797c9b9f35a259a34aed8b0fb",
+   "source_size": 2201
+  },
+  "romfs/bin/script/amx/init_z_wr0101.amx": {
+   "blocks": [
+    "RETURNS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "29854168dd41815f2c84035e3963168de2eb30ad",
+   "path": "romfs/bin/script/amx/init_z_wr0101.amx.bps",
+   "result_sha1": "c9f0e7f4c81631e6ffe805b0beb272d8c82c9d30",
+   "result_sha256": "5622383a93318dabdc57955d83401be4a7bb72437ae8f00084aeb1e121fd2d97",
+   "result_size": 4193,
+   "source_crc32": "653b872e",
+   "source_sha1": "d5976dbe105ab84e7219a0b7c31cc6787d71281e",
+   "source_size": 4125
+  },
+  "romfs/bin/script/amx/init_z_wr0201.amx": {
+   "blocks": [
+    "RETURNS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "2ba8cc9d99f4f52f65ef2925e22e53a792c8a047",
+   "path": "romfs/bin/script/amx/init_z_wr0201.amx.bps",
+   "result_sha1": "ab458c986a56e0cbe639bf71a21223a74299f832",
+   "result_sha256": "732bc04846a3dfe72438203d43f4c4c39e1859dd2b8fa953a548e2589f619ab7",
+   "result_size": 9502,
+   "source_crc32": "d6811b12",
+   "source_sha1": "eef5bff3263a6f21b981183b702229bd52420e7a",
+   "source_size": 9436
+  },
+  "romfs/bin/script/amx/init_z_wr03onload.amx": {
+   "blocks": [
+    "RETURNS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "d680cf227780e66c0dc98bf02f4f3dca6085455c",
+   "path": "romfs/bin/script/amx/init_z_wr03onload.amx.bps",
+   "result_sha1": "dee74095e83932515b493f6995e539a154ac2364",
+   "result_sha256": "3484499ce316a1c5520e4eab11d9a16e800d2899d89728673ea028643878a316",
+   "result_size": 539,
+   "source_crc32": "9e62e2f7",
+   "source_sha1": "9363736f64a0f52c5e59b7c35c4adcd3abb5a3fd",
+   "source_size": 333
+  },
+  "romfs/bin/script/amx/rigel01_main_event_0080.amx": {
+   "blocks": [
+    "B3"
+   ],
+   "kind": "bps",
+   "patch_sha1": "bef3117ad15c9e152dd0aa4b290856ea09b9b897",
+   "path": "romfs/bin/script/amx/rigel01_main_event_0080.amx.bps",
+   "result_sha1": "1c73810a0a7aba00a1f94e789c1566cea06c565b",
+   "result_sha256": "cae02ad536333ca2e80905187134a4e4cd6cc47495426038ab45bf0b05c1142d",
+   "result_size": 40245,
+   "source_crc32": "27f64236",
+   "source_sha1": "0757317ea7e099164ba9658c8a06f49490a0202d",
+   "source_size": 39404
+  },
+  "romfs/bin/script/amx/rigel1_sub_event_006.amx": {
+   "blocks": [
+    "B3"
+   ],
+   "kind": "bps",
+   "patch_sha1": "8da2bd77fb5244f60a4acda1ad1d4a61f705e597",
+   "path": "romfs/bin/script/amx/rigel1_sub_event_006.amx.bps",
+   "result_sha1": "230af2bc6f2d213598340e9ba204f8aa73eec6c2",
+   "result_sha256": "0137357d4e3e0c08dd85726ec1bd4c1064dca4552f27a9a393bad85d29616275",
+   "result_size": 57424,
+   "source_crc32": "c0d4e8a2",
+   "source_sha1": "ced1de5ef48e3413dda4955604e17fe788effd57",
+   "source_size": 56455
+  },
+  "romfs/bin/script/amx/rigel1_sub_event_011.amx": {
+   "blocks": [
+    "DIGLETT"
+   ],
+   "kind": "bps",
+   "patch_sha1": "2d266de4473e2f1e700f4c00aa09c7fc04f3c5e8",
+   "path": "romfs/bin/script/amx/rigel1_sub_event_011.amx.bps",
+   "result_sha1": "dcfa80a83a34b8e258f0ac288465e4d7c479910b",
+   "result_sha256": "d92edecbf2950b42e4ad47941e8f99cc753e1be38f9820590d4bd084adb5fadd",
+   "result_size": 38598,
+   "source_crc32": "d197ec75",
+   "source_sha1": "f1354d73d54cf0d5d0c8d06cfdba093f988ace48",
+   "source_size": 37618
+  },
+  "romfs/bin/script/amx/rigel1_sub_event_023.amx": {
+   "blocks": [
+    "B3"
+   ],
+   "kind": "bps",
+   "patch_sha1": "3d9358e29d272c51cc41904b908446ff1f5f3fe8",
+   "path": "romfs/bin/script/amx/rigel1_sub_event_023.amx.bps",
+   "result_sha1": "929dbb703fd366f4bebbabe928c70dbcd4a8b020",
+   "result_sha256": "ffb4e59b3f9ef8384817a775b4056ccf6835c0e3ba89fb7b292e35e0a4353c00",
+   "result_size": 8823,
+   "source_crc32": "621b557b",
+   "source_sha1": "7efe7b173e46614dc394f29135d1c733c97acdf0",
+   "source_size": 7926
+  },
+  "romfs/bin/script/amx/tournament.amx": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "bps",
+   "patch_sha1": "5e1d12b2dfe527cb4b1fcfff6eb17127687e4818",
+   "path": "romfs/bin/script/amx/tournament.amx.bps",
+   "result_sha1": "59764fabbb2103f8f06ca9ae8f2c717449ec3d61",
+   "result_sha256": "e5d417253b38b4310be092cc49f4b3d2db09960f23ac086265e39d3086d49741",
+   "result_size": 43615,
+   "source_crc32": "1a2ad123",
+   "source_sha1": "153372d5b958c5e7ab383204e9ea688aa39313a9",
+   "source_size": 40404
+  },
+  "romfs/bin/script/amx/z_d0102.amx": {
+   "blocks": [
+    "B3"
+   ],
+   "kind": "bps",
+   "patch_sha1": "1b00de2913cf407fd9c7a826ced68e7fb08d28ec",
+   "path": "romfs/bin/script/amx/z_d0102.amx.bps",
+   "result_sha1": "9128269acc7b0103c9d4e782ac6e021ccbba9296",
+   "result_sha256": "a22683655fc31e3fbccff02c783db2a1fd52605b1671211c4bafafb38c04a540",
+   "result_size": 8674,
+   "source_crc32": "0663a242",
+   "source_sha1": "c5b8ce7709eb1b1048b3ff83365448b7b8952eaa",
+   "source_size": 7252
+  },
+  "romfs/bin/script/amx/z_d0602.amx": {
+   "blocks": [
+    "B3"
+   ],
+   "kind": "bps",
+   "patch_sha1": "d536158955cb07d634bd56678026f3035a1c9332",
+   "path": "romfs/bin/script/amx/z_d0602.amx.bps",
+   "result_sha1": "d065f5351f33ea2a1aa708c5b2e9a3c63d1ac750",
+   "result_sha256": "fce87c6793594cd6f420f5d7e279ca62bf98977c11ffed14c3c9cc8d12a95652",
+   "result_size": 1737,
+   "source_crc32": "a6f4af0f",
+   "source_sha1": "97a52bc1afbdf571bd889ff3bbf2dabc8c3d179f",
+   "source_size": 291
+  },
+  "romfs/bin/script/amx/z_d0701.amx": {
+   "blocks": [
+    "B3"
+   ],
+   "kind": "bps",
+   "patch_sha1": "b58de8f1b44db57703b7ab185b7ad66040892119",
+   "path": "romfs/bin/script/amx/z_d0701.amx.bps",
+   "result_sha1": "1450ffd2d71a2581869cb3a80191ba7d27a07b7f",
+   "result_sha256": "c29ce3cb7f1775746d5005302abfe8e700c83f5860f14d473675a8a40d1528c0",
+   "result_size": 3590,
+   "source_crc32": "ddf67805",
+   "source_sha1": "67ed729e28036ca8a07569f47e3f00288747e8a8",
+   "source_size": 1746
+  },
+  "romfs/bin/script/amx/z_t0101_i0101.amx": {
+   "blocks": [
+    "B3"
+   ],
+   "kind": "bps",
+   "patch_sha1": "b6697f6f1711637087187e98ce99ed226b9fc512",
+   "path": "romfs/bin/script/amx/z_t0101_i0101.amx.bps",
+   "result_sha1": "737fc202a1c660dab55e1a8ceee9ae7c34c54172",
+   "result_sha256": "c4db9bbefcd11f1d3547938c6059a53452747c216d4f1c9fbc969a89e92b0be6",
+   "result_size": 19192,
+   "source_crc32": "6975f083",
+   "source_sha1": "de54418d8db511f7c0932ab34ffab18609564ec8",
+   "source_size": 18050
+  },
+  "romfs/bin/script_event_data/event_encount_data.bin": {
+   "blocks": [
+    "B3"
+   ],
+   "kind": "bps",
+   "patch_sha1": "21d657302493e0005d86142e6c2b82224541ed6f",
+   "path": "romfs/bin/script_event_data/event_encount_data.bin.bps",
+   "result_sha1": "625cb001cedb7c628f1bd1597a26b420b13f0507",
+   "result_sha256": "9972faa2d6f6c269e036faaf64241491639b6ba1d350e9b5c220daaaf8c8f88d",
+   "result_size": 38619,
+   "source_crc32": "67853e7c",
+   "source_sha1": "14ef7fd9eebec6ec1ce9628f83aec90065cc33be",
+   "source_size": 38896
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_032.bin": {
+   "blocks": [
+    "GYMTEAMS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "164f7202814d184299d545bf95926b23f651f7d6",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_032.bin.bps",
+   "result_sha1": "ede51a320f0ed32721023c5b38845b353a900fe4",
+   "result_sha256": "06dd6a9d7bb551e096e8cbf3b01a156f0294a9634dcb11d95789b94ca968fef4",
+   "result_size": 20,
+   "source_crc32": "0b7c520a",
+   "source_sha1": "9dd67cb55d5730ef33a803ca780f227ba0765c04",
+   "source_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_036.bin": {
+   "blocks": [
+    "GYMTEAMS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "1ad88e4fc91428bd8224adfd14427f96a10c19d7",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_036.bin.bps",
+   "result_sha1": "a9be018cf68e82a4a08101a9ea919b9201856b09",
+   "result_sha256": "b983fc1b488ca2b6fd952ce0b67801b584bf1b85e8f4f3682be431952a095288",
+   "result_size": 20,
+   "source_crc32": "ab98a572",
+   "source_sha1": "540f149d84049e66ea0e980f2245c21f169b8ef9",
+   "source_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_037.bin": {
+   "blocks": [
+    "GYMTEAMS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "6d7336a7f7626b63d3c07f270a44b9666297ff2a",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_037.bin.bps",
+   "result_sha1": "c80289ddf56742fa7fb4fc465b24c71fabe391f5",
+   "result_sha256": "51ae8cf6bf795db647361c484ba2645896c4a5f1ce87f16a491a899c0852f3e7",
+   "result_size": 20,
+   "source_crc32": "0431e8b8",
+   "source_sha1": "c154106b504bd4773f3b547cd9d7f4b6bcaf14a9",
+   "source_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_077.bin": {
+   "blocks": [
+    "GYMTEAMS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "22854a1c1d877ddd922958a19c9814aaaedf5b12",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_077.bin.bps",
+   "result_sha1": "2f26fd4902f4586589239691f3138b5096a1483a",
+   "result_sha256": "06798645b6e170edaa5882a5ae23b75640659fd10232699b331ffa3d1d7411c5",
+   "result_size": 20,
+   "source_crc32": "41c4afb5",
+   "source_sha1": "d6a7be176281d2d8aa267f6c06537df1838466f2",
+   "source_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_107.bin": {
+   "blocks": [
+    "GYMTEAMS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "1d51facc777697d33070b82d9dd3293b9a120c68",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_107.bin.bps",
+   "result_sha1": "fd5679aab64404b021e25ad3796d2f164fef4f34",
+   "result_sha256": "5e5ec86c0ffae486486510f153ef3470c7dff80816abef39d0c338278f2a70e1",
+   "result_size": 20,
+   "source_crc32": "73b634cd",
+   "source_sha1": "4f10beeaff509eaaa9c1c73f2600051cd9581b09",
+   "source_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_108.bin": {
+   "blocks": [
+    "GYMTEAMS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "63bda42a624252d3ebd3ad75c26f95287e6452fb",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_108.bin.bps",
+   "result_sha1": "d8fe0c50f4391ecabf464041d8a8216e48765b56",
+   "result_sha256": "250bb089847451004645fdd2729d54a97d59afd0d8cda3da2a0c5086c7e76df2",
+   "result_size": 20,
+   "source_crc32": "583ce4d2",
+   "source_sha1": "2c61c7175ccf89ee8e79416ee310d5a8a88f0a76",
+   "source_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_135.bin": {
+   "blocks": [
+    "GYMTEAMS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "9c05b99d74c557da30cdf94353b4562a32e9e57a",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_135.bin.bps",
+   "result_sha1": "3bab2d249a727786da29fd94676569e7e0bb8ae2",
+   "result_sha256": "f526113aeead752965fd8ee2679b15427d68c3e8c728f3042d434f515ff6b471",
+   "result_size": 20,
+   "source_crc32": "f795a918",
+   "source_sha1": "c65dcb2bbf9bf14e9f13ad49215a68c7446be796",
+   "source_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_144.bin": {
+   "blocks": [
+    "GYMTEAMS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "36e7281e79473292e379cc3200d9b23bc6767ee7",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_144.bin.bps",
+   "result_sha1": "bb4cf27803e762ede34b2e2344ef3fd0e7db38ea",
+   "result_sha256": "9ad53c74d869d68e617df5cd5b8c49a6aca334732e3cd7b93164da88d12deb25",
+   "result_size": 20,
+   "source_crc32": "2a66a2df",
+   "source_sha1": "f7624d9f156611c9fe28d478a6c98a1f09f0409a",
+   "source_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_249.bin": {
+   "blocks": [
+    "GYMTEAMS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "26e453a749603ae1e3e2bd2795809918904669fe",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_249.bin.bps",
+   "result_sha1": "a36506b0cc4bd9bcaa91a6439d274ce91a4036b0",
+   "result_sha256": "ec9c2f3f0b1b80908531942a43fd8e2d9e302a315cd7b1a902c9f9f8a8a1d714",
+   "result_size": 20,
+   "source_crc32": "58ecff39",
+   "source_sha1": "a91674555ed65079c2442da7bfa5ccc22ef7ac20",
+   "source_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_250.bin": {
+   "blocks": [
+    "GYMTEAMS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "26e453a749603ae1e3e2bd2795809918904669fe",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_250.bin.bps",
+   "result_sha1": "a36506b0cc4bd9bcaa91a6439d274ce91a4036b0",
+   "result_sha256": "ec9c2f3f0b1b80908531942a43fd8e2d9e302a315cd7b1a902c9f9f8a8a1d714",
+   "result_size": 20,
+   "source_crc32": "58ecff39",
+   "source_sha1": "a91674555ed65079c2442da7bfa5ccc22ef7ac20",
+   "source_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_251.bin": {
+   "blocks": [
+    "GYMTEAMS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "26e453a749603ae1e3e2bd2795809918904669fe",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_251.bin.bps",
+   "result_sha1": "a36506b0cc4bd9bcaa91a6439d274ce91a4036b0",
+   "result_sha256": "ec9c2f3f0b1b80908531942a43fd8e2d9e302a315cd7b1a902c9f9f8a8a1d714",
+   "result_size": 20,
+   "source_crc32": "58ecff39",
+   "source_sha1": "a91674555ed65079c2442da7bfa5ccc22ef7ac20",
+   "source_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_252.bin": {
+   "blocks": [
+    "GYMTEAMS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "57c8ebc56f425f6a6872bcd0e131af098bf73a9a",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_252.bin.bps",
+   "result_sha1": "17c14f0922900aa65e56b7065dd18715d8edee32",
+   "result_sha256": "496e93809cc2f32f0b715c4951939d008b54890b8c3201945d619084ff3cbfa0",
+   "result_size": 20,
+   "source_crc32": "4114b45e",
+   "source_sha1": "7d1ad53cd3c7e50746c438ec075740220d623313",
+   "source_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_253.bin": {
+   "blocks": [
+    "GYMTEAMS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "57c8ebc56f425f6a6872bcd0e131af098bf73a9a",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_253.bin.bps",
+   "result_sha1": "17c14f0922900aa65e56b7065dd18715d8edee32",
+   "result_sha256": "496e93809cc2f32f0b715c4951939d008b54890b8c3201945d619084ff3cbfa0",
+   "result_size": 20,
+   "source_crc32": "4114b45e",
+   "source_sha1": "7d1ad53cd3c7e50746c438ec075740220d623313",
+   "source_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_254.bin": {
+   "blocks": [
+    "GYMTEAMS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "57c8ebc56f425f6a6872bcd0e131af098bf73a9a",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_254.bin.bps",
+   "result_sha1": "17c14f0922900aa65e56b7065dd18715d8edee32",
+   "result_sha256": "496e93809cc2f32f0b715c4951939d008b54890b8c3201945d619084ff3cbfa0",
+   "result_size": 20,
+   "source_crc32": "4114b45e",
+   "source_sha1": "7d1ad53cd3c7e50746c438ec075740220d623313",
+   "source_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_255.bin": {
+   "blocks": [
+    "GYMTEAMS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "57c8ebc56f425f6a6872bcd0e131af098bf73a9a",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_255.bin.bps",
+   "result_sha1": "17c14f0922900aa65e56b7065dd18715d8edee32",
+   "result_sha256": "496e93809cc2f32f0b715c4951939d008b54890b8c3201945d619084ff3cbfa0",
+   "result_size": 20,
+   "source_crc32": "4114b45e",
+   "source_sha1": "7d1ad53cd3c7e50746c438ec075740220d623313",
+   "source_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_256.bin": {
+   "blocks": [
+    "GYMTEAMS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "57c8ebc56f425f6a6872bcd0e131af098bf73a9a",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_256.bin.bps",
+   "result_sha1": "17c14f0922900aa65e56b7065dd18715d8edee32",
+   "result_sha256": "496e93809cc2f32f0b715c4951939d008b54890b8c3201945d619084ff3cbfa0",
+   "result_size": 20,
+   "source_crc32": "4114b45e",
+   "source_sha1": "7d1ad53cd3c7e50746c438ec075740220d623313",
+   "source_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_257.bin": {
+   "blocks": [
+    "GYMTEAMS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "57c8ebc56f425f6a6872bcd0e131af098bf73a9a",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_257.bin.bps",
+   "result_sha1": "17c14f0922900aa65e56b7065dd18715d8edee32",
+   "result_sha256": "496e93809cc2f32f0b715c4951939d008b54890b8c3201945d619084ff3cbfa0",
+   "result_size": 20,
+   "source_crc32": "4114b45e",
+   "source_sha1": "7d1ad53cd3c7e50746c438ec075740220d623313",
+   "source_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_268.bin": {
+   "blocks": [
+    "GYMTEAMS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "4fd238a65db9eb3e55cd416c20e2084d91baac70",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_268.bin.bps",
+   "result_sha1": "770287338ef120eb9ef5712c55f0b1cc4c488524",
+   "result_sha256": "9a87799fe5bfd89d1ab49361a6ae64d31088b7d399cd2f9c3c254f75af9479dc",
+   "result_size": 20,
+   "source_crc32": "bb7f1961",
+   "source_sha1": "bf10d541d949f3cf94169d73a36068b0e2530e77",
+   "source_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_269.bin": {
+   "blocks": [
+    "GYMTEAMS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "d6f962f374e56de9244da6587faf328cab9186d0",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_269.bin.bps",
+   "result_sha1": "becca2daf991228472b52f251254afb0c9adc82f",
+   "result_sha256": "b4628fa42035688ed0d0759538c6c1dc3249d1600573d41f67a2685385dee9f5",
+   "result_size": 20,
+   "source_crc32": "14d654ab",
+   "source_sha1": "f7a20b89f8a7bb43f4e5f7d3764368641addc828",
+   "source_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_437.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_437.bin",
+   "result_sha1": "a72790986c5b96fcad983f896d8e0309db4000c3",
+   "result_sha256": "0c9813228c8442d30f81916894f8cd2ae18093e4b1e1762031b5adbe6ce80fe5",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_438.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_438.bin",
+   "result_sha1": "a72790986c5b96fcad983f896d8e0309db4000c3",
+   "result_sha256": "0c9813228c8442d30f81916894f8cd2ae18093e4b1e1762031b5adbe6ce80fe5",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_439.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_439.bin",
+   "result_sha1": "a72790986c5b96fcad983f896d8e0309db4000c3",
+   "result_sha256": "0c9813228c8442d30f81916894f8cd2ae18093e4b1e1762031b5adbe6ce80fe5",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_440.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_440.bin",
+   "result_sha1": "a72790986c5b96fcad983f896d8e0309db4000c3",
+   "result_sha256": "0c9813228c8442d30f81916894f8cd2ae18093e4b1e1762031b5adbe6ce80fe5",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_441.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_441.bin",
+   "result_sha1": "a72790986c5b96fcad983f896d8e0309db4000c3",
+   "result_sha256": "0c9813228c8442d30f81916894f8cd2ae18093e4b1e1762031b5adbe6ce80fe5",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_442.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_442.bin",
+   "result_sha1": "a72790986c5b96fcad983f896d8e0309db4000c3",
+   "result_sha256": "0c9813228c8442d30f81916894f8cd2ae18093e4b1e1762031b5adbe6ce80fe5",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_477.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_477.bin",
+   "result_sha1": "8a9eb93b37184fc53483591cd7dcfb9f540938cf",
+   "result_sha256": "476247df66fb059b377d887d8a63b0d863e5a61da623de6f7a00f4de6ef38e7f",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_478.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_478.bin",
+   "result_sha1": "8a9eb93b37184fc53483591cd7dcfb9f540938cf",
+   "result_sha256": "476247df66fb059b377d887d8a63b0d863e5a61da623de6f7a00f4de6ef38e7f",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_479.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_479.bin",
+   "result_sha1": "8a9eb93b37184fc53483591cd7dcfb9f540938cf",
+   "result_sha256": "476247df66fb059b377d887d8a63b0d863e5a61da623de6f7a00f4de6ef38e7f",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_480.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_480.bin",
+   "result_sha1": "8a9eb93b37184fc53483591cd7dcfb9f540938cf",
+   "result_sha256": "476247df66fb059b377d887d8a63b0d863e5a61da623de6f7a00f4de6ef38e7f",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_481.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_481.bin",
+   "result_sha1": "8a9eb93b37184fc53483591cd7dcfb9f540938cf",
+   "result_sha256": "476247df66fb059b377d887d8a63b0d863e5a61da623de6f7a00f4de6ef38e7f",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_482.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_482.bin",
+   "result_sha1": "8a9eb93b37184fc53483591cd7dcfb9f540938cf",
+   "result_sha256": "476247df66fb059b377d887d8a63b0d863e5a61da623de6f7a00f4de6ef38e7f",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_517.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_517.bin",
+   "result_sha1": "96516935aadcdf2be6be3e8f65681ea1f9b2600a",
+   "result_sha256": "8d887f2ae9311371b5304ecb3a9d58e2b500af2a47cee9b630459d65755ad93a",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_518.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_518.bin",
+   "result_sha1": "96516935aadcdf2be6be3e8f65681ea1f9b2600a",
+   "result_sha256": "8d887f2ae9311371b5304ecb3a9d58e2b500af2a47cee9b630459d65755ad93a",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_519.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_519.bin",
+   "result_sha1": "96516935aadcdf2be6be3e8f65681ea1f9b2600a",
+   "result_sha256": "8d887f2ae9311371b5304ecb3a9d58e2b500af2a47cee9b630459d65755ad93a",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_520.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_520.bin",
+   "result_sha1": "96516935aadcdf2be6be3e8f65681ea1f9b2600a",
+   "result_sha256": "8d887f2ae9311371b5304ecb3a9d58e2b500af2a47cee9b630459d65755ad93a",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_521.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_521.bin",
+   "result_sha1": "96516935aadcdf2be6be3e8f65681ea1f9b2600a",
+   "result_sha256": "8d887f2ae9311371b5304ecb3a9d58e2b500af2a47cee9b630459d65755ad93a",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_522.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_522.bin",
+   "result_sha1": "96516935aadcdf2be6be3e8f65681ea1f9b2600a",
+   "result_sha256": "8d887f2ae9311371b5304ecb3a9d58e2b500af2a47cee9b630459d65755ad93a",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_557.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_557.bin",
+   "result_sha1": "4df13a0512fc9f9d30f4f95aca24cbaf8f86943e",
+   "result_sha256": "8719f330129681507e1a57980bdc90245a002fb7043604526b21ae89f0ff229c",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_558.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_558.bin",
+   "result_sha1": "4df13a0512fc9f9d30f4f95aca24cbaf8f86943e",
+   "result_sha256": "8719f330129681507e1a57980bdc90245a002fb7043604526b21ae89f0ff229c",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_559.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_559.bin",
+   "result_sha1": "4df13a0512fc9f9d30f4f95aca24cbaf8f86943e",
+   "result_sha256": "8719f330129681507e1a57980bdc90245a002fb7043604526b21ae89f0ff229c",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_560.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_560.bin",
+   "result_sha1": "4df13a0512fc9f9d30f4f95aca24cbaf8f86943e",
+   "result_sha256": "8719f330129681507e1a57980bdc90245a002fb7043604526b21ae89f0ff229c",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_561.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_561.bin",
+   "result_sha1": "4df13a0512fc9f9d30f4f95aca24cbaf8f86943e",
+   "result_sha256": "8719f330129681507e1a57980bdc90245a002fb7043604526b21ae89f0ff229c",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_562.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_562.bin",
+   "result_sha1": "4df13a0512fc9f9d30f4f95aca24cbaf8f86943e",
+   "result_sha256": "8719f330129681507e1a57980bdc90245a002fb7043604526b21ae89f0ff229c",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_597.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_597.bin",
+   "result_sha1": "23cd9ba283ca6c33a7f6cbc23d44d0060b3eca8f",
+   "result_sha256": "38838f96a602653dce980f2d1f3bde9ac3ccb171d835611be900182716a085dc",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_598.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_598.bin",
+   "result_sha1": "23cd9ba283ca6c33a7f6cbc23d44d0060b3eca8f",
+   "result_sha256": "38838f96a602653dce980f2d1f3bde9ac3ccb171d835611be900182716a085dc",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_599.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_599.bin",
+   "result_sha1": "23cd9ba283ca6c33a7f6cbc23d44d0060b3eca8f",
+   "result_sha256": "38838f96a602653dce980f2d1f3bde9ac3ccb171d835611be900182716a085dc",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_600.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_600.bin",
+   "result_sha1": "23cd9ba283ca6c33a7f6cbc23d44d0060b3eca8f",
+   "result_sha256": "38838f96a602653dce980f2d1f3bde9ac3ccb171d835611be900182716a085dc",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_601.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_601.bin",
+   "result_sha1": "23cd9ba283ca6c33a7f6cbc23d44d0060b3eca8f",
+   "result_sha256": "38838f96a602653dce980f2d1f3bde9ac3ccb171d835611be900182716a085dc",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_602.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_602.bin",
+   "result_sha1": "23cd9ba283ca6c33a7f6cbc23d44d0060b3eca8f",
+   "result_sha256": "38838f96a602653dce980f2d1f3bde9ac3ccb171d835611be900182716a085dc",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_637.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_637.bin",
+   "result_sha1": "fa0b1f7357960fa03598864d4327eadbc60088ce",
+   "result_sha256": "e4150d03dfa959da2617afbb505e00c49fea01fe061517b429094ff3b32f0cc0",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_638.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_638.bin",
+   "result_sha1": "fa0b1f7357960fa03598864d4327eadbc60088ce",
+   "result_sha256": "e4150d03dfa959da2617afbb505e00c49fea01fe061517b429094ff3b32f0cc0",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_639.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_639.bin",
+   "result_sha1": "fa0b1f7357960fa03598864d4327eadbc60088ce",
+   "result_sha256": "e4150d03dfa959da2617afbb505e00c49fea01fe061517b429094ff3b32f0cc0",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_640.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_640.bin",
+   "result_sha1": "fa0b1f7357960fa03598864d4327eadbc60088ce",
+   "result_sha256": "e4150d03dfa959da2617afbb505e00c49fea01fe061517b429094ff3b32f0cc0",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_641.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_641.bin",
+   "result_sha1": "fa0b1f7357960fa03598864d4327eadbc60088ce",
+   "result_sha256": "e4150d03dfa959da2617afbb505e00c49fea01fe061517b429094ff3b32f0cc0",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_642.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_642.bin",
+   "result_sha1": "fa0b1f7357960fa03598864d4327eadbc60088ce",
+   "result_sha256": "e4150d03dfa959da2617afbb505e00c49fea01fe061517b429094ff3b32f0cc0",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_677.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_677.bin",
+   "result_sha1": "f1bd0f1519fdc3064612e3514609d70f2d00d37d",
+   "result_sha256": "e959be4841b3bba68641decd86a696367f70c20dff19d298f8c39f8d0d057614",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_678.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_678.bin",
+   "result_sha1": "f1bd0f1519fdc3064612e3514609d70f2d00d37d",
+   "result_sha256": "e959be4841b3bba68641decd86a696367f70c20dff19d298f8c39f8d0d057614",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_679.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_679.bin",
+   "result_sha1": "f1bd0f1519fdc3064612e3514609d70f2d00d37d",
+   "result_sha256": "e959be4841b3bba68641decd86a696367f70c20dff19d298f8c39f8d0d057614",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_680.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_680.bin",
+   "result_sha1": "f1bd0f1519fdc3064612e3514609d70f2d00d37d",
+   "result_sha256": "e959be4841b3bba68641decd86a696367f70c20dff19d298f8c39f8d0d057614",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_681.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_681.bin",
+   "result_sha1": "f1bd0f1519fdc3064612e3514609d70f2d00d37d",
+   "result_sha256": "e959be4841b3bba68641decd86a696367f70c20dff19d298f8c39f8d0d057614",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_682.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_682.bin",
+   "result_sha1": "f1bd0f1519fdc3064612e3514609d70f2d00d37d",
+   "result_sha256": "e959be4841b3bba68641decd86a696367f70c20dff19d298f8c39f8d0d057614",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_717.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_717.bin",
+   "result_sha1": "973270776b39a8a4516950f833872cfb233ddd22",
+   "result_sha256": "bd0b69667ad769e8c18e7daa10e5059f9c7e459071cfaf617de812051abe70b5",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_718.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_718.bin",
+   "result_sha1": "973270776b39a8a4516950f833872cfb233ddd22",
+   "result_sha256": "bd0b69667ad769e8c18e7daa10e5059f9c7e459071cfaf617de812051abe70b5",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_719.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_719.bin",
+   "result_sha1": "973270776b39a8a4516950f833872cfb233ddd22",
+   "result_sha256": "bd0b69667ad769e8c18e7daa10e5059f9c7e459071cfaf617de812051abe70b5",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_720.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_720.bin",
+   "result_sha1": "973270776b39a8a4516950f833872cfb233ddd22",
+   "result_sha256": "bd0b69667ad769e8c18e7daa10e5059f9c7e459071cfaf617de812051abe70b5",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_721.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_721.bin",
+   "result_sha1": "973270776b39a8a4516950f833872cfb233ddd22",
+   "result_sha256": "bd0b69667ad769e8c18e7daa10e5059f9c7e459071cfaf617de812051abe70b5",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_722.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_722.bin",
+   "result_sha1": "973270776b39a8a4516950f833872cfb233ddd22",
+   "result_sha256": "bd0b69667ad769e8c18e7daa10e5059f9c7e459071cfaf617de812051abe70b5",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_757.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_757.bin",
+   "result_sha1": "79b0027c0c8c2b0b94a98fed76d52b63aa3ce341",
+   "result_sha256": "ca19fab8d513787cd1000e00be6588ae320efca218357db0eb7368885f5b747d",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_758.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_758.bin",
+   "result_sha1": "79b0027c0c8c2b0b94a98fed76d52b63aa3ce341",
+   "result_sha256": "ca19fab8d513787cd1000e00be6588ae320efca218357db0eb7368885f5b747d",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_759.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_759.bin",
+   "result_sha1": "79b0027c0c8c2b0b94a98fed76d52b63aa3ce341",
+   "result_sha256": "ca19fab8d513787cd1000e00be6588ae320efca218357db0eb7368885f5b747d",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_760.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_760.bin",
+   "result_sha1": "79b0027c0c8c2b0b94a98fed76d52b63aa3ce341",
+   "result_sha256": "ca19fab8d513787cd1000e00be6588ae320efca218357db0eb7368885f5b747d",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_761.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_761.bin",
+   "result_sha1": "79b0027c0c8c2b0b94a98fed76d52b63aa3ce341",
+   "result_sha256": "ca19fab8d513787cd1000e00be6588ae320efca218357db0eb7368885f5b747d",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_762.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_762.bin",
+   "result_sha1": "79b0027c0c8c2b0b94a98fed76d52b63aa3ce341",
+   "result_sha256": "ca19fab8d513787cd1000e00be6588ae320efca218357db0eb7368885f5b747d",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_797.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_797.bin",
+   "result_sha1": "a4dce91fc0af6f92303c6ba4d8010aea553d0ad4",
+   "result_sha256": "504bfb0896ab6d59312f1232d1de025483ee839b20c26269fb6431d7adc31873",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_798.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_798.bin",
+   "result_sha1": "a4dce91fc0af6f92303c6ba4d8010aea553d0ad4",
+   "result_sha256": "504bfb0896ab6d59312f1232d1de025483ee839b20c26269fb6431d7adc31873",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_799.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_799.bin",
+   "result_sha1": "a4dce91fc0af6f92303c6ba4d8010aea553d0ad4",
+   "result_sha256": "504bfb0896ab6d59312f1232d1de025483ee839b20c26269fb6431d7adc31873",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_800.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_800.bin",
+   "result_sha1": "a4dce91fc0af6f92303c6ba4d8010aea553d0ad4",
+   "result_sha256": "504bfb0896ab6d59312f1232d1de025483ee839b20c26269fb6431d7adc31873",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_801.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_801.bin",
+   "result_sha1": "a4dce91fc0af6f92303c6ba4d8010aea553d0ad4",
+   "result_sha256": "504bfb0896ab6d59312f1232d1de025483ee839b20c26269fb6431d7adc31873",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_802.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_802.bin",
+   "result_sha1": "a4dce91fc0af6f92303c6ba4d8010aea553d0ad4",
+   "result_sha256": "504bfb0896ab6d59312f1232d1de025483ee839b20c26269fb6431d7adc31873",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_837.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_837.bin",
+   "result_sha1": "0d2c63722033f0cb1ce9d81683d49c724a63f368",
+   "result_sha256": "305d04eb7772af2c9e935093644274914f18729f36288cddae80727076aff192",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_838.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_838.bin",
+   "result_sha1": "0d2c63722033f0cb1ce9d81683d49c724a63f368",
+   "result_sha256": "305d04eb7772af2c9e935093644274914f18729f36288cddae80727076aff192",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_839.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_839.bin",
+   "result_sha1": "0d2c63722033f0cb1ce9d81683d49c724a63f368",
+   "result_sha256": "305d04eb7772af2c9e935093644274914f18729f36288cddae80727076aff192",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_840.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_840.bin",
+   "result_sha1": "0d2c63722033f0cb1ce9d81683d49c724a63f368",
+   "result_sha256": "305d04eb7772af2c9e935093644274914f18729f36288cddae80727076aff192",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_841.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_841.bin",
+   "result_sha1": "0d2c63722033f0cb1ce9d81683d49c724a63f368",
+   "result_sha256": "305d04eb7772af2c9e935093644274914f18729f36288cddae80727076aff192",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_842.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_842.bin",
+   "result_sha1": "0d2c63722033f0cb1ce9d81683d49c724a63f368",
+   "result_sha256": "305d04eb7772af2c9e935093644274914f18729f36288cddae80727076aff192",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_877.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_877.bin",
+   "result_sha1": "b4ceefe1834b5c5fd73ecef48370be968a0cafbb",
+   "result_sha256": "793a4dc1867e66f4f78f1a67d36f8897d11cb56c02de7aa3050f2aa434360bac",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_878.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_878.bin",
+   "result_sha1": "b4ceefe1834b5c5fd73ecef48370be968a0cafbb",
+   "result_sha256": "793a4dc1867e66f4f78f1a67d36f8897d11cb56c02de7aa3050f2aa434360bac",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_879.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_879.bin",
+   "result_sha1": "b4ceefe1834b5c5fd73ecef48370be968a0cafbb",
+   "result_sha256": "793a4dc1867e66f4f78f1a67d36f8897d11cb56c02de7aa3050f2aa434360bac",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_880.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_880.bin",
+   "result_sha1": "b4ceefe1834b5c5fd73ecef48370be968a0cafbb",
+   "result_sha256": "793a4dc1867e66f4f78f1a67d36f8897d11cb56c02de7aa3050f2aa434360bac",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_881.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_881.bin",
+   "result_sha1": "b4ceefe1834b5c5fd73ecef48370be968a0cafbb",
+   "result_sha256": "793a4dc1867e66f4f78f1a67d36f8897d11cb56c02de7aa3050f2aa434360bac",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_data/trainer_data_882.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_data/trainer_data_882.bin",
+   "result_sha1": "b4ceefe1834b5c5fd73ecef48370be968a0cafbb",
+   "result_sha256": "793a4dc1867e66f4f78f1a67d36f8897d11cb56c02de7aa3050f2aa434360bac",
+   "result_size": 20
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_032.bin": {
+   "blocks": [
+    "GYMTEAMS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "2c64480d17a218d4b68caef22b40361c23ec4446",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_032.bin.bps",
+   "result_sha1": "b53af271638489255ab7dc9627c5e2b262892e38",
+   "result_sha256": "a2c0455561d7f671067fa0d6616ef8169f88680aff1fad4778a914668dd14099",
+   "result_size": 192,
+   "source_crc32": "00290412",
+   "source_sha1": "5f8473480a1a8d0062218d10f061bbcee2d93e3b",
+   "source_size": 64
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_036.bin": {
+   "blocks": [
+    "GYMTEAMS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "a96a2958e9d16230ba01607b4851a8ab5a38f497",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_036.bin.bps",
+   "result_sha1": "e53c026f007909822a9e9e7f2503edc395ce147b",
+   "result_sha256": "df522709c85c5f214e9195c046e436861b573092d2d911e65e0bb1a8811925b0",
+   "result_size": 192,
+   "source_crc32": "6e3e64c8",
+   "source_sha1": "f6e32e47217c010d7c3354508c856bae6db7ff27",
+   "source_size": 96
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_037.bin": {
+   "blocks": [
+    "GYMTEAMS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "b3fe1e4fc44fc2f2fbd8500acb3c57953521959b",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_037.bin.bps",
+   "result_sha1": "5f52d7c70464f7836af12ef30a0bd5f8eaa5d3c0",
+   "result_sha256": "da181bafbc2638609f2278eb8df1dc7a56b02ab8426fb2d77f894540029a9cd0",
+   "result_size": 192,
+   "source_crc32": "bc671852",
+   "source_sha1": "d6f483ff366ccae1fceed81161f270aa11645ac7",
+   "source_size": 96
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_077.bin": {
+   "blocks": [
+    "GYMTEAMS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "640ab14dac51fd740c248b976be318d3b6c85e27",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_077.bin.bps",
+   "result_sha1": "968dffc4d52bdea937ac7364d43cb81f888b2719",
+   "result_sha256": "7ec0b03cf7793d82171d30e17702e137d6bc23a81958b0d15c6c814ed16e267e",
+   "result_size": 192,
+   "source_crc32": "7dce2ecc",
+   "source_sha1": "2a4dab3d16e3720b092ad5226b2d3a61d156c2f9",
+   "source_size": 128
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_107.bin": {
+   "blocks": [
+    "GYMTEAMS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "87f2a3d090551c83d282310cb26e4cefc07e300f",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_107.bin.bps",
+   "result_sha1": "97aa5ef56951e00d39e64dbd2259c2d7cca8b00f",
+   "result_sha256": "5c23bc98409ae36680d46132b90c7be262ad1727c99cc43f1f62db631ff1a5f3",
+   "result_size": 192,
+   "source_crc32": "c49796cd",
+   "source_sha1": "e5ff9726aeb4905f3bf95d349505642b8e80bc6a",
+   "source_size": 128
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_108.bin": {
+   "blocks": [
+    "GYMTEAMS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "a57c81452a51d9f35c57056a2183ba2723cd44d5",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_108.bin.bps",
+   "result_sha1": "853b8be9cca9be7d38913526e5700f53f94e8ce2",
+   "result_sha256": "8e89da28fe2d3749ddee96d72db45968fab76d14402245747e0c4e6c5f43875e",
+   "result_size": 192,
+   "source_crc32": "727b4e27",
+   "source_sha1": "73f39ca4aa5bd04a27aaaa270b0c1c750c299322",
+   "source_size": 128
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_135.bin": {
+   "blocks": [
+    "GYMTEAMS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "bc22e40b3893e583f33ee9006ffe1695c39db0f5",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_135.bin.bps",
+   "result_sha1": "14b89ced131cdda2c4c0ce37b12e68d4d58b294e",
+   "result_sha256": "199486fcbc57c2da99a5d7f3912beab4add369beff843f2702731a5dfdfb0a38",
+   "result_size": 192,
+   "source_crc32": "f3834d19",
+   "source_sha1": "41835d50a4dafc063a8283bd0a5ec764cecb88c9",
+   "source_size": 128
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_144.bin": {
+   "blocks": [
+    "GYMTEAMS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "09844ddff11f9312a224de3aad7f6cff7888926b",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_144.bin.bps",
+   "result_sha1": "5f7b58ebaf8d9648449a58d1cbad4ddd147e92a7",
+   "result_sha256": "b05b15d9a567dfea8864b7f18868e48e5ab9ab978c2bb04f6c2b123e3720c13d",
+   "result_size": 192,
+   "source_crc32": "c53399b9",
+   "source_sha1": "9d628c8f774ca1c702d9edb621f66515b4c0a4bd",
+   "source_size": 128
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_249.bin": {
+   "blocks": [
+    "GYMTEAMS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "1a22469522710fe0d25e2919eff68199a3dbba99",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_249.bin.bps",
+   "result_sha1": "a6a6952f36b8df5ef61e638e4ca7576fd0e6543d",
+   "result_sha256": "49a2289344a5709e75804c03282184c8e40ca1d9250069bb7d404d5d7dbd2418",
+   "result_size": 192,
+   "source_crc32": "4439f864",
+   "source_sha1": "f44c97de4c7ca12164e334c4177af8da179ff4d1",
+   "source_size": 160
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_250.bin": {
+   "blocks": [
+    "GYMTEAMS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "cabb4856cf18aef087126bcdcbce58bdc05c26a0",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_250.bin.bps",
+   "result_sha1": "a6a6952f36b8df5ef61e638e4ca7576fd0e6543d",
+   "result_sha256": "49a2289344a5709e75804c03282184c8e40ca1d9250069bb7d404d5d7dbd2418",
+   "result_size": 192,
+   "source_crc32": "0d78b4a9",
+   "source_sha1": "255cfa6a16b2767c740c5691518701c34fc18361",
+   "source_size": 160
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_251.bin": {
+   "blocks": [
+    "GYMTEAMS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "d348b03e8cbc5dbebbe22800b8cf2fe5ac8b31b4",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_251.bin.bps",
+   "result_sha1": "a6a6952f36b8df5ef61e638e4ca7576fd0e6543d",
+   "result_sha256": "49a2289344a5709e75804c03282184c8e40ca1d9250069bb7d404d5d7dbd2418",
+   "result_size": 192,
+   "source_crc32": "f5ee5b73",
+   "source_sha1": "45e35cb92912044999fb093488152ae45a61569c",
+   "source_size": 160
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_252.bin": {
+   "blocks": [
+    "GYMTEAMS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "d17dcd020ac4bb0dd0e98faec0182bc13648a590",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_252.bin.bps",
+   "result_sha1": "2595255c1b3c647eb3c3417d33ef3907fc4c5686",
+   "result_sha256": "beb4299cd8def7a9040b57cfffdd503775f5733dbe05403778957c83c4b58f31",
+   "result_size": 192,
+   "source_crc32": "0190267c",
+   "source_sha1": "76199ba984f0623385c13437c4444d7e191ba8b4",
+   "source_size": 160
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_253.bin": {
+   "blocks": [
+    "GYMTEAMS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "130bb8d6c55f2019db5ee95e5638c92924188e4f",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_253.bin.bps",
+   "result_sha1": "2595255c1b3c647eb3c3417d33ef3907fc4c5686",
+   "result_sha256": "beb4299cd8def7a9040b57cfffdd503775f5733dbe05403778957c83c4b58f31",
+   "result_size": 192,
+   "source_crc32": "0ea0c209",
+   "source_sha1": "d2f3d2dffcaecbf827a4a70604690078ad5cdbd1",
+   "source_size": 160
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_254.bin": {
+   "blocks": [
+    "GYMTEAMS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "aa10ad6d773e6842a2565b371fac7cfc8e5ba38a",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_254.bin.bps",
+   "result_sha1": "2595255c1b3c647eb3c3417d33ef3907fc4c5686",
+   "result_sha256": "beb4299cd8def7a9040b57cfffdd503775f5733dbe05403778957c83c4b58f31",
+   "result_size": 192,
+   "source_crc32": "c0b5f0fa",
+   "source_sha1": "67984dceb9a918a89e1bfb66bcb6996969b041d2",
+   "source_size": 160
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_255.bin": {
+   "blocks": [
+    "GYMTEAMS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "582b73984cf848bc648ca679958fb4924ab9f7ff",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_255.bin.bps",
+   "result_sha1": "2595255c1b3c647eb3c3417d33ef3907fc4c5686",
+   "result_sha256": "beb4299cd8def7a9040b57cfffdd503775f5733dbe05403778957c83c4b58f31",
+   "result_size": 192,
+   "source_crc32": "392e2244",
+   "source_sha1": "c8e73e69e8ab490f0c1714ca726d85c8d7dfa349",
+   "source_size": 160
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_256.bin": {
+   "blocks": [
+    "GYMTEAMS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "6df2c72b47da3acb2988bfa567f62f842c62f503",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_256.bin.bps",
+   "result_sha1": "2595255c1b3c647eb3c3417d33ef3907fc4c5686",
+   "result_sha256": "beb4299cd8def7a9040b57cfffdd503775f5733dbe05403778957c83c4b58f31",
+   "result_size": 192,
+   "source_crc32": "e8399b42",
+   "source_sha1": "b3d1c5f04af703051e1d9e32efd3def02647750b",
+   "source_size": 160
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_257.bin": {
+   "blocks": [
+    "GYMTEAMS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "4dc335b0d751cf9ebd8149fbf5efadeaa04bf8e8",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_257.bin.bps",
+   "result_sha1": "2595255c1b3c647eb3c3417d33ef3907fc4c5686",
+   "result_sha256": "beb4299cd8def7a9040b57cfffdd503775f5733dbe05403778957c83c4b58f31",
+   "result_size": 192,
+   "source_crc32": "e7097f37",
+   "source_sha1": "7fa548eb5098a0675746c89811de8e309467ebf4",
+   "source_size": 160
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_268.bin": {
+   "blocks": [
+    "GYMTEAMS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "a07b723f3d070758036c9ee2c5c850996c06dc46",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_268.bin.bps",
+   "result_sha1": "641cb08b9de64613fdd0d489ef93bf876377254c",
+   "result_sha256": "b12b7b45e5ee40eed97cf09f97f3b582e1c21f3f97f71447c60426748b7282c2",
+   "result_size": 192,
+   "source_crc32": "28a422ad",
+   "source_sha1": "c99f7dc17353513e09329da2484ba1aee3c19b39",
+   "source_size": 160
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_269.bin": {
+   "blocks": [
+    "GYMTEAMS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "a04ed71e0589e1eab05fb8352aea1f9902a3e044",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_269.bin.bps",
+   "result_sha1": "bbf738037d401568d1fae7c7deda351200be5bc2",
+   "result_sha256": "f7991db0cb2c02de228fc06bf0a31cdfc78c714dfbc0769a75f8732271ae8cd3",
+   "result_size": 192,
+   "source_crc32": "b38d433e",
+   "source_sha1": "f14a7d09905307b101fd3d29b5dcaf56cb6bbbab",
+   "source_size": 160
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_437.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_437.bin",
+   "result_sha1": "5c052f7039ea33ff153ff018672b21850d4d8bd6",
+   "result_sha256": "121ea98b2b742e4ab1481799f6cac9e5a1e7aa252a5059b5a567e70cf6e4d735",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_438.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_438.bin",
+   "result_sha1": "5e6525f14be51ece4cc1989cfc545971ce406b55",
+   "result_sha256": "9f1ac2543d60a4e6c987366af32030871879fb9863b08a16bda08d7a7ffa3b52",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_439.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_439.bin",
+   "result_sha1": "ef35b43b024e247be62f3101deeefa14e6e7aed9",
+   "result_sha256": "ffbe19896972ce94913c6c068c8130f07f89e1c1e411b72f6311726c115607e0",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_440.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_440.bin",
+   "result_sha1": "cfa96267679a1ce433a60fa305aef879312f126d",
+   "result_sha256": "a443c39ff636e7b210897ac0247bf3407e492f8ec9d416e2f759c2183ee92d88",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_441.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_441.bin",
+   "result_sha1": "d5112aeb6201834a471946a86df95b046a80c91c",
+   "result_sha256": "19950e92f5ea9e94397130a25f5fd277e94eda4fb3760cf5796d020354f0327d",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_442.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_442.bin",
+   "result_sha1": "f46b3abd2628bccafe8da5ebd063b54db2ccb570",
+   "result_sha256": "a41362995a67398d69518439ec628095813ed77bc14be58b92c931413f88c60c",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_477.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_477.bin",
+   "result_sha1": "0b8b2a95d25fbbacd20f08734a5e382c10ef1f36",
+   "result_sha256": "02f1afb0f942fbe020119b535f7fa05e23a607020e466bba145905c9445c1017",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_478.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_478.bin",
+   "result_sha1": "76bf24426f9b2f5c0c4fa43b0fe64f36fd329436",
+   "result_sha256": "ff9749283ddecc07966b638d97979d41f4ea6a12add344abeec04cbcda06a76c",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_479.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_479.bin",
+   "result_sha1": "10d24ea307bea4eeb785c4f6caf123282dcc1517",
+   "result_sha256": "fdde4c5f42d8c17b593316d35d473d057ec5db87608ff17f6b37a2ed4ea79ee5",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_480.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_480.bin",
+   "result_sha1": "6bf8ea6e3950f676abe3e1a3890e7c7b0e20027f",
+   "result_sha256": "bfff9066ec1338599ed5e1c3ba57f8c78d840641ad2ab75dce358165802e56f9",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_481.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_481.bin",
+   "result_sha1": "34f15a7a98a2e4545afa18a41da53cd3039ced48",
+   "result_sha256": "a56fdf9c37a57b538fd3b5c1a43694961a181bf2323be000c4800fdb1452c762",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_482.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_482.bin",
+   "result_sha1": "bf1019f7680ef960dfe0af907836fc9c55f3dab5",
+   "result_sha256": "fdcf6848a59fabd570d5a6f5ba55518cc1b86bf30ee1a24b6ad7fbf14cc55622",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_517.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_517.bin",
+   "result_sha1": "f1941a9a3f8e5d2c36d20292b31e5018c628eb07",
+   "result_sha256": "6c8c70e803340aa40d1588e61952c2bd304c8e6440fc91d2df221c7d09a3db55",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_518.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_518.bin",
+   "result_sha1": "3baa11a80ddd482f31fd7bc6dc0bbc7ab41fd0d4",
+   "result_sha256": "052f5112d192cc5dca25f88ab16adcfd91e8cd2cb9d7139d6fdb589840b50526",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_519.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_519.bin",
+   "result_sha1": "059b50fb011f1d0b15c1b6e4092bb516b86be896",
+   "result_sha256": "dfef83d52445da423eb31022867b103ef852126ce63638b95a16a4afefbfb831",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_520.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_520.bin",
+   "result_sha1": "68e61d2520331bfae73169885453326a14118804",
+   "result_sha256": "991bccf865dd3a58d17515bad55156a870bb28331c471c646134bf17ae1a27e7",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_521.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_521.bin",
+   "result_sha1": "7d9a364d2c6b1574dee118817455b8dd85775318",
+   "result_sha256": "b944e89290cb7fc9fd9176b813a5456f1b58091724a14881fb3ae65febc40118",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_522.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_522.bin",
+   "result_sha1": "8fb7957610442a3e8b4072e922cce757a3fb7927",
+   "result_sha256": "2edd9f577036870ccc447c75160775542fe3bc9ce310e3a2954757d8c366c9a1",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_557.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_557.bin",
+   "result_sha1": "db74cdf15807d9f8bcaf42dee08f3b3d4f84e82b",
+   "result_sha256": "ba3c55bbcc939510106e205d84835e44b7ca04515b4912de3e52cd4cd6908a22",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_558.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_558.bin",
+   "result_sha1": "6c78ab5609c58730e5f93a3751c13b99fddc0344",
+   "result_sha256": "fc07a152488bd26bee26d86398c865e37182832524ab17d9d11078c0e03ebbe7",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_559.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_559.bin",
+   "result_sha1": "14647a2f45070f6b8de234971e9cca7997877679",
+   "result_sha256": "d854158dc465df5efaeb1061137d30a7aeace9597be57c81ef02ed72da86565a",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_560.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_560.bin",
+   "result_sha1": "80bef4860ff4fad5d785626e44e7dd67cacb2a80",
+   "result_sha256": "c61e814a83a81a3d97e649690997493bfffe513ea3c74da9013ce7f95471e4e1",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_561.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_561.bin",
+   "result_sha1": "46f5bd888c0a597e3b10a259a91bd5ba71c743dd",
+   "result_sha256": "bb236158b3828d3587a87cac09dfe9f142930c3d0271c857b082487d318e2de0",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_562.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_562.bin",
+   "result_sha1": "80bbbcd00dee084767ec716aa743c7e93326671a",
+   "result_sha256": "6c9e6c415604628a0e6aa05f948d05b7f1a59144313a36e52b44ac795e7d2fa7",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_597.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_597.bin",
+   "result_sha1": "e8a45f183bf2abe5f0830b9d749052929e962f3b",
+   "result_sha256": "513f34f2249dc94642e9afc86891465d64eb15562835a1b687a4e720a6264234",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_598.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_598.bin",
+   "result_sha1": "5e76de7df17146f2660b83072e1414404270c641",
+   "result_sha256": "e279db5c0108379bfa9571b5db4b23c43456d3fd045b27fd0304d8ac7fbe25ce",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_599.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_599.bin",
+   "result_sha1": "9efbb3a3292642c8d3c269773339799fc7a3d4f9",
+   "result_sha256": "2e9f87322e30a0c9aac8c377fb4b70a1a2f077707dfc1a2ab48316ec0908b19d",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_600.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_600.bin",
+   "result_sha1": "3ba9f94e42df4672c5813a4437932e41cd268e3f",
+   "result_sha256": "89b7615417f727b55bb545d529104f1d738e4865c8834f527edcb29f4110ffb8",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_601.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_601.bin",
+   "result_sha1": "617b3d9653d49940e48bca815727fcd26ff02d2f",
+   "result_sha256": "7357c602c85e19fe364eba7bbeb28a46002a4368ba9cdb9c8dbc9d9d51e5a3de",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_602.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_602.bin",
+   "result_sha1": "7052a0177665caa672be17f5f9f71791a2b05667",
+   "result_sha256": "d3a72a89f4d0825fef5813d5c37ab88b9582cdd57a64d4bfcac01459657976c0",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_637.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_637.bin",
+   "result_sha1": "d2d72045b385dac3bedc2d5511893491adafc6dd",
+   "result_sha256": "3b654981d89bf6cfb1aafd30276ffc42673df8a9ecb7dd8ef209d92fa7717e2d",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_638.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_638.bin",
+   "result_sha1": "3df83bd3af1169347391fcd705f1ed0c423e037d",
+   "result_sha256": "81dda8cf792c22a803916762af74641f7c4ab8c6b23ae4ffcfdc46cddcec1dbe",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_639.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_639.bin",
+   "result_sha1": "c71e3e6d63e22c5f11a590e2bd6b05ab635bcbde",
+   "result_sha256": "b625cd1e6f586d7f1a3f3ef8c68ceac09166617d8c90b807cebcaeab32f1a6ee",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_640.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_640.bin",
+   "result_sha1": "41be146a539de6d9fae41287e02d45d31d96f675",
+   "result_sha256": "bee6a1317955247179c042652c5813ff1073d6637be1517a61cb136e12712ce0",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_641.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_641.bin",
+   "result_sha1": "5defaa0293fc902f91f3c504304b7deee6f73585",
+   "result_sha256": "9680d2bb6c35af4a4d0ec466e58399098aae220c10837465504dfbb49e477c94",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_642.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_642.bin",
+   "result_sha1": "f1e06025e1608ebb82a8bd68fd0580fd0f0b887e",
+   "result_sha256": "a3e7740a36a0f854015ee9f77ba273ed5787311e8f80022d3ecc60e1d3fee3c8",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_677.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_677.bin",
+   "result_sha1": "e2285c74626a25002441a70d44e6897be86363e5",
+   "result_sha256": "6bc81f7a8dc49e9c29fef0ab561712ebf0d278785595f4a7f8d9fbc4849c3b6a",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_678.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_678.bin",
+   "result_sha1": "13440430b254016660e8508d91a038d2088862e1",
+   "result_sha256": "e6ca54cf3f974dce767878eaddc1fd49ac681eb2734616b1ebba6dcdd6f432d2",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_679.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_679.bin",
+   "result_sha1": "fa64009d30fad514499123afe5e7fcb610337e8a",
+   "result_sha256": "678761deb0caa3c6c66013d19594b7424b65693da070d1f36dc417ea0ab87019",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_680.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_680.bin",
+   "result_sha1": "9f4923b3d84e2b96bd57f1df78a883f077674ed6",
+   "result_sha256": "bb77c51719184afe7ff7ac4011ced1dd2e001ec63b95e12dbabaf9cbf683a36f",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_681.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_681.bin",
+   "result_sha1": "bfaddccf82d555dedf372558b1bd38a260a12c1c",
+   "result_sha256": "2d21e3c20929a9f7f12aaca424a1a5535e56995f2567f5d2d6829e988d4c0b6d",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_682.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_682.bin",
+   "result_sha1": "089f0e469f833229fa31550bed330f9c45f870a7",
+   "result_sha256": "8e4f03c9abc762b3506a330edb7a481ab4c5120c8b8fadd102a015d329dcce6b",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_717.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_717.bin",
+   "result_sha1": "b000f1b0c0b49fbe3db02c4d9010eae82b9db3fd",
+   "result_sha256": "3a105d9d5ae158568d6524509d4619816a214b4b3548086f933823aad7678b82",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_718.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_718.bin",
+   "result_sha1": "47166c5d51e5b15e2cacafa5119ea9b28fc66b7b",
+   "result_sha256": "2690bb80b75c8e0b392be03aa44084acedaa14bcd9c063d79b5391720c955879",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_719.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_719.bin",
+   "result_sha1": "8f2a2b0d7f710753d0456f43bcfedb1e913f74a3",
+   "result_sha256": "80dceaaad11440c0c190358744c7f04c563daa4a75f9e71a275047933b7a04dd",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_720.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_720.bin",
+   "result_sha1": "de566e66c571194bc0c59962f8cee344b512a719",
+   "result_sha256": "7c0589fa6f8c68b52f3ebfe0828c7d07fcbbe5f607b3d7208531cc26fb53db67",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_721.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_721.bin",
+   "result_sha1": "c6ef2e628ffe15fde103ab621f1208942c6092a1",
+   "result_sha256": "796d48d810be7fda6f2e5a8dadc5b5aeffc77d28de48cf779bda256f053930bc",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_722.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_722.bin",
+   "result_sha1": "26d6883509abeaa91610d333d4e294a65596bba0",
+   "result_sha256": "6fa488dd8aa916b5622ae8ccf1e19e31f18d7c5ccda7383fda43defa0c5f3c6a",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_757.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_757.bin",
+   "result_sha1": "8ae8ed1ba55da2efe5dbc72a19b1104ea36de0fd",
+   "result_sha256": "c39a7117c97dad5710971a2f54ec5604488dc88de275ab4a0da68f6ebab8af40",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_758.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_758.bin",
+   "result_sha1": "062201bfe8896422c7f7cde884622094c0d88d3b",
+   "result_sha256": "d8f952d041d6cd2bdbd6b46cdafaded20cbedfcfa90406b9dadb064bb86e781b",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_759.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_759.bin",
+   "result_sha1": "0197bf58a2f635e912fe64bdf5ecc324eb690123",
+   "result_sha256": "0f1442c446b2855921f85b9c79f8f443f06441afc49942c13115fa8c3b48ac99",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_760.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_760.bin",
+   "result_sha1": "7d19b15f03ce1ee2d21d96e6f41b09d168771714",
+   "result_sha256": "4d37f9eb00daa034f1fcc5c71a5dbc8de32c543902fe63104a5d9f5f1870e942",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_761.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_761.bin",
+   "result_sha1": "3977db8d2be19427ac07611e0e6529806b603f31",
+   "result_sha256": "3f6a0bef7cc3670457a639af18a51966c2ddf59d4648640aeec20b57f418f634",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_762.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_762.bin",
+   "result_sha1": "c1fa60ee16eee1561a04c988d8e909d63cbeb425",
+   "result_sha256": "a3ac6d8a08bb03db174a63835327bda84062deae778a46da5b3b7027cc52a523",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_797.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_797.bin",
+   "result_sha1": "d811f5bbed77c1d5ec478c3c0e895f76bdb4300f",
+   "result_sha256": "29b0d64d550b111a21084c31633458f1f086fdd9e14c5b9164da895dda18abd7",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_798.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_798.bin",
+   "result_sha1": "35177a48725d4e9d484e62a0f270050ee81d11b1",
+   "result_sha256": "b431e8e17815b8a33e1edbf48b7fcf0cf8556f5a70e11593be1c0ecff7ff5ec9",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_799.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_799.bin",
+   "result_sha1": "9106d24287a378c5a80096fc0bb8409e6203ce09",
+   "result_sha256": "cc90fc7394b84abfd1bba14da6e808e023fc99c5bf14279f168d7c9ed7064eb9",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_800.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_800.bin",
+   "result_sha1": "df85fd26746b02a357c432c8bc2f5a76be5c2c2a",
+   "result_sha256": "374c402d981ea4c4f58aa77bf18424e4f8ca6c817c30f37a45cce0361f84f085",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_801.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_801.bin",
+   "result_sha1": "c6961b1e871e1d26e06e183b5507d598a555351e",
+   "result_sha256": "160d83e882f435695f0efaf4b6d5f11663c36d27ef8f7025a392a18dc81142c8",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_802.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_802.bin",
+   "result_sha1": "dfa25f4b6533dcc40585fabd27896b458ab39f69",
+   "result_sha256": "114fe08ca5296b63e8790286e2cacc9d1b604f16b6991454ba8ae05a3cdca70c",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_837.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_837.bin",
+   "result_sha1": "3cfa790fce708138cfca5cc93c7bb647f396104d",
+   "result_sha256": "ad8f7afab9af63cd917d5407a1257922498dd2644bc2d790df0c92013b99242d",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_838.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_838.bin",
+   "result_sha1": "9307e3976d9a6edad1b49cf703ade57531c3c0b4",
+   "result_sha256": "0ac4a9db7022c1705bfe5c8538351c4cce9d59351f5d364f7751540ebf3771b7",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_839.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_839.bin",
+   "result_sha1": "9abe2f133143480371e6159e4e4b9fd3f3e9c913",
+   "result_sha256": "62c29e0dd99ff305d50e9fff791407b7a465d1f8e9aee7468de5340943002f08",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_840.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_840.bin",
+   "result_sha1": "e6c19f2cf104b8ab1078e15de2bcab7801b0c0a2",
+   "result_sha256": "857595a3e63791d3e2e454ba861f490d1704b336127dd8bc464d724bc9633041",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_841.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_841.bin",
+   "result_sha1": "dce2c85db7f6e1b18b1520710b8670eda05daae5",
+   "result_sha256": "f7f488bf0bc879fc03a05e61e9669721071d81cc6ca17ae0036d9b1e227550c4",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_842.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_842.bin",
+   "result_sha1": "e3e548f4affacc58b17d9ed3d2710a2456a720e0",
+   "result_sha256": "51ecb28804e5c58089be856668808410522814f16d85e1470262d4671f07b35f",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_877.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_877.bin",
+   "result_sha1": "99e4c19b5a7e77f68375b1e65e928ce8e6e71f19",
+   "result_sha256": "54211c3cbcf9ea54db156df4ed2b858362d9ee40e2728c1061e931023c2dab2c",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_878.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_878.bin",
+   "result_sha1": "fe511ddfb65080027e997fbd40961e598484f6f6",
+   "result_sha256": "0c72fc72d917ec3e6036c6654a53422069f6da9ded761ced4a697c788982bbbd",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_879.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_879.bin",
+   "result_sha1": "595eda5e25e52c839d4a191d24e8c5813d8a9b94",
+   "result_sha256": "8eeb8a037f4bd298d9fae9cd46fc33ebd7db33ee3f4e8d8c635d19c74abd9328",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_880.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_880.bin",
+   "result_sha1": "739e51fe58a0f4c11590bab7f21e719718ea3349",
+   "result_sha256": "e6ff78bb40695226edd0c7e7a31da139c4d6f187fff1cf145f04ad6cc3377353",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_881.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_881.bin",
+   "result_sha1": "ed2e18e93c386f86bacbb68849e8bdbc3015d788",
+   "result_sha256": "31fd1e478a3bddc9bb870a132f881e72059ade9a43df454de4178fd3f1a3e0c3",
+   "result_size": 192
+  },
+  "romfs/bin/trainer/trainer_poke/trainer_poke_882.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "file",
+   "path": "romfs/bin/trainer/trainer_poke/trainer_poke_882.bin",
+   "result_sha1": "82b36de61f3deada2a626e45429b28eae175607e",
+   "result_sha256": "7f71060a4c526d3e2d4bb853aa4a1737c83aadebd5574e04df79cb8baaaf603e",
+   "result_size": 192
+  }
+ },
+ "sections": [
+  {
+   "block": "FORMEPERSIST",
+   "bytes": 12,
+   "rows": 3,
+   "title": "Forme"
+  },
+  {
+   "block": "NOTOWERCLAUSE",
+   "bytes": 16,
+   "rows": 4,
+   "title": "NoClause"
+  },
+  {
+   "block": "DYNAMAXCANDY",
+   "bytes": 4,
+   "rows": 1,
+   "title": "DynaCandy"
+  },
+  {
+   "block": "CATCHEVERY",
+   "bytes": 3744,
+   "rows": 18,
+   "title": "CatchEvery"
+  },
+  {
+   "block": "LEVEL255",
+   "bytes": 348,
+   "rows": 38,
+   "title": "Level255"
+  },
+  {
+   "block": "EVTOTAL",
+   "bytes": 120,
+   "rows": 30,
+   "title": "EvTotal"
+  },
+  {
+   "block": "FACILITY255",
+   "bytes": 60,
+   "rows": 5,
+   "title": "Fac255"
+  },
+  {
+   "block": "LIVECORE",
+   "bytes": 124,
+   "rows": 5,
+   "title": "LiveCore"
+  },
+  {
+   "block": "FACILITYHACKMONS",
+   "bytes": 12,
+   "rows": 3,
+   "title": "FacHackmon"
+  },
+  {
+   "block": "REMATCH_HOOK",
+   "bytes": 4,
+   "rows": 1,
+   "title": "RematchHk"
+  },
+  {
+   "block": "REMATCH_IDS",
+   "bytes": 4,
+   "rows": 1,
+   "title": "RematchIds"
+  }
+ ],
+ "title_id": "0100ABF008968000"
+}

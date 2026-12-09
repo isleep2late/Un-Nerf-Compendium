@@ -32,7 +32,11 @@ UNCRematchLeaders:
 	;  5 jasmine (gym) OlivineGym.asm
 	db JASMINE, JASMINE1, 0, TM_IRON_TAIL
 	dw EVENT_BEAT_JASMINE
+IF DEF(UNC_POSTGAME)
+	dba UnNerfJasmine ; default: the variant runs UnNerfJasmine instead of OlivineGymJasmineScript
+ELSE
 	dba OlivineGymJasmineScript
+ENDC
 	dw Jasmine_BetterTrainer
 	;  6 pryce (gym) MahoganyGym.asm
 	db PRYCE, PRYCE1, 0, TM_ICY_WIND

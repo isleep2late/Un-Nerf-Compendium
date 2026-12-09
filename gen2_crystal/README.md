@@ -1,6 +1,146 @@
 # Gen 2 - Pokemon Crystal: Battle Tower rules removed and auto-level, Pikachu Surf and Fly, New York moves
 **UNTESTED BETA (build 4, 2026-11-23; no person has played a patched game yet).**
 
+## 2026-12-08: one unified default patch (untested)
+
+The default patch is now the only patch for this game. On top of everything it already held (take every choice,
+trade with yourself, catch every Pokemon, the post-game, the event delivery man, the GS Ball) it now builds in:
+
+- LEVEL255: levels go past 100 up to 255; experience follows each growth curve.
+- REMATCH (LIVE): after the Elite Four every Gym Leader, the Elite Four, the Champion and Red offer a rematch with a
+  team generated in the game. The level follows the leader's won rematches: 100, 100, 150, 200, 250, 255, then 255.
+  Talking to a leader after the Elite Four opens the rematch offer first. Saying no runs the leader's own script
+  (the post-game TM again); after a won rematch the reward item comes first and then the leader's own script runs
+  too (g2verify checks both paths for Falkner and Jasmine).
+- GYMTEAMS: the first battle with every Gym Leader, Elite Four member, the Champion and Red uses a type-themed
+  hackmons team (MultiBot team builder, `block-sources/shared/gymteams/data/<game>/gym.json`), six Pokemon at level
+  255 (100 if LEVEL255 is out) with item and four moves. The team is filled in by the REMATCH ReadTrainer hook from a
+  table in the REMATCH bank; link battles and Battle Tower battles are left alone.
+- FACILITY255 (room mode) and FACILITYHACKMONS (LIVE): in the Battle Tower your party is still set to the room's
+  level, and the opponents are generated hackmons teams at the room's level.
+- Gen 2 has no 510 EV total, so EVTOTAL does not apply.
+
+Each block is one `DEF` line in `includes.asm` (`UNC_LEVEL255`, `UNC_REMATCH`, `UNC_REMATCH_LIVE`, `UNC_GYMTEAMS`,
+`UNC_FACILITY255`, `UNC_FACILITY255_ROOM`, `UNC_FACILITYHACKMONS`, `UNC_FACILITYHACKMONS_LIVE`). With those lines
+commented out the build is the previous default byte for byte. `block-sources/unified-g123/build.sh <out>` rebuilds
+every Gen 1 and Gen 2 tree. The old post-game builds, caps and add-ons moved to `history/` (not in the catalog).
+
+
+## 2026-12-08 update: the post-game is part of the default (untested)
+
+After the Elite Four: TMs, vitamins and gifts come back on each map entry (the 80 rows of `postgame-untested`, phone gifts not included),
+Lugia, Ho-Oh, the Vermilion Snorlax, the Red Gyarados and the Tin Tower Suicune come back, Raikou and Entei are
+re-created when caught or defeated, Falkner, the Route 31 man and Jasmine give their TMs again, and the GS Ball repeats. This is the `variant-default` post-game tree merged into the take-all overlay
+(`block-sources/gb-gen2/*/overlay`); every post-game change is inside `IF DEF(UNC_POSTGAME)`. Comment out
+`DEF UNC_POSTGAME EQU 1` in `includes.asm` to leave it out: that build gives the previous default (2a25a1d6... / 12ffce88...) byte
+for byte, which was checked.
+
+| Game | Output SHA-1 |
+|---|---|
+| Crystal | `c102e9bbf0d3060fccde6cc6aecb084b1529de62` |
+| Crystal 1.1 | `f26558c47e2055be56d42292ac88208635994e57` |
+
+Checked (mGBA core): on Crystal and Gold, three item flags set before the Elite Four stay set on entering their map,
+and are cleared on entering it after EVENT_BEAT_ELITE_FOUR (the build without the post-game leaves them set); the
+Pokemon Center delivery proof passes every check on Crystal, Gold and Silver; the patches re-apply to the clean dumps.
+Not checked: playing it, the legendaries, the roamers, the TM givers.
+
+## 2026-12-08 update: Pokemon Center event delivery is part of the default (untested)
+
+A delivery man (scientist) stands in every Pokemon Center 1F (22 maps). Each talk gives one random Pokemon Center New York event Pokemon this save has not received: 17 Pokemon and 117 eggs. A full party gets nothing and nothing is recorded.
+This was the separate PCEVENTS layer of branch `local/20261208-takeall-delivery` (commit df59a7f41); it is now built
+into the default patch. To leave it out, comment out `DEF UNC_PCEVENTS EQU 1` in `includes.asm` and rebuild: that build gives the previous default
+(Crystal `2fce923c...`, Crystal 1.1 `1e87ee4e...`) byte for byte, which was checked.
+
+| Game | Output SHA-1 |
+|---|---|
+| Crystal | `2a25a1d694c887528f751d8a49da765f8e59c0c5` |
+| Crystal 1.1 | `12ffce8837e9554e9062797335d25beb3966df63` |
+
+Checked: rgbds 1.0.3 builds of the block-source overlay with the switch on give these outputs, the same ROMs as the
+delivery layer; every IPS and BPS here re-applies to its clean input and gives them. Not checked: playing it.
+
+## 2026-12-08 update: the GS Ball event after the Elite Four (untested, owner waived testing)
+
+The default Crystal 1.0 and 1.1 patches now carry the GS Ball gate (`UnNerfGSBallGate`, until now only in the
+`all_optin` and `elm_everstone` variants). Once you have beaten the Elite Four, walking into the Goldenrod Pokemon
+Center brings the receptionist with the GS BALL, as on the 3DS Virtual Console; give it to Kurt in Azalea Town, then
+put it in the Ilex Forest shrine and CELEBI appears. The rest of the chain is the cartridge's own script, so the GS
+BALL is given once. Before the Elite Four nothing changes.
+
+| Game | Output SHA-1 | Output CRC32 |
+|---|---|---|
+| Crystal 1.0 | `2fce923c582468343f3ab7c778cec043f9e29032` | `55B8F68B` |
+| Crystal 1.1 | `1e87ee4e80a1c1b55b9409bbaff66e93bf4218bc` | `DCAE4022` |
+
+Checked: the block-source tree without the gate rebuilds the previous outputs byte for byte; with it, 36 (1.0) and 37
+(1.1) bytes change: the gate routine, the call in `BattleTowerAction_GSBall`, and the header and Pokemon Stadium 2
+checksums. Each patch applies to its clean input and gives the output above. Not checked: playing it.
+
+## 2026-12-08 update: catch the Gold and Silver Pokemon Crystal lacks (untested, owner waived testing)
+
+The default Crystal 1.0 and 1.1 patches now put the Pokemon that Gold or Silver has in the wild and Crystal has nowhere
+(Mareep, Flaaffy, Girafarig, Mankey, Primeape, Vulpix) in the wild on the maps where Gold or Silver has them, in the
+same times of day and at the Gold or Silver level. Ampharos, Primeape and Ninetales also come from evolving them. Only
+wild encounter tables change; each Pokemon takes one slot from a Pokemon that is still found in the same time of day on
+that map, except Mareep on Route 42 in the morning and day (marked *): it takes a Spearow slot, and Spearow is then no
+longer on Route 42 but is still on many other routes. Crystal records where and at what level a Pokemon was caught but
+not the game, so a caught Pokemon looks like one caught in Crystal on that map. The Pokemon that only come from a Gen 1
+game are unchanged; Celebi comes from the GS Ball event, which the default patches now open (below).
+
+The edited tables are in `block-sources/gb-gen2/crystal/pokecrystal/overlay/data/wild/`, written by
+`block-sources/gb-gen2/tools/gen2_catch_all.py c <pokegold tree> <pokecrystal tree> <out>` from the pret tables.
+
+| Map | Pokemon (level) and the slot it takes |
+|---|---|
+| Route 32 | morn Mareep Lv 6 for one Hoppip; day Mareep Lv 6 for one Hoppip; nite Mareep Lv 6 for one Gastly |
+| Route 42 | morn Flaaffy Lv 15 for one Fearow; morn Mankey Lv 15 for one Fearow; morn Mareep Lv 13 for one Spearow*; day Flaaffy Lv 15 for one Fearow; day Mankey Lv 15 for one Fearow; day Mareep Lv 13 for one Spearow*; nite Flaaffy Lv 15 for one Golbat; nite Mankey Lv 15 for one Golbat; nite Mareep Lv 13 for one Golbat |
+| Route 43 | morn Flaaffy Lv 15 for one Furret; morn Girafarig Lv 15 for one Furret; morn Mareep Lv 15 for one Furret; day Flaaffy Lv 15 for one Furret; day Girafarig Lv 15 for one Furret; day Mareep Lv 15 for one Furret; nite Flaaffy Lv 15 for one Venonat; nite Girafarig Lv 15 for one Raticate; nite Mareep Lv 15 for one Raticate |
+| Route 36 | morn Vulpix Lv 13 for one Pidgey; day Vulpix Lv 13 for one Pidgey; nite Vulpix Lv 13 for one Hoothoot |
+| Route 37 | morn Vulpix Lv 14 for one Growlithe; day Vulpix Lv 14 for one Growlithe; nite Vulpix Lv 14 for one Stantler |
+| Route 9 | morn Mankey Lv 13 for one Fearow; morn Primeape Lv 15 for one Marowak; day Mankey Lv 13 for one Fearow; day Primeape Lv 15 for one Marowak; nite Mankey Lv 13 for one Raticate; nite Primeape Lv 15 for one Raticate |
+| Route 7 | morn Vulpix Lv 18 for one Abra; day Vulpix Lv 18 for one Abra; nite Vulpix Lv 18 for one Abra |
+| Route 8 | morn Vulpix Lv 18 for one Kadabra; day Vulpix Lv 18 for one Kadabra; nite Vulpix Lv 18 for one Kadabra |
+
+| Game | Output SHA-1 | Output CRC32 |
+|---|---|---|
+| Crystal 1.0 | `3d2336a97e483a59f28db87e277ef83062486b1b` | `BD6C1AA6` |
+| Crystal 1.1 | `023fa31bb585705cd81c6ad1ba6253b6755b144f` | `9B2957BD` |
+
+Checked: the ROM assembles and links, each patch applies to its clean input and gives the output above, and only the
+wild tables (bank 10), the header checksum and the Stadium checksums at the end of the ROM differ from the take-all
+build below. Not checked: playing it.
+
+## 2026-12-08 update: take-all and trading with yourself (untested, owner waived testing)
+
+The default patches here are now rebuilt from `block-sources/gb-gen2/crystal/pokecrystal/overlay/` (LEVEL255,
+REMATCH and the facility blocks left out) on the pret commit in its `UPSTREAM.txt`. They still contain everything
+below, plus:
+
+- **Every Elm's lab starter ball can be taken.** After your first pick the other two balls ask "Take it?". A full
+  party sends the Pokemon to the PC box; a full box refuses and the ball stays.
+- **Bill's EEVEE can be taken 5 times** (Goldenrod, Bill's family house), with the same party/box rule.
+- **Trading with yourself.** Talk to the trade receptionist upstairs in any Pokemon Center. With a link cable and a
+  second game it works as before. When no friend answers she asks "Trade by yourself?": pick a Pokemon, the normal
+  trade animation plays, the same Pokemon comes back, and trade evolutions happen (KADABRA, MACHOKE, GRAVELER, HAUNTER,
+  and ONIX, SCYTHER, SEADRA, POLIWHIRL, SLOWPOKE, PORYGON holding their item). Nothing else changes in the party. EGGS
+  cannot be traded this way.
+- **ODD EGG, all 7 kinds.** The Day-Care man (Route 34) gives the ODD EGG as before; talk to him again and he offers
+  another, one PICHU, CLEFFA, IGGLYBUFF, SMOOCHUM, MAGBY, ELEKID and TYROGUE egg in that order, each with the game's own
+  shiny chance for that species. Saying no gives the normal Day-Care talk. The egg needs a free party slot (a full
+  party refuses and the offer stays; it does not go to the box).
+
+| Game | Output SHA-1 | Output CRC32 |
+|---|---|---|
+| Crystal 1.0 | `40b1ed02e8153d743ac1c565c167844fbbf37104` | `62EB7D5A` |
+| Crystal 1.1 | `283aa7d8cec34d84a7abd1e62bdd6de06bb54908` | `5CABA860` |
+
+Checked: each patch applies to its clean input and gives the output above; the ROM assembles and links, and every
+byte of the earlier build 4 patch is still in it (only the header checksums differ). Not checked: playing it. The
+sizes, hashes and offsets further down describe build 4. The `postgame-untested/` patches and the add-ons are unchanged
+and are still built over build 4.
+
+
 Status: **not yet played by a person**. These patches were built from the pret disassembly (pret/pokecrystal): the unmodified build
 reproduces the clean dump byte for byte, the changes were made in the source, and the patch is the difference between
 the two builds. What was checked: every patch re-applies to its stated input and gives the stated output byte for

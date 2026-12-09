@@ -9,7 +9,9 @@ CinnabarPokecenter_TextPointers:
 	dw_const CinnabarPokecenterGentlemanText,        TEXT_CINNABARPOKECENTER_GENTLEMAN
 	dw_const CinnabarPokecenterLinkReceptionistText, TEXT_CINNABARPOKECENTER_LINK_RECEPTIONIST
 	dw_const CinnabarPokecenterChanseyText,          TEXT_CINNABARPOKECENTER_CHANSEY
+IF DEF(UNC_PCEVENTS)
 	dw_const CinnabarPokecenterUncDeliveryText, TEXT_CINNABARPOKECENTER_UNC_DELIVERY
+ENDC
 
 CinnabarPokecenterNurseText:
 	script_pokecenter_nurse
@@ -29,8 +31,10 @@ CinnabarPokecenterChanseyText:
 	text_asm
 	callfar PokecenterChanseyText
 	jp TextScriptEnd
+IF DEF(UNC_PCEVENTS)
 
 CinnabarPokecenterUncDeliveryText:
 	text_asm
 	farcall UncPCDelivery
 	jp TextScriptEnd
+ENDC

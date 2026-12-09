@@ -30,7 +30,7 @@ import sys
 from multiprocessing import Pool
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, "/home/gyarados/AI/is2l-cloud/unc-gbjp/work/postgame/gen67/tools-q7")
+sys.path.insert(0, os.environ.get("GEN67_TOOLS_Q7", "/home/gyarados/AI/is2l-cloud/unc-gbjp/work/postgame/gen67/tools-q7"))
 from amx3ds import Garc, I, L, Prog, Script, fnv, lz11_compress, lz11_decompress, materialize  # noqa: E402
 from designs6 import block_end  # noqa: E402
 from designs7 import zs_pack, zs_unpack  # noqa: E402
@@ -58,7 +58,7 @@ GLOBALS = "a/0/9/2"
 TEXTS = ["a/0/3/%d" % i for i in range(10)]
 ROLE_CLASS = {"captain": "Captain", "kahuna": "Island Kahuna", "elite4": "Elite Four"}
 TD_SCRIPT_CASES = (5780, 5800)                   # title-defense talk-script ids (global 41 in SM and USUM)
-CACHE = os.path.join(os.path.dirname(HERE), "cache-r7")
+CACHE = os.environ.get("REMATCH7_CACHE", os.path.join(os.path.dirname(HERE), "cache-r7"))
 CODE_VERSION = "e1-r7-v2"
 
 
@@ -227,7 +227,14 @@ def trpoke7(mon, level):
 
 
 # ---- script patching -------------------------------------------------------------------------------------
-def tid_code(A, tag, work, base_tid, rounds, distinct, teams):
+def tid_code(A, tag, work, base_tid, rounds, distinct, teams, pick="RANDOM"):
+    if pick == "LADDER":
+        last = teams - 1
+        ins = A.nat("WorkGet", work)
+        ins += [I("CONST.P.alt", last), I("JSGEQ", 0, ref=tag + "_cap"), I("JUMP", 0, ref=tag + "_add"),
+                L(tag + "_cap"), I("CONST.P.pri", last), L(tag + "_add"), I("ADD.P.C", base_tid),
+                I("JUMP", 0, ref=tag + "_tid")]
+        return ins + [L(tag + "_tid")]
     lv = len(distinct)
     idx_of_round = [distinct.index(v) for v in rounds]
     ins = A.nat("WorkGet", work)
@@ -298,7 +305,7 @@ def patch_script(raw, cfg):
             for li, (ids, work, base, item) in enumerate(cfg["leaders"]):
                 pro += [L("%s_l%d" % (tag, li))]
                 pro += A.nat("WorkSet", ARM_WORK, li + 1)
-                pro += tid_code(A, "%s_t%d" % (tag, li), work, base, cfg["rounds"], cfg["distinct"], cfg["teams"])
+                pro += tid_code(A, "%s_t%d" % (tag, li), work, base, cfg["rounds"], cfg["distinct"], cfg["teams"], cfg.get("pick", "RANDOM"))
                 pro += [I("STOR.P.S.pri", slot), I("JUMP", 0, ref=tag + "_go")]
             pro += [L(tag + "_no")] + A.nat("WorkSet", ARM_WORK, 0) + [L(tag + "_go")]
             A.P.insert_after(proc, pro)
@@ -516,6 +523,9 @@ def _build(key, tree, level255, rows, report, P):
     rounds, distinct = P.ladder(level255)
     lv = len(distinct)
     teams_n = P.REMATCH_TEAMS
+    pick = getattr(P, "REMATCH_PICK", "RANDOM")
+    if pick == "LADDER" and teams_n > len(rounds):
+        raise Refused("LADDER pick needs at most %d teams" % len(rounds))
     (ni, names), (ci, classes) = find_tables(P, key)
     src_d, cur_d, _ = P.base_file(tree, key, C["trdata"])
     src_p, cur_p, _ = P.base_file(tree, key, C["trpoke"])
@@ -537,14 +547,20 @@ def _build(key, tree, level255, rows, report, P):
         if len(teams) < teams_n:
             raise Refused("%s has %d teams" % (L_["key"], len(teams)))
         base_tid = len(new_d)
-        for t in teams:
-            for lvl in distinct:
+        if pick == "LADDER":
+            for k, t in enumerate(teams):
                 party = t["party"][:6]
                 new_d.append(trdata7(D[ids[0]], len(party)))
-                new_p.append(b"".join(trpoke7(m, lvl) for m in party))
+                new_p.append(b"".join(trpoke7(m, rounds[k]) for m in party))
+        else:
+            for t in teams:
+                for lvl in distinct:
+                    party = t["party"][:6]
+                    new_d.append(trdata7(D[ids[0]], len(party)))
+                    new_p.append(b"".join(trpoke7(m, lvl) for m in party))
         rw = L_.get("reward") or {}
         plan.append(dict(key=L_["key"], ids=ids, base=base_tid, work=WORKS[n], item=rw.get("item_id") or 0, first=ids[0],
-                         count=teams_n * lv))
+                         count=teams_n if pick == "LADDER" else teams_n * lv))
     out_d = P.garc_append(cur_d, new_d)
     out_p = P.garc_append(cur_p, new_p)
     report["files"]["romfs_ext/%s.bps" % C["trdata"]] = write_garc(P, tree, C["trdata"], src_d, out_d)
@@ -571,6 +587,8 @@ def _build(key, tree, level255, rows, report, P):
     give = find_give(cur_g)
     cfg = dict(leaders=[(p["ids"], p["work"], p["base"], p["item"]) for p in plan], rounds=rounds, distinct=distinct,
                teams=teams_n, flag=CLEAR_FLAG[fam], give_id=give["give_id"])
+    if pick == "LADDER":
+        cfg["pick"] = pick
     Gg = Garc(cur_g)
     jobs = []
     for i in range(Gg.count()):
@@ -597,7 +615,7 @@ def _build(key, tree, level255, rows, report, P):
     report["files"]["romfs_ext/%s.bps" % zp] = write_garc(P, tree, zp, src_z, out_z)
     slots = sorted({s for v in g_info.values() for s in (v or {}).get("trainer_slot", [])})
     report["rematch"] = dict(first_new_trainer=base0, trainers_added=len(new_d) - base0, levels=distinct, rounds=rounds,
-                             teams=teams_n, game_clear_flag=CLEAR_FLAG[fam], works=WORKS[:len(plan)], arm_work=ARM_WORK,
+                             teams=teams_n, pick=pick, game_clear_flag=CLEAR_FLAG[fam], works=WORKS[:len(plan)], arm_work=ARM_WORK,
                              item_work=ITEM_WORK,
                              give=dict(global_script=give["script"], talk_script_id=give["give_id"], helper_pos=give["helper"],
                                        args=give["args"], next_script_first_id=give["next_script_first_id"]),

@@ -1,10 +1,42 @@
 # Black / White
-**UNTESTED BETA (built 2026-10-23 with no in-game test; the owner asked for an untested beta first).**
+**UNTESTED IN PLAY (unified default, 2026-12-08).** One default patch per game; nothing here is an add-on, mix or variant.
 
-The Black 2 / White 2 Un-Nerf set (`../gen5_bw2/`) carried over to Pokemon Black and Pokemon White. Nothing here
-has been booted or played: each patch was only re-applied to its clean dump and compared byte for byte with the
-built ROM. Pokestar Studios and the PWT do not exist in Black / White, so this set is the ban list, the clauses
-and the Arceus typing.
+## The unified default (2026-12-08)
+
+`Black_UnNerf.xdelta`, `White_UnNerf.xdelta`, `bps/*_UnNerf.bps` and `bps/*_UnNerf.nocomp.xdelta` take the No-Intro dump to one ROM
+built in a single pass by `../block-sources/nds-gen4-5/builders/unified/bw.py`. Its `STEPS` list is one line per feature;
+remove a line and rebuild to leave that feature out:
+
+| Step | What |
+|---|---|
+| NOBANLIST | ban list and Species/Item clauses off (`bw_nobanlist.py`, below) |
+| ARCEUS | Arceus form typing (`bw_arceus_typefix.py`, below) |
+| EXCLUSIVES | catch every Pokemon (other version's wild entries, caught as that version; met wrapper at arm9 0x0200408C) |
+| TAKEALL | take every one-of choice, trade with yourself (Nacrene trader) |
+| POSTGAME | post-game rebuilt from source over this ROM: Liberty Pass, Mr. Lock TM95, recurring legendaries, the Zorua/Zoroark gates, roaming Tornadus/Thundurus, Darmanitan statues, gift re-gives (the q5 `gen5_postgame.py --no-choices` in `takeall-gen5/`) |
+| TWLMOVE | moves the two DSi (TWL) binaries to the last 512 KiB of the cartridge and raises the NTR region end (header 0x90) so new data can sit where the DSi area was (see below) |
+| LEVEL255 | levels to 255 (EXP curves extended; r8a display fixes for the battle party list and PC box, not yet seen in play) |
+| EVTOTAL | the 510 EV total lifted |
+| REMATCH | after the first Champion win, Gym Leaders / Elite Four / Champion rebattle with LIVE-generated Hackmons teams, ladder pick min(won,5) at levels 100/100/150/200/250/255 |
+| FACILITY255 | Battle Subway singles/doubles at level 255 for both sides |
+| FACILITYHACKMONS | Battle Subway sets generated LIVE (MultiBot rules) |
+| PCEVENTS | the Pokemon Center deliveryman hands out the 23 English/any-language legal PGF event cards once each (`pcevents-gen5/bw.py`) |
+| GYMTEAMS | type-themed Hackmons teams for every Gym Leader / Elite Four / Champion first fight (level 255), applied last |
+
+255 / EV bypass: in. Level 200 shown correctly on the party list and the summary screen in libmds (save edited in memory).
+
+| Game | Output SHA-1 | CRC32 | Size |
+|---|---|---|---|
+| Black | `8db8313af156c1d97067a930c9abf88c9cedd99c` | `1B96587A` | 268435456 |
+| White | `6bc60ff515a6fbbf6983bfb4fb32b6e8a653e9d5` | `F49225B4` | 268435456 |
+
+Inputs: Black `26ad0b9967aa279c4a266ee69f52b9b2332399a5`, White `bc696a0dfb448c7b3a8a206f0f8214411a039208` (No-Intro, NDSi Enhanced).
+
+**DSi mode / DS area.** A DS (NTR) mode read past the NTR region end (header 0x90, 0x0C400000 in retail) returns nothing:
+the earlier LEVEL255 / LIVE / PCEVENTS drafts put files there and never booted (black or white screen in libmds). TWLMOVE fixes
+that for DS mode. DSi mode is not supported by this ROM (signatures and digests were already invalid, and the DSi binaries moved).
+
+Old post-game drafts, caps and q5 files are in `history/` (not listed by any catalog; do not apply them over this ROM).
 
 ## What changes
 
@@ -59,14 +91,29 @@ run. `bw_nobanlist.py` takes `--narc`, `--records` and `--banning`
 | | file | size | SHA-1 | CRC32 |
 |---|---|---|---|---|
 | Black input | `Pokemon - Black Version (USA, Europe) (NDSi Enhanced).nds` | 268435456 | `26ad0b9967aa279c4a266ee69f52b9b2332399a5` | `4F6E5580` |
-| Black output | `Pokemon - Black Version (USA, Europe) (NDSi Enhanced) [Un-Nerf UNTESTED].nds` | 268435456 | `cac3a0da78f78b0fe659ea54d39b014b36605f0d` | `AF99B86D` |
+| Black output | `Pokemon - Black Version (USA, Europe) (NDSi Enhanced) [Un-Nerf UNTESTED].nds` | 268435456 | `23fd156981b66c8dc206314cf358c01d3f355add` | `B9B98FC2` |
 | White input | `Pokemon - White Version (USA, Europe) (NDSi Enhanced).nds` | 268435456 | `bc696a0dfb448c7b3a8a206f0f8214411a039208` | `B552501C` |
-| White output | `Pokemon - White Version (USA, Europe) (NDSi Enhanced) [Un-Nerf UNTESTED].nds` | 268435456 | `f85c9a359f6b46db48e7d4ea42723cac0be3081f` | `BAF0F6A7` |
+| White output | `Pokemon - White Version (USA, Europe) (NDSi Enhanced) [Un-Nerf UNTESTED].nds` | 268435456 | `4d32d703f4779782ac689bd5fdbc0baced0fb88f` | `871EB457` |
 
 The BPS files refuse any other source CRC32. Black and White patches are not interchangeable.
 
 A changed DSi-enhanced ROM no longer matches its DSi signatures, which matters only to a console starting it in
 DSi mode with signature checks on; emulators and DS-mode loaders do not check them.
+
+## Catch every Pokemon (2026-12-08, untested)
+
+The patches (`*_UnNerf.xdelta`, `bps/*_UnNerf.bps`) now also put every wild entry the other version has and this one lacks on the same route, season and encounter type (grass, dark grass, shaking grass / dust clouds / shadows, surfing, fishing and their ripples), at the other version's levels, in a slot whose own species is duplicated in that group (no species leaves the wild). It is caught as the other version's Pokemon: a wrapper around wild-Pokemon creation in overlay 21 sets only the origin game after the game's own creation, and a wrapper around the capture met-data call (overlays 92 and 227) puts that origin back after the game writes met location, date, level and ball. The two scripts above (`bw_nobanlist.py`, `bw_arceus_typefix.py`) do not include this; the output hashes above are the patch files' targets (before: Black `cac3a0da78f78b0fe659ea54d39b014b36605f0d`, White `f85c9a359f6b46db48e7d4ea42723cac0be3081f`).
+
+| Black gains (caught as White) | White gains (caught as Black) |
+|---|---|
+| Metapod, Butterfree, Misdreavus, Mismagius, Gorebyss, Petilil, Lilligant, Solosis, Duosion, Reuniclus, Rufflet, Braviary | Kakuna, Beedrill, Murkrow, Honchkrow, Huntail, Cottonee, Whimsicott, Gothita, Gothorita, Gothitelle, Vullaby, Mandibuzz |
+| also on more maps: Throh, Sawk, both Basculin forms (143 entries) | also on more maps: Throh, Sawk, both Basculin forms (143 entries) |
+
+Checked: each patch applies to its clean dump and gives the output above; both wrappers and the slot code were run from the patched ROMs in an ARM emulator; a Pokemon built for every placed species, form, map and level passes PKHeX legality as a wild Pokemon of the other version. Not checked: playing it. Not done: the Tornadus / Thundurus roamer (a scripted roamer, not a wild table; Reshiram / Zekrom are story-locked) and swarms. Add-on rows keyed to the older output are unchanged.
+
+The capture wrapper is 58 bytes of Thumb code at arm9 0x0200408C-0x020040C5, in filler of the secure area between the SDK's live `svc; bx lr` stubs (the first build put it at 0x02004700, over one of those stubs; moved 2026-12-08). Boot and catch were then run on melonDS: in each game a wild native Pokemon was caught on the save's own route, and a placed exclusive was caught on a test copy that only points that route at the Route 5 table (zone data, no code change); both were read back and pass PKHeX legality with the right origin game, met location and ball.
+
+Builder: `../block-sources/nds-gen4-5/builders/exclusives-gen5/`.
 
 ## Not in this set
 
@@ -77,6 +124,3 @@ DSi mode with signature checks on; emulators and DS-mode loaders do not check th
 * **Soul Dew, any ability, 6-Pokemon Subway:** not part of the Black 2 / White 2 set this one follows; the party
   sizes stay as in Black 2 / White 2.
 
-## Untested post-game draft (2026-12-01)
-
-`postgame-untested/` holds an **UNTESTED DRAFT**, written and built but never played. A post-game patch tool for the Un-Nerf Black and White ROM: Liberty Garden and Mr. Lock without the event items, recurring legendaries. Nothing above in this README changes. Read `postgame-untested/README.md` first and keep a backup of your save.

@@ -13,6 +13,100 @@ describes each feature.
 running these scripts and diffing the files they change; its README has the layout, the base-file hashes and the
 update caveat.
 
+## Catch every Pokemon (UNTESTED, 2026-12-08)
+
+Part of `azahar-mods/<title id>/all/` (and so of `complete_unnerf.py`) since 2026-12-08: the other game's version
+exclusives are wild where the other game has them and are caught as the other game's Pokemon. Nobody has booted it.
+
+| game | new wild (caught as) | slots |
+|---|---|---|
+| Ultra Sun | Alolan Sandshrew, Manectric, Baltoy, Petilil, Basculin (Blue-Striped), Vullaby, Mandibuzz, Dragalge, Oranguru, Drampa (Ultra Moon) | 203 in 22 packs |
+| Ultra Moon | Alolan Vulpix, Houndoom, Cottonee, Basculin (Red-Striped), Golett, Rufflet, Braviary, Clawitzer, Passimian, Turtonator (Ultra Sun) | 203 in 21 packs |
+
+* Encounter tables `a/0/8/2` (Ultra Sun) / `a/0/8/3` (Ultra Moon): the Sun/Moon rule (`../gen7_sm/README.md`):
+  same table, same row, a slot whose species is in the row twice, else an empty slot with half its counterpart's
+  rate (60 tables). Exclusives are species and form (Basculin's stripes). Where both a day and a night table
+  exist and the night row has no room (5 zones, Passimian/Oranguru), it is wild by day only. One table (Ultra Sun
+  pack 262) takes the level overlap 10-12 (was 9-12).
+* `.code` (1.0 and the 1.2 update): the wild finaliser exits (1.0 VA `0x4BAD30`/`0x4BAD48` Ultra Sun,
+  `0x4BAD38`/`0x4BAD50` Ultra Moon; 1.2 `0x4BCA20`/`0x4BCA38`) go to a 232-byte cave in the `.text` page padding
+  (1.0 VA `0x5B9E00`, 1.2 `0x5BBE00`; clear of the post-game cave) that reads species and form (GetMonsNo,
+  GetFormNo) and sets the other game's id (Ultra Sun 32, Ultra Moon 33) for the listed species/forms; the five
+  PokeGetUtil origin setters (1.0 Ultra Sun `0x4456BC`, `0x446248`, `0x4462C8`, `0x4463AC`, `0x446460`, Ultra Moon
+  4 bytes later; 1.2 `0x4471D8`... / `0x4471DC`...) keep it.
+* New files: `features/exclusives.code.ips|.bps`, `features/exclusives.a-0-8-2.bps` (or `a-0-8-3`),
+  `all/romfs_ext/a/0/8/2.bps` (or `3`); `all/exefs/code.*` now carries the hooks. `update-1.2/` is the wave 3
+  v1.2 Un-Nerf port (`../hacks/gen7_usum/*/update-1.2`) with the hooks and the encounter patch, for a game with
+  the 1.2 update installed; `features/update-1.2/` has the hooks alone for the 1.2 `.code`. BPS only for the
+  483 MB archive.
+* Builder: `block-sources/3ds-gen6-7/builders/exclusives-gen7/` (`pkg7.py` with `cfg-usum.json`).
+
+Proof (static; play-testing waived): the cave in Unicorn with stubs, 272 cases per `.code`, 0 bad; the real
+game functions (species, form, origin getters/setters, PK7 decode/encode) on PKHeX-made Pokemon: 52 cases, 0
+bad, Basculin's own stripe untouched and the other stripe switched. PKHeX legality of every placed
+species/form/level range as the other game's Pokemon (Poke, Great, Ultra Ball): Ultra Sun 21/21, Ultra Moon 20/20;
+negative control with the own game as origin: 35/35 and 34/34 illegal. Both clean dumps baked with
+`complete_unnerf.py`; `.code` and archive in the images match the built files (Ultra Sun image SHA-1
+`6fa2df43448330249848d23a0398eb869411fecb`, Ultra Moon `05481090ffcaf2b9885a3131f8bbccdbfaf2602e`; `.code` after `all` at that point, before trade with yourself (current hashes in the take-all table below): Ultra Sun
+`849a0190918b57b7f7486bc6947698db8b0ebdcd`, Ultra Moon `98fd7489263f21b57d8c516810e6b7ffbf09341c`, 1.2 Ultra Sun
+`4091938148c5f1efab40271b39697ae599a65160`, 1.2 Ultra Moon `fc830c7e8f759abe3f3fd293cac0ed03848133b0`).
+
+Not covered: Ultra Wormhole, Ultra Beasts and other statics, Island Scan, the Supernova/Penumbra hacks (their own
+encounter files).
+
+## Take every choice (UNTESTED, 2026-12-08)
+
+Part of `all` since 2026-12-08 (local branch): Hala offers the two starters you did not pick. Talk to him again
+after you have your own starter (the party needs room); each talk gives the next one. This is the post-game draft's
+`hala` / `hala_zone` design (`block-sources/3ds-gen6-7/builders/postgame/gen67/tools-q7/designs7.py`), applied to the
+clean global scripts (`a/0/9/2`) and to the zone archive on top of the catch-every encounter tables
+(builder: `block-sources/3ds-gen6-7/builders/takeall-gen7/choices7.py`). Every retail instruction is kept in order.
+
+Both archives grow (a/0/9/2 by about 2 KB, the zone archive by a few hundred bytes), so the patches are BPS only and
+`complete_unnerf.py` now rebuilds the RomFS when a file changes size (moving the data and recomputing every hash
+level; with no edits the rebuilt RomFS is byte-identical to the dump's). Files: `all/romfs_ext/a/0/9/2.bps`, the
+zone archive's `all` patch (encounters plus Hala), `features/choices.a-0-9-2.bps`, `features/choices.<zone>.bps`
+(Hala zone script alone). Not done: the Master Ball again; Type: Null and Cosmog
+are single gifts.
+
+Fossils (2026-12-08, same `a/0/9/2` patches): the fossil seller (global script 623, text 531: "Only one per customer") lists all ten fossils in both versions (Ultra Sun alone: Skull, Cover, Helix, Claw, Jaw; Ultra Moon alone: Plume, Armor, Dome, Root, Sail). Retail adds five rows after a `RomGetVersion() == 32` test and five after `== 33`; both tests become `CONST.P.pri 1` (one word each). Each fossil is still one per save (its own flag). An 11-row list has not been seen on screen. Builder: `block-sources/3ds-gen6-7/builders/takeall-gen7/fossil7.py`.
+
+Trade with yourself (2026-12-08, UNTESTED, `all` and `update-1.2` code and `a/0/9/2` patches plus new
+`romfs_ext/a/0/4/0..9.bps` in both): talk again to an in-game trader you have already traded with and say yes to
+"Want to trade with yourself?" (line 62 added to text file 14 in every language GARC). You pick one of your own
+Pokemon, the trade scene runs, the same Pokemon comes back and a trade evolution runs. Same design as Sun/Moon (see
+`../gen7_sm/README.md`): the trader script (global script 14) re-enters the trade with bit 0x80 on the trade index;
+caves after `PokeTradeIsLoaded` and in state 0 of `PokeTradeEvent::Update` load the chosen box or party Pokemon as the
+received one (caves at 0x5B9F00 for 1.0 and 0x5BBF00 for 1.2; the box base is the US/UM save offset 0x4184).
+Builder: `block-sources/3ds-gen6-7/builders/selftrade-gen7/`. Unicorn (`ut_trade7.py`) on all four code files: 16/16.
+
+Checked: each patch re-applied to the clean files; images baked with `complete_unnerf.py` from the clean dumps, with
+`a/0/9/2` and the zone archive equal to the built files, every other RomFS file the dump's or the Un-Nerf's.
+
+| File | SHA-1 |
+|---|---|
+| Ultra Sun 1.0 `a/0/9/2` after `all` (`12AB9E9B`) | `3a06c54261331d5266915094c7ad541a4e163912` |
+| Ultra Sun 1.0 zone archive after `all` (`75947911`) | `1ac3e19747be0060fa4defd1d5e378e278349baa` |
+| Ultra Sun 1.2 `a/0/9/2` after `all` (`AAF3433C`) | `2defb120dab2d326bcab05ad5630be5268204845` |
+| Ultra Moon 1.0 `a/0/9/2` after `all` (`12AB9E9B`) | `3a06c54261331d5266915094c7ad541a4e163912` |
+| Ultra Moon 1.0 zone archive after `all` (`684178B7`) | `c3f658b2e9271b4ea5299c08867b7597ec04b872` |
+| Ultra Moon 1.2 `a/0/9/2` after `all` (`AAF3433C`) | `2defb120dab2d326bcab05ad5630be5268204845` |
+| Ultra Sun 1.0 `.code` after `all` (`FF35ED3B`) | `7ba13b2605b3ea2027883017553678aa558bcc07` |
+| Ultra Moon 1.0 `.code` after `all` (`474A2FF2`) | `8721262162b1093e175e234babf1193c7f3ed15e` |
+| Ultra Sun 1.2 `.code` after `update-1.2` (`894FF0F3`) | `5a7b85b94cc9516707849bd94a555c97b8679e04` |
+| Ultra Moon 1.2 `.code` after `update-1.2` (`F14B6DFD`) | `d27c842968f28aefd5c2889b4b5fdd5d9599a521` |
+| baked `Ultra Sun` image | `897a0ec918ae6ecd1fed99f5c8cc3a290b5ce3c3` |
+| baked `Ultra Moon` image | `a3f8d9639ae81c3491d2e685adb73d1855366079` |
+
 ## Untested post-game draft (2026-12-01)
 
 `postgame-untested/` holds an **UNTESTED DRAFT**, written and built but never played. Azahar mod folders (Un-Nerf plus a post-game code cave): the wormhole and island legendaries, the Tapus and Zygarde recur, gifts repeat. Nothing above in this README changes. Read `postgame-untested/README.md` first and keep a backup of your save.
+
+## Unified default (2026-12-08, UNTESTED in play)
+
+The default folders (`all/`, and `update-1.2/` for Ultra Sun/Ultra Moon 1.2; `v1.0/all` and `v1.2/all` for Sun/Moon) now hold one patch per file with everything folded in: Un-Nerf, catch every Pokemon, Hala's other two starters, both fossil sets, trade with yourself, the post-game (variant `all`; Sun/Moon and Ultra Sun/Ultra Moon have no opt-in rules, so `all-optin` is the same set), LEVEL255, EVTOTAL, FACILITY255, FACILITYHACKMONS (LIVE), REMATCH (LIVE; the rematch tier is min(won rematches, 5): levels 100, 100, 150, 200, 250, 255, then 255) and type-themed hackmons first-fight teams (level 255) for the captains, kahunas, Elite Four and Champion.
+
+- `exefs/code.ips` is longer than the retail `.code` (the LIVE generator region); it needs `exheader.bin.bps` (Azahar; `luma/exheader.bin.bps` for Luma). The old `code.bps` is gone.
+- Builder: `block-sources/3ds-gen6-7/builders/unify-gen7/unify7.py` (switches `--postgame`, `--blocks`, `--rematch-mode`, `--facility-mode`, `--rematch-pick`, `--rematch-source`, `--gymteams`, `--gym-level`); checks in `check7.py`, image bake check in `bake7.py`.
+- `complete_unnerf.py` now applies `exheader.bin.bps` and a `.code` patch that grows the file (.3ds only).
+- The `features/` single patches and the post-game and add-on folders are unchanged.

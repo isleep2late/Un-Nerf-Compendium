@@ -460,4 +460,8 @@ INCLUDE "engine/unc_level255_balance.asm"
 INCLUDE "engine/unc_rematch_tree.asm"
 
 
+IF DEF(UNC_PCEVENTS)
 INCLUDE "engine/events/unc_pc_events.asm"
+ENDC
+
+INCLUDE "engine/link/unnerf_self_trade.asm"

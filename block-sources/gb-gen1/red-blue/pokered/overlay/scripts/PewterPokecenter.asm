@@ -8,7 +8,9 @@ PewterPokecenter_TextPointers:
 	dw_const PewterPokecenterGentlemanText,        TEXT_PEWTERPOKECENTER_GENTLEMAN
 	dw_const PewterPokecenterJigglypuffText,       TEXT_PEWTERPOKECENTER_JIGGLYPUFF
 	dw_const PewterPokecenterLinkReceptionistText, TEXT_PEWTERPOKECENTER_LINK_RECEPTIONIST
+IF DEF(UNC_PCEVENTS)
 	dw_const PewterPokecenterUncDeliveryText, TEXT_PEWTERPOKECENTER_UNC_DELIVERY
+ENDC
 
 PewterPokecenterNurseText:
 	script_pokecenter_nurse
@@ -86,8 +88,10 @@ PewterPokecenterJigglypuffText:
 
 PewterPokecenterLinkReceptionistText:
 	script_cable_club_receptionist
+IF DEF(UNC_PCEVENTS)
 
 PewterPokecenterUncDeliveryText:
 	text_asm
 	farcall UncPCDelivery
 	jp TextScriptEnd
+ENDC

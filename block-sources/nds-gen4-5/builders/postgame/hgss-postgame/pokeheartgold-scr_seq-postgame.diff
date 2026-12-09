@@ -1,0 +1,2405 @@
+--- a/files/fielddata/script/scr_seq/scr_seq_0005_D01R0101.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0005_D01R0101.s
+@@ -10,6 +10,10 @@
+ 	ScrDefEnd
+ 
+ scr_seq_D01R0101_000:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// ball ITEM_PP_MAX FLAG_HIDE_ITEMBALL_D01R0101_PP_MAX
++	ClearFlag FLAG_HIDE_ITEMBALL_D01R0101_PP_MAX
++_pg_tr_end:
+ 	GoToIfUnset FLAG_UNK_189, _001F
+ 	ClearFlag FLAG_UNK_189
+ 	End
+--- a/files/fielddata/script/scr_seq/scr_seq_0011_D03R0103.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0011_D03R0103.s
+@@ -6,6 +6,7 @@
+ 
+ 	ScrDef scr_seq_D03R0103_000
+ 	ScrDef scr_seq_D03R0103_001
++	ScrDef _pg_scr_transition
+ 	ScrDefEnd
+ 
+ scr_seq_D03R0103_001:
+@@ -48,3 +49,11 @@
+ 	SetFlag FLAG_CAUGHT_MEWTWO
+ 	Return
+ 	.balign 4, 0
++
++_pg_scr_transition:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// legend FLAG_HIDE_CERULEAN_CAVE_MEWTWO
++	ClearFlag FLAG_HIDE_CERULEAN_CAVE_MEWTWO
++_pg_tr_end:
++	End
++	.balign 4, 0
+--- a/files/fielddata/script/scr_seq/scr_seq_0014_D11R0105.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0014_D11R0105.s
+@@ -6,6 +6,7 @@
+ 
+ 	ScrDef scr_seq_D11R0105_000
+ 	ScrDef scr_seq_D11R0105_001
++	ScrDef _pg_scr_transition
+ 	ScrDefEnd
+ 
+ scr_seq_D11R0105_001:
+@@ -48,3 +49,11 @@
+ 	SetFlag FLAG_CAUGHT_ARTICUNO
+ 	Return
+ 	.balign 4, 0
++
++_pg_scr_transition:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// legend FLAG_HIDE_SEAFOAM_ISLAND_ARTICUNO
++	ClearFlag FLAG_HIDE_SEAFOAM_ISLAND_ARTICUNO
++_pg_tr_end:
++	End
++	.balign 4, 0
+--- a/files/fielddata/script/scr_seq/scr_seq_0015_D11R0106.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0015_D11R0106.s
+@@ -17,6 +17,10 @@
+ 	ScrDefEnd
+ 
+ scr_seq_D11R0106_009:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// gift FLAG_GOT_TM50_FROM_BLAINE
++	ClearFlag FLAG_GOT_TM50_FROM_BLAINE
++_pg_tr_end:
+ 	GetPhoneBookRematch PHONE_CONTACT_BLAINE, VAR_TEMP_x4001
+ 	Compare VAR_TEMP_x4001, 0
+ 	GoToIfNe _00AB
+--- a/files/fielddata/script/scr_seq/scr_seq_0021_D17R0110.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0021_D17R0110.s
+@@ -24,6 +24,10 @@
+ 	End
+ 
+ scr_seq_D17R0110_003:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// legend FLAG_HIDE_BELL_TOWER_HO_OH
++	ClearFlag FLAG_HIDE_BELL_TOWER_HO_OH
++_pg_tr_end:
+ 	SetVar VAR_TEMP_x4003, 111
+ 	SetFlag FLAG_UNK_105
+ 	End
+--- a/files/fielddata/script/scr_seq/scr_seq_0023_D18R0101.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0023_D18R0101.s
+@@ -8,6 +8,7 @@
+ 	ScrDef scr_seq_D18R0101_001
+ 	ScrDef scr_seq_D18R0101_002
+ 	ScrDef scr_seq_D18R0101_003
++	ScrDef _pg_scr_transition
+ 	ScrDefEnd
+ 
+ scr_seq_D18R0101_003:
+@@ -119,3 +120,11 @@
+ 	SimpleNPCMsg msg_0060_D18R0101_00004
+ 	End
+ 	.balign 4, 0
++
++_pg_scr_transition:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// ball ITEM_HP_UP FLAG_HIDE_ITEMBALL_D18R0101_HP_UP
++	ClearFlag FLAG_HIDE_ITEMBALL_D18R0101_HP_UP
++_pg_tr_end:
++	End
++	.balign 4, 0
+--- a/files/fielddata/script/scr_seq/scr_seq_0024_D18R0102.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0024_D18R0102.s
+@@ -7,6 +7,7 @@
+ 	ScrDef scr_seq_D18R0102_000
+ 	ScrDef scr_seq_D18R0102_001
+ 	ScrDef scr_seq_D18R0102_002
++	ScrDef _pg_scr_transition
+ 	ScrDefEnd
+ 
+ scr_seq_D18R0102_002:
+@@ -266,3 +267,24 @@
+ 	SetFlag FLAG_CAUGHT_SUICUNE
+ 	Return
+ 	.balign 4, 0
++
++_pg_scr_transition:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// legend FLAG_HIDE_BURNED_TOWER_STATIC_SUICUNE
++	Compare VAR_SCENE_ROUTE_25, 3
++	GoToIfNe _pg_tr_0
++	ClearFlag FLAG_HIDE_BURNED_TOWER_STATIC_SUICUNE
++_pg_tr_0:
++	Compare VAR_ROAMER_RAIKOU_STATUS, 0
++	GoToIfEq _pg_tr_0b
++	SetVar VAR_ROAMER_RAIKOU_STATUS, 0
++	CreateRoamer 0
++_pg_tr_0b:
++	Compare VAR_ROAMER_ENTEI_STATUS, 0
++	GoToIfEq _pg_tr_0c
++	SetVar VAR_ROAMER_ENTEI_STATUS, 0
++	CreateRoamer 1
++_pg_tr_0c:
++_pg_tr_end:
++	End
++	.balign 4, 0
+--- a/files/fielddata/script/scr_seq/scr_seq_0031_D23R0103.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0031_D23R0103.s
+@@ -15,6 +15,10 @@
+ 	ScrDefEnd
+ 
+ scr_seq_D23R0103_000:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// gift FLAG_GOT_TM11_FROM_RADIO_TOWER_WOMAN
++	ClearFlag FLAG_GOT_TM11_FROM_RADIO_TOWER_WOMAN
++_pg_tr_end:
+ 	SetFlag FLAG_HIDE_ROCKET_TAKEOVER_1
+ 	SetFlag FLAG_HIDE_ROCKET_TAKEOVER_2
+ 	Compare VAR_SCENE_ROCKET_TAKEOVER, 4
+--- a/files/fielddata/script/scr_seq/scr_seq_0037_D24R0101.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0037_D24R0101.s
+@@ -3,6 +3,7 @@
+ #include "fielddata/script/scr_seq/event_D24R0101.h"
+ #include "msgdata/msg/msg_0072_D24R0101.h"
+ #include "macros/script.inc"
++#include "macros/postgame.inc"
+ 
+ 
+ 	ScrDef scr_seq_D24R0101_000
+@@ -193,13 +194,13 @@
+ 	ScrCmd_609
+ 	LockAll
+ 	GetPartyLeadAlive VAR_TEMP_x4005
+-	FollowerPokeIsEventTrigger EVENT_ARCEUS_MOVIE_GIFT, VAR_TEMP_x4005, VAR_TEMP_x4006
++	PgEventTrigger EVENT_ARCEUS_MOVIE_GIFT, VAR_TEMP_x4005, VAR_TEMP_x4006
+ 	Compare VAR_TEMP_x4006, 0
+ 	GoToIfEq _02DA
+ 	GoTo _02EE
+ 
+ _02DA:
+-	FollowerPokeIsEventTrigger EVENT_ARCEUS_HALL_OF_ORIGIN, VAR_TEMP_x4005, VAR_TEMP_x4007
++	PgEventTrigger EVENT_ARCEUS_HALL_OF_ORIGIN, VAR_TEMP_x4005, VAR_TEMP_x4007
+ 	Compare VAR_TEMP_x4007, 0
+ 	GoToIfEq _0530
+ _02EE:
+--- a/files/fielddata/script/scr_seq/scr_seq_0042_D24R0205.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0042_D24R0205.s
+@@ -3,6 +3,7 @@
+ #include "fielddata/script/scr_seq/event_D24R0205.h"
+ #include "msgdata/msg/msg_0076_D24R0205.h"
+ #include "macros/script.inc"
++#include "macros/postgame.inc"
+ 
+ 
+ 	ScrDef scr_seq_D24R0205_000
+@@ -31,7 +32,7 @@
+ 	GoTo _009D
+ 
+ _0061:
+-	FollowerPokeIsEventTrigger EVENT_ARCEUS_HALL_OF_ORIGIN, VAR_TEMP_x4005, VAR_TEMP_x4007
++	PgEventTrigger EVENT_ARCEUS_HALL_OF_ORIGIN, VAR_TEMP_x4005, VAR_TEMP_x4007
+ 	Compare VAR_TEMP_x4007, 1
+ 	CallIfEq _009F
+ 	NopVar490 VAR_TEMP_x4005
+@@ -39,7 +40,7 @@
+ 	End
+ 
+ _007F:
+-	FollowerPokeIsEventTrigger EVENT_ARCEUS_MOVIE_GIFT, VAR_TEMP_x4005, VAR_TEMP_x4006
++	PgEventTrigger EVENT_ARCEUS_MOVIE_GIFT, VAR_TEMP_x4005, VAR_TEMP_x4006
+ 	Compare VAR_TEMP_x4006, 1
+ 	CallIfEq _009F
+ 	NopVar490 VAR_TEMP_x4005
+--- a/files/fielddata/script/scr_seq/scr_seq_0053_D24R0216.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0053_D24R0216.s
+@@ -3,6 +3,7 @@
+ #include "fielddata/script/scr_seq/event_D24R0216.h"
+ #include "msgdata/msg/msg_0084_D24R0216.h"
+ #include "macros/script.inc"
++#include "macros/postgame.inc"
+ 
+ 
+ 	ScrDef scr_seq_D24R0216_000
+@@ -29,7 +30,7 @@
+ 	GoTo _0095
+ 
+ _0059:
+-	FollowerPokeIsEventTrigger EVENT_ARCEUS_HALL_OF_ORIGIN, VAR_TEMP_x4005, VAR_TEMP_x4007
++	PgEventTrigger EVENT_ARCEUS_HALL_OF_ORIGIN, VAR_TEMP_x4005, VAR_TEMP_x4007
+ 	Compare VAR_TEMP_x4007, 1
+ 	CallIfEq _0097
+ 	NopVar490 VAR_TEMP_x4005
+@@ -37,7 +38,7 @@
+ 	End
+ 
+ _0077:
+-	FollowerPokeIsEventTrigger EVENT_ARCEUS_MOVIE_GIFT, VAR_TEMP_x4005, VAR_TEMP_x4006
++	PgEventTrigger EVENT_ARCEUS_MOVIE_GIFT, VAR_TEMP_x4005, VAR_TEMP_x4006
+ 	Compare VAR_TEMP_x4006, 1
+ 	CallIfEq _0097
+ 	NopVar490 VAR_TEMP_x4005
+--- a/files/fielddata/script/scr_seq/scr_seq_0055_D24R0218.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0055_D24R0218.s
+@@ -3,6 +3,7 @@
+ #include "fielddata/script/scr_seq/event_D24R0218.h"
+ #include "msgdata/msg/msg_0086_D24R0218.h"
+ #include "macros/script.inc"
++#include "macros/postgame.inc"
+ 
+ 
+ 	ScrDef scr_seq_D24R0218_000
+@@ -29,7 +30,7 @@
+ 	GoTo _0095
+ 
+ _0059:
+-	FollowerPokeIsEventTrigger EVENT_ARCEUS_HALL_OF_ORIGIN, VAR_TEMP_x4005, VAR_TEMP_x4007
++	PgEventTrigger EVENT_ARCEUS_HALL_OF_ORIGIN, VAR_TEMP_x4005, VAR_TEMP_x4007
+ 	Compare VAR_TEMP_x4007, 1
+ 	CallIfEq _0097
+ 	NopVar490 VAR_TEMP_x4005
+@@ -37,7 +38,7 @@
+ 	End
+ 
+ _0077:
+-	FollowerPokeIsEventTrigger EVENT_ARCEUS_MOVIE_GIFT, VAR_TEMP_x4005, VAR_TEMP_x4006
++	PgEventTrigger EVENT_ARCEUS_MOVIE_GIFT, VAR_TEMP_x4005, VAR_TEMP_x4006
+ 	Compare VAR_TEMP_x4006, 1
+ 	CallIfEq _0097
+ 	NopVar490 VAR_TEMP_x4005
+--- a/files/fielddata/script/scr_seq/scr_seq_0057_D25R0102.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0057_D25R0102.s
+@@ -5,8 +5,17 @@
+ 
+ 
+ 	ScrDef scr_seq_D25R0102_000
++	ScrDef _pg_scr_transition
+ 	ScrDefEnd
+ 
+ scr_seq_D25R0102_000:
+ 	End
+ 	.balign 4, 0
++
++_pg_scr_transition:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// ball ITEM_TM39 FLAG_HIDE_ITEMBALL_D25R0102_TM39
++	ClearFlag FLAG_HIDE_ITEMBALL_D25R0102_TM39
++_pg_tr_end:
++	End
++	.balign 4, 0
+--- a/files/fielddata/script/scr_seq/scr_seq_0061_D26R0103.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0061_D26R0103.s
+@@ -5,6 +5,7 @@
+ 
+ 
+ 	ScrDef scr_seq_D26R0103_000
++	ScrDef _pg_scr_transition
+ 	ScrDefEnd
+ 
+ scr_seq_D26R0103_000:
+@@ -37,3 +38,11 @@
+ 	End
+ 
+ 	.balign 4, 0
++
++_pg_scr_transition:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// ball ITEM_TM18 FLAG_HIDE_ITEMBALL_D26R0103_TM18
++	ClearFlag FLAG_HIDE_ITEMBALL_D26R0103_TM18
++_pg_tr_end:
++	End
++	.balign 4, 0
+--- a/files/fielddata/script/scr_seq/scr_seq_0063_D27R0103.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0063_D27R0103.s
+@@ -6,6 +6,7 @@
+ 
+ 	ScrDef scr_seq_D27R0103_000
+ 	ScrDef scr_seq_D27R0103_001
++	ScrDef _pg_scr_transition
+ 	ScrDefEnd
+ 
+ scr_seq_D27R0103_000:
+@@ -31,3 +32,11 @@
+ _0051:
+ 	End
+ 	.balign 4, 0
++
++_pg_scr_transition:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// ball ITEM_RARE_CANDY FLAG_HIDE_ITEMBALL_D27R0103_RARE_CANDY
++	ClearFlag FLAG_HIDE_ITEMBALL_D27R0103_RARE_CANDY
++_pg_tr_end:
++	End
++	.balign 4, 0
+--- a/files/fielddata/script/scr_seq/scr_seq_0090_D35R0103.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0090_D35R0103.s
+@@ -19,6 +19,7 @@
+ 	ScrDef scr_seq_D35R0103_012
+ 	ScrDef scr_seq_D35R0103_013
+ 	ScrDef scr_seq_D35R0103_014
++	ScrDef _pg_scr_transition
+ 	ScrDefEnd
+ 
+ scr_seq_D35R0103_002:
+@@ -840,3 +841,11 @@
+ 	ReleaseAll
+ 	End
+ 	.balign 4, 0
++
++_pg_scr_transition:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// ball ITEM_TM46 FLAG_HIDE_ITEMBALL_D35R0103_TM46
++	ClearFlag FLAG_HIDE_ITEMBALL_D35R0103_TM46
++_pg_tr_end:
++	End
++	.balign 4, 0
+--- a/files/fielddata/script/scr_seq/scr_seq_0091_D35R0104.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0091_D35R0104.s
+@@ -16,6 +16,12 @@
+ 	ScrDefEnd
+ 
+ scr_seq_D35R0104_006:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// ball ITEM_PROTEIN FLAG_HIDE_ITEMBALL_D35R0104_PROTEIN
++	ClearFlag FLAG_HIDE_ITEMBALL_D35R0104_PROTEIN
++	// ball ITEM_TM49 FLAG_HIDE_ITEMBALL_D35R0104_TM49
++	ClearFlag FLAG_HIDE_ITEMBALL_D35R0104_TM49
++_pg_tr_end:
+ 	GoToIfNotDefeated TRAINER_TEAM_ROCKET_F_GRUNT_5, _004F
+ 	GoToIfNotDefeated TRAINER_TEAM_ROCKET_GRUNT_19, _004F
+ 	Compare VAR_UNK_40AC, 3
+--- a/files/fielddata/script/scr_seq/scr_seq_0092_D36R0101.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0092_D36R0101.s
+@@ -11,6 +11,7 @@
+ #include "fielddata/script/scr_seq/event_D36R0101.h"
+ #include "msgdata/msg/msg_0115_D36R0101.h"
+ #include "macros/script.inc"
++#include "macros/postgame.inc"
+ 
+ 
+ 	ScrDef scr_seq_D36R0101_000
+@@ -1731,7 +1732,7 @@
+ 	Compare VAR_UNK_412B, 1
+ 	GoToIfEq _1803
+ 	GetPartyLeadAlive VAR_TEMP_x4000
+-	FollowerPokeIsEventTrigger EVENT_SPIKY_EARED_PICHU, VAR_TEMP_x4000, VAR_TEMP_x4001
++	PgEventTrigger EVENT_SPIKY_EARED_PICHU, VAR_TEMP_x4000, VAR_TEMP_x4001
+ 	Compare VAR_TEMP_x4001, 0
+ 	GoToIfNe _17B7
+ 	GoTo _17C1
+@@ -1748,7 +1749,7 @@
+ 	GoToIfGe _1803
+ 	GoToIfUnset FLAG_BEAT_RADIO_TOWER_ROCKETS, _1803
+ 	GetPartyLeadAlive VAR_TEMP_x4006
+-	FollowerPokeIsEventTrigger EVENT_CELEBI, VAR_TEMP_x4006, VAR_TEMP_x4007
++	PgEventTrigger EVENT_CELEBI, VAR_TEMP_x4006, VAR_TEMP_x4007
+ 	Compare VAR_TEMP_x4007, 0
+ 	GoToIfNe _17FD
+ 	GoTo _1803
+--- a/files/fielddata/script/scr_seq/scr_seq_0097_D37R0105.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0097_D37R0105.s
+@@ -9,6 +9,10 @@
+ 	ScrDefEnd
+ 
+ scr_seq_D37R0105_000:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// ball ITEM_TM82 FLAG_HIDE_ITEMBALL_D37R0105_TM82
++	ClearFlag FLAG_HIDE_ITEMBALL_D37R0105_TM82
++_pg_tr_end:
+ 	SetFlag FLAG_HIDE_ROCKET_TAKEOVER_1
+ 	SetFlag FLAG_HIDE_ROCKET_TAKEOVER_2
+ 	Compare VAR_SCENE_ROCKET_TAKEOVER, 4
+--- a/files/fielddata/script/scr_seq/scr_seq_0098_D38R0104.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0098_D38R0104.s
+@@ -5,6 +5,7 @@
+ 
+ 
+ 	ScrDef scr_seq_D38R0104_000
++	ScrDef _pg_scr_transition
+ 	ScrDefEnd
+ 
+ scr_seq_D38R0104_000:
+@@ -69,3 +70,13 @@
+ 	ReleaseAll
+ 	End
+ 	.balign 4, 0
++
++_pg_scr_transition:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// ball ITEM_CARBOS FLAG_HIDE_ITEMBALL_D38R0104_CARBOS
++	ClearFlag FLAG_HIDE_ITEMBALL_D38R0104_CARBOS
++	// ball ITEM_PP_UP FLAG_HIDE_ITEMBALL_D38R0104_PP_UP
++	ClearFlag FLAG_HIDE_ITEMBALL_D38R0104_PP_UP
++_pg_tr_end:
++	End
++	.balign 4, 0
+--- a/files/fielddata/script/scr_seq/scr_seq_0099_D39R0101.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0099_D39R0101.s
+@@ -12,6 +12,12 @@
+ 	ScrDefEnd
+ 
+ scr_seq_D39R0101_001:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// ball ITEM_PROTEIN FLAG_HIDE_ITEMBALL_D39R0101_PROTEIN
++	ClearFlag FLAG_HIDE_ITEMBALL_D39R0101_PROTEIN
++	// ball ITEM_PP_UP FLAG_HIDE_ITEMBALL_D39R0101_PP_UP
++	ClearFlag FLAG_HIDE_ITEMBALL_D39R0101_PP_UP
++_pg_tr_end:
+ 	GoToIfUnset FLAG_UNK_189, _0027
+ 	ClearFlag FLAG_UNK_189
+ 	End
+--- a/files/fielddata/script/scr_seq/scr_seq_0100_D39R0102.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0100_D39R0102.s
+@@ -8,6 +8,7 @@
+ 	ScrDef scr_seq_D39R0102_001
+ 	ScrDef scr_seq_D39R0102_002
+ 	ScrDef scr_seq_D39R0102_003
++	ScrDef _pg_scr_transition
+ 	ScrDefEnd
+ 
+ scr_seq_D39R0102_000:
+@@ -125,3 +126,11 @@
+ 	SetInvisible
+ 	EndMovement
+ 	.balign 4, 0
++
++_pg_scr_transition:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// ball ITEM_IRON FLAG_HIDE_ITEMBALL_D39R0102_IRON
++	ClearFlag FLAG_HIDE_ITEMBALL_D39R0102_IRON
++_pg_tr_end:
++	End
++	.balign 4, 0
+--- a/files/fielddata/script/scr_seq/scr_seq_0102_D40R0102.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0102_D40R0102.s
+@@ -5,8 +5,19 @@
+ 
+ 
+ 	ScrDef scr_seq_D40R0102_000
++	ScrDef _pg_scr_transition
+ 	ScrDefEnd
+ 
+ scr_seq_D40R0102_000:
+ 	End
+ 	.balign 4, 0
++
++_pg_scr_transition:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// ball ITEM_CARBOS FLAG_HIDE_ITEMBALL_D40R0102_CARBOS
++	ClearFlag FLAG_HIDE_ITEMBALL_D40R0102_CARBOS
++	// ball ITEM_CALCIUM FLAG_HIDE_ITEMBALL_D40R0102_CALCIUM
++	ClearFlag FLAG_HIDE_ITEMBALL_D40R0102_CALCIUM
++_pg_tr_end:
++	End
++	.balign 4, 0
+--- a/files/fielddata/script/scr_seq/scr_seq_0104_D40R0107.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0104_D40R0107.s
+@@ -14,6 +14,10 @@
+ 	ScrDefEnd
+ 
+ scr_seq_D40R0107_006:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// legend FLAG_HIDE_WHIRL_ISLAND_LUGIA
++	ClearFlag FLAG_HIDE_WHIRL_ISLAND_LUGIA
++_pg_tr_end:
+ 	SetVar VAR_TEMP_x4003, 111
+ 	SetFlag FLAG_UNK_105
+ 	End
+--- a/files/fielddata/script/scr_seq/scr_seq_0106_D41R0105.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0106_D41R0105.s
+@@ -6,6 +6,7 @@
+ 
+ 	ScrDef scr_seq_D41R0105_000
+ 	ScrDef scr_seq_D41R0105_001
++	ScrDef _pg_scr_transition
+ 	ScrDefEnd
+ 
+ scr_seq_D41R0105_001:
+@@ -48,3 +49,11 @@
+ 	SetFlag FLAG_CAUGHT_MOLTRES
+ 	Return
+ 	.balign 4, 0
++
++_pg_scr_transition:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// legend FLAG_HIDE_MT_SILVER_CAVE_MOLTRES
++	ClearFlag FLAG_HIDE_MT_SILVER_CAVE_MOLTRES
++_pg_tr_end:
++	End
++	.balign 4, 0
+--- a/files/fielddata/script/scr_seq/scr_seq_0109_D43R0102.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0109_D43R0102.s
+@@ -6,6 +6,7 @@
+ 
+ 	ScrDef scr_seq_D43R0102_000
+ 	ScrDef scr_seq_D43R0102_001
++	ScrDef _pg_scr_transition
+ 	ScrDefEnd
+ 
+ scr_seq_D43R0102_000:
+@@ -30,3 +31,11 @@
+ 	WarpIn
+ 	EndMovement
+ 	.balign 4, 0
++
++_pg_scr_transition:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// ball ITEM_HP_UP FLAG_HIDE_ITEMBALL_D43R0102_HP_UP
++	ClearFlag FLAG_HIDE_ITEMBALL_D43R0102_HP_UP
++_pg_tr_end:
++	End
++	.balign 4, 0
+--- a/files/fielddata/script/scr_seq/scr_seq_0110_D43R0103.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0110_D43R0103.s
+@@ -11,6 +11,7 @@
+ 	ScrDef scr_seq_D43R0103_004
+ 	ScrDef scr_seq_D43R0103_005
+ 	ScrDef scr_seq_D43R0103_006
++	ScrDef _pg_scr_transition
+ 	ScrDefEnd
+ 
+ scr_seq_D43R0103_000:
+@@ -286,3 +287,11 @@
+ 	SetInvisible
+ 	EndMovement
+ 	.balign 4, 0
++
++_pg_scr_transition:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// ball ITEM_RARE_CANDY FLAG_HIDE_ITEMBALL_D43R0103_RARE_CANDY
++	ClearFlag FLAG_HIDE_ITEMBALL_D43R0103_RARE_CANDY
++_pg_tr_end:
++	End
++	.balign 4, 0
+--- a/files/fielddata/script/scr_seq/scr_seq_0111_D44R0102.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0111_D44R0102.s
+@@ -13,6 +13,10 @@
+ 	ScrDefEnd
+ 
+ scr_seq_D44R0102_002:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// ball ITEM_CALCIUM FLAG_HIDE_ITEMBALL_D44R0102_CALCIUM
++	ClearFlag FLAG_HIDE_ITEMBALL_D44R0102_CALCIUM
++_pg_tr_end:
+ 	GoToIfUnset FLAG_UNK_189, _002B
+ 	ClearFlag FLAG_UNK_189
+ 	End
+--- a/files/fielddata/script/scr_seq/scr_seq_0115_D46R0101.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0115_D46R0101.s
+@@ -9,6 +9,10 @@
+ 	ScrDefEnd
+ 
+ scr_seq_D46R0101_001:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// ball ITEM_TM77 FLAG_HIDE_ITEMBALL_D46R0101_TM77
++	ClearFlag FLAG_HIDE_ITEMBALL_D46R0101_TM77
++_pg_tr_end:
+ 	CheckRegisteredPhoneNumber PHONE_CONTACT_BUGSY, VAR_TEMP_x4001
+ 	Compare VAR_TEMP_x4001, 1
+ 	GoToIfEq _0047
+--- a/files/fielddata/script/scr_seq/scr_seq_0131_D51R0201.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0131_D51R0201.s
+@@ -3,6 +3,7 @@
+ #include "fielddata/script/scr_seq/event_D51R0201.h"
+ #include "msgdata/msg/msg_0146_D51R0201.h"
+ #include "macros/script.inc"
++#include "macros/postgame.inc"
+ 
+ 
+ 	ScrDef scr_seq_D51R0201_000
+@@ -77,10 +78,10 @@
+ 	Compare VAR_SCENE_SINJOH_MYSTRI_ROOM, 8
+ 	GoToIfEq _0165
+ 	GetPartyLeadAlive VAR_TEMP_x4005
+-	FollowerPokeIsEventTrigger EVENT_ARCEUS_MOVIE_GIFT, VAR_TEMP_x4005, VAR_TEMP_x4006
++	PgEventTrigger EVENT_ARCEUS_MOVIE_GIFT, VAR_TEMP_x4005, VAR_TEMP_x4006
+ 	Compare VAR_TEMP_x4006, 1
+ 	GoToIfEq _011A
+-	FollowerPokeIsEventTrigger EVENT_ARCEUS_HALL_OF_ORIGIN, VAR_TEMP_x4005, VAR_TEMP_x4007
++	PgEventTrigger EVENT_ARCEUS_HALL_OF_ORIGIN, VAR_TEMP_x4005, VAR_TEMP_x4007
+ 	Compare VAR_TEMP_x4007, 1
+ 	GoToIfEq _011A
+ 	NPCMsg msg_0146_D51R0201_00024
+@@ -439,10 +440,10 @@
+ 	GetPartyLeadAlive VAR_TEMP_x4000
+ 	Compare VAR_UNK_4102, 1
+ 	GoToIfNe _05B2
+-	FollowerPokeIsEventTrigger EVENT_ARCEUS_HALL_OF_ORIGIN, VAR_TEMP_x4000, VAR_SPECIAL_RESULT
++	PgEventTrigger EVENT_ARCEUS_HALL_OF_ORIGIN, VAR_TEMP_x4000, VAR_SPECIAL_RESULT
+ 	Compare VAR_SPECIAL_RESULT, 1
+ 	GoToIfEq _0605
+-	FollowerPokeIsEventTrigger EVENT_ARCEUS_MOVIE_GIFT, VAR_TEMP_x4000, VAR_SPECIAL_RESULT
++	PgEventTrigger EVENT_ARCEUS_MOVIE_GIFT, VAR_TEMP_x4000, VAR_SPECIAL_RESULT
+ 	Compare VAR_SPECIAL_RESULT, 1
+ 	GoToIfEq _060D
+ 	GoTo _0615
+@@ -453,10 +454,10 @@
+ _05B2:
+ 	Compare VAR_UNK_4102, 2
+ 	GoToIfNe _05F3
+-	FollowerPokeIsEventTrigger EVENT_ARCEUS_MOVIE_GIFT, VAR_TEMP_x4000, VAR_SPECIAL_RESULT
++	PgEventTrigger EVENT_ARCEUS_MOVIE_GIFT, VAR_TEMP_x4000, VAR_SPECIAL_RESULT
+ 	Compare VAR_SPECIAL_RESULT, 1
+ 	GoToIfEq _0605
+-	FollowerPokeIsEventTrigger EVENT_ARCEUS_HALL_OF_ORIGIN, VAR_TEMP_x4000, VAR_SPECIAL_RESULT
++	PgEventTrigger EVENT_ARCEUS_HALL_OF_ORIGIN, VAR_TEMP_x4000, VAR_SPECIAL_RESULT
+ 	Compare VAR_SPECIAL_RESULT, 1
+ 	GoToIfEq _060D
+ 	GoTo _0615
+@@ -751,7 +752,7 @@
+ 	Compare VAR_SCENE_SINJOH_MYSTRI_ROOM, 14
+ 	GoToIfEq _0AAA
+ 	GetPartyLeadAlive VAR_TEMP_x4005
+-	FollowerPokeIsEventTrigger EVENT_ARCEUS_MOVIE_GIFT, VAR_TEMP_x4005, VAR_TEMP_x4006
++	PgEventTrigger EVENT_ARCEUS_MOVIE_GIFT, VAR_TEMP_x4005, VAR_TEMP_x4006
+ 	Compare VAR_TEMP_x4006, 1
+ 	GoToIfNe _0AA0
+ 	SetVar VAR_UNK_4102, 1
+--- a/files/fielddata/script/scr_seq/scr_seq_0133_D52R0101.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0133_D52R0101.s
+@@ -10,6 +10,17 @@
+ 	ScrDefEnd
+ 
+ scr_seq_D52R0101_001:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// tower FLAG_HIDE_EMBEDDED_TOWER_GROUDON
++	ClearFlag FLAG_BEAT_OR_ESCAPED_FROM_GROUDON_OR_KYOGRE
++	Compare VAR_SCENE_EMBEDDED_TOWER, 4
++	GoToIfLt _pg_tr_0
++	GetGameVersion VAR_TEMP_x4000
++	Compare VAR_TEMP_x4000, 7
++	GoToIfEq _0040
++	GoTo _004A
++_pg_tr_0:
++_pg_tr_end:
+ 	Compare VAR_SCENE_EMBEDDED_TOWER, 4
+ 	GoToIfGe _007C
+ 	GetGameVersion VAR_TEMP_x4000
+@@ -85,7 +96,10 @@
+ 	End
+ 
+ _00FB:
++	Compare VAR_SCENE_EMBEDDED_TOWER, 4
++	GoToIfGe _pg_tower_keep
+ 	SetVar VAR_SCENE_EMBEDDED_TOWER, 4
++_pg_tower_keep:
+ 	SetFlag FLAG_CAUGHT_GROUDON
+ 	ClearFlag FLAG_HIDE_EMBEDDED_TOWER_GROUDON_HIKER
+ 	ShowPerson obj_D52R0101_mount_2
+--- a/files/fielddata/script/scr_seq/scr_seq_0134_D52R0102.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0134_D52R0102.s
+@@ -10,6 +10,17 @@
+ 	ScrDefEnd
+ 
+ scr_seq_D52R0102_001:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// tower FLAG_HIDE_EMBEDDED_TOWER_KYOGRE
++	ClearFlag FLAG_BEAT_OR_ESCAPED_FROM_GROUDON_OR_KYOGRE
++	Compare VAR_SCENE_EMBEDDED_TOWER, 4
++	GoToIfLt _pg_tr_0
++	GetGameVersion VAR_TEMP_x4000
++	Compare VAR_TEMP_x4000, 7
++	GoToIfNe _0040
++	GoTo _004A
++_pg_tr_0:
++_pg_tr_end:
+ 	Compare VAR_SCENE_EMBEDDED_TOWER, 4
+ 	GoToIfGe _007C
+ 	GetGameVersion VAR_TEMP_x4000
+@@ -85,7 +96,10 @@
+ 	End
+ 
+ _00FB:
++	Compare VAR_SCENE_EMBEDDED_TOWER, 4
++	GoToIfGe _pg_tower_keep
+ 	SetVar VAR_SCENE_EMBEDDED_TOWER, 4
++_pg_tower_keep:
+ 	SetFlag FLAG_CAUGHT_KYOGRE
+ 	ClearFlag FLAG_HIDE_EMBEDDED_TOWER_KYOGRE_HIKER
+ 	ShowPerson obj_D52R0102_mount_2
+--- a/files/fielddata/script/scr_seq/scr_seq_0135_D52R0103.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0135_D52R0103.s
+@@ -20,6 +20,10 @@
+ 	End
+ 
+ scr_seq_D52R0103_003:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// legend FLAG_HIDE_EMBEDDED_TOWER_RAYQUAZA
++	ClearFlag FLAG_HIDE_EMBEDDED_TOWER_RAYQUAZA
++_pg_tr_end:
+ 	Compare VAR_SCENE_EMBEDDED_TOWER, 7
+ 	GoToIfGe _003C
+ 	ClearFlag FLAG_HIDE_EMBEDDED_TOWER_RAYQUAZA
+--- a/files/fielddata/script/scr_seq/scr_seq_0139_EVERYWHERE.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0139_EVERYWHERE.s
+@@ -5,8 +5,39 @@
+ 
+ 
+ 	ScrDef scr_seq_EVERYWHERE_000
++	ScrDef _pg_scr_transition
+ 	ScrDefEnd
+ 
+ scr_seq_EVERYWHERE_000:
+ 	End
+ 	.balign 4, 0
++
++_pg_scr_transition:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// ball ITEM_TM56 FLAG_HIDE_ITEMBALL_D05R0101_TM56
++	ClearFlag FLAG_HIDE_ITEMBALL_D05R0101_TM56
++	// ball ITEM_IRON FLAG_HIDE_ITEMBALL_D38R0102_IRON
++	ClearFlag FLAG_HIDE_ITEMBALL_D38R0102_IRON
++	// ball ITEM_RARE_CANDY FLAG_HIDE_ITEMBALL_D38R0103_RARE_CANDY
++	ClearFlag FLAG_HIDE_ITEMBALL_D38R0103_RARE_CANDY
++	// ball ITEM_PP_UP FLAG_HIDE_ITEMBALL_D17R0104_PP_UP
++	ClearFlag FLAG_HIDE_ITEMBALL_D17R0104_PP_UP
++	// ball ITEM_RARE_CANDY FLAG_HIDE_ITEMBALL_D17R0105_RARE_CANDY
++	ClearFlag FLAG_HIDE_ITEMBALL_D17R0105_RARE_CANDY
++	// ball ITEM_HP_UP FLAG_HIDE_ITEMBALL_D17R0109_HP_UP
++	ClearFlag FLAG_HIDE_ITEMBALL_D17R0109_HP_UP
++	// ball ITEM_PP_UP FLAG_HIDE_ITEMBALL_D03R0102_PP_UP
++	ClearFlag FLAG_HIDE_ITEMBALL_D03R0102_PP_UP
++	// ball ITEM_IRON FLAG_HIDE_ITEMBALL_D05R0102_IRON
++	ClearFlag FLAG_HIDE_ITEMBALL_D05R0102_IRON
++	// ball ITEM_PP_UP FLAG_HIDE_ITEMBALL_D05R0102_PP_UP
++	ClearFlag FLAG_HIDE_ITEMBALL_D05R0102_PP_UP
++	// ball ITEM_CALCIUM FLAG_HIDE_ITEMBALL_D41R0106_CALCIUM
++	ClearFlag FLAG_HIDE_ITEMBALL_D41R0106_CALCIUM
++	// ball ITEM_PROTEIN FLAG_HIDE_ITEMBALL_D41R0106_PROTEIN
++	ClearFlag FLAG_HIDE_ITEMBALL_D41R0106_PROTEIN
++	// ball ITEM_RARE_CANDY FLAG_HIDE_ITEMBALL_D40R0106_RARE_CANDY
++	ClearFlag FLAG_HIDE_ITEMBALL_D40R0106_RARE_CANDY
++_pg_tr_end:
++	End
++	.balign 4, 0
+--- a/files/fielddata/script/scr_seq/scr_seq_0144.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0144.s
+@@ -2,6 +2,7 @@
+ #include "fielddata/script/scr_seq/event_0144.h"
+ #include "msgdata/msg/msg_0209.h"
+ #include "macros/script.inc"
++#include "macros/postgame.inc"
+ 
+ 
+ 	ScrDef scr_seq_0144_000
+@@ -26,6 +27,7 @@
+ 	Compare VAR_MYSTERY_GIFT_CHECK, FALSE
+ 	GoToIfNe _0056
+ 	SetFlag FLAG_HIDE_MYSTERY_GIFT_DELIVERYMAN
++	Call _pg_dm_vis
+ 	GoTo _005A
+ 
+ _0056:
+@@ -50,6 +52,7 @@
+ 	Compare VAR_MYSTERY_GIFT_CHECK, FALSE
+ 	GoToIfNe _00A4
+ 	SetFlag FLAG_HIDE_MYSTERY_GIFT_DELIVERYMAN
++	Call _pg_dm_vis
+ 	GoTo _00A8
+ 
+ _00A4:
+@@ -108,9 +111,7 @@
+ 	GoTo _0178
+ 
+ _016D:
+-	NPCMsg msg_0209_00003
+-	WaitButton
+-	GoTo _0178
++	GoTo _pg_dm_talk
+ 
+ _0178:
+ 	CloseMsg
+@@ -180,4 +181,152 @@
+ 	CloseMsg
+ 	ReleaseAll
+ 	End
++
++_pg_dm_vis:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_dm_vis_end
++	Call _pg_dm_pending
++	Compare VAR_TEMP_x4003, 0
++	GoToIfEq _pg_dm_vis_end
++	ClearFlag FLAG_HIDE_MYSTERY_GIFT_DELIVERYMAN
++_pg_dm_vis_end:
++	Return
++
++_pg_dm_pending:
++	SetVar VAR_TEMP_x4003, 1
++	GoToIfUnset PGF_ENIGMA_STONE, _pg_dm_pending_end
++#if PG_CELEBI_GIFT
++	GoToIfUnset PGF_CELEBI, _pg_dm_pending_end
++#endif
++#if PG_JIRACHI_GIFT
++	GoToIfUnset PGF_JIRACHI, _pg_dm_pending_end
++#endif
++	GoToIfUnset PGF_MANAPHY_EGG, _pg_dm_pending_end
++#if PG_ARCEUS_GIFT
++	GoToIfUnset PGF_ARCEUS, _pg_dm_pending_end
++#endif
++	SetVar VAR_TEMP_x4003, 0
++_pg_dm_pending_end:
++	Return
++
++_pg_dm_greet:
++	ScrCmd_379 VAR_SPECIAL_RESULT
++	BufferPlayersName 0
++	Compare VAR_SPECIAL_RESULT, 0
++	GoToIfNe _pg_dm_greet_1
++	NPCMsg msg_0209_00000
++	Return
++
++_pg_dm_greet_1:
++	Compare VAR_SPECIAL_RESULT, 1
++	GoToIfNe _pg_dm_greet_2
++	NPCMsg msg_0209_00001
++	Return
++
++_pg_dm_greet_2:
++	NPCMsg msg_0209_00002
++	Return
++
++_pg_dm_talk:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_dm_none
++	GoToIfUnset PGF_ENIGMA_STONE, _pg_dm_enigma
++#if PG_CELEBI_GIFT
++	GoToIfUnset PGF_CELEBI, _pg_dm_celebi
++#endif
++#if PG_JIRACHI_GIFT
++	GoToIfUnset PGF_JIRACHI, _pg_dm_jirachi
++#endif
++	GoToIfUnset PGF_MANAPHY_EGG, _pg_dm_manaphy
++#if PG_ARCEUS_GIFT
++	GoToIfUnset PGF_ARCEUS, _pg_dm_arceus
++#endif
++_pg_dm_none:
++	NPCMsg msg_0209_00003
++	WaitButton
++	GoTo _0178
++
++_pg_dm_enigma:
++	Call _pg_dm_greet
++	HasSpaceForItem ITEM_ENIGMA_STONE, 1, VAR_SPECIAL_RESULT
++	Compare VAR_SPECIAL_RESULT, 0
++	GoToIfEq _pg_dm_bagfull
++	GiveItem ITEM_ENIGMA_STONE, 1, VAR_SPECIAL_RESULT
++	SetVar VAR_UNK_4043, 0x06F2
++	SetFlag PGF_ENIGMA_STONE
++	PlayFanfare SEQ_ME_ITEM
++	BufferPlayersName 0
++	BufferItemName 1, ITEM_ENIGMA_STONE
++	NPCMsg msg_0209_00009
++	WaitFanfare
++	GoTo _pg_dm_done
++
++_pg_dm_bagfull:
++	BufferItemName 0, ITEM_ENIGMA_STONE
++	NPCMsg msg_0209_00005
++	WaitButton
++	GoTo _0178
++
++_pg_dm_partyfull:
++	NPCMsg msg_0209_00004
++	WaitButton
++	GoTo _0178
++
++#if PG_CELEBI_GIFT
++_pg_dm_celebi:
++	Call _pg_dm_greet
++	GetPartyCount VAR_SPECIAL_RESULT
++	Compare VAR_SPECIAL_RESULT, 6
++	GoToIfGe _pg_dm_partyfull
++	GiveMon SPECIES_CELEBI, 30, 0, 0, 0, VAR_SPECIAL_RESULT
++	SetFlag PGF_CELEBI
++	SetVar VAR_TEMP_x4002, SPECIES_CELEBI
++	GoTo _pg_dm_mon_msg
++#endif
++
++#if PG_JIRACHI_GIFT
++_pg_dm_jirachi:
++	Call _pg_dm_greet
++	GetPartyCount VAR_SPECIAL_RESULT
++	Compare VAR_SPECIAL_RESULT, 6
++	GoToIfGe _pg_dm_partyfull
++	GiveMon SPECIES_JIRACHI, 5, 0, 0, 0, VAR_SPECIAL_RESULT
++	SetFlag PGF_JIRACHI
++	SetVar VAR_TEMP_x4002, SPECIES_JIRACHI
++	GoTo _pg_dm_mon_msg
++#endif
++
++#if PG_ARCEUS_GIFT
++_pg_dm_arceus:
++	Call _pg_dm_greet
++	GetPartyCount VAR_SPECIAL_RESULT
++	Compare VAR_SPECIAL_RESULT, 6
++	GoToIfGe _pg_dm_partyfull
++	GiveMon SPECIES_ARCEUS, 80, 0, 0, 0, VAR_SPECIAL_RESULT
++	SetFlag PGF_ARCEUS
++	SetVar VAR_TEMP_x4002, SPECIES_ARCEUS
++	GoTo _pg_dm_mon_msg
++#endif
++
++_pg_dm_manaphy:
++	Call _pg_dm_greet
++	GetPartyCount VAR_SPECIAL_RESULT
++	Compare VAR_SPECIAL_RESULT, 6
++	GoToIfGe _pg_dm_partyfull
++	GiveEgg SPECIES_MANAPHY, 9
++	SetFlag PGF_MANAPHY_EGG
++	PlayFanfare SEQ_ME_ITEM
++	BufferPlayersName 0
++	NPCMsg msg_0209_00013
++	WaitFanfare
++	GoTo _pg_dm_done
++
++_pg_dm_mon_msg:
++	PlayFanfare SEQ_ME_ITEM
++	BufferPlayersName 0
++	BufferSpeciesName 1, VAR_TEMP_x4002, 0, 0
++	NPCMsg msg_0209_00007
++	WaitFanfare
++_pg_dm_done:
++	NPCMsg msg_0209_00020
++	WaitButton
++	GoTo _0178
+ 	.balign 4, 0
+--- a/files/fielddata/script/scr_seq/scr_seq_0170_R02R0101.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0170_R02R0101.s
+@@ -5,9 +5,18 @@
+ 
+ 
+ 	ScrDef scr_seq_R02R0101_000
++	ScrDef _pg_scr_transition
+ 	ScrDefEnd
+ 
+ scr_seq_R02R0101_000:
+ 	TrainerTipsEx SIGNPOST_TYPE_LANDMARK, msg_0321_R02R0101_00000
+ 	End
+ 	.balign 4, 0
++
++_pg_scr_transition:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// ball ITEM_CARBOS FLAG_HIDE_ITEMBALL_R02R0101_CARBOS
++	ClearFlag FLAG_HIDE_ITEMBALL_R02R0101_CARBOS
++_pg_tr_end:
++	End
++	.balign 4, 0
+--- a/files/fielddata/script/scr_seq/scr_seq_0178_R04.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0178_R04.s
+@@ -5,9 +5,18 @@
+ 
+ 
+ 	ScrDef scr_seq_R04_000
++	ScrDef _pg_scr_transition
+ 	ScrDefEnd
+ 
+ scr_seq_R04_000:
+ 	TrainerTipsEx SIGNPOST_TYPE_LANDMARK, msg_0328_R04_00000
+ 	End
+ 	.balign 4, 0
++
++_pg_scr_transition:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// ball ITEM_HP_UP FLAG_HIDE_ITEMBALL_R04_HP_UP
++	ClearFlag FLAG_HIDE_ITEMBALL_R04_HP_UP
++_pg_tr_end:
++	End
++	.balign 4, 0
+--- a/files/fielddata/script/scr_seq/scr_seq_0181_R05R0202.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0181_R05R0202.s
+@@ -9,6 +9,10 @@
+ 	ScrDefEnd
+ 
+ scr_seq_R05R0202_001:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// gift FLAG_UNK_164
++	ClearFlag FLAG_UNK_164
++_pg_tr_end:
+ 	SetVar VAR_TEMP_x4000, 0
+ 	End
+ 
+--- a/files/fielddata/script/scr_seq/scr_seq_0184_R06.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0184_R06.s
+@@ -6,6 +6,7 @@
+ 
+ 	ScrDef scr_seq_R06_000
+ 	ScrDef scr_seq_R06_001
++	ScrDef _pg_scr_transition
+ 	ScrDefEnd
+ 
+ scr_seq_R06_000:
+@@ -16,3 +17,11 @@
+ 	TrainerTipsEx SIGNPOST_TYPE_LANDMARK, msg_0334_R06_00001
+ 	End
+ 	.balign 4, 0
++
++_pg_scr_transition:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// ball ITEM_TM62 FLAG_HIDE_ITEMBALL_R06_TM62
++	ClearFlag FLAG_HIDE_ITEMBALL_R06_TM62
++_pg_tr_end:
++	End
++	.balign 4, 0
+--- a/files/fielddata/script/scr_seq/scr_seq_0190_R09.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0190_R09.s
+@@ -5,9 +5,18 @@
+ 
+ 
+ 	ScrDef scr_seq_R09_000
++	ScrDef _pg_scr_transition
+ 	ScrDefEnd
+ 
+ scr_seq_R09_000:
+ 	DirectionSignpostEx SIGNPOST_TYPE_ARROW, 1, msg_0340_R09_00000
+ 	End
+ 	.balign 4, 0
++
++_pg_scr_transition:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// ball ITEM_TM91 FLAG_HIDE_ITEMBALL_R09_TM91
++	ClearFlag FLAG_HIDE_ITEMBALL_R09_TM91
++_pg_tr_end:
++	End
++	.balign 4, 0
+--- a/files/fielddata/script/scr_seq/scr_seq_0191_R10.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0191_R10.s
+@@ -24,6 +24,14 @@
+ 	End
+ 
+ scr_seq_R10_001:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// legend FLAG_HIDE_ROUTE_10_ZAPDOS
++	CheckBadge BADGE_EARTH, VAR_TEMP_x4004
++	Compare VAR_TEMP_x4004, 1
++	GoToIfNe _pg_tr_0
++	ClearFlag FLAG_HIDE_ROUTE_10_ZAPDOS
++_pg_tr_0:
++_pg_tr_end:
+ 	CheckBadge BADGE_EARTH, VAR_TEMP_x4004
+ 	Compare VAR_TEMP_x4004, 1
+ 	GoToIfEq _0052
+--- a/files/fielddata/script/scr_seq/scr_seq_0194_R10R0101.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0194_R10R0101.s
+@@ -5,9 +5,18 @@
+ 
+ 
+ 	ScrDef scr_seq_R10R0101_000
++	ScrDef _pg_scr_transition
+ 	ScrDefEnd
+ 
+ scr_seq_R10R0101_000:
+ 	DirectionSignpostEx SIGNPOST_TYPE_ARROW, 3, msg_0343_R10R0101_00000
+ 	End
+ 	.balign 4, 0
++
++_pg_scr_transition:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// ball ITEM_TM69 FLAG_HIDE_ITEMBALL_R10R0101_TM69
++	ClearFlag FLAG_HIDE_ITEMBALL_R10R0101_TM69
++_pg_tr_end:
++	End
++	.balign 4, 0
+--- a/files/fielddata/script/scr_seq/scr_seq_0197_R11.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0197_R11.s
+@@ -8,6 +8,7 @@
+ 	ScrDef scr_seq_R11_001
+ 	ScrDef scr_seq_R11_002
+ 	ScrDef scr_seq_R11_003
++	ScrDef _pg_scr_transition
+ 	ScrDefEnd
+ 
+ scr_seq_R11_001:
+@@ -75,3 +76,11 @@
+ 	TrainerTipsEx SIGNPOST_TYPE_LANDMARK, msg_0346_R11_00001
+ 	End
+ 	.balign 4, 0
++
++_pg_scr_transition:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// ball ITEM_TM86 FLAG_HIDE_ITEMBALL_R11_TM86
++	ClearFlag FLAG_HIDE_ITEMBALL_R11_TM86
++_pg_tr_end:
++	End
++	.balign 4, 0
+--- a/files/fielddata/script/scr_seq/scr_seq_0199_R12.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0199_R12.s
+@@ -13,6 +13,14 @@
+ 	ScrDefEnd
+ 
+ scr_seq_R12_001:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// ball ITEM_CALCIUM FLAG_HIDE_ITEMBALL_R12_CALCIUM
++	ClearFlag FLAG_HIDE_ITEMBALL_R12_CALCIUM
++	// legend FLAG_HIDE_ROUTE_12_SNORLAX
++	GoToIfUnset FLAG_SNORLAX_MEET, _pg_tr_1
++	ClearFlag FLAG_HIDE_ROUTE_12_SNORLAX
++_pg_tr_1:
++_pg_tr_end:
+ 	GoToIfUnset FLAG_UNK_189, _002B
+ 	ClearFlag FLAG_UNK_189
+ 	End
+--- a/files/fielddata/script/scr_seq/scr_seq_0203_R15.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0203_R15.s
+@@ -5,9 +5,18 @@
+ 
+ 
+ 	ScrDef scr_seq_R15_000
++	ScrDef _pg_scr_transition
+ 	ScrDefEnd
+ 
+ scr_seq_R15_000:
+ 	DirectionSignpostEx SIGNPOST_TYPE_ARROW, 10, msg_0352_R15_00000
+ 	End
+ 	.balign 4, 0
++
++_pg_scr_transition:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// ball ITEM_PP_UP FLAG_HIDE_ITEMBALL_R15_PP_UP
++	ClearFlag FLAG_HIDE_ITEMBALL_R15_PP_UP
++_pg_tr_end:
++	End
++	.balign 4, 0
+--- a/files/fielddata/script/scr_seq/scr_seq_0216_R25.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0216_R25.s
+@@ -17,6 +17,10 @@
+ 	ScrDefEnd
+ 
+ scr_seq_R25_003:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// ball ITEM_PROTEIN FLAG_HIDE_ITEMBALL_R25_PROTEIN
++	ClearFlag FLAG_HIDE_ITEMBALL_R25_PROTEIN
++_pg_tr_end:
+ 	GoToIfUnset FLAG_UNK_189, _003B
+ 	ClearFlag FLAG_UNK_189
+ 	End
+--- a/files/fielddata/script/scr_seq/scr_seq_0221_R27.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0221_R27.s
+@@ -12,6 +12,12 @@
+ 	ScrDefEnd
+ 
+ scr_seq_R27_003:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// ball ITEM_RARE_CANDY FLAG_HIDE_ITEMBALL_R27_RARE_CANDY
++	ClearFlag FLAG_HIDE_ITEMBALL_R27_RARE_CANDY
++	// ball ITEM_TM02 FLAG_HIDE_ITEMBALL_R27_TM02
++	ClearFlag FLAG_HIDE_ITEMBALL_R27_TM02
++_pg_tr_end:
+ 	GoToIfSet FLAG_UNK_168, _0026
+ 	ScrCmd_804 1
+ 	End
+--- a/files/fielddata/script/scr_seq/scr_seq_0222_R27R0101.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0222_R27R0101.s
+@@ -5,6 +5,7 @@
+ 
+ 
+ 	ScrDef scr_seq_R27R0101_000
++	ScrDef _pg_scr_transition
+ 	ScrDefEnd
+ 
+ scr_seq_R27R0101_000:
+@@ -41,3 +42,11 @@
+ 	ReleaseAll
+ 	End
+ 	.balign 4, 0
++
++_pg_scr_transition:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// gift FLAG_GOT_TM37_FROM_ROUTE_27_WOMAN
++	ClearFlag FLAG_GOT_TM37_FROM_ROUTE_27_WOMAN
++_pg_tr_end:
++	End
++	.balign 4, 0
+--- a/files/fielddata/script/scr_seq/scr_seq_0224_R28R0101.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0224_R28R0101.s
+@@ -7,6 +7,7 @@
+ 	ScrDef scr_seq_R28R0101_000
+ 	ScrDef scr_seq_R28R0101_001
+ 	ScrDef scr_seq_R28R0101_002
++	ScrDef _pg_scr_transition
+ 	ScrDefEnd
+ 
+ scr_seq_R28R0101_002:
+@@ -118,3 +119,11 @@
+ 	WaitCry
+ 	End
+ 	.balign 4, 0
++
++_pg_scr_transition:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// gift FLAG_GOT_TM47_FROM_ROUTE_28_CELEBRITY
++	ClearFlag FLAG_GOT_TM47_FROM_ROUTE_28_CELEBRITY
++_pg_tr_end:
++	End
++	.balign 4, 0
+--- a/files/fielddata/script/scr_seq/scr_seq_0232_R32.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0232_R32.s
+@@ -17,6 +17,12 @@
+ 	ScrDefEnd
+ 
+ scr_seq_R32_004:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// ball ITEM_TM09 FLAG_HIDE_ITEMBALL_R32_TM09
++	ClearFlag FLAG_HIDE_ITEMBALL_R32_TM09
++	// gift FLAG_GOT_TM05_FROM_ROUTE_32_MAN
++	ClearFlag FLAG_GOT_TM05_FROM_ROUTE_32_MAN
++_pg_tr_end:
+ 	GoToIfUnset FLAG_UNK_189, _003B
+ 	ClearFlag FLAG_UNK_189
+ 	End
+--- a/files/fielddata/script/scr_seq/scr_seq_0237_R34.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0237_R34.s
+@@ -20,6 +20,10 @@
+ 	ScrDefEnd
+ 
+ scr_seq_R34_000:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// ball ITEM_TM63 FLAG_HIDE_ITEMBALL_R34_TM63
++	ClearFlag FLAG_HIDE_ITEMBALL_R34_TM63
++_pg_tr_end:
+ 	GetFriendSprite VAR_OBJ_0
+ 	CheckDaycareEgg VAR_TEMP_x4000
+ 	Compare VAR_TEMP_x4000, 0
+--- a/files/fielddata/script/scr_seq/scr_seq_0240_R35.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0240_R35.s
+@@ -12,6 +12,10 @@
+ 	ScrDefEnd
+ 
+ scr_seq_R35_001:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// ball ITEM_TM66 FLAG_HIDE_ITEMBALL_R35_TM66
++	ClearFlag FLAG_HIDE_ITEMBALL_R35_TM66
++_pg_tr_end:
+ 	GoToIfUnset FLAG_UNK_189, _0027
+ 	ClearFlag FLAG_UNK_189
+ 	End
+--- a/files/fielddata/script/scr_seq/scr_seq_0243_R36.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0243_R36.s
+@@ -19,6 +19,10 @@
+ 	ScrDefEnd
+ 
+ scr_seq_R36_002:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// legend FLAG_HIDE_ROUTE_36_SUDOWOODO
++	ClearFlag FLAG_HIDE_ROUTE_36_SUDOWOODO
++_pg_tr_end:
+ 	GetWeekday VAR_TEMP_x4000
+ 	Compare VAR_TEMP_x4000, 4
+ 	GoToIfNe _0049
+--- a/files/fielddata/script/scr_seq/scr_seq_0249_R39.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0249_R39.s
+@@ -15,6 +15,10 @@
+ 	ScrDefEnd
+ 
+ scr_seq_R39_001:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// ball ITEM_TM60 FLAG_HIDE_ITEMBALL_R39_TM60
++	ClearFlag FLAG_HIDE_ITEMBALL_R39_TM60
++_pg_tr_end:
+ 	GoToIfUnset FLAG_UNK_189, _0033
+ 	ClearFlag FLAG_UNK_189
+ 	End
+--- a/files/fielddata/script/scr_seq/scr_seq_0252_R42.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0252_R42.s
+@@ -10,6 +10,7 @@
+ 	ScrDef scr_seq_R42_003
+ 	ScrDef scr_seq_R42_004
+ 	ScrDef scr_seq_R42_005
++	ScrDef _pg_scr_transition
+ 	ScrDefEnd
+ 
+ scr_seq_R42_000:
+@@ -286,3 +287,11 @@
+ 	DirectionSignpostEx SIGNPOST_TYPE_ARROW, 2, msg_0399_R42_00003
+ 	End
+ 	.balign 4, 0
++
++_pg_scr_transition:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// ball ITEM_TM65 FLAG_HIDE_ITEMBALL_R42_TM65
++	ClearFlag FLAG_HIDE_ITEMBALL_R42_TM65
++_pg_tr_end:
++	End
++	.balign 4, 0
+--- a/files/fielddata/script/scr_seq/scr_seq_0272_D03R0103_hdr.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0272_D03R0103_hdr.s
+@@ -1,11 +1,12 @@
+-#include "constants/scrcmd.h"
+-#include "fielddata/script/scr_seq/event_D03R0103.h"
+-#include "constants/init_script_types.h"
+-#include "macros/script.inc"
+-
+-
+-
+-	InitScriptEntry_OnLoad _EV_scr_seq_D03R0103_001 + 1
+-	InitScriptEntryEnd
+-
+-	InitScriptEnd
++#include "constants/scrcmd.h"
++#include "fielddata/script/scr_seq/event_D03R0103.h"
++#include "constants/init_script_types.h"
++#include "macros/script.inc"
++
++
++
++	InitScriptEntry_OnLoad _EV_scr_seq_D03R0103_001 + 1
++	InitScriptEntry_OnTransition 3
++	InitScriptEntryEnd
++
++	InitScriptEnd
+--- a/files/fielddata/script/scr_seq/scr_seq_0275_D11R0105_hdr.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0275_D11R0105_hdr.s
+@@ -1,11 +1,12 @@
+-#include "constants/scrcmd.h"
+-#include "fielddata/script/scr_seq/event_D11R0105.h"
+-#include "constants/init_script_types.h"
+-#include "macros/script.inc"
+-
+-
+-
+-	InitScriptEntry_OnLoad _EV_scr_seq_D11R0105_001 + 1
+-	InitScriptEntryEnd
+-
+-	InitScriptEnd
++#include "constants/scrcmd.h"
++#include "fielddata/script/scr_seq/event_D11R0105.h"
++#include "constants/init_script_types.h"
++#include "macros/script.inc"
++
++
++
++	InitScriptEntry_OnLoad _EV_scr_seq_D11R0105_001 + 1
++	InitScriptEntry_OnTransition 3
++	InitScriptEntryEnd
++
++	InitScriptEnd
+--- a/files/fielddata/script/scr_seq/scr_seq_0284_D18R0101_hdr.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0284_D18R0101_hdr.s
+@@ -1,10 +1,11 @@
+-#include "constants/scrcmd.h"
+-#include "fielddata/script/scr_seq/event_D18R0101.h"
+-#include "constants/init_script_types.h"
+-#include "macros/script.inc"
+-
+-
+-
+-	InitScriptEntryEnd
+-
+-	InitScriptEnd
++#include "constants/scrcmd.h"
++#include "fielddata/script/scr_seq/event_D18R0101.h"
++#include "constants/init_script_types.h"
++#include "macros/script.inc"
++
++
++
++	InitScriptEntry_OnTransition 5
++	InitScriptEntryEnd
++
++	InitScriptEnd
+--- a/files/fielddata/script/scr_seq/scr_seq_0285_D18R0102_hdr.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0285_D18R0102_hdr.s
+@@ -1,11 +1,12 @@
+-#include "constants/scrcmd.h"
+-#include "fielddata/script/scr_seq/event_D18R0102.h"
+-#include "constants/init_script_types.h"
+-#include "macros/script.inc"
+-
+-
+-
+-	InitScriptEntry_OnLoad _EV_scr_seq_D18R0102_002 + 1
+-	InitScriptEntryEnd
+-
+-	InitScriptEnd
++#include "constants/scrcmd.h"
++#include "fielddata/script/scr_seq/event_D18R0102.h"
++#include "constants/init_script_types.h"
++#include "macros/script.inc"
++
++
++
++	InitScriptEntry_OnLoad _EV_scr_seq_D18R0102_002 + 1
++	InitScriptEntry_OnTransition 4
++	InitScriptEntryEnd
++
++	InitScriptEnd
+--- a/files/fielddata/script/scr_seq/scr_seq_0318_D25R0102_hdr.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0318_D25R0102_hdr.s
+@@ -1,10 +1,11 @@
+-#include "constants/scrcmd.h"
+-#include "fielddata/script/scr_seq/event_D25R0102.h"
+-#include "constants/init_script_types.h"
+-#include "macros/script.inc"
+-
+-
+-
+-	InitScriptEntryEnd
+-
+-	InitScriptEnd
++#include "constants/scrcmd.h"
++#include "fielddata/script/scr_seq/event_D25R0102.h"
++#include "constants/init_script_types.h"
++#include "macros/script.inc"
++
++
++
++	InitScriptEntry_OnTransition 2
++	InitScriptEntryEnd
++
++	InitScriptEnd
+--- a/files/fielddata/script/scr_seq/scr_seq_0322_D26R0103_hdr.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0322_D26R0103_hdr.s
+@@ -1,10 +1,11 @@
+-#include "constants/scrcmd.h"
+-#include "fielddata/script/scr_seq/event_D26R0103.h"
+-#include "constants/init_script_types.h"
+-#include "macros/script.inc"
+-
+-
+-
+-	InitScriptEntryEnd
+-
+-	InitScriptEnd
++#include "constants/scrcmd.h"
++#include "fielddata/script/scr_seq/event_D26R0103.h"
++#include "constants/init_script_types.h"
++#include "macros/script.inc"
++
++
++
++	InitScriptEntry_OnTransition 2
++	InitScriptEntryEnd
++
++	InitScriptEnd
+--- a/files/fielddata/script/scr_seq/scr_seq_0324_D27R0103_hdr.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0324_D27R0103_hdr.s
+@@ -1,16 +1,17 @@
+-#include "constants/scrcmd.h"
+-#include "fielddata/script/scr_seq/event_D27R0103.h"
+-#include "constants/init_script_types.h"
+-#include "macros/script.inc"
+-
+-
+-
+-	InitScriptEntry_OnFrameTable scr_seq_D27R0103_map_scripts_2
+-	InitScriptEntry_OnResume _EV_scr_seq_D27R0103_001 + 1
+-	InitScriptEntryEnd
+-
+-scr_seq_D27R0103_map_scripts_2:
+-	InitScriptGoToIfEqual VAR_UNK_40A7, 1, _EV_scr_seq_D27R0103_000 + 1
+-	InitScriptFrameTableEnd
+-
+-	InitScriptEnd
++#include "constants/scrcmd.h"
++#include "fielddata/script/scr_seq/event_D27R0103.h"
++#include "constants/init_script_types.h"
++#include "macros/script.inc"
++
++
++
++	InitScriptEntry_OnFrameTable scr_seq_D27R0103_map_scripts_2
++	InitScriptEntry_OnResume _EV_scr_seq_D27R0103_001 + 1
++	InitScriptEntry_OnTransition 3
++	InitScriptEntryEnd
++
++scr_seq_D27R0103_map_scripts_2:
++	InitScriptGoToIfEqual VAR_UNK_40A7, 1, _EV_scr_seq_D27R0103_000 + 1
++	InitScriptFrameTableEnd
++
++	InitScriptEnd
+--- a/files/fielddata/script/scr_seq/scr_seq_0351_D35R0103_hdr.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0351_D35R0103_hdr.s
+@@ -1,17 +1,18 @@
+-#include "constants/scrcmd.h"
+-#include "fielddata/script/scr_seq/event_D35R0103.h"
+-#include "constants/init_script_types.h"
+-#include "macros/script.inc"
+-
+-
+-
+-	InitScriptEntry_OnResume _EV_scr_seq_D35R0103_002 + 1
+-	InitScriptEntry_OnLoad _EV_scr_seq_D35R0103_007 + 1
+-	InitScriptEntry_OnFrameTable scr_seq_D35R0103_map_scripts_2
+-	InitScriptEntryEnd
+-
+-scr_seq_D35R0103_map_scripts_2:
+-	InitScriptGoToIfEqual VAR_UNK_40A9, 0, _EV_scr_seq_D35R0103_000 + 1
+-	InitScriptFrameTableEnd
+-
+-	InitScriptEnd
++#include "constants/scrcmd.h"
++#include "fielddata/script/scr_seq/event_D35R0103.h"
++#include "constants/init_script_types.h"
++#include "macros/script.inc"
++
++
++
++	InitScriptEntry_OnResume _EV_scr_seq_D35R0103_002 + 1
++	InitScriptEntry_OnLoad _EV_scr_seq_D35R0103_007 + 1
++	InitScriptEntry_OnFrameTable scr_seq_D35R0103_map_scripts_2
++	InitScriptEntry_OnTransition 16
++	InitScriptEntryEnd
++
++scr_seq_D35R0103_map_scripts_2:
++	InitScriptGoToIfEqual VAR_UNK_40A9, 0, _EV_scr_seq_D35R0103_000 + 1
++	InitScriptFrameTableEnd
++
++	InitScriptEnd
+--- a/files/fielddata/script/scr_seq/scr_seq_0359_D38R0104_hdr.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0359_D38R0104_hdr.s
+@@ -1,10 +1,11 @@
+-#include "constants/scrcmd.h"
+-#include "fielddata/script/scr_seq/event_D38R0104.h"
+-#include "constants/init_script_types.h"
+-#include "macros/script.inc"
+-
+-
+-
+-	InitScriptEntryEnd
+-
+-	InitScriptEnd
++#include "constants/scrcmd.h"
++#include "fielddata/script/scr_seq/event_D38R0104.h"
++#include "constants/init_script_types.h"
++#include "macros/script.inc"
++
++
++
++	InitScriptEntry_OnTransition 2
++	InitScriptEntryEnd
++
++	InitScriptEnd
+--- a/files/fielddata/script/scr_seq/scr_seq_0361_D39R0102_hdr.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0361_D39R0102_hdr.s
+@@ -1,10 +1,11 @@
+-#include "constants/scrcmd.h"
+-#include "fielddata/script/scr_seq/event_D39R0102.h"
+-#include "constants/init_script_types.h"
+-#include "macros/script.inc"
+-
+-
+-
+-	InitScriptEntryEnd
+-
+-	InitScriptEnd
++#include "constants/scrcmd.h"
++#include "fielddata/script/scr_seq/event_D39R0102.h"
++#include "constants/init_script_types.h"
++#include "macros/script.inc"
++
++
++
++	InitScriptEntry_OnTransition 5
++	InitScriptEntryEnd
++
++	InitScriptEnd
+--- a/files/fielddata/script/scr_seq/scr_seq_0363_D40R0102_hdr.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0363_D40R0102_hdr.s
+@@ -1,10 +1,11 @@
+-#include "constants/scrcmd.h"
+-#include "fielddata/script/scr_seq/event_D40R0102.h"
+-#include "constants/init_script_types.h"
+-#include "macros/script.inc"
+-
+-
+-
+-	InitScriptEntryEnd
+-
+-	InitScriptEnd
++#include "constants/scrcmd.h"
++#include "fielddata/script/scr_seq/event_D40R0102.h"
++#include "constants/init_script_types.h"
++#include "macros/script.inc"
++
++
++
++	InitScriptEntry_OnTransition 2
++	InitScriptEntryEnd
++
++	InitScriptEnd
+--- a/files/fielddata/script/scr_seq/scr_seq_0367_D41R0105_hdr.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0367_D41R0105_hdr.s
+@@ -1,11 +1,12 @@
+-#include "constants/scrcmd.h"
+-#include "fielddata/script/scr_seq/event_D41R0105.h"
+-#include "constants/init_script_types.h"
+-#include "macros/script.inc"
+-
+-
+-
+-	InitScriptEntry_OnLoad _EV_scr_seq_D41R0105_001 + 1
+-	InitScriptEntryEnd
+-
+-	InitScriptEnd
++#include "constants/scrcmd.h"
++#include "fielddata/script/scr_seq/event_D41R0105.h"
++#include "constants/init_script_types.h"
++#include "macros/script.inc"
++
++
++
++	InitScriptEntry_OnLoad _EV_scr_seq_D41R0105_001 + 1
++	InitScriptEntry_OnTransition 3
++	InitScriptEntryEnd
++
++	InitScriptEnd
+--- a/files/fielddata/script/scr_seq/scr_seq_0370_D43R0102_hdr.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0370_D43R0102_hdr.s
+@@ -1,16 +1,17 @@
+-#include "constants/scrcmd.h"
+-#include "fielddata/script/scr_seq/event_D43R0102.h"
+-#include "constants/init_script_types.h"
+-#include "macros/script.inc"
+-
+-
+-
+-	InitScriptEntry_OnFrameTable scr_seq_D43R0102_map_scripts_2
+-	InitScriptEntry_OnResume _EV_scr_seq_D43R0102_001 + 1
+-	InitScriptEntryEnd
+-
+-scr_seq_D43R0102_map_scripts_2:
+-	InitScriptGoToIfEqual VAR_UNK_40CA, 1, _EV_scr_seq_D43R0102_000 + 1
+-	InitScriptFrameTableEnd
+-
+-	InitScriptEnd
++#include "constants/scrcmd.h"
++#include "fielddata/script/scr_seq/event_D43R0102.h"
++#include "constants/init_script_types.h"
++#include "macros/script.inc"
++
++
++
++	InitScriptEntry_OnFrameTable scr_seq_D43R0102_map_scripts_2
++	InitScriptEntry_OnResume _EV_scr_seq_D43R0102_001 + 1
++	InitScriptEntry_OnTransition 3
++	InitScriptEntryEnd
++
++scr_seq_D43R0102_map_scripts_2:
++	InitScriptGoToIfEqual VAR_UNK_40CA, 1, _EV_scr_seq_D43R0102_000 + 1
++	InitScriptFrameTableEnd
++
++	InitScriptEnd
+--- a/files/fielddata/script/scr_seq/scr_seq_0371_D43R0103_hdr.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0371_D43R0103_hdr.s
+@@ -1,10 +1,11 @@
+-#include "constants/scrcmd.h"
+-#include "fielddata/script/scr_seq/event_D43R0103.h"
+-#include "constants/init_script_types.h"
+-#include "macros/script.inc"
+-
+-
+-
+-	InitScriptEntryEnd
+-
+-	InitScriptEnd
++#include "constants/scrcmd.h"
++#include "fielddata/script/scr_seq/event_D43R0103.h"
++#include "constants/init_script_types.h"
++#include "macros/script.inc"
++
++
++
++	InitScriptEntry_OnTransition 8
++	InitScriptEntryEnd
++
++	InitScriptEnd
+--- a/files/fielddata/script/scr_seq/scr_seq_0399_EVERYWHERE_hdr.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0399_EVERYWHERE_hdr.s
+@@ -1,10 +1,11 @@
+-#include "constants/scrcmd.h"
+-#include "fielddata/script/scr_seq/event_D40R0106.h"
+-#include "constants/init_script_types.h"
+-#include "macros/script.inc"
+-
+-
+-
+-	InitScriptEntryEnd
+-
+-	InitScriptEnd
++#include "constants/scrcmd.h"
++#include "fielddata/script/scr_seq/event_D40R0106.h"
++#include "constants/init_script_types.h"
++#include "macros/script.inc"
++
++
++
++	InitScriptEntry_OnTransition 2
++	InitScriptEntryEnd
++
++	InitScriptEnd
+--- a/files/fielddata/script/scr_seq/scr_seq_0415_R02R0101_hdr.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0415_R02R0101_hdr.s
+@@ -1,10 +1,11 @@
+-#include "constants/scrcmd.h"
+-#include "fielddata/script/scr_seq/event_R02R0101.h"
+-#include "constants/init_script_types.h"
+-#include "macros/script.inc"
+-
+-
+-
+-	InitScriptEntryEnd
+-
+-	InitScriptEnd
++#include "constants/scrcmd.h"
++#include "fielddata/script/scr_seq/event_R02R0101.h"
++#include "constants/init_script_types.h"
++#include "macros/script.inc"
++
++
++
++	InitScriptEntry_OnTransition 2
++	InitScriptEntryEnd
++
++	InitScriptEnd
+--- a/files/fielddata/script/scr_seq/scr_seq_0423_R04_hdr.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0423_R04_hdr.s
+@@ -1,10 +1,11 @@
+-#include "constants/scrcmd.h"
+-#include "fielddata/script/scr_seq/event_R04.h"
+-#include "constants/init_script_types.h"
+-#include "macros/script.inc"
+-
+-
+-
+-	InitScriptEntryEnd
+-
+-	InitScriptEnd
++#include "constants/scrcmd.h"
++#include "fielddata/script/scr_seq/event_R04.h"
++#include "constants/init_script_types.h"
++#include "macros/script.inc"
++
++
++
++	InitScriptEntry_OnTransition 2
++	InitScriptEntryEnd
++
++	InitScriptEnd
+--- a/files/fielddata/script/scr_seq/scr_seq_0429_R06_hdr.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0429_R06_hdr.s
+@@ -1,10 +1,11 @@
+-#include "constants/scrcmd.h"
+-#include "fielddata/script/scr_seq/event_R06.h"
+-#include "constants/init_script_types.h"
+-#include "macros/script.inc"
+-
+-
+-
+-	InitScriptEntryEnd
+-
+-	InitScriptEnd
++#include "constants/scrcmd.h"
++#include "fielddata/script/scr_seq/event_R06.h"
++#include "constants/init_script_types.h"
++#include "macros/script.inc"
++
++
++
++	InitScriptEntry_OnTransition 3
++	InitScriptEntryEnd
++
++	InitScriptEnd
+--- a/files/fielddata/script/scr_seq/scr_seq_0435_R09_hdr.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0435_R09_hdr.s
+@@ -1,10 +1,11 @@
+-#include "constants/scrcmd.h"
+-#include "fielddata/script/scr_seq/event_R09.h"
+-#include "constants/init_script_types.h"
+-#include "macros/script.inc"
+-
+-
+-
+-	InitScriptEntryEnd
+-
+-	InitScriptEnd
++#include "constants/scrcmd.h"
++#include "fielddata/script/scr_seq/event_R09.h"
++#include "constants/init_script_types.h"
++#include "macros/script.inc"
++
++
++
++	InitScriptEntry_OnTransition 2
++	InitScriptEntryEnd
++
++	InitScriptEnd
+--- a/files/fielddata/script/scr_seq/scr_seq_0439_R10R0101_hdr.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0439_R10R0101_hdr.s
+@@ -1,10 +1,11 @@
+-#include "constants/scrcmd.h"
+-#include "fielddata/script/scr_seq/event_R10R0101.h"
+-#include "constants/init_script_types.h"
+-#include "macros/script.inc"
+-
+-
+-
+-	InitScriptEntryEnd
+-
+-	InitScriptEnd
++#include "constants/scrcmd.h"
++#include "fielddata/script/scr_seq/event_R10R0101.h"
++#include "constants/init_script_types.h"
++#include "macros/script.inc"
++
++
++
++	InitScriptEntry_OnTransition 2
++	InitScriptEntryEnd
++
++	InitScriptEnd
+--- a/files/fielddata/script/scr_seq/scr_seq_0442_R11_hdr.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0442_R11_hdr.s
+@@ -1,11 +1,12 @@
+-#include "constants/scrcmd.h"
+-#include "fielddata/script/scr_seq/event_R11.h"
+-#include "constants/init_script_types.h"
+-#include "macros/script.inc"
+-
+-
+-
+-	InitScriptEntry_OnLoad _EV_scr_seq_R11_001 + 1
+-	InitScriptEntryEnd
+-
+-	InitScriptEnd
++#include "constants/scrcmd.h"
++#include "fielddata/script/scr_seq/event_R11.h"
++#include "constants/init_script_types.h"
++#include "macros/script.inc"
++
++
++
++	InitScriptEntry_OnLoad _EV_scr_seq_R11_001 + 1
++	InitScriptEntry_OnTransition 5
++	InitScriptEntryEnd
++
++	InitScriptEnd
+--- a/files/fielddata/script/scr_seq/scr_seq_0448_R15_hdr.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0448_R15_hdr.s
+@@ -1,10 +1,11 @@
+-#include "constants/scrcmd.h"
+-#include "fielddata/script/scr_seq/event_R15.h"
+-#include "constants/init_script_types.h"
+-#include "macros/script.inc"
+-
+-
+-
+-	InitScriptEntryEnd
+-
+-	InitScriptEnd
++#include "constants/scrcmd.h"
++#include "fielddata/script/scr_seq/event_R15.h"
++#include "constants/init_script_types.h"
++#include "macros/script.inc"
++
++
++
++	InitScriptEntry_OnTransition 2
++	InitScriptEntryEnd
++
++	InitScriptEnd
+--- a/files/fielddata/script/scr_seq/scr_seq_0467_R27R0101_hdr.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0467_R27R0101_hdr.s
+@@ -1,10 +1,11 @@
+-#include "constants/scrcmd.h"
+-#include "fielddata/script/scr_seq/event_R27R0101.h"
+-#include "constants/init_script_types.h"
+-#include "macros/script.inc"
+-
+-
+-
+-	InitScriptEntryEnd
+-
+-	InitScriptEnd
++#include "constants/scrcmd.h"
++#include "fielddata/script/scr_seq/event_R27R0101.h"
++#include "constants/init_script_types.h"
++#include "macros/script.inc"
++
++
++
++	InitScriptEntry_OnTransition 2
++	InitScriptEntryEnd
++
++	InitScriptEnd
+--- a/files/fielddata/script/scr_seq/scr_seq_0469_R28R0101_hdr.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0469_R28R0101_hdr.s
+@@ -1,15 +1,16 @@
+-#include "constants/scrcmd.h"
+-#include "fielddata/script/scr_seq/event_R28R0101.h"
+-#include "constants/init_script_types.h"
+-#include "macros/script.inc"
+-
+-
+-
+-	InitScriptEntry_OnFrameTable scr_seq_R28R0101_map_scripts_2
+-	InitScriptEntryEnd
+-
+-scr_seq_R28R0101_map_scripts_2:
+-	InitScriptGoToIfEqual VAR_UNK_4126, 0, _EV_scr_seq_R28R0101_002 + 1
+-	InitScriptFrameTableEnd
+-
+-	InitScriptEnd
++#include "constants/scrcmd.h"
++#include "fielddata/script/scr_seq/event_R28R0101.h"
++#include "constants/init_script_types.h"
++#include "macros/script.inc"
++
++
++
++	InitScriptEntry_OnFrameTable scr_seq_R28R0101_map_scripts_2
++	InitScriptEntry_OnTransition 4
++	InitScriptEntryEnd
++
++scr_seq_R28R0101_map_scripts_2:
++	InitScriptGoToIfEqual VAR_UNK_4126, 0, _EV_scr_seq_R28R0101_002 + 1
++	InitScriptFrameTableEnd
++
++	InitScriptEnd
+--- a/files/fielddata/script/scr_seq/scr_seq_0497_R42_hdr.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0497_R42_hdr.s
+@@ -1,10 +1,11 @@
+-#include "constants/scrcmd.h"
+-#include "fielddata/script/scr_seq/event_R42.h"
+-#include "constants/init_script_types.h"
+-#include "macros/script.inc"
+-
+-
+-
+-	InitScriptEntryEnd
+-
+-	InitScriptEnd
++#include "constants/scrcmd.h"
++#include "fielddata/script/scr_seq/event_R42.h"
++#include "constants/init_script_types.h"
++#include "macros/script.inc"
++
++
++
++	InitScriptEntry_OnTransition 7
++	InitScriptEntryEnd
++
++	InitScriptEnd
+--- a/files/fielddata/script/scr_seq/scr_seq_0630_T22_hdr.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0630_T22_hdr.s
+@@ -1,16 +1,17 @@
+-#include "constants/scrcmd.h"
+-#include "fielddata/script/scr_seq/event_T22.h"
+-#include "constants/init_script_types.h"
+-#include "macros/script.inc"
+-
+-
+-
+-	InitScriptEntry_OnFrameTable scr_seq_T22_map_scripts_2
+-	InitScriptEntryEnd
+-
+-scr_seq_T22_map_scripts_2:
+-	InitScriptGoToIfEqual VAR_SCENE_VIOLET_CITY_OW, 1, _EV_scr_seq_T22_000 + 1
+-	InitScriptGoToIfEqual VAR_SCENE_VIOLET_CITY_OW, 3, _EV_scr_seq_T22_004 + 1
+-	InitScriptFrameTableEnd
+-
+-	InitScriptEnd
++#include "constants/scrcmd.h"
++#include "fielddata/script/scr_seq/event_T22.h"
++#include "constants/init_script_types.h"
++#include "macros/script.inc"
++
++
++
++	InitScriptEntry_OnFrameTable scr_seq_T22_map_scripts_2
++	InitScriptEntry_OnTransition 16
++	InitScriptEntryEnd
++
++scr_seq_T22_map_scripts_2:
++	InitScriptGoToIfEqual VAR_SCENE_VIOLET_CITY_OW, 1, _EV_scr_seq_T22_000 + 1
++	InitScriptGoToIfEqual VAR_SCENE_VIOLET_CITY_OW, 3, _EV_scr_seq_T22_004 + 1
++	InitScriptFrameTableEnd
++
++	InitScriptEnd
+--- a/files/fielddata/script/scr_seq/scr_seq_0741_T02.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0741_T02.s
+@@ -19,6 +19,10 @@
+ 	ScrDefEnd
+ 
+ scr_seq_T02_008:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// gift FLAG_GOT_TM85_FROM_VIRIDIAN_CITY_MAN
++	ClearFlag FLAG_GOT_TM85_FROM_VIRIDIAN_CITY_MAN
++_pg_tr_end:
+ 	GoToIfUnset FLAG_UNK_189, _0043
+ 	ClearFlag FLAG_UNK_189
+ 	End
+--- a/files/fielddata/script/scr_seq/scr_seq_0743_T02GYM0101.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0743_T02GYM0101.s
+@@ -12,6 +12,10 @@
+ 	ScrDefEnd
+ 
+ scr_seq_T02GYM0101_002:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// gift FLAG_GOT_TM92_FROM_BLUE
++	ClearFlag FLAG_GOT_TM92_FROM_BLUE
++_pg_tr_end:
+ 	ViridianGymInit
+ 	SetVar VAR_UNK_4127, 0
+ 	GetPhoneBookRematch PHONE_CONTACT_BLUE, VAR_TEMP_x4001
+--- a/files/fielddata/script/scr_seq/scr_seq_0750_T03.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0750_T03.s
+@@ -21,6 +21,13 @@
+ 	ScrDefEnd
+ 
+ scr_seq_T03_008:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// legend FLAG_HIDE_PEWTER_CITY_LATIOS
++	Compare VAR_UNK_4083, 5
++	GoToIfNe _pg_tr_0
++	SetVar VAR_UNK_4083, 4
++_pg_tr_0:
++_pg_tr_end:
+ 	GoToIfUnset FLAG_UNK_189, _004B
+ 	ClearFlag FLAG_UNK_189
+ 	End
+--- a/files/fielddata/script/scr_seq/scr_seq_0752_T03GYM0101.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0752_T03GYM0101.s
+@@ -11,6 +11,10 @@
+ 	ScrDefEnd
+ 
+ scr_seq_T03GYM0101_003:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// gift FLAG_GOT_TM80_FROM_BROCK
++	ClearFlag FLAG_GOT_TM80_FROM_BROCK
++_pg_tr_end:
+ 	GetPhoneBookRematch PHONE_CONTACT_BROCK, VAR_TEMP_x4001
+ 	Compare VAR_TEMP_x4001, 0
+ 	GoToIfNe _00FB
+--- a/files/fielddata/script/scr_seq/scr_seq_0760_T04GYM0101.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0760_T04GYM0101.s
+@@ -15,6 +15,10 @@
+ 	ScrDefEnd
+ 
+ scr_seq_T04GYM0101_007:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// gift FLAG_GOT_TM03_FROM_MISTY
++	ClearFlag FLAG_GOT_TM03_FROM_MISTY
++_pg_tr_end:
+ 	GetPhoneBookRematch PHONE_CONTACT_MISTY, VAR_TEMP_x4001
+ 	Compare VAR_TEMP_x4001, 0
+ 	GoToIfNe _00ED
+--- a/files/fielddata/script/scr_seq/scr_seq_0776_T06.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0776_T06.s
+@@ -21,6 +21,19 @@
+ 	ScrDefEnd
+ 
+ scr_seq_T06_009:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// roamers Latias/Latios
++	Compare VAR_ROAMER_LATIAS_STATUS, 0
++	GoToIfEq _pg_tr_0
++	SetVar VAR_ROAMER_LATIAS_STATUS, 0
++	CreateRoamer 2
++_pg_tr_0:
++	Compare VAR_ROAMER_LATIOS_STATUS, 0
++	GoToIfEq _pg_tr_0b
++	SetVar VAR_ROAMER_LATIOS_STATUS, 0
++	CreateRoamer 3
++_pg_tr_0b:
++_pg_tr_end:
+ 	GoToIfUnset FLAG_UNK_189, _004B
+ 	ClearFlag FLAG_UNK_189
+ 	End
+--- a/files/fielddata/script/scr_seq/scr_seq_0778_T06GYM0101.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0778_T06GYM0101.s
+@@ -33,6 +33,10 @@
+ 	ScrDefEnd
+ 
+ scr_seq_T06GYM0101_021:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// gift FLAG_GOT_TM34_FROM_LT_SURGE
++	ClearFlag FLAG_GOT_TM34_FROM_LT_SURGE
++_pg_tr_end:
+ 	GoToIfSet FLAG_HIDE_VERMILION_GYM_STOPS, _0079
+ 	ClearFlag FLAG_SYS_SOLVED_LT_SURGE_GYM
+ _0079:
+--- a/files/fielddata/script/scr_seq/scr_seq_0785_T07.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0785_T07.s
+@@ -26,6 +26,10 @@
+ 	ScrDefEnd
+ 
+ scr_seq_T07_015:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// ball ITEM_TM67 FLAG_HIDE_ITEMBALL_T07_TM67
++	ClearFlag FLAG_HIDE_ITEMBALL_T07_TM67
++_pg_tr_end:
+ 	GoToIfUnset FLAG_UNK_189, _005F
+ 	ClearFlag FLAG_UNK_189
+ 	End
+--- a/files/fielddata/script/scr_seq/scr_seq_0786_T07GYM0101.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0786_T07GYM0101.s
+@@ -10,6 +10,10 @@
+ 	ScrDefEnd
+ 
+ scr_seq_T07GYM0101_002:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// gift FLAG_GOT_TM19_FROM_ERIKA
++	ClearFlag FLAG_GOT_TM19_FROM_ERIKA
++_pg_tr_end:
+ 	GetPhoneBookRematch PHONE_CONTACT_ERIKA, VAR_TEMP_x4001
+ 	Compare VAR_TEMP_x4001, 0
+ 	GoToIfNe _0107
+--- a/files/fielddata/script/scr_seq/scr_seq_0809_T08GYM0101.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0809_T08GYM0101.s
+@@ -16,6 +16,10 @@
+ 	ScrDefEnd
+ 
+ scr_seq_T08GYM0101_000:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// gift FLAG_GOT_TM84_FROM_JANINE
++	ClearFlag FLAG_GOT_TM84_FROM_JANINE
++_pg_tr_end:
+ 	FuchsiaGymInit
+ 	GetPhoneBookRematch PHONE_CONTACT_JANINE, VAR_TEMP_x4001
+ 	Compare VAR_TEMP_x4001, 0
+--- a/files/fielddata/script/scr_seq/scr_seq_0829_T11GYM0101.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0829_T11GYM0101.s
+@@ -12,6 +12,10 @@
+ 	ScrDefEnd
+ 
+ scr_seq_T11GYM0101_004:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// gift FLAG_GOT_TM48_FROM_SABRINA
++	ClearFlag FLAG_GOT_TM48_FROM_SABRINA
++_pg_tr_end:
+ 	GetPhoneBookRematch PHONE_CONTACT_SABRINA, VAR_TEMP_x4001
+ 	Compare VAR_TEMP_x4001, 0
+ 	GoToIfNe _0089
+--- a/files/fielddata/script/scr_seq/scr_seq_0843_T20R0101.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0843_T20R0101.s
+@@ -2,9 +2,10 @@
+ #include "fielddata/script/scr_seq/event_T20R0101.h"
+ #include "msgdata/msg/msg_0543_T20R0101.h"
+ #include "macros/script.inc"
++#include "macros/postgame.inc"
+ 
+ 
+-	ScrDef scr_seq_T20R0101_000
++	ScrDef _pg_elm_entry
+ 	ScrDef scr_seq_T20R0101_001
+ 	ScrDef scr_seq_T20R0101_002
+ 	ScrDef scr_seq_T20R0101_003
+@@ -1390,3 +1391,35 @@
+ 	WalkOnSpotNormalSouth
+ 	EndMovement
+ 	.balign 4, 0
++
++	.space PG_ELM_PAD
++_pg_elm_entry:
++	GoToIfUnset FLAG_GAME_CLEAR, scr_seq_T20R0101_000
++	Compare VAR_SCENE_ELMS_LAB, 9
++	GoToIfLt scr_seq_T20R0101_000
++	GoToIfSet PGF_VISIT_A, scr_seq_T20R0101_000
++	PlaySE SEQ_SE_DP_SELECT
++	LockAll
++	FacePlayer
++	BufferPlayersName 0
++	GenderMsgBox msg_0543_T20R0101_00060, msg_0543_T20R0101_00061
++	SetVar VAR_SPECIAL_x8004, ITEM_MASTER_BALL
++	SetVar VAR_SPECIAL_x8005, 1
++	HasSpaceForItem VAR_SPECIAL_x8004, VAR_SPECIAL_x8005, VAR_SPECIAL_RESULT
++	Compare VAR_SPECIAL_RESULT, 0
++	GoToIfNe _pg_elm_give
++	CallStd std_bag_is_full
++	CloseMsg
++	ReleaseAll
++	End
++
++_pg_elm_give:
++	CallStd std_give_item_verbose
++	SetFlag PGF_VISIT_A
++	BufferPlayersName 0
++	GenderMsgBox msg_0543_T20R0101_00062, msg_0543_T20R0101_00063
++	WaitButton
++	CloseMsg
++	ReleaseAll
++	End
++	.balign 4, 0
+--- a/files/fielddata/script/scr_seq/scr_seq_0857_T22.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0857_T22.s
+@@ -19,6 +19,7 @@
+ 	ScrDef scr_seq_T22_012
+ 	ScrDef scr_seq_T22_013
+ 	ScrDef scr_seq_T22_014
++	ScrDef _pg_scr_transition
+ 	ScrDefEnd
+ 
+ scr_seq_T22_000:
+@@ -763,3 +764,13 @@
+ 	SimpleNPCMsg msg_0556_T22_00008
+ 	End
+ 	.balign 4, 0
++
++_pg_scr_transition:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// ball ITEM_RARE_CANDY FLAG_HIDE_ITEMBALL_T22_RARE_CANDY
++	ClearFlag FLAG_HIDE_ITEMBALL_T22_RARE_CANDY
++	// ball ITEM_PP_UP FLAG_HIDE_ITEMBALL_T22_PP_UP
++	ClearFlag FLAG_HIDE_ITEMBALL_T22_PP_UP
++_pg_tr_end:
++	End
++	.balign 4, 0
+--- a/files/fielddata/script/scr_seq/scr_seq_0859_T22GYM0101.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0859_T22GYM0101.s
+@@ -2,6 +2,7 @@
+ #include "fielddata/script/scr_seq/event_T22GYM0101.h"
+ #include "msgdata/msg/msg_0558_T22GYM0101.h"
+ #include "macros/script.inc"
++#include "macros/postgame.inc"
+ 
+ 
+ 	ScrDef scr_seq_T22GYM0101_000
+@@ -107,6 +108,18 @@
+ 	End
+ 
+ _0168:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_falkner_orig
++	GoToIfSet PGF_VISIT_A, _pg_falkner_orig
++	GoToIfNoItemSpace ITEM_TM51, 1, _015E
++	CallStd std_give_item_verbose
++	SetFlag PGF_VISIT_A
++	NPCMsg msg_0558_T22GYM0101_00004
++	WaitButton
++	CloseMsg
++	ReleaseAll
++	End
++
++_pg_falkner_orig:
+ 	GoToIfUnset FLAG_GOT_TM51_FROM_FALKNER, _0126
+ 	NPCMsg msg_0558_T22GYM0101_00005
+ 	WaitButton
+--- a/files/fielddata/script/scr_seq/scr_seq_0869_T23GYM0102.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0869_T23GYM0102.s
+@@ -24,6 +24,10 @@
+ 	ScrDefEnd
+ 
+ scr_seq_T23GYM0102_016:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// gift FLAG_GOT_TM89_FROM_BUGSY
++	ClearFlag FLAG_GOT_TM89_FROM_BUGSY
++_pg_tr_end:
+ 	AzaleaGymInit
+ 	GetPhoneBookRematch PHONE_CONTACT_BUGSY, VAR_TEMP_x4001
+ 	Compare VAR_TEMP_x4001, 0
+--- a/files/fielddata/script/scr_seq/scr_seq_0877_T24GYM0101.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0877_T24GYM0101.s
+@@ -11,6 +11,10 @@
+ 	ScrDefEnd
+ 
+ scr_seq_T24GYM0101_001:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// gift FLAG_GOT_TM01_FROM_CHUCK
++	ClearFlag FLAG_GOT_TM01_FROM_CHUCK
++_pg_tr_end:
+ 	CianwoodGymInit
+ 	ClearFlag FLAG_SYS_CIANWOOD_WATERFALL_DISABLE
+ 	End
+--- a/files/fielddata/script/scr_seq/scr_seq_0886_T25GYM0101.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0886_T25GYM0101.s
+@@ -12,6 +12,10 @@
+ 	ScrDefEnd
+ 
+ scr_seq_T25GYM0101_004:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// gift FLAG_GOT_TM45_FROM_WHITNEY
++	ClearFlag FLAG_GOT_TM45_FROM_WHITNEY
++_pg_tr_end:
+ 	GetPhoneBookRematch PHONE_CONTACT_WHITNEY, VAR_TEMP_x4001
+ 	Compare VAR_TEMP_x4001, 0
+ 	GoToIfNe _0106
+--- a/files/fielddata/script/scr_seq/scr_seq_0911_T26.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0911_T26.s
+@@ -40,6 +40,10 @@
+ 	End
+ 
+ scr_seq_T26_012:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// ball ITEM_TM57 FLAG_HIDE_ITEMBALL_T26_TM57
++	ClearFlag FLAG_HIDE_ITEMBALL_T26_TM57
++_pg_tr_end:
+ 	GoToIfUnset FLAG_UNK_189, _00B2
+ 	ClearFlag FLAG_UNK_189
+ 	End
+--- a/files/fielddata/script/scr_seq/scr_seq_0913_T26GYM0101.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0913_T26GYM0101.s
+@@ -15,6 +15,10 @@
+ 	ScrDefEnd
+ 
+ scr_seq_T26GYM0101_007:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// gift FLAG_GOT_TM23_FROM_JASMINE
++	ClearFlag FLAG_GOT_TM23_FROM_JASMINE
++_pg_tr_end:
+ 	GetPhoneBookRematch PHONE_CONTACT_JASMINE, VAR_TEMP_x4001
+ 	Compare VAR_TEMP_x4001, 0
+ 	GoToIfNe _015C
+--- a/files/fielddata/script/scr_seq/scr_seq_0922_T27GYM0101.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0922_T27GYM0101.s
+@@ -13,6 +13,10 @@
+ 	ScrDefEnd
+ 
+ scr_seq_T27GYM0101_000:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// gift FLAG_GOT_TM30_FROM_MORTY
++	ClearFlag FLAG_GOT_TM30_FROM_MORTY
++_pg_tr_end:
+ 	EcruteakGymInit
+ 	GetPhoneBookRematch PHONE_CONTACT_MORTY, VAR_TEMP_x4001
+ 	Compare VAR_TEMP_x4001, 0
+--- a/files/fielddata/script/scr_seq/scr_seq_0932_T28GYM0101.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0932_T28GYM0101.s
+@@ -9,6 +9,10 @@
+ 	ScrDefEnd
+ 
+ scr_seq_T28GYM0101_001:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// gift FLAG_GOT_TM07_FROM_PRYCE
++	ClearFlag FLAG_GOT_TM07_FROM_PRYCE
++_pg_tr_end:
+ 	GoToIfUnset FLAG_UNK_189, _001B
+ 	ClearFlag FLAG_UNK_189
+ 	End
+@@ -111,6 +115,18 @@
+ 	End
+ 
+ _0178:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_pryce_orig
++	GoToIfSet FLAG_GOT_TM07_FROM_PRYCE, _pg_pryce_orig
++	GoToIfNoItemSpace ITEM_TM07, 1, _018E
++	CallStd std_give_item_verbose
++	SetFlag FLAG_GOT_TM07_FROM_PRYCE
++	NPCMsg msg_0622_T28GYM0101_00004
++	WaitButton
++	CloseMsg
++	ReleaseAll
++	End
++
++_pg_pryce_orig:
+ 	GoToIfSet FLAG_GAME_CLEAR, _0198
+ 	NPCMsg msg_0622_T28GYM0101_00005
+ 	WaitButton
+--- a/files/fielddata/script/scr_seq/scr_seq_0938_T29.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0938_T29.s
+@@ -26,6 +26,12 @@
+ 	ScrDefEnd
+ 
+ scr_seq_T29_000:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// ball ITEM_TM43 FLAG_HIDE_ITEMBALL_T29_TM43
++	ClearFlag FLAG_HIDE_ITEMBALL_T29_TM43
++	// legend FLAG_HIDE_LAKE_OF_RAGE_RED_GYARADOS
++	ClearFlag FLAG_HIDE_LAKE_OF_RAGE_RED_GYARADOS
++_pg_tr_end:
+ 	GoToIfSet FLAG_GOT_RED_SCALE, _007F
+ 	SetFlag FLAG_UNK_1FC
+ 	SetFlag FLAG_UNK_1FE
+--- a/files/fielddata/script/scr_seq/scr_seq_0962_W40.s
++++ b/files/fielddata/script/scr_seq/scr_seq_0962_W40.s
+@@ -17,6 +17,10 @@
+ 	ScrDefEnd
+ 
+ scr_seq_W40_000:
++	GoToIfUnset FLAG_GAME_CLEAR, _pg_tr_end
++	// ball ITEM_TM88 FLAG_HIDE_ITEMBALL_W40_TM88
++	ClearFlag FLAG_HIDE_ITEMBALL_W40_TM88
++_pg_tr_end:
+ 	GetWeekday VAR_TEMP_x4000
+ 	Compare VAR_TEMP_x4000, 1
+ 	GoToIfNe _0045

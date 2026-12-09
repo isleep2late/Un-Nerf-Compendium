@@ -90,16 +90,24 @@ SECTION "UNC Facility255 Hooks 5c", ROMX[$7F00], BANK[$5c]
 
 ; RunBattleTowerTrainer: replaces call UnNerfBTAutoLevel
 UNCF255PlayerStub::
+IF DEF(UNC_FACILITY255_ROOM)
+	jp UnNerfBTAutoLevel
+ELSE
 	farcall UNCF255_Present
 	jp nc, UnNerfBTAutoLevel
 	ld a, UNC_F255_LEVEL
 	jp UnNerfBTAutoLevel.set_level
+ENDC
 
 ; RunBattleTowerTrainer: replaces call ReadBTTrainerParty
 UNCF255OppStub::
+IF DEF(UNC_FACILITY255_ROOM)
+	jp ReadBTTrainerParty
+ELSE
 	call ReadBTTrainerParty
 	farcall UNCF255_Opp
 	ret
+ENDC
 
 ; BattleTowerAction_LevelCheck: replaces farcall BattleTower_LevelCheck
 UNCF255LevelCheckStub::

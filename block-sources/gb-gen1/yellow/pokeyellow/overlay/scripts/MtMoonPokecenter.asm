@@ -11,7 +11,9 @@ MtMoonPokecenter_TextPointers:
 	dw_const MtMoonPokecenterClipboardText,        TEXT_MTMOONPOKECENTER_CLIPBOARD
 	dw_const MtMoonPokecenterLinkReceptionistText, TEXT_MTMOONPOKECENTER_LINK_RECEPTIONIST
 	dw_const MtMoonPokecenterChanseyText,          TEXT_MTMOONPOKECENTER_CHANSEY
+IF DEF(UNC_PCEVENTS)
 	dw_const MtMoonPokecenterUncDeliveryText, TEXT_MTMOONPOKECENTER_UNC_DELIVERY
+ENDC
 
 MtMoonPokecenterNurseText:
 	script_pokecenter_nurse
@@ -40,8 +42,10 @@ MtMoonPokecenterChanseyText:
 	text_asm
 	callfar PokecenterChanseyText
 	jp TextScriptEnd
+IF DEF(UNC_PCEVENTS)
 
 MtMoonPokecenterUncDeliveryText:
 	text_asm
 	farcall UncPCDelivery
 	jp TextScriptEnd
+ENDC

@@ -3265,7 +3265,8 @@ wUNCRematchPending:: db
 wUNCRematchLevel:: db
 wUNCRematchOrigScript:: ds 3
 wUNCRematchBuffer:: ds PARTY_LENGTH * 7 + 1
-	ds 100 - 32 - 4 - 3 - (PARTY_LENGTH * 7 + 1)
+wUNCPCEventGiven:: ds 18
+	ds 100 - 32 - 4 - 3 - (PARTY_LENGTH * 7 + 1) - 18
 
 wEventFlags:: flag_array NUM_EVENTS
 
@@ -3765,3 +3766,10 @@ wWindowStack:: ds $1000 - 1
 wWindowStackBottom:: ds 1
 
 ENDSECTION
+
+IF DEF(UNC_PCEVENTS)
+SECTION "UNC PC Events WRAM", WRAMX, BANK[1]
+wUNCPCEventIndex:: db
+wUNCPCEventVisitDone:: db
+wUNCPCEventEntry:: ds 9
+ENDC

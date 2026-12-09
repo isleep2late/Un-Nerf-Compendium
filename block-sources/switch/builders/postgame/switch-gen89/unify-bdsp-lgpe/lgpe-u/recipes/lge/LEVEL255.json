@@ -1,0 +1,277 @@
+{
+ "game": "Let's Go Eevee",
+ "build_id": "5831EC64D6B696FD69E69505821B97B100000000",
+ "block": "LEVEL255",
+ "rows": [
+  {
+   "addr": "0x71fbd0",
+   "asm": "and w8, w0, #0xffff",
+   "retail": "081c0012",
+   "patched": "083c0012"
+  },
+  {
+   "addr": "0x71fbd4",
+   "asm": "cmp w8, #0xff",
+   "retail": "1f910171",
+   "patched": "1ffd0371"
+  },
+  {
+   "addr": "0x71fbd8",
+   "asm": "mov w8, #0xff",
+   "retail": "880c8052",
+   "patched": "e81f8052"
+  },
+  {
+   "addr": "0x73e898",
+   "asm": "b.ls @0x73e8a0",
+   "retail": "880c8052",
+   "patched": "49000054"
+  },
+  {
+   "addr": "0x73e89c",
+   "asm": "b @0xd32ba0",
+   "retail": "2830881a",
+   "patched": "c1d01714"
+  },
+  {
+   "addr": "0x73887c",
+   "asm": "mov w21, #0x100",
+   "retail": "b50c8052",
+   "patched": "15208052"
+  },
+  {
+   "addr": "0x738894",
+   "asm": "cmp w19, #0x100",
+   "retail": "7f960171",
+   "patched": "7f020471"
+  },
+  {
+   "addr": "0x7388b8",
+   "asm": "and w8, w8, #0xffff",
+   "retail": "081d0012",
+   "patched": "083d0012"
+  },
+  {
+   "addr": "0x7266c8",
+   "asm": "cmp w8, #0xff",
+   "retail": "1f910171",
+   "patched": "1ffd0371"
+  },
+  {
+   "addr": "0x7266cc",
+   "asm": "mov w9, #0xff",
+   "retail": "890c8052",
+   "patched": "e91f8052"
+  },
+  {
+   "addr": "0x726994",
+   "asm": "cmp w8, #0xff",
+   "retail": "1f910171",
+   "patched": "1ffd0371"
+  },
+  {
+   "addr": "0x726998",
+   "asm": "mov w8, #0xff",
+   "retail": "880c8052",
+   "patched": "e81f8052"
+  },
+  {
+   "addr": "0x726738",
+   "asm": "mov w0, #0xff",
+   "retail": "800c8052",
+   "patched": "e01f8052"
+  },
+  {
+   "addr": "0x7267a8",
+   "asm": "mov w0, #0xff",
+   "retail": "800c8052",
+   "patched": "e01f8052"
+  },
+  {
+   "addr": "0x726834",
+   "asm": "mov w0, #0xff",
+   "retail": "800c8052",
+   "patched": "e01f8052"
+  },
+  {
+   "addr": "0x9ccbfc",
+   "asm": "mov w25, #0xff",
+   "retail": "990c8052",
+   "patched": "f91f8052"
+  },
+  {
+   "addr": "0x9ccc48",
+   "asm": "cmp w8, #0xff",
+   "retail": "1f910171",
+   "patched": "1ffd0371"
+  },
+  {
+   "addr": "0x9ccc90",
+   "asm": "cmp w8, #0xff",
+   "retail": "1f910171",
+   "patched": "1ffd0371"
+  },
+  {
+   "addr": "0xb049e8",
+   "asm": "cmp w23, #0xfe",
+   "retail": "ff8e0171",
+   "patched": "fffa0371"
+  },
+  {
+   "addr": "0x9e7040",
+   "asm": "cmp w8, #0xfe",
+   "retail": "1f8d0171",
+   "patched": "1ff90371"
+  },
+  {
+   "addr": "0xa087e8",
+   "asm": "cmp w0, #0xfe",
+   "retail": "1f8c0171",
+   "patched": "1ff80371"
+  },
+  {
+   "addr": "0x830470",
+   "asm": "cmp w0, #0xff",
+   "retail": "1f900171",
+   "patched": "1ffc0371"
+  },
+  {
+   "addr": "0x8304e8",
+   "asm": "cmp w0, #0xff",
+   "retail": "1f900171",
+   "patched": "1ffc0371"
+  },
+  {
+   "addr": "0x830564",
+   "asm": "cmp w0, #0xff",
+   "retail": "1f900171",
+   "patched": "1ffc0371"
+  },
+  {
+   "addr": "0x8305e0",
+   "asm": "cmp w0, #0xff",
+   "retail": "1f900171",
+   "patched": "1ffc0371"
+  },
+  {
+   "addr": "0x83065c",
+   "asm": "cmp w0, #0xff",
+   "retail": "1f900171",
+   "patched": "1ffc0371"
+  },
+  {
+   "addr": "0x8306d8",
+   "asm": "cmp w0, #0xff",
+   "retail": "1f900171",
+   "patched": "1ffc0371"
+  },
+  {
+   "addr": "0x830878",
+   "asm": "cmp w0, #0xff",
+   "retail": "1f900171",
+   "patched": "1ffc0371"
+  },
+  {
+   "addr": "0x83091c",
+   "asm": "cmp w0, #0xff",
+   "retail": "1f900171",
+   "patched": "1ffc0371"
+  },
+  {
+   "addr": "0x8309a0",
+   "asm": "cmp w0, #0xff",
+   "retail": "1f900171",
+   "patched": "1ffc0371"
+  },
+  {
+   "addr": "0x830acc",
+   "asm": "cmp w0, #0xff",
+   "retail": "1f900171",
+   "patched": "1ffc0371"
+  },
+  {
+   "addr": "0x830b54",
+   "asm": "cmp w0, #0xff",
+   "retail": "1f900171",
+   "patched": "1ffc0371"
+  },
+  {
+   "addr": "0x830bdc",
+   "asm": "cmp w0, #0xff",
+   "retail": "1f900171",
+   "patched": "1ffc0371"
+  },
+  {
+   "addr": "0x830c64",
+   "asm": "cmp w0, #0xff",
+   "retail": "1f900171",
+   "patched": "1ffc0371"
+  },
+  {
+   "addr": "0x830cec",
+   "asm": "cmp w0, #0xff",
+   "retail": "1f900171",
+   "patched": "1ffc0371"
+  },
+  {
+   "addr": "0x830df8",
+   "asm": "cmp w0, #0xff",
+   "retail": "1f900171",
+   "patched": "1ffc0371"
+  },
+  {
+   "addr": "0x830ea4",
+   "asm": "cmp w0, #0xff",
+   "retail": "1f900171",
+   "patched": "1ffc0371"
+  },
+  {
+   "addr": "0x830f50",
+   "asm": "cmp w0, #0xff",
+   "retail": "1f900171",
+   "patched": "1ffc0371"
+  },
+  {
+   "addr": "0x830ffc",
+   "asm": "cmp w0, #0xff",
+   "retail": "1f900171",
+   "patched": "1ffc0371"
+  },
+  {
+   "addr": "0x8310a8",
+   "asm": "cmp w0, #0xff",
+   "retail": "1f900171",
+   "patched": "1ffc0371"
+  },
+  {
+   "addr": "0x831208",
+   "asm": "cmp w0, #0xff",
+   "retail": "1f900171",
+   "patched": "1ffc0371"
+  },
+  {
+   "addr": "0x83170c",
+   "asm": "cmp w0, #0xff",
+   "retail": "1f900171",
+   "patched": "1ffc0371"
+  },
+  {
+   "addr": "0x8318c4",
+   "asm": "cmp w0, #0xfe",
+   "retail": "1f8c0171",
+   "patched": "1ff80371"
+  },
+  {
+   "addr": "0xb042b8",
+   "asm": "cmp w0, #0xff",
+   "retail": "1f900171",
+   "patched": "1ffc0371"
+  },
+  {
+   "addr": "0xd32ba0",
+   "asm": "growth formula routine (levels 101-255)",
+   "retail": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "patched": "1ffd0371e91f80520891891a0a0840b90b7d081b6c7d089b5f050071600100545f090071400200545f0d0071c00200545f110071c00300545f15007100040054e0030c2ac0035fd60d0f80521f010d6b0d318d1a0e148052cd010d4b8d7d0d9b8e0c80d2a009ce9ac0035fd60d7d0153ad8100118d7d0d9b4e0680d2a009ce9ac0035fd6ce0080d28d7d0e9bae0080d2ad09ce9aee0180d26db50e9b8e0c80d20d350e9ba03102d1c0035fd68df57ed3ae0080d2a009ce9ac0035fd68d090c8ba0fd42d3c0035fd6"
+  }
+ ]
+}

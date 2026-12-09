@@ -1,5 +1,131 @@
-# Gen 1 - Pokemon Red / Blue: Pikachu Surf and Fly, the truck, New York moves
-**UNTESTED BETA (build 4, 2026-11-23; no person has played a patched game yet).**
+# Gen 1 - Pokemon Red / Blue: Pikachu Surf and Fly, the truck, New York moves, every starter, both fossils, both Dojo balls, the post-game
+**UNTESTED DRAFT, now the default Red / Blue patch (2026-12-08, owner approved).** Build 16. No person has played it yet; keep a backup of your save.
+
+## 2026-12-08: one unified default patch (untested)
+
+The default patch is now the only patch for this game. On top of everything it already held (take every choice,
+trade with yourself, catch every Pokemon, the post-game, the event delivery man) it now builds in:
+
+- LEVEL255: levels go past 100 up to 255; experience follows each growth curve.
+- REMATCH (LIVE): after the first Hall of Fame every Gym Leader, the Elite Four and the Champion offer a rematch with a
+  team generated in the game. The level follows the leader's won rematches: 100, 100, 150, 200, 250, 255, then 255.
+- GYMTEAMS: the first battle with every Gym Leader, Elite Four member and the Champion uses a type-themed hackmons
+  team (MultiBot team builder, `block-sources/shared/gymteams/data/<game>/gym.json`), six Pokemon at level 255
+  (100 if LEVEL255 is out), with their moves, DVs 15 and Stat Exp 65535. The team is read from a table in the REMATCH
+  bank by a hook in ReadTrainer, so bank $0E (full in the Japanese builds) is not touched.
+- Gen 1 has no 510 EV total and no battle facility, so EVTOTAL, FACILITY255 and FACILITYHACKMONS do not apply.
+
+Each block is one `DEF` line in the switch file (`DEF UNC_LEVEL255`, `DEF UNC_REMATCH`, `DEF UNC_REMATCH_LIVE`,
+`DEF UNC_GYMTEAMS`). With those four lines commented out the build is the previous default byte for byte.
+`block-sources/unified-g123/build.sh <out>` rebuilds every Gen 1 and Gen 2 tree. The old post-game builds, caps and
+add-ons moved to `history/` (not in the catalog).
+
+
+## 2026-12-08 update: Pokemon Center event delivery is part of the default (untested)
+
+A delivery man (scientist) stands in the 11 Pokemon Centers. Each talk gives one random real event Pokemon the save has not had yet: the 13 tour Mews PKHeX accepts and the 9 Pokemon Stadium gifts. A full party gets nothing and nothing is recorded.
+This was the separate PCEVENTS layer of branch `local/20261208-takeall-delivery` (commit df59a7f41); it is now built
+into the default patch. To leave it out, comment out `DEF UNC_PCEVENTS EQU 1` in `data/maps/unnerf_switches.asm` and rebuild: that build gives the previous default
+(Red `a1572cd4...`, Blue `b878f7b1...`) byte for byte, which was checked.
+
+| Game | Output SHA-1 |
+|---|---|
+| Red | `3b2314c759df024cdf60b0b4c841125d30cf97aa` |
+| Blue | `23fdf77d365c77eef70491d79aaa27eb646f3773` |
+
+Checked: rgbds 1.0.3 builds of the block-source overlay with the switch on give these outputs, the same ROMs as the
+delivery layer; every IPS and BPS here re-applies to its clean input and gives them. Not checked: playing it.
+
+## 2026-12-08 update: catch every Pokemon (untested, owner waived testing)
+
+The default Red and Blue patches now put every version exclusive in the wild on the maps where the other version has
+it, so the Pokedex can be completed in one game (Mew stays an event Pokemon; the starters, fossils and trade
+evolutions come from take-all and trading with yourself). Only wild encounter tables change: each other-version
+Pokemon takes one slot, at the other version's level, from a Pokemon that is still found elsewhere on that map, or,
+where the map has no spare slot, elsewhere in the game. Gen 1 records no origin game, so a caught Pokemon is the same
+as one from the other version. Rebuilt from `block-sources/gb-gen1/red-blue/pokered/overlay/` (the changed files are
+in `data/wild/maps/`) on pret pokered `ba9c0568`.
+
+| Map | Red | Blue |
+|---|---|---|
+| Cerulean Cave 1F | Sandslash (in place of one Arbok slot) | Arbok (in place of one Sandslash slot) |
+| Cerulean Cave B1F | Sandslash (in place of one Arbok slot) | Arbok (in place of one Sandslash slot) |
+| Pokemon Mansion 1F | Vulpix (in place of one Ponyta slot) | Growlithe (in place of one Ponyta slot) |
+| Pokemon Mansion 2F | Vulpix (in place of one Koffing slot) | Growlithe (in place of one Grimer slot) |
+| Pokemon Mansion 3F | Vulpix (in place of one Ponyta slot), Magmar (in place of one Ponyta slot) | Growlithe (in place of one Grimer slot) |
+| Pokemon Mansion B1F | Vulpix (in place of one Koffing slot), Magmar (in place of one Weezing slot) | Growlithe (in place of one Grimer slot) |
+| Power Plant | - | Electabuzz (in place of one Raichu slot) |
+| Route 10 | Sandshrew (in place of one Ekans slot) | Ekans (in place of one Sandshrew slot) |
+| Route 11 | Sandshrew (in place of one Ekans slot) | Ekans (in place of one Sandshrew slot) |
+| Route 12 | Bellsprout (in place of one Oddish slot), Weepinbell (in place of one Gloom slot) | Oddish (in place of one Bellsprout slot), Gloom (in place of one Weepinbell slot) |
+| Route 13 | Bellsprout (in place of one Oddish slot), Weepinbell (in place of one Gloom slot) | Oddish (in place of one Bellsprout slot), Gloom (in place of one Weepinbell slot) |
+| Route 14 | Bellsprout (in place of one Oddish slot), Weepinbell (in place of one Venonat slot) | Oddish (in place of one Bellsprout slot), Gloom (in place of one Venonat slot) |
+| Route 15 | Bellsprout (in place of one Oddish slot), Weepinbell (in place of one Venonat slot) | Oddish (in place of one Bellsprout slot), Gloom (in place of one Venonat slot) |
+| Route 23 | Sandshrew (in place of one Ekans slot) | Ekans (in place of one Sandshrew slot) |
+| Route 24 | Bellsprout (in place of one Oddish slot) | Oddish (in place of one Bellsprout slot) |
+| Route 25 | Bellsprout (in place of one Oddish slot) | Oddish (in place of one Bellsprout slot) |
+| Route 4 | Sandshrew (in place of one Ekans slot) | Ekans (in place of one Sandshrew slot) |
+| Route 5 | Bellsprout (in place of one Oddish slot), Meowth (in place of one Mankey slot) | Oddish (in place of one Bellsprout slot), Mankey (in place of one Meowth slot) |
+| Route 6 | Bellsprout (in place of one Oddish slot), Meowth (in place of one Mankey slot) | Oddish (in place of one Bellsprout slot), Mankey (in place of one Meowth slot) |
+| Route 7 | Bellsprout (in place of one Oddish slot), Meowth (in place of one Mankey slot), Vulpix (in place of one Growlithe slot) | Oddish (in place of one Bellsprout slot), Mankey (in place of one Meowth slot), Growlithe (in place of one Vulpix slot) |
+| Route 8 | Meowth (in place of one Mankey slot), Sandshrew (in place of one Ekans slot), Vulpix (in place of one Growlithe slot) | Mankey (in place of one Meowth slot), Ekans (in place of one Sandshrew slot), Growlithe (in place of one Vulpix slot) |
+| Route 9 | Sandshrew (in place of one Ekans slot) | Ekans (in place of one Sandshrew slot) |
+| Safari Zone Center | Pinsir (in place of one Exeggcute slot) | Scyther (in place of one Exeggcute slot) |
+| Safari Zone East | Pinsir (in place of one Exeggcute slot) | Scyther (in place of one Exeggcute slot) |
+| Seafoam Islands 1F | Krabby (in place of one Horsea slot) | Horsea (in place of one Krabby slot) |
+| Seafoam Islands B1F | Krabby (in place of one Horsea slot), Kingler (in place of one Slowpoke slot) | Horsea (in place of one Krabby slot), Seadra (in place of one Psyduck slot) |
+| Seafoam Islands B2F | Krabby (in place of one Horsea slot) | Horsea (in place of one Krabby slot) |
+| Seafoam Islands B3F | Krabby (in place of one Horsea slot), Kingler (in place of one Slowpoke slot) | Horsea (in place of one Krabby slot), Seadra (in place of one Psyduck slot) |
+| Seafoam Islands B4F | Krabby (in place of one Horsea slot) | Horsea (in place of one Krabby slot) |
+
+Route 23 keeps its own Arbok or Sandslash slot (the other one is in Cerulean Cave); in Cerulean Cave 1F and B1F the
+single Arbok (Red) or Sandslash (Blue) slot became the other version's, so that species is caught on Route 23 there.
+Every species except Mew is now wild, a gift, a fossil, a trade evolution or an evolution in each game. The Game Corner
+prizes are unchanged.
+
+| Game | Output SHA-1 | Output CRC32 |
+|---|---|---|
+| Red | `a1572cd4192b64a2de67b3f4c252f41368a42bcb` | `8CA6F19E` |
+| Blue | `b878f7b1a17c5422347773da811618845e11f433` | `D1299B07` |
+
+Checked: the ROM assembles and links, each patch applies to its clean input and gives the output above, and only the
+wild tables (52 bytes) and the header checksum differ from the take-all build below. Not checked: playing it.
+
+## 2026-12-08 update: take-all and trading with yourself (untested, owner waived testing)
+
+The default patches here are now build 16 plus two changes, rebuilt from `block-sources/gb-gen1/red-blue/pokered/overlay/`
+(LEVEL255, REMATCH and PC events left out) on pret pokered `ba9c0568`:
+
+- **The Celadon Mansion EEVEE ball can be taken 3 times.** A full party sends it to the PC box; a full box refuses
+  and the ball stays. (Build 16 as shipped earlier today did not contain this, although the change was described.)
+- **Trading with yourself.** Talk to the Cable Club receptionist upstairs in any Pokemon Center. With a link cable and
+  a second game it works as before. With nobody linked she asks "Trade by yourself?": pick a Pokemon, the normal trade
+  animation plays, the same Pokemon comes back, and KADABRA, MACHOKE, GRAVELER and HAUNTER evolve as after a real
+  trade. Nothing is added to or removed from the party.
+
+Already in build 16: all three starter balls, both Mt. Moon fossils and both Fighting Dojo balls can be taken.
+
+| Game | Output SHA-1 | Output CRC32 |
+|---|---|---|
+| Red | `5643aa6a62d1c38f16fe99586dc87afe7d8be14c` | `5229C026` |
+| Blue | `b48744f9eff94066024b499684f8a9858d494448` | `F49CD0B5` |
+
+Checked: each patch applies to its clean input and gives the output above; the ROM assembles and links. Not checked:
+playing it. The LEVEL255 / REMATCH add-ons in `addons/` are still built over build 16 (`ffb93427...`, `8cf3b30f...`) and
+do not apply over this ROM until they are rebuilt; the build 16 patches in `postgame-untested/b16/` are unchanged.
+Older hashes and sizes further down describe earlier builds.
+
+## Default since 2026-12-08: build 16 replaces build 4
+
+Until 2026-12-08 this folder held build 4 (826-byte IPS, Red output `4719f60e...`, Blue output `3b1f69cc...`). Build 16,
+the newest draft in `postgame-untested/b16/`, is now the default: it is build 4 plus the post-game of builds 5 to 11
+(see `postgame-untested/README.md`), all three starter balls in Professor Oak's lab, both Mt. Moon fossils, both
+Fighting Dojo balls, and every gift Pokemon, both fossils and the Old Amber given again each time their map is entered
+after the Hall of Fame. The patches here and `postgame-untested/b16/` give the same ROM byte for byte (Red output
+SHA-1 `ffb93427...`, CRC-32 `DD77BA59`; Blue output SHA-1 `8cf3b30f...`, CRC-32 `A2D4D52A`). The IPS files were made
+from the b16 BPS output against a clean build of pret pokered `ba9c0568`, which reproduces the clean dumps.
+Not checked for this promotion (the owner waived testing): playing the game on this build.
+
 
 Status: **not yet played by a person**. These patches were built from the pret disassembly (pret/pokered): the unmodified build
 reproduces the clean dump byte for byte, the changes were made in the source, and the patch is the difference between

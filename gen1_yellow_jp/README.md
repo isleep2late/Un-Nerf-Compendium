@@ -1,6 +1,114 @@
 # Gen 1 - Pocket Monsters Pikachu (Japanese Yellow): Pikachu Surf and Fly, the starter evolves and still follows, the truck, New York moves
 **UNTESTED DRAFT, now the default Pikachu patch (2026-12-07).** Build 13. No person has played it yet; keep a backup of your save.
 
+## 2026-12-08: one unified default patch (untested)
+
+The default patch is now the only patch for this game. On top of everything it already held (take every choice,
+trade with yourself, catch every Pokemon, the post-game, the event delivery man) it now builds in:
+
+- LEVEL255: levels go past 100 up to 255; experience follows each growth curve.
+- REMATCH (LIVE): after the first Hall of Fame every Gym Leader, the Elite Four and the Champion offer a rematch with a
+  team generated in the game. The level follows the leader's won rematches: 100, 100, 150, 200, 250, 255, then 255.
+- GYMTEAMS: the first battle with every Gym Leader, Elite Four member and the Champion uses a type-themed hackmons
+  team (MultiBot team builder, `block-sources/shared/gymteams/data/<game>/gym.json`), six Pokemon at level 255
+  (100 if LEVEL255 is out), with their moves, DVs 15 and Stat Exp 65535. The team is read from a table in the REMATCH
+  bank by a hook in ReadTrainer, so bank $0E (full in the Japanese builds) is not touched.
+- Gen 1 has no 510 EV total and no battle facility, so EVTOTAL, FACILITY255 and FACILITYHACKMONS do not apply.
+
+Each block is one `DEF` line in the switch file (`DEF UNC_LEVEL255`, `DEF UNC_REMATCH`, `DEF UNC_REMATCH_LIVE`,
+`DEF UNC_GYMTEAMS`). With those four lines commented out the build is the previous default byte for byte.
+`block-sources/unified-g123/build.sh <out>` rebuilds every Gen 1 and Gen 2 tree. The old post-game builds, caps and
+add-ons moved to `history/` (not in the catalog).
+
+
+
+## 2026-12-08 update: Pokemon Center event delivery (untested)
+
+A delivery man (scientist) stands in the 11 Pokemon Centers (tile 12,4). Each talk gives one random real Japanese
+event Pokemon the save has not had yet: the Nintendo Space World '99 MEW (OT マクハリ, level 5, POUND, DVs A1C5,
+random ID) and the 9 Pokemon Stadium gifts (OT スタジアム, ID 1999, the gift's level and moves, Gorgeous Box catch
+rate). The two earlier Japanese MEW events (Space World '97 and the Hobby Fair, OT マリオ and フクオカ) were
+Red/Green/Blue only, so Pikachu has 10 events. A full party gets nothing and nothing is recorded; when all are given
+he says so. The record is 2 bytes at wGameProgressFlagsEnd + 8 (saved, unused, zero in every old save).
+
+Source: `block-sources/gb-gen1/pikachu-japanese/pokeyellow-jp/overlay/`, switch `DEF UNC_PCEVENTS EQU 1` in
+`constants/unnerf_constants.asm`; comment it out and the build gives the previous patches byte for byte (checked on
+all four revisions). The table comes from `builders/ue1a12-pc-events/gen_table_jp.py pikachu`. To make room in Rev 0
+to Rev 2, the leftover data at the end of banks $11, $12, $17 and $1D is shortened.
+
+| Revision | Output SHA-1 |
+|---|---|
+| Pikachu (Rev 0) | `361e8171d94b994e8b7070e99e0e082b3b833c90` |
+| Pikachu Rev 1 | `b65055fdbc272b9a3230720957f1422f17b505c4` |
+| Pikachu Rev 2 | `6fd51299cfb9d52391c95ecb1eb9e0025c76aa7a` |
+| Pikachu Rev 3 | `0f01e863d53e5765333c0a53cd6d3e157bbd0207` |
+
+Checked on each revision on the mGBA core, from a save made before the change: 10 different Centers' talks give the
+10 events once each, each matching its template; a full party waits; the record survives an in-game save and reload;
+the eleventh talk gives nothing. PKHeX (26.12.02, Japanese save) reports all 40 gifts legal; a MEW with a non-event
+OT is reported illegal. The switch-off build gives no gift. Not checked: playing it.
+
+## 2026-12-08 update: catch every Pokemon (untested, owner waived testing)
+
+All four Pikachu patches (Rev 0 to Rev 3) now have the Pokemon the game lacks, on the maps where Red or Green has them,
+so the Pokedex can be completed in one game (Mew stays an event Pokemon). The placements are the same as in
+`gen1_yellow`: each takes one wild slot, at the Red / Green level, from a Pokemon still found elsewhere on that map.
+JYNX comes from a man in Melanie's house in Cerulean City who trades his JYNX まさこ for a POLIWHIRL, once (Melanie and
+her BULBASAUR are unchanged). To make room, Melanie's house (its header, script, objects and a copy of the house
+blocks) moved to its own section, `Un-Nerf Cerulean Melanies House`, in free space. Gen 1 records no origin game.
+Rebuilt from `block-sources/gb-gen1/pikachu-japanese/pokeyellow-jp/overlay/` on pokeyellow-jp `f282e72a`.
+
+| Map | Pikachu (all revisions) |
+|---|---|
+| Cerulean Cave 1F | Arbok (in place of one Golbat slot) |
+| Cerulean Cave B1F | Arbok (in place of one Golbat slot) |
+| Pokemon Mansion 1F | Koffing (in place of one Growlithe slot), Weezing (in place of one Growlithe slot) |
+| Pokemon Mansion 2F | Koffing (in place of one Grimer slot), Weezing (in place of one Grimer slot) |
+| Pokemon Mansion 3F | Koffing (in place of one Grimer slot), Weezing (in place of one Grimer slot), Magmar (in place of one Rattata slot) |
+| Pokemon Mansion B1F | Koffing (in place of one Raticate slot), Weezing (in place of one Raticate slot), Magmar (in place of one Ditto slot) |
+| Power Plant | Electabuzz (in place of one Magnemite slot) |
+| Route 1 0 | Ekans (in place of one Magnemite slot) |
+| Route 1 1 | Ekans (in place of one Drowzee slot) |
+| Route 2 | Weedle (in place of one Pidgey slot) |
+| Route 2 3 | Ekans (in place of one Nidorino slot), Arbok (in place of one Nidorina slot) |
+| Route 2 4 | Weedle (in place of one Pidgey slot), Kakuna (in place of one Oddish slot) |
+| Route 2 5 | Weedle (in place of one Pidgey slot), Kakuna (in place of one Oddish slot) |
+| Route 4 | Ekans (in place of one Spearow slot) |
+| Route 8 | Ekans (in place of one Pidgey slot) |
+| Route 9 | Ekans (in place of one Nidoran♂ slot) |
+| Viridian Forest | Weedle (in place of one Caterpie slot), Kakuna (in place of one Caterpie slot) |
+
+| Revision | Output SHA-1 | Output CRC32 |
+|---|---|---|
+| Rev 0 | `182cddc648e360c9affb2a0c90ad021583b283fc` | `BF4DA145` |
+| Rev 1 | `882da4dd0ba163d6343b0155f3d16054e246e9bf` | `1ACCA767` |
+| Rev 2 | `b7cea30d8a5976e04f187ee8ffa45fcdb3ebfca5` | `14AE70E5` |
+| Rev 3 | `148a4986be5c99dac1609490a97f098b41b9a2b7` | `EA4275BF` |
+
+Checked: every revision assembles and links, and each IPS and BPS applies to its clean input and gives the output
+above. Not checked: playing it, including the new trade.
+
+## 2026-12-08 update: trading with yourself (untested, owner waived testing)
+
+The default patches here are now build 13 plus one change, rebuilt from
+`block-sources/gb-gen1/pikachu-japanese/pokeyellow-jp/overlay/` (LEVEL255 and REMATCH off) on pokeyellow-jp `f282e72a`:
+talk to the Cable Club receptionist upstairs in any Pokemon Center. With a link cable and a second game it works as
+before. With nobody linked she asks whether you want to trade with yourself: pick a Pokemon, the normal trade
+animation plays, the same Pokemon comes back, and KADABRA, MACHOKE, GRAVELER and HAUNTER evolve as after a real
+trade. Nothing is added to or removed from the party. Already in build 13: the EEVEE and CLEFAIRY lab balls, both
+Mt. Moon fossils and both Fighting Dojo balls can be taken.
+
+| Revision | Patch | Output SHA-1 | Output CRC32 |
+|---|---|---|---|
+| Rev 0 | `Pikachu_UnNerf.ips` | `69318369b9fe74bc4420b8c4b70013883b40e4f4` | `E8570C0C` |
+| Rev 1 | `Pikachu11_UnNerf.ips` | `aab59e7e0b90984a911f26f82d6f98f5d510ee8a` | `C5012CD7` |
+| Rev 2 | `Pikachu12_UnNerf.ips` | `813d67754e459ad4748d6dab7c1313e6a389aee9` | `1E130504` |
+| Rev 3 | `Pikachu13_UnNerf.ips` | `8c88b0041c5cf04822500b4d32e5f46dbc93cf82` | `8805368A` |
+
+Checked: each patch applies to its clean input and gives the output above; the ROMs assemble and link. Not checked:
+playing them. The patches here are no longer the same files as `postgame-untested/b13/`, which is unchanged; the
+add-ons in `addons/pocket-monsters-pikachu-japan-*` are still built over build 13 and do not apply over these ROMs
+until they are rebuilt. Older hashes further down describe earlier builds.
 
 ## Default since 2026-12-07: build 13 replaces the beta
 

@@ -9,6 +9,8 @@ GAMES = {
                save_down=2, save_touch=None, boot_a=6, start_count=None),
     'HG': dict(smg=0x021D2AF4, mart=500, at=(4, 10), path=['LEFT', 'LEFT', 'UP', 'UP'], back=['DOWN', 'DOWN', 'RIGHT', 'RIGHT'],
                save_down=None, save_touch=(124, 80), boot_a=8, start_count=5),
+    'DP': dict(smg=0x021C59D4, mart=419, at=(3, 10), path=['RIGHT', 'UP', 'UP', 'UP'], back=['DOWN', 'DOWN', 'DOWN', 'LEFT'],
+               save_down=int(os.environ.get('SAVE_DOWN', '2')), save_touch=None, boot_a=6, start_count=None, slot_bits=0),
 }
 G = dict(GAMES['PT'])
 
@@ -55,11 +57,11 @@ class Run:
             self.ds.png(os.path.join(self.shots, '%s-%02d-%s.png' % (self.tag, self.n, what)))
 
     def mg(self):
-        return self.ds.read(self.base + ptsave.L['mg'], 256 + 260)
+        return self.ds.read(self.base + ptsave.L['mg'], 0x12C + 260)
 
     def slot0(self):
         m = self.mg()
-        return struct.unpack_from('<HH', m, 256)
+        return struct.unpack_from('<HH', m, ptsave.L.get('pgt', 256))
 
     def received(self):
         m = self.mg()
@@ -200,7 +202,7 @@ def main():
     typ, w = r.slot0()
     card = (w >> 2) - 1
     check('patched: a table gift waits in PGT slot 0 after entering the Mart', 0 < typ < 14 and card in T, 'card %d type %d' % (card, typ))
-    check('patched: the PGT is marked as no Wonder Card slot', w & 3 == 3)
+    check('patched: the PGT is marked as no Wonder Card slot', w & 3 == G.get('slot_bits', 3))
     c0 = r.party()[1]
     talked = r.talk()
     cap, n, mons = r.party()
@@ -208,7 +210,11 @@ def main():
     check('patched: party grew by one', n == c0 + 1, '%d -> %d' % (c0, n))
     check('patched: the new party member is the table species', mons and mons[-1] == T.get(card), 'species %s want %s' % (mons[-1:] , T.get(card)))
     check('patched: the card is marked received', card in r.received())
-    check('patched: PGT slot 0 is free after the gift', r.slot0()[0] == 0)
+    if 'mark' in ptsave.L:
+        mk = struct.unpack_from('<I', r.mg(), ptsave.L['mark'])[0]
+        check('patched: PGT slot 0 is free or holds the next card after the gift', mk == 0 or (r.slot0()[1] >> 2) - 1 != card, 'mark %08x next %d' % (mk, (r.slot0()[1] >> 2) - 1))
+    else:
+        check('patched: PGT slot 0 is free after the gift', r.slot0()[0] == 0)
     s2 = os.path.join(work, 'after-gift.sav')
     changed = r.save_game(s2, G['save_down'])
     r.close()

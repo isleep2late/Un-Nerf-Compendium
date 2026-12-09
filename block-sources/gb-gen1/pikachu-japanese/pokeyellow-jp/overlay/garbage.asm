@@ -1,4 +1,15 @@
 INCLUDE "engine/unc_rematch_garbage.inc"
+IF DEF(UNC_PCEVENTS)
+DEF UNC_PCE_TRIM17 EQU 32
+DEF UNC_PCE_TRIM18 EQU 64
+DEF UNC_PCE_TRIM23 EQU 112
+DEF UNC_PCE_TRIM29 EQU 48
+ELSE
+DEF UNC_PCE_TRIM17 EQU 0
+DEF UNC_PCE_TRIM18 EQU 0
+DEF UNC_PCE_TRIM23 EQU 0
+DEF UNC_PCE_TRIM29 EQU 0
+ENDC
 
 SECTION "Garbage Header", ROM0
 IF DEF(_REV0)
@@ -190,11 +201,11 @@ ENDC
 
 SECTION "Garbage 17", ROMX
 IF DEF(_REV0)
-	INCBIN "garbage/rev_0/garbage_17.bin"
+	INCBIN "garbage/rev_0/garbage_17.bin", 0, 1117 - UNC_PCE_TRIM17
 ELIF DEF(_REV1)
-	INCBIN "garbage/rev_1/garbage_17.bin"
+	INCBIN "garbage/rev_1/garbage_17.bin", 0, 1117 - UNC_PCE_TRIM17
 ELIF DEF(_REV2)
-	INCBIN "garbage/rev_2/garbage_17.bin"
+	INCBIN "garbage/rev_2/garbage_17.bin", 0, 1117 - UNC_PCE_TRIM17
 ELIF DEF(_REV3)
 	db $D6, $CB, $E6, $C9
 ENDC
@@ -202,11 +213,11 @@ ENDC
 
 SECTION "Garbage 18", ROMX
 IF DEF(_REV0)
-	INCBIN "garbage/rev_0/garbage_18.bin", UNNERF_BANK12_SIZE, 255 - UNNERF_BANK12_SIZE - UNC_RM_TRIM18
+	INCBIN "garbage/rev_0/garbage_18.bin", UNNERF_BANK12_SIZE, 255 - UNNERF_BANK12_SIZE - UNC_RM_TRIM18 - UNC_PCE_TRIM18
 ELIF DEF(_REV1)
-	INCBIN "garbage/rev_1/garbage_18.bin", UNNERF_BANK12_SIZE, 255 - UNNERF_BANK12_SIZE - UNC_RM_TRIM18
+	INCBIN "garbage/rev_1/garbage_18.bin", UNNERF_BANK12_SIZE, 255 - UNNERF_BANK12_SIZE - UNC_RM_TRIM18 - UNC_PCE_TRIM18
 ELIF DEF(_REV2)
-	INCBIN "garbage/rev_2/garbage_18.bin", UNNERF_BANK12_SIZE, 255 - UNNERF_BANK12_SIZE - UNC_RM_TRIM18
+	INCBIN "garbage/rev_2/garbage_18.bin", UNNERF_BANK12_SIZE, 255 - UNNERF_BANK12_SIZE - UNC_RM_TRIM18 - UNC_PCE_TRIM18
 ELIF DEF(_REV3)
 	INCBIN "garbage/rev_3/garbage_18.bin", UNNERF_BANK12_SIZE
 ENDC
@@ -258,11 +269,11 @@ ENDC
 
 SECTION "Garbage 23", ROMX
 IF DEF(_REV0)
-	INCBIN "garbage/rev_0/garbage_23.bin", 0, 546 - UNC_RM_TRIM23
+	INCBIN "garbage/rev_0/garbage_23.bin", 0, 546 - UNC_RM_TRIM23 - UNC_PCE_TRIM23
 ELIF DEF(_REV1)
-	INCBIN "garbage/rev_1/garbage_23.bin", 0, 546 - UNC_RM_TRIM23
+	INCBIN "garbage/rev_1/garbage_23.bin", 0, 546 - UNC_RM_TRIM23 - UNC_PCE_TRIM23
 ELIF DEF(_REV2)
-	INCBIN "garbage/rev_2/garbage_23.bin", 0, 546 - UNC_RM_TRIM23
+	INCBIN "garbage/rev_2/garbage_23.bin", 0, 546 - UNC_RM_TRIM23 - UNC_PCE_TRIM23
 ELIF DEF(_REV3)
 	INCBIN "garbage/rev_3/garbage_23.bin"
 ENDC
@@ -302,11 +313,11 @@ IF DEF(_REV0) || DEF(_REV1) || DEF(_REV2)
 
 	SECTION "Garbage 29", ROMX, BANK[29]
 	IF DEF(_REV0)
-		INCBIN "garbage/rev_0/garbage_29.bin", 0, 342 - UNC_RM_TRIM29
+		INCBIN "garbage/rev_0/garbage_29.bin", 0, 342 - UNC_RM_TRIM29 - UNC_PCE_TRIM29
 	ELIF DEF(_REV1)
-		INCBIN "garbage/rev_1/garbage_29.bin", 0, 342 - UNC_RM_TRIM29
+		INCBIN "garbage/rev_1/garbage_29.bin", 0, 342 - UNC_RM_TRIM29 - UNC_PCE_TRIM29
 	ELIF DEF(_REV2)
-		INCBIN "garbage/rev_2/garbage_29.bin", 0, 342 - UNC_RM_TRIM29
+		INCBIN "garbage/rev_2/garbage_29.bin", 0, 342 - UNC_RM_TRIM29 - UNC_PCE_TRIM29
 	ENDC
 
 

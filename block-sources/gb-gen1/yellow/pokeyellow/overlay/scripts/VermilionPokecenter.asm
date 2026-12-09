@@ -9,7 +9,9 @@ VermilionPokecenter_TextPointers:
 	dw_const VermilionPokecenterSailorText,           TEXT_VERMILIONPOKECENTER_SAILOR
 	dw_const VermilionPokecenterLinkReceptionistText, TEXT_VERMILIONPOKECENTER_LINK_RECEPTIONIST
 	dw_const VermilionPokecenterChanseyText,          TEXT_VERMILIONPOKECENTER_CHANSEY
+IF DEF(UNC_PCEVENTS)
 	dw_const VermilionPokecenterUncDeliveryText, TEXT_VERMILIONPOKECENTER_UNC_DELIVERY
+ENDC
 
 VermilionPokecenterNurseText:
 	script_pokecenter_nurse
@@ -29,8 +31,10 @@ VermilionPokecenterChanseyText:
 	text_asm
 	callfar PokecenterChanseyText
 	jp TextScriptEnd
+IF DEF(UNC_PCEVENTS)
 
 VermilionPokecenterUncDeliveryText:
 	text_asm
 	farcall UncPCDelivery
 	jp TextScriptEnd
+ENDC

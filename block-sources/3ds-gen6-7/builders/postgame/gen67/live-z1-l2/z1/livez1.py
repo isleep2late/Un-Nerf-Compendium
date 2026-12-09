@@ -32,7 +32,7 @@ import sig  # noqa: E402
 
 LG = "/home/gyarados/AI/is2l-cloud/unc-gbjp/work/rematch/livegen-q14"
 BLOB = os.path.join(LG, "build", "3ds-arm", "livegen.bin")
-REMATCH_DIR = "/home/gyarados/AI/is2l-cloud/unc-gbjp/work/rematch/out"
+REMATCH_DIR = os.environ.get("REMATCH_DIR", "/home/gyarados/AI/is2l-cloud/unc-gbjp/work/rematch/out")
 EXH_DIR = os.path.join(HERE, "exh")
 PAGE = 0x1000
 BASE = 0x100000
@@ -289,7 +289,9 @@ def build(key, game, fam, code, exh, tend, rematch=None, facility=False):
     off_rt = (len(blob) + 15) & ~15
     off_tab = (off_rt + len(rt) + 15) & ~15
     off_par = (off_tab + len(table) + 15) & ~15
-    size_rx = (off_par + PARAMS_LEN + PAGE - 1) & ~(PAGE - 1)
+    off_x = (off_par + PARAMS_LEN + 15) & ~15
+    extra = int(os.environ.get("Z1_EXTRA", "0"), 0)
+    size_rx = (off_x + extra + PAGE - 1) & ~(PAGE - 1)
     if arm_imm(size_rx) is None:
         raise Refused("region size not encodable")
     A = lambda s: R + off_rt + syms[s]  # noqa: E731
@@ -351,6 +353,9 @@ def build(key, game, fam, code, exh, tend, rematch=None, facility=False):
     info["S"] = {k: (hex(v) if isinstance(v, int) else v) for k, v in S.items() if k != "crt0"}
     params_range = (foff(L, R + off_par), PARAMS_LEN)
     info["explicit_from"] = len(code)
+    info["params_file_offset"] = foff(L, R + off_par)
+    if extra:
+        info["extra"] = dict(address=R + off_x, size=size_rx - off_x, file_offset=foff(L, R + off_x))
     return bytes(new), aza, luma, rows, info, params_range
 
 

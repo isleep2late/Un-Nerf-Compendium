@@ -1,6 +1,103 @@
 # Gen 1 - Pokemon Yellow: Pikachu Surf and Fly, the starter evolves and still follows, the truck, New York moves, battle Professor Oak, Route 1 side grass, post-game areas, regenerating items, Glitch City
 **UNTESTED DRAFT, now the default Yellow patch (2026-12-07, owner approved).** Build 16. No person has played it yet; keep a backup of your save.
 
+## 2026-12-08: one unified default patch (untested)
+
+The default patch is now the only patch for this game. On top of everything it already held (take every choice,
+trade with yourself, catch every Pokemon, the post-game, the event delivery man) it now builds in:
+
+- LEVEL255: levels go past 100 up to 255; experience follows each growth curve.
+- REMATCH (LIVE): after the first Hall of Fame every Gym Leader, the Elite Four and the Champion offer a rematch with a
+  team generated in the game. The level follows the leader's won rematches: 100, 100, 150, 200, 250, 255, then 255.
+- GYMTEAMS: the first battle with every Gym Leader, Elite Four member and the Champion uses a type-themed hackmons
+  team (MultiBot team builder, `block-sources/shared/gymteams/data/<game>/gym.json`), six Pokemon at level 255
+  (100 if LEVEL255 is out), with their moves, DVs 15 and Stat Exp 65535. The team is read from a table in the REMATCH
+  bank by a hook in ReadTrainer, so bank $0E (full in the Japanese builds) is not touched.
+- Gen 1 has no 510 EV total and no battle facility, so EVTOTAL, FACILITY255 and FACILITYHACKMONS do not apply.
+
+Each block is one `DEF` line in the switch file (`DEF UNC_LEVEL255`, `DEF UNC_REMATCH`, `DEF UNC_REMATCH_LIVE`,
+`DEF UNC_GYMTEAMS`). With those four lines commented out the build is the previous default byte for byte.
+`block-sources/unified-g123/build.sh <out>` rebuilds every Gen 1 and Gen 2 tree. The old post-game builds, caps and
+add-ons moved to `history/` (not in the catalog).
+
+
+
+## 2026-12-08 update: Pokemon Center event delivery is part of the default (untested)
+
+A delivery man (scientist) stands in the 11 Pokemon Centers. Each talk gives one random real event Pokemon the save has not had yet: the 11 tour Mews PKHeX accepts for Yellow and the 9 Pokemon Stadium gifts. A full party gets nothing and nothing is recorded.
+This was the separate PCEVENTS layer of branch `local/20261208-takeall-delivery` (commit df59a7f41); it is now built
+into the default patch. To leave it out, comment out `DEF UNC_PCEVENTS EQU 1` in `data/maps/unnerf_switches.asm` and rebuild: that build gives the previous default
+(Yellow `66c1ecc9...`) byte for byte, which was checked.
+
+| Game | Output SHA-1 |
+|---|---|
+| Yellow | `74022c8eb607e84c14e02efdabb22af6a12733b8` |
+
+Checked: rgbds 1.0.3 builds of the block-source overlay with the switch on give these outputs, the same ROMs as the
+delivery layer; every IPS and BPS here re-applies to its clean input and gives them. Not checked: playing it.
+
+## 2026-12-08 update: catch every Pokemon (untested, owner waived testing)
+
+The default Yellow patch now has the Pokemon Yellow lacks, on the maps where Red or Blue has them, so the Pokedex can
+be completed in one game (Mew stays an event Pokemon; the starters, fossils and trade evolutions come from take-all
+and trading with yourself). Each one takes one wild slot, at the Red or Blue level, from a Pokemon that is still found
+elsewhere on that map. JYNX, which Red and Blue only give in a trade, comes from the same place: a man in Melanie's
+house in Cerulean City (the Red / Blue trade house) trades his JYNX "LOLA" for a POLIWHIRL, once, as in Red and Blue.
+Melanie and her BULBASAUR are unchanged. Gen 1 records no origin game. Rebuilt from
+`block-sources/gb-gen1/yellow/pokeyellow/overlay/` (changed: `data/wild/maps/`, `data/events/trades.asm`, the
+house's object and script files, `constants/script_constants.asm`) on pret pokeyellow `b452f2ab`.
+
+| Map | Yellow |
+|---|---|
+| Cerulean Cave 1F | Arbok (in place of one Golbat slot) |
+| Cerulean Cave B1F | Arbok (in place of one Golbat slot) |
+| Pokemon Mansion 1F | Koffing (in place of one Growlithe slot), Weezing (in place of one Growlithe slot) |
+| Pokemon Mansion 2F | Koffing (in place of one Grimer slot), Weezing (in place of one Grimer slot) |
+| Pokemon Mansion 3F | Koffing (in place of one Grimer slot), Weezing (in place of one Grimer slot), Magmar (in place of one Rattata slot) |
+| Pokemon Mansion B1F | Koffing (in place of one Raticate slot), Weezing (in place of one Raticate slot), Magmar (in place of one Ditto slot) |
+| Power Plant | Electabuzz (in place of one Magnemite slot) |
+| Route 1 0 | Ekans (in place of one Magnemite slot) |
+| Route 1 1 | Ekans (in place of one Drowzee slot) |
+| Route 2 | Weedle (in place of one Pidgey slot) |
+| Route 2 3 | Ekans (in place of one Nidorino slot), Arbok (in place of one Nidorina slot) |
+| Route 2 4 | Weedle (in place of one Pidgey slot), Kakuna (in place of one Oddish slot) |
+| Route 2 5 | Weedle (in place of one Pidgey slot), Kakuna (in place of one Oddish slot) |
+| Route 4 | Ekans (in place of one Spearow slot) |
+| Route 8 | Ekans (in place of one Pidgey slot) |
+| Route 9 | Ekans (in place of one Nidoran♂ slot) |
+| Viridian Forest | Weedle (in place of one Caterpie slot), Kakuna (in place of one Caterpie slot) |
+
+Every species except Mew is now wild, a gift, a fossil, an in-game trade, a trade evolution or an evolution.
+
+| Game | Output SHA-1 | Output CRC32 |
+|---|---|---|
+| Yellow | `66c1ecc998655312b269c576efbb73d4a332cf73` | `1395A10B` |
+
+Checked: the ROM assembles and links and the patch applies to the clean input and gives the output above. Not
+checked: playing it, including the new trade.
+
+## 2026-12-08 update: take-all and trading with yourself (untested, owner waived testing)
+
+The default patches here are now build 16 plus two changes, rebuilt from `block-sources/gb-gen1/yellow/pokeyellow/overlay/`
+(LEVEL255, REMATCH and PC events left out) on pret pokeyellow `b452f2ab`:
+
+- **The Celadon Mansion EEVEE ball can be taken 3 times.** A full party sends it to the PC box; a full box refuses
+  and the ball stays. (The build 16 default shipped on 2026-12-07 did not contain this.)
+- **Trading with yourself.** Talk to the Cable Club receptionist upstairs in any Pokemon Center. With a link cable and
+  a second game it works as before. With nobody linked she asks "Trade by yourself?": pick a Pokemon, the normal trade
+  animation plays, the same Pokemon comes back, and KADABRA, MACHOKE, GRAVELER and HAUNTER evolve as after a real
+  trade. Nothing is added to or removed from the party.
+
+Already in build 16: the EEVEE and CLEFAIRY lab balls, both Mt. Moon fossils and both Fighting Dojo balls can be taken.
+
+| Game | Output SHA-1 | Output CRC32 |
+|---|---|---|
+| Yellow | `4453b6c80118ae99b60913d31ff54753b0f7b51c` | `5C7DC43A` |
+
+Checked: each patch applies to its clean input and gives the output above; the ROM assembles and links. Not checked:
+playing it. The LEVEL255 / REMATCH add-ons in `addons/` are still built over build 16 (`bf24678b...`) and
+do not apply over this ROM until they are rebuilt; the build 16 patches in `postgame-untested/b16/` are unchanged.
+Older hashes and sizes further down describe earlier builds.
 
 ## Default since 2026-12-07: build 16 replaces build 4
 

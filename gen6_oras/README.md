@@ -13,6 +13,90 @@ Windows wrappers. The repo root README describes each feature.
 running these scripts and diffing the files they change; its README has the layout, the base-file hashes and the
 update caveat.
 
+## Catch every Pokemon and take every choice (UNTESTED, 2026-12-08)
+
+Part of `all` since 2026-12-08 (local branch, not on compendium main): the other version's wild exclusives are
+wild in this one, in the same table and slot position the other version has them, and are caught as the other
+version's Pokemon, so PKHeX takes them as legal.
+
+* **Omega Ruby gains** Lotad, Lombre, Sableye, Seviper, Lunatone, Sawk, Clauncher; **Alpha Sapphire gains**
+  Seedot, Nuzleaf, Mawile, Zangoose, Solrock, Throh, Skrelp (32 slots in 24 zones each).
+* **Encounter tables** (`a/0/1/3`, the last file, an `EN` pack of 260-byte zone tables: 12 grass, 12 long grass,
+  3 DexNav, 5 surf, 5 rock smash, 3+3+3 rods, 3 hordes of 5). Same placement rule as X/Y: a duplicated slot in the
+  same table, else a slot whose species stays wild elsewhere; Sawk/Throh and Clauncher/Skrelp are on DexNav tables
+  only, and take the slot of a species found elsewhere. Same size as the clean file (IPS and BPS).
+* **Origin** (`.code`): the five PokeGet setters (OR `0x460034`, `0x46F3B0`, `0x46F4F4`, `0x46F5D8`, `0x46F688`;
+  AS `0x46002C`, `0x46F3A8`, `0x46F4EC`, `0x46F5D0`, `0x46F680`) call a 96-byte cave at `0x579F40` (`.text`
+  page padding) that calls GetMonsNo (`0x1532D8`) and passes the other version (26/27) to SetCassetteVersion
+  (`0x168DEC`) when the species is in the list. A traded-in exclusive hatched from an egg here also gets the
+  other version.
+* **Files**: `all/exefs/code.*` (Un-Nerf + hooks; the `Pokemon Omega Ruby`/`Pokemon Alpha Sapphire` catalog rows
+  were re-hashed), `all/romfs_ext/a/0/1/3.*`, `features/exclusives.code.*`, `features/exclusives.a-0-1-3.*`.
+* **Checks**: Unicorn with the game's own GetMonsNo/SetCassetteVersion/PK6 encode (14 cases each, 0 bad; 16
+  own-version-illegal Pokemon per game come out LEGAL); PKHeX legality of every placed species/level as the other
+  version 16/16, negative control 28/28 illegal; images baked with `complete_unnerf.py` from the clean Rev 2
+  dumps, `.code` and `a/0/1/3` match. Builder: `block-sources/3ds-gen6-7/builders/exclusives-gen6/`.
+
+**Take every choice** (`all` and `features/choices.a-0-1-3.*`, built with the post-game draft's script designs
+`oras_hoenn` and `oras_fossils` from `block-sources/3ds-gen6-7/builders/postgame/gen67/tools-q7/designs6.py` on the
+clean zone scripts): the two Hoenn starters you did not pick (Birch's bag, zone 23, new flags 1095-1097) and both
+desert fossils, Root and Claw (zone 35: the script no longer hides the other fossil). One `a/0/1/3` patch carries
+the choices and the encounter tables. After the Champion the hideout Master Ball comes back once: the start
+scripts of zones 097 and 174 clear its flag 1461 once (new flag 1099).
+
+**Link and GTS trades** do not pass through the five setters (checked on X 1.0 and OR by searching every `.cro` for
+an import of each setter's function): no trade module (`DllGts.cro`, `DllRandomTrade.cro`, `DllTradeDemo.cro`,
+`DllTradelist.cro`) imports any of them. `DllField.cro` imports four; `DllGift.cro` and `DllEshop.cro` import the first
+(X `0x431948`, OR `0x45F980`), so a Mystery Gift Pokemon of a listed species whose card leaves the version at 0 also
+gets the other version; the fifth (X `0x440140`) is called only from static code reached through a vtable. The
+setters also write the current player as OT and today's date as met date, which a traded Pokemon keeps from its own
+trainer, so no trade path can use them.
+
+| File | SHA-1 |
+|---|---|
+| OR `.code` after `all` (`A51716CC`) | `105676dd88cdb5eb922a55ae98864b6d2caa4ada` |
+| AS `.code` after `all` (`48D7897F`) | `9963ab0431697e9a03e39f3067b152bcdeda67a8` |
+| OR `a/0/1/3` after `all` (`57993EEB`) | `74047979720ab90b955a077b4247a089f23ecb0a` |
+| AS `a/0/1/3` after `all` (`16B24DE3`) | `ae5ebaa09668baea2a9d1288478b7012a5e2e406` |
+| baked Omega Ruby Rev 2 image | starts `0b34e39d` |
+| baked Alpha Sapphire Rev 2 image | starts `60ffbf5b` |
+
+### Trade with yourself (UNTESTED, 2026-12-08)
+
+Part of `all` (new `romfs_ext/DllField.cro.bps/.ips` and story-text `.bps` files; the `a/0/1/3` rows re-hashed). Talk to an
+in-game trader who still offers a trade and answer No: instead of the usual goodbye the trader asks "Want to trade with
+yourself instead? / Your Pokémon may evolve as if traded." (one English line appended, in every language, to the zone's own text file (21, 551, 540) of `a/0/7/9` and `a/0/8/0..6`).
+Yes runs the normal trade (pick a Pokemon from party or box, trade scene) without the species check (eggs are still
+refused). The Pokemon that comes back is your own (same data), and the game's own trade-evolution function then runs on
+it: the one GTS and Wonder Trade call (OR `0x46E2B0`, AS `0x46E2A8`), so trade evolutions, held-item evolutions (the item is used up), Everstone
+and the Karrablast/Shelmet partner rule all behave as in a real trade. The Pokedex is updated by that function. The
+trader's offer is not used up, so self-trade can repeat. A trader whose own trade is already done no longer asks.
+
+* **Scripts** (a/0/1/3, zones 256, 296, 303): in each zone's trade procedure the decline branch asks the new question; Yes sets a
+  new script global and jumps to the accept path; the check result 2 (wrong Pokemon) becomes 3 (pass) when it is set;
+  `CallFieldTradeDemo` gets the trade index with bit `0x100`; the procedure returns 2 (declined) instead of 1 and skips
+  the "traded" flag set, so the NPC's own trade is untouched.
+* **Code** (`DllField.cro`, `CallFieldTradeDemo`): every use of the index masks it with `0xFF`, so bit `0x100` only
+  reaches three hooks into a 176-byte cave in the code segment's page padding: skip registering the trader's Pokemon
+  (handler, record and Pokedex), and, after the game fetches your Pokemon (box) or copies it (party), serialize it into
+  the received object (the PokemonParam's own load, which recalculates stats) and call the trade-evolution function.
+  Without the bit the code is byte-for-byte the game's, so real in-game trades and link trades are unchanged.
+* The script edit needs this set's `DllField.cro` patch: kept without it, the trader does a real trade with no species check.
+* Proof: `block-sources/3ds-gen6-7/builders/selftrade-gen6/ut_trade6.py` loads the patched CRO in Unicorn with its
+  relocations and `|static|` imports and runs the real `CallFieldTradeDemo` from entry, with the real serializer,
+  PokemonParam load and PK6 crypto; 36/36 pass (self/trader x box/party, and clean-CRO trader controls).
+* Rebuild over another `a/0/1/3` (for example a merged one): `build6.py <repo> <extracted inputs> oras <out>`; it reads
+  the current `all/romfs_ext/a/0/1/3` patch, re-applies the zone edits to its result and writes new patches.
+
 ## Untested post-game draft (2026-12-01)
 
 `postgame-untested/` holds an **UNTESTED DRAFT**, written and built but never played. Azahar mod folders (Un-Nerf plus a post-game code cave): 65 legendaries, statics and gifts recur after the Champion; two variants for the Eon Ticket. Nothing above in this README changes. Read `postgame-untested/README.md` first and keep a backup of your save.
+
+## Unified default (2026-12-08, UNTESTED in play)
+
+The default folders (`all`) now hold one patch per file with everything folded in: Un-Nerf, catch every Pokemon, take every choice (all Hoenn starters, both desert fossils), Master Ball again, trade with yourself, the post-game (variant `all-optin`: `all` plus the opt-in rules, Cosplay Pikachu included), LEVEL255, EVTOTAL, FACILITY255, FACILITYHACKMONS (LIVE), REMATCH (LIVE; the rematch tier is min(won rematches, 5): levels 100, 100, 150, 200, 250, 255, then 255) and type-themed hackmons first-fight teams (level 255) for the Gym Leaders, Elite Four and Champion.
+
+- `exefs/code.ips` is longer than the retail `.code` (the LIVE generator region); it needs `exheader.bin.bps` (Azahar; `luma/exheader.bin.bps` for Luma). The old `.bps`/`.ips` pairs are gone: one patch per file.
+- Builder: `block-sources/3ds-gen6-7/builders/unify-gen6/unify6.py` (the unify-gen7 switches: `--postgame`, `--blocks`, `--rematch-mode`, `--facility-mode`, `--rematch-pick`, `--rematch-source`, `--gymteams`, `--gym-level`); checks in `check6.py`, image bake check in `bake6.py`.
+- `complete_unnerf.py` now applies `exheader.bin.bps` and a `.code` patch that grows the file (.3ds only).
+- The `features/` single patches and the post-game and add-on folders are unchanged.

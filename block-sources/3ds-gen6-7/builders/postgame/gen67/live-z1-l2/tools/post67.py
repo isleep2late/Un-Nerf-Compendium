@@ -35,7 +35,8 @@ FACILITY_SETS_MODE = os.environ.get("Z1_SETS_MODE", "LIVE")        # "LIVE" | "P
 REMATCH_LADDER = [100, 100, 150, 200, 250, 255]
 REMATCH_AFTER = 255
 REMATCH_LADDER_NO_LEVEL255 = 100   # every round when LEVEL255 is not in the build
-REMATCH_TEAMS = 8                  # N: teams per leader taken from rematch/out/<game>.json (team = Random(N))
+REMATCH_TEAMS = int(os.environ.get("REMATCH_TEAMS", "8"))  # N: teams per leader taken from rematch/out/<game>.json (team = Random(N))
+REMATCH_PICK = os.environ.get("REMATCH_PICK", "RANDOM")
 REMATCH_AI = {"A": 7}              # Gen 6 trainer AI bits, the Champion's value (Diantha 276 / Steven 557)
 REMATCH_ITEMS = [0x17, 0x17, 0x17, 0x17]   # four Full Restores, as the Champions carry
 # ---- FACILITYHACKMONS table -----------------------------------------------------------------------------
@@ -59,7 +60,7 @@ from zone6 import Asm, Zone6  # noqa: E402
 sys.path.insert(0, os.path.join(POST, "z1"))
 import livez1 as Z1  # noqa: E402
 
-REMATCH_DIR = "/home/gyarados/AI/is2l-cloud/unc-gbjp/work/rematch/out"
+REMATCH_DIR = os.environ.get("REMATCH_DIR", "/home/gyarados/AI/is2l-cloud/unc-gbjp/work/rematch/out")
 CLEAN = "/home/gyarados/AI/Games/Pokemon/Pokemon ROMs/Clean/"
 CIA = CLEAN + "DLC/"
 Refused = caps67.Refused
@@ -442,6 +443,13 @@ def tid_expr(A, tag, cfg, base_tid, level255):
     """pri = rematch trainer id: base + Random(N) * LV + level index from the leader's counter."""
     rounds, distinct = ladder(level255)
     lv = len(distinct)
+    if REMATCH_PICK == "LADDER":
+        last = REMATCH_TEAMS - 1
+        ins = A.nat("WorkGet", cfg["work"])
+        ins += [I("CONST.P.alt", last), I("JSGEQ", 0, ref=tag + "_cap"), I("JUMP", 0, ref=tag + "_add"),
+                L(tag + "_cap"), I("CONST.P.pri", last), L(tag + "_add"), I("ADD.P.C", base_tid),
+                I("JUMP", 0, ref=tag + "_tid")]
+        return ins + [L(tag + "_tid")]
     ins = []
     idx_of_round = [distinct.index(v) for v in rounds]
     ins += A.nat("WorkGet", cfg["work"])
@@ -609,12 +617,21 @@ def rematch6(key, tree, level255, rows, report):
         teams = L_["teams"][:REMATCH_TEAMS]
         if len(teams) < REMATCH_TEAMS:
             raise Refused("%s has %d teams" % (L_["key"], len(teams)))
-        for t in teams:
-            for lvl in distinct:
+        if REMATCH_PICK == "LADDER":
+            if len(teams) > len(rounds):
+                raise Refused("LADDER pick needs at most %d teams" % len(rounds))
+            for k_, t in enumerate(teams):
                 party = t["party"][:6]
                 new_d.append(trdata6(D[first], C["trsize"], len(party)))
-                new_p.append(b"".join(trpoke6(m, lvl) for m in party))
-        plan.append(dict(key=L_["key"], orig=orig, zone=zone, kind=kind, talk_case=talk_case, first=first, base=base_tid, count=len(teams) * lv,
+                new_p.append(b"".join(trpoke6(m, rounds[k_]) for m in party))
+        else:
+            for t in teams:
+                for lvl in distinct:
+                    party = t["party"][:6]
+                    new_d.append(trdata6(D[first], C["trsize"], len(party)))
+                    new_p.append(b"".join(trpoke6(m, lvl) for m in party))
+        plan.append(dict(key=L_["key"], orig=orig, zone=zone, kind=kind, talk_case=talk_case, first=first, base=base_tid,
+                         count=len(teams) if REMATCH_PICK == "LADDER" else len(teams) * lv,
                          reward=L_.get("reward")))
     out_d = garc_append(cur_d, new_d)
     out_p = garc_append(cur_p, new_p)
@@ -689,7 +706,7 @@ def rematch6(key, tree, level255, rows, report):
         if lz11_decompress(Zc.get(zid)) != lz11_decompress(replace[(zid, 0)]):
             raise Refused("zone %d does not read back" % zid)
     report["files"]["romfs_ext/%s.bps" % C["zones"]] = write_romfs_patch(tree, C["zones"], src_z, out_z)
-    report["rematch"] = dict(first_new_trainer=base0, trainers_added=len(new_d) - base0, levels=distinct, rounds=rounds,
+    report["rematch"] = dict(first_new_trainer=base0, trainers_added=len(new_d) - base0, levels=distinct, rounds=rounds, pick=REMATCH_PICK,
                              teams=REMATCH_TEAMS, champion_flag=C["champion_flag"], arm_work=C["arm_work"],
                              leaders=[dict(key=p["key"], first_retail_trainer=p["first"], base=p["base"], work=p["work"]) for p in plan],
                              hooks=hooks)

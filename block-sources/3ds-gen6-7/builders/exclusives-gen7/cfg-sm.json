@@ -1,0 +1,11 @@
+{"folder":"gen7_sm",
+"all_desc":"The Un-Nerf code plus catch every Pokemon (wild version exclusives keep the other version as origin)",
+"code_desc":"Catch every Pokemon code alone: wild Pokemon of the other version's exclusive species get the other version as origin, and the capture setters keep it",
+"garc_desc":"Catch every Pokemon encounter tables: the other version's exclusives added where that version has them",
+"notes":["UNTESTED (2026-12-08): nobody has booted or played it; checked byte for byte, by running the patched game code in Unicorn and by PKHeX legality only. Local branch, not on compendium main.","Azahar takes one code patch per boot: all/exefs/code carries the Un-Nerf code and the catch-every hooks together; features/exclusives.code is the hooks alone on a clean .code."],
+"update_note":"The encounter archive is not in the update; its patch applies to the base game's file.",
+"catalog_note":"2026-12-08 (take-all Gen 6-7): untested catch-every entries for Gen 7 (Sun/Moon, Ultra Sun/Ultra Moon), published_in null.",
+"games":[
+ {"name":"Pokemon Sun","tid":"0004000000164800","dir":"S","garc":"a/0/8/2","romfs_all":["a/0/8/2","Battle.cro","a/0/3/2","a/1/3/7"],"vers":[{"v":"1.0","dir":"S"},{"v":"1.2","dir":"S12","tid":"0004000E00164800"}]},
+ {"name":"Pokemon Moon","tid":"0004000000175E00","dir":"M","garc":"a/0/8/3","romfs_all":["a/0/8/3","Battle.cro","a/0/3/2","a/1/3/7"],"vers":[{"v":"1.0","dir":"M"},{"v":"1.2","dir":"M12","tid":"0004000E00175E00"}]}
+]}

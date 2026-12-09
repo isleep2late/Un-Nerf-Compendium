@@ -40,6 +40,7 @@ INCLUDE "data/unc_rematch_teams.inc"
 ASSERT UNC_RM_TEAMS >= 1 && UNC_RM_TEAMS <= UNC_RM_JSON_TEAMS
 ENDC
 
+INCLUDE "engine/unc_gymteams.asm"
 INCLUDE "engine/unc_rematch_stubs.asm"
 
 ENDC

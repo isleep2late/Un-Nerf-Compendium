@@ -20,7 +20,7 @@ The v1.0.0 cartridge stats are the originals; only players who never updated eve
 |---|---|---|---|
 | Wo-Chien | 85/90/100/100/135/70 | 85/85/100/95/135/70 | +5 Atk, +5 SpA |
 | Chien-Pao | 80/130/80/90/65/135 | 80/120/80/90/65/135 | +10 Atk |
-| Ting-Lu | 165/110/130/55/80/45 | 155/110/125/60/80/45 | +10 HP, +5 Def (−5 SpA) |
+| Ting-Lu | 165/110/130/55/80/45 | 155/110/125/55/80/45 | +10 HP, +5 Def |
 | Chi-Yu | 55/80/80/145/120/100 | 55/80/80/135/120/100 | +10 SpA |
 
 ### Optional (`--gen8-legends`): Gen 8 → Gen 9 transition nerfs
@@ -67,3 +67,53 @@ ROM patch for it here. Your options:
 ## Files
 
 - `sv_denerf_personal.py` — the patcher (self-validating, in-place, idempotent).
+
+## `sv_catch_every.py` — catch every Pokémon: version exclusives spawn in both games (UNTESTED)
+
+Scarlet and Violet read their wild spawns from one shared table; each spawn entry carries a
+version table of two flags (Scarlet, Violet). An exclusive such as Larvitar has only the Scarlet
+flag, Bagon only the Violet flag. The script points every one-version entry at a single
+both-versions table appended to the end of the file, so every exclusive (Paradox Pokémon
+included) spawns in its usual places in **both** games. Nothing else in any entry changes.
+
+Files (inside `data.trpfs`), from Scarlet/Violet 3.0.1:
+
+| romfs path | one-version entries opened |
+|---|---|
+| `world/data/encount/pokedata/pokedata/pokedata_array.bin` (Paldea) | 46 (23 Scarlet, 23 Violet) |
+| `world/data/encount/pokedata/pokedata_su1/pokedata_su1_array.bin` (Kitakami) | 12 |
+| `world/data/encount/pokedata/pokedata_su2/pokedata_su2_array.bin` (Blueberry) | 8 |
+
+Usage:
+
+    python3 sv_catch_every.py pokedata_array.bin pokedata_su1_array.bin pokedata_su2_array.bin
+    python3 sv_catch_every.py --check pokedata_array.bin
+
+A timestamped `.bak` is written first; a second run reports "already open" and changes nothing.
+
+Install as LayeredFS: put the three edited files under
+`<load>/<title id>/CatchEvery/romfs/` at their romfs paths, and a copy of your own
+`arc/data.trpfd` edited so those three paths are read loose (pkNX, or `nxtool trpfd-loose`) at
+`<load>/<title id>/CatchEvery/romfs/arc/data.trpfd`. Make the trpfd from your own game and
+update; it is not shipped.
+
+**Legality (PKHeX.Core, checked 2026-12-08):** PKHeX holds the Scarlet/Violet wild slots as one
+shared `SV` list, so a Pokémon caught this way keeps the game it was caught in as its origin and is
+legal: Larvitar caught in Violet, Bagon in Scarlet, Great Tusk in Violet and Iron Treads in Scarlet
+all pass on every matching slot (82, 82, 1, 1 slots). Negative control: the same Larvitar marked as
+from Sword fails. No code patch is needed for this game.
+
+Not proven in game: there are no Switch emulator save states, so no live spawn has been seen.
+Scarlet 3.0.1 hashes: Paldea table clean `2dfa08c23aaf3304c3083ad4f15c71a2104bcf4d`, patched
+`880bb69274380eb41d22c7891d7f814158defa32`.
+
+## Unified default (`unified/<title id>/`, unify-20261208, UNTESTED)
+
+One patch set per game, built by `block-sources/switch/builders/postgame/switch-gen89/sv-unify/build.sh` (one `BLOCKS+=` line per feature) and proven by `sv-unify/verify.py`:
+`exefs/is2l-unc.pchtxt` (sections Level255, EvTotal, LiveCore, LiveHook), `exefs/subsdk9` (LIVE generator), `ips/<build id>.ips` (IPS32),
+RomFS BPS files against the clean files inside `data.trpfs` plus `romfs/arc/data.trpfd.loose.json` (trpfd-loose rule), and the recipe
+`switch-recipes/unify-20261208/is2l-<game>-3.0.1-unify-20261208.recipe.zip`.
+Contents: this folder's de-nerf with `--gen8-legends`, catch every, b3-20261202 take every choice, LEVEL255, EVTOTAL, FACILITY255,
+FACILITYHACKMONS LIVE, REMATCH LIVE with the pick min(won,5) (100/100/150/200/250/255, then 255), and MultiBot Hackmons first-fight
+teams (Lv 255) for the 8 Gym Leaders, the 4 Elite Four, Geeta and Kieran (`brother_02_01`). Nemona's Champion battle and the four
+Blueberry Elite Four are already redirected by the FACILITYHACKMONS / REMATCH hook, so no first-fight team is written for them.

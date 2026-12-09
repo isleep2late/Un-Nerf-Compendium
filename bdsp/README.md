@@ -121,3 +121,59 @@ BD→SP example). Emulator save export/import wraps it as a zip with the single 
 
 Banlist research building on isleep2late / ABZB (ProjectPokemon thread 60041). Clause + legend code
 patches reverse-engineered from the 1.3.0 binaries. Single-player / legally-dumped use.
+
+---
+
+## Catch every Pokemon (take-all, UNTESTED in game)
+
+Every Pokemon of both versions can be caught in either game, and each one the other version would have
+had keeps that version as its origin, so PKHeX calls it legal.
+
+Two parts, both needed:
+
+1. **ExeFS hook** (in the `.ips` above and in `catchevery.pchtxt`, 2 rows per game). `SetFromCapture`
+   (`poketool_poke_memo`) sets the origin with `SetCassetteVersion(PmlUse.CassetVersion)`; the `bl` now
+   goes through a 156-byte routine in main's .text padding (0x2CF6E00, after the live generator's rows)
+   that reads the species (`CoreParam.GetMonsNo`) and, for the other version's exclusives (a 512-bit
+   table, 32 species in Brilliant Diamond, 30 in Shining Pearl, the list PKHeX gates by version), passes
+   the other version (48 <-> 49). Eggs, gifts, trades and every other species are untouched.
+2. **RomFS tables**: `bdsp_catch_every.py` edits your own dumped `Dpr/scriptableobjects/gamesettings`
+   (same file in both games) and `UnderGround/data/ugdata`. Needs UnityPy (1.7.43 was used).
+   - `FieldEncountTable_d` gets Shining Pearl's exclusives and `FieldEncountTable_p` Brilliant
+     Diamond's, on the same zone, list and level range as the other version (69 slots). The slot taken
+     is a duplicate in that list, or a species the game still has elsewhere; nothing is lost.
+   - Grand Underground: every `UgEncount_*` row and every `UgSpecialPokemon` row becomes both-version
+     (rates = the higher of the two).
+   ```
+   python3 bdsp_catch_every.py <romfs>/Data/StreamingAssets/AssetAssistant/Dpr/scriptableobjects/gamesettings <romfs>/Data/StreamingAssets/AssetAssistant/UnderGround/data/ugdata
+   ```
+   Writes `.bak` copies, refuses files it does not recognise, and leaves an already-patched file alone.
+   Put both files in the LayeredFS `romfs/` of each game.
+
+Proof (host only): the patched routine was run in Unicorn for species 0-1024 in both games with the
+game's own call site: exactly the 32/30 listed species switch version, every other species and the
+retail code keep it. PKHeX legality: 84 of 84 placements (field slots and underground rows) are legal
+with the other version as origin, and all 84 are illegal with the host version (negative control).
+Re-applied to the clean 1.3.0 dump (decompressed main for the IPS; gamesettings and ugdata for the script): clean and result SHA-1 in `SHA1SUMS-unc-default.txt`.
+
+Not covered: the version-exclusive static legendaries (Dialga/Palkia, Ramanas Park slates).
+
+## Unified UNC default (UNTESTED in game, 2026-12-08)
+
+One patch set per game holds every UNC feature. Built and checked on the host only.
+
+| Part | Brilliant Diamond / Shining Pearl |
+|---|---|
+| `exefs/<BuildID>.ips` | Atmosphere: every ExeFS row below in one IPS32 (NoTowerClause and CatchEvery included) |
+| `exefs/unc.pchtxt` | emulators: the same rows, one `//` section per feature: NoTowerClause, CatchEvery, LEVEL255, EVTOTAL, FACILITY255, FACILITYHACKMONS, LIVE core, REMATCH, REMATCH LIVE, ROAMERS. It replaces `noclause.pchtxt` and `catchevery.pchtxt` (same bytes) |
+| `exefs/subsdk9` | the LIVE generator module (REMATCH and FACILITYHACKMONS teams are generated at battle start) |
+| `romfs/Data/StreamingAssets/AssetAssistant/.../*.bps` | BPS over your clean 1.3.0 files: `Dpr/ev_script`, `Dpr/masterdatas`, `Pml/personal_masterdatas`, `DigFossil/dig/digfossilcontroller`; put each result at the same path in the LayeredFS romfs |
+| `bdsp_catch_every.py` | still run for `gamesettings` and `ugdata` (different files, no overlap) |
+
+Features: STARTERS, BOTHOPTIONS, GIFTS, LEGENDS, ROAMERS, ARCEUS, LEVEL255, EVTOTAL (1512), FACILITY255 and FACILITYHACKMONS (LIVE) at the Battle Tower, REMATCH (LIVE), GYMTEAMS, plus NoTowerClause and catch every. BDSP has no Restricted Sparring equivalent (the Battle Tower is its only solo facility).
+
+REMATCH picks its row by the leader's won-rematch counter, not by the RNG: round = min(won, 5), levels 100/100/150/200/250/255, then 255. The fallback rows are `block-sources/shared/gymteams/data/<game>/ladder.json` (tier k = team k-1); the LIVE module replaces the party at battle start and keeps the row's level.
+
+GYMTEAMS: the first fight of every Gym Leader, Elite Four member and Cynthia uses the MultiBot type-themed Hackmons team in `gym.json`, level 255.
+
+Builder: `block-sources/switch/builders/postgame/switch-gen89/unify-bdsp-lgpe/bdsp-u` (`build_unify.sh`, one `BLOCKS+=` line per feature; run beside `bdsp-q8`, `caps` and `w5-live-l2`), then `unify/pkg_unify.py` and `unify/reapply.py`. SHA-1s are in `../SHA1SUMS-unc-default.txt`.

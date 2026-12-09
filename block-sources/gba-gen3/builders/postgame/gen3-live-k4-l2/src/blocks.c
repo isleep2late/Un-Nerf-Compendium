@@ -209,7 +209,7 @@ u32 rm_CreateNPCTrainerParty(void *party, u32 trainerNum, u32 first)
         else
             n = orig_CreateNPCTrainerParty(party, (u16)trainerNum, (u8)first);
 #else
-        t = &rm_teams[((a - 1) * RM_TEAMS + rnd(RM_TEAMS)) * 6];
+        t = &rm_teams[((a - 1) * RM_TEAMS + (c > 5 ? 5 : c)) * 6];
         ZeroEnemyPartyMons();
         for (i = 0; i < 6; i++)
             build(MON(i), &t[i], lvl);

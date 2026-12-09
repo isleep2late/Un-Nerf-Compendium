@@ -1,6 +1,29 @@
 # Gen 3 - Pokemon Ruby / Sapphire: Battle Tower unlock, Soul Dew, any ability
 **UNTESTED BETA (built 2026-10-23 with no in-game test; the owner asked for an untested beta first).**
 
+## 2026-12-08: one unified default patch (untested)
+
+The default patch is now the only patch for this game: `Ruby_UnNerf.ips` / `Sapphire_UnNerf.ips` (IPS from the clean dump) and its `bps/` form. On top of
+everything it already held (take every choice, trade with yourself, catch every Pokemon, the post-game, the event
+delivery) it now builds in:
+
+- LEVEL255: levels go past 100 up to 255 (experience table with 256 levels per curve).
+- EVTOTAL: the 510 EV total is raised to 1536, so every stat can reach 255 EVs.
+- REMATCH (LIVE): after the Champion every Gym Leader, the Elite Four and the Champion offer a rematch with a team
+  generated in the game. The level follows the leader's won rematches: 100, 100, 150, 200, 250, 255, then 255.
+- FACILITY255 and FACILITYHACKMONS (LIVE): the battle facility runs at level 255 with generated hackmons opponents.
+- GYMTEAMS: the first battle with every Gym Leader, Elite Four member and the Champion uses a type-themed hackmons
+  team (MultiBot team builder, `block-sources/shared/gymteams/data/<game>/gym.json`), six Pokemon at level 255 with
+  item, four moves and IVs 31, written into `gTrainers` by `block-sources/shared/gymteams/apply.py`.
+
+Build: `q7.py` from `block-sources/gba-gen3/builders/postgame/gen3-live-k4-l2` with
+`--blocks "LEVEL255 EVTOTAL REMATCH FACILITY255 FACILITYHACKMONS"` over the previous default, then `apply.py <game>`.
+Each block is one word in `--blocks`; with none of them and without `apply.py` the result is the previous default
+byte for byte. The old post-game builds, caps and add-ons moved to `history/`
+(not in the catalog).
+
+
+
 Status: **untested**. These patches were built from static analysis only (the pokeruby decomp's symbols and a
 disassembly of the clean dumps). Nobody has booted the patched games, played a Battle Tower challenge, or checked an
 ability in battle yet. Keep a backup of your save before you try them.
@@ -16,12 +39,36 @@ clean game):
 - **Any ability**: any Pokemon can have any of the 77 Gen 3 abilities, stored in PK3 byte `0x1E` exactly like the
   Emerald Un-Nerf (`0` = the normal ability from the PID bit, `2..77` = that ability; `1` and `78..255` are ignored).
 
+
+## 2026-12-08 update: post-game and Pokemon Center events in the default (untested)
+
+- **After the Champion, the post-game draft is part of the default.** 103 item, TM, HM, Master Ball and legendary
+  flags come back on every map load; at each Hall of Fame the game gives the EON TICKET if you do not own one (the
+  harbor then sails to Southern Island) and restarts the roaming Lati; Groudon or Kyogre can be fought again in the
+  Cave of Origin (details in `postgame-untested/README.md`). Ruby and Sapphire have no other ticket islands.
+- **A delivery man in every Pokemon Center 1F** gives one random real event Pokemon the save has not had yet (112).
+
+| Game | Output SHA-1 |
+|---|---|
+| Ruby | `b34f584dbaaa3e99ac563f7dc27367b9501cf19b` |
+| Sapphire | `8964b37f42ab25313ed4d0bbdc08bade0d22c5d3` |
+
+Rebuild: `block-sources/gba-gen3/builders/default/build_default.sh <game> <previous default output> <clean dump> <out> <work>`.
+It runs two lines, each of which can be commented out to leave that part out: the PC events layer
+(`builders/pcevents`) and the post-game layer (`builders/default/postgame_layer.py`, which applies `postgame-untested/<game>_Postgame_over_UnNerf.ips` and joins its
+Mystery Gift man to the ticket man). The previous default output is the one named in the update below this one.
+
+Checked (mGBA core, scripts injected into a save): the delivery man proof passes every check on each game, every
+delivered Pokemon passes PKHeX; the Mystery Gift man gives the tickets on the first talk and moves Altering Cave on
+the next ones (Emerald, FireRed, LeafGreen); the patches re-apply to the clean dumps. Not checked: playing it, the
+regeneration and legendaries on this build, the Ruby/Sapphire Hall of Fame ticket. Previous default output: f809c3f8... / 8e761248....
+
 ## Files
 
 | File | For | What |
 |---|---|---|
-| `Ruby_UnNerf.ips` | Ruby | everything above, IPS (359 bytes, 26 records) |
-| `Sapphire_UnNerf.ips` | Sapphire | everything above, IPS (359 bytes, 26 records) |
+| `Ruby_UnNerf.ips` | Ruby | everything above, IPS |
+| `Sapphire_UnNerf.ips` | Sapphire | everything above, IPS |
 | `bps/Ruby_UnNerf.bps` | Ruby | the same change as a BPS (checks the input CRC32) |
 | `bps/Sapphire_UnNerf.bps` | Sapphire | the same change as a BPS (checks the input CRC32) |
 
@@ -29,8 +76,8 @@ clean game):
 
 | Game | Clean input (No-Intro) | Input SHA-1 | Input CRC32 | Output SHA-1 | Output CRC32 |
 |---|---|---|---|---|---|
-| Ruby | `Pokemon - Ruby Version (USA).gba` (rev 0) | `f28b6ffc97847e94a6c21a63cacf633ee5c8df1e` | `f0815ee7` | `3875e1f705d98a582b075c16653385733a13d9cc` | `02550727` |
-| Sapphire | `Pokemon - Sapphire Version (USA).gba` (rev 0) | `3ccbbd45f8553c36463f13b938e833f652b793e4` | `554dedc4` | `a6cc34bba09524007314b14864e26fa245281786` | `18f3a9b8` |
+| Ruby | `Pokemon - Ruby Version (USA).gba` (rev 0) | `f28b6ffc97847e94a6c21a63cacf633ee5c8df1e` | `f0815ee7` | `8f5f4e5155976fc68a043140cb1808ba90fc06d4` | `fa04abfb` |
+| Sapphire | `Pokemon - Sapphire Version (USA).gba` (rev 0) | `3ccbbd45f8553c36463f13b938e833f652b793e4` | `554dedc4` | `b2a3e5a423bf1afef327c29a1941e250454ad276` | `c974edc8` |
 
 Only rev 0 is supported. Rev 1 and rev 2 dumps (and European or Japanese ones) have different code addresses; check your
 dump's SHA-1 first. The IPS files do not check the input; the BPS files refuse a wrong input.
@@ -92,3 +139,37 @@ Ability box and save. Picking one of the species' own two abilities clears the o
 ## Untested post-game draft (2026-12-01)
 
 `postgame-untested/` holds an **UNTESTED DRAFT**, written and built but never played. Post-game for Ruby and Sapphire rev 0. It fits on the patches above (`Ruby_Postgame_over_UnNerf.ips`, `Sapphire_Postgame_over_UnNerf.ips`), on their all-choices builds in `postgame-untested/q3/`, and on the in-place pipeline builds. It boots on the mGBA core and its regeneration fires after the Champion (2026-12-08); nothing else in it was run. It has: regeneration, the Eon Ticket at the Hall of Fame, the roaming Lati, Steven, the Cave of Origin legendary, Mirage Island. Nothing above in this README changes. Read `postgame-untested/README.md` first and keep a backup of your save.
+
+## Take-all choices and trading with yourself (2026-12-08, untested)
+
+The default patches above now also carry: all three starters from Birch's bag on Route 101 (after the first, the bag stays and offers the other two), both Route 111 fossils, both of Rydel's bikes, and both the DEEPSEA TOOTH and DEEPSEA SCALE from Capt. Stern.
+
+Every one-of-N choice can be taken in full: the gift is added, never swapped (a full party sends a Pokemon to the PC box; a full box or a full bag pocket refuses and the offer stays).
+
+Trading with yourself: at the Cable Club trade counter, if no other game answers (press B while it waits), the receptionist asks whether to trade with yourself. Pick a Pokemon; the same Pokemon comes back through the in-game trade scene, so a trade evolution (Kadabra, Machoke, Graveler, Haunter, and the held-item ones such as Onix with METAL COAT or Clamperl with a DEEPSEA item) happens. Its friendship becomes 70, as after any trade. A Pokemon holding MAIL is refused. A real link partner still works as before.
+
+Builder: `block-sources/gba-gen3/builders/takeall/` (`build_unc.py`, `choices.py`, `src/`).
+
+## Catch every Pokemon (2026-12-08, untested)
+
+The default patches above now also put each version exclusive on the maps where the other version has it, at the other version's levels, in one wild slot whose species is still found elsewhere on that map (no species leaves the wild). A Pokemon caught there is marked as caught in the other version (Ruby gets Sapphire Pokemon, Sapphire gets Ruby Pokemon); its met location is the map it was caught on and its PID, IVs and nature come from the game's own wild generation, so PKHeX reads it as a legal wild Pokemon of that game.
+
+| Ruby gains (caught as Sapphire) | Sapphire gains (caught as Ruby) | Where |
+|---|---|---|
+| LOTAD | SEEDOT | Route 102 (level 3), Route 114 (level 16) |
+| LOMBRE | NUZLEAF | Route 114 (level 16) |
+| SEVIPER | ZANGOOSE | Route 114 (level 16) |
+| SABLEYE | MAWILE | Granite Cave B1F and B2F, Cave of Origin, Victory Road B2F, Sky Pillar |
+| LUNATONE | SOLROCK | Meteor Falls (walking and surfing) |
+| BANETTE | DUSCLOPS | Sky Pillar 1F, 3F, 5F |
+| LATIAS | LATIOS | Route 120, level 40, rare (the roamer's IV bug is copied, as PKHeX requires) |
+| KYOGRE | GROUDON | Cave of Origin 1F, level 45, rare |
+
+| Game | Output SHA-1 | Output CRC32 |
+|---|---|---|
+| Ruby | `f809c3f8cd3667ac8dbaa54785f424f2ff2e6da3` | `0DE28CF0` |
+| Sapphire | `8e7612489a5aa36e2acc69885aa27c01702118f0` | `4BE24990` |
+
+A 12-byte hook at the start of `CreateWildMon` runs the game's own code, then for these species only sets the met game (and, for the roamer, keeps the roamer's 8 IV bits). Checked: each patch applies to its clean dump and gives the output above; the hook was run on the patched ROM code in an ARM emulator for every added species and the Pokemon it made passed PKHeX legality. Not checked: playing it.
+
+Builder: `block-sources/gba-gen3/builders/exclusives/` (`exclusives.py`, `src/hook.s`, `tests/unit_hook.py`).

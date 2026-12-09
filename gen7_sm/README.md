@@ -93,15 +93,17 @@ replace the patched 1.0 ones. Run the `[Un-Nerf UNTESTED].3ds` without the updat
 
 | output | SHA-1 |
 |---|---|
-| `Pokemon Sun (USA) (En,Ja,Fr,De,Es,It,Zh,Ko) [Un-Nerf UNTESTED].3ds` | `79f1cdbce34a7c461dd47dfd7e9eb0c2bf88e14c` |
-| `Pokemon Moon (USA) (En,Ja,Fr,De,Es,It,Zh,Ko) [Un-Nerf UNTESTED].3ds` | `01c66a14d2096272e0dbf51e962e6640579a5de6` |
-| Sun 1.0 `.code` after `all` (CRC-32 `68330AE1`) | `2f90f102bbe5ad13333a1861460dadf59e2ec5ac` |
-| Moon 1.0 `.code` after `all` (`B4E06E37`) | `cdc1ef2d579f64e40df2ca94d7e1b4ec6e81d480` |
+| `Pokemon Sun (USA) (En,Ja,Fr,De,Es,It,Zh,Ko) [Un-Nerf UNTESTED].3ds` (with catch every Pokemon) | `04551cf4717f3af7a80f88d778294822d0753cf9` |
+| `Pokemon Moon (USA) (En,Ja,Fr,De,Es,It,Zh,Ko) [Un-Nerf UNTESTED].3ds` (with catch every Pokemon) | `10c18ecbc813e69cd600d60195fffc0ad8318b45` |
+| Sun 1.0 `.code` after `all` (CRC-32 `E0B64267`) | `3359f48d5c15b8d5bbdd03ad5525007bd6fe82e8` |
+| Moon 1.0 `.code` after `all` (`487A8020`) | `b6b8a34bef7c6f93ec6393b1cbff8620254fd937` |
+| Sun `a/0/8/2` after `all` (`1EA1A776`) | `aff7c6cb728f16f7fa2bcaf95064ae1d0620bc3a` |
+| Moon `a/0/8/3` after `all` (`EE7CD936`) | `0cc4af291de0f3d35b41ce17aee7bcc9f85bd5df` |
 | 1.0 `Battle.cro` after `all` (`4CE8DC54`) | `862f1415036ea13b3d7002aca8b4ab65571c8de6` |
 | `a/1/3/7` after `all` (`1ACB1294`) | `640fc5ddcf931dfc98bacdc2f427e0ff7b7784f2` |
 | 1.0 `a/0/3/2` after `all` (`3D2EEF02`) | `5cbf0354b011f816d6ce6619ddbcc68ccb1fb55d` |
-| Sun 1.2 `.code` after `all` (`BFFA956C`) | `245757dfd9690698728c25a6f53f7e4b46b0fd5c` |
-| Moon 1.2 `.code` after `all` (`1B98B88D`) | `5a91c42aff1b1a69610df13b8161de6263188f03` |
+| Sun 1.2 `.code` after `all` (`C0F13536`) | `3ba733518b62f7dfae44ab03674b8abfc9c77de2` |
+| Moon 1.2 `.code` after `all` (`108CBE46`) | `5245885ec6ab6f7c4c43e6a6e673f7ad16d6fec7` |
 | 1.2 `Battle.cro` after `all` (`D50DC232`) | `a2a204ea23060eeae271a865de7e394691479978` |
 | 1.2 `a/0/3/2` after `all` (`6023034E`) | `01d923c6ff51503aa42d5cd65dc093f7e5e2da10` |
 
@@ -128,6 +130,120 @@ replace the patched 1.0 ones. Run the `[Un-Nerf UNTESTED].3ds` without the updat
 * Three US/UM forme-revert sites have no Sun/Moon counterpart (see `formepersist`), so there is nothing to patch
   there.
 
+## Catch every Pokemon (UNTESTED, 2026-12-08)
+
+Part of `all` since 2026-12-08: the version exclusives of the other game are wild in this one, where the other
+game has them, and they are caught as the other game's Pokemon (PKHeX-legal origin, met location and level).
+Nobody has booted it. Before this, `.code` after `all` was `2f90f102...` (Sun 1.0), `cdc1ef2d...` (Moon 1.0),
+`245757df...` (Sun 1.2), `5a91c42a...` (Moon 1.2); those are now the `.code` the catch-every hooks are laid on.
+
+| game | new wild species (caught as) | slots changed |
+|---|---|---|
+| Sun | Alolan Sandshrew, Petilil, Vullaby, Mandibuzz, Oranguru, Drampa (Moon) | 100 slots in 13 encounter packs |
+| Moon | Alolan Vulpix, Cottonee, Rufflet, Braviary, Passimian, Turtonator (Sun) | 102 slots in 13 encounter packs |
+
+* **Encounter tables** (`a/0/8/2` Sun, `a/0/8/3` Moon; per zone two tables, day and night, of 10 rates and 8 rows of
+  10 slots plus 6 extra SOS slots): every slot where the other game has an exclusive goes into the same row of the
+  same table, on a slot whose own species is already in that row twice, so no native species leaves a row. Where a
+  row has no duplicate (the two-slot bird tables), the exclusive takes an empty slot and half of its counterpart's
+  rate (70/30 becomes 70/15/15 or 35/30/35). Where the two games' level ranges differ (Mount Lanakila, Haina
+  Desert, Blush Mountain), the table takes the overlap (Moon 26-29 becomes 27-29, both 42-45/45-48 become 45), so
+  every level is legal for both origins. Each changed pack is re-compressed (LZ11) into its own slot of the
+  archive, so the file keeps its size and layout.
+* **Origin hook** (`.code`): the wild finaliser (1.0 VA `0x49EA4C`, 1.2 `0x4A0814`; it sets item, EVs and moves
+  of every wild Pokemon, SOS allies included) leaves through two exits (1.0 `0x49EB9C`, `0x49EBB4`; 1.2 `0x4A0964`,
+  `0x4A097C`); both branch to a 192-byte cave in the `.text` page padding (1.0 VA `0x595E00`, 1.2 `0x597E00`, clear
+  of the Arceus handlers and of the post-game cave) that calls the game's GetMonsNo and, for the six species of
+  the other game, SetCassetteVersion with the other game's id (Sun 30, Moon 31).
+* **Capture keeps it**: PokeTool::PokeGetUtil::UpdatePokeAtPokeGet sets the origin to the own game on every Pokemon
+  received (capture included) through five setters (1.0 `0x43177C`, `0x432308`, `0x432388`, `0x43246C`,
+  `0x432520`; 1.2 `0x43322C`, `0x433DB8`, `0x433E38`, `0x433F1C`, `0x433FD0`). Their `bl SetCassetteVersion`
+  goes to a wrapper that leaves the origin alone only when it already is the other game and the species is one
+  of the six; everything else is set as before.
+* Files: `features/exclusives.code.ips|.bps` (hooks alone, on a clean `.code`), `features/exclusives.a-0-8-2.bps`
+  (Sun) / `exclusives.a-0-8-3.bps` (Moon), and the same in `all/` (code merged with the Un-Nerf code,
+  `all/romfs_ext/a/0/8/2.bps` or `a/0/8/3.bps`). The encounter archive is 348 MB, beyond IPS offsets, so it is BPS
+  only; the 1.2 update has no encounter archive, so `v1.2/all` carries the same base-game file patch.
+* Builder: `block-sources/3ds-gen6-7/builders/exclusives-gen7/` (`pkg_sm.py` reads the clean files from its
+  parent folder, `merge7.py` the encounter rule, `exclusives7.s` the cave).
+
+Proof (all static; owner waived play-testing):
+
+* The patched `.code` (all four) run in Unicorn: the cave with stubbed callees, 170 cases each, 0 bad; then the
+  real game functions (GetMonsNo, SetCassetteVersion, GetCassetteVersion, the PK7 decode/encode) on PKHeX-made
+  Pokemon in the game's own memory layout: an exclusive made with the own game as origin (PKHeX: illegal) comes out
+  of the wild hook with the other game's origin and a valid checksum, PKHeX legal, and keeps it through the capture
+  setter; native species keep the own origin. 32 cases, 0 bad.
+* PKHeX.Core legality of every placed species and level range, as the other game's Pokemon, at every location
+  PKHeX knows it there, at every level of the range, Poke, Great and Ultra Ball: Sun 11/11, Moon 12/12 legal.
+  Negative control, the same Pokemon with the own game as origin: 12/12 and 13/13 illegal.
+* `complete_unnerf.py` baked both clean dumps; the image's `.code` and encounter archive match the built files.
+
+Not covered: hidden or island-scan species, Ultra Beasts and other statics (the other game's UB pair), and the
+Ultra Space or other non-table encounters. A traded egg of one of the six species from the other game would keep
+that game as its origin when hatched (the wrapper cannot tell it from a capture).
+
+## Take every choice (UNTESTED, 2026-12-08)
+
+Part of `all` since 2026-12-08 (local branch): Hala offers the two starters you did not pick. Talk to him again
+after you have your own starter (the party needs room); each talk gives the next one. This is the post-game draft's
+`hala` / `hala_zone` design (`block-sources/3ds-gen6-7/builders/postgame/gen67/tools-q7/designs7.py`), applied to the
+clean global scripts (`a/0/9/2`) and to the zone archive on top of the catch-every encounter tables
+(builder: `block-sources/3ds-gen6-7/builders/takeall-gen7/choices7.py`). Every retail instruction is kept in order.
+
+Both archives grow (a/0/9/2 by about 2 KB, the zone archive by a few hundred bytes), so the patches are BPS only and
+`complete_unnerf.py` now rebuilds the RomFS when a file changes size (moving the data and recomputing every hash
+level; with no edits the rebuilt RomFS is byte-identical to the dump's). Files: `all/romfs_ext/a/0/9/2.bps`, the
+zone archive's `all` patch (encounters plus Hala), `features/choices.a-0-9-2.bps`, `features/choices.<zone>.bps`
+(Hala zone script alone). Not done: the Master Ball again; Type: Null and Cosmog
+are single gifts.
+
+Fossils (2026-12-08, same `a/0/9/2` patches): the fossil seller (global script 492, text 396: "Only one per customer") lists Skull, Cover, Plume and Armor Fossil in both versions. Retail adds two rows after a `RomGetVersion() == 30` test and two after `== 31`; both tests become `CONST.P.pri 1` (one word each, nothing else changes). Each fossil is still one per save (its own flag). Builder: `block-sources/3ds-gen6-7/builders/takeall-gen7/fossil7.py`.
+
+Trade with yourself (2026-12-08, UNTESTED, same `all` code and `a/0/9/2` patches plus new `all/romfs_ext/a/0/4/0..9.bps`):
+talk again to an in-game trader you have already traded with. After the usual thank-you line it asks "Want to trade
+with yourself?" (one English line added as line 62 of text file 12 in every language GARC `a/0/4/0..9`). Yes runs the
+normal trade (pick a Pokemon, trade scene), skipping the species, gender, nature and move checks; the Pokemon that comes
+back is your own, and a trade evolution runs as in a real trade.
+
+How: the traders are global script 14 (`a/0/9/2`). Its "already traded" branch now asks the question and re-enters the
+trade with bit 0x80 set on the trade index. In `.code`, `PokeTradeIsLoaded` (native, found by its name hash) strips the
+bit and marks the tray word (+0x100); state 0 of `App::Event::PokeTradeEvent::Update` sees the mark, clears it and
+loads the chosen box or party Pokemon into the event's received-Pokemon object instead of the trader's. The commit
+(type 4) and its `CanEvolveByTrade(received, partner)` call are unchanged. Two code caves after the code end
+(0x595ED0 for 1.0, 0x597ED0 for 1.2), found by pattern, not by fixed address.
+Builder: `block-sources/3ds-gen6-7/builders/selftrade-gen7/` (`build_sm.py`, `selftrade7.py`, `selftrade7.s`).
+Proof: `ut_trade7.py` runs the real hook and the real event update in Unicorn on all four code files (Sun, Moon,
+1.0 and 1.2): own party slot and own box slot come back as the same Pokemon and reach the commit, the trader's
+trades still give the trader's Pokemon, and trade indexes without the bit are unchanged (16/16 pass). The code
+patch and the `a/0/4` and `a/0/9/2` patches belong together: the script alone would pass an index the trader table
+does not have.
+
+Checked: each patch re-applied to the clean files; images baked with `complete_unnerf.py` from the clean dumps, with
+`a/0/9/2` and the zone archive equal to the built files, every other RomFS file the dump's or the Un-Nerf's.
+
+| File | SHA-1 |
+|---|---|
+| Sun 1.0 `a/0/9/2` after `all` (`33F40CF1`) | `37197921fd6fa6fc31fa96f7fad9b35e00562139` |
+| Sun 1.0 zone archive after `all` (`C4FE5516`) | `e9d388f0bd9c29349b2c62fcf900e2957ccce51c` |
+| Sun 1.2 `a/0/9/2` after `all` (`33F40CF1`) | `37197921fd6fa6fc31fa96f7fad9b35e00562139` |
+| Moon 1.0 `a/0/9/2` after `all` (`33F40CF1`) | `37197921fd6fa6fc31fa96f7fad9b35e00562139` |
+| Moon 1.0 zone archive after `all` (`5FABE070`) | `3dc721120ec05ade732edc417e8b029e68eb6a43` |
+| Moon 1.2 `a/0/9/2` after `all` (`33F40CF1`) | `37197921fd6fa6fc31fa96f7fad9b35e00562139` |
+| Sun 1.2 `.code` after `all` (`4683E163`) | `92bc75490a060f17c5f9fd8e5b4c8ea17dcd37c5` |
+| Moon 1.2 `.code` after `all` (`96FE6A13`) | `9946ce55600af30128d7df8f53199e515c1594ec` |
+| baked `Sun` image | `f94be7f986709deb416c67e4ea1c46d984ad2230` |
+| baked `Moon` image | `b0ebbf35dbbbbda9b159ad9024934dd4e15fff95` |
+
 ## Untested post-game draft (2026-12-01)
 
 `postgame-untested/` holds an **UNTESTED DRAFT**, written and built but never played. Azahar mod folders (Un-Nerf plus a post-game code cave, version 1.0): the Tapus become battleable again and the gift Pokemon repeat. Nothing above in this README changes. Read `postgame-untested/README.md` first and keep a backup of your save.
+
+## Unified default (2026-12-08, UNTESTED in play)
+
+The default folders (`all/`, and `update-1.2/` for Ultra Sun/Ultra Moon 1.2; `v1.0/all` and `v1.2/all` for Sun/Moon) now hold one patch per file with everything folded in: Un-Nerf, catch every Pokemon, Hala's other two starters, both fossil sets, trade with yourself, the post-game (variant `all`; Sun/Moon and Ultra Sun/Ultra Moon have no opt-in rules, so `all-optin` is the same set), LEVEL255, EVTOTAL, FACILITY255, FACILITYHACKMONS (LIVE), REMATCH (LIVE; the rematch tier is min(won rematches, 5): levels 100, 100, 150, 200, 250, 255, then 255) and type-themed hackmons first-fight teams (level 255) for the captains, kahunas, Elite Four and Champion.
+
+- `exefs/code.ips` is longer than the retail `.code` (the LIVE generator region); it needs `exheader.bin.bps` (Azahar; `luma/exheader.bin.bps` for Luma). The old `code.bps` is gone.
+- Builder: `block-sources/3ds-gen6-7/builders/unify-gen7/unify7.py` (switches `--postgame`, `--blocks`, `--rematch-mode`, `--facility-mode`, `--rematch-pick`, `--rematch-source`, `--gymteams`, `--gym-level`); checks in `check7.py`, image bake check in `bake7.py`.
+- `complete_unnerf.py` now applies `exheader.bin.bps` and a `.code` patch that grows the file (.3ds only).
+- The `features/` single patches and the post-game and add-on folders are unchanged.

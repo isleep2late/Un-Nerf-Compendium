@@ -2217,6 +2217,11 @@ Script_endall:
 	ret
 
 Script_halloffame:
+IF DEF(UNC_POSTGAME) && DEF(UNC_GS_CELEBI)
+	ld de, EVENT_UNC_GS_CELEBI
+	ld b, RESET_FLAG
+	call EventFlagAction
+ENDC
 	ld hl, wGameTimerPaused
 	res GAME_TIMER_COUNTING_F, [hl]
 	farcall HallOfFame

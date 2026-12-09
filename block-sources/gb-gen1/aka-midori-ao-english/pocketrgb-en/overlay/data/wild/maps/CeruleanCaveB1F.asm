@@ -1,0 +1,30 @@
+DungeonMonsB1:
+	db 25 ; grass encounter rate
+	db 55, RHYDON
+	db 55, MAROWAK
+	db 55, ELECTRODE
+IF DEF(_RED)
+	db 64, CHANSEY
+ENDC
+IF DEF(_GREEN)
+	db 64, CHANSEY
+ENDC
+IF DEF(_BLUE)
+	db 64, CLEFAIRY
+ENDC
+	db 64, PARASECT
+	db 64, RAICHU
+IF DEF(_RED)
+	db 57, SANDSLASH
+ENDC
+IF DEF(_GREEN)
+	db 57, ARBOK
+ENDC
+IF DEF(_BLUE)
+	db 57, ARBOK
+ENDC
+	db 65, DITTO
+	db 63, DITTO
+	db 67, DITTO
+
+	db 0 ; water encounter rate
