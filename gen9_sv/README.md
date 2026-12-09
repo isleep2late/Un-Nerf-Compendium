@@ -107,13 +107,22 @@ Not proven in game: there are no Switch emulator save states, so no live spawn h
 Scarlet 3.0.1 hashes: Paldea table clean `2dfa08c23aaf3304c3083ad4f15c71a2104bcf4d`, patched
 `880bb69274380eb41d22c7891d7f814158defa32`.
 
-## Unified default (`unified/<title id>/`, unify-20261208, UNTESTED)
+## Unified default (`unified/<title id>/`, unify-20261209, UNTESTED)
 
 One patch set per game, built by `block-sources/switch/builders/postgame/switch-gen89/sv-unify/build.sh` (one `BLOCKS+=` line per feature) and proven by `sv-unify/verify.py`:
 `exefs/is2l-unc.pchtxt` (sections Level255, EvTotal, LiveCore, LiveHook), `exefs/subsdk9` (LIVE generator), `ips/<build id>.ips` (IPS32),
 RomFS BPS files against the clean files inside `data.trpfs` plus `romfs/arc/data.trpfd.loose.json` (trpfd-loose rule), and the recipe
-`switch-recipes/unify-20261208/is2l-<game>-3.0.1-unify-20261208.recipe.zip`.
+`switch-recipes/unify-20261209/is2l-<game>-3.0.1-unify-20261209.recipe.zip`.
 Contents: this folder's de-nerf with `--gen8-legends`, catch every, b3-20261202 take every choice, LEVEL255, EVTOTAL, FACILITY255,
 FACILITYHACKMONS LIVE, REMATCH LIVE with the pick min(won,5) (100/100/150/200/250/255, then 255), and MultiBot Hackmons first-fight
 teams (Lv 255) for the 8 Gym Leaders, the 4 Elite Four, Geeta and Kieran (`brother_02_01`). Nemona's Champion battle and the four
 Blueberry Elite Four are already redirected by the FACILITYHACKMONS / REMATCH hook, so no first-fight team is written for them.
+PCEVENTS (new in unify-20261209): the nurse at every Pokémon Center (and the self-service healing machines) offers, after her
+normal talk, one random not-yet-received legal Scarlet/Violet event Pokémon per talk (81 WC9 cards per version from PKHeX.Core's
+event database, every one checked legal by PKHeX), put into the first free Box slot, until none remain. It never replaces a
+Pokémon and does nothing when the Boxes are full. Sources, tests and the open device questions:
+`block-sources/switch/builders/postgame/switch-gen89/sv-pcevents/README.md`. UNTESTED on a game or device. It changes the
+`subsdk9` module (card table and handler added, one instruction of the LiveCore section changes) and adds a Lua hook in front of
+the battle hook in `main_dynamic.blua`.
+The two `romfs/script/lua/bin/release/.../*.blua.bps` files are part of the set (the earlier unify-20261208 commit missed them
+because of the `**/bin/` ignore rule; they are force-added now). Per-file SHA-1: `SHA1SUMS.txt` in this folder.
