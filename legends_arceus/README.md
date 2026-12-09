@@ -9,7 +9,7 @@
 - RomFS: every changed RomFS file is a BPS against the clean 1.1.1 file, inside the recipe `switch-recipes/unify-20261209/is2l-legends-arceus-1.1.1-unify-20261209.recipe.zip` (`is2l-delta/deltas.json` lists target, source SHA-1 and result SHA-1). The 2026-12-08 recipe (`switch-recipes/unify-20261208/`) is kept.
 - `MANIFEST.json`: blocks, SHA-1s, and under `trainers` the team written into each trainer file.
 
-Build: `block-sources/switch/builders/postgame/switch-gen89/pla-unify/build.sh <new out folder>` (one `BLOCKS+=` line per block; comment a line out to leave a block out), check with `verify.py`.
+Build: first `pla-v106/tools/build-latr.sh` (the trainer/gift-table FlatBuffers tool, needs .NET 10 and the q7fb pkNX build in the work folder), then `block-sources/switch/builders/postgame/switch-gen89/pla-unify/build.sh <new out folder>` (one `BLOCKS+=` line per block; comment a line out to leave a block out), check with `verify.py`.
 
 ## Blocks
 
