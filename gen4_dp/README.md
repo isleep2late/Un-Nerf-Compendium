@@ -31,6 +31,8 @@ until you hold each), then the post-game Manaphy Egg once, then the PC event car
 
 ## 2026-12-09 update: the other version's dragon, every event card (untested)
 
+Boot smoke test (2026-12-09, libmds headless melonDS core, no save): both outputs in the table above (Diamond and Pearl) boot and reach Professor Rowan's introduction after a few A presses. Nothing past the intro was played.
+
 The outputs above (Diamond `9b557dc9...`, Pearl `8b78eb3f...`; before: `5359795c...`, `92443397...`) add:
 
 - **OTHERDRAGON** (`../block-sources/nds-gen4-5/builders/exclusives-gen4/other_dragon.py`). Spear Pillar's script
@@ -191,7 +193,7 @@ The patches (`*_UnNerf.xdelta`, `bps/*_UnNerf.bps`) now also put every wild Poke
 | Diamond gains (caught as Pearl) | Pearl gains (caught as Diamond) |
 |---|---|
 | Slowpoke, Sudowoodo, Misdreavus, Houndoom, Stantler, Cascoon, Dustox, Spheal, Sealeo, Bagon, Glameow, Purugly (34 slots) | Seel, Dewgong, Mr. Mime, Murkrow, Larvitar, Mightyena, Silcoon, Aron, Kecleon, Stunky, Skuntank (37 slots) |
-| not added: Pinsir (Great Marsh only in Pearl) | not added: Scyther (Great Marsh only in Diamond) |
+| not added: Pinsir (in PKHeX's Pearl tables only at Route 229 grass slot 6, where Diamond has its only Scyther slot; PKHeX checks the slot number, so it cannot move) | not added: Scyther (same slot, the other way round) |
 
 Silcoon and Cascoon stay in honey trees in both versions.
 
