@@ -95,7 +95,11 @@ def run(key, code, clean, report):
     bad = []
     cases = []
     for species, flag, want_version, want_place in ((789, 1, other, code7.PLACE[other]), (789, 0, own, code7.PLACE[own]),
-                                                    (790, 1, own, code7.PLACE[own]), (25, 1, own, code7.PLACE[own])):
+                                                    (790, 1, own, code7.PLACE[own]), (25, 1, own, code7.PLACE[own]),
+                                                    (code7.OTHER_UB[other][0], 0, other, code7.PLACE[own]),
+                                                    (code7.OTHER_UB[other][1], 1, other, code7.PLACE[own]),
+                                                    (code7.OTHER_UB[own][0], 0, own, code7.PLACE[own]),
+                                                    (code7.OTHER_UB[own][1], 0, own, code7.PLACE[own])):
         mu = machine(code, [(sym["CHECK_FLAG"], RET_1 if flag else RET_0), (sym["GAME_MANAGER"], struct.pack("<III", 0xE59F0000, 0xE12FFF1E, SIT))])
         mu.mem_write(SIT + 0x24, struct.pack("<I", SIT + 0x100))
         mu.mem_write(SIT + 0x104, struct.pack("<I", SIT + 0x200))

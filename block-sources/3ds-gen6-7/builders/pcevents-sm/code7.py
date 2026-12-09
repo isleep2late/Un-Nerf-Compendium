@@ -195,6 +195,9 @@ def evolve_site(clean, limit):
     return hits[0]
 
 
+OTHER_UB = {30: (794, 798), 31: (795, 797)}
+
+
 def origin(code, clean, exh, g):
     text_size = struct.unpack_from("<I", exh, 0x18)[0]
     manager, check = flag_reader(clean, text_size)
@@ -212,7 +215,7 @@ def origin(code, clean, exh, g):
     if code[evo - BASE:evo - BASE + 16] != clean[evo - BASE:evo - BASE + 16]:
         raise Refused("version evolution check is already patched")
     sym = dict(MONS=g["mons"], SETV=g["setv"], CHAIN=nexts.pop(), GAME_MANAGER=manager, CHECK_FLAG=check, SET_PLACE=set_place,
-               COSMOG=COSMOG, SECOND_FLAG=SECOND_FLAG, OTHER=g["other"], OTHER_PLACE=PLACE[g["other"]])
+               COSMOG=COSMOG, SECOND_FLAG=SECOND_FLAG, OTHER=g["other"], OTHER_PLACE=PLACE[g["other"]], UB_A=OTHER_UB[g["other"]][0], UB_B=OTHER_UB[g["other"]][1])
     probe = assemble(BASE, sym, "origin7.s")
     cave = free_cave(code, clean, exh, len(probe))
     blob = assemble(cave, sym, "origin7.s")
@@ -224,3 +227,44 @@ def origin(code, clean, exh, g):
     info = dict(cave="0x%X" % cave, cave_bytes=len(blob), origin_calls=["0x%X" % a for a in g["keep"]], evolution_check="0x%X" % evo,
                 symbols={k: ("0x%X" % v) for k, v in sym.items()})
     return bytes(out), info
+
+
+RO_HEAP = 0x8000000
+RO_BASE = 0x700000
+
+
+def image_end(exh):
+    data, pages = struct.unpack_from("<II", exh, 0x30)[:2]
+    size = struct.unpack_from("<I", exh, 0x38)[0]
+    bss = struct.unpack_from("<I", exh, 0x3C)[0]
+    return (data + max(pages * 0x1000, size) + bss + 0xFFF) & ~0xFFF
+
+
+def ro_base(code, clean, exheaders):
+    hits = []
+    for a in range(0, len(clean) - 4, 4):
+        w = w32(clean, BASE + a)
+        if (w & 0x0FF00FFF) != 0x02600302:
+            continue
+        rn = (w >> 16) & 0xF
+        for b in range(a - 4, a - 20, -4):
+            v = w32(clean, BASE + b)
+            if (v & 0x0F7F0000) == 0x051F0000 and ((v >> 12) & 0xF) == rn:
+                off = v & 0xFFF
+                hits.append(b + 8 + (off if v & (1 << 23) else -off))
+                break
+    old = {w32(clean, BASE + t) for t in hits}
+    if len(hits) != 3 or len(old) != 1:
+        raise Refused("ro mapping base literals not recognised: %s" % [hex(BASE + t) for t in hits])
+    old = old.pop()
+    if old & 0xFFF or not 0x600000 < old < 0x700000:
+        raise Refused("ro mapping base %X out of range" % old)
+    end = max(image_end(e) for e in exheaders)
+    if end > RO_BASE:
+        raise Refused("grown image ends at %X, past the new ro base" % end)
+    out = bytearray(code)
+    for t in hits:
+        if w32(code, BASE + t) != old:
+            raise Refused("ro mapping base literal %X already patched" % (BASE + t))
+        struct.pack_into("<I", out, t, RO_BASE)
+    return bytes(out), dict(old="0x%X" % old, new="0x%X" % RO_BASE, grown_end="0x%X" % end, literals=["0x%X" % (BASE + t) for t in hits])

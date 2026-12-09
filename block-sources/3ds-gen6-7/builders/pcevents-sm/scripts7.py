@@ -25,6 +25,10 @@ JZER = I("JZER", 0).op
 JUMP = I("JUMP", 0).op
 JNZ = I("JNZ", 0).op
 CALL = I("CALL", 0).op
+ROM_VERSION = fnv("RomGetVersion")
+PUSH_PRI = I("PUSH.pri").op
+PUSH_PS = I("PUSH.P.S", 0).op
+SUN, MOON = 30, 31
 
 
 def load(raw):
@@ -97,10 +101,28 @@ def cosmog(S, P):
     return len(hits)
 
 
-def edit(src):
+def ub_reveal(S, P, other):
+    nat = S.natives()
+    if ROM_VERSION not in nat:
+        return 0
+    idx = nat.index(ROM_VERSION)
+    hits = []
+    for k in range(len(P.ins) - 7):
+        a, b, c, d, e, f, g = P.ins[k:k + 7]
+        if not (a.op == SYSREQ and a.args[0] == idx and b.op == PUSH_PRI and c.op == PUSH_PS and c.args[0] == -16
+                and d.op == PUSH_PC and d.args[0] == 8 and e.op == CALL):
+            continue
+        if f.op == PUSH_PC and f.args[0] == 30 and g.op == PUSH_PC and g.args[0] == 60:
+            hits.append(e)
+    for e in hits:
+        P.insert_after(e, [I("PUSH.P.C", other), I("PUSH.P.S", -16), I("PUSH.P.C", 8), I("CALL", 0, ref=e.ref)])
+    return len(hits)
+
+
+def edit(src, other=None):
     G = Garc(src)
     rep = {}
-    info = dict(postman=[], type_null=[], master_ball=[], cosmog=[])
+    info = dict(postman=[], type_null=[], master_ball=[], cosmog=[], ub_reveal=[])
     for i in range(G.count()):
         raw = G.get(i)
         S, packed = load(raw)
@@ -108,8 +130,11 @@ def edit(src):
             continue
         P = Prog(S.code())
         a, b, c, e = postman(S, P), type_null(S, P), master_ball(S, P), cosmog(S, P)
-        if not (a or b or c or e):
+        u = ub_reveal(S, P, other) if other else 0
+        if not (a or b or c or e or u):
             continue
+        if u:
+            info["ub_reveal"].append((i, u))
         if e:
             info["cosmog"].append((i, e))
         if a:
@@ -131,6 +156,8 @@ def edit(src):
         raise SystemExit("Master Ball gift call: expected exactly one, found %s" % info["master_ball"])
     if [n for _, n in info["cosmog"]] != [1]:
         raise SystemExit("Cosmog gift: expected exactly one, found %s" % info["cosmog"])
+    if other and [n for _, n in info["ub_reveal"]] != [1]:
+        raise SystemExit("Ultra Beast reveal call: expected exactly one, found %s" % info["ub_reveal"])
     plan, total = G.rebuild(rep)
     out = materialize(plan, src, total)
     G2 = Garc(out)

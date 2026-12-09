@@ -45,7 +45,7 @@ def scripts(defaults, work, report):
         src, _ = post67.ROM.read(key, GLOBAL)
         p = os.path.join(mine, "gen7_sm", "azahar-mods", tid, lab, "all", "romfs_ext", GLOBAL + ".bps")
         cur = bps.apply(src, open(p, "rb").read())
-        new, info = scripts7.edit(cur)
+        new, info = scripts7.edit(cur, scripts7.MOON if key.startswith("S") else scripts7.SUN)
         patch = tools_plan.make(src, new)
         if bps.apply(src, patch) != new:
             raise SystemExit("%s: global script patch does not round-trip" % key)
@@ -87,6 +87,9 @@ def events(work, man, report):
         new, info = code7.place(code, clean, exh, table, cards_off, live["extra"])
         new, second = code7.origin(new, clean, exh, games7.G[(game, lab[1:])])
         report[key]["second_cosmog"] = second
+        import bps
+        grown = [bps.apply(exh, open(os.path.join(tree, x), "rb").read()) for x in ("exheader.bin.bps", os.path.join("luma", "exheader.bin.bps"))]
+        new, report[key]["ro_base"] = code7.ro_base(new, clean, grown)
         ips = livez1.ips_make_live(caps67, clean, new, (live["params_file_offset"], livez1.PARAMS_LEN))
         if caps67.ips_apply(clean, ips) != new:
             raise SystemExit("%s: code patch does not round-trip" % key)
