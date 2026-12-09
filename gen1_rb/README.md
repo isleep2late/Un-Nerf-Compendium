@@ -143,6 +143,59 @@ identical to the clean game. An automated tester then played Red, Blue and Yello
 - **Pokemon Center New York moves**: wild and gift Pokemon of the listed species have a 1 in 2 chance of knowing a
   move that was only ever given out at the Pokemon Center New York (table below).
 
+- **Route 1 side grass**: after the Hall of Fame, a small patch of tall grass beside Route 1 opens, with level 100
+  Pokemon that have top DVs, maximum stat experience and competitive moves. See "Route 1 side grass".
+- **Post-game areas**: after the Hall of Fame sealed ponds, a lake, a grass strip on Route 2, fenced pockets in towns
+  and routes, Lance's side room and a sixth S.S. ANNE cabin door open, using the game's own map blocks; the opened grass
+  and water have the same level 100 encounters. See "Post-game areas".
+
+## Route 1 side grass
+
+- Where: Route 1, on the left (west) edge: a 2 by 4 patch of tall grass cut into the tree line (squares x 2-3,
+  y 14-17). Trees close it on the other sides.
+- When: only after you have entered the Hall of Fame (the Hall of Fame count in the save is 1 or more). Before that,
+  Route 1 is the clean map and the patch cannot be entered.
+- What lives there: one of 81 fully evolved or single-stage Pokemon, every one at **level 100**, at about 1 in 10
+  steps (25/256). Each species is equally likely. The list includes Articuno, Zapdos, Moltres, Mewtwo and Mew.
+- Hidden stats: half of them have the best DVs (all 15), the other half have Attack 15 and Defense, Speed and Special
+  10, the spread that is shiny when the Pokemon is moved to Gold, Silver or Crystal. Their stat experience is already
+  at the maximum (65535 in every stat), in battle and after the catch, in the party or in the PC box.
+- Moves: each species knows a fixed set (the same 81 sets as Yellow, listed in `gen1_yellow/README.md`).
+- Repel does not keep them away (a Repel only blocks wild Pokemon below your lead's level).
+- Source: `block-sources/gb-gen1/red-blue/pokered/overlay/engine/overworld/unnerf_route1.asm` (included from
+  `maps.asm`), table rows in `data/maps/unnerf_areas.asm`.
+
+## Post-game areas
+
+After the Hall of Fame (the saved Hall of Fame count is not 0) a table of the game's own map blocks is written into the
+map in memory each time a map loads; with the count at 0 nothing is written. The map data in the ROM is unchanged. The
+table in `data/maps/unnerf_areas.asm` has 169 block edits on 25 maps.
+
+**Grass and water with level 100 encounters** (about 1 in 10 steps, 25/256, the same 81 sets as the Route 1 grass):
+
+| Where | Encounters |
+|---|---|
+| Route 1 | grass x2-3 y14-17 |
+| Route 2 | grass x0-7 y20-21 |
+| Route 25 | water x56-59 y2-13 and x36-59 y14-17 (Surf) |
+| Route 24 | water x16-19 y22-34 (Surf) |
+| Route 6 | water x0-6 y32-35 (Surf) |
+| Route 12 | water x16-18 y4-7 (Surf) |
+| Fuchsia City | water x5-11 y16-18 (Surf) |
+| Route 13 | water x4-34 y14-16 (Surf) |
+| Route 14 | water x16-18 y20-49 (Surf) |
+
+**Glitch rows**: the table also marks Route 14 from x 20 and from y 54 as glitch area (any tile, rate 15/256). That
+area is outside the normal map and is the Glitch City of this patch; there the wild Pokemon are picked from a short
+list of glitch Pokemon (`data/maps/unnerf_glitch.asm`, separate lists for Red and Blue) whose Pokedex entry is not yet
+owned, at level 100.
+
+**Other blocks opened** (ground, no encounter row): Route 1's top strips, Route 2's pockets, Route 3, Route 4,
+Route 5, Route 8, Route 11, Route 18, Route 22, Route 23, Viridian City, Pewter City, Cerulean City, Vermilion City,
+Saffron City and Lavender Town edges; Lance's room (the side chamber); one block on S.S. ANNE B1F.
+
+**Not opened**: the Route 16 pond (`UNNERF_R16_SURF EQU 0` in `data/maps/unnerf_switches.asm`).
+
 ## Files
 
 | File | For | What |
