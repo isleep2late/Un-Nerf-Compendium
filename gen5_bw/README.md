@@ -11,26 +11,49 @@ remove a line and rebuild to leave that feature out:
 |---|---|
 | NOBANLIST | ban list and Species/Item clauses off (`bw_nobanlist.py`, below) |
 | ARCEUS | Arceus form typing (`bw_arceus_typefix.py`, below) |
-| EXCLUSIVES | catch every Pokemon (other version's wild entries, caught as that version; met wrapper at arm9 0x0200408C) |
+| EXCLUSIVES | catch every Pokemon (other version's wild entries, caught as that version; met wrapper at arm9 0x0200408C; the other version's legends below are caught as that version too) |
 | TAKEALL | take every one-of choice, trade with yourself (Nacrene trader) |
 | POSTGAME | post-game rebuilt from source over this ROM: Liberty Pass, Mr. Lock TM95, recurring legendaries, the Zorua/Zoroark gates, roaming Tornadus/Thundurus, Darmanitan statues, gift re-gives (the q5 `gen5_postgame.py --no-choices` in `takeall-gen5/`) |
+| OTHERLEGEND | after the Champion, with this version's dragon in the party, Dragonspiral Tower holds the other version's (below) |
 | TWLMOVE | moves the two DSi (TWL) binaries to the last 512 KiB of the cartridge and raises the NTR region end (header 0x90) so new data can sit where the DSi area was (see below) |
 | LEVEL255 | levels to 255 (EXP curves extended; r8a display fixes for the battle party list and PC box, not yet seen in play) |
 | EVTOTAL | the 510 EV total lifted |
 | REMATCH | after the first Champion win, Gym Leaders / Elite Four / Champion rebattle with LIVE-generated Hackmons teams, ladder pick min(won,5) at levels 100/100/150/200/250/255 |
 | FACILITY255 | Battle Subway singles/doubles at level 255 for both sides |
 | FACILITYHACKMONS | Battle Subway sets generated LIVE (MultiBot rules) |
-| PCEVENTS | the Pokemon Center deliveryman hands out the 23 English/any-language legal PGF event cards once each (`pcevents-gen5/bw.py`) |
+| PCEVENTS | the Pokemon Center deliveryman hands out the 33 English/any-language legal PGF event cards once each, from the Black/White and the Black 2/White 2 lists (`pcevents-gen5/bw.py`) |
 | GYMTEAMS | type-themed Hackmons teams for every Gym Leader / Elite Four / Champion first fight (level 255), applied last |
 
 255 / EV bypass: in. Level 200 shown correctly on the party list and the summary screen in libmds (save edited in memory).
 
 | Game | Output SHA-1 | CRC32 | Size |
 |---|---|---|---|
-| Black | `8db8313af156c1d97067a930c9abf88c9cedd99c` | `1B96587A` | 268435456 |
-| White | `6bc60ff515a6fbbf6983bfb4fb32b6e8a653e9d5` | `F49225B4` | 268435456 |
+| Black | `73379467dc2378af67ada3f6dbbbb92c2c251d41` | `134115BF` | 268435456 |
+| White | `759b0b4d13d4fe95a10dc2233298261168310694` | `42B02822` | 268435456 |
 
 Inputs: Black `26ad0b9967aa279c4a266ee69f52b9b2332399a5`, White `bc696a0dfb448c7b3a8a206f0f8214411a039208` (No-Intro, NDSi Enhanced).
+
+## 2026-12-09 update: the other version's legends, more event cards (untested)
+
+The outputs above (Black `73379467...`, White `759b0b4d...`; before: `8db8313a...`, `6bc60ff5...`) add:
+
+- **The other version's dragon** (step OTHERLEGEND, `exclusives-gen5/other_legend5.py`). After the Champion the
+  re-armed Dragonspiral Tower battle (script file 426) is the other version's dragon when this version's is in the
+  party: Black gets ZEKROM, White RESHIRAM, level 50 as in the other game. Otherwise it is this version's, as before.
+- **The other version's roamer** (POSTGAME, `takeall-gen5/gen5_postgame.py`). After the Champion, with this version's
+  roamer in the party, the roamer that starts is the other version's: Black gets THUNDURUS, White TORNADUS (level 40).
+- **Caught as the other version.** The capture wrapper now calls 54 bytes of Thumb code placed in a free window of the
+  arm9 secure-area filler (the builder picks a window with no SDK stub nearby; Black 0x020040EC). After the game writes
+  the met data, a caught ZEKROM or THUNDURUS (Black) / RESHIRAM or TORNADUS (White) gets the other version as origin
+  game, so PKHeX reads it as that version's static or roaming encounter. Nothing else is changed by it; the unit test
+  `exclusives-gen5/tests/unit_static_origin.py` runs it for every game and species.
+- **33 event cards.** The deliveryman now also takes the Black 2/White 2 list. A card that only Black 2/White 2 could
+  receive comes with Black 2 or White 2 as origin game (PKHeX reads it as received there and moved over); cards that
+  shared a card ID get their own.
+
+Checked: the builder runs clean from the clean dumps; the xdelta, nocomp xdelta and BPS re-apply to give the SHA-1s
+above; the origin code passes its unit test. Not checked: playing it, the Dragonspiral battle, the roamer (in
+particular that the roamer slot picks the species), receiving the new cards. Still not done: swarms.
 
 **DSi mode / DS area.** A DS (NTR) mode read past the NTR region end (header 0x90, 0x0C400000 in retail) returns nothing:
 the earlier LEVEL255 / LIVE / PCEVENTS drafts put files there and never booted (black or white screen in libmds). TWLMOVE fixes
@@ -109,7 +132,7 @@ The patches (`*_UnNerf.xdelta`, `bps/*_UnNerf.bps`) now also put every wild entr
 | Metapod, Butterfree, Misdreavus, Mismagius, Gorebyss, Petilil, Lilligant, Solosis, Duosion, Reuniclus, Rufflet, Braviary | Kakuna, Beedrill, Murkrow, Honchkrow, Huntail, Cottonee, Whimsicott, Gothita, Gothorita, Gothitelle, Vullaby, Mandibuzz |
 | also on more maps: Throh, Sawk, both Basculin forms (143 entries) | also on more maps: Throh, Sawk, both Basculin forms (143 entries) |
 
-Checked: each patch applies to its clean dump and gives the output above; both wrappers and the slot code were run from the patched ROMs in an ARM emulator; a Pokemon built for every placed species, form, map and level passes PKHeX legality as a wild Pokemon of the other version. Not checked: playing it. Not done: the Tornadus / Thundurus roamer (a scripted roamer, not a wild table; Reshiram / Zekrom are story-locked) and swarms. Add-on rows keyed to the older output are unchanged.
+Checked: each patch applies to its clean dump and gives the output above; both wrappers and the slot code were run from the patched ROMs in an ARM emulator; a Pokemon built for every placed species, form, map and level passes PKHeX legality as a wild Pokemon of the other version. Not checked: playing it. Not done here: swarms (the roamer and Reshiram / Zekrom are in the 2026-12-09 update above). Add-on rows keyed to the older output are unchanged.
 
 The capture wrapper is 58 bytes of Thumb code at arm9 0x0200408C-0x020040C5, in filler of the secure area between the SDK's live `svc; bx lr` stubs (the first build put it at 0x02004700, over one of those stubs; moved 2026-12-08). Boot and catch were then run on melonDS: in each game a wild native Pokemon was caught on the save's own route, and a placed exclusive was caught on a test copy that only points that route at the Route 5 table (zone data, no code change); both were read back and pass PKHeX legality with the right origin game, met location and ball.
 
