@@ -1,6 +1,28 @@
 # Gen 1 - Pocket Monsters Aka / Midori / Ao (Japan): Pikachu Surf and Fly, the truck, New York moves
 **UNTESTED BETA (build 2, 2026-11-29; no person has played a patched game yet).**
 
+## 2026-12-09 (round 2): Japanese Aka (Red), form A, now delivered (checked in an emulator)
+
+New: `Aka_UnNerf.ips` and `bps/Aka_UnNerf.bps` (Japanese Aka dump -> the same default as Midori/Ao, Japanese text)
+and `bps/Aka_UnNerf_English.bps` (Japanese Aka dump -> the English Red translation with Un-Nerf, form B).
+Input: Pocket Monsters - Aka (Japan) (SGB Enhanced).gb, SHA-1 `0623ad12f48c259447980d68bd85ddbf8204b2cd` (the
+dump the pokered-jp disassembly's roms.md5 names; Rev 1 is not supported). Output SHA-1
+`735d039294592e4ffd85cf42326e4d33cb738a27` (1 MB), English output `152df22faa7de4e7814547420ada51e9b251af99`.
+
+The earlier text below said no Aka dump was on the build machine; one was (`unc-gbjp/work/oak/rgb-jp/e3aka/roms/`,
+used by the 2026-12-02 LEVEL255/REMATCH lane), so Aka now gets every form A block Midori and Ao have: build 13
+(take every choice, post-game, Pikachu Surf/Fly, the truck), catch every Pokemon (Red tables), LEVEL255, REMATCH
+LIVE with the ladder, GYMTEAMS (`shared/gymteams/data/aka/gym.json`), the delivery man and trading with yourself.
+Chain: `block-sources/gb-gen1/builders/formA-takeall/build_aka.sh <outdir> [<clean Aka>]` (build 13 base from the
+E3 lane, `tools/wild_union.py _RED`, the W1 LEVEL255 bytes, `formA-takeall/build_takeall.py` with
+`UNC_GYMTEAMS=1`, `formA_pcevents.py aka`, `formA_selftrade.py aka`). The same wrapper rebuilds the Midori
+take-all ROM byte for byte (5c4eee8d), so the Midori and Ao defaults are made the same way.
+
+Checked in the libmgx emulator on the output ROM: new game; Viridian and Pewter Centers' delivery man gave five
+different events (Stadium gifts ID 1999 at their levels); the plain-text Center people talk; Cable Club self-trade
+(question waits, Kadabra -> Alakazam, back in the Center); Brock and Lance battles started through wCurOpponent have
+six level-255 Pokemon with the gym.json species. Not checked: the wild tables in play, the rematch offer, saving.
+
 ## 2026-12-09 (round 2): trading with yourself in Midori and Ao (form A), checked in an emulator
 
 Form A now has trading with yourself too. Talk to the Cable Club receptionist upstairs in any Pokemon Center
@@ -101,9 +123,8 @@ member and the Champion at level 255 with the gym.json species, and the rematch 
 Pokemon past level 100, the talk-to-leader rematch offer and winning a rematch. Form A has no audit items; trading
 with yourself was added on 2026-12-09 (see the top of this file).
 
-**There is no Japanese-text Aka (Red) patch in this folder.** No clean dump of the Japanese Aka was available, so
-none could be built or tested. Japanese-text patches exist for Midori and Ao only. Every file here whose name starts
-with `Aka_` is for the English translation of Red, not for the Japanese Aka cartridge.
+**Since 2026-12-09 there is a Japanese-text Aka (Red) patch** (`Aka_UnNerf.ips`, see the top of this file). The other
+files whose name starts with `Aka_UnNerf_English` are for the English translation of Red.
 
 Status: **not yet played by a person**. The same three Gen 1 Un-Nerf features as `gen1_rb`, for the Japanese games, in two
 forms: (A) on the Japanese game with the Japanese text kept, and (B) on the English translation of the Japanese games
@@ -111,7 +132,7 @@ forms: (A) on the Japanese game with the Japanese text kept, and (B) on the Engl
 key presses; what it did and did not do is listed at the end. Keep a backup of your save, and please report what
 misbehaves.
 
-**Not delivered: Aka (Japanese Red) in form A, and any patch whose input is the Japanese Aka dump.** There is no clean
+**(Old text, replaced on 2026-12-09: Aka form A is now delivered, see the top of this file.)** Not delivered at the time: Aka (Japanese Red) in form A. There was thought to be no clean
 Aka dump on the build machine and no disassembly that builds the Japanese Red/Green/Blue byte for byte, so nothing
 could be made or checked for it. The English Red translation with Un-Nerf is delivered (its input is the plain
 translated ROM or the USA Red dump). With an Aka dump, `tools/build_jp.py aka <dump> <folder>` finds every site in it
@@ -254,7 +275,7 @@ describe the build 2 beta.
 | `tools/` | | | the build: `build_jp.py` (form A from a clean dump), `discover.py` (finds the sites and the free space), `package.py` (makes the patches), `freespace.py`, `flagscan.py` |
 | `tests/` | | | the emulator tests and their results |
 
-Not made: `Aka_UnNerf.ips/.bps` and `Aka_UnNerf_English.bps` (no Aka dump, see above). No IPS is given for the
+`Aka_UnNerf.ips/.bps` and `Aka_UnNerf_English.bps` were added on 2026-12-09 (see the top of this file). No IPS is given for the
 Japanese-dump-to-English patches: almost every byte differs and the size doubles, so an IPS would simply be the whole
 ROM.
 
