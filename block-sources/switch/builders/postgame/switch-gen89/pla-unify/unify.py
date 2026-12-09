@@ -7,14 +7,18 @@ _sp = _iu.spec_from_file_location('swsh_unify', os.path.join(SG, 'swsh-unify', '
 SU = _iu.module_from_spec(_sp)
 sys.modules['swsh_unify'] = SU
 _sp.loader.exec_module(SU)
+_tp = _iu.spec_from_file_location('pla_teams', os.path.join(SG, 'pla-v106', 'teams', 'teams.py'))
+TEAMS = _iu.module_from_spec(_tp)
+_tp.loader.exec_module(TEAMS)
 
 REPO = SU.REPO
 TID = '01001F5010DFA000'
 BID = 'AEE8F150DDA1B5A838806E1A5EA6827AD9F3C51E'
 VER = '1.1.1'
 GAME = 'legends-arceus'
-ALL_BLOCKS = ['B3', 'LEVEL255', 'FACILITY255', 'FACILITYHACKMONS', 'RANKFILTER']
-TITLES = {'LEVEL255': 'Level255', 'LIVECORE': 'LiveCore', 'LIVEHOOK': 'LiveHook'}
+ALL_BLOCKS = ['B3', 'LEVEL255', 'EFFORT', 'FACILITY255', 'FACILITYHACKMONS', 'TEAMS', 'REMATCH', 'RANKFILTER']
+REQUIRES = {'FACILITY255': ['LEVEL255'], 'TEAMS': ['LEVEL255'], 'REMATCH': ['LEVEL255']}
+TITLES = {'LEVEL255': 'Level255', 'EFFORT': 'Effort', 'LIVECORE': 'LiveCore', 'LIVEHOOK': 'LiveHook'}
 P_EE = 'romfs/bin/pokemon/data/poke_event_encount.bin'
 P_RC = 'romfs/bin/haxe/release/event/arceuschallenge.blua'
 
@@ -62,6 +66,8 @@ def build(ext, blocks, out, recipe_dir, tag):
             b3p[r['target']] = z.read(pre + r['patch'])
     if 'LEVEL255' in blocks:
         section('LEVEL255', SU.find_one(os.path.join(layer('LEVEL255'), 'emulator'), '.pchtxt'))
+    if 'EFFORT' in blocks:
+        section('EFFORT', SU.find_one(os.path.join(layer('EFFORT'), 'emulator'), '.pchtxt'))
     if 'FACILITYHACKMONS' in blocks:
         emu = os.path.join(layer('FACILITYHACKMONS'), 'emulator', TID)
         section('LIVECORE', SU.find_one(os.path.join(emu, 'is2l-unc-livegen'), '.pchtxt'))
@@ -74,6 +80,11 @@ def build(ext, blocks, out, recipe_dir, tag):
             assert 'LEVEL255' in blocks
         p = os.path.join(layer(name), 'atmosphere', 'contents', TID, P_EE + '.bps')
         put('+'.join(fac), P_EE, SU.bps_apply(open(p, 'rb').read(), clean(P_EE)))
+    tnotes = {}
+    if 'TEAMS' in blocks or 'REMATCH' in blocks:
+        tf, tnotes = TEAMS.build(ext, blocks)
+        for t in sorted(tf):
+            put(tf[t][0], t, tf[t][1])
     n = SU.check_overlap(sections)
     img, segs, bidraw = nso.load(os.path.join(ext, 'exefs', 'main'))
     assert bidraw[:20].hex().upper() == BID
@@ -85,7 +96,7 @@ def build(ext, blocks, out, recipe_dir, tag):
     man = {'game': GAME, 'title_id': TID, 'build_id': BID, 'blocks': blocks,
            'main': {'clean_sha1': SU.sha1(bytes(img)), 'result_sha1': SU.sha1(bytes(pimg)), 'rows': n},
            'sections': [{'title': TITLES[k], 'block': k, 'rows': len(r), 'bytes': sum(len(d) for _, d in r)} for k, r in sections],
-           'exefs': {}, 'romfs': {}, 'optional': {}}
+           'exefs': {}, 'romfs': {}, 'optional': {}, 'trainers': tnotes}
     os.makedirs(os.path.join(root, 'exefs'))
     out_txt = [f'@nsobid-{BID}', '@flag offset_shift 0x100', '']
     for k, r in sections:
@@ -146,6 +157,8 @@ def main():
     a = ap.parse_args()
     for b in a.blocks:
         assert b in ALL_BLOCKS, b
+        for r in REQUIRES.get(b, []):
+            assert r in a.blocks, (b, r)
     if os.path.exists(a.out):
         raise SystemExit('refusing an existing out folder')
     m = build(a.extract, a.blocks, a.out, a.recipes, a.tag)

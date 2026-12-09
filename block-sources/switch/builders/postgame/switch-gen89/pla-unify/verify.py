@@ -55,7 +55,7 @@ def main():
         elif cur is not None:
             x, h = s.split(None, 1); cur[1].append((int(x, 16), bytes.fromhex(h)))
         prev = s
-    src = {'Level255': os.path.join(U.layer('LEVEL255'), 'emulator'),
+    src = {'Level255': os.path.join(U.layer('LEVEL255'), 'emulator'), 'Effort': os.path.join(U.layer('EFFORT'), 'emulator'),
            'LiveCore': os.path.join(U.layer('FACILITYHACKMONS'), 'emulator', U.TID, 'is2l-unc-livegen'),
            'LiveHook': os.path.join(U.layer('FACILITYHACKMONS'), 'emulator', U.TID, 'is2l-unc-live')}
     for ti, rs in secs:
@@ -75,6 +75,9 @@ def main():
     check('IPS32 on clean main gives the same image', q == p)
     check('subsdk9 is the FACILITYHACKMONS LIVE module', open(os.path.join(gr, 'exefs', 'subsdk9'), 'rb').read() == open(
         os.path.join(U.layer('FACILITYHACKMONS'), 'atmosphere', 'contents', U.TID, 'exefs', 'subsdk9'), 'rb').read())
+    for t, r in sorted(m.get('trainers', {}).items()):
+        f = f'romfs/bin/trainer/trdata_{t}.bin'
+        check(f'{f} is a {r["block"]} file at Lv {r["level"]}', f in m['romfs'] and m['romfs'][f]['blocks'] == [r['block']] and r['level'] <= 255)
     print('FAILS', len(FAILS))
     sys.exit(1 if FAILS else 0)
 
