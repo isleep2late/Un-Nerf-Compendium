@@ -35,6 +35,8 @@ Inputs: Black `26ad0b9967aa279c4a266ee69f52b9b2332399a5`, White `bc696a0dfb448c7
 
 ## 2026-12-09 update: the other version's legends, more event cards (untested)
 
+Boot smoke test (2026-12-09, libmds headless melonDS core, no save): both outputs in the table above (Black and White) boot and reach Professor Juniper's introduction after a few A presses. Nothing past the intro was played.
+
 The outputs above (Black `c2a2a083...`, White `1923cf8e...`; before: `8db8313a...`, `6bc60ff5...`) add:
 
 - **The other version's dragon** (step OTHERLEGEND, `exclusives-gen5/other_legend5.py`). After the Champion the

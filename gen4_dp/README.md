@@ -31,6 +31,8 @@ until you hold each), then the post-game Manaphy Egg once, then the PC event car
 
 ## 2026-12-09 update: the other version's dragon, every event card (untested)
 
+Boot smoke test (2026-12-09, libmds headless melonDS core, no save): both outputs in the table above (Diamond and Pearl) boot and reach Professor Rowan's introduction after a few A presses. Nothing past the intro was played.
+
 The outputs above (Diamond `9b557dc9...`, Pearl `8b78eb3f...`; before: `5359795c...`, `92443397...`) add:
 
 - **OTHERDRAGON** (`../block-sources/nds-gen4-5/builders/exclusives-gen4/other_dragon.py`). Spear Pillar's script

@@ -33,6 +33,8 @@ The Day Care experience clamp in overlay 36 is left at its retail value so overl
 
 ## 2026-12-09 update: the other version's legends, more event cards (untested)
 
+Boot smoke test (2026-12-09, libmds headless melonDS core, no save): both outputs in the table above (Black 2 and White 2) boot and reach Professor Juniper's introduction after a few A presses. Nothing past the intro was played.
+
 The outputs above (Black 2 `98603e10...`, White 2 `dfa5326d...`; first 12-09 build `979837a6...` / `6281c558...` without the Hidden Grotto entry; before: `6030e079...`, `c7638539...`) add:
 
 - **The other version's legends** (step OTHERLEGEND, `block-sources/nds-gen4-5/builders/exclusives-gen5/other_legend5.py`).
