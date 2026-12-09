@@ -1,5 +1,5 @@
 {
- "note": "The iswitch2late base Un-Nerf rows (Switch ExeFS patches of the Un-Nerf Compendium), the same rows as kCatalog in forks/iswitch2late-files/src/core/isleep/unnerf_catalog.cpp; the UNC index carries this file as switch_base so a new or changed row needs no iswitch2late release.",
+ "note": "The iswitch2late base Un-Nerf rows (Switch ExeFS patches of the Un-Nerf Compendium), the same rows as kCatalog in forks/iswitch2late-files/src/core/isleep/unnerf_catalog.cpp; the UNC index carries this file as switch_base so a new or changed row needs no iswitch2late release; a romfs list names the RomFS half of a UNC row (recipe zip, retail BPS or is2lpack) that iswitch2late fetches, checks by SHA-256 and stages next to the ExeFS files, and a UNC row of a game that needs RomFS is refused without it.",
  "entries": [
   {
    "title_id": "0100ABF008968000",
@@ -8,22 +8,24 @@
    "build_id": "4628A512B1D93D37EB7984406770F38F9291C09C",
    "files": [
     {
-     "mod": "NoTowerClause",
-     "name": "noclause.pchtxt",
-     "path": "gen8_swsh/0100ABF008968000/NoTowerClause/exefs/noclause.pchtxt",
-     "sha256": "99706bfce2edc8c31ddd5adb1f60fce19852f5cedea9813e634e13e7df88341d"
+     "mod": "UNC",
+     "name": "is2l-unc.pchtxt",
+     "path": "gen8_swsh/unified/0100ABF008968000/exefs/is2l-unc.pchtxt",
+     "sha256": "d57c9ced6a02999024afdad8924d080a16597f1c68893d164bc708be7b53c525"
     },
     {
-     "mod": "FormePersist",
-     "name": "formepersist.pchtxt",
-     "path": "gen8_swsh/0100ABF008968000/FormePersist/exefs/formepersist.pchtxt",
-     "sha256": "6243bc888ba964264fc92ea6145a4549990bb0da8d1b87be440c2e54b2db6d71"
-    },
+     "mod": "UNC",
+     "name": "subsdk9",
+     "path": "gen8_swsh/unified/0100ABF008968000/exefs/subsdk9",
+     "sha256": "ab18f7eecbb05a45674706c9ec8238a94300121ecd6f7530d9fd558e7e1165de"
+    }
+   ],
+   "romfs": [
     {
-     "mod": "DynamaxCandyAll",
-     "name": "dynamaxcandy.pchtxt",
-     "path": "gen8_swsh/0100ABF008968000/DynamaxCandyAll/exefs/dynamaxcandy.pchtxt",
-     "sha256": "e990fceaf587e1b73cefcdd27399cc49a3a08afa0ed0b3c969a9b425d62bebc5"
+     "kind": "recipe",
+     "path": "switch-recipes/unify-20261209/is2l-sword-1.3.1-unify-20261209.recipe.zip",
+     "sha256": "73fed3d6f0ec02722b47f793f8104e34370923f3887f5838dcc78c07806aa59b",
+     "size": 311114
     }
    ]
   },
@@ -34,22 +36,24 @@
    "build_id": "DBDDD13845ACD2BD3FEA87F717ED7FA86C34178B",
    "files": [
     {
-     "mod": "NoTowerClause",
-     "name": "noclause.pchtxt",
-     "path": "gen8_swsh/01008DB008C2C000/NoTowerClause/exefs/noclause.pchtxt",
-     "sha256": "60bfef40ec3800e665e6f33c36170fc93371f6975e0328a67fb1dd38b1e46111"
+     "mod": "UNC",
+     "name": "is2l-unc.pchtxt",
+     "path": "gen8_swsh/unified/01008DB008C2C000/exefs/is2l-unc.pchtxt",
+     "sha256": "00f830f0254b6f28010b237343e9986f5dfc56eab55d3ed2fbc4b19b47643ad1"
     },
     {
-     "mod": "FormePersist",
-     "name": "formepersist.pchtxt",
-     "path": "gen8_swsh/01008DB008C2C000/FormePersist/exefs/formepersist.pchtxt",
-     "sha256": "f9d56e3da742f102197c1d6dfd500626727f3a8d6c85d5efb43733805a62380e"
-    },
+     "mod": "UNC",
+     "name": "subsdk9",
+     "path": "gen8_swsh/unified/01008DB008C2C000/exefs/subsdk9",
+     "sha256": "acbebca8860309598f0d6ffd41ba7da6a936a7922b44411c51b18904e2fb60da"
+    }
+   ],
+   "romfs": [
     {
-     "mod": "DynamaxCandyAll",
-     "name": "dynamaxcandy.pchtxt",
-     "path": "gen8_swsh/01008DB008C2C000/DynamaxCandyAll/exefs/dynamaxcandy.pchtxt",
-     "sha256": "9b04c2711e496e33075dabfe48cf0c73cfcc322103f0195c53cb8f5a2077b999"
+     "kind": "recipe",
+     "path": "switch-recipes/unify-20261209/is2l-shield-1.3.1-unify-20261209.recipe.zip",
+     "sha256": "7b2a69abbcf6b823e509bbb682c065dba7683198c330e5226d4252a9073eef19",
+     "size": 311640
     }
    ]
   },
@@ -60,10 +64,46 @@
    "build_id": "94CEAE325C205C4B9D6F7235552F28FD",
    "files": [
     {
-     "mod": "NoTowerClause",
-     "name": "noclause.pchtxt",
-     "path": "bdsp/BrilliantDiamond/exefs/noclause.pchtxt",
-     "sha256": "3be15586c41e1534733ee7d7a9fec2593e4dcbe73eeff35d1ea0f6ac919cfd5a"
+     "mod": "UNC",
+     "name": "unc.pchtxt",
+     "path": "bdsp/BrilliantDiamond/exefs/unc.pchtxt",
+     "sha256": "b66b77edaaf7087d7b72a80c3835c8af4664614923201236d9c25c05aa240392"
+    },
+    {
+     "mod": "UNC",
+     "name": "subsdk9",
+     "path": "bdsp/BrilliantDiamond/exefs/subsdk9",
+     "sha256": "ee81fd979f9ec426fce47d68d73d5064469a2733da56038a35facd547a3610fb"
+    }
+   ],
+   "romfs": [
+    {
+     "kind": "bps",
+     "path": "bdsp/BrilliantDiamond/romfs/Data/StreamingAssets/AssetAssistant/Dpr/ev_script.bps",
+     "target": "romfs/Data/StreamingAssets/AssetAssistant/Dpr/ev_script",
+     "sha256": "1612105419fad49fb75e63375aef2ad40ad13a36247a3bc302846e8718fc2e1f",
+     "size": 439484
+    },
+    {
+     "kind": "bps",
+     "path": "bdsp/BrilliantDiamond/romfs/Data/StreamingAssets/AssetAssistant/Dpr/masterdatas.bps",
+     "target": "romfs/Data/StreamingAssets/AssetAssistant/Dpr/masterdatas",
+     "sha256": "17ac1aceaea0f0b354767644530e504d95ea5cae63eff38471792e01db9be86e",
+     "size": 339867
+    },
+    {
+     "kind": "bps",
+     "path": "bdsp/BrilliantDiamond/romfs/Data/StreamingAssets/AssetAssistant/Pml/personal_masterdatas.bps",
+     "target": "romfs/Data/StreamingAssets/AssetAssistant/Pml/personal_masterdatas",
+     "sha256": "754056a80b116763fac880319326642a14c5367fefeca1e60afd825413957251",
+     "size": 75424
+    },
+    {
+     "kind": "bps",
+     "path": "bdsp/BrilliantDiamond/romfs/Data/StreamingAssets/AssetAssistant/DigFossil/dig/digfossilcontroller.bps",
+     "target": "romfs/Data/StreamingAssets/AssetAssistant/DigFossil/dig/digfossilcontroller",
+     "sha256": "b9249ce67feb2702ce2381d15f64408800bf189530ea10213f5a69b1ae1faace",
+     "size": 1596229
     }
    ]
   },
@@ -74,10 +114,208 @@
    "build_id": "38F59CBDA2EB9C44B72F94C4D25935A2",
    "files": [
     {
-     "mod": "NoTowerClause",
-     "name": "noclause.pchtxt",
-     "path": "bdsp/ShiningPearl/exefs/noclause.pchtxt",
-     "sha256": "c7134f17c84382ecad806d092faccd0a9b22099e4020ad8be37fb21976cac9a3"
+     "mod": "UNC",
+     "name": "unc.pchtxt",
+     "path": "bdsp/ShiningPearl/exefs/unc.pchtxt",
+     "sha256": "5758a7280a2836edd968228d78b4cabee1f98462b5149346fb2bf90a37004a17"
+    },
+    {
+     "mod": "UNC",
+     "name": "subsdk9",
+     "path": "bdsp/ShiningPearl/exefs/subsdk9",
+     "sha256": "ed1c1c676b04e836c8fac6cb19e65eee3adab75101d909496330b171b0c07009"
+    }
+   ],
+   "romfs": [
+    {
+     "kind": "bps",
+     "path": "bdsp/ShiningPearl/romfs/Data/StreamingAssets/AssetAssistant/Dpr/ev_script.bps",
+     "target": "romfs/Data/StreamingAssets/AssetAssistant/Dpr/ev_script",
+     "sha256": "1612105419fad49fb75e63375aef2ad40ad13a36247a3bc302846e8718fc2e1f",
+     "size": 439484
+    },
+    {
+     "kind": "bps",
+     "path": "bdsp/ShiningPearl/romfs/Data/StreamingAssets/AssetAssistant/Dpr/masterdatas.bps",
+     "target": "romfs/Data/StreamingAssets/AssetAssistant/Dpr/masterdatas",
+     "sha256": "714ad9e55b827f4dad222496a29690886f0d29cc7893adb68ed2cb2c07422e91",
+     "size": 339750
+    },
+    {
+     "kind": "bps",
+     "path": "bdsp/ShiningPearl/romfs/Data/StreamingAssets/AssetAssistant/Pml/personal_masterdatas.bps",
+     "target": "romfs/Data/StreamingAssets/AssetAssistant/Pml/personal_masterdatas",
+     "sha256": "754056a80b116763fac880319326642a14c5367fefeca1e60afd825413957251",
+     "size": 75424
+    },
+    {
+     "kind": "bps",
+     "path": "bdsp/ShiningPearl/romfs/Data/StreamingAssets/AssetAssistant/DigFossil/dig/digfossilcontroller.bps",
+     "target": "romfs/Data/StreamingAssets/AssetAssistant/DigFossil/dig/digfossilcontroller",
+     "sha256": "b9249ce67feb2702ce2381d15f64408800bf189530ea10213f5a69b1ae1faace",
+     "size": 1596229
+    }
+   ]
+  },
+  {
+   "title_id": "010003F003A34000",
+   "game": "Pokémon: Let's Go, Pikachu!",
+   "required_update": "v1.0.2",
+   "build_id": "C208DB6A4EF4361F28B8402BE0F7CD9A00000000",
+   "files": [
+    {
+     "mod": "UNC",
+     "name": "unc.pchtxt",
+     "path": "lgpe/LetsGoPikachu/010003F003A34000/UNC/exefs/unc.pchtxt",
+     "sha256": "68559f3a8072f8ff72e0b1a6564ac1699cacfa033742c71f099f72329975cf20"
+    },
+    {
+     "mod": "UNC",
+     "name": "subsdk9",
+     "path": "lgpe/LetsGoPikachu/010003F003A34000/UNC/exefs/subsdk9",
+     "sha256": "a18a87b867275e731cacdae5ccbc21f7c9679b11fab5d19705ef00ad1bd08ac0"
+    }
+   ],
+   "romfs": [
+    {
+     "kind": "pack",
+     "path": "lgpe/LetsGoPikachu/010003F003A34000/UNC/romfs.is2lpack",
+     "sha256": "9adcb01133d342229ccb38bf7c2fd5e813a1f7449c7cc3f79800b608140db454",
+     "size": 1416558
+    }
+   ]
+  },
+  {
+   "title_id": "0100187003A36000",
+   "game": "Pokémon: Let's Go, Eevee!",
+   "required_update": "v1.0.2",
+   "build_id": "5831EC64D6B696FD69E69505821B97B100000000",
+   "files": [
+    {
+     "mod": "UNC",
+     "name": "unc.pchtxt",
+     "path": "lgpe/LetsGoEevee/0100187003A36000/UNC/exefs/unc.pchtxt",
+     "sha256": "2565c0dbd0be0415ffe77fa5fa6812992950a302a772e0687d41ba0cb20120cf"
+    },
+    {
+     "mod": "UNC",
+     "name": "subsdk9",
+     "path": "lgpe/LetsGoEevee/0100187003A36000/UNC/exefs/subsdk9",
+     "sha256": "98239e35722cdffeeb39974ebde053d72b7d19db04eb7ae17416017cd9e356c9"
+    }
+   ],
+   "romfs": [
+    {
+     "kind": "pack",
+     "path": "lgpe/LetsGoEevee/0100187003A36000/UNC/romfs.is2lpack",
+     "sha256": "1755a5619c5c6c7249f7ce1778c18cd16a1c8ac7e83083e9414028914ed5fe0b",
+     "size": 1416558
+    }
+   ]
+  },
+  {
+   "title_id": "0100A3D008C5C000",
+   "game": "Pokémon Scarlet",
+   "required_update": "v3.0.1",
+   "build_id": "421C5411B487EB4D049DD065FEC9547773E8E598",
+   "files": [
+    {
+     "mod": "UNC",
+     "name": "is2l-unc.pchtxt",
+     "path": "gen9_sv/unified/0100A3D008C5C000/exefs/is2l-unc.pchtxt",
+     "sha256": "f48b3ceb30080e96e50b58c5f0ffa3194e9c42050ea400dce3259a3841ba0ffc"
+    },
+    {
+     "mod": "UNC",
+     "name": "subsdk9",
+     "path": "gen9_sv/unified/0100A3D008C5C000/exefs/subsdk9",
+     "sha256": "d0c72b81d66569f7596c397cbeb5f4dbb0d0a8c89614c2d4d22940f73de72d3b"
+    }
+   ],
+   "romfs": [
+    {
+     "kind": "recipe",
+     "path": "switch-recipes/unify-20261209/is2l-scarlet-3.0.1-unify-20261209.recipe.zip",
+     "sha256": "b3658e503667264aa80414975a41f20926b53d6e946e7915874c97b498ed8daa",
+     "size": 155441
+    }
+   ]
+  },
+  {
+   "title_id": "01008F6008C5E000",
+   "game": "Pokémon Violet",
+   "required_update": "v3.0.1",
+   "build_id": "709BFD66115298640155FCC4979DBA151C7CC79A",
+   "files": [
+    {
+     "mod": "UNC",
+     "name": "is2l-unc.pchtxt",
+     "path": "gen9_sv/unified/01008F6008C5E000/exefs/is2l-unc.pchtxt",
+     "sha256": "daaf258bc014cd883ae2751247d13cd3665f91aea3901aecccf68dc4a061b082"
+    },
+    {
+     "mod": "UNC",
+     "name": "subsdk9",
+     "path": "gen9_sv/unified/01008F6008C5E000/exefs/subsdk9",
+     "sha256": "0ac498905c30a870153486b8809254988d8a96c823e795be86687db7d73a3f6d"
+    }
+   ],
+   "romfs": [
+    {
+     "kind": "recipe",
+     "path": "switch-recipes/unify-20261209/is2l-violet-3.0.1-unify-20261209.recipe.zip",
+     "sha256": "b33fdfb7e2c11e67781fd02d7e2ef0804aca853ec9f1646434d462491b3b3251",
+     "size": 155500
+    }
+   ]
+  },
+  {
+   "title_id": "01001F5010DFA000",
+   "game": "Pokémon Legends: Arceus",
+   "required_update": "v1.1.1",
+   "build_id": "AEE8F150DDA1B5A838806E1A5EA6827AD9F3C51E",
+   "files": [
+    {
+     "mod": "UNC",
+     "name": "is2l-unc.pchtxt",
+     "path": "legends_arceus/unified/01001F5010DFA000/exefs/is2l-unc.pchtxt",
+     "sha256": "f92b71cf8d424ee68f815b25b78f3b5173a31ae280007a0a509c2de034fe2036"
+    },
+    {
+     "mod": "UNC",
+     "name": "subsdk9",
+     "path": "legends_arceus/unified/01001F5010DFA000/exefs/subsdk9",
+     "sha256": "83b92153599d4583247711db71b0ce500f636ba035d25e3d58aab31b55553be1"
+    }
+   ],
+   "romfs": [
+    {
+     "kind": "recipe",
+     "path": "switch-recipes/unify-20261209/is2l-legends-arceus-1.1.1-unify-20261209.recipe.zip",
+     "sha256": "537b5e640974229236198ead2b048769100e827ecabb0e2f2c595e51509a05ab",
+     "size": 354020
+    }
+   ]
+  },
+  {
+   "title_id": "0100F43008C44000",
+   "game": "Pokémon Legends: Z-A",
+   "required_update": "v1.0.1",
+   "build_id": "7222E13ECF6ADB3249B5DD5C57FA40B102245FCE",
+   "files": [
+    {
+     "mod": "UNC",
+     "name": "is2l-unc.pchtxt",
+     "path": "legends_za/unified/0100F43008C44000/exefs/is2l-unc.pchtxt",
+     "sha256": "bd7f459173c3131e50e34f1c60e1d9819ba362f9cdcd89d37890f380e876c89b"
+    }
+   ],
+   "romfs": [
+    {
+     "kind": "recipe",
+     "path": "legends_za/recipes/is2l-legends-z-a-1.0.1-unify-20261209.recipe.zip",
+     "sha256": "5e37e52261011d2b6c4ff5798b2cd1d8dc240bec5cdfae0c8f7dbc618800de75",
+     "size": 47108
     }
    ]
   }

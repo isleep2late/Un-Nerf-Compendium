@@ -1060,15 +1060,17 @@
    ],
    "draft": true,
    "offers": [
-    "LEVEL255"
+    "LEVEL255",
+    "STARTERS"
    ],
    "built": [
-    "LEVEL255"
+    "LEVEL255",
+    "STARTERS"
    ],
    "detail": {
     "path": "is2l/addons/pokemon-gold-space-world-1997-demo-english-pokegold-spaceworld-en-f4abc3d-save-un-nerf-space-world-1997-demo-7078204e.json",
-    "size": 686,
-    "sha256": "03886dd0f309468c76dcf96a20d79bfcea370b814e44e185ef8260ab4b11c5cd"
+    "size": 1331,
+    "sha256": "e4ac52b561b2a9492e1d2aad90700ffc8a742a4d56da656e03c7ce084c8b9009"
    }
   },
   {
@@ -1087,15 +1089,17 @@
    ],
    "draft": true,
    "offers": [
-    "LEVEL255"
+    "LEVEL255",
+    "STARTERS"
    ],
    "built": [
-    "LEVEL255"
+    "LEVEL255",
+    "STARTERS"
    ],
    "detail": {
     "path": "is2l/addons/pokemon-gold-space-world-1997-demo-japan-non-debug-build-save-un-nerf-space-world-1997-demo-d8d07ade.json",
-    "size": 652,
-    "sha256": "0e7c98b5811b0e19d65bcb97865332d403e506e7588c63bf3dabce7d78e326c6"
+    "size": 1071,
+    "sha256": "5259b283765941dd70cbed79067fbea32609338ca6b7ed1c5cdac2fc5a82468f"
    }
   },
   {
@@ -1114,15 +1118,17 @@
    ],
    "draft": true,
    "offers": [
-    "LEVEL255"
+    "LEVEL255",
+    "STARTERS"
    ],
    "built": [
-    "LEVEL255"
+    "LEVEL255",
+    "STARTERS"
    ],
    "detail": {
     "path": "is2l/addons/pokemon-gold-space-world-1997-demo-japan-save-un-nerf-space-world-1997-demo-cfe4935e.json",
-    "size": 620,
-    "sha256": "fc1cca38897ad395dc88120ad3269efde0f1759a77734f84f7532346b5abd757"
+    "size": 1232,
+    "sha256": "2c940394f926c21becd15676427172b35120d1f5d62838d8efc0a3c1547dc37e"
    }
   },
   {
@@ -1141,15 +1147,17 @@
    ],
    "draft": true,
    "offers": [
-    "LEVEL255"
+    "LEVEL255",
+    "STARTERS"
    ],
    "built": [
-    "LEVEL255"
+    "LEVEL255",
+    "STARTERS"
    ],
    "detail": {
     "path": "is2l/addons/pokemon-silver-space-world-1997-demo-japan-non-debug-build-save-un-nerf-space-world-1997-demo-ea6b024e.json",
-    "size": 656,
-    "sha256": "e32a3577cb496ad92cc7071d4e0d8acaab353a1ee1ba7ada57666cb3a733a7e2"
+    "size": 1077,
+    "sha256": "c82eb0896a534bd0333b769fd1109ab08e5a62387b9b085176aba1969f297a93"
    }
   },
   {
@@ -1168,15 +1176,17 @@
    ],
    "draft": true,
    "offers": [
-    "LEVEL255"
+    "LEVEL255",
+    "STARTERS"
    ],
    "built": [
-    "LEVEL255"
+    "LEVEL255",
+    "STARTERS"
    ],
    "detail": {
     "path": "is2l/addons/pokemon-silver-space-world-1997-demo-japan-save-un-nerf-space-world-1997-demo-4b3fb187.json",
-    "size": 624,
-    "sha256": "a0926d714d481d5c0471db29fc079b238afab7346e4a8679b03f7542e0b16692"
+    "size": 1238,
+    "sha256": "97e63338ecbade0d5eb8d0545d2205ed0b571f32969e98326900f0b8154a14d5"
    }
   },
   {
@@ -1967,18 +1977,20 @@
     "LEVEL255",
     "FACILITY255",
     "FACILITYHACKMONS",
-    "FACILITYHACKMONS_POOL"
+    "FACILITYHACKMONS_POOL",
+    "EFFORT"
    ],
    "built": [
     "LEVEL255",
     "FACILITY255",
     "FACILITYHACKMONS",
-    "FACILITYHACKMONS_POOL"
+    "FACILITYHACKMONS_POOL",
+    "EFFORT"
    ],
    "detail": {
     "path": "is2l/addons/switch-legends-arceus.json",
-    "size": 5375,
-    "sha256": "98d31d4a590b463a228ee390a4cc0b0585eedb3d7cf5824cc95f14eb3d790bae"
+    "size": 5920,
+    "sha256": "c38605604376d9cf8b1ab0cc0eda79ef39c6b76b75a0661f598291dc55497539"
    }
   },
   {
