@@ -1,0 +1,20 @@
+{
+ "loose": [
+  "AF90EA15CFA38004"
+ ],
+ "names": {
+  "AF90EA15CFA38004": "world/ik_data/trainer/trdata/trdata_array.bin"
+ },
+ "result": {
+  "sha1": "64e6676f871b4a3201c307c395647394afef3aeb",
+  "sha256": "0b6692532ff8198e9d72279d760c14e30dde9906c2e6b1dba41d2f576f5c055e",
+  "size": 7383736
+ },
+ "rule": "trpfd-loose",
+ "source": {
+  "crc32": "2fba3e79",
+  "sha1": "e4d0aa39d1bbec1c8b156e9d77599afc8dca81ba",
+  "size": 7383624
+ },
+ "target": "romfs/arc/data.trpfd"
+}
