@@ -28,7 +28,7 @@ static const u8 ev_pos[] = { 0,1,2,3, 0,1,3,2, 0,2,1,3, 0,3,1,2, 0,2,3,1, 0,3,2,
 static const u8 ev_inv[] = { 0,1,2,4,3,5,6,7,12,18,13,19,8,10,14,20,16,22,9,11,15,21,17,23,0,1,2,4,3,5,6,7 };
 #endif
 
-#define EV_REC 0x110
+#define EV_REC 0x1A0
 #define EV_PK 0x104
 #define EV_ST 0xE8
 #define EV_BITS 24
@@ -113,9 +113,18 @@ static u32 ev_count(void) { u32 n = le32(ev_tab + 8); return n > EV_BITS ? EV_BI
 
 static u8 *ev_cp(u8 *stor, u32 i) { return (u8 *)ld64((u64)(stor + EV_SLOTS + 8 * i)); }
 
+static void ev_dex(u8 *zd, const u8 *rec) {
+    u32 n = le16(rec + 0x110), k, off;
+    if (n > 36) return;
+    for (k = 0; k < n; k++) {
+        off = le16(rec + 0x112 + 4 * k);
+        if (off < EV_ZUKAN_SIZE) zd[off] |= rec[0x114 + 4 * k];
+    }
+}
+
 static u32 ev_give(u8 *mainb) {
     u8 raw[EV_PK], me[EV_PK], pk[EV_PK], enc[EV_PK];
-    u8 *gm, *gd, *cont, *work, *stor, *hdr, *cp, *dst;
+    u8 *gm, *gd, *cont, *work, *stor, *hdr, *cp, *dst, *zk;
     u32 n = ev_count(), got, left = 0, cnt, s, r, i, k, plain;
     u64 g = ld64((u64)(mainb + EV_GOT));
     if (!g) return 0;
@@ -161,6 +170,8 @@ static u32 ev_give(u8 *mainb) {
     ev_encrypt(pk, enc);
     ((void (*)(u8 *, u8 *))(mainb + EV_DESER))(dst, plain ? pk : enc);
     w16(hdr + 0x62, cnt + 1);
+    zk = (u8 *)ld64((u64)(cont + EV_ZUKANOBJ));
+    if (zk) ev_dex(zk + EV_ZUKAN_DATA, ev_tab + 16 + EV_REC * i);
     ((void (*)(u8 *, u64, u32))(mainb + EV_SETWORK))(work, EV_WORKHASH, got | (1u << i));
     return 1;
 }

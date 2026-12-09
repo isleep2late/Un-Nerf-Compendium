@@ -80,21 +80,31 @@ foreach (var gv in new[] { GameVersion.GP, GameVersion.GE })
             if (ok) { good = pa; gflags = flags; glang = lang; break; }
         }
         if (good == null) { tsv.Add($"-\t{w.CardID}\t{S.Species[w.Species]}\tSKIP {why}"); continue; }
-        var rec = new byte[0x110];
+        var rec = new byte[0x1A0];
+        var dsav = new SAV7b();
+        var z0 = dsav.Zukan.Data.ToArray();
+        dsav.Zukan.SetDex(good);
+        var z1 = dsav.Zukan.Data.ToArray();
+        var dex = new List<(int off, byte mask)>();
+        for (int o = 0; o < z0.Length; o++)
+            if (z0[o] != z1[o] && (z1[o] & z0[o]) == z0[o]) dex.Add((o, (byte)(z1[o] & ~z0[o])));
+        if (dex.Count > 36) throw new Exception($"dex bits {dex.Count} for card {w.CardID}");
+        BitConverter.GetBytes((ushort)dex.Count).CopyTo(rec, 0x110);
+        for (int k = 0; k < dex.Count; k++) { BitConverter.GetBytes((ushort)dex[k].off).CopyTo(rec, 0x112 + 4 * k); rec[0x114 + 4 * k] = dex[k].mask; }
         BitConverter.GetBytes((ushort)gflags).CopyTo(rec, 0);
         BitConverter.GetBytes((ushort)good.Species).CopyTo(rec, 2);
         BitConverter.GetBytes((ushort)w.CardID).CopyTo(rec, 4);
         rec[6] = good.Form; rec[7] = (byte)glang;
         good.Data.ToArray().CopyTo(rec, 8);
         recs.Add(rec);
-        tsv.Add($"{idx}\t{w.CardID}\t{S.Species[good.Species]}\tLv {good.CurrentLevel}\tOT {((gflags & 1) != 0 ? "(player)" : good.OriginalTrainerName)}\tshiny {w.PIDType}\tflags 0x{gflags:X2}\tlang {glang}\t{w.CardTitle}");
+        tsv.Add($"{idx}\t{w.CardID}\tdex {BitConverter.ToUInt16(rec, 0x110)}\t{S.Species[good.Species]}\tLv {good.CurrentLevel}\tOT {((gflags & 1) != 0 ? "(player)" : good.OriginalTrainerName)}\tshiny {w.PIDType}\tflags 0x{gflags:X2}\tlang {glang}\t{w.CardTitle}");
         idx++;
     }
     var name = gv == GameVersion.GP ? "lgp" : "lge";
     using (var f = File.Create(Path.Combine(outDir, $"events_{name}.bin")))
     {
         f.Write(System.Text.Encoding.ASCII.GetBytes("IS2LWB7\0"));
-        f.Write(BitConverter.GetBytes(recs.Count)); f.Write(BitConverter.GetBytes(0x110));
+        f.Write(BitConverter.GetBytes(recs.Count)); f.Write(BitConverter.GetBytes(0x1A0));
         foreach (var r in recs) f.Write(r);
     }
     File.WriteAllLines(Path.Combine(outDir, $"events_{name}.tsv"), tsv);

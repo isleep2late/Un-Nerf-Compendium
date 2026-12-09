@@ -105,6 +105,13 @@ def facts(game):
     so = mv(0x198C7C)
     assert ldr_imm(img, so, 8, 20) == f['CONT']
     f['STOROBJ'] = ldr_imm(img, so + 4, 21, 8)
+    zo = mv(0x8DBED0)
+    assert ldr_imm(img, zo, 8, 20) == f['CONT']
+    f['ZUKANOBJ'] = ldr_imm(img, zo + 4, 21, 8)
+    zg = mv(0x1D1B40)
+    assert w32(img, zg) == 0x91015000 and w32(img, zg + 4) == 0x52841D02, (game, 'zukan load')
+    f['ZUKAN_DATA'] = 0x54
+    f['ZUKAN_SIZE'] = 0x20E8
     f['SER'] = mv(0x7294C0)
     f['DESER'] = mv(0x7294D0)
     for k in ('SER', 'DESER'):
@@ -139,7 +146,7 @@ def cfg_header(game, f, out):
     t = open(out).read().replace('#define HOOKS "', '#define HOOKS_BASE "')
     t += f'#define HOOKS "{os.path.join(HERE, "src", "hooks_lgpe_ev.h")}"\n'
     t += f'#define EV_TABLE_PATH "{os.path.join(HERE, "data", "events_" + game + ".bin")}"\n'
-    for k in ('GOT', 'GD', 'CONT', 'WORKOBJ', 'STOROBJ', 'GETWORK', 'SETWORK', 'SER', 'DESER', 'HDR', 'SLOTS'):
+    for k in ('GOT', 'GD', 'CONT', 'WORKOBJ', 'STOROBJ', 'ZUKANOBJ', 'ZUKAN_DATA', 'ZUKAN_SIZE', 'GETWORK', 'SETWORK', 'SER', 'DESER', 'HDR', 'SLOTS'):
         t += f'#define EV_{k} 0x{e[k]:x}\n'
     t += f'#define EV_WORKHASH 0x{e["WORKHASH"]:x}ULL\n'
     open(out, 'w').write(t)

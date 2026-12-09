@@ -1,16 +1,16 @@
-0	1	Chansey	Lv 1	OT ポケセン	shiny Never	flags 0x00	lang English	Happy Birthday!
-1	2	Mewtwo	Lv 70	OT はかせ	shiny Never	flags 0x00	lang English	Mewtwo Gift
+0	1	dex 4	Chansey	Lv 1	OT ポケセン	shiny Never	flags 0x00	lang English	Happy Birthday!
+1	2	dex 4	Mewtwo	Lv 70	OT はかせ	shiny Never	flags 0x00	lang English	Mewtwo Gift
 -	3	(item card)	SKIP not a Pokemon
-2	4	Krabby	Lv 15	OT ひみつ	shiny Always	flags 0x20	lang English	ひみつ’s Krabby Gift
-3	501	Eevee	Lv 10	OT Bullseye	shiny Always	flags 0x20	lang English	Shiny Eevee Gift
-4	501	Pikachu	Lv 10	OT Bullseye	shiny Always	flags 0x20	lang English	Shiny Pikachu Gift
-5	502	Mewtwo	Lv 70	OT Giovanni	shiny Never	flags 0x00	lang English	Mewtwo Gift
-6	503	Mewtwo	Lv 70	OT Giovanni	shiny Never	flags 0x00	lang English	Mewtwo Gift
-7	1001	Eevee	Lv 10	OT 베스트프렌드	shiny Always	flags 0x20	lang English	Shiny Eevee Gift
-8	1001	Pikachu	Lv 10	OT 베스트프렌드	shiny Always	flags 0x20	lang English	Shiny Pikachu Gift
-9	1006	Mewtwo	Lv 70	OT 박사	shiny Never	flags 0x00	lang English	Mewtwo Gift
-10	1501	Meltan	Lv 25	OT (player)	shiny Never	flags 0x01	lang English	Mythical Pokémon Meltan Gift
-11	1502	Melmetal	Lv 50	OT (player)	shiny Never	flags 0x01	lang English	Mythical Pokémon Melmetal Gift
-12	1503	Arbok	Lv 50	OT 新年快乐	shiny Always	flags 0x20	lang English	Shiny Arbok Gift
-13	2001	Mew	Lv 1	OT (player)	shiny Never	flags 0x01	lang English	Mythical Pokémon Mew Gift
-14	9028	Meltan	Lv 50	OT HOME	shiny FixedValue	flags 0x30	lang English	HOME’s Meltan Gift
+2	4	dex 12	Krabby	Lv 15	OT ひみつ	shiny Always	flags 0x20	lang English	ひみつ’s Krabby Gift
+3	501	dex 20	Eevee	Lv 10	OT Bullseye	shiny Always	flags 0x20	lang English	Shiny Eevee Gift
+4	501	dex 8	Pikachu	Lv 10	OT Bullseye	shiny Always	flags 0x20	lang English	Shiny Pikachu Gift
+5	502	dex 4	Mewtwo	Lv 70	OT Giovanni	shiny Never	flags 0x00	lang English	Mewtwo Gift
+6	503	dex 4	Mewtwo	Lv 70	OT Giovanni	shiny Never	flags 0x00	lang English	Mewtwo Gift
+7	1001	dex 4	Eevee	Lv 10	OT 베스트프렌드	shiny Always	flags 0x20	lang English	Shiny Eevee Gift
+8	1001	dex 4	Pikachu	Lv 10	OT 베스트프렌드	shiny Always	flags 0x20	lang English	Shiny Pikachu Gift
+9	1006	dex 8	Mewtwo	Lv 70	OT 박사	shiny Never	flags 0x00	lang English	Mewtwo Gift
+10	1501	dex 4	Meltan	Lv 25	OT (player)	shiny Never	flags 0x01	lang English	Mythical Pokémon Meltan Gift
+11	1502	dex 8	Melmetal	Lv 50	OT (player)	shiny Never	flags 0x01	lang English	Mythical Pokémon Melmetal Gift
+12	1503	dex 8	Arbok	Lv 50	OT 新年快乐	shiny Always	flags 0x20	lang English	Shiny Arbok Gift
+13	2001	dex 8	Mew	Lv 1	OT (player)	shiny Never	flags 0x01	lang English	Mythical Pokémon Mew Gift
+14	9028	dex 4	Meltan	Lv 50	OT HOME	shiny FixedValue	flags 0x30	lang English	HOME’s Meltan Gift

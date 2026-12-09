@@ -56,6 +56,8 @@ def run(game, core, data):
     q = lambda a, v: mu.mem_write(a, struct.pack('<Q', v))
     q(MB + E['EV_GOT'], GMP); q(GMP, GM); q(GM + E['EV_GD'], GD); q(GD + E['EV_CONT'], CONT)
     q(GM + 0xA0, SEED); q(SEED, 0x1234567890ABCDEF); q(SEED + 8, 0x0FEDCBA987654321)
+    ZK = HEAP + 0x40000
+    q(CONT + E['EV_ZUKANOBJ'], ZK)
     q(CONT + E['EV_WORKOBJ'], WORK); q(CONT + E['EV_STOROBJ'], STOR); q(STOR + E['EV_HDR'], HDR)
     for i in range(1000):
         q(STOR + E['EV_SLOTS'] + 8 * i, CPS + 0x10 * i)
@@ -103,13 +105,17 @@ def run(game, core, data):
         bit = [i for i in range(n) if (cell >> i) & 1 and i not in seen]
         if not ok or len(bit) != 1: res['errors'].append(f'call {k}: ok {ok} bits {bit}'); continue
         i = bit[0]; seen.add(i)
-        rec = tab[16 + 0x110 * i:16 + 0x110 * (i + 1)]
+        rec = tab[16 + 0x1A0 * i:16 + 0x1A0 * (i + 1)]
         if sp != struct.unpack_from('<H', rec, 2)[0]: res['errors'].append(f'call {k}: species {sp}')
         player = rec[0] & 1
         nm = d[0xB0:0xCA] if player else d[0x78:0x92]
         if nm != sd[0xB0:0xCA]: res['errors'].append(f'call {k}: trainer name')
         if player and d[0x0C:0x10] != sd[0x0C:0x10]: res['errors'].append(f'call {k}: id')
         if not player and d[0x93] != 1: res['errors'].append(f'call {k}: handler')
+        zd = bytes(mu.mem_read(ZK + E['EV_ZUKAN_DATA'], E['EV_ZUKAN_SIZE']))
+        for e in range(struct.unpack_from('<H', rec, 0x110)[0]):
+            o, mk = struct.unpack_from('<HB', rec, 0x112 + 4 * e)
+            if zd[o] & mk != mk: res['errors'].append(f'call {k}: dex bit {o:x}')
         res['given'].append(i)
         open(os.path.join(OUTDIR, f'{game}_{k:02d}.pb7'), 'wb').write(d)
         count += 1
