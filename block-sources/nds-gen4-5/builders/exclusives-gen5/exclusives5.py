@@ -32,6 +32,7 @@ OTHER = {"white2": "black2", "black2": "white2", "white": "black", "black": "whi
 DEBUG_FN = bytes.fromhex("38b5051c2888002805d169680e4a0020fff7eeff38bd012815d16968686a0968fff71cf86968041c686a4968fff716f8051c0648211c0022fff7daff0448024a291cfff7d5ff38bd")
 MCAVE_OFF = 0x8C
 MCAVE_END = 0xC8
+STATICS = {"black": [644, 642], "white": [643, 641], "black2": [380, 643], "white2": [381, 644]}
 MARK = 0x10
 GROUPS = [range(0, 12), range(12, 24), range(24, 36), range(36, 41), range(41, 46), range(46, 51), range(51, 56)]
 GNAMES = ["grass", "dark_grass", "special", "surf", "surf_special", "fish", "fish_special"]
@@ -65,6 +66,10 @@ def thumb(base, items):
             continue
         if it[0] == "bl":
             c += bl(base + len(c), it[1])
+        elif it[0] == "b":
+            d = (labels[it[1]] - (len(c) + 4)) >> 1
+            assert 0 <= d < 1024
+            c += struct.pack("<H", 0xE000 | d)
         elif it[0] == "beq" or it[0] == "bne":
             d = (labels[it[1]] - (len(c) + 4)) >> 1
             assert 0 <= d < 128
@@ -80,12 +85,38 @@ def wild_wrapper(g, cave):
                         ("bl", g["setparam"]), (0xBD30,)])
 
 
-def met_wrapper(g, cave):
+def met_wrapper(g, cave, ext=None):
+    if ext is None:
+        return thumb(cave, [(0xB5F0,), (0xB082,), (0x1C04,), (0x1C0D,), (0x1C16,), (0x1C1F,), (0x9807,), (0x9000,),
+                            (0x1C20,), (0x2177,), (0x2200,), ("bl", g["getparam"]), (0x9001,),
+                            (0x1C20,), (0x1C29,), (0x1C32,), (0x1C3B,), ("bl", g["met"]),
+                            (0x9A01,), (0x2A00 | g["other"],), ("bne", "done"),
+                            (0x1C20,), (0x2177,), ("bl", g["setparam"]), "done", (0xB002,), (0xBDF0,)])
     return thumb(cave, [(0xB5F0,), (0xB082,), (0x1C04,), (0x1C0D,), (0x1C16,), (0x1C1F,), (0x9807,), (0x9000,),
                         (0x1C20,), (0x2177,), (0x2200,), ("bl", g["getparam"]), (0x9001,),
                         (0x1C20,), (0x1C29,), (0x1C32,), (0x1C3B,), ("bl", g["met"]),
-                        (0x9A01,), (0x2A00 | g["other"],), ("bne", "done"),
-                        (0x1C20,), (0x2177,), ("bl", g["setparam"]), "done", (0xB002,), (0xBDF0,)])
+                        (0x1C20,), (0x9901,), ("bl", ext), (0xB002,), (0xBDF0,)])
+
+
+def static_ext(g, cave, species):
+    items = [(0xB530,), (0x1C04,), (0x2900 | g["other"],), ("beq", "set"),
+             (0x2105,), (0x2200,), ("bl", g["getparam"])]
+    for sp in species:
+        items += [(0x2100 | (sp >> 2),), (0x0089,), (0x3100 | (sp & 3),), (0x4288,), ("beq", "set")]
+    items += [("b", "done"), "set", (0x1C20,), (0x2177,), (0x2200 | g["other"],), ("bl", g["setparam"]),
+              "done", (0xBD30,)]
+    return thumb(cave, items)
+
+
+def stub_free(win):
+    return not any(win[i + 1] == 0xDF and win[i + 2:i + 4] == b"\x70\x47" for i in range(0, len(win) - 3, 2))
+
+
+def ext_window(secure, size):
+    for off in range(0xD0, 0x800 - size - 16, 4):
+        if stub_free(secure[off - 8:off + size + 8]):
+            return off
+    raise SystemExit("no free window for the static-origin code")
 
 
 def ov_entry(rom, n):
@@ -196,7 +227,7 @@ def merge(other, own, fc):
     return out, placed, unplaced
 
 
-def build(game, own_clean, other_clean, base, out, report):
+def build(game, own_clean, other_clean, base, out, report, with_statics=True):
     g = GAMES[game]
     rom = Rom(base)
     assert bytes(rom.data[0x0C:0x10]) == g["code"]
@@ -234,9 +265,19 @@ def build(game, own_clean, other_clean, base, out, report):
     a9off, a9entry, a9ram, _ = struct.unpack_from("<IIII", rom.data, 0x20)
     assert a9ram == 0x02004000 and a9entry == 0x02004800
     mcave = a9ram + MCAVE_OFF
-    m = met_wrapper(g, mcave)
-    assert MCAVE_OFF + len(m) <= MCAVE_END
     c9 = struct.unpack_from("<I", clean.data, 0x20)[0]
+    statics = STATICS[game] if with_statics else []
+    ext = None
+    e = b""
+    if statics:
+        size = len(static_ext(g, a9ram + 0x100, statics))
+        eoff = ext_window(bytes(clean.data[c9:c9 + 0x800]), size)
+        ext = a9ram + eoff
+        e = static_ext(g, ext, statics)
+        assert rom.data[a9off + eoff:a9off + eoff + len(e)] == clean.data[c9 + eoff:c9 + eoff + len(e)]
+        rom.data[a9off + eoff:a9off + eoff + len(e)] = e
+    m = met_wrapper(g, mcave, ext)
+    assert MCAVE_OFF + len(m) <= MCAVE_END
     win = bytes(clean.data[c9 + MCAVE_OFF - 2:c9 + MCAVE_END + 4])
     assert not any(win[i + 1] == 0xDF and win[i + 2:i + 4] == b"\x70\x47" for i in range(0, len(win) - 3, 2))
     assert rom.data[a9off + MCAVE_OFF:a9off + MCAVE_END] == clean.data[c9 + MCAVE_OFF:c9 + MCAVE_END]
@@ -255,7 +296,8 @@ def build(game, own_clean, other_clean, base, out, report):
     lost = sorted({p["species"] for p in unplaced} - set(species))
     json.dump({"game": game, "sha1": sha, "size": len(rom.data), "origin": g["other"], "species": species,
                "unplaced_species": lost, "wild_wrapper": {"addr": hex(cave), "bytes": w.hex()},
-               "met_wrapper": {"addr": hex(mcave), "bytes": m.hex()}, "placed": placed, "unplaced": unplaced},
+               "met_wrapper": {"addr": hex(mcave), "bytes": m.hex()},
+               "static_origin": {"species": statics, "addr": hex(ext) if ext else None, "bytes": e.hex()}, "placed": placed, "unplaced": unplaced},
               open(report, "w"), indent=1)
     print(game, sha, "placed", len(placed), "species", len(species), "unplaced", len(unplaced), "species never placed", lost)
 
@@ -268,8 +310,9 @@ def main():
     ap.add_argument("base")
     ap.add_argument("out")
     ap.add_argument("report")
+    ap.add_argument("--no-statics", action="store_true")
     a = ap.parse_args()
-    build(a.game, a.own_clean, a.other_clean, a.base, a.out, a.report)
+    build(a.game, a.own_clean, a.other_clean, a.base, a.out, a.report, not a.no_statics)
 
 
 if __name__ == "__main__":

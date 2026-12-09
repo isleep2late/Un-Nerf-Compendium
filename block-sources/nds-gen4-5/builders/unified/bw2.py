@@ -12,6 +12,7 @@ STEPS = [
     "CATCH_EVERY",
     "TAKE_ALL",
     "POSTGAME",
+    "OTHERLEGEND",
     "PCEVENTS",
     "LEVEL255",
     "EVTOTAL",
@@ -115,6 +116,12 @@ def main():
              '--report', os.path.join(work, 'postgame.json')] + skip, log=log)
         cur = o
         trail.append(('POSTGAME', sha1(cur)))
+    if 'OTHERLEGEND' in STEPS:
+        o = nxt('otherlegend')
+        run([sys.executable, '-I', os.path.join(B, 'exclusives-gen5', 'other_legend5.py'), cur, o, '--report',
+             os.path.join(work, 'otherlegend.json')], log=log)
+        cur = o
+        trail.append(('OTHERLEGEND', sha1(cur)))
     if 'PCEVENTS' in STEPS:
         pd = os.path.join(work, 'pcevents')
         env = dict(os.environ, GAME=code, PGF=a.pgf)

@@ -13,6 +13,7 @@ STEPS = [
     "EXCLUSIVES",
     "TAKEALL",
     "POSTGAME",
+    "OTHERLEGEND",
     "TWLMOVE",
     "LEVEL255",
     "EVTOTAL",
@@ -104,6 +105,9 @@ def main():
         elif s == 'POSTGAME':
             run([sys.executable, '-I', os.path.join(b, 'takeall-gen5', 'gen5_postgame.py'), cur, '--out', o,
                  '--report', o + '.json', '--no-choices'])
+        elif s == 'OTHERLEGEND':
+            run([sys.executable, '-I', os.path.join(b, 'exclusives-gen5', 'other_legend5.py'), cur, o, '--report',
+                 o + '.json'])
         elif s == 'TWLMOVE':
             run([sys.executable, '-I', os.path.join(HERE, 'twl_move.py'), cur, o])
         elif s == 'PCEVENTS':

@@ -14,6 +14,7 @@ import dpscript as D
 import romfs
 
 FILE = 230
+RETAIL_HEADER = 0x38
 SPRITE = 0x86
 PICK = 0x1E8
 CALLS = (0x1209, 0x1221, 0x123D, 0x128D)
@@ -25,12 +26,21 @@ def rel(at, dst):
     return struct.pack('<i', dst - (at + 4))
 
 
+def header_len(b):
+    p = 0
+    while struct.unpack_from('<H', b, p)[0] != 0xFD13:
+        p += 4
+    return p
+
+
 def patch(b):
     b = bytearray(b)
-    if bytes(b[SPRITE:SPRITE + 6]) != struct.pack('<3H', 0x28, 0x4021, SPR_DIALGA):
+    sh = header_len(b) - RETAIL_HEADER
+    sprite, pick, calls = SPRITE + sh, PICK + sh, tuple(c + sh for c in CALLS)
+    if bytes(b[sprite:sprite + 6]) != struct.pack('<3H', 0x28, 0x4021, SPR_DIALGA):
         raise SystemExit('Spear Pillar sprite helper is not the retail one')
-    for c in CALLS:
-        if bytes(b[c:c + 6]) != struct.pack('<H', 0x1A) + rel(c + 2, PICK):
+    for c in calls:
+        if bytes(b[c:c + 6]) != struct.pack('<H', 0x1A) + rel(c + 2, pick):
             raise SystemExit('Spear Pillar call at %X is not the retail one' % c)
     a = D.Asm()
     a.label('sprite').setvar(0x4021, SPR_DIALGA).h(0x246, 0x4000).cmpvar(0x4000, 10).goto_if(1, 'd')
@@ -45,8 +55,8 @@ def patch(b):
     a.h(0x29, 0x8004, 0x8006)
     a.label('p').ret()
     b, base = D.append_code(b, a)
-    b[SPRITE:SPRITE + 6] = struct.pack('<H', 0x16) + rel(SPRITE + 2, base + a.labels['sprite'])
-    for c in CALLS:
+    b[sprite:sprite + 6] = struct.pack('<H', 0x16) + rel(sprite + 2, base + a.labels['sprite'])
+    for c in calls:
         b[c:c + 6] = struct.pack('<H', 0x1A) + rel(c + 2, base + a.labels['pick'])
     return bytes(b)
 
