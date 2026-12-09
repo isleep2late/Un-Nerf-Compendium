@@ -125,7 +125,11 @@ def main():
     if 'PCEVENTS' in STEPS:
         pd = os.path.join(work, 'pcevents')
         env = dict(os.environ, GAME=code, PGF=a.pgf)
-        run(['sh', os.path.join(B, 'pcevents-gen5', 'build.sh'), pd, cur, a.tsv], env=env, log=log)
+        tsv = a.tsv
+        other = os.path.join(os.path.dirname(tsv), 'events-black-white.tsv')
+        if ',' not in tsv and os.path.exists(other) and os.path.abspath(other) != os.path.abspath(tsv):
+            tsv += ',' + other
+        run(['sh', os.path.join(B, 'pcevents-gen5', 'build.sh'), pd, cur, tsv], env=env, log=log)
         o = nxt('pcevents')
         shutil.copyfile(os.path.join(pd, code + '-release.nds'), o)
         cur = o

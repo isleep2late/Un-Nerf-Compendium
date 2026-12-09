@@ -157,7 +157,11 @@ def main():
     a = ap.parse_args()
     work = a.work or tempfile.mkdtemp()
     os.makedirs(work, exist_ok=True)
-    d, rep = build(open(a.rom, 'rb').read(), a.pgf, a.tsv, work)
+    tsv = a.tsv
+    other = os.path.join(os.path.dirname(tsv), 'events-black2-white2.tsv')
+    if ',' not in tsv and os.path.exists(other) and os.path.abspath(other) != os.path.abspath(tsv):
+        tsv += ',' + other
+    d, rep = build(open(a.rom, 'rb').read(), a.pgf, tsv, work)
     open(a.out, 'wb').write(d)
     rep['input_sha1'] = hashlib.sha1(open(a.rom, 'rb').read()).hexdigest()
     rep['output_sha1'] = hashlib.sha1(d).hexdigest()

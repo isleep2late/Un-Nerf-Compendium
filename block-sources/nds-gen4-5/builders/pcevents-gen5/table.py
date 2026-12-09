@@ -6,7 +6,7 @@ count = len(d) // 0xCD
 cards = [d[i * 0xCC:(i + 1) * 0xCC] for i in range(count)]
 tail = d[count * 0xCC:count * 0xCC + count]
 real = set(struct.unpack_from('<H', c, 0xB0)[0] for c in cards)
-rows = list(csv.DictReader(open(tsv, encoding='utf-8'), delimiter='\t'))
+rows = [r for t in tsv.split(',') for r in csv.DictReader(open(t, encoding='utf-8'), delimiter='\t')]
 picked, seen, used = [], set(), set()
 for r in rows:
     if r['pkhex_legal'] != 'yes' or (sys.argv[5] not in r['languages'].split(',')):
@@ -34,7 +34,7 @@ for r in rows:
         if version:
             restrict = (tail[i] & 0x0F) or 0x0F
             if c[0x04] == 0 and not restrict & (1 << (version - 20)):
-                pair = [v for v in ((20, 21) if version < 22 else (22, 23)) if restrict & (1 << (v - 20))]
+                pair = [v for v in ((20, 21, 22, 23) if version < 22 else (22, 23, 20, 21)) if restrict & (1 << (v - 20))]
                 if not pair:
                     seen.discard(cid)
                     continue
