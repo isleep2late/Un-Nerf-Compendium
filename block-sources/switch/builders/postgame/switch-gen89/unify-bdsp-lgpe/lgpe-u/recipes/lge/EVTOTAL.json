@@ -1,0 +1,49 @@
+{
+ "game": "Let's Go Eevee",
+ "build_id": "5831EC64D6B696FD69E69505821B97B100000000",
+ "block": "EVTOTAL",
+ "rows": [
+  {
+   "addr": "0x7259b8",
+   "asm": "cmp w9, #0xff",
+   "retail": "3f210371",
+   "patched": "3ffd0371"
+  },
+  {
+   "addr": "0x7259bc",
+   "asm": "mov w9, #0xff",
+   "retail": "e9068012",
+   "patched": "e91f8052"
+  },
+  {
+   "addr": "0x9e7f4c",
+   "asm": "mov w10, #0xff",
+   "retail": "0a198052",
+   "patched": "ea1f8052"
+  },
+  {
+   "addr": "0x9e7f50",
+   "asm": "cmp w8, #0xff",
+   "retail": "1f210371",
+   "patched": "1ffd0371"
+  },
+  {
+   "addr": "0x9fe994",
+   "asm": "cmp w8, #0xff",
+   "retail": "1f210371",
+   "patched": "1ffd0371"
+  },
+  {
+   "addr": "0xb03a0c",
+   "asm": "mov w9, #0xff",
+   "retail": "09054079",
+   "patched": "e91f8052"
+  },
+  {
+   "addr": "0xb03b88",
+   "asm": "mov w12, #0xff",
+   "retail": "0c054079",
+   "patched": "ec1f8052"
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "game": "Let's Go Pikachu",
+ "build_id": "C208DB6A4EF4361F28B8402BE0F7CD9A00000000",
+ "block": "EVTOTAL",
+ "rows": [
+  {
+   "addr": "0x725958",
+   "asm": "cmp w9, #0xff",
+   "retail": "3f210371",
+   "patched": "3ffd0371"
+  },
+  {
+   "addr": "0x72595c",
+   "asm": "mov w9, #0xff",
+   "retail": "e9068012",
+   "patched": "e91f8052"
+  },
+  {
+   "addr": "0x9e7f5c",
+   "asm": "mov w10, #0xff",
+   "retail": "0a198052",
+   "patched": "ea1f8052"
+  },
+  {
+   "addr": "0x9e7f60",
+   "asm": "cmp w8, #0xff",
+   "retail": "1f210371",
+   "patched": "1ffd0371"
+  },
+  {
+   "addr": "0x9fe9a4",
+   "asm": "cmp w8, #0xff",
+   "retail": "1f210371",
+   "patched": "1ffd0371"
+  },
+  {
+   "addr": "0xb03a1c",
+   "asm": "mov w9, #0xff",
+   "retail": "09054079",
+   "patched": "e91f8052"
+  },
+  {
+   "addr": "0xb03b98",
+   "asm": "mov w12, #0xff",
+   "retail": "0c054079",
+   "patched": "ec1f8052"
+  }
+ ]
+}
