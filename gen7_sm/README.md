@@ -295,7 +295,7 @@ Part of `v1.0/all` and `v1.2/all` (both games) since 2026-12-09 (local branch `l
 * **Boot smoke test** (Azahar, 2026-12-09, Sun 1.0 `.3ds` baked from the clean dump with `complete_unnerf.py` and
   `v1.0/all`): before the fix the first CRO failed to map (main's files fail the same way); after it `LangSelect` loads
   at 0x709000 and the log goes on like the clean game's (save data creation). That is all that was checked: no
-  title screen screenshot, no play. Moon and the 1.2 sets were not booted.
+  title screen screenshot, no play. Moon 1.0 (`0004000000175E00/v1.0/all`) gives the same result (`LangSelect` at 0x709000). The 1.2 sets were not booted.
 * Builder: `block-sources/3ds-gen6-7/builders/pcevents-sm/` (`build_sm.py --defaults <unify defaults> --work <dir>`;
   `cards7.py` table, `code7.py` hooks, `events7.s`, `origin7.s`, `scripts7.py`).
 * Proof (static only): `ut_events7.py` runs the real hooked native in Unicorn: every card delivered once, all
