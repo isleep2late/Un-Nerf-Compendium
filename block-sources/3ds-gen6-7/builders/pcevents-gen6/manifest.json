@@ -1,0 +1,8502 @@
+{
+ "OR": {
+  "game": "OR",
+  "titleId": "000400000011C400",
+  "rebuilt_over_existing_layer": false,
+  "cards": 467,
+  "pokemon": 442,
+  "items": 25,
+  "cave": "0x579800",
+  "cave_size": 252,
+  "table": "0x6B6000",
+  "flags": "0x6D4198",
+  "table_bytes": 126976,
+  "addr": {
+   "COUNT": "0x4E8BE4",
+   "ISUSED": "0x45F6F8",
+   "SETCARD": "0x45F72C",
+   "RAND": "0x173598"
+  },
+  "cro": {
+   "findpending": "0x7EAF4",
+   "site": "0x7EB0C",
+   "stub": "0xF04A0"
+  },
+  "clean": {
+   "code": "f0a007360be0e6ea096bb0518cef52c93cf4e165",
+   "exheader": "6ee1831e651ce29ffd82f38bc786aac88d69461e",
+   "DllField": "5331305e3f1247c5533a09d1ad0295f2c16deac5"
+  },
+  "base": {
+   "code": "08df2ebc924157ce453ddc54875746f61d87e0a0",
+   "DllField": "de56d9dbc853f6288651358d54fdea08c2360673"
+  },
+  "result": {
+   "code": "32c81db19b5e10a49b8d7a0388dd57ecbcf5eb4a",
+   "exheader_azahar": "cde30cfcff57b164f91caa4ebc97e851ff69ac25",
+   "exheader_luma": "e53fffdcacf5dc7d7af68e23d8725552ddaf2d06",
+   "DllField": "9376e8bd12ebf701d0c906fc53a8af4e2af063de"
+  },
+  "patches": {
+   "exefs/code.ips": "d190312ad88a68eddebf046e33df15351434d8ae",
+   "exheader.bin.bps": "12f133ef81194183684ccfe41b9c7277ce434d03",
+   "luma/exheader.bin.bps": "a94fbb19af722302ad310b308f38f46f67855b01",
+   "romfs_ext/DllField.cro.ips": "5fe965f93c9bb2a34aec591b03df8124e3658772"
+  },
+  "list": [
+   {
+    "index": 3,
+    "card_id": 109,
+    "flag": 109,
+    "type": 0,
+    "species": 25,
+    "item": 0,
+    "date": 20150809
+   },
+   {
+    "index": 4,
+    "card_id": 159,
+    "flag": 159,
+    "type": 0,
+    "species": 392,
+    "item": 0,
+    "date": 20160128
+   },
+   {
+    "index": 5,
+    "card_id": 170,
+    "flag": 170,
+    "type": 0,
+    "species": 25,
+    "item": 0,
+    "date": 20160527
+   },
+   {
+    "index": 6,
+    "card_id": 173,
+    "flag": 173,
+    "type": 0,
+    "species": 150,
+    "item": 0,
+    "date": 20160609
+   },
+   {
+    "index": 7,
+    "card_id": 175,
+    "flag": 175,
+    "type": 0,
+    "species": 151,
+    "item": 0,
+    "date": 20160716
+   },
+   {
+    "index": 8,
+    "card_id": 183,
+    "flag": 183,
+    "type": 0,
+    "species": 721,
+    "item": 0,
+    "date": 20161112
+   },
+   {
+    "index": 12,
+    "card_id": 535,
+    "flag": 535,
+    "type": 0,
+    "species": 417,
+    "item": 0,
+    "date": 20150516
+   },
+   {
+    "index": 13,
+    "card_id": 538,
+    "flag": 538,
+    "type": 0,
+    "species": 149,
+    "item": 0,
+    "date": 20150622
+   },
+   {
+    "index": 14,
+    "card_id": 539,
+    "flag": 539,
+    "type": 0,
+    "species": 319,
+    "item": 0,
+    "date": 20150821
+   },
+   {
+    "index": 15,
+    "card_id": 547,
+    "flag": 547,
+    "type": 0,
+    "species": 384,
+    "item": 0,
+    "date": 20150810
+   },
+   {
+    "index": 17,
+    "card_id": 551,
+    "flag": 551,
+    "type": 0,
+    "species": 683,
+    "item": 0,
+    "date": 20150805
+   },
+   {
+    "index": 19,
+    "card_id": 552,
+    "flag": 552,
+    "type": 0,
+    "species": 687,
+    "item": 0,
+    "date": 20150805
+   },
+   {
+    "index": 20,
+    "card_id": 553,
+    "flag": 553,
+    "type": 0,
+    "species": 720,
+    "item": 0,
+    "date": 20151010
+   },
+   {
+    "index": 21,
+    "card_id": 553,
+    "flag": 2047,
+    "type": 0,
+    "species": 720,
+    "item": 0,
+    "date": 20151010
+   },
+   {
+    "index": 22,
+    "card_id": 556,
+    "flag": 556,
+    "type": 0,
+    "species": 571,
+    "item": 0,
+    "date": 20151104
+   },
+   {
+    "index": 23,
+    "card_id": 556,
+    "flag": 2046,
+    "type": 0,
+    "species": 571,
+    "item": 0,
+    "date": 20151104
+   },
+   {
+    "index": 24,
+    "card_id": 557,
+    "flag": 557,
+    "type": 0,
+    "species": 151,
+    "item": 0,
+    "date": 20160127
+   },
+   {
+    "index": 25,
+    "card_id": 558,
+    "flag": 558,
+    "type": 0,
+    "species": 251,
+    "item": 0,
+    "date": 20160301
+   },
+   {
+    "index": 26,
+    "card_id": 559,
+    "flag": 559,
+    "type": 0,
+    "species": 385,
+    "item": 0,
+    "date": 20160401
+   },
+   {
+    "index": 27,
+    "card_id": 560,
+    "flag": 560,
+    "type": 0,
+    "species": 491,
+    "item": 0,
+    "date": 20160501
+   },
+   {
+    "index": 28,
+    "card_id": 561,
+    "flag": 561,
+    "type": 0,
+    "species": 490,
+    "item": 0,
+    "date": 20160601
+   },
+   {
+    "index": 29,
+    "card_id": 562,
+    "flag": 562,
+    "type": 0,
+    "species": 492,
+    "item": 0,
+    "date": 20160701
+   },
+   {
+    "index": 30,
+    "card_id": 563,
+    "flag": 563,
+    "type": 0,
+    "species": 493,
+    "item": 0,
+    "date": 20160728
+   },
+   {
+    "index": 31,
+    "card_id": 564,
+    "flag": 564,
+    "type": 0,
+    "species": 494,
+    "item": 0,
+    "date": 20160901
+   },
+   {
+    "index": 32,
+    "card_id": 565,
+    "flag": 565,
+    "type": 0,
+    "species": 647,
+    "item": 0,
+    "date": 20161001
+   },
+   {
+    "index": 33,
+    "card_id": 566,
+    "flag": 566,
+    "type": 0,
+    "species": 649,
+    "item": 0,
+    "date": 20161101
+   },
+   {
+    "index": 35,
+    "card_id": 567,
+    "flag": 567,
+    "type": 0,
+    "species": 648,
+    "item": 0,
+    "date": 20161201
+   },
+   {
+    "index": 36,
+    "card_id": 569,
+    "flag": 569,
+    "type": 0,
+    "species": 144,
+    "item": 0,
+    "date": 20160311
+   },
+   {
+    "index": 37,
+    "card_id": 569,
+    "flag": 2045,
+    "type": 0,
+    "species": 144,
+    "item": 0,
+    "date": 20160311
+   },
+   {
+    "index": 38,
+    "card_id": 570,
+    "flag": 570,
+    "type": 0,
+    "species": 145,
+    "item": 0,
+    "date": 20160311
+   },
+   {
+    "index": 39,
+    "card_id": 570,
+    "flag": 2044,
+    "type": 0,
+    "species": 145,
+    "item": 0,
+    "date": 20160311
+   },
+   {
+    "index": 40,
+    "card_id": 571,
+    "flag": 571,
+    "type": 0,
+    "species": 146,
+    "item": 0,
+    "date": 20160311
+   },
+   {
+    "index": 41,
+    "card_id": 571,
+    "flag": 2043,
+    "type": 0,
+    "species": 146,
+    "item": 0,
+    "date": 20160311
+   },
+   {
+    "index": 42,
+    "card_id": 574,
+    "flag": 574,
+    "type": 0,
+    "species": 52,
+    "item": 0,
+    "date": 20160820
+   },
+   {
+    "index": 43,
+    "card_id": 576,
+    "flag": 576,
+    "type": 0,
+    "species": 716,
+    "item": 0,
+    "date": 20160511
+   },
+   {
+    "index": 44,
+    "card_id": 576,
+    "flag": 2042,
+    "type": 0,
+    "species": 716,
+    "item": 0,
+    "date": 20160511
+   },
+   {
+    "index": 45,
+    "card_id": 577,
+    "flag": 577,
+    "type": 0,
+    "species": 717,
+    "item": 0,
+    "date": 20160505
+   },
+   {
+    "index": 46,
+    "card_id": 577,
+    "flag": 2041,
+    "type": 0,
+    "species": 717,
+    "item": 0,
+    "date": 20160505
+   },
+   {
+    "index": 47,
+    "card_id": 578,
+    "flag": 578,
+    "type": 0,
+    "species": 718,
+    "item": 0,
+    "date": 20160428
+   },
+   {
+    "index": 49,
+    "card_id": 580,
+    "flag": 580,
+    "type": 0,
+    "species": 68,
+    "item": 0,
+    "date": 20160514
+   },
+   {
+    "index": 50,
+    "card_id": 586,
+    "flag": 586,
+    "type": 0,
+    "species": 150,
+    "item": 0,
+    "date": 20160726
+   },
+   {
+    "index": 51,
+    "card_id": 588,
+    "flag": 588,
+    "type": 0,
+    "species": 721,
+    "item": 0,
+    "date": 20161001
+   },
+   {
+    "index": 52,
+    "card_id": 590,
+    "flag": 590,
+    "type": 0,
+    "species": 1,
+    "item": 0,
+    "date": 20160819
+   },
+   {
+    "index": 53,
+    "card_id": 591,
+    "flag": 591,
+    "type": 0,
+    "species": 4,
+    "item": 0,
+    "date": 20160819
+   },
+   {
+    "index": 54,
+    "card_id": 592,
+    "flag": 592,
+    "type": 0,
+    "species": 7,
+    "item": 0,
+    "date": 20160819
+   },
+   {
+    "index": 55,
+    "card_id": 598,
+    "flag": 598,
+    "type": 0,
+    "species": 720,
+    "item": 0,
+    "date": 20161003
+   },
+   {
+    "index": 56,
+    "card_id": 1508,
+    "flag": 1508,
+    "type": 0,
+    "species": 696,
+    "item": 0,
+    "date": 20150217
+   },
+   {
+    "index": 57,
+    "card_id": 1509,
+    "flag": 1509,
+    "type": 0,
+    "species": 698,
+    "item": 0,
+    "date": 20150328
+   },
+   {
+    "index": 58,
+    "card_id": 1510,
+    "flag": 1510,
+    "type": 0,
+    "species": 25,
+    "item": 0,
+    "date": 20150901
+   },
+   {
+    "index": 59,
+    "card_id": 1511,
+    "flag": 1511,
+    "type": 1,
+    "species": 0,
+    "item": 50,
+    "date": 20160101
+   },
+   {
+    "index": 60,
+    "card_id": 1512,
+    "flag": 1512,
+    "type": 0,
+    "species": 225,
+    "item": 0,
+    "date": 20151225
+   },
+   {
+    "index": 61,
+    "card_id": 1513,
+    "flag": 1513,
+    "type": 0,
+    "species": 149,
+    "item": 0,
+    "date": 20160315
+   },
+   {
+    "index": 62,
+    "card_id": 1514,
+    "flag": 1514,
+    "type": 0,
+    "species": 241,
+    "item": 0,
+    "date": 20160607
+   },
+   {
+    "index": 63,
+    "card_id": 1515,
+    "flag": 1515,
+    "type": 0,
+    "species": 445,
+    "item": 0,
+    "date": 20160802
+   },
+   {
+    "index": 64,
+    "card_id": 1516,
+    "flag": 1516,
+    "type": 0,
+    "species": 555,
+    "item": 0,
+    "date": 20160906
+   },
+   {
+    "index": 236,
+    "card_id": 48,
+    "flag": 48,
+    "type": 0,
+    "species": 133,
+    "item": 0,
+    "date": 20141121
+   },
+   {
+    "index": 237,
+    "card_id": 48,
+    "flag": 2040,
+    "type": 0,
+    "species": 196,
+    "item": 0,
+    "date": 20141121
+   },
+   {
+    "index": 238,
+    "card_id": 48,
+    "flag": 2039,
+    "type": 0,
+    "species": 136,
+    "item": 0,
+    "date": 20141121
+   },
+   {
+    "index": 239,
+    "card_id": 48,
+    "flag": 2038,
+    "type": 0,
+    "species": 471,
+    "item": 0,
+    "date": 20141121
+   },
+   {
+    "index": 240,
+    "card_id": 48,
+    "flag": 2037,
+    "type": 0,
+    "species": 135,
+    "item": 0,
+    "date": 20141121
+   },
+   {
+    "index": 241,
+    "card_id": 48,
+    "flag": 2036,
+    "type": 0,
+    "species": 470,
+    "item": 0,
+    "date": 20141121
+   },
+   {
+    "index": 242,
+    "card_id": 48,
+    "flag": 2035,
+    "type": 0,
+    "species": 25,
+    "item": 0,
+    "date": 20141121
+   },
+   {
+    "index": 243,
+    "card_id": 48,
+    "flag": 2034,
+    "type": 0,
+    "species": 700,
+    "item": 0,
+    "date": 20141121
+   },
+   {
+    "index": 244,
+    "card_id": 48,
+    "flag": 2033,
+    "type": 0,
+    "species": 197,
+    "item": 0,
+    "date": 20141121
+   },
+   {
+    "index": 245,
+    "card_id": 48,
+    "flag": 2032,
+    "type": 0,
+    "species": 134,
+    "item": 0,
+    "date": 20141121
+   },
+   {
+    "index": 246,
+    "card_id": 61,
+    "flag": 61,
+    "type": 0,
+    "species": 385,
+    "item": 0,
+    "date": 20141201
+   },
+   {
+    "index": 247,
+    "card_id": 67,
+    "flag": 67,
+    "type": 0,
+    "species": 264,
+    "item": 0,
+    "date": 20141220
+   },
+   {
+    "index": 248,
+    "card_id": 70,
+    "flag": 70,
+    "type": 0,
+    "species": 385,
+    "item": 0,
+    "date": 20141201
+   },
+   {
+    "index": 249,
+    "card_id": 96,
+    "flag": 96,
+    "type": 0,
+    "species": 1,
+    "item": 0,
+    "date": 20150708
+   },
+   {
+    "index": 250,
+    "card_id": 97,
+    "flag": 97,
+    "type": 0,
+    "species": 4,
+    "item": 0,
+    "date": 20150708
+   },
+   {
+    "index": 251,
+    "card_id": 98,
+    "flag": 98,
+    "type": 0,
+    "species": 7,
+    "item": 0,
+    "date": 20150708
+   },
+   {
+    "index": 252,
+    "card_id": 111,
+    "flag": 111,
+    "type": 0,
+    "species": 716,
+    "item": 0,
+    "date": 20151028
+   },
+   {
+    "index": 253,
+    "card_id": 112,
+    "flag": 112,
+    "type": 0,
+    "species": 717,
+    "item": 0,
+    "date": 20151105
+   },
+   {
+    "index": 254,
+    "card_id": 113,
+    "flag": 113,
+    "type": 0,
+    "species": 718,
+    "item": 0,
+    "date": 20151112
+   },
+   {
+    "index": 255,
+    "card_id": 114,
+    "flag": 114,
+    "type": 0,
+    "species": 6,
+    "item": 0,
+    "date": 20151119
+   },
+   {
+    "index": 256,
+    "card_id": 115,
+    "flag": 115,
+    "type": 0,
+    "species": 68,
+    "item": 0,
+    "date": 20151119
+   },
+   {
+    "index": 257,
+    "card_id": 116,
+    "flag": 116,
+    "type": 0,
+    "species": 235,
+    "item": 0,
+    "date": 20151119
+   },
+   {
+    "index": 258,
+    "card_id": 117,
+    "flag": 117,
+    "type": 0,
+    "species": 571,
+    "item": 0,
+    "date": 20151119
+   },
+   {
+    "index": 259,
+    "card_id": 121,
+    "flag": 121,
+    "type": 0,
+    "species": 133,
+    "item": 0,
+    "date": 20151001
+   },
+   {
+    "index": 260,
+    "card_id": 121,
+    "flag": 2031,
+    "type": 0,
+    "species": 196,
+    "item": 0,
+    "date": 20151001
+   },
+   {
+    "index": 261,
+    "card_id": 121,
+    "flag": 2030,
+    "type": 0,
+    "species": 136,
+    "item": 0,
+    "date": 20151001
+   },
+   {
+    "index": 262,
+    "card_id": 121,
+    "flag": 2029,
+    "type": 0,
+    "species": 471,
+    "item": 0,
+    "date": 20151001
+   },
+   {
+    "index": 263,
+    "card_id": 121,
+    "flag": 2028,
+    "type": 0,
+    "species": 135,
+    "item": 0,
+    "date": 20151001
+   },
+   {
+    "index": 264,
+    "card_id": 121,
+    "flag": 2027,
+    "type": 0,
+    "species": 470,
+    "item": 0,
+    "date": 20151001
+   },
+   {
+    "index": 265,
+    "card_id": 121,
+    "flag": 2026,
+    "type": 0,
+    "species": 25,
+    "item": 0,
+    "date": 20151001
+   },
+   {
+    "index": 266,
+    "card_id": 121,
+    "flag": 2025,
+    "type": 0,
+    "species": 700,
+    "item": 0,
+    "date": 20151001
+   },
+   {
+    "index": 267,
+    "card_id": 121,
+    "flag": 2024,
+    "type": 0,
+    "species": 197,
+    "item": 0,
+    "date": 20151001
+   },
+   {
+    "index": 268,
+    "card_id": 121,
+    "flag": 2023,
+    "type": 0,
+    "species": 134,
+    "item": 0,
+    "date": 20151001
+   },
+   {
+    "index": 269,
+    "card_id": 127,
+    "flag": 127,
+    "type": 0,
+    "species": 152,
+    "item": 0,
+    "date": 20151223
+   },
+   {
+    "index": 270,
+    "card_id": 128,
+    "flag": 128,
+    "type": 0,
+    "species": 155,
+    "item": 0,
+    "date": 20151223
+   },
+   {
+    "index": 271,
+    "card_id": 129,
+    "flag": 129,
+    "type": 0,
+    "species": 158,
+    "item": 0,
+    "date": 20151223
+   },
+   {
+    "index": 272,
+    "card_id": 137,
+    "flag": 137,
+    "type": 0,
+    "species": 151,
+    "item": 0,
+    "date": 20160227
+   },
+   {
+    "index": 273,
+    "card_id": 143,
+    "flag": 143,
+    "type": 0,
+    "species": 666,
+    "item": 0,
+    "date": 20160501
+   },
+   {
+    "index": 274,
+    "card_id": 144,
+    "flag": 144,
+    "type": 0,
+    "species": 25,
+    "item": 0,
+    "date": 20160601
+   },
+   {
+    "index": 275,
+    "card_id": 147,
+    "flag": 147,
+    "type": 0,
+    "species": 133,
+    "item": 0,
+    "date": 20160301
+   },
+   {
+    "index": 276,
+    "card_id": 148,
+    "flag": 148,
+    "type": 0,
+    "species": 144,
+    "item": 0,
+    "date": 20160301
+   },
+   {
+    "index": 277,
+    "card_id": 149,
+    "flag": 149,
+    "type": 0,
+    "species": 145,
+    "item": 0,
+    "date": 20160301
+   },
+   {
+    "index": 278,
+    "card_id": 150,
+    "flag": 150,
+    "type": 0,
+    "species": 146,
+    "item": 0,
+    "date": 20160301
+   },
+   {
+    "index": 279,
+    "card_id": 151,
+    "flag": 151,
+    "type": 1,
+    "species": 0,
+    "item": 50,
+    "date": 20160101
+   },
+   {
+    "index": 280,
+    "card_id": 152,
+    "flag": 152,
+    "type": 1,
+    "species": 0,
+    "item": 1,
+    "date": 20160101
+   },
+   {
+    "index": 281,
+    "card_id": 153,
+    "flag": 153,
+    "type": 0,
+    "species": 3,
+    "item": 0,
+    "date": 20160428
+   },
+   {
+    "index": 282,
+    "card_id": 154,
+    "flag": 154,
+    "type": 0,
+    "species": 6,
+    "item": 0,
+    "date": 20160428
+   },
+   {
+    "index": 283,
+    "card_id": 155,
+    "flag": 155,
+    "type": 0,
+    "species": 9,
+    "item": 0,
+    "date": 20160428
+   },
+   {
+    "index": 284,
+    "card_id": 156,
+    "flag": 156,
+    "type": 0,
+    "species": 150,
+    "item": 0,
+    "date": 20160428
+   },
+   {
+    "index": 285,
+    "card_id": 157,
+    "flag": 157,
+    "type": 1,
+    "species": 0,
+    "item": 29,
+    "date": 20160101
+   },
+   {
+    "index": 286,
+    "card_id": 158,
+    "flag": 158,
+    "type": 1,
+    "species": 0,
+    "item": 1,
+    "date": 20160101
+   },
+   {
+    "index": 287,
+    "card_id": 161,
+    "flag": 161,
+    "type": 0,
+    "species": 721,
+    "item": 0,
+    "date": 20160416
+   },
+   {
+    "index": 288,
+    "card_id": 162,
+    "flag": 162,
+    "type": 0,
+    "species": 658,
+    "item": 0,
+    "date": 20160703
+   },
+   {
+    "index": 289,
+    "card_id": 163,
+    "flag": 163,
+    "type": 0,
+    "species": 25,
+    "item": 0,
+    "date": 20160216
+   },
+   {
+    "index": 290,
+    "card_id": 164,
+    "flag": 164,
+    "type": 0,
+    "species": 250,
+    "item": 0,
+    "date": 20160315
+   },
+   {
+    "index": 291,
+    "card_id": 165,
+    "flag": 165,
+    "type": 0,
+    "species": 54,
+    "item": 0,
+    "date": 20160305
+   },
+   {
+    "index": 292,
+    "card_id": 166,
+    "flag": 166,
+    "type": 0,
+    "species": 25,
+    "item": 0,
+    "date": 20160311
+   },
+   {
+    "index": 293,
+    "card_id": 167,
+    "flag": 167,
+    "type": 0,
+    "species": 645,
+    "item": 0,
+    "date": 20160524
+   },
+   {
+    "index": 294,
+    "card_id": 168,
+    "flag": 168,
+    "type": 0,
+    "species": 282,
+    "item": 0,
+    "date": 20160617
+   },
+   {
+    "index": 295,
+    "card_id": 169,
+    "flag": 169,
+    "type": 0,
+    "species": 94,
+    "item": 0,
+    "date": 20160709
+   },
+   {
+    "index": 296,
+    "card_id": 171,
+    "flag": 171,
+    "type": 0,
+    "species": 384,
+    "item": 0,
+    "date": 20160705
+   },
+   {
+    "index": 297,
+    "card_id": 174,
+    "flag": 174,
+    "type": 0,
+    "species": 385,
+    "item": 0,
+    "date": 20160801
+   },
+   {
+    "index": 299,
+    "card_id": 176,
+    "flag": 176,
+    "type": 0,
+    "species": 514,
+    "item": 0,
+    "date": 20160625
+   },
+   {
+    "index": 300,
+    "card_id": 177,
+    "flag": 177,
+    "type": 0,
+    "species": 31,
+    "item": 0,
+    "date": 20161001
+   },
+   {
+    "index": 301,
+    "card_id": 178,
+    "flag": 178,
+    "type": 0,
+    "species": 323,
+    "item": 0,
+    "date": 20161001
+   },
+   {
+    "index": 302,
+    "card_id": 179,
+    "flag": 179,
+    "type": 0,
+    "species": 319,
+    "item": 0,
+    "date": 20161001
+   },
+   {
+    "index": 303,
+    "card_id": 180,
+    "flag": 180,
+    "type": 0,
+    "species": 461,
+    "item": 0,
+    "date": 20161001
+   },
+   {
+    "index": 304,
+    "card_id": 181,
+    "flag": 181,
+    "type": 0,
+    "species": 635,
+    "item": 0,
+    "date": 20161001
+   },
+   {
+    "index": 305,
+    "card_id": 182,
+    "flag": 182,
+    "type": 0,
+    "species": 668,
+    "item": 0,
+    "date": 20161001
+   },
+   {
+    "index": 306,
+    "card_id": 184,
+    "flag": 184,
+    "type": 0,
+    "species": 133,
+    "item": 0,
+    "date": 20161001
+   },
+   {
+    "index": 307,
+    "card_id": 184,
+    "flag": 2022,
+    "type": 0,
+    "species": 196,
+    "item": 0,
+    "date": 20161001
+   },
+   {
+    "index": 308,
+    "card_id": 184,
+    "flag": 2021,
+    "type": 0,
+    "species": 136,
+    "item": 0,
+    "date": 20161001
+   },
+   {
+    "index": 309,
+    "card_id": 184,
+    "flag": 2020,
+    "type": 0,
+    "species": 471,
+    "item": 0,
+    "date": 20161001
+   },
+   {
+    "index": 310,
+    "card_id": 184,
+    "flag": 2019,
+    "type": 0,
+    "species": 135,
+    "item": 0,
+    "date": 20161001
+   },
+   {
+    "index": 311,
+    "card_id": 184,
+    "flag": 2018,
+    "type": 0,
+    "species": 470,
+    "item": 0,
+    "date": 20161001
+   },
+   {
+    "index": 312,
+    "card_id": 184,
+    "flag": 2017,
+    "type": 0,
+    "species": 25,
+    "item": 0,
+    "date": 20161001
+   },
+   {
+    "index": 313,
+    "card_id": 184,
+    "flag": 2016,
+    "type": 0,
+    "species": 700,
+    "item": 0,
+    "date": 20161001
+   },
+   {
+    "index": 314,
+    "card_id": 184,
+    "flag": 2015,
+    "type": 0,
+    "species": 197,
+    "item": 0,
+    "date": 20161001
+   },
+   {
+    "index": 315,
+    "card_id": 184,
+    "flag": 2014,
+    "type": 0,
+    "species": 134,
+    "item": 0,
+    "date": 20161001
+   },
+   {
+    "index": 316,
+    "card_id": 1505,
+    "flag": 1505,
+    "type": 0,
+    "species": 497,
+    "item": 0,
+    "date": 20150109
+   },
+   {
+    "index": 317,
+    "card_id": 1506,
+    "flag": 1506,
+    "type": 0,
+    "species": 500,
+    "item": 0,
+    "date": 20150116
+   },
+   {
+    "index": 318,
+    "card_id": 1507,
+    "flag": 1507,
+    "type": 0,
+    "species": 503,
+    "item": 0,
+    "date": 20150116
+   },
+   {
+    "index": 328,
+    "card_id": 2048,
+    "flag": 2013,
+    "type": 1,
+    "species": 0,
+    "item": 726,
+    "date": 20160101
+   },
+   {
+    "index": 333,
+    "card_id": 1022,
+    "flag": 1022,
+    "type": 1,
+    "species": 0,
+    "item": 17,
+    "date": 20160101
+   },
+   {
+    "index": 334,
+    "card_id": 1025,
+    "flag": 1025,
+    "type": 0,
+    "species": 179,
+    "item": 0,
+    "date": 20150915
+   },
+   {
+    "index": 335,
+    "card_id": 1057,
+    "flag": 1057,
+    "type": 1,
+    "species": 0,
+    "item": 15,
+    "date": 20160101
+   },
+   {
+    "index": 336,
+    "card_id": 1060,
+    "flag": 1060,
+    "type": 0,
+    "species": 716,
+    "item": 0,
+    "date": 20160322
+   },
+   {
+    "index": 337,
+    "card_id": 1061,
+    "flag": 1061,
+    "type": 0,
+    "species": 717,
+    "item": 0,
+    "date": 20160420
+   },
+   {
+    "index": 338,
+    "card_id": 1062,
+    "flag": 1062,
+    "type": 0,
+    "species": 718,
+    "item": 0,
+    "date": 20160319
+   },
+   {
+    "index": 339,
+    "card_id": 1064,
+    "flag": 1064,
+    "type": 0,
+    "species": 718,
+    "item": 0,
+    "date": 20160319
+   },
+   {
+    "index": 340,
+    "card_id": 1065,
+    "flag": 1065,
+    "type": 0,
+    "species": 144,
+    "item": 0,
+    "date": 20160502
+   },
+   {
+    "index": 341,
+    "card_id": 1066,
+    "flag": 1066,
+    "type": 0,
+    "species": 145,
+    "item": 0,
+    "date": 20160502
+   },
+   {
+    "index": 342,
+    "card_id": 1067,
+    "flag": 1067,
+    "type": 0,
+    "species": 146,
+    "item": 0,
+    "date": 20160502
+   },
+   {
+    "index": 343,
+    "card_id": 1068,
+    "flag": 1068,
+    "type": 0,
+    "species": 150,
+    "item": 0,
+    "date": 20160505
+   },
+   {
+    "index": 344,
+    "card_id": 1070,
+    "flag": 1070,
+    "type": 0,
+    "species": 25,
+    "item": 0,
+    "date": 20160702
+   },
+   {
+    "index": 345,
+    "card_id": 1071,
+    "flag": 1071,
+    "type": 0,
+    "species": 719,
+    "item": 0,
+    "date": 20160813
+   },
+   {
+    "index": 346,
+    "card_id": 1072,
+    "flag": 1072,
+    "type": 0,
+    "species": 282,
+    "item": 0,
+    "date": 20160920
+   },
+   {
+    "index": 347,
+    "card_id": 1073,
+    "flag": 1073,
+    "type": 0,
+    "species": 94,
+    "item": 0,
+    "date": 20161019
+   },
+   {
+    "index": 348,
+    "card_id": 1074,
+    "flag": 1074,
+    "type": 0,
+    "species": 248,
+    "item": 0,
+    "date": 20161019
+   },
+   {
+    "index": 349,
+    "card_id": 1075,
+    "flag": 1075,
+    "type": 0,
+    "species": 303,
+    "item": 0,
+    "date": 20161019
+   },
+   {
+    "index": 350,
+    "card_id": 1076,
+    "flag": 1076,
+    "type": 0,
+    "species": 494,
+    "item": 0,
+    "date": 20161001
+   },
+   {
+    "index": 351,
+    "card_id": 1077,
+    "flag": 1077,
+    "type": 0,
+    "species": 133,
+    "item": 0,
+    "date": 20161022
+   },
+   {
+    "index": 352,
+    "card_id": 1078,
+    "flag": 1078,
+    "type": 0,
+    "species": 721,
+    "item": 0,
+    "date": 20161222
+   },
+   {
+    "index": 363,
+    "card_id": 0,
+    "flag": 0,
+    "type": 0,
+    "species": 362,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 365,
+    "card_id": 0,
+    "flag": 2012,
+    "type": 0,
+    "species": 208,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 368,
+    "card_id": 0,
+    "flag": 2011,
+    "type": 0,
+    "species": 160,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 369,
+    "card_id": 0,
+    "flag": 2010,
+    "type": 0,
+    "species": 154,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 370,
+    "card_id": 0,
+    "flag": 2009,
+    "type": 0,
+    "species": 157,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 371,
+    "card_id": 0,
+    "flag": 2008,
+    "type": 0,
+    "species": 378,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 372,
+    "card_id": 0,
+    "flag": 2007,
+    "type": 0,
+    "species": 377,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 373,
+    "card_id": 0,
+    "flag": 2006,
+    "type": 0,
+    "species": 379,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 422,
+    "card_id": 17,
+    "flag": 17,
+    "type": 0,
+    "species": 445,
+    "item": 0,
+    "date": 20140124
+   },
+   {
+    "index": 423,
+    "card_id": 43,
+    "flag": 43,
+    "type": 0,
+    "species": 6,
+    "item": 0,
+    "date": 20140819
+   },
+   {
+    "index": 424,
+    "card_id": 43,
+    "flag": 2005,
+    "type": 0,
+    "species": 6,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 425,
+    "card_id": 46,
+    "flag": 46,
+    "type": 0,
+    "species": 491,
+    "item": 0,
+    "date": 20140819
+   },
+   {
+    "index": 426,
+    "card_id": 47,
+    "flag": 47,
+    "type": 0,
+    "species": 719,
+    "item": 0,
+    "date": 20140901
+   },
+   {
+    "index": 427,
+    "card_id": 89,
+    "flag": 89,
+    "type": 0,
+    "species": 115,
+    "item": 0,
+    "date": 20150405
+   },
+   {
+    "index": 428,
+    "card_id": 90,
+    "flag": 90,
+    "type": 0,
+    "species": 384,
+    "item": 0,
+    "date": 20150509
+   },
+   {
+    "index": 429,
+    "card_id": 110,
+    "flag": 110,
+    "type": 0,
+    "species": 720,
+    "item": 0,
+    "date": 20150822
+   },
+   {
+    "index": 430,
+    "card_id": 119,
+    "flag": 119,
+    "type": 0,
+    "species": 384,
+    "item": 0,
+    "date": 20150911
+   },
+   {
+    "index": 431,
+    "card_id": 120,
+    "flag": 120,
+    "type": 0,
+    "species": 719,
+    "item": 0,
+    "date": 20151015
+   },
+   {
+    "index": 432,
+    "card_id": 145,
+    "flag": 145,
+    "type": 0,
+    "species": 385,
+    "item": 0,
+    "date": 20151223
+   },
+   {
+    "index": 433,
+    "card_id": 146,
+    "flag": 146,
+    "type": 0,
+    "species": 493,
+    "item": 0,
+    "date": 20151221
+   },
+   {
+    "index": 434,
+    "card_id": 501,
+    "flag": 501,
+    "type": 0,
+    "species": 445,
+    "item": 0,
+    "date": 20131205
+   },
+   {
+    "index": 435,
+    "card_id": 502,
+    "flag": 502,
+    "type": 0,
+    "species": 212,
+    "item": 0,
+    "date": 20140110
+   },
+   {
+    "index": 436,
+    "card_id": 504,
+    "flag": 504,
+    "type": 0,
+    "species": 126,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 438,
+    "card_id": 504,
+    "flag": 2004,
+    "type": 0,
+    "species": 125,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 439,
+    "card_id": 511,
+    "flag": 511,
+    "type": 0,
+    "species": 666,
+    "item": 0,
+    "date": 20140807
+   },
+   {
+    "index": 440,
+    "card_id": 511,
+    "flag": 2003,
+    "type": 0,
+    "species": 666,
+    "item": 0,
+    "date": 20140908
+   },
+   {
+    "index": 441,
+    "card_id": 515,
+    "flag": 515,
+    "type": 0,
+    "species": 214,
+    "item": 0,
+    "date": 20140813
+   },
+   {
+    "index": 442,
+    "card_id": 515,
+    "flag": 2002,
+    "type": 0,
+    "species": 127,
+    "item": 0,
+    "date": 20140813
+   },
+   {
+    "index": 443,
+    "card_id": 516,
+    "flag": 516,
+    "type": 0,
+    "species": 6,
+    "item": 0,
+    "date": 20140712
+   },
+   {
+    "index": 444,
+    "card_id": 516,
+    "flag": 2001,
+    "type": 0,
+    "species": 6,
+    "item": 0,
+    "date": 20140712
+   },
+   {
+    "index": 445,
+    "card_id": 518,
+    "flag": 518,
+    "type": 1,
+    "species": 0,
+    "item": 680,
+    "date": 20140822
+   },
+   {
+    "index": 446,
+    "card_id": 518,
+    "flag": 2000,
+    "type": 1,
+    "species": 0,
+    "item": 671,
+    "date": 20140823
+   },
+   {
+    "index": 447,
+    "card_id": 523,
+    "flag": 523,
+    "type": 0,
+    "species": 710,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 448,
+    "card_id": 523,
+    "flag": 1999,
+    "type": 0,
+    "species": 710,
+    "item": 0,
+    "date": 20141005
+   },
+   {
+    "index": 449,
+    "card_id": 524,
+    "flag": 524,
+    "type": 0,
+    "species": 94,
+    "item": 0,
+    "date": 20141013
+   },
+   {
+    "index": 450,
+    "card_id": 524,
+    "flag": 1998,
+    "type": 0,
+    "species": 94,
+    "item": 0,
+    "date": 20141025
+   },
+   {
+    "index": 451,
+    "card_id": 525,
+    "flag": 525,
+    "type": 0,
+    "species": 719,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 453,
+    "card_id": 527,
+    "flag": 527,
+    "type": 1,
+    "species": 0,
+    "item": 17,
+    "date": 20141121
+   },
+   {
+    "index": 454,
+    "card_id": 528,
+    "flag": 528,
+    "type": 1,
+    "species": 0,
+    "item": 26,
+    "date": 20170805
+   },
+   {
+    "index": 455,
+    "card_id": 529,
+    "flag": 529,
+    "type": 1,
+    "species": 0,
+    "item": 28,
+    "date": 20170805
+   },
+   {
+    "index": 456,
+    "card_id": 530,
+    "flag": 530,
+    "type": 1,
+    "species": 0,
+    "item": 15,
+    "date": 20170805
+   },
+   {
+    "index": 457,
+    "card_id": 536,
+    "flag": 536,
+    "type": 0,
+    "species": 491,
+    "item": 0,
+    "date": 20150214
+   },
+   {
+    "index": 458,
+    "card_id": 537,
+    "flag": 537,
+    "type": 0,
+    "species": 6,
+    "item": 0,
+    "date": 20150404
+   },
+   {
+    "index": 459,
+    "card_id": 546,
+    "flag": 546,
+    "type": 0,
+    "species": 719,
+    "item": 0,
+    "date": 20150724
+   },
+   {
+    "index": 460,
+    "card_id": 1501,
+    "flag": 1501,
+    "type": 0,
+    "species": 255,
+    "item": 0,
+    "date": 20131018
+   },
+   {
+    "index": 461,
+    "card_id": 1502,
+    "flag": 1502,
+    "type": 1,
+    "species": 0,
+    "item": 15,
+    "date": 20140412
+   },
+   {
+    "index": 462,
+    "card_id": 1503,
+    "flag": 1503,
+    "type": 0,
+    "species": 666,
+    "item": 0,
+    "date": 20140715
+   },
+   {
+    "index": 463,
+    "card_id": 1503,
+    "flag": 1997,
+    "type": 0,
+    "species": 666,
+    "item": 0,
+    "date": 20140707
+   },
+   {
+    "index": 464,
+    "card_id": 1504,
+    "flag": 1504,
+    "type": 0,
+    "species": 374,
+    "item": 0,
+    "date": 20141120
+   },
+   {
+    "index": 465,
+    "card_id": 1505,
+    "flag": 1996,
+    "type": 0,
+    "species": 497,
+    "item": 0,
+    "date": 20150210
+   },
+   {
+    "index": 466,
+    "card_id": 1505,
+    "flag": 1995,
+    "type": 0,
+    "species": 497,
+    "item": 0,
+    "date": 20150122
+   },
+   {
+    "index": 467,
+    "card_id": 1506,
+    "flag": 1994,
+    "type": 0,
+    "species": 500,
+    "item": 0,
+    "date": 20150210
+   },
+   {
+    "index": 468,
+    "card_id": 1506,
+    "flag": 1993,
+    "type": 0,
+    "species": 500,
+    "item": 0,
+    "date": 20150128
+   },
+   {
+    "index": 469,
+    "card_id": 1507,
+    "flag": 1992,
+    "type": 0,
+    "species": 503,
+    "item": 0,
+    "date": 20150209
+   },
+   {
+    "index": 470,
+    "card_id": 1507,
+    "flag": 1991,
+    "type": 0,
+    "species": 503,
+    "item": 0,
+    "date": 20150209
+   },
+   {
+    "index": 474,
+    "card_id": 511,
+    "flag": 1990,
+    "type": 0,
+    "species": 666,
+    "item": 0,
+    "date": 20140611
+   },
+   {
+    "index": 477,
+    "card_id": 515,
+    "flag": 1989,
+    "type": 0,
+    "species": 214,
+    "item": 0,
+    "date": 20140813
+   },
+   {
+    "index": 478,
+    "card_id": 515,
+    "flag": 1988,
+    "type": 0,
+    "species": 127,
+    "item": 0,
+    "date": 20140813
+   },
+   {
+    "index": 490,
+    "card_id": 537,
+    "flag": 1987,
+    "type": 0,
+    "species": 6,
+    "item": 0,
+    "date": 20150404
+   },
+   {
+    "index": 492,
+    "card_id": 538,
+    "flag": 1986,
+    "type": 0,
+    "species": 149,
+    "item": 0,
+    "date": 20150625
+   },
+   {
+    "index": 493,
+    "card_id": 538,
+    "flag": 1985,
+    "type": 0,
+    "species": 149,
+    "item": 0,
+    "date": 20150625
+   },
+   {
+    "index": 510,
+    "card_id": 516,
+    "flag": 1984,
+    "type": 0,
+    "species": 6,
+    "item": 0,
+    "date": 20141216
+   },
+   {
+    "index": 511,
+    "card_id": 516,
+    "flag": 1983,
+    "type": 0,
+    "species": 6,
+    "item": 0,
+    "date": 20141216
+   },
+   {
+    "index": 533,
+    "card_id": 514,
+    "flag": 514,
+    "type": 0,
+    "species": 202,
+    "item": 0,
+    "date": 20140621
+   },
+   {
+    "index": 554,
+    "card_id": 23,
+    "flag": 23,
+    "type": 1,
+    "species": 0,
+    "item": 1,
+    "date": 20170805
+   },
+   {
+    "index": 555,
+    "card_id": 50,
+    "flag": 50,
+    "type": 0,
+    "species": 492,
+    "item": 0,
+    "date": 20141201
+   },
+   {
+    "index": 556,
+    "card_id": 51,
+    "flag": 51,
+    "type": 0,
+    "species": 647,
+    "item": 0,
+    "date": 20141201
+   },
+   {
+    "index": 557,
+    "card_id": 52,
+    "flag": 52,
+    "type": 0,
+    "species": 494,
+    "item": 0,
+    "date": 20141201
+   },
+   {
+    "index": 558,
+    "card_id": 53,
+    "flag": 53,
+    "type": 1,
+    "species": 0,
+    "item": 92,
+    "date": 20150301
+   },
+   {
+    "index": 559,
+    "card_id": 54,
+    "flag": 54,
+    "type": 1,
+    "species": 0,
+    "item": 26,
+    "date": 20150301
+   },
+   {
+    "index": 560,
+    "card_id": 55,
+    "flag": 55,
+    "type": 1,
+    "species": 0,
+    "item": 11,
+    "date": 20150115
+   },
+   {
+    "index": 561,
+    "card_id": 56,
+    "flag": 56,
+    "type": 1,
+    "species": 0,
+    "item": 50,
+    "date": 20150115
+   },
+   {
+    "index": 562,
+    "card_id": 57,
+    "flag": 57,
+    "type": 1,
+    "species": 0,
+    "item": 1,
+    "date": 20150115
+   },
+   {
+    "index": 563,
+    "card_id": 58,
+    "flag": 58,
+    "type": 1,
+    "species": 0,
+    "item": 15,
+    "date": 20150115
+   },
+   {
+    "index": 564,
+    "card_id": 59,
+    "flag": 59,
+    "type": 1,
+    "species": 0,
+    "item": 17,
+    "date": 20150115
+   },
+   {
+    "index": 565,
+    "card_id": 60,
+    "flag": 60,
+    "type": 1,
+    "species": 0,
+    "item": 1,
+    "date": 20150115
+   },
+   {
+    "index": 566,
+    "card_id": 62,
+    "flag": 62,
+    "type": 0,
+    "species": 658,
+    "item": 0,
+    "date": 20150115
+   },
+   {
+    "index": 567,
+    "card_id": 63,
+    "flag": 63,
+    "type": 0,
+    "species": 393,
+    "item": 0,
+    "date": 20141206
+   },
+   {
+    "index": 568,
+    "card_id": 63,
+    "flag": 1982,
+    "type": 0,
+    "species": 393,
+    "item": 0,
+    "date": 20141206
+   },
+   {
+    "index": 569,
+    "card_id": 64,
+    "flag": 64,
+    "type": 0,
+    "species": 656,
+    "item": 0,
+    "date": 20141207
+   },
+   {
+    "index": 570,
+    "card_id": 64,
+    "flag": 1981,
+    "type": 0,
+    "species": 656,
+    "item": 0,
+    "date": 20141207
+   },
+   {
+    "index": 571,
+    "card_id": 65,
+    "flag": 65,
+    "type": 0,
+    "species": 6,
+    "item": 0,
+    "date": 20141214
+   },
+   {
+    "index": 572,
+    "card_id": 65,
+    "flag": 1980,
+    "type": 0,
+    "species": 6,
+    "item": 0,
+    "date": 20141214
+   },
+   {
+    "index": 573,
+    "card_id": 66,
+    "flag": 66,
+    "type": 0,
+    "species": 25,
+    "item": 0,
+    "date": 20141212
+   },
+   {
+    "index": 574,
+    "card_id": 66,
+    "flag": 1979,
+    "type": 0,
+    "species": 25,
+    "item": 0,
+    "date": 20141212
+   },
+   {
+    "index": 575,
+    "card_id": 71,
+    "flag": 71,
+    "type": 0,
+    "species": 371,
+    "item": 0,
+    "date": 20150118
+   },
+   {
+    "index": 576,
+    "card_id": 71,
+    "flag": 1978,
+    "type": 0,
+    "species": 371,
+    "item": 0,
+    "date": 20150117
+   },
+   {
+    "index": 577,
+    "card_id": 71,
+    "flag": 1977,
+    "type": 0,
+    "species": 318,
+    "item": 0,
+    "date": 20150117
+   },
+   {
+    "index": 578,
+    "card_id": 71,
+    "flag": 1976,
+    "type": 0,
+    "species": 318,
+    "item": 0,
+    "date": 20150117
+   },
+   {
+    "index": 579,
+    "card_id": 71,
+    "flag": 1975,
+    "type": 0,
+    "species": 322,
+    "item": 0,
+    "date": 20150117
+   },
+   {
+    "index": 580,
+    "card_id": 71,
+    "flag": 1974,
+    "type": 0,
+    "species": 322,
+    "item": 0,
+    "date": 20150117
+   },
+   {
+    "index": 581,
+    "card_id": 71,
+    "flag": 1973,
+    "type": 0,
+    "species": 280,
+    "item": 0,
+    "date": 20150117
+   },
+   {
+    "index": 582,
+    "card_id": 71,
+    "flag": 1972,
+    "type": 0,
+    "species": 280,
+    "item": 0,
+    "date": 20150117
+   },
+   {
+    "index": 583,
+    "card_id": 71,
+    "flag": 1971,
+    "type": 0,
+    "species": 333,
+    "item": 0,
+    "date": 20150117
+   },
+   {
+    "index": 584,
+    "card_id": 71,
+    "flag": 1970,
+    "type": 0,
+    "species": 333,
+    "item": 0,
+    "date": 20150117
+   },
+   {
+    "index": 585,
+    "card_id": 72,
+    "flag": 72,
+    "type": 0,
+    "species": 371,
+    "item": 0,
+    "date": 20150124
+   },
+   {
+    "index": 586,
+    "card_id": 72,
+    "flag": 1969,
+    "type": 0,
+    "species": 371,
+    "item": 0,
+    "date": 20150124
+   },
+   {
+    "index": 587,
+    "card_id": 72,
+    "flag": 1968,
+    "type": 0,
+    "species": 318,
+    "item": 0,
+    "date": 20150124
+   },
+   {
+    "index": 588,
+    "card_id": 72,
+    "flag": 1967,
+    "type": 0,
+    "species": 318,
+    "item": 0,
+    "date": 20150124
+   },
+   {
+    "index": 589,
+    "card_id": 72,
+    "flag": 1966,
+    "type": 0,
+    "species": 322,
+    "item": 0,
+    "date": 20150124
+   },
+   {
+    "index": 590,
+    "card_id": 72,
+    "flag": 1965,
+    "type": 0,
+    "species": 322,
+    "item": 0,
+    "date": 20150124
+   },
+   {
+    "index": 591,
+    "card_id": 72,
+    "flag": 1964,
+    "type": 0,
+    "species": 280,
+    "item": 0,
+    "date": 20150124
+   },
+   {
+    "index": 592,
+    "card_id": 72,
+    "flag": 1963,
+    "type": 0,
+    "species": 280,
+    "item": 0,
+    "date": 20150124
+   },
+   {
+    "index": 593,
+    "card_id": 72,
+    "flag": 1962,
+    "type": 0,
+    "species": 333,
+    "item": 0,
+    "date": 20150124
+   },
+   {
+    "index": 594,
+    "card_id": 72,
+    "flag": 1961,
+    "type": 0,
+    "species": 333,
+    "item": 0,
+    "date": 20150124
+   },
+   {
+    "index": 595,
+    "card_id": 73,
+    "flag": 73,
+    "type": 0,
+    "species": 371,
+    "item": 0,
+    "date": 20150117
+   },
+   {
+    "index": 596,
+    "card_id": 73,
+    "flag": 1960,
+    "type": 0,
+    "species": 371,
+    "item": 0,
+    "date": 20150117
+   },
+   {
+    "index": 597,
+    "card_id": 73,
+    "flag": 1959,
+    "type": 0,
+    "species": 318,
+    "item": 0,
+    "date": 20150117
+   },
+   {
+    "index": 598,
+    "card_id": 73,
+    "flag": 1958,
+    "type": 0,
+    "species": 318,
+    "item": 0,
+    "date": 20150117
+   },
+   {
+    "index": 599,
+    "card_id": 73,
+    "flag": 1957,
+    "type": 0,
+    "species": 322,
+    "item": 0,
+    "date": 20150117
+   },
+   {
+    "index": 600,
+    "card_id": 73,
+    "flag": 1956,
+    "type": 0,
+    "species": 322,
+    "item": 0,
+    "date": 20150117
+   },
+   {
+    "index": 601,
+    "card_id": 73,
+    "flag": 1955,
+    "type": 0,
+    "species": 280,
+    "item": 0,
+    "date": 20150117
+   },
+   {
+    "index": 602,
+    "card_id": 73,
+    "flag": 1954,
+    "type": 0,
+    "species": 280,
+    "item": 0,
+    "date": 20150117
+   },
+   {
+    "index": 603,
+    "card_id": 73,
+    "flag": 1953,
+    "type": 0,
+    "species": 333,
+    "item": 0,
+    "date": 20150117
+   },
+   {
+    "index": 604,
+    "card_id": 73,
+    "flag": 1952,
+    "type": 0,
+    "species": 333,
+    "item": 0,
+    "date": 20150117
+   },
+   {
+    "index": 605,
+    "card_id": 74,
+    "flag": 74,
+    "type": 0,
+    "species": 371,
+    "item": 0,
+    "date": 20150207
+   },
+   {
+    "index": 606,
+    "card_id": 74,
+    "flag": 1951,
+    "type": 0,
+    "species": 371,
+    "item": 0,
+    "date": 20150207
+   },
+   {
+    "index": 607,
+    "card_id": 74,
+    "flag": 1950,
+    "type": 0,
+    "species": 318,
+    "item": 0,
+    "date": 20150207
+   },
+   {
+    "index": 608,
+    "card_id": 74,
+    "flag": 1949,
+    "type": 0,
+    "species": 318,
+    "item": 0,
+    "date": 20150207
+   },
+   {
+    "index": 609,
+    "card_id": 74,
+    "flag": 1948,
+    "type": 0,
+    "species": 322,
+    "item": 0,
+    "date": 20150207
+   },
+   {
+    "index": 610,
+    "card_id": 74,
+    "flag": 1947,
+    "type": 0,
+    "species": 322,
+    "item": 0,
+    "date": 20150207
+   },
+   {
+    "index": 611,
+    "card_id": 74,
+    "flag": 1946,
+    "type": 0,
+    "species": 280,
+    "item": 0,
+    "date": 20150207
+   },
+   {
+    "index": 612,
+    "card_id": 74,
+    "flag": 1945,
+    "type": 0,
+    "species": 280,
+    "item": 0,
+    "date": 20150207
+   },
+   {
+    "index": 613,
+    "card_id": 74,
+    "flag": 1944,
+    "type": 0,
+    "species": 333,
+    "item": 0,
+    "date": 20150207
+   },
+   {
+    "index": 614,
+    "card_id": 74,
+    "flag": 1943,
+    "type": 0,
+    "species": 333,
+    "item": 0,
+    "date": 20150207
+   },
+   {
+    "index": 615,
+    "card_id": 75,
+    "flag": 75,
+    "type": 0,
+    "species": 371,
+    "item": 0,
+    "date": 20150215
+   },
+   {
+    "index": 616,
+    "card_id": 75,
+    "flag": 1942,
+    "type": 0,
+    "species": 371,
+    "item": 0,
+    "date": 20150215
+   },
+   {
+    "index": 617,
+    "card_id": 75,
+    "flag": 1941,
+    "type": 0,
+    "species": 318,
+    "item": 0,
+    "date": 20150215
+   },
+   {
+    "index": 618,
+    "card_id": 75,
+    "flag": 1940,
+    "type": 0,
+    "species": 318,
+    "item": 0,
+    "date": 20150215
+   },
+   {
+    "index": 619,
+    "card_id": 75,
+    "flag": 1939,
+    "type": 0,
+    "species": 322,
+    "item": 0,
+    "date": 20150215
+   },
+   {
+    "index": 620,
+    "card_id": 75,
+    "flag": 1938,
+    "type": 0,
+    "species": 322,
+    "item": 0,
+    "date": 20150215
+   },
+   {
+    "index": 621,
+    "card_id": 75,
+    "flag": 1937,
+    "type": 0,
+    "species": 280,
+    "item": 0,
+    "date": 20150215
+   },
+   {
+    "index": 622,
+    "card_id": 75,
+    "flag": 1936,
+    "type": 0,
+    "species": 280,
+    "item": 0,
+    "date": 20150215
+   },
+   {
+    "index": 623,
+    "card_id": 75,
+    "flag": 1935,
+    "type": 0,
+    "species": 333,
+    "item": 0,
+    "date": 20150215
+   },
+   {
+    "index": 624,
+    "card_id": 75,
+    "flag": 1934,
+    "type": 0,
+    "species": 333,
+    "item": 0,
+    "date": 20150215
+   },
+   {
+    "index": 625,
+    "card_id": 76,
+    "flag": 76,
+    "type": 0,
+    "species": 371,
+    "item": 0,
+    "date": 20150223
+   },
+   {
+    "index": 626,
+    "card_id": 76,
+    "flag": 1933,
+    "type": 0,
+    "species": 371,
+    "item": 0,
+    "date": 20150223
+   },
+   {
+    "index": 627,
+    "card_id": 76,
+    "flag": 1932,
+    "type": 0,
+    "species": 318,
+    "item": 0,
+    "date": 20150223
+   },
+   {
+    "index": 628,
+    "card_id": 76,
+    "flag": 1931,
+    "type": 0,
+    "species": 318,
+    "item": 0,
+    "date": 20150223
+   },
+   {
+    "index": 629,
+    "card_id": 76,
+    "flag": 1930,
+    "type": 0,
+    "species": 322,
+    "item": 0,
+    "date": 20150223
+   },
+   {
+    "index": 630,
+    "card_id": 76,
+    "flag": 1929,
+    "type": 0,
+    "species": 322,
+    "item": 0,
+    "date": 20150223
+   },
+   {
+    "index": 631,
+    "card_id": 76,
+    "flag": 1928,
+    "type": 0,
+    "species": 280,
+    "item": 0,
+    "date": 20150223
+   },
+   {
+    "index": 632,
+    "card_id": 76,
+    "flag": 1927,
+    "type": 0,
+    "species": 280,
+    "item": 0,
+    "date": 20150223
+   },
+   {
+    "index": 633,
+    "card_id": 76,
+    "flag": 1926,
+    "type": 0,
+    "species": 333,
+    "item": 0,
+    "date": 20150223
+   },
+   {
+    "index": 634,
+    "card_id": 76,
+    "flag": 1925,
+    "type": 0,
+    "species": 333,
+    "item": 0,
+    "date": 20150223
+   },
+   {
+    "index": 635,
+    "card_id": 78,
+    "flag": 78,
+    "type": 0,
+    "species": 384,
+    "item": 0,
+    "date": 20150208
+   },
+   {
+    "index": 636,
+    "card_id": 79,
+    "flag": 79,
+    "type": 0,
+    "species": 25,
+    "item": 0,
+    "date": 20150110
+   },
+   {
+    "index": 637,
+    "card_id": 79,
+    "flag": 1924,
+    "type": 0,
+    "species": 25,
+    "item": 0,
+    "date": 20150110
+   },
+   {
+    "index": 638,
+    "card_id": 81,
+    "flag": 81,
+    "type": 0,
+    "species": 493,
+    "item": 0,
+    "date": 20150309
+   },
+   {
+    "index": 639,
+    "card_id": 81,
+    "flag": 1923,
+    "type": 0,
+    "species": 493,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 640,
+    "card_id": 81,
+    "flag": 1922,
+    "type": 0,
+    "species": 493,
+    "item": 0,
+    "date": 20150624
+   },
+   {
+    "index": 641,
+    "card_id": 81,
+    "flag": 1921,
+    "type": 0,
+    "species": 493,
+    "item": 0,
+    "date": 20150624
+   },
+   {
+    "index": 642,
+    "card_id": 81,
+    "flag": 1920,
+    "type": 0,
+    "species": 493,
+    "item": 0,
+    "date": 20150307
+   },
+   {
+    "index": 643,
+    "card_id": 81,
+    "flag": 1919,
+    "type": 0,
+    "species": 493,
+    "item": 0,
+    "date": 20150624
+   },
+   {
+    "index": 644,
+    "card_id": 81,
+    "flag": 1918,
+    "type": 0,
+    "species": 493,
+    "item": 0,
+    "date": 20150624
+   },
+   {
+    "index": 645,
+    "card_id": 81,
+    "flag": 1917,
+    "type": 0,
+    "species": 493,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 646,
+    "card_id": 81,
+    "flag": 1916,
+    "type": 0,
+    "species": 493,
+    "item": 0,
+    "date": 20150624
+   },
+   {
+    "index": 647,
+    "card_id": 81,
+    "flag": 1915,
+    "type": 0,
+    "species": 493,
+    "item": 0,
+    "date": 20150624
+   },
+   {
+    "index": 648,
+    "card_id": 81,
+    "flag": 1914,
+    "type": 0,
+    "species": 493,
+    "item": 0,
+    "date": 20150601
+   },
+   {
+    "index": 649,
+    "card_id": 81,
+    "flag": 1913,
+    "type": 0,
+    "species": 493,
+    "item": 0,
+    "date": 20150308
+   },
+   {
+    "index": 650,
+    "card_id": 81,
+    "flag": 1912,
+    "type": 0,
+    "species": 493,
+    "item": 0,
+    "date": 20150309
+   },
+   {
+    "index": 651,
+    "card_id": 81,
+    "flag": 1911,
+    "type": 0,
+    "species": 493,
+    "item": 0,
+    "date": 20150309
+   },
+   {
+    "index": 652,
+    "card_id": 81,
+    "flag": 1910,
+    "type": 0,
+    "species": 493,
+    "item": 0,
+    "date": 20150624
+   },
+   {
+    "index": 653,
+    "card_id": 81,
+    "flag": 1909,
+    "type": 0,
+    "species": 493,
+    "item": 0,
+    "date": 20150624
+   },
+   {
+    "index": 654,
+    "card_id": 81,
+    "flag": 1908,
+    "type": 0,
+    "species": 493,
+    "item": 0,
+    "date": 20150317
+   },
+   {
+    "index": 655,
+    "card_id": 81,
+    "flag": 1907,
+    "type": 0,
+    "species": 493,
+    "item": 0,
+    "date": 20150307
+   },
+   {
+    "index": 656,
+    "card_id": 81,
+    "flag": 1906,
+    "type": 0,
+    "species": 493,
+    "item": 0,
+    "date": 20150512
+   },
+   {
+    "index": 657,
+    "card_id": 82,
+    "flag": 82,
+    "type": 0,
+    "species": 483,
+    "item": 0,
+    "date": 20150620
+   },
+   {
+    "index": 658,
+    "card_id": 82,
+    "flag": 1905,
+    "type": 0,
+    "species": 487,
+    "item": 0,
+    "date": 20150622
+   },
+   {
+    "index": 659,
+    "card_id": 82,
+    "flag": 1904,
+    "type": 0,
+    "species": 383,
+    "item": 0,
+    "date": 20150620
+   },
+   {
+    "index": 660,
+    "card_id": 82,
+    "flag": 1903,
+    "type": 0,
+    "species": 382,
+    "item": 0,
+    "date": 20150620
+   },
+   {
+    "index": 661,
+    "card_id": 82,
+    "flag": 1902,
+    "type": 0,
+    "species": 646,
+    "item": 0,
+    "date": 20150621
+   },
+   {
+    "index": 662,
+    "card_id": 82,
+    "flag": 1901,
+    "type": 0,
+    "species": 484,
+    "item": 0,
+    "date": 20150620
+   },
+   {
+    "index": 663,
+    "card_id": 83,
+    "flag": 83,
+    "type": 0,
+    "species": 720,
+    "item": 0,
+    "date": 20150718
+   },
+   {
+    "index": 664,
+    "card_id": 86,
+    "flag": 86,
+    "type": 0,
+    "species": 653,
+    "item": 0,
+    "date": 20150226
+   },
+   {
+    "index": 665,
+    "card_id": 88,
+    "flag": 88,
+    "type": 0,
+    "species": 384,
+    "item": 0,
+    "date": 20150314
+   },
+   {
+    "index": 666,
+    "card_id": 94,
+    "flag": 94,
+    "type": 0,
+    "species": 130,
+    "item": 0,
+    "date": 20150626
+   },
+   {
+    "index": 667,
+    "card_id": 94,
+    "flag": 1900,
+    "type": 0,
+    "species": 130,
+    "item": 0,
+    "date": 20150626
+   },
+   {
+    "index": 668,
+    "card_id": 95,
+    "flag": 95,
+    "type": 0,
+    "species": 129,
+    "item": 0,
+    "date": 20150626
+   },
+   {
+    "index": 669,
+    "card_id": 95,
+    "flag": 1899,
+    "type": 0,
+    "species": 129,
+    "item": 0,
+    "date": 20150626
+   },
+   {
+    "index": 670,
+    "card_id": 99,
+    "flag": 99,
+    "type": 0,
+    "species": 25,
+    "item": 0,
+    "date": 20150718
+   },
+   {
+    "index": 671,
+    "card_id": 100,
+    "flag": 100,
+    "type": 0,
+    "species": 674,
+    "item": 0,
+    "date": 20150718
+   },
+   {
+    "index": 672,
+    "card_id": 101,
+    "flag": 101,
+    "type": 0,
+    "species": 249,
+    "item": 0,
+    "date": 20150801
+   },
+   {
+    "index": 673,
+    "card_id": 102,
+    "flag": 102,
+    "type": 0,
+    "species": 381,
+    "item": 0,
+    "date": 20150801
+   },
+   {
+    "index": 674,
+    "card_id": 103,
+    "flag": 103,
+    "type": 0,
+    "species": 25,
+    "item": 0,
+    "date": 20150824
+   },
+   {
+    "index": 675,
+    "card_id": 104,
+    "flag": 104,
+    "type": 0,
+    "species": 674,
+    "item": 0,
+    "date": 20150817
+   },
+   {
+    "index": 676,
+    "card_id": 105,
+    "flag": 105,
+    "type": 0,
+    "species": 249,
+    "item": 0,
+    "date": 20150907
+   },
+   {
+    "index": 677,
+    "card_id": 106,
+    "flag": 106,
+    "type": 0,
+    "species": 381,
+    "item": 0,
+    "date": 20150828
+   },
+   {
+    "index": 678,
+    "card_id": 107,
+    "flag": 107,
+    "type": 0,
+    "species": 25,
+    "item": 0,
+    "date": 20150808
+   },
+   {
+    "index": 679,
+    "card_id": 107,
+    "flag": 1898,
+    "type": 0,
+    "species": 25,
+    "item": 0,
+    "date": 20150808
+   },
+   {
+    "index": 680,
+    "card_id": 108,
+    "flag": 108,
+    "type": 0,
+    "species": 385,
+    "item": 0,
+    "date": 20150718
+   },
+   {
+    "index": 682,
+    "card_id": 122,
+    "flag": 122,
+    "type": 0,
+    "species": 710,
+    "item": 0,
+    "date": 20151010
+   },
+   {
+    "index": 683,
+    "card_id": 122,
+    "flag": 1897,
+    "type": 0,
+    "species": 710,
+    "item": 0,
+    "date": 20151011
+   },
+   {
+    "index": 684,
+    "card_id": 123,
+    "flag": 123,
+    "type": 0,
+    "species": 493,
+    "item": 0,
+    "date": 20151120
+   },
+   {
+    "index": 685,
+    "card_id": 124,
+    "flag": 124,
+    "type": 0,
+    "species": 720,
+    "item": 0,
+    "date": 20151103
+   },
+   {
+    "index": 687,
+    "card_id": 131,
+    "flag": 131,
+    "type": 0,
+    "species": 719,
+    "item": 0,
+    "date": 20151215
+   },
+   {
+    "index": 688,
+    "card_id": 132,
+    "flag": 132,
+    "type": 0,
+    "species": 334,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 689,
+    "card_id": 132,
+    "flag": 1896,
+    "type": 0,
+    "species": 334,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 690,
+    "card_id": 132,
+    "flag": 1895,
+    "type": 0,
+    "species": 531,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 691,
+    "card_id": 132,
+    "flag": 1894,
+    "type": 0,
+    "species": 531,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 692,
+    "card_id": 132,
+    "flag": 1893,
+    "type": 0,
+    "species": 448,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 693,
+    "card_id": 132,
+    "flag": 1892,
+    "type": 0,
+    "species": 448,
+    "item": 0,
+    "date": 20160107
+   },
+   {
+    "index": 694,
+    "card_id": 132,
+    "flag": 1891,
+    "type": 0,
+    "species": 302,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 695,
+    "card_id": 132,
+    "flag": 1890,
+    "type": 0,
+    "species": 302,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 696,
+    "card_id": 132,
+    "flag": 1889,
+    "type": 0,
+    "species": 80,
+    "item": 0,
+    "date": 20160102
+   },
+   {
+    "index": 697,
+    "card_id": 132,
+    "flag": 1888,
+    "type": 0,
+    "species": 80,
+    "item": 0,
+    "date": 20160102
+   },
+   {
+    "index": 698,
+    "card_id": 133,
+    "flag": 133,
+    "type": 0,
+    "species": 334,
+    "item": 0,
+    "date": 20160109
+   },
+   {
+    "index": 699,
+    "card_id": 133,
+    "flag": 1887,
+    "type": 0,
+    "species": 334,
+    "item": 0,
+    "date": 20160109
+   },
+   {
+    "index": 700,
+    "card_id": 133,
+    "flag": 1886,
+    "type": 0,
+    "species": 531,
+    "item": 0,
+    "date": 20160109
+   },
+   {
+    "index": 701,
+    "card_id": 133,
+    "flag": 1885,
+    "type": 0,
+    "species": 531,
+    "item": 0,
+    "date": 20160109
+   },
+   {
+    "index": 702,
+    "card_id": 133,
+    "flag": 1884,
+    "type": 0,
+    "species": 448,
+    "item": 0,
+    "date": 20160109
+   },
+   {
+    "index": 703,
+    "card_id": 133,
+    "flag": 1883,
+    "type": 0,
+    "species": 448,
+    "item": 0,
+    "date": 20160109
+   },
+   {
+    "index": 704,
+    "card_id": 133,
+    "flag": 1882,
+    "type": 0,
+    "species": 302,
+    "item": 0,
+    "date": 20160109
+   },
+   {
+    "index": 705,
+    "card_id": 133,
+    "flag": 1881,
+    "type": 0,
+    "species": 302,
+    "item": 0,
+    "date": 20160109
+   },
+   {
+    "index": 706,
+    "card_id": 133,
+    "flag": 1880,
+    "type": 0,
+    "species": 80,
+    "item": 0,
+    "date": 20160109
+   },
+   {
+    "index": 707,
+    "card_id": 133,
+    "flag": 1879,
+    "type": 0,
+    "species": 80,
+    "item": 0,
+    "date": 20160109
+   },
+   {
+    "index": 708,
+    "card_id": 134,
+    "flag": 134,
+    "type": 0,
+    "species": 334,
+    "item": 0,
+    "date": 20160116
+   },
+   {
+    "index": 709,
+    "card_id": 134,
+    "flag": 1878,
+    "type": 0,
+    "species": 334,
+    "item": 0,
+    "date": 20160116
+   },
+   {
+    "index": 710,
+    "card_id": 134,
+    "flag": 1877,
+    "type": 0,
+    "species": 531,
+    "item": 0,
+    "date": 20160116
+   },
+   {
+    "index": 711,
+    "card_id": 134,
+    "flag": 1876,
+    "type": 0,
+    "species": 531,
+    "item": 0,
+    "date": 20160116
+   },
+   {
+    "index": 712,
+    "card_id": 134,
+    "flag": 1875,
+    "type": 0,
+    "species": 448,
+    "item": 0,
+    "date": 20160116
+   },
+   {
+    "index": 713,
+    "card_id": 134,
+    "flag": 1874,
+    "type": 0,
+    "species": 448,
+    "item": 0,
+    "date": 20160116
+   },
+   {
+    "index": 714,
+    "card_id": 134,
+    "flag": 1873,
+    "type": 0,
+    "species": 302,
+    "item": 0,
+    "date": 20160116
+   },
+   {
+    "index": 715,
+    "card_id": 134,
+    "flag": 1872,
+    "type": 0,
+    "species": 302,
+    "item": 0,
+    "date": 20160116
+   },
+   {
+    "index": 716,
+    "card_id": 134,
+    "flag": 1871,
+    "type": 0,
+    "species": 80,
+    "item": 0,
+    "date": 20160116
+   },
+   {
+    "index": 717,
+    "card_id": 134,
+    "flag": 1870,
+    "type": 0,
+    "species": 80,
+    "item": 0,
+    "date": 20160116
+   },
+   {
+    "index": 718,
+    "card_id": 135,
+    "flag": 135,
+    "type": 0,
+    "species": 334,
+    "item": 0,
+    "date": 20160123
+   },
+   {
+    "index": 719,
+    "card_id": 135,
+    "flag": 1869,
+    "type": 0,
+    "species": 334,
+    "item": 0,
+    "date": 20160123
+   },
+   {
+    "index": 720,
+    "card_id": 135,
+    "flag": 1868,
+    "type": 0,
+    "species": 531,
+    "item": 0,
+    "date": 20160123
+   },
+   {
+    "index": 721,
+    "card_id": 135,
+    "flag": 1867,
+    "type": 0,
+    "species": 531,
+    "item": 0,
+    "date": 20160123
+   },
+   {
+    "index": 722,
+    "card_id": 135,
+    "flag": 1866,
+    "type": 0,
+    "species": 448,
+    "item": 0,
+    "date": 20160123
+   },
+   {
+    "index": 723,
+    "card_id": 135,
+    "flag": 1865,
+    "type": 0,
+    "species": 448,
+    "item": 0,
+    "date": 20160123
+   },
+   {
+    "index": 724,
+    "card_id": 135,
+    "flag": 1864,
+    "type": 0,
+    "species": 302,
+    "item": 0,
+    "date": 20160123
+   },
+   {
+    "index": 725,
+    "card_id": 135,
+    "flag": 1863,
+    "type": 0,
+    "species": 302,
+    "item": 0,
+    "date": 20160123
+   },
+   {
+    "index": 726,
+    "card_id": 135,
+    "flag": 1862,
+    "type": 0,
+    "species": 80,
+    "item": 0,
+    "date": 20160123
+   },
+   {
+    "index": 727,
+    "card_id": 135,
+    "flag": 1861,
+    "type": 0,
+    "species": 80,
+    "item": 0,
+    "date": 20160123
+   },
+   {
+    "index": 728,
+    "card_id": 136,
+    "flag": 136,
+    "type": 0,
+    "species": 334,
+    "item": 0,
+    "date": 20160128
+   },
+   {
+    "index": 729,
+    "card_id": 136,
+    "flag": 1860,
+    "type": 0,
+    "species": 334,
+    "item": 0,
+    "date": 20160128
+   },
+   {
+    "index": 730,
+    "card_id": 136,
+    "flag": 1859,
+    "type": 0,
+    "species": 531,
+    "item": 0,
+    "date": 20160128
+   },
+   {
+    "index": 731,
+    "card_id": 136,
+    "flag": 1858,
+    "type": 0,
+    "species": 531,
+    "item": 0,
+    "date": 20160128
+   },
+   {
+    "index": 732,
+    "card_id": 136,
+    "flag": 1857,
+    "type": 0,
+    "species": 448,
+    "item": 0,
+    "date": 20160128
+   },
+   {
+    "index": 733,
+    "card_id": 136,
+    "flag": 1856,
+    "type": 0,
+    "species": 448,
+    "item": 0,
+    "date": 20160128
+   },
+   {
+    "index": 734,
+    "card_id": 136,
+    "flag": 1855,
+    "type": 0,
+    "species": 302,
+    "item": 0,
+    "date": 20160128
+   },
+   {
+    "index": 735,
+    "card_id": 136,
+    "flag": 1854,
+    "type": 0,
+    "species": 302,
+    "item": 0,
+    "date": 20160128
+   },
+   {
+    "index": 736,
+    "card_id": 136,
+    "flag": 1853,
+    "type": 0,
+    "species": 80,
+    "item": 0,
+    "date": 20160128
+   },
+   {
+    "index": 737,
+    "card_id": 136,
+    "flag": 1852,
+    "type": 0,
+    "species": 80,
+    "item": 0,
+    "date": 20160128
+   },
+   {
+    "index": 738,
+    "card_id": 138,
+    "flag": 138,
+    "type": 0,
+    "species": 25,
+    "item": 0,
+    "date": 20151220
+   },
+   {
+    "index": 739,
+    "card_id": 138,
+    "flag": 1851,
+    "type": 0,
+    "species": 25,
+    "item": 0,
+    "date": 20151220
+   },
+   {
+    "index": 740,
+    "card_id": 139,
+    "flag": 139,
+    "type": 0,
+    "species": 6,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 741,
+    "card_id": 139,
+    "flag": 1850,
+    "type": 0,
+    "species": 6,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 742,
+    "card_id": 140,
+    "flag": 140,
+    "type": 0,
+    "species": 384,
+    "item": 0,
+    "date": 20150314
+   },
+   {
+    "index": 743,
+    "card_id": 141,
+    "flag": 141,
+    "type": 0,
+    "species": 94,
+    "item": 0,
+    "date": 20160301
+   },
+   {
+    "index": 744,
+    "card_id": 141,
+    "flag": 1849,
+    "type": 0,
+    "species": 94,
+    "item": 0,
+    "date": 20160301
+   },
+   {
+    "index": 745,
+    "card_id": 142,
+    "flag": 142,
+    "type": 0,
+    "species": 371,
+    "item": 0,
+    "date": 20160401
+   },
+   {
+    "index": 746,
+    "card_id": 142,
+    "flag": 1848,
+    "type": 0,
+    "species": 371,
+    "item": 0,
+    "date": 20160401
+   },
+   {
+    "index": 747,
+    "card_id": 142,
+    "flag": 1847,
+    "type": 0,
+    "species": 318,
+    "item": 0,
+    "date": 20160401
+   },
+   {
+    "index": 748,
+    "card_id": 142,
+    "flag": 1846,
+    "type": 0,
+    "species": 318,
+    "item": 0,
+    "date": 20160401
+   },
+   {
+    "index": 749,
+    "card_id": 142,
+    "flag": 1845,
+    "type": 0,
+    "species": 322,
+    "item": 0,
+    "date": 20160401
+   },
+   {
+    "index": 750,
+    "card_id": 142,
+    "flag": 1844,
+    "type": 0,
+    "species": 322,
+    "item": 0,
+    "date": 20160401
+   },
+   {
+    "index": 751,
+    "card_id": 142,
+    "flag": 1843,
+    "type": 0,
+    "species": 280,
+    "item": 0,
+    "date": 20160401
+   },
+   {
+    "index": 752,
+    "card_id": 142,
+    "flag": 1842,
+    "type": 0,
+    "species": 280,
+    "item": 0,
+    "date": 20160401
+   },
+   {
+    "index": 753,
+    "card_id": 142,
+    "flag": 1841,
+    "type": 0,
+    "species": 333,
+    "item": 0,
+    "date": 20160401
+   },
+   {
+    "index": 754,
+    "card_id": 142,
+    "flag": 1840,
+    "type": 0,
+    "species": 333,
+    "item": 0,
+    "date": 20160401
+   },
+   {
+    "index": 759,
+    "card_id": 1002,
+    "flag": 1002,
+    "type": 1,
+    "species": 0,
+    "item": 15,
+    "date": 20170805
+   },
+   {
+    "index": 760,
+    "card_id": 1004,
+    "flag": 1004,
+    "type": 0,
+    "species": 6,
+    "item": 0,
+    "date": 20170805
+   },
+   {
+    "index": 761,
+    "card_id": 1004,
+    "flag": 1839,
+    "type": 0,
+    "species": 6,
+    "item": 0,
+    "date": 20170805
+   },
+   {
+    "index": 762,
+    "card_id": 1004,
+    "flag": 1838,
+    "type": 0,
+    "species": 6,
+    "item": 0,
+    "date": 20170805
+   },
+   {
+    "index": 763,
+    "card_id": 1004,
+    "flag": 1837,
+    "type": 0,
+    "species": 6,
+    "item": 0,
+    "date": 20170805
+   },
+   {
+    "index": 764,
+    "card_id": 1006,
+    "flag": 1006,
+    "type": 0,
+    "species": 214,
+    "item": 0,
+    "date": 20140706
+   },
+   {
+    "index": 765,
+    "card_id": 1006,
+    "flag": 1836,
+    "type": 0,
+    "species": 214,
+    "item": 0,
+    "date": 20140706
+   },
+   {
+    "index": 766,
+    "card_id": 1007,
+    "flag": 1007,
+    "type": 0,
+    "species": 310,
+    "item": 0,
+    "date": 20140705
+   },
+   {
+    "index": 767,
+    "card_id": 1007,
+    "flag": 1835,
+    "type": 0,
+    "species": 310,
+    "item": 0,
+    "date": 20140705
+   },
+   {
+    "index": 768,
+    "card_id": 1008,
+    "flag": 1008,
+    "type": 0,
+    "species": 248,
+    "item": 0,
+    "date": 20140705
+   },
+   {
+    "index": 769,
+    "card_id": 1008,
+    "flag": 1834,
+    "type": 0,
+    "species": 248,
+    "item": 0,
+    "date": 20140705
+   },
+   {
+    "index": 770,
+    "card_id": 1012,
+    "flag": 1012,
+    "type": 0,
+    "species": 127,
+    "item": 0,
+    "date": 20140705
+   },
+   {
+    "index": 771,
+    "card_id": 1012,
+    "flag": 1833,
+    "type": 0,
+    "species": 127,
+    "item": 0,
+    "date": 20140705
+   },
+   {
+    "index": 772,
+    "card_id": 1013,
+    "flag": 1013,
+    "type": 0,
+    "species": 229,
+    "item": 0,
+    "date": 20140706
+   },
+   {
+    "index": 773,
+    "card_id": 1013,
+    "flag": 1832,
+    "type": 0,
+    "species": 229,
+    "item": 0,
+    "date": 20140706
+   },
+   {
+    "index": 774,
+    "card_id": 1014,
+    "flag": 1014,
+    "type": 0,
+    "species": 306,
+    "item": 0,
+    "date": 20140706
+   },
+   {
+    "index": 775,
+    "card_id": 1014,
+    "flag": 1831,
+    "type": 0,
+    "species": 306,
+    "item": 0,
+    "date": 20140706
+   },
+   {
+    "index": 776,
+    "card_id": 1015,
+    "flag": 1015,
+    "type": 0,
+    "species": 385,
+    "item": 0,
+    "date": 20140806
+   },
+   {
+    "index": 777,
+    "card_id": 1016,
+    "flag": 1016,
+    "type": 0,
+    "species": 94,
+    "item": 0,
+    "date": 20141116
+   },
+   {
+    "index": 778,
+    "card_id": 1016,
+    "flag": 1830,
+    "type": 0,
+    "species": 94,
+    "item": 0,
+    "date": 20141116
+   },
+   {
+    "index": 779,
+    "card_id": 1017,
+    "flag": 1017,
+    "type": 0,
+    "species": 491,
+    "item": 0,
+    "date": 20141220
+   },
+   {
+    "index": 780,
+    "card_id": 1018,
+    "flag": 1018,
+    "type": 0,
+    "species": 719,
+    "item": 0,
+    "date": 20150108
+   },
+   {
+    "index": 781,
+    "card_id": 1019,
+    "flag": 1019,
+    "type": 0,
+    "species": 417,
+    "item": 0,
+    "date": 20141115
+   },
+   {
+    "index": 782,
+    "card_id": 1023,
+    "flag": 1023,
+    "type": 0,
+    "species": 647,
+    "item": 0,
+    "date": 20150313
+   },
+   {
+    "index": 783,
+    "card_id": 1024,
+    "flag": 1024,
+    "type": 0,
+    "species": 492,
+    "item": 0,
+    "date": 20150718
+   },
+   {
+    "index": 784,
+    "card_id": 1026,
+    "flag": 1026,
+    "type": 0,
+    "species": 264,
+    "item": 0,
+    "date": 20150312
+   },
+   {
+    "index": 785,
+    "card_id": 1026,
+    "flag": 1829,
+    "type": 0,
+    "species": 264,
+    "item": 0,
+    "date": 20150312
+   },
+   {
+    "index": 786,
+    "card_id": 1027,
+    "flag": 1027,
+    "type": 0,
+    "species": 6,
+    "item": 0,
+    "date": 20150515
+   },
+   {
+    "index": 787,
+    "card_id": 1027,
+    "flag": 1828,
+    "type": 0,
+    "species": 6,
+    "item": 0,
+    "date": 20150515
+   },
+   {
+    "index": 788,
+    "card_id": 1028,
+    "flag": 1028,
+    "type": 0,
+    "species": 417,
+    "item": 0,
+    "date": 20170119
+   },
+   {
+    "index": 789,
+    "card_id": 1029,
+    "flag": 1029,
+    "type": 0,
+    "species": 384,
+    "item": 0,
+    "date": 20150504
+   },
+   {
+    "index": 790,
+    "card_id": 1041,
+    "flag": 1041,
+    "type": 0,
+    "species": 490,
+    "item": 0,
+    "date": 20150720
+   },
+   {
+    "index": 791,
+    "card_id": 1042,
+    "flag": 1042,
+    "type": 0,
+    "species": 6,
+    "item": 0,
+    "date": 20150809
+   },
+   {
+    "index": 792,
+    "card_id": 1043,
+    "flag": 1043,
+    "type": 0,
+    "species": 25,
+    "item": 0,
+    "date": 20151010
+   },
+   {
+    "index": 793,
+    "card_id": 1043,
+    "flag": 1827,
+    "type": 0,
+    "species": 25,
+    "item": 0,
+    "date": 20151010
+   },
+   {
+    "index": 794,
+    "card_id": 1047,
+    "flag": 1047,
+    "type": 0,
+    "species": 382,
+    "item": 0,
+    "date": 20151120
+   },
+   {
+    "index": 795,
+    "card_id": 1048,
+    "flag": 1048,
+    "type": 0,
+    "species": 383,
+    "item": 0,
+    "date": 20151120
+   },
+   {
+    "index": 796,
+    "card_id": 1049,
+    "flag": 1049,
+    "type": 0,
+    "species": 483,
+    "item": 0,
+    "date": 20151120
+   },
+   {
+    "index": 797,
+    "card_id": 1050,
+    "flag": 1050,
+    "type": 0,
+    "species": 484,
+    "item": 0,
+    "date": 20151120
+   },
+   {
+    "index": 798,
+    "card_id": 1051,
+    "flag": 1051,
+    "type": 0,
+    "species": 487,
+    "item": 0,
+    "date": 20151125
+   },
+   {
+    "index": 799,
+    "card_id": 1052,
+    "flag": 1052,
+    "type": 0,
+    "species": 646,
+    "item": 0,
+    "date": 20151120
+   },
+   {
+    "index": 800,
+    "card_id": 1053,
+    "flag": 1053,
+    "type": 0,
+    "species": 493,
+    "item": 0,
+    "date": 20151225
+   },
+   {
+    "index": 801,
+    "card_id": 1054,
+    "flag": 1054,
+    "type": 0,
+    "species": 720,
+    "item": 0,
+    "date": 20151225
+   },
+   {
+    "index": 802,
+    "card_id": 1055,
+    "flag": 1055,
+    "type": 0,
+    "species": 130,
+    "item": 0,
+    "date": 20160117
+   },
+   {
+    "index": 803,
+    "card_id": 1055,
+    "flag": 1826,
+    "type": 0,
+    "species": 130,
+    "item": 0,
+    "date": 20160117
+   },
+   {
+    "index": 804,
+    "card_id": 1058,
+    "flag": 1058,
+    "type": 0,
+    "species": 151,
+    "item": 0,
+    "date": 20160228
+   }
+  ]
+ },
+ "AS": {
+  "game": "AS",
+  "titleId": "000400000011C500",
+  "rebuilt_over_existing_layer": false,
+  "cards": 467,
+  "pokemon": 442,
+  "items": 25,
+  "cave": "0x579800",
+  "cave_size": 252,
+  "table": "0x6B6000",
+  "flags": "0x6D4198",
+  "table_bytes": 126976,
+  "addr": {
+   "COUNT": "0x4E8BDC",
+   "ISUSED": "0x45F6F0",
+   "SETCARD": "0x45F724",
+   "RAND": "0x173598"
+  },
+  "cro": {
+   "findpending": "0x7EAF4",
+   "site": "0x7EB0C",
+   "stub": "0xF04A0"
+  },
+  "clean": {
+   "code": "8819d013d63a184d01954eed2f30eea68b9582c5",
+   "exheader": "d922df51811c7aafd4792518e9e1df51ed101369",
+   "DllField": "97f6a558bd2ff91d17251503656499c6d352a3bc"
+  },
+  "base": {
+   "code": "cb1d94098db96d9a500e979870c1bac78df4b045",
+   "DllField": "4ee91e6b84d6a6a2e4043a0424e66f5ec7a5387d"
+  },
+  "result": {
+   "code": "52a533ddc72fe27a0f4bb8b97e3945ebbfcb7049",
+   "exheader_azahar": "18d955669c721afe9f1a7204d8b3e0365fd7ae4b",
+   "exheader_luma": "bcff7c02e2f815b5d23e5a210c22e616e2e5da2d",
+   "DllField": "ecd6157a293152f284140ccd180a7c102a1b69f3"
+  },
+  "patches": {
+   "exefs/code.ips": "9e3e033c216715038979fe73d2e2cfe419eeb912",
+   "exheader.bin.bps": "54ea4e8e65c0940e6eab7900e3dbb1124fcd0a49",
+   "luma/exheader.bin.bps": "65ee2393b93f187b855f47e48f1f79640f4673d7",
+   "romfs_ext/DllField.cro.ips": "2f920d74931c40487271b5b552be7ee7a242249b"
+  },
+  "list": [
+   {
+    "index": 3,
+    "card_id": 109,
+    "flag": 109,
+    "type": 0,
+    "species": 25,
+    "item": 0,
+    "date": 20150809
+   },
+   {
+    "index": 4,
+    "card_id": 159,
+    "flag": 159,
+    "type": 0,
+    "species": 392,
+    "item": 0,
+    "date": 20160128
+   },
+   {
+    "index": 5,
+    "card_id": 170,
+    "flag": 170,
+    "type": 0,
+    "species": 25,
+    "item": 0,
+    "date": 20160527
+   },
+   {
+    "index": 6,
+    "card_id": 173,
+    "flag": 173,
+    "type": 0,
+    "species": 150,
+    "item": 0,
+    "date": 20160609
+   },
+   {
+    "index": 7,
+    "card_id": 175,
+    "flag": 175,
+    "type": 0,
+    "species": 151,
+    "item": 0,
+    "date": 20160716
+   },
+   {
+    "index": 8,
+    "card_id": 183,
+    "flag": 183,
+    "type": 0,
+    "species": 721,
+    "item": 0,
+    "date": 20161112
+   },
+   {
+    "index": 12,
+    "card_id": 535,
+    "flag": 535,
+    "type": 0,
+    "species": 417,
+    "item": 0,
+    "date": 20150516
+   },
+   {
+    "index": 13,
+    "card_id": 538,
+    "flag": 538,
+    "type": 0,
+    "species": 149,
+    "item": 0,
+    "date": 20150622
+   },
+   {
+    "index": 14,
+    "card_id": 539,
+    "flag": 539,
+    "type": 0,
+    "species": 319,
+    "item": 0,
+    "date": 20150821
+   },
+   {
+    "index": 15,
+    "card_id": 547,
+    "flag": 547,
+    "type": 0,
+    "species": 384,
+    "item": 0,
+    "date": 20150810
+   },
+   {
+    "index": 16,
+    "card_id": 551,
+    "flag": 551,
+    "type": 0,
+    "species": 302,
+    "item": 0,
+    "date": 20150805
+   },
+   {
+    "index": 18,
+    "card_id": 552,
+    "flag": 552,
+    "type": 0,
+    "species": 626,
+    "item": 0,
+    "date": 20150805
+   },
+   {
+    "index": 20,
+    "card_id": 553,
+    "flag": 553,
+    "type": 0,
+    "species": 720,
+    "item": 0,
+    "date": 20151010
+   },
+   {
+    "index": 21,
+    "card_id": 553,
+    "flag": 2047,
+    "type": 0,
+    "species": 720,
+    "item": 0,
+    "date": 20151010
+   },
+   {
+    "index": 22,
+    "card_id": 556,
+    "flag": 556,
+    "type": 0,
+    "species": 571,
+    "item": 0,
+    "date": 20151104
+   },
+   {
+    "index": 23,
+    "card_id": 556,
+    "flag": 2046,
+    "type": 0,
+    "species": 571,
+    "item": 0,
+    "date": 20151104
+   },
+   {
+    "index": 24,
+    "card_id": 557,
+    "flag": 557,
+    "type": 0,
+    "species": 151,
+    "item": 0,
+    "date": 20160127
+   },
+   {
+    "index": 25,
+    "card_id": 558,
+    "flag": 558,
+    "type": 0,
+    "species": 251,
+    "item": 0,
+    "date": 20160301
+   },
+   {
+    "index": 26,
+    "card_id": 559,
+    "flag": 559,
+    "type": 0,
+    "species": 385,
+    "item": 0,
+    "date": 20160401
+   },
+   {
+    "index": 27,
+    "card_id": 560,
+    "flag": 560,
+    "type": 0,
+    "species": 491,
+    "item": 0,
+    "date": 20160501
+   },
+   {
+    "index": 28,
+    "card_id": 561,
+    "flag": 561,
+    "type": 0,
+    "species": 490,
+    "item": 0,
+    "date": 20160601
+   },
+   {
+    "index": 29,
+    "card_id": 562,
+    "flag": 562,
+    "type": 0,
+    "species": 492,
+    "item": 0,
+    "date": 20160701
+   },
+   {
+    "index": 30,
+    "card_id": 563,
+    "flag": 563,
+    "type": 0,
+    "species": 493,
+    "item": 0,
+    "date": 20160728
+   },
+   {
+    "index": 31,
+    "card_id": 564,
+    "flag": 564,
+    "type": 0,
+    "species": 494,
+    "item": 0,
+    "date": 20160901
+   },
+   {
+    "index": 32,
+    "card_id": 565,
+    "flag": 565,
+    "type": 0,
+    "species": 647,
+    "item": 0,
+    "date": 20161001
+   },
+   {
+    "index": 33,
+    "card_id": 566,
+    "flag": 566,
+    "type": 0,
+    "species": 649,
+    "item": 0,
+    "date": 20161101
+   },
+   {
+    "index": 35,
+    "card_id": 567,
+    "flag": 567,
+    "type": 0,
+    "species": 648,
+    "item": 0,
+    "date": 20161201
+   },
+   {
+    "index": 36,
+    "card_id": 569,
+    "flag": 569,
+    "type": 0,
+    "species": 144,
+    "item": 0,
+    "date": 20160311
+   },
+   {
+    "index": 37,
+    "card_id": 569,
+    "flag": 2045,
+    "type": 0,
+    "species": 144,
+    "item": 0,
+    "date": 20160311
+   },
+   {
+    "index": 38,
+    "card_id": 570,
+    "flag": 570,
+    "type": 0,
+    "species": 145,
+    "item": 0,
+    "date": 20160311
+   },
+   {
+    "index": 39,
+    "card_id": 570,
+    "flag": 2044,
+    "type": 0,
+    "species": 145,
+    "item": 0,
+    "date": 20160311
+   },
+   {
+    "index": 40,
+    "card_id": 571,
+    "flag": 571,
+    "type": 0,
+    "species": 146,
+    "item": 0,
+    "date": 20160311
+   },
+   {
+    "index": 41,
+    "card_id": 571,
+    "flag": 2043,
+    "type": 0,
+    "species": 146,
+    "item": 0,
+    "date": 20160311
+   },
+   {
+    "index": 42,
+    "card_id": 574,
+    "flag": 574,
+    "type": 0,
+    "species": 52,
+    "item": 0,
+    "date": 20160820
+   },
+   {
+    "index": 43,
+    "card_id": 576,
+    "flag": 576,
+    "type": 0,
+    "species": 716,
+    "item": 0,
+    "date": 20160511
+   },
+   {
+    "index": 44,
+    "card_id": 576,
+    "flag": 2042,
+    "type": 0,
+    "species": 716,
+    "item": 0,
+    "date": 20160511
+   },
+   {
+    "index": 45,
+    "card_id": 577,
+    "flag": 577,
+    "type": 0,
+    "species": 717,
+    "item": 0,
+    "date": 20160505
+   },
+   {
+    "index": 46,
+    "card_id": 577,
+    "flag": 2041,
+    "type": 0,
+    "species": 717,
+    "item": 0,
+    "date": 20160505
+   },
+   {
+    "index": 47,
+    "card_id": 578,
+    "flag": 578,
+    "type": 0,
+    "species": 718,
+    "item": 0,
+    "date": 20160428
+   },
+   {
+    "index": 49,
+    "card_id": 580,
+    "flag": 580,
+    "type": 0,
+    "species": 68,
+    "item": 0,
+    "date": 20160514
+   },
+   {
+    "index": 50,
+    "card_id": 586,
+    "flag": 586,
+    "type": 0,
+    "species": 150,
+    "item": 0,
+    "date": 20160726
+   },
+   {
+    "index": 51,
+    "card_id": 588,
+    "flag": 588,
+    "type": 0,
+    "species": 721,
+    "item": 0,
+    "date": 20161001
+   },
+   {
+    "index": 52,
+    "card_id": 590,
+    "flag": 590,
+    "type": 0,
+    "species": 1,
+    "item": 0,
+    "date": 20160819
+   },
+   {
+    "index": 53,
+    "card_id": 591,
+    "flag": 591,
+    "type": 0,
+    "species": 4,
+    "item": 0,
+    "date": 20160819
+   },
+   {
+    "index": 54,
+    "card_id": 592,
+    "flag": 592,
+    "type": 0,
+    "species": 7,
+    "item": 0,
+    "date": 20160819
+   },
+   {
+    "index": 55,
+    "card_id": 598,
+    "flag": 598,
+    "type": 0,
+    "species": 720,
+    "item": 0,
+    "date": 20161003
+   },
+   {
+    "index": 56,
+    "card_id": 1508,
+    "flag": 1508,
+    "type": 0,
+    "species": 696,
+    "item": 0,
+    "date": 20150217
+   },
+   {
+    "index": 57,
+    "card_id": 1509,
+    "flag": 1509,
+    "type": 0,
+    "species": 698,
+    "item": 0,
+    "date": 20150328
+   },
+   {
+    "index": 58,
+    "card_id": 1510,
+    "flag": 1510,
+    "type": 0,
+    "species": 25,
+    "item": 0,
+    "date": 20150901
+   },
+   {
+    "index": 59,
+    "card_id": 1511,
+    "flag": 1511,
+    "type": 1,
+    "species": 0,
+    "item": 50,
+    "date": 20160101
+   },
+   {
+    "index": 60,
+    "card_id": 1512,
+    "flag": 1512,
+    "type": 0,
+    "species": 225,
+    "item": 0,
+    "date": 20151225
+   },
+   {
+    "index": 61,
+    "card_id": 1513,
+    "flag": 1513,
+    "type": 0,
+    "species": 149,
+    "item": 0,
+    "date": 20160315
+   },
+   {
+    "index": 62,
+    "card_id": 1514,
+    "flag": 1514,
+    "type": 0,
+    "species": 241,
+    "item": 0,
+    "date": 20160607
+   },
+   {
+    "index": 63,
+    "card_id": 1515,
+    "flag": 1515,
+    "type": 0,
+    "species": 445,
+    "item": 0,
+    "date": 20160802
+   },
+   {
+    "index": 64,
+    "card_id": 1516,
+    "flag": 1516,
+    "type": 0,
+    "species": 555,
+    "item": 0,
+    "date": 20160906
+   },
+   {
+    "index": 236,
+    "card_id": 48,
+    "flag": 48,
+    "type": 0,
+    "species": 133,
+    "item": 0,
+    "date": 20141121
+   },
+   {
+    "index": 237,
+    "card_id": 48,
+    "flag": 2040,
+    "type": 0,
+    "species": 196,
+    "item": 0,
+    "date": 20141121
+   },
+   {
+    "index": 238,
+    "card_id": 48,
+    "flag": 2039,
+    "type": 0,
+    "species": 136,
+    "item": 0,
+    "date": 20141121
+   },
+   {
+    "index": 239,
+    "card_id": 48,
+    "flag": 2038,
+    "type": 0,
+    "species": 471,
+    "item": 0,
+    "date": 20141121
+   },
+   {
+    "index": 240,
+    "card_id": 48,
+    "flag": 2037,
+    "type": 0,
+    "species": 135,
+    "item": 0,
+    "date": 20141121
+   },
+   {
+    "index": 241,
+    "card_id": 48,
+    "flag": 2036,
+    "type": 0,
+    "species": 470,
+    "item": 0,
+    "date": 20141121
+   },
+   {
+    "index": 242,
+    "card_id": 48,
+    "flag": 2035,
+    "type": 0,
+    "species": 25,
+    "item": 0,
+    "date": 20141121
+   },
+   {
+    "index": 243,
+    "card_id": 48,
+    "flag": 2034,
+    "type": 0,
+    "species": 700,
+    "item": 0,
+    "date": 20141121
+   },
+   {
+    "index": 244,
+    "card_id": 48,
+    "flag": 2033,
+    "type": 0,
+    "species": 197,
+    "item": 0,
+    "date": 20141121
+   },
+   {
+    "index": 245,
+    "card_id": 48,
+    "flag": 2032,
+    "type": 0,
+    "species": 134,
+    "item": 0,
+    "date": 20141121
+   },
+   {
+    "index": 246,
+    "card_id": 61,
+    "flag": 61,
+    "type": 0,
+    "species": 385,
+    "item": 0,
+    "date": 20141201
+   },
+   {
+    "index": 247,
+    "card_id": 67,
+    "flag": 67,
+    "type": 0,
+    "species": 264,
+    "item": 0,
+    "date": 20141220
+   },
+   {
+    "index": 248,
+    "card_id": 70,
+    "flag": 70,
+    "type": 0,
+    "species": 385,
+    "item": 0,
+    "date": 20141201
+   },
+   {
+    "index": 249,
+    "card_id": 96,
+    "flag": 96,
+    "type": 0,
+    "species": 1,
+    "item": 0,
+    "date": 20150708
+   },
+   {
+    "index": 250,
+    "card_id": 97,
+    "flag": 97,
+    "type": 0,
+    "species": 4,
+    "item": 0,
+    "date": 20150708
+   },
+   {
+    "index": 251,
+    "card_id": 98,
+    "flag": 98,
+    "type": 0,
+    "species": 7,
+    "item": 0,
+    "date": 20150708
+   },
+   {
+    "index": 252,
+    "card_id": 111,
+    "flag": 111,
+    "type": 0,
+    "species": 716,
+    "item": 0,
+    "date": 20151028
+   },
+   {
+    "index": 253,
+    "card_id": 112,
+    "flag": 112,
+    "type": 0,
+    "species": 717,
+    "item": 0,
+    "date": 20151105
+   },
+   {
+    "index": 254,
+    "card_id": 113,
+    "flag": 113,
+    "type": 0,
+    "species": 718,
+    "item": 0,
+    "date": 20151112
+   },
+   {
+    "index": 255,
+    "card_id": 114,
+    "flag": 114,
+    "type": 0,
+    "species": 6,
+    "item": 0,
+    "date": 20151119
+   },
+   {
+    "index": 256,
+    "card_id": 115,
+    "flag": 115,
+    "type": 0,
+    "species": 68,
+    "item": 0,
+    "date": 20151119
+   },
+   {
+    "index": 257,
+    "card_id": 116,
+    "flag": 116,
+    "type": 0,
+    "species": 235,
+    "item": 0,
+    "date": 20151119
+   },
+   {
+    "index": 258,
+    "card_id": 117,
+    "flag": 117,
+    "type": 0,
+    "species": 571,
+    "item": 0,
+    "date": 20151119
+   },
+   {
+    "index": 259,
+    "card_id": 121,
+    "flag": 121,
+    "type": 0,
+    "species": 133,
+    "item": 0,
+    "date": 20151001
+   },
+   {
+    "index": 260,
+    "card_id": 121,
+    "flag": 2031,
+    "type": 0,
+    "species": 196,
+    "item": 0,
+    "date": 20151001
+   },
+   {
+    "index": 261,
+    "card_id": 121,
+    "flag": 2030,
+    "type": 0,
+    "species": 136,
+    "item": 0,
+    "date": 20151001
+   },
+   {
+    "index": 262,
+    "card_id": 121,
+    "flag": 2029,
+    "type": 0,
+    "species": 471,
+    "item": 0,
+    "date": 20151001
+   },
+   {
+    "index": 263,
+    "card_id": 121,
+    "flag": 2028,
+    "type": 0,
+    "species": 135,
+    "item": 0,
+    "date": 20151001
+   },
+   {
+    "index": 264,
+    "card_id": 121,
+    "flag": 2027,
+    "type": 0,
+    "species": 470,
+    "item": 0,
+    "date": 20151001
+   },
+   {
+    "index": 265,
+    "card_id": 121,
+    "flag": 2026,
+    "type": 0,
+    "species": 25,
+    "item": 0,
+    "date": 20151001
+   },
+   {
+    "index": 266,
+    "card_id": 121,
+    "flag": 2025,
+    "type": 0,
+    "species": 700,
+    "item": 0,
+    "date": 20151001
+   },
+   {
+    "index": 267,
+    "card_id": 121,
+    "flag": 2024,
+    "type": 0,
+    "species": 197,
+    "item": 0,
+    "date": 20151001
+   },
+   {
+    "index": 268,
+    "card_id": 121,
+    "flag": 2023,
+    "type": 0,
+    "species": 134,
+    "item": 0,
+    "date": 20151001
+   },
+   {
+    "index": 269,
+    "card_id": 127,
+    "flag": 127,
+    "type": 0,
+    "species": 152,
+    "item": 0,
+    "date": 20151223
+   },
+   {
+    "index": 270,
+    "card_id": 128,
+    "flag": 128,
+    "type": 0,
+    "species": 155,
+    "item": 0,
+    "date": 20151223
+   },
+   {
+    "index": 271,
+    "card_id": 129,
+    "flag": 129,
+    "type": 0,
+    "species": 158,
+    "item": 0,
+    "date": 20151223
+   },
+   {
+    "index": 272,
+    "card_id": 137,
+    "flag": 137,
+    "type": 0,
+    "species": 151,
+    "item": 0,
+    "date": 20160227
+   },
+   {
+    "index": 273,
+    "card_id": 143,
+    "flag": 143,
+    "type": 0,
+    "species": 666,
+    "item": 0,
+    "date": 20160501
+   },
+   {
+    "index": 274,
+    "card_id": 144,
+    "flag": 144,
+    "type": 0,
+    "species": 25,
+    "item": 0,
+    "date": 20160601
+   },
+   {
+    "index": 275,
+    "card_id": 147,
+    "flag": 147,
+    "type": 0,
+    "species": 133,
+    "item": 0,
+    "date": 20160301
+   },
+   {
+    "index": 276,
+    "card_id": 148,
+    "flag": 148,
+    "type": 0,
+    "species": 144,
+    "item": 0,
+    "date": 20160301
+   },
+   {
+    "index": 277,
+    "card_id": 149,
+    "flag": 149,
+    "type": 0,
+    "species": 145,
+    "item": 0,
+    "date": 20160301
+   },
+   {
+    "index": 278,
+    "card_id": 150,
+    "flag": 150,
+    "type": 0,
+    "species": 146,
+    "item": 0,
+    "date": 20160301
+   },
+   {
+    "index": 279,
+    "card_id": 151,
+    "flag": 151,
+    "type": 1,
+    "species": 0,
+    "item": 50,
+    "date": 20160101
+   },
+   {
+    "index": 280,
+    "card_id": 152,
+    "flag": 152,
+    "type": 1,
+    "species": 0,
+    "item": 1,
+    "date": 20160101
+   },
+   {
+    "index": 281,
+    "card_id": 153,
+    "flag": 153,
+    "type": 0,
+    "species": 3,
+    "item": 0,
+    "date": 20160428
+   },
+   {
+    "index": 282,
+    "card_id": 154,
+    "flag": 154,
+    "type": 0,
+    "species": 6,
+    "item": 0,
+    "date": 20160428
+   },
+   {
+    "index": 283,
+    "card_id": 155,
+    "flag": 155,
+    "type": 0,
+    "species": 9,
+    "item": 0,
+    "date": 20160428
+   },
+   {
+    "index": 284,
+    "card_id": 156,
+    "flag": 156,
+    "type": 0,
+    "species": 150,
+    "item": 0,
+    "date": 20160428
+   },
+   {
+    "index": 285,
+    "card_id": 157,
+    "flag": 157,
+    "type": 1,
+    "species": 0,
+    "item": 29,
+    "date": 20160101
+   },
+   {
+    "index": 286,
+    "card_id": 158,
+    "flag": 158,
+    "type": 1,
+    "species": 0,
+    "item": 1,
+    "date": 20160101
+   },
+   {
+    "index": 287,
+    "card_id": 161,
+    "flag": 161,
+    "type": 0,
+    "species": 721,
+    "item": 0,
+    "date": 20160416
+   },
+   {
+    "index": 288,
+    "card_id": 162,
+    "flag": 162,
+    "type": 0,
+    "species": 658,
+    "item": 0,
+    "date": 20160703
+   },
+   {
+    "index": 289,
+    "card_id": 163,
+    "flag": 163,
+    "type": 0,
+    "species": 25,
+    "item": 0,
+    "date": 20160216
+   },
+   {
+    "index": 290,
+    "card_id": 164,
+    "flag": 164,
+    "type": 0,
+    "species": 250,
+    "item": 0,
+    "date": 20160315
+   },
+   {
+    "index": 291,
+    "card_id": 165,
+    "flag": 165,
+    "type": 0,
+    "species": 54,
+    "item": 0,
+    "date": 20160305
+   },
+   {
+    "index": 292,
+    "card_id": 166,
+    "flag": 166,
+    "type": 0,
+    "species": 25,
+    "item": 0,
+    "date": 20160311
+   },
+   {
+    "index": 293,
+    "card_id": 167,
+    "flag": 167,
+    "type": 0,
+    "species": 645,
+    "item": 0,
+    "date": 20160524
+   },
+   {
+    "index": 294,
+    "card_id": 168,
+    "flag": 168,
+    "type": 0,
+    "species": 282,
+    "item": 0,
+    "date": 20160617
+   },
+   {
+    "index": 295,
+    "card_id": 169,
+    "flag": 169,
+    "type": 0,
+    "species": 94,
+    "item": 0,
+    "date": 20160709
+   },
+   {
+    "index": 296,
+    "card_id": 171,
+    "flag": 171,
+    "type": 0,
+    "species": 384,
+    "item": 0,
+    "date": 20160705
+   },
+   {
+    "index": 297,
+    "card_id": 174,
+    "flag": 174,
+    "type": 0,
+    "species": 385,
+    "item": 0,
+    "date": 20160801
+   },
+   {
+    "index": 299,
+    "card_id": 176,
+    "flag": 176,
+    "type": 0,
+    "species": 514,
+    "item": 0,
+    "date": 20160625
+   },
+   {
+    "index": 300,
+    "card_id": 177,
+    "flag": 177,
+    "type": 0,
+    "species": 31,
+    "item": 0,
+    "date": 20161001
+   },
+   {
+    "index": 301,
+    "card_id": 178,
+    "flag": 178,
+    "type": 0,
+    "species": 323,
+    "item": 0,
+    "date": 20161001
+   },
+   {
+    "index": 302,
+    "card_id": 179,
+    "flag": 179,
+    "type": 0,
+    "species": 319,
+    "item": 0,
+    "date": 20161001
+   },
+   {
+    "index": 303,
+    "card_id": 180,
+    "flag": 180,
+    "type": 0,
+    "species": 461,
+    "item": 0,
+    "date": 20161001
+   },
+   {
+    "index": 304,
+    "card_id": 181,
+    "flag": 181,
+    "type": 0,
+    "species": 635,
+    "item": 0,
+    "date": 20161001
+   },
+   {
+    "index": 305,
+    "card_id": 182,
+    "flag": 182,
+    "type": 0,
+    "species": 668,
+    "item": 0,
+    "date": 20161001
+   },
+   {
+    "index": 306,
+    "card_id": 184,
+    "flag": 184,
+    "type": 0,
+    "species": 133,
+    "item": 0,
+    "date": 20161001
+   },
+   {
+    "index": 307,
+    "card_id": 184,
+    "flag": 2022,
+    "type": 0,
+    "species": 196,
+    "item": 0,
+    "date": 20161001
+   },
+   {
+    "index": 308,
+    "card_id": 184,
+    "flag": 2021,
+    "type": 0,
+    "species": 136,
+    "item": 0,
+    "date": 20161001
+   },
+   {
+    "index": 309,
+    "card_id": 184,
+    "flag": 2020,
+    "type": 0,
+    "species": 471,
+    "item": 0,
+    "date": 20161001
+   },
+   {
+    "index": 310,
+    "card_id": 184,
+    "flag": 2019,
+    "type": 0,
+    "species": 135,
+    "item": 0,
+    "date": 20161001
+   },
+   {
+    "index": 311,
+    "card_id": 184,
+    "flag": 2018,
+    "type": 0,
+    "species": 470,
+    "item": 0,
+    "date": 20161001
+   },
+   {
+    "index": 312,
+    "card_id": 184,
+    "flag": 2017,
+    "type": 0,
+    "species": 25,
+    "item": 0,
+    "date": 20161001
+   },
+   {
+    "index": 313,
+    "card_id": 184,
+    "flag": 2016,
+    "type": 0,
+    "species": 700,
+    "item": 0,
+    "date": 20161001
+   },
+   {
+    "index": 314,
+    "card_id": 184,
+    "flag": 2015,
+    "type": 0,
+    "species": 197,
+    "item": 0,
+    "date": 20161001
+   },
+   {
+    "index": 315,
+    "card_id": 184,
+    "flag": 2014,
+    "type": 0,
+    "species": 134,
+    "item": 0,
+    "date": 20161001
+   },
+   {
+    "index": 316,
+    "card_id": 1505,
+    "flag": 1505,
+    "type": 0,
+    "species": 497,
+    "item": 0,
+    "date": 20150109
+   },
+   {
+    "index": 317,
+    "card_id": 1506,
+    "flag": 1506,
+    "type": 0,
+    "species": 500,
+    "item": 0,
+    "date": 20150116
+   },
+   {
+    "index": 318,
+    "card_id": 1507,
+    "flag": 1507,
+    "type": 0,
+    "species": 503,
+    "item": 0,
+    "date": 20150116
+   },
+   {
+    "index": 328,
+    "card_id": 2048,
+    "flag": 2013,
+    "type": 1,
+    "species": 0,
+    "item": 726,
+    "date": 20160101
+   },
+   {
+    "index": 333,
+    "card_id": 1022,
+    "flag": 1022,
+    "type": 1,
+    "species": 0,
+    "item": 17,
+    "date": 20160101
+   },
+   {
+    "index": 334,
+    "card_id": 1025,
+    "flag": 1025,
+    "type": 0,
+    "species": 179,
+    "item": 0,
+    "date": 20150915
+   },
+   {
+    "index": 335,
+    "card_id": 1057,
+    "flag": 1057,
+    "type": 1,
+    "species": 0,
+    "item": 15,
+    "date": 20160101
+   },
+   {
+    "index": 336,
+    "card_id": 1060,
+    "flag": 1060,
+    "type": 0,
+    "species": 716,
+    "item": 0,
+    "date": 20160322
+   },
+   {
+    "index": 337,
+    "card_id": 1061,
+    "flag": 1061,
+    "type": 0,
+    "species": 717,
+    "item": 0,
+    "date": 20160420
+   },
+   {
+    "index": 338,
+    "card_id": 1062,
+    "flag": 1062,
+    "type": 0,
+    "species": 718,
+    "item": 0,
+    "date": 20160319
+   },
+   {
+    "index": 339,
+    "card_id": 1064,
+    "flag": 1064,
+    "type": 0,
+    "species": 718,
+    "item": 0,
+    "date": 20160319
+   },
+   {
+    "index": 340,
+    "card_id": 1065,
+    "flag": 1065,
+    "type": 0,
+    "species": 144,
+    "item": 0,
+    "date": 20160502
+   },
+   {
+    "index": 341,
+    "card_id": 1066,
+    "flag": 1066,
+    "type": 0,
+    "species": 145,
+    "item": 0,
+    "date": 20160502
+   },
+   {
+    "index": 342,
+    "card_id": 1067,
+    "flag": 1067,
+    "type": 0,
+    "species": 146,
+    "item": 0,
+    "date": 20160502
+   },
+   {
+    "index": 343,
+    "card_id": 1068,
+    "flag": 1068,
+    "type": 0,
+    "species": 150,
+    "item": 0,
+    "date": 20160505
+   },
+   {
+    "index": 344,
+    "card_id": 1070,
+    "flag": 1070,
+    "type": 0,
+    "species": 25,
+    "item": 0,
+    "date": 20160702
+   },
+   {
+    "index": 345,
+    "card_id": 1071,
+    "flag": 1071,
+    "type": 0,
+    "species": 719,
+    "item": 0,
+    "date": 20160813
+   },
+   {
+    "index": 346,
+    "card_id": 1072,
+    "flag": 1072,
+    "type": 0,
+    "species": 282,
+    "item": 0,
+    "date": 20160920
+   },
+   {
+    "index": 347,
+    "card_id": 1073,
+    "flag": 1073,
+    "type": 0,
+    "species": 94,
+    "item": 0,
+    "date": 20161019
+   },
+   {
+    "index": 348,
+    "card_id": 1074,
+    "flag": 1074,
+    "type": 0,
+    "species": 248,
+    "item": 0,
+    "date": 20161019
+   },
+   {
+    "index": 349,
+    "card_id": 1075,
+    "flag": 1075,
+    "type": 0,
+    "species": 303,
+    "item": 0,
+    "date": 20161019
+   },
+   {
+    "index": 350,
+    "card_id": 1076,
+    "flag": 1076,
+    "type": 0,
+    "species": 494,
+    "item": 0,
+    "date": 20161001
+   },
+   {
+    "index": 351,
+    "card_id": 1077,
+    "flag": 1077,
+    "type": 0,
+    "species": 133,
+    "item": 0,
+    "date": 20161022
+   },
+   {
+    "index": 352,
+    "card_id": 1078,
+    "flag": 1078,
+    "type": 0,
+    "species": 721,
+    "item": 0,
+    "date": 20161222
+   },
+   {
+    "index": 363,
+    "card_id": 0,
+    "flag": 0,
+    "type": 0,
+    "species": 362,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 365,
+    "card_id": 0,
+    "flag": 2012,
+    "type": 0,
+    "species": 208,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 368,
+    "card_id": 0,
+    "flag": 2011,
+    "type": 0,
+    "species": 160,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 369,
+    "card_id": 0,
+    "flag": 2010,
+    "type": 0,
+    "species": 154,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 370,
+    "card_id": 0,
+    "flag": 2009,
+    "type": 0,
+    "species": 157,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 371,
+    "card_id": 0,
+    "flag": 2008,
+    "type": 0,
+    "species": 378,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 372,
+    "card_id": 0,
+    "flag": 2007,
+    "type": 0,
+    "species": 377,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 373,
+    "card_id": 0,
+    "flag": 2006,
+    "type": 0,
+    "species": 379,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 422,
+    "card_id": 17,
+    "flag": 17,
+    "type": 0,
+    "species": 445,
+    "item": 0,
+    "date": 20140124
+   },
+   {
+    "index": 423,
+    "card_id": 43,
+    "flag": 43,
+    "type": 0,
+    "species": 6,
+    "item": 0,
+    "date": 20140819
+   },
+   {
+    "index": 424,
+    "card_id": 43,
+    "flag": 2005,
+    "type": 0,
+    "species": 6,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 425,
+    "card_id": 46,
+    "flag": 46,
+    "type": 0,
+    "species": 491,
+    "item": 0,
+    "date": 20140819
+   },
+   {
+    "index": 426,
+    "card_id": 47,
+    "flag": 47,
+    "type": 0,
+    "species": 719,
+    "item": 0,
+    "date": 20140901
+   },
+   {
+    "index": 427,
+    "card_id": 89,
+    "flag": 89,
+    "type": 0,
+    "species": 115,
+    "item": 0,
+    "date": 20150405
+   },
+   {
+    "index": 428,
+    "card_id": 90,
+    "flag": 90,
+    "type": 0,
+    "species": 384,
+    "item": 0,
+    "date": 20150509
+   },
+   {
+    "index": 429,
+    "card_id": 110,
+    "flag": 110,
+    "type": 0,
+    "species": 720,
+    "item": 0,
+    "date": 20150822
+   },
+   {
+    "index": 430,
+    "card_id": 119,
+    "flag": 119,
+    "type": 0,
+    "species": 384,
+    "item": 0,
+    "date": 20150911
+   },
+   {
+    "index": 431,
+    "card_id": 120,
+    "flag": 120,
+    "type": 0,
+    "species": 719,
+    "item": 0,
+    "date": 20151015
+   },
+   {
+    "index": 432,
+    "card_id": 145,
+    "flag": 145,
+    "type": 0,
+    "species": 385,
+    "item": 0,
+    "date": 20151223
+   },
+   {
+    "index": 433,
+    "card_id": 146,
+    "flag": 146,
+    "type": 0,
+    "species": 493,
+    "item": 0,
+    "date": 20151221
+   },
+   {
+    "index": 434,
+    "card_id": 501,
+    "flag": 501,
+    "type": 0,
+    "species": 445,
+    "item": 0,
+    "date": 20131205
+   },
+   {
+    "index": 435,
+    "card_id": 502,
+    "flag": 502,
+    "type": 0,
+    "species": 212,
+    "item": 0,
+    "date": 20140110
+   },
+   {
+    "index": 436,
+    "card_id": 504,
+    "flag": 504,
+    "type": 0,
+    "species": 126,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 438,
+    "card_id": 504,
+    "flag": 2004,
+    "type": 0,
+    "species": 125,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 439,
+    "card_id": 511,
+    "flag": 511,
+    "type": 0,
+    "species": 666,
+    "item": 0,
+    "date": 20140807
+   },
+   {
+    "index": 440,
+    "card_id": 511,
+    "flag": 2003,
+    "type": 0,
+    "species": 666,
+    "item": 0,
+    "date": 20140908
+   },
+   {
+    "index": 441,
+    "card_id": 515,
+    "flag": 515,
+    "type": 0,
+    "species": 214,
+    "item": 0,
+    "date": 20140813
+   },
+   {
+    "index": 442,
+    "card_id": 515,
+    "flag": 2002,
+    "type": 0,
+    "species": 127,
+    "item": 0,
+    "date": 20140813
+   },
+   {
+    "index": 443,
+    "card_id": 516,
+    "flag": 516,
+    "type": 0,
+    "species": 6,
+    "item": 0,
+    "date": 20140712
+   },
+   {
+    "index": 444,
+    "card_id": 516,
+    "flag": 2001,
+    "type": 0,
+    "species": 6,
+    "item": 0,
+    "date": 20140712
+   },
+   {
+    "index": 445,
+    "card_id": 518,
+    "flag": 518,
+    "type": 1,
+    "species": 0,
+    "item": 680,
+    "date": 20140822
+   },
+   {
+    "index": 446,
+    "card_id": 518,
+    "flag": 2000,
+    "type": 1,
+    "species": 0,
+    "item": 671,
+    "date": 20140823
+   },
+   {
+    "index": 447,
+    "card_id": 523,
+    "flag": 523,
+    "type": 0,
+    "species": 710,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 448,
+    "card_id": 523,
+    "flag": 1999,
+    "type": 0,
+    "species": 710,
+    "item": 0,
+    "date": 20141005
+   },
+   {
+    "index": 449,
+    "card_id": 524,
+    "flag": 524,
+    "type": 0,
+    "species": 94,
+    "item": 0,
+    "date": 20141013
+   },
+   {
+    "index": 450,
+    "card_id": 524,
+    "flag": 1998,
+    "type": 0,
+    "species": 94,
+    "item": 0,
+    "date": 20141025
+   },
+   {
+    "index": 451,
+    "card_id": 525,
+    "flag": 525,
+    "type": 0,
+    "species": 719,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 453,
+    "card_id": 527,
+    "flag": 527,
+    "type": 1,
+    "species": 0,
+    "item": 17,
+    "date": 20141121
+   },
+   {
+    "index": 454,
+    "card_id": 528,
+    "flag": 528,
+    "type": 1,
+    "species": 0,
+    "item": 26,
+    "date": 20170805
+   },
+   {
+    "index": 455,
+    "card_id": 529,
+    "flag": 529,
+    "type": 1,
+    "species": 0,
+    "item": 28,
+    "date": 20170805
+   },
+   {
+    "index": 456,
+    "card_id": 530,
+    "flag": 530,
+    "type": 1,
+    "species": 0,
+    "item": 15,
+    "date": 20170805
+   },
+   {
+    "index": 457,
+    "card_id": 536,
+    "flag": 536,
+    "type": 0,
+    "species": 491,
+    "item": 0,
+    "date": 20150214
+   },
+   {
+    "index": 458,
+    "card_id": 537,
+    "flag": 537,
+    "type": 0,
+    "species": 6,
+    "item": 0,
+    "date": 20150404
+   },
+   {
+    "index": 459,
+    "card_id": 546,
+    "flag": 546,
+    "type": 0,
+    "species": 719,
+    "item": 0,
+    "date": 20150724
+   },
+   {
+    "index": 460,
+    "card_id": 1501,
+    "flag": 1501,
+    "type": 0,
+    "species": 255,
+    "item": 0,
+    "date": 20131018
+   },
+   {
+    "index": 461,
+    "card_id": 1502,
+    "flag": 1502,
+    "type": 1,
+    "species": 0,
+    "item": 15,
+    "date": 20140412
+   },
+   {
+    "index": 462,
+    "card_id": 1503,
+    "flag": 1503,
+    "type": 0,
+    "species": 666,
+    "item": 0,
+    "date": 20140715
+   },
+   {
+    "index": 463,
+    "card_id": 1503,
+    "flag": 1997,
+    "type": 0,
+    "species": 666,
+    "item": 0,
+    "date": 20140707
+   },
+   {
+    "index": 464,
+    "card_id": 1504,
+    "flag": 1504,
+    "type": 0,
+    "species": 374,
+    "item": 0,
+    "date": 20141120
+   },
+   {
+    "index": 465,
+    "card_id": 1505,
+    "flag": 1996,
+    "type": 0,
+    "species": 497,
+    "item": 0,
+    "date": 20150210
+   },
+   {
+    "index": 466,
+    "card_id": 1505,
+    "flag": 1995,
+    "type": 0,
+    "species": 497,
+    "item": 0,
+    "date": 20150122
+   },
+   {
+    "index": 467,
+    "card_id": 1506,
+    "flag": 1994,
+    "type": 0,
+    "species": 500,
+    "item": 0,
+    "date": 20150210
+   },
+   {
+    "index": 468,
+    "card_id": 1506,
+    "flag": 1993,
+    "type": 0,
+    "species": 500,
+    "item": 0,
+    "date": 20150128
+   },
+   {
+    "index": 469,
+    "card_id": 1507,
+    "flag": 1992,
+    "type": 0,
+    "species": 503,
+    "item": 0,
+    "date": 20150209
+   },
+   {
+    "index": 470,
+    "card_id": 1507,
+    "flag": 1991,
+    "type": 0,
+    "species": 503,
+    "item": 0,
+    "date": 20150209
+   },
+   {
+    "index": 474,
+    "card_id": 511,
+    "flag": 1990,
+    "type": 0,
+    "species": 666,
+    "item": 0,
+    "date": 20140611
+   },
+   {
+    "index": 477,
+    "card_id": 515,
+    "flag": 1989,
+    "type": 0,
+    "species": 214,
+    "item": 0,
+    "date": 20140813
+   },
+   {
+    "index": 478,
+    "card_id": 515,
+    "flag": 1988,
+    "type": 0,
+    "species": 127,
+    "item": 0,
+    "date": 20140813
+   },
+   {
+    "index": 490,
+    "card_id": 537,
+    "flag": 1987,
+    "type": 0,
+    "species": 6,
+    "item": 0,
+    "date": 20150404
+   },
+   {
+    "index": 492,
+    "card_id": 538,
+    "flag": 1986,
+    "type": 0,
+    "species": 149,
+    "item": 0,
+    "date": 20150625
+   },
+   {
+    "index": 493,
+    "card_id": 538,
+    "flag": 1985,
+    "type": 0,
+    "species": 149,
+    "item": 0,
+    "date": 20150625
+   },
+   {
+    "index": 510,
+    "card_id": 516,
+    "flag": 1984,
+    "type": 0,
+    "species": 6,
+    "item": 0,
+    "date": 20141216
+   },
+   {
+    "index": 511,
+    "card_id": 516,
+    "flag": 1983,
+    "type": 0,
+    "species": 6,
+    "item": 0,
+    "date": 20141216
+   },
+   {
+    "index": 533,
+    "card_id": 514,
+    "flag": 514,
+    "type": 0,
+    "species": 202,
+    "item": 0,
+    "date": 20140621
+   },
+   {
+    "index": 554,
+    "card_id": 23,
+    "flag": 23,
+    "type": 1,
+    "species": 0,
+    "item": 1,
+    "date": 20170805
+   },
+   {
+    "index": 555,
+    "card_id": 50,
+    "flag": 50,
+    "type": 0,
+    "species": 492,
+    "item": 0,
+    "date": 20141201
+   },
+   {
+    "index": 556,
+    "card_id": 51,
+    "flag": 51,
+    "type": 0,
+    "species": 647,
+    "item": 0,
+    "date": 20141201
+   },
+   {
+    "index": 557,
+    "card_id": 52,
+    "flag": 52,
+    "type": 0,
+    "species": 494,
+    "item": 0,
+    "date": 20141201
+   },
+   {
+    "index": 558,
+    "card_id": 53,
+    "flag": 53,
+    "type": 1,
+    "species": 0,
+    "item": 92,
+    "date": 20150301
+   },
+   {
+    "index": 559,
+    "card_id": 54,
+    "flag": 54,
+    "type": 1,
+    "species": 0,
+    "item": 26,
+    "date": 20150301
+   },
+   {
+    "index": 560,
+    "card_id": 55,
+    "flag": 55,
+    "type": 1,
+    "species": 0,
+    "item": 11,
+    "date": 20150115
+   },
+   {
+    "index": 561,
+    "card_id": 56,
+    "flag": 56,
+    "type": 1,
+    "species": 0,
+    "item": 50,
+    "date": 20150115
+   },
+   {
+    "index": 562,
+    "card_id": 57,
+    "flag": 57,
+    "type": 1,
+    "species": 0,
+    "item": 1,
+    "date": 20150115
+   },
+   {
+    "index": 563,
+    "card_id": 58,
+    "flag": 58,
+    "type": 1,
+    "species": 0,
+    "item": 15,
+    "date": 20150115
+   },
+   {
+    "index": 564,
+    "card_id": 59,
+    "flag": 59,
+    "type": 1,
+    "species": 0,
+    "item": 17,
+    "date": 20150115
+   },
+   {
+    "index": 565,
+    "card_id": 60,
+    "flag": 60,
+    "type": 1,
+    "species": 0,
+    "item": 1,
+    "date": 20150115
+   },
+   {
+    "index": 566,
+    "card_id": 62,
+    "flag": 62,
+    "type": 0,
+    "species": 658,
+    "item": 0,
+    "date": 20150115
+   },
+   {
+    "index": 567,
+    "card_id": 63,
+    "flag": 63,
+    "type": 0,
+    "species": 393,
+    "item": 0,
+    "date": 20141206
+   },
+   {
+    "index": 568,
+    "card_id": 63,
+    "flag": 1982,
+    "type": 0,
+    "species": 393,
+    "item": 0,
+    "date": 20141206
+   },
+   {
+    "index": 569,
+    "card_id": 64,
+    "flag": 64,
+    "type": 0,
+    "species": 656,
+    "item": 0,
+    "date": 20141207
+   },
+   {
+    "index": 570,
+    "card_id": 64,
+    "flag": 1981,
+    "type": 0,
+    "species": 656,
+    "item": 0,
+    "date": 20141207
+   },
+   {
+    "index": 571,
+    "card_id": 65,
+    "flag": 65,
+    "type": 0,
+    "species": 6,
+    "item": 0,
+    "date": 20141214
+   },
+   {
+    "index": 572,
+    "card_id": 65,
+    "flag": 1980,
+    "type": 0,
+    "species": 6,
+    "item": 0,
+    "date": 20141214
+   },
+   {
+    "index": 573,
+    "card_id": 66,
+    "flag": 66,
+    "type": 0,
+    "species": 25,
+    "item": 0,
+    "date": 20141212
+   },
+   {
+    "index": 574,
+    "card_id": 66,
+    "flag": 1979,
+    "type": 0,
+    "species": 25,
+    "item": 0,
+    "date": 20141212
+   },
+   {
+    "index": 575,
+    "card_id": 71,
+    "flag": 71,
+    "type": 0,
+    "species": 371,
+    "item": 0,
+    "date": 20150118
+   },
+   {
+    "index": 576,
+    "card_id": 71,
+    "flag": 1978,
+    "type": 0,
+    "species": 371,
+    "item": 0,
+    "date": 20150117
+   },
+   {
+    "index": 577,
+    "card_id": 71,
+    "flag": 1977,
+    "type": 0,
+    "species": 318,
+    "item": 0,
+    "date": 20150117
+   },
+   {
+    "index": 578,
+    "card_id": 71,
+    "flag": 1976,
+    "type": 0,
+    "species": 318,
+    "item": 0,
+    "date": 20150117
+   },
+   {
+    "index": 579,
+    "card_id": 71,
+    "flag": 1975,
+    "type": 0,
+    "species": 322,
+    "item": 0,
+    "date": 20150117
+   },
+   {
+    "index": 580,
+    "card_id": 71,
+    "flag": 1974,
+    "type": 0,
+    "species": 322,
+    "item": 0,
+    "date": 20150117
+   },
+   {
+    "index": 581,
+    "card_id": 71,
+    "flag": 1973,
+    "type": 0,
+    "species": 280,
+    "item": 0,
+    "date": 20150117
+   },
+   {
+    "index": 582,
+    "card_id": 71,
+    "flag": 1972,
+    "type": 0,
+    "species": 280,
+    "item": 0,
+    "date": 20150117
+   },
+   {
+    "index": 583,
+    "card_id": 71,
+    "flag": 1971,
+    "type": 0,
+    "species": 333,
+    "item": 0,
+    "date": 20150117
+   },
+   {
+    "index": 584,
+    "card_id": 71,
+    "flag": 1970,
+    "type": 0,
+    "species": 333,
+    "item": 0,
+    "date": 20150117
+   },
+   {
+    "index": 585,
+    "card_id": 72,
+    "flag": 72,
+    "type": 0,
+    "species": 371,
+    "item": 0,
+    "date": 20150124
+   },
+   {
+    "index": 586,
+    "card_id": 72,
+    "flag": 1969,
+    "type": 0,
+    "species": 371,
+    "item": 0,
+    "date": 20150124
+   },
+   {
+    "index": 587,
+    "card_id": 72,
+    "flag": 1968,
+    "type": 0,
+    "species": 318,
+    "item": 0,
+    "date": 20150124
+   },
+   {
+    "index": 588,
+    "card_id": 72,
+    "flag": 1967,
+    "type": 0,
+    "species": 318,
+    "item": 0,
+    "date": 20150124
+   },
+   {
+    "index": 589,
+    "card_id": 72,
+    "flag": 1966,
+    "type": 0,
+    "species": 322,
+    "item": 0,
+    "date": 20150124
+   },
+   {
+    "index": 590,
+    "card_id": 72,
+    "flag": 1965,
+    "type": 0,
+    "species": 322,
+    "item": 0,
+    "date": 20150124
+   },
+   {
+    "index": 591,
+    "card_id": 72,
+    "flag": 1964,
+    "type": 0,
+    "species": 280,
+    "item": 0,
+    "date": 20150124
+   },
+   {
+    "index": 592,
+    "card_id": 72,
+    "flag": 1963,
+    "type": 0,
+    "species": 280,
+    "item": 0,
+    "date": 20150124
+   },
+   {
+    "index": 593,
+    "card_id": 72,
+    "flag": 1962,
+    "type": 0,
+    "species": 333,
+    "item": 0,
+    "date": 20150124
+   },
+   {
+    "index": 594,
+    "card_id": 72,
+    "flag": 1961,
+    "type": 0,
+    "species": 333,
+    "item": 0,
+    "date": 20150124
+   },
+   {
+    "index": 595,
+    "card_id": 73,
+    "flag": 73,
+    "type": 0,
+    "species": 371,
+    "item": 0,
+    "date": 20150117
+   },
+   {
+    "index": 596,
+    "card_id": 73,
+    "flag": 1960,
+    "type": 0,
+    "species": 371,
+    "item": 0,
+    "date": 20150117
+   },
+   {
+    "index": 597,
+    "card_id": 73,
+    "flag": 1959,
+    "type": 0,
+    "species": 318,
+    "item": 0,
+    "date": 20150117
+   },
+   {
+    "index": 598,
+    "card_id": 73,
+    "flag": 1958,
+    "type": 0,
+    "species": 318,
+    "item": 0,
+    "date": 20150117
+   },
+   {
+    "index": 599,
+    "card_id": 73,
+    "flag": 1957,
+    "type": 0,
+    "species": 322,
+    "item": 0,
+    "date": 20150117
+   },
+   {
+    "index": 600,
+    "card_id": 73,
+    "flag": 1956,
+    "type": 0,
+    "species": 322,
+    "item": 0,
+    "date": 20150117
+   },
+   {
+    "index": 601,
+    "card_id": 73,
+    "flag": 1955,
+    "type": 0,
+    "species": 280,
+    "item": 0,
+    "date": 20150117
+   },
+   {
+    "index": 602,
+    "card_id": 73,
+    "flag": 1954,
+    "type": 0,
+    "species": 280,
+    "item": 0,
+    "date": 20150117
+   },
+   {
+    "index": 603,
+    "card_id": 73,
+    "flag": 1953,
+    "type": 0,
+    "species": 333,
+    "item": 0,
+    "date": 20150117
+   },
+   {
+    "index": 604,
+    "card_id": 73,
+    "flag": 1952,
+    "type": 0,
+    "species": 333,
+    "item": 0,
+    "date": 20150117
+   },
+   {
+    "index": 605,
+    "card_id": 74,
+    "flag": 74,
+    "type": 0,
+    "species": 371,
+    "item": 0,
+    "date": 20150207
+   },
+   {
+    "index": 606,
+    "card_id": 74,
+    "flag": 1951,
+    "type": 0,
+    "species": 371,
+    "item": 0,
+    "date": 20150207
+   },
+   {
+    "index": 607,
+    "card_id": 74,
+    "flag": 1950,
+    "type": 0,
+    "species": 318,
+    "item": 0,
+    "date": 20150207
+   },
+   {
+    "index": 608,
+    "card_id": 74,
+    "flag": 1949,
+    "type": 0,
+    "species": 318,
+    "item": 0,
+    "date": 20150207
+   },
+   {
+    "index": 609,
+    "card_id": 74,
+    "flag": 1948,
+    "type": 0,
+    "species": 322,
+    "item": 0,
+    "date": 20150207
+   },
+   {
+    "index": 610,
+    "card_id": 74,
+    "flag": 1947,
+    "type": 0,
+    "species": 322,
+    "item": 0,
+    "date": 20150207
+   },
+   {
+    "index": 611,
+    "card_id": 74,
+    "flag": 1946,
+    "type": 0,
+    "species": 280,
+    "item": 0,
+    "date": 20150207
+   },
+   {
+    "index": 612,
+    "card_id": 74,
+    "flag": 1945,
+    "type": 0,
+    "species": 280,
+    "item": 0,
+    "date": 20150207
+   },
+   {
+    "index": 613,
+    "card_id": 74,
+    "flag": 1944,
+    "type": 0,
+    "species": 333,
+    "item": 0,
+    "date": 20150207
+   },
+   {
+    "index": 614,
+    "card_id": 74,
+    "flag": 1943,
+    "type": 0,
+    "species": 333,
+    "item": 0,
+    "date": 20150207
+   },
+   {
+    "index": 615,
+    "card_id": 75,
+    "flag": 75,
+    "type": 0,
+    "species": 371,
+    "item": 0,
+    "date": 20150215
+   },
+   {
+    "index": 616,
+    "card_id": 75,
+    "flag": 1942,
+    "type": 0,
+    "species": 371,
+    "item": 0,
+    "date": 20150215
+   },
+   {
+    "index": 617,
+    "card_id": 75,
+    "flag": 1941,
+    "type": 0,
+    "species": 318,
+    "item": 0,
+    "date": 20150215
+   },
+   {
+    "index": 618,
+    "card_id": 75,
+    "flag": 1940,
+    "type": 0,
+    "species": 318,
+    "item": 0,
+    "date": 20150215
+   },
+   {
+    "index": 619,
+    "card_id": 75,
+    "flag": 1939,
+    "type": 0,
+    "species": 322,
+    "item": 0,
+    "date": 20150215
+   },
+   {
+    "index": 620,
+    "card_id": 75,
+    "flag": 1938,
+    "type": 0,
+    "species": 322,
+    "item": 0,
+    "date": 20150215
+   },
+   {
+    "index": 621,
+    "card_id": 75,
+    "flag": 1937,
+    "type": 0,
+    "species": 280,
+    "item": 0,
+    "date": 20150215
+   },
+   {
+    "index": 622,
+    "card_id": 75,
+    "flag": 1936,
+    "type": 0,
+    "species": 280,
+    "item": 0,
+    "date": 20150215
+   },
+   {
+    "index": 623,
+    "card_id": 75,
+    "flag": 1935,
+    "type": 0,
+    "species": 333,
+    "item": 0,
+    "date": 20150215
+   },
+   {
+    "index": 624,
+    "card_id": 75,
+    "flag": 1934,
+    "type": 0,
+    "species": 333,
+    "item": 0,
+    "date": 20150215
+   },
+   {
+    "index": 625,
+    "card_id": 76,
+    "flag": 76,
+    "type": 0,
+    "species": 371,
+    "item": 0,
+    "date": 20150223
+   },
+   {
+    "index": 626,
+    "card_id": 76,
+    "flag": 1933,
+    "type": 0,
+    "species": 371,
+    "item": 0,
+    "date": 20150223
+   },
+   {
+    "index": 627,
+    "card_id": 76,
+    "flag": 1932,
+    "type": 0,
+    "species": 318,
+    "item": 0,
+    "date": 20150223
+   },
+   {
+    "index": 628,
+    "card_id": 76,
+    "flag": 1931,
+    "type": 0,
+    "species": 318,
+    "item": 0,
+    "date": 20150223
+   },
+   {
+    "index": 629,
+    "card_id": 76,
+    "flag": 1930,
+    "type": 0,
+    "species": 322,
+    "item": 0,
+    "date": 20150223
+   },
+   {
+    "index": 630,
+    "card_id": 76,
+    "flag": 1929,
+    "type": 0,
+    "species": 322,
+    "item": 0,
+    "date": 20150223
+   },
+   {
+    "index": 631,
+    "card_id": 76,
+    "flag": 1928,
+    "type": 0,
+    "species": 280,
+    "item": 0,
+    "date": 20150223
+   },
+   {
+    "index": 632,
+    "card_id": 76,
+    "flag": 1927,
+    "type": 0,
+    "species": 280,
+    "item": 0,
+    "date": 20150223
+   },
+   {
+    "index": 633,
+    "card_id": 76,
+    "flag": 1926,
+    "type": 0,
+    "species": 333,
+    "item": 0,
+    "date": 20150223
+   },
+   {
+    "index": 634,
+    "card_id": 76,
+    "flag": 1925,
+    "type": 0,
+    "species": 333,
+    "item": 0,
+    "date": 20150223
+   },
+   {
+    "index": 635,
+    "card_id": 78,
+    "flag": 78,
+    "type": 0,
+    "species": 384,
+    "item": 0,
+    "date": 20150208
+   },
+   {
+    "index": 636,
+    "card_id": 79,
+    "flag": 79,
+    "type": 0,
+    "species": 25,
+    "item": 0,
+    "date": 20150110
+   },
+   {
+    "index": 637,
+    "card_id": 79,
+    "flag": 1924,
+    "type": 0,
+    "species": 25,
+    "item": 0,
+    "date": 20150110
+   },
+   {
+    "index": 638,
+    "card_id": 81,
+    "flag": 81,
+    "type": 0,
+    "species": 493,
+    "item": 0,
+    "date": 20150309
+   },
+   {
+    "index": 639,
+    "card_id": 81,
+    "flag": 1923,
+    "type": 0,
+    "species": 493,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 640,
+    "card_id": 81,
+    "flag": 1922,
+    "type": 0,
+    "species": 493,
+    "item": 0,
+    "date": 20150624
+   },
+   {
+    "index": 641,
+    "card_id": 81,
+    "flag": 1921,
+    "type": 0,
+    "species": 493,
+    "item": 0,
+    "date": 20150624
+   },
+   {
+    "index": 642,
+    "card_id": 81,
+    "flag": 1920,
+    "type": 0,
+    "species": 493,
+    "item": 0,
+    "date": 20150307
+   },
+   {
+    "index": 643,
+    "card_id": 81,
+    "flag": 1919,
+    "type": 0,
+    "species": 493,
+    "item": 0,
+    "date": 20150624
+   },
+   {
+    "index": 644,
+    "card_id": 81,
+    "flag": 1918,
+    "type": 0,
+    "species": 493,
+    "item": 0,
+    "date": 20150624
+   },
+   {
+    "index": 645,
+    "card_id": 81,
+    "flag": 1917,
+    "type": 0,
+    "species": 493,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 646,
+    "card_id": 81,
+    "flag": 1916,
+    "type": 0,
+    "species": 493,
+    "item": 0,
+    "date": 20150624
+   },
+   {
+    "index": 647,
+    "card_id": 81,
+    "flag": 1915,
+    "type": 0,
+    "species": 493,
+    "item": 0,
+    "date": 20150624
+   },
+   {
+    "index": 648,
+    "card_id": 81,
+    "flag": 1914,
+    "type": 0,
+    "species": 493,
+    "item": 0,
+    "date": 20150601
+   },
+   {
+    "index": 649,
+    "card_id": 81,
+    "flag": 1913,
+    "type": 0,
+    "species": 493,
+    "item": 0,
+    "date": 20150308
+   },
+   {
+    "index": 650,
+    "card_id": 81,
+    "flag": 1912,
+    "type": 0,
+    "species": 493,
+    "item": 0,
+    "date": 20150309
+   },
+   {
+    "index": 651,
+    "card_id": 81,
+    "flag": 1911,
+    "type": 0,
+    "species": 493,
+    "item": 0,
+    "date": 20150309
+   },
+   {
+    "index": 652,
+    "card_id": 81,
+    "flag": 1910,
+    "type": 0,
+    "species": 493,
+    "item": 0,
+    "date": 20150624
+   },
+   {
+    "index": 653,
+    "card_id": 81,
+    "flag": 1909,
+    "type": 0,
+    "species": 493,
+    "item": 0,
+    "date": 20150624
+   },
+   {
+    "index": 654,
+    "card_id": 81,
+    "flag": 1908,
+    "type": 0,
+    "species": 493,
+    "item": 0,
+    "date": 20150317
+   },
+   {
+    "index": 655,
+    "card_id": 81,
+    "flag": 1907,
+    "type": 0,
+    "species": 493,
+    "item": 0,
+    "date": 20150307
+   },
+   {
+    "index": 656,
+    "card_id": 81,
+    "flag": 1906,
+    "type": 0,
+    "species": 493,
+    "item": 0,
+    "date": 20150512
+   },
+   {
+    "index": 657,
+    "card_id": 82,
+    "flag": 82,
+    "type": 0,
+    "species": 483,
+    "item": 0,
+    "date": 20150620
+   },
+   {
+    "index": 658,
+    "card_id": 82,
+    "flag": 1905,
+    "type": 0,
+    "species": 487,
+    "item": 0,
+    "date": 20150622
+   },
+   {
+    "index": 659,
+    "card_id": 82,
+    "flag": 1904,
+    "type": 0,
+    "species": 383,
+    "item": 0,
+    "date": 20150620
+   },
+   {
+    "index": 660,
+    "card_id": 82,
+    "flag": 1903,
+    "type": 0,
+    "species": 382,
+    "item": 0,
+    "date": 20150620
+   },
+   {
+    "index": 661,
+    "card_id": 82,
+    "flag": 1902,
+    "type": 0,
+    "species": 646,
+    "item": 0,
+    "date": 20150621
+   },
+   {
+    "index": 662,
+    "card_id": 82,
+    "flag": 1901,
+    "type": 0,
+    "species": 484,
+    "item": 0,
+    "date": 20150620
+   },
+   {
+    "index": 663,
+    "card_id": 83,
+    "flag": 83,
+    "type": 0,
+    "species": 720,
+    "item": 0,
+    "date": 20150718
+   },
+   {
+    "index": 664,
+    "card_id": 86,
+    "flag": 86,
+    "type": 0,
+    "species": 653,
+    "item": 0,
+    "date": 20150226
+   },
+   {
+    "index": 665,
+    "card_id": 88,
+    "flag": 88,
+    "type": 0,
+    "species": 384,
+    "item": 0,
+    "date": 20150314
+   },
+   {
+    "index": 666,
+    "card_id": 94,
+    "flag": 94,
+    "type": 0,
+    "species": 130,
+    "item": 0,
+    "date": 20150626
+   },
+   {
+    "index": 667,
+    "card_id": 94,
+    "flag": 1900,
+    "type": 0,
+    "species": 130,
+    "item": 0,
+    "date": 20150626
+   },
+   {
+    "index": 668,
+    "card_id": 95,
+    "flag": 95,
+    "type": 0,
+    "species": 129,
+    "item": 0,
+    "date": 20150626
+   },
+   {
+    "index": 669,
+    "card_id": 95,
+    "flag": 1899,
+    "type": 0,
+    "species": 129,
+    "item": 0,
+    "date": 20150626
+   },
+   {
+    "index": 670,
+    "card_id": 99,
+    "flag": 99,
+    "type": 0,
+    "species": 25,
+    "item": 0,
+    "date": 20150718
+   },
+   {
+    "index": 671,
+    "card_id": 100,
+    "flag": 100,
+    "type": 0,
+    "species": 674,
+    "item": 0,
+    "date": 20150718
+   },
+   {
+    "index": 672,
+    "card_id": 101,
+    "flag": 101,
+    "type": 0,
+    "species": 249,
+    "item": 0,
+    "date": 20150801
+   },
+   {
+    "index": 673,
+    "card_id": 102,
+    "flag": 102,
+    "type": 0,
+    "species": 381,
+    "item": 0,
+    "date": 20150801
+   },
+   {
+    "index": 674,
+    "card_id": 103,
+    "flag": 103,
+    "type": 0,
+    "species": 25,
+    "item": 0,
+    "date": 20150824
+   },
+   {
+    "index": 675,
+    "card_id": 104,
+    "flag": 104,
+    "type": 0,
+    "species": 674,
+    "item": 0,
+    "date": 20150817
+   },
+   {
+    "index": 676,
+    "card_id": 105,
+    "flag": 105,
+    "type": 0,
+    "species": 249,
+    "item": 0,
+    "date": 20150907
+   },
+   {
+    "index": 677,
+    "card_id": 106,
+    "flag": 106,
+    "type": 0,
+    "species": 381,
+    "item": 0,
+    "date": 20150828
+   },
+   {
+    "index": 678,
+    "card_id": 107,
+    "flag": 107,
+    "type": 0,
+    "species": 25,
+    "item": 0,
+    "date": 20150808
+   },
+   {
+    "index": 679,
+    "card_id": 107,
+    "flag": 1898,
+    "type": 0,
+    "species": 25,
+    "item": 0,
+    "date": 20150808
+   },
+   {
+    "index": 680,
+    "card_id": 108,
+    "flag": 108,
+    "type": 0,
+    "species": 385,
+    "item": 0,
+    "date": 20150718
+   },
+   {
+    "index": 682,
+    "card_id": 122,
+    "flag": 122,
+    "type": 0,
+    "species": 710,
+    "item": 0,
+    "date": 20151010
+   },
+   {
+    "index": 683,
+    "card_id": 122,
+    "flag": 1897,
+    "type": 0,
+    "species": 710,
+    "item": 0,
+    "date": 20151011
+   },
+   {
+    "index": 684,
+    "card_id": 123,
+    "flag": 123,
+    "type": 0,
+    "species": 493,
+    "item": 0,
+    "date": 20151120
+   },
+   {
+    "index": 685,
+    "card_id": 124,
+    "flag": 124,
+    "type": 0,
+    "species": 720,
+    "item": 0,
+    "date": 20151103
+   },
+   {
+    "index": 687,
+    "card_id": 131,
+    "flag": 131,
+    "type": 0,
+    "species": 719,
+    "item": 0,
+    "date": 20151215
+   },
+   {
+    "index": 688,
+    "card_id": 132,
+    "flag": 132,
+    "type": 0,
+    "species": 334,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 689,
+    "card_id": 132,
+    "flag": 1896,
+    "type": 0,
+    "species": 334,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 690,
+    "card_id": 132,
+    "flag": 1895,
+    "type": 0,
+    "species": 531,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 691,
+    "card_id": 132,
+    "flag": 1894,
+    "type": 0,
+    "species": 531,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 692,
+    "card_id": 132,
+    "flag": 1893,
+    "type": 0,
+    "species": 448,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 693,
+    "card_id": 132,
+    "flag": 1892,
+    "type": 0,
+    "species": 448,
+    "item": 0,
+    "date": 20160107
+   },
+   {
+    "index": 694,
+    "card_id": 132,
+    "flag": 1891,
+    "type": 0,
+    "species": 302,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 695,
+    "card_id": 132,
+    "flag": 1890,
+    "type": 0,
+    "species": 302,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 696,
+    "card_id": 132,
+    "flag": 1889,
+    "type": 0,
+    "species": 80,
+    "item": 0,
+    "date": 20160102
+   },
+   {
+    "index": 697,
+    "card_id": 132,
+    "flag": 1888,
+    "type": 0,
+    "species": 80,
+    "item": 0,
+    "date": 20160102
+   },
+   {
+    "index": 698,
+    "card_id": 133,
+    "flag": 133,
+    "type": 0,
+    "species": 334,
+    "item": 0,
+    "date": 20160109
+   },
+   {
+    "index": 699,
+    "card_id": 133,
+    "flag": 1887,
+    "type": 0,
+    "species": 334,
+    "item": 0,
+    "date": 20160109
+   },
+   {
+    "index": 700,
+    "card_id": 133,
+    "flag": 1886,
+    "type": 0,
+    "species": 531,
+    "item": 0,
+    "date": 20160109
+   },
+   {
+    "index": 701,
+    "card_id": 133,
+    "flag": 1885,
+    "type": 0,
+    "species": 531,
+    "item": 0,
+    "date": 20160109
+   },
+   {
+    "index": 702,
+    "card_id": 133,
+    "flag": 1884,
+    "type": 0,
+    "species": 448,
+    "item": 0,
+    "date": 20160109
+   },
+   {
+    "index": 703,
+    "card_id": 133,
+    "flag": 1883,
+    "type": 0,
+    "species": 448,
+    "item": 0,
+    "date": 20160109
+   },
+   {
+    "index": 704,
+    "card_id": 133,
+    "flag": 1882,
+    "type": 0,
+    "species": 302,
+    "item": 0,
+    "date": 20160109
+   },
+   {
+    "index": 705,
+    "card_id": 133,
+    "flag": 1881,
+    "type": 0,
+    "species": 302,
+    "item": 0,
+    "date": 20160109
+   },
+   {
+    "index": 706,
+    "card_id": 133,
+    "flag": 1880,
+    "type": 0,
+    "species": 80,
+    "item": 0,
+    "date": 20160109
+   },
+   {
+    "index": 707,
+    "card_id": 133,
+    "flag": 1879,
+    "type": 0,
+    "species": 80,
+    "item": 0,
+    "date": 20160109
+   },
+   {
+    "index": 708,
+    "card_id": 134,
+    "flag": 134,
+    "type": 0,
+    "species": 334,
+    "item": 0,
+    "date": 20160116
+   },
+   {
+    "index": 709,
+    "card_id": 134,
+    "flag": 1878,
+    "type": 0,
+    "species": 334,
+    "item": 0,
+    "date": 20160116
+   },
+   {
+    "index": 710,
+    "card_id": 134,
+    "flag": 1877,
+    "type": 0,
+    "species": 531,
+    "item": 0,
+    "date": 20160116
+   },
+   {
+    "index": 711,
+    "card_id": 134,
+    "flag": 1876,
+    "type": 0,
+    "species": 531,
+    "item": 0,
+    "date": 20160116
+   },
+   {
+    "index": 712,
+    "card_id": 134,
+    "flag": 1875,
+    "type": 0,
+    "species": 448,
+    "item": 0,
+    "date": 20160116
+   },
+   {
+    "index": 713,
+    "card_id": 134,
+    "flag": 1874,
+    "type": 0,
+    "species": 448,
+    "item": 0,
+    "date": 20160116
+   },
+   {
+    "index": 714,
+    "card_id": 134,
+    "flag": 1873,
+    "type": 0,
+    "species": 302,
+    "item": 0,
+    "date": 20160116
+   },
+   {
+    "index": 715,
+    "card_id": 134,
+    "flag": 1872,
+    "type": 0,
+    "species": 302,
+    "item": 0,
+    "date": 20160116
+   },
+   {
+    "index": 716,
+    "card_id": 134,
+    "flag": 1871,
+    "type": 0,
+    "species": 80,
+    "item": 0,
+    "date": 20160116
+   },
+   {
+    "index": 717,
+    "card_id": 134,
+    "flag": 1870,
+    "type": 0,
+    "species": 80,
+    "item": 0,
+    "date": 20160116
+   },
+   {
+    "index": 718,
+    "card_id": 135,
+    "flag": 135,
+    "type": 0,
+    "species": 334,
+    "item": 0,
+    "date": 20160123
+   },
+   {
+    "index": 719,
+    "card_id": 135,
+    "flag": 1869,
+    "type": 0,
+    "species": 334,
+    "item": 0,
+    "date": 20160123
+   },
+   {
+    "index": 720,
+    "card_id": 135,
+    "flag": 1868,
+    "type": 0,
+    "species": 531,
+    "item": 0,
+    "date": 20160123
+   },
+   {
+    "index": 721,
+    "card_id": 135,
+    "flag": 1867,
+    "type": 0,
+    "species": 531,
+    "item": 0,
+    "date": 20160123
+   },
+   {
+    "index": 722,
+    "card_id": 135,
+    "flag": 1866,
+    "type": 0,
+    "species": 448,
+    "item": 0,
+    "date": 20160123
+   },
+   {
+    "index": 723,
+    "card_id": 135,
+    "flag": 1865,
+    "type": 0,
+    "species": 448,
+    "item": 0,
+    "date": 20160123
+   },
+   {
+    "index": 724,
+    "card_id": 135,
+    "flag": 1864,
+    "type": 0,
+    "species": 302,
+    "item": 0,
+    "date": 20160123
+   },
+   {
+    "index": 725,
+    "card_id": 135,
+    "flag": 1863,
+    "type": 0,
+    "species": 302,
+    "item": 0,
+    "date": 20160123
+   },
+   {
+    "index": 726,
+    "card_id": 135,
+    "flag": 1862,
+    "type": 0,
+    "species": 80,
+    "item": 0,
+    "date": 20160123
+   },
+   {
+    "index": 727,
+    "card_id": 135,
+    "flag": 1861,
+    "type": 0,
+    "species": 80,
+    "item": 0,
+    "date": 20160123
+   },
+   {
+    "index": 728,
+    "card_id": 136,
+    "flag": 136,
+    "type": 0,
+    "species": 334,
+    "item": 0,
+    "date": 20160128
+   },
+   {
+    "index": 729,
+    "card_id": 136,
+    "flag": 1860,
+    "type": 0,
+    "species": 334,
+    "item": 0,
+    "date": 20160128
+   },
+   {
+    "index": 730,
+    "card_id": 136,
+    "flag": 1859,
+    "type": 0,
+    "species": 531,
+    "item": 0,
+    "date": 20160128
+   },
+   {
+    "index": 731,
+    "card_id": 136,
+    "flag": 1858,
+    "type": 0,
+    "species": 531,
+    "item": 0,
+    "date": 20160128
+   },
+   {
+    "index": 732,
+    "card_id": 136,
+    "flag": 1857,
+    "type": 0,
+    "species": 448,
+    "item": 0,
+    "date": 20160128
+   },
+   {
+    "index": 733,
+    "card_id": 136,
+    "flag": 1856,
+    "type": 0,
+    "species": 448,
+    "item": 0,
+    "date": 20160128
+   },
+   {
+    "index": 734,
+    "card_id": 136,
+    "flag": 1855,
+    "type": 0,
+    "species": 302,
+    "item": 0,
+    "date": 20160128
+   },
+   {
+    "index": 735,
+    "card_id": 136,
+    "flag": 1854,
+    "type": 0,
+    "species": 302,
+    "item": 0,
+    "date": 20160128
+   },
+   {
+    "index": 736,
+    "card_id": 136,
+    "flag": 1853,
+    "type": 0,
+    "species": 80,
+    "item": 0,
+    "date": 20160128
+   },
+   {
+    "index": 737,
+    "card_id": 136,
+    "flag": 1852,
+    "type": 0,
+    "species": 80,
+    "item": 0,
+    "date": 20160128
+   },
+   {
+    "index": 738,
+    "card_id": 138,
+    "flag": 138,
+    "type": 0,
+    "species": 25,
+    "item": 0,
+    "date": 20151220
+   },
+   {
+    "index": 739,
+    "card_id": 138,
+    "flag": 1851,
+    "type": 0,
+    "species": 25,
+    "item": 0,
+    "date": 20151220
+   },
+   {
+    "index": 740,
+    "card_id": 139,
+    "flag": 139,
+    "type": 0,
+    "species": 6,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 741,
+    "card_id": 139,
+    "flag": 1850,
+    "type": 0,
+    "species": 6,
+    "item": 0,
+    "date": 20160101
+   },
+   {
+    "index": 742,
+    "card_id": 140,
+    "flag": 140,
+    "type": 0,
+    "species": 384,
+    "item": 0,
+    "date": 20150314
+   },
+   {
+    "index": 743,
+    "card_id": 141,
+    "flag": 141,
+    "type": 0,
+    "species": 94,
+    "item": 0,
+    "date": 20160301
+   },
+   {
+    "index": 744,
+    "card_id": 141,
+    "flag": 1849,
+    "type": 0,
+    "species": 94,
+    "item": 0,
+    "date": 20160301
+   },
+   {
+    "index": 745,
+    "card_id": 142,
+    "flag": 142,
+    "type": 0,
+    "species": 371,
+    "item": 0,
+    "date": 20160401
+   },
+   {
+    "index": 746,
+    "card_id": 142,
+    "flag": 1848,
+    "type": 0,
+    "species": 371,
+    "item": 0,
+    "date": 20160401
+   },
+   {
+    "index": 747,
+    "card_id": 142,
+    "flag": 1847,
+    "type": 0,
+    "species": 318,
+    "item": 0,
+    "date": 20160401
+   },
+   {
+    "index": 748,
+    "card_id": 142,
+    "flag": 1846,
+    "type": 0,
+    "species": 318,
+    "item": 0,
+    "date": 20160401
+   },
+   {
+    "index": 749,
+    "card_id": 142,
+    "flag": 1845,
+    "type": 0,
+    "species": 322,
+    "item": 0,
+    "date": 20160401
+   },
+   {
+    "index": 750,
+    "card_id": 142,
+    "flag": 1844,
+    "type": 0,
+    "species": 322,
+    "item": 0,
+    "date": 20160401
+   },
+   {
+    "index": 751,
+    "card_id": 142,
+    "flag": 1843,
+    "type": 0,
+    "species": 280,
+    "item": 0,
+    "date": 20160401
+   },
+   {
+    "index": 752,
+    "card_id": 142,
+    "flag": 1842,
+    "type": 0,
+    "species": 280,
+    "item": 0,
+    "date": 20160401
+   },
+   {
+    "index": 753,
+    "card_id": 142,
+    "flag": 1841,
+    "type": 0,
+    "species": 333,
+    "item": 0,
+    "date": 20160401
+   },
+   {
+    "index": 754,
+    "card_id": 142,
+    "flag": 1840,
+    "type": 0,
+    "species": 333,
+    "item": 0,
+    "date": 20160401
+   },
+   {
+    "index": 759,
+    "card_id": 1002,
+    "flag": 1002,
+    "type": 1,
+    "species": 0,
+    "item": 15,
+    "date": 20170805
+   },
+   {
+    "index": 760,
+    "card_id": 1004,
+    "flag": 1004,
+    "type": 0,
+    "species": 6,
+    "item": 0,
+    "date": 20170805
+   },
+   {
+    "index": 761,
+    "card_id": 1004,
+    "flag": 1839,
+    "type": 0,
+    "species": 6,
+    "item": 0,
+    "date": 20170805
+   },
+   {
+    "index": 762,
+    "card_id": 1004,
+    "flag": 1838,
+    "type": 0,
+    "species": 6,
+    "item": 0,
+    "date": 20170805
+   },
+   {
+    "index": 763,
+    "card_id": 1004,
+    "flag": 1837,
+    "type": 0,
+    "species": 6,
+    "item": 0,
+    "date": 20170805
+   },
+   {
+    "index": 764,
+    "card_id": 1006,
+    "flag": 1006,
+    "type": 0,
+    "species": 214,
+    "item": 0,
+    "date": 20140706
+   },
+   {
+    "index": 765,
+    "card_id": 1006,
+    "flag": 1836,
+    "type": 0,
+    "species": 214,
+    "item": 0,
+    "date": 20140706
+   },
+   {
+    "index": 766,
+    "card_id": 1007,
+    "flag": 1007,
+    "type": 0,
+    "species": 310,
+    "item": 0,
+    "date": 20140705
+   },
+   {
+    "index": 767,
+    "card_id": 1007,
+    "flag": 1835,
+    "type": 0,
+    "species": 310,
+    "item": 0,
+    "date": 20140705
+   },
+   {
+    "index": 768,
+    "card_id": 1008,
+    "flag": 1008,
+    "type": 0,
+    "species": 248,
+    "item": 0,
+    "date": 20140705
+   },
+   {
+    "index": 769,
+    "card_id": 1008,
+    "flag": 1834,
+    "type": 0,
+    "species": 248,
+    "item": 0,
+    "date": 20140705
+   },
+   {
+    "index": 770,
+    "card_id": 1012,
+    "flag": 1012,
+    "type": 0,
+    "species": 127,
+    "item": 0,
+    "date": 20140705
+   },
+   {
+    "index": 771,
+    "card_id": 1012,
+    "flag": 1833,
+    "type": 0,
+    "species": 127,
+    "item": 0,
+    "date": 20140705
+   },
+   {
+    "index": 772,
+    "card_id": 1013,
+    "flag": 1013,
+    "type": 0,
+    "species": 229,
+    "item": 0,
+    "date": 20140706
+   },
+   {
+    "index": 773,
+    "card_id": 1013,
+    "flag": 1832,
+    "type": 0,
+    "species": 229,
+    "item": 0,
+    "date": 20140706
+   },
+   {
+    "index": 774,
+    "card_id": 1014,
+    "flag": 1014,
+    "type": 0,
+    "species": 306,
+    "item": 0,
+    "date": 20140706
+   },
+   {
+    "index": 775,
+    "card_id": 1014,
+    "flag": 1831,
+    "type": 0,
+    "species": 306,
+    "item": 0,
+    "date": 20140706
+   },
+   {
+    "index": 776,
+    "card_id": 1015,
+    "flag": 1015,
+    "type": 0,
+    "species": 385,
+    "item": 0,
+    "date": 20140806
+   },
+   {
+    "index": 777,
+    "card_id": 1016,
+    "flag": 1016,
+    "type": 0,
+    "species": 94,
+    "item": 0,
+    "date": 20141116
+   },
+   {
+    "index": 778,
+    "card_id": 1016,
+    "flag": 1830,
+    "type": 0,
+    "species": 94,
+    "item": 0,
+    "date": 20141116
+   },
+   {
+    "index": 779,
+    "card_id": 1017,
+    "flag": 1017,
+    "type": 0,
+    "species": 491,
+    "item": 0,
+    "date": 20141220
+   },
+   {
+    "index": 780,
+    "card_id": 1018,
+    "flag": 1018,
+    "type": 0,
+    "species": 719,
+    "item": 0,
+    "date": 20150108
+   },
+   {
+    "index": 781,
+    "card_id": 1019,
+    "flag": 1019,
+    "type": 0,
+    "species": 417,
+    "item": 0,
+    "date": 20141115
+   },
+   {
+    "index": 782,
+    "card_id": 1023,
+    "flag": 1023,
+    "type": 0,
+    "species": 647,
+    "item": 0,
+    "date": 20150313
+   },
+   {
+    "index": 783,
+    "card_id": 1024,
+    "flag": 1024,
+    "type": 0,
+    "species": 492,
+    "item": 0,
+    "date": 20150718
+   },
+   {
+    "index": 784,
+    "card_id": 1026,
+    "flag": 1026,
+    "type": 0,
+    "species": 264,
+    "item": 0,
+    "date": 20150312
+   },
+   {
+    "index": 785,
+    "card_id": 1026,
+    "flag": 1829,
+    "type": 0,
+    "species": 264,
+    "item": 0,
+    "date": 20150312
+   },
+   {
+    "index": 786,
+    "card_id": 1027,
+    "flag": 1027,
+    "type": 0,
+    "species": 6,
+    "item": 0,
+    "date": 20150515
+   },
+   {
+    "index": 787,
+    "card_id": 1027,
+    "flag": 1828,
+    "type": 0,
+    "species": 6,
+    "item": 0,
+    "date": 20150515
+   },
+   {
+    "index": 788,
+    "card_id": 1028,
+    "flag": 1028,
+    "type": 0,
+    "species": 417,
+    "item": 0,
+    "date": 20170119
+   },
+   {
+    "index": 789,
+    "card_id": 1029,
+    "flag": 1029,
+    "type": 0,
+    "species": 384,
+    "item": 0,
+    "date": 20150504
+   },
+   {
+    "index": 790,
+    "card_id": 1041,
+    "flag": 1041,
+    "type": 0,
+    "species": 490,
+    "item": 0,
+    "date": 20150720
+   },
+   {
+    "index": 791,
+    "card_id": 1042,
+    "flag": 1042,
+    "type": 0,
+    "species": 6,
+    "item": 0,
+    "date": 20150809
+   },
+   {
+    "index": 792,
+    "card_id": 1043,
+    "flag": 1043,
+    "type": 0,
+    "species": 25,
+    "item": 0,
+    "date": 20151010
+   },
+   {
+    "index": 793,
+    "card_id": 1043,
+    "flag": 1827,
+    "type": 0,
+    "species": 25,
+    "item": 0,
+    "date": 20151010
+   },
+   {
+    "index": 794,
+    "card_id": 1047,
+    "flag": 1047,
+    "type": 0,
+    "species": 382,
+    "item": 0,
+    "date": 20151120
+   },
+   {
+    "index": 795,
+    "card_id": 1048,
+    "flag": 1048,
+    "type": 0,
+    "species": 383,
+    "item": 0,
+    "date": 20151120
+   },
+   {
+    "index": 796,
+    "card_id": 1049,
+    "flag": 1049,
+    "type": 0,
+    "species": 483,
+    "item": 0,
+    "date": 20151120
+   },
+   {
+    "index": 797,
+    "card_id": 1050,
+    "flag": 1050,
+    "type": 0,
+    "species": 484,
+    "item": 0,
+    "date": 20151120
+   },
+   {
+    "index": 798,
+    "card_id": 1051,
+    "flag": 1051,
+    "type": 0,
+    "species": 487,
+    "item": 0,
+    "date": 20151125
+   },
+   {
+    "index": 799,
+    "card_id": 1052,
+    "flag": 1052,
+    "type": 0,
+    "species": 646,
+    "item": 0,
+    "date": 20151120
+   },
+   {
+    "index": 800,
+    "card_id": 1053,
+    "flag": 1053,
+    "type": 0,
+    "species": 493,
+    "item": 0,
+    "date": 20151225
+   },
+   {
+    "index": 801,
+    "card_id": 1054,
+    "flag": 1054,
+    "type": 0,
+    "species": 720,
+    "item": 0,
+    "date": 20151225
+   },
+   {
+    "index": 802,
+    "card_id": 1055,
+    "flag": 1055,
+    "type": 0,
+    "species": 130,
+    "item": 0,
+    "date": 20160117
+   },
+   {
+    "index": 803,
+    "card_id": 1055,
+    "flag": 1826,
+    "type": 0,
+    "species": 130,
+    "item": 0,
+    "date": 20160117
+   },
+   {
+    "index": 804,
+    "card_id": 1058,
+    "flag": 1058,
+    "type": 0,
+    "species": 151,
+    "item": 0,
+    "date": 20160228
+   }
+  ]
+ }
+}
