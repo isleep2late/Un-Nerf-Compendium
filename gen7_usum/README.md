@@ -66,8 +66,7 @@ Both archives grow (a/0/9/2 by about 2 KB, the zone archive by a few hundred byt
 `complete_unnerf.py` now rebuilds the RomFS when a file changes size (moving the data and recomputing every hash
 level; with no edits the rebuilt RomFS is byte-identical to the dump's). Files: `all/romfs_ext/a/0/9/2.bps`, the
 zone archive's `all` patch (encounters plus Hala), `features/choices.a-0-9-2.bps`, `features/choices.<zone>.bps`
-(Hala zone script alone). Not done: the Master Ball again; Type: Null and Cosmog
-are single gifts.
+(Hala zone script alone). The Master Ball, Type: Null and the second Cosmog: see "Repeat gifts" below (2026-12-09).
 
 Fossils (2026-12-08, same `a/0/9/2` patches): the fossil seller (global script 623, text 531: "Only one per customer") lists all ten fossils in both versions (Ultra Sun alone: Skull, Cover, Helix, Claw, Jaw; Ultra Moon alone: Plume, Armor, Dome, Root, Sail). Retail adds five rows after a `RomGetVersion() == 32` test and five after `== 33`; both tests become `CONST.P.pri 1` (one word each). Each fossil is still one per save (its own flag). An 11-row list has not been seen on screen. Builder: `block-sources/3ds-gen6-7/builders/takeall-gen7/fossil7.py`.
 
@@ -132,6 +131,45 @@ Not checked: a boot, the deliveryman's talk on screen, the legality of a Pokemon
 | Ultra Moon 1.0 | `0x4519B0` | `0x38107C` | `0x5B9BA0` | `0x6E6000` | `b01b8886aae80fb2c214c77ef305aaa58ded33e8` |
 | Ultra Sun 1.2 | `0x4534F8` | `0x3820DC` | `0x5BB9C0` | `0x6E6000` | `43607b9b665f309903e51279f8bfd1762603b228` |
 | Ultra Moon 1.2 | `0x4534FC` | `0x3820DC` | `0x5BB9C0` | `0x6E6000` | `8172ec762cdeafc9f6024fe23c6dc8019c8c5d81` |
+
+
+## Repeat gifts: Type: Null, two Cosmogs, Master Ball again (UNTESTED, 2026-12-09)
+
+Part of `all` and `update-1.2` since 2026-12-09 (`.code` and the `a/0/9/2` and zone archive patches). Nobody has booted it.
+
+* **Type: Null is a recurring gift**: when Gladion's gift check (`FlagGet(654)`, global script 610) finds the gift
+  already given, the script first runs the game's own Type: Null gift call again (party or box room needed as
+  usual), then continues with the retail talk. Every talk gives one more.
+* **Two Cosmogs**: after the retail Cosmog gift (global script 628) succeeds, the script sets flag 1771, runs the same
+  gift call a second time and clears the flag. The second Cosmog is stored as the other game's Pokemon (origin Ultra
+  Moon, met at Lake of the Moone (location 144) in Ultra Sun; origin Ultra Sun, Lake of the Sunne (142) in Ultra
+  Moon), so PKHeX sees it as caught by the other game. Cosmoem's version evolution (`LevelUpVersion`, level 53) now
+  checks the parity of the Pokemon's own origin instead of the cartridge, so the first Cosmog becomes this game's
+  legendary and the second the other one: Solgaleo and Lunala in one save.
+* **Master Ball again**: the first time Hala gives you one of the other starters (take every choice, zone script and
+  the global copies 67, 68, 111, 125, 752), one Master Ball is added to the bag (flag 1770, once per save). It is
+  added quietly (no message), and not at all when the bag cannot take it.
+* `.code`: the catch-every origin setters (the gift setter after the Pokemon is built and the five keep sites) go
+  through a cave that, for Cosmog with flag 1771 set, sets the other version and met location
+  (`CoreParam` met-location setter found by signature); everything else falls through to the old call.
+* Builder: `block-sources/3ds-gen6-7/builders/takeall-gen7/more7/` (`more7.py --romfs <clean romfs dir> --work <dir>`
+  applies on top of the current default and refuses to run twice; `cosmog7.s` is the cave; `ut_more7.py` the check).
+
+Checked (static): `ut_more7.py` runs the cave and the patched evolution check in Unicorn on all four `.code` files:
+52 cases each, 0 bad (Cosmog with and without the flag, other species, each origin; evolution for versions 30-33
+against arguments 30-33). PKHeX (Cosmog static encounter): origin Ultra Moon is accepted only at location 144 and
+origin Ultra Sun only at 142, which is what the cave writes. Every patch round-trips on the clean files.
+Not checked: a boot, Gladion's and the altar's scenes run twice.
+
+| code | gift setter | cave | met-location setter | evolution check | `.code` SHA-1 after the patch |
+|---|---|---|---|---|---|
+| Ultra Sun 1.0 | `0x397830` | `0x5B9CC0` | `0x32185C` | `0x4AC830` | `b9578f46ece2588c7cd718beb7d2a53e08c114d1` |
+| Ultra Moon 1.0 | `0x397830` | `0x5B9CD0` | `0x32185C` | `0x4AC838` | `3cf503ed4315061c6ef0dd14c5902607c4ca6b54` |
+| Ultra Sun 1.2 | `0x398B7C` | `0x5BBAF0` | `0x321F80` | `0x4AE3E0` | `2cfa0442c610e683a0354637824a1249c91d0880` |
+| Ultra Moon 1.2 | `0x398B7C` | `0x5BBAF0` | `0x321F80` | `0x4AE3E0` | `76fa4ee3113c5db3441e57708c5dedb6b2576576` |
+
+`a/0/9/2` after the patch: 1.0 `df29924d938686c378c71e30dbc896891fcb9b5f`, 1.2 `fc85e04dee06bbed89aaa3e5466ced8e780d5de9`;
+zone archive: Ultra Sun `4b6c8066931464662d63966e9122d567474b3394`, Ultra Moon `5468054ab5a1bb43d17a9502054576f681c3b3eb`.
 
 ## Untested post-game draft (2026-12-01)
 
