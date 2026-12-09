@@ -118,6 +118,10 @@ have not received yet, picked at random, then asks again until you say No or not
 - 81 events per game. They are the real Sword/Shield distributions (wc8 cards), built ahead of time with PKHeX from its own event
   database. The list is in `block-sources/switch/builders/postgame/switch-gen89/swsh-pcevents/data/events_<game>.tsv`. The Dialga card
   is Shield only and the Palkia card is Sword only, as the real cards were.
+- Plus 7 Pokémon that neither game has in the wild, in raids or as a gift (only HOME brought them in): Kanto Farfetch'd, Kanto
+  Corsola, Treecko, Torchic, Mudkip, Kanto Zigzagoon and West Sea Shellos. Each comes as a level 1 Pokémon hatched in your game
+  (Poké Ball, Nursery egg, your name and ID, random PID), which is how the game itself makes them when you breed one.
+  Shellos evolves into West Sea Gastrodon. 88 deliveries per game in all.
 - Gifts that only Pokémon HOME could deliver (the 9000 series) are left out: they need a HOME tracker and would not be legal without one.
 - A gift goes to the party, or to the first free Box slot when the party is full. When party and Boxes are full it gives nothing, marks
   nothing and shows the game's "Boxes are full" line.
@@ -132,8 +136,8 @@ Parts: `pcevents/<title id>/exefs/subsdk9` (the LIVE module with the event build
 module grew) and `pcevents/pokemoncenter.amx.bps` (apply to your clean `romfs/bin/script/amx/pokemoncenter.amx`, the same file in
 both games). In the unified pchtxt, `PcEvents` needs `LiveCore` and `exefs/subsdk9`.
 
-Proof (host only, nothing was booted): the module's builder and encryption were compiled for the PC and compared with PKHeX for all 81
-events of each game, byte for byte (`test/host_test.c`); PKHeX judges every gift legal for 3 different trainers and 4 random seeds
+Proof (host only, nothing was booted): the module's builder and encryption were compiled for the PC and compared with PKHeX for all 88
+deliveries of each game, byte for byte (`test/host_test.c`); PKHeX judges every gift legal for 3 different trainers and 4 random seeds
 each (`gen/Program.cs`); the script change runs in b3's stub interpreter for yes, no, party full, Boxes full and nothing left
 (`test/test_amx.py`). Built by `swsh-pcevents/build.sh`.
 
@@ -149,6 +153,11 @@ full" line with nothing given when both are full. No flag or work value is writt
 same name in `romfs/bin/script/amx/` (the same files in Sword and Shield). Proof (host only): `swsh-recurgifts/test_recur.py` in
 b3's stub interpreter: no offer before the first gift, Yes gives one, No gives nothing, full Boxes give nothing. Built by
 `swsh-recurgifts/build.sh`.
+
+## Boot test
+
+Not done for any of the UNTESTED parts above: this PC has no Switch emulator build (only 3DS, DS and GB/GBA emulators), so a
+boot smoke test was not possible here. The earlier exefs parts were confirmed on Eden v0.2.0 by the owner.
 
 ## Install (Eden / Yuzu LayeredFS)
 

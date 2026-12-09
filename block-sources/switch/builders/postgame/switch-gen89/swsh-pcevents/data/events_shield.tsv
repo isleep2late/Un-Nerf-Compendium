@@ -6,7 +6,7 @@
 -	9002	Squirtle	SKIP Memory:TransferHandlerFlagRequired; Encounter:TransferTrackerMissing enc=WC8
 -	9003	Pikachu	SKIP Encounter:EncGiftNotFound; Fateful:FatefulInvalid enc=EncounterInvalid
 -	9003	Pikachu	SKIP Encounter:TransferTrackerMissing enc=WC8
--	9004	Magearna	SKIP Encounter:EncGiftNotFound; Ribbon:RibbonsInvalid_0; Fateful:FatefulInvalid enc=EncounterInvalid
+-	9004	Magearna	SKIP Encounter:EncGiftNotFound; Ribbon:FirstComplex; Fateful:FatefulInvalid enc=EncounterInvalid
 -	9004	Magearna	SKIP Memory:TransferHandlerFlagRequired; Encounter:TransferTrackerMissing enc=WC8
 -	9005	Eevee	SKIP Encounter:EncGiftNotFound; Fateful:FatefulInvalid enc=EncounterInvalid
 -	9005	Eevee	SKIP Memory:TransferHandlerFlagRequired; Encounter:TransferTrackerMissing enc=WC8
@@ -17,11 +17,12 @@
 -	9008	Grookey	SKIP Encounter:EncGiftNotFound; Fateful:FatefulInvalid enc=EncounterInvalid
 -	9009	Scorbunny	SKIP Encounter:EncGiftNotFound; Fateful:FatefulInvalid enc=EncounterInvalid
 -	9010	Sobble	SKIP Encounter:EncGiftNotFound; Fateful:FatefulInvalid enc=EncounterInvalid
--	9011	Zeraora	SKIP Encounter:EncGiftNotFound; Ribbon:RibbonsInvalid_0; Fateful:FatefulInvalid enc=EncounterInvalid
--	9012	Melmetal	SKIP Encounter:EncGiftNotFound; Ribbon:RibbonsInvalid_0; Misc:StatGigantamaxInvalid enc=EncounterInvalid
--	9013	Bulbasaur	SKIP Encounter:EncGiftNotFound; Ribbon:RibbonsInvalid_0; Misc:StatGigantamaxInvalid enc=EncounterInvalid
--	9014	Squirtle	SKIP Encounter:EncGiftNotFound; Ribbon:RibbonsInvalid_0; Misc:StatGigantamaxInvalid enc=EncounterInvalid
+-	9011	Zeraora	SKIP Encounter:EncGiftNotFound; Ribbon:FirstComplex; Fateful:FatefulInvalid enc=EncounterInvalid
+-	9012	Melmetal	SKIP Encounter:EncGiftNotFound; Ribbon:FirstComplex; Misc:StatGigantamaxInvalid enc=EncounterInvalid
+-	9013	Bulbasaur	SKIP Encounter:EncGiftNotFound; Ribbon:FirstComplex; Misc:StatGigantamaxInvalid enc=EncounterInvalid
+-	9014	Squirtle	SKIP Encounter:EncGiftNotFound; Ribbon:FirstComplex; Misc:StatGigantamaxInvalid enc=EncounterInvalid
 -	9029	Keldeo	SKIP Encounter:TransferTrackerMissing enc=WC8
+-	9036	Celebi	SKIP not for SH
 0	101	Eevee	form 0	Lv 5	OT ポケセン	shiny Never	flags 0x02	lang English	Happy Birthday!
 1	101	Eevee	form 0	Lv 5	OT ポケセン	shiny FixedValue	flags 0x42	lang English	Happy Birthday!
 2	101	Pikachu	form 0	Lv 5	OT ポケセン	shiny Never	flags 0x02	lang English	Happy Birthday!
@@ -104,4 +105,10 @@
 78	1	Moltres	form 1	Lv 70	OT Armor	shiny AlwaysSquare	flags 0x32	lang English	Shiny Moltres Gift
 79	1	Articuno	form 1	Lv 70	OT Crown	shiny AlwaysSquare	flags 0x32	lang English	Shiny Articuno Gift
 80	1	Zapdos	form 1	Lv 70	OT Wild	shiny AlwaysSquare	flags 0x32	lang English	Shiny Zapdos Gift
--	9036	Celebi	SKIP not for SH
+81	egg	Farfetch’d	form 0	Lv 1	OT (player)	shiny Random	flags 0x13	lang English	bred in this game (HOME-only species)
+82	egg	Corsola	form 0	Lv 1	OT (player)	shiny Random	flags 0x13	lang English	bred in this game (HOME-only species)
+83	egg	Treecko	form 0	Lv 1	OT (player)	shiny Random	flags 0x13	lang English	bred in this game (HOME-only species)
+84	egg	Torchic	form 0	Lv 1	OT (player)	shiny Random	flags 0x13	lang English	bred in this game (HOME-only species)
+85	egg	Mudkip	form 0	Lv 1	OT (player)	shiny Random	flags 0x13	lang English	bred in this game (HOME-only species)
+86	egg	Zigzagoon	form 0	Lv 1	OT (player)	shiny Random	flags 0x13	lang English	bred in this game (HOME-only species)
+87	egg	Shellos	form 0	Lv 1	OT (player)	shiny Random	flags 0x13	lang English	bred in this game (HOME-only species)

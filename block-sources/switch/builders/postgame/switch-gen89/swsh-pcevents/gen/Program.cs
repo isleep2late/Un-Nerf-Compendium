@@ -74,6 +74,32 @@ foreach (var gv in new[] { GameVersion.SW, GameVersion.SH })
         tsv.Add($"{idx}\t{w.CardID}\t{S.Species[good.Species]}\tform {good.Form}\tLv {good.CurrentLevel}\tOT {((gflags & 1) != 0 ? "(player)" : good.OriginalTrainerName)}\tshiny {w.PIDType}\tflags 0x{gflags:X2}\tlang {glang}\t{w.CardTitle}");
         idx++;
     }
+    foreach (var (sp, fm) in new (ushort, byte)[] { (83, 0), (222, 0), (252, 0), (255, 0), (258, 0), (263, 0), (422, 0) })
+    {
+        var enc = new EncounterEgg8(sp, fm, gv);
+        var a = Mk(gv, "isltwo", 12345, 54321, 0, LanguageID.English);
+        var pa = enc.ConvertToPKM(a);
+        pa.ResetPartyStats(); pa.Stat_HPCurrent = pa.Stat_HPMax; pa.RefreshChecksum();
+        int flags = 1 | 2 | (1 << 4);
+        var tm = pa.Data.ToArray();
+        bool ok = true; string why = "";
+        foreach (var t in new ITrainerInfo[] { Mk(gv, "Tester", 4242, 777, 1, LanguageID.English), Mk(gv, "サトシ", 60001, 11, 0, LanguageID.Japanese), Mk(gv, "ABCDEFGHIJKL", 1, 65535, 1, LanguageID.German) })
+            for (int k = 0; k < 4 && ok; k++)
+            {
+                var pk = Apply(tm, flags, t, R32(), R32());
+                var la = new LegalityAnalysis(pk);
+                if (!la.Valid) { ok = false; why = string.Join("; ", la.Results.Where(r => !r.Valid).Select(r => r.Identifier + ":" + r.Result).Take(3)); }
+            }
+        if (!ok) { skipped++; tsv.Add($"-\tegg\t{S.Species[sp]}\tSKIP {why}"); continue; }
+        var rec = new byte[0x160];
+        BitConverter.GetBytes((ushort)flags).CopyTo(rec, 0);
+        BitConverter.GetBytes(sp).CopyTo(rec, 2);
+        rec[6] = fm; rec[7] = (byte)LanguageID.English;
+        tm.CopyTo(rec, 8);
+        recs.Add(rec);
+        tsv.Add($"{idx}\tegg\t{S.Species[sp]}\tform {fm}\tLv 1\tOT (player)\tshiny Random\tflags 0x{flags:X2}\tlang English\tbred in this game (HOME-only species)");
+        idx++;
+    }
     var name = gv == GameVersion.SW ? "sword" : "shield";
     using (var f = File.Create(Path.Combine(outDir, $"events_{name}.bin")))
     {
