@@ -156,7 +156,9 @@ retail code keep it. PKHeX legality: 84 of 84 placements (field slots and underg
 with the other version as origin, and all 84 are illegal with the host version (negative control).
 Re-applied to the clean 1.3.0 dump (decompressed main for the IPS; gamesettings and ugdata for the script): clean and result SHA-1 in `SHA1SUMS-unc-default.txt`.
 
-Not covered: the version-exclusive static legendaries (Dialga/Palkia, Ramanas Park slates).
+Ramanas Park (RAMANAS block, 2026-12-09, UNTESTED in game): the hall's version doors now alternate on every entry, so each game reaches both its own rooms and the other version's (Brilliant Diamond also gets Articuno, Zapdos, Moltres and Lugia; Shining Pearl also gets Raikou, Entei, Suicune and Ho-Oh). Those 8 species were added to the catch-every table (BD 36 species, SP 34), so they carry the other version as origin; PKHeX's static encounters for them are at the same Ramanas locations (506/507) in both versions. `block-sources/.../bdsp-u/tools/catchevery_bits.py <repo>` applies the table change to `catchevery.pchtxt` (idempotent); the unified `.ips`/`unc.pchtxt` are rebuilt from it. Flag 3960 holds the door toggle.
+
+Not covered: Dialga in Shining Pearl / Palkia in Brilliant Diamond (Spear Pillar's met location differs per version, 216 vs 217, so a cross-version catch would not be legal without a location rewrite).
 
 ## Unified UNC default (UNTESTED in game, 2026-12-08)
 
@@ -170,7 +172,7 @@ One patch set per game holds every UNC feature. Built and checked on the host on
 | `romfs/Data/StreamingAssets/AssetAssistant/.../*.bps` | BPS over your clean 1.3.0 files: `Dpr/ev_script`, `Dpr/masterdatas`, `Pml/personal_masterdatas`, `DigFossil/dig/digfossilcontroller`; put each result at the same path in the LayeredFS romfs |
 | `bdsp_catch_every.py` | still run for `gamesettings` and `ugdata` (different files, no overlap) |
 
-Features: STARTERS, BOTHOPTIONS, GIFTS, LEGENDS, ROAMERS, ARCEUS, LEVEL255, EVTOTAL (1512), FACILITY255 and FACILITYHACKMONS (LIVE) at the Battle Tower, REMATCH (LIVE), GYMTEAMS, PCEVENTS, plus NoTowerClause and catch every. BDSP has no Restricted Sparring equivalent (the Battle Tower is its only solo facility).
+Features: STARTERS, BOTHOPTIONS, GIFTS, RAMANAS, LEGENDS, ROAMERS, ARCEUS, LEVEL255, EVTOTAL (1512), FACILITY255 and FACILITYHACKMONS (LIVE) at the Battle Tower, REMATCH (LIVE), GYMTEAMS, PCEVENTS, plus NoTowerClause and catch every. BDSP has no Restricted Sparring equivalent (the Battle Tower is its only solo facility).
 
 REMATCH picks its row by the leader's won-rematch counter, not by the RNG: round = min(won, 5), levels 100/100/150/200/250/255, then 255. The fallback rows are `block-sources/shared/gymteams/data/<game>/ladder.json` (tier k = team k-1); the LIVE module replaces the party at battle start and keeps the row's level.
 

@@ -15,5 +15,6 @@ BLOCKS+=(ROAMERS)
 BLOCKS+=(GIFTS)
 BLOCKS+=(GYMTEAMS)
 BLOCKS+=(PCEVENTS)
+BLOCKS+=(RAMANAS)
 HERE=$(cd "$(dirname "$0")" && pwd)
 exec "$HERE/tools/run-u.sh" build "$OUT" "${BLOCKS[@]}"

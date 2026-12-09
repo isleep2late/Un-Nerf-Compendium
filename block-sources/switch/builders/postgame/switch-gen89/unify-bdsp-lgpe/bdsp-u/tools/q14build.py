@@ -456,6 +456,18 @@ _JUMP('is2l_pcev_close')""")
     assert ix == BB.WORK_PCEV and not s.find_all(f'{c}()') == []
 
 
+def s_ramanas(b):
+    s = b.script('d10r0101'); F = BB.FLAG_RAMANAS_SWAP; lab = 'ev_d10r0101_init_change'
+    assert s.listing(lab) == ['_PM_VERSION_GET(@LOCALWORK0)', "_IFVAL_JUMP(@LOCALWORK0, 'EQ', 48, 'ev_d10r0101_door_exit_move_1')",
+                              "_IFVAL_JUMP(@LOCALWORK0, 'EQ', 49, 'ev_d10r0101_door_exit_move_2')", '_END()'], s.listing(lab)
+    s.add_label('is2l_rp_other', f"""_FLAG_RESET(#{F})
+_PM_VERSION_GET(@LOCALWORK0)
+_IFVAL_JUMP(@LOCALWORK0, 'EQ', 48, 'ev_d10r0101_door_exit_move_2')
+_IFVAL_JUMP(@LOCALWORK0, 'EQ', 49, 'ev_d10r0101_door_exit_move_1')
+_END()""")
+    s.label(lab)['Commands'][0:0] = s.cmds(f"_IF_FLAGON_JUMP(#{F}, 'is2l_rp_other')\n_FLAG_SET(#{F})")
+
+
 def patch_ev(game, K):
     b = evpatch.Bundle(retail_path(game, 'ev_script'))
     if 'STARTERS' in K: s_starters(b)
@@ -464,6 +476,7 @@ def patch_ev(game, K):
     if 'ARCEUS' in K: s_arceus(b)
     if 'GIFTS' in K: s_gifts(b)
     if 'PCEVENTS' in K: s_pcevents(b)
+    if 'RAMANAS' in K: s_ramanas(b)
     import tempfile
     with tempfile.NamedTemporaryFile(dir=os.environ.get('Q8TMP', '/tmp')) as f:
         b.save(f.name); return open(f.name, 'rb').read()
