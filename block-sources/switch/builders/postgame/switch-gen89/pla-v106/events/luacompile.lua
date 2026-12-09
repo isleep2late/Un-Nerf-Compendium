@@ -1,0 +1,10 @@
+local src_path, out_path, mode = arg[1], arg[2], arg[3] or "strip"
+local fh = assert(io.open(src_path, "rb"))
+local src = fh:read("a")
+fh:close()
+local fn = assert(load(src, "=" .. src_path, "t"))
+local out = string.dump(fn, mode == "strip")
+local oh = assert(io.open(out_path, "wb"))
+oh:write(out)
+oh:close()
+print(string.format("compiled %s -> %s (%d bytes, %s)", src_path, out_path, #out, mode))
