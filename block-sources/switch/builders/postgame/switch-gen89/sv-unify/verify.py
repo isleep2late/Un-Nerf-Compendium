@@ -84,10 +84,27 @@ def game(g, ext, clean, root, recipes, addons):
            'EvTotal': U.SU.find_one(os.path.join(U.addon_layer(g, 'EVTOTAL'), 'emulator'), '.pchtxt'),
            'LiveCore': U.SU.find_one(os.path.join(U.addon_layer(g, 'FACILITYHACKMONS'), 'emulator', t['tid'], 'is2l-unc-livegen'), '.pchtxt'),
            'LiveHook': U.SU.find_one(os.path.join(U.addon_layer(g, 'FACILITYHACKMONS'), 'emulator', t['tid'], 'is2l-unc-live'), '.pchtxt')}
+    pe = 'PCEVENTS' in m['blocks']
     for ti, _, rs in secs:
-        check(f'{g} section {ti}: rows equal its add-on pchtxt', SU.read_pchtxt(open(src[ti]).read())[1] == rs)
+        want = SU.read_pchtxt(open(src[ti]).read())[1]
+        if pe and ti == 'LiveCore':
+            diff = [(a, d, e) for (a, d), (b, e) in zip(want, rs) if d != e]
+            words = sum(1 for a, d, e in diff for k in range(0, len(d), 4) if d[k:k + 4] != e[k:k + 4])
+            check(f'{g} section LiveCore: same rows as the add-on, one instruction differs (the module data offset): {words}',
+                  [a for a, _ in want] == [a for a, _ in rs] and len(diff) == 1 and len(diff[0][1]) == len(diff[0][2]) and words == 1)
+        else:
+            check(f'{g} section {ti}: rows equal its add-on pchtxt', want == rs)
     sub = open(os.path.join(gr, 'exefs', 'subsdk9'), 'rb').read()
-    check(f'{g} subsdk9 is the FACILITYHACKMONS LIVE module', sub == open(os.path.join(U.addon_layer(g, 'FACILITYHACKMONS'), 'atmosphere', 'contents', t['tid'], 'exefs', 'subsdk9'), 'rb').read())
+    if pe:
+        pc = m['pcevents']
+        tab = open(os.path.join(U.PE, 'data', g + '.pcev'), 'rb').read()
+        check(f'{g} subsdk9 is the PCEVENTS build of the LIVE module and carries the {pc["cards"]}-card table', SU.sha1(sub) == pc['subsdk9_sha1']
+              and SU.sha1(tab) == pc['table_sha1'] and tab in sub and struct.unpack_from('<H', tab, 4)[0] == pc['cards'])
+        lua_hook = open(os.path.join(root, 'aux', g, 'pcev_lua.lua')).read()
+        r = subprocess.run([os.path.join(U.WORK, 'tools', 'lua-5.4.7', 'lua'), os.path.join(U.PE, 'test', 'mock_pcev.lua'), os.path.join(root, 'aux', g, 'pcev_lua.lua')], capture_output=True, text=True)
+        check(f'{g} PCEVENTS Lua hook mock test: {r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr[-200:]}', r.returncode == 0)
+    else:
+        check(f'{g} subsdk9 is the FACILITYHACKMONS LIVE module', sub == open(os.path.join(U.addon_layer(g, 'FACILITYHACKMONS'), 'atmosphere', 'contents', t['tid'], 'exefs', 'subsdk9'), 'rb').read())
     comb = os.path.join(U.addon_layer(g, 'COMBINED-LEVEL255+REMATCH+FACILITY255+FACILITYHACKMONS'), 'atmosphere', 'contents', t['tid'])
     aux = os.path.join(root, 'aux', g)
     for tg, f in ((U.P_TRD, 'trdata_stock.bin'), (U.P_DYN, 'dyn_retail_hook.bin')):

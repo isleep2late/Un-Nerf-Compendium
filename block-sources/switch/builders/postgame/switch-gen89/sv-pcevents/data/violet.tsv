@@ -1,0 +1,82 @@
+index	card_id	species_id	species	form	level	shiny	flags	language	ot	ec	title
+0	1	669	Flabébé	3	5	Never	4	2	PokéCenter	1B8503B9	Happy Birthday!
+1	1	669	Flabébé	2	5	Never	4	2	PokéCenter	D2A26C5C	Happy Birthday!
+2	1	669	Flabébé	0	5	Never	4	2	PokéCenter	990F2DED	Happy Birthday!
+3	1	669	Flabébé	4	5	Never	4	2	PokéCenter	A50CF9B0	Happy Birthday!
+4	1	669	Flabébé	1	5	Never	4	2	PokéCenter	C5FDA172	Happy Birthday!
+5	6	130	Gyarados	0	20	Never	19	2	IS2L	EAC36730	Ground Tera Type Gyarados Gift
+6	24	861	Grimmsnarl	0	50	AlwaysSquare	4	2	Nontaro	D6D605B6	Nontaro’s Grimmsnarl Gift
+7	25	25	Pikachu	0	25	Never	4	2	ポケセン	3977124F	ポケセン’s Pikachu Gift
+8	28	437	Bronzong	0	50	Never	4	2	そらみつ	F2382F65	そらみつ’s Bronzong Gift
+9	31	935	Charcadet	0	5	Never	4	2	PokéCenter	3C990DBD	Happy Birthday!
+10	31	921	Pawmi	0	5	Never	4	2	PokéCenter	A5C0E52E	Happy Birthday!
+11	36	1006	Iron Valiant	0	75	Never	4	2	コロコロ	8ADF3DA2	Iron Valiant Gift
+12	36	1005	Roaring Moon	0	75	Never	4	2	コロコロ	ED258B17	Roaring Moon Gift
+13	38	986	Brute Bonnet	0	75	Never	4	2	コロコロ	1800B936	Brute Bonnet Gift
+14	38	987	Flutter Mane	0	75	Never	4	2	コロコロ	254B511A	Flutter Mane Gift
+15	38	992	Iron Hands	0	75	Never	4	2	コロコロ	4D2BC982	Iron Hands Gift
+16	38	993	Iron Jugulis	0	75	Never	4	2	コロコロ	5FF7B819	Iron Jugulis Gift
+17	38	995	Iron Thorns	0	75	Never	4	2	コロコロ	D01386D6	Iron Thorns Gift
+18	38	985	Scream Tail	0	75	Never	4	2	コロコロ	2F33395C	Scream Tail Gift
+19	48	143	Snorlax	0	20	Never	4	2	プロカビ	B3399A3D	プロカビ’s Snorlax Gift
+20	49	663	Talonflame	0	50	Never	4	2	ナーク	8685F585	ナーク’s Talonflame Gift
+21	50	133	Eevee	0	10	Never	19	2	IS2L	FDE137D3	Eevee Gift
+22	52	130	Gyarados	0	50	Never	4	2	Sophia	064A6F4C	Sophia’s Gyarados Gift
+23	54	647	Keldeo	0	50	Never	4	2	だいさくせん	3C0EE836	Mythical Pokémon Keldeo Gift
+24	55	893	Zarude	0	50	Never	4	2	だいさくせん	BF741C0C	Mythical Pokémon Zarude Gift
+25	56	386	Deoxys	0	50	Never	4	2	だいさくせん	29F9FCA1	Mythical Pokémon Deoxys Gift
+26	62	924	Tandemaus	0	5	Never	4	2	PokéCenter	EA9F834E	Happy Birthday!
+27	66	812	Rillaboom	0	50	Never	4	2	Wei Chyr	20066FC4	Wei Chyr’s Rillaboom Gift
+28	67	987	Flutter Mane	0	50	Never	4	2	ヒュウマ	07FCC9A6	ヒュウマ’s Flutter Mane Gift
+29	68	591	Amoonguss	0	50	Never	4	2	レイ	8487044A	レイ’s Amoonguss Gift
+30	70	926	Fidough	0	5	Never	4	2	PokéCenter	A37BEEA8	Happy Birthday!
+31	501	934	Garganacl	0	50	Never	4	2	Jiseok	471D73AB	Jiseok’s Garganacl Gift
+32	502	915	Lechonk	0	15	Never	19	2	IS2L	A840F06C	Flying Tera Type Lechonk Gift
+33	503	964	Palafin	0	50	Never	4	2	Gavin	E633C2A2	Gavin’s Palafin Gift
+34	504	59	Arcanine	0	50	AlwaysStar	4	2	Paul	4E4E6ED0	Paul’s Arcanine Gift
+35	505	978	Tatsugiri	2	50	Never	4	2	Worlds23	9EA965CF	Tatsugiri (Stretchy) Gift
+36	506	423	Gastrodon	1	50	Never	4	2	Eduardo	8CA7AA64	Eduardo’s Gastrodon Gift
+37	507	778	Mimikyu	0	25	Never	4	2	Trixie	7B76B13C	Electric Tera Type Mimikyu Gift
+38	508	887	Dragapult	0	50	Never	4	2	Alex	501BB92D	Alex’s Dragapult Gift
+39	509	992	Iron Hands	0	50	Never	4	2	Marco	84DC80E1	Marco’s Iron Hands Gift
+40	510	233	Porygon2	0	50	Never	4	2	Nils	D029BFAE	Nils’s Porygon2 Gift
+41	511	762	Steenee	0	50	Never	4	2	Worlds24	526AF66B	Steenee with Celebrate Gift
+42	512	700	Sylveon	0	50	Never	4	2	トモヤ	F3611FB7	トモヤ’s Sylveon Gift
+43	513	279	Pelipper	0	50	AlwaysSquare	4	2	Patrick​	2FE5ADF0	Patrick​’s Pelipper Gift
+44	514	133	Eevee	0	25	Never	4	2	POKEMONDAY25	F4709159	Flying Tera Type Eevee Gift
+45	519	189	Jumpluff	0	50	Never	4	2	Marco	4D627D4B	Marco’s Jumpluff Gift
+46	523	727	Incineroar	0	50	Never	4	2	Wolfe	D54340F7	Wolfe’s Incineroar Gift
+47	524	948	Toedscool	0	50	Never	4	2	Worlds25	DD87B0AC	Worlds25’s Toedscool Gift
+48	525	981	Farigiraf	0	50	Never	4	2	Luca	C5AB31A1	Luca’s Farigiraf Gift
+49	526	547	Whimsicott	0	50	Never	4	2	Federico	02CB3E0D	Federico’s Whimsicott Gift
+50	527	157	Typhlosion	1	50	Never	4	2	キヌガワ	8D232740	キヌガワ’s Typhlosion Gift
+51	1002	172	Pichu	0	30	AlwaysSquare	4	2	미케나	1AC78E1E	Shiny Pichu Gift
+52	1003	437	Bronzong	0	50	Never	4	2	기신	8F69B94A	기신’s Bronzong Gift
+53	1005	423	Gastrodon	1	50	Never	4	2	정원석	74AB2A6C	정원석’s Gastrodon Gift
+54	1006	926	Fidough	0	5	Never	4	2	포켓몬스토어	40FB7874	Fidough Gift
+55	1007	998	Baxcalibur	0	54	Never	4	2	윈터페스타	650C4049	Baxcalibur Gift
+56	1008	987	Flutter Mane	0	50	Never	4	2	신여명	946C59FC	신여명’s Flutter Mane Gift
+57	1010	448	Lucario	0	50	Never	4	2	아론	E6C2A574	아론’s Lucario Gift
+58	1011	647	Keldeo	0	50	Never	4	2	대작전	899CC819	Mythical Pokémon Keldeo Gift
+59	1012	893	Zarude	0	50	Never	4	2	대작전	38DF7179	Mythical Pokémon Zarude Gift
+60	1013	386	Deoxys	0	50	Never	4	2	대작전	AF83F777	Mythical Pokémon Deoxys Gift
+61	1019	132	Ditto	0	30	Never	4	2	포켓몬타운	A03B42D9	Ditto Gift
+62	1020	233	Porygon2	0	50	Never	4	2	홍주영	2DDA6A19	홍주영’s Porygon2 Gift
+63	1501	25	Pikachu	0	5	Never	19	2	IS2L	170AE62F	Flying Tera Type Pikachu Gift
+64	1513	571	Zoroark	1	50	Never	19	2	IS2L	B0CC5D8B	Zoroark (Hisui) Gift
+65	1521	151	Mew	0	5	Never	19	2	IS2L	9DA6DC19	Mythical Pokémon Mew Gift
+66	1522	6	Charizard	0	50	Never	19	2	IS2L	F1D64E3E	Dark Tera Type Charizard Gift
+67	1524	975	Cetitan	0	50	Never	4	2	Glaseado	C73AD185	Cetitan Gift
+68	1526	966	Revavroom	0	50	Never	4	2	Team Star	87B44DBB	Revavroom Gift
+69	1527	999	Gimmighoul	0	20	Never	4	2	Paldea	E9C596AC	Gimmighoul Gift
+70	1529	491	Darkrai	0	50	Never	19	2	IS2L	F0915B2A	Mythical Pokémon Darkrai Gift
+71	1530	448	Lucario	0	75	AlwaysSquare	11	2	IS2L	D0E01F19	Shiny Lucario Gift
+72	1534	923	Pawmot	0	20	Never	4	2	YOASOBI	B21B4801	YOASOBI’s Pawmot Gift
+73	1535	906	Sprigatito	0	5	Never	4	2	Liko	9C33F631	Liko’s Sprigatito Gift
+74	1536	912	Quaxly	0	5	Never	4	2	Dot	E00E0257	Dot’s Quaxly Gift
+75	1537	909	Fuecoco	0	5	Never	4	2	Roy	8339BE67	Roy’s Fuecoco Gift
+76	1540	1007	Koraidon	0	100	AlwaysStar	4	2	Paldea	41BEA5F3	Shiny Koraidon Gift
+77	1542	1001	Wo-Chien	0	75	AlwaysStar	4	2	Paldea	8CC7060C	Shiny Wo-Chien Gift
+78	1544	1002	Chien-Pao	0	75	AlwaysStar	4	2	Paldea	E0F941A2	Shiny Chien-Pao Gift
+79	1546	1003	Ting-Lu	0	75	AlwaysStar	4	2	Paldea	9AFB772A	Shiny Ting-Lu Gift
+80	1548	1004	Chi-Yu	0	75	AlwaysStar	4	2	Paldea	181C9541	Shiny Chi-Yu Gift

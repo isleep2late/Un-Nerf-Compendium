@@ -20,9 +20,10 @@ GAMES = {
     'scarlet': dict(tid='0100A3D008C5C000', bid='421C5411B487EB4D049DD065FEC9547773E8E598', ver='3.0.1'),
     'violet': dict(tid='01008F6008C5E000', bid='709BFD66115298640155FCC4979DBA151C7CC79A', ver='3.0.1'),
 }
-ALL_BLOCKS = ['DENERF', 'CATCHEVERY', 'B3', 'LEVEL255', 'EVTOTAL', 'REMATCH', 'FACILITY255', 'FACILITYHACKMONS', 'GYMTEAMS']
+ALL_BLOCKS = ['DENERF', 'CATCHEVERY', 'B3', 'LEVEL255', 'EVTOTAL', 'REMATCH', 'FACILITY255', 'FACILITYHACKMONS', 'GYMTEAMS', 'PCEVENTS']
+PE = os.path.join(SG, 'sv-pcevents')
 TITLES = {'LEVEL255': 'Level255', 'EVTOTAL': 'EvTotal', 'LIVECORE': 'LiveCore', 'LIVEHOOK': 'LiveHook'}
-REQUIRES = {'FACILITY255': ['LEVEL255'], 'REMATCH': ['LEVEL255', 'FACILITYHACKMONS'], 'GYMTEAMS': ['LEVEL255']}
+REQUIRES = {'FACILITY255': ['LEVEL255'], 'REMATCH': ['LEVEL255', 'FACILITYHACKMONS'], 'GYMTEAMS': ['LEVEL255'], 'PCEVENTS': ['B3', 'FACILITYHACKMONS']}
 
 P_PERSONAL = 'romfs/avalon/data/personal_array.bin'
 P_POKEDATA = ['romfs/world/data/encount/pokedata/pokedata/pokedata_array.bin',
@@ -150,6 +151,26 @@ def b_live(B):
     B.extra_exefs['subsdk9'] = open(os.path.join(lay, 'atmosphere', 'contents', B.tid, 'exefs', 'subsdk9'), 'rb').read()
 
 
+def b_pcevents(B):
+    p = os.path.join(PE, 'tools')
+    if p not in sys.path:
+        sys.path.insert(0, p)
+    import build_pcev as BP
+    r = BP.build_core(B.game, os.path.join(B.tmp, 'pcev'))
+    keys = [k for k, _ in B.sections]
+    i, j = keys.index('LIVECORE'), keys.index('LIVEHOOK')
+    assert [a for a, _ in B.sections[i][1]] == [a for a, _ in r['core']]
+    assert [(a, bytes(d)) for a, d in B.sections[j][1]] == r['hooks']
+    B.notes['pcev_core_retail'] = [(a, bytes(d)) for a, d in B.sections[i][1]]
+    B.sections[i] = ('LIVECORE', r['core'])
+    B.extra_exefs['subsdk9'] = r['subsdk9']
+    B.notes['pcev_lua'] = BP.lua_hook(B.game)
+    tab = open(BP.table_path(B.game), 'rb').read()
+    B.notes['pcev'] = {'cards': len(BP.cards(B.game)), 'table_sha1': SU.sha1(tab), 'subsdk9_sha1': SU.sha1(r['subsdk9']),
+                       'static': '0x%X' % BP.PE_STATIC, 'text_size': '0x%X' % BP.TEXT_SIZE, 'blob': r['facts']['blob']['size'],
+                       'core_rows_changed': sum(1 for (a, d), (b, e) in zip(B.notes['pcev_core_retail'], r['core']) if d != e)}
+
+
 def battle_romfs(B, gym):
     S, Q = z2()
     blocks = [b for b in ('LEVEL255', 'REMATCH', 'FACILITY255', 'FACILITYHACKMONS') if b in B.blocks]
@@ -191,7 +212,10 @@ def battle_romfs(B, gym):
     b3blua = os.path.join(WORK, 'sv-work', 'build-sv-b3-20261202', 'main_dynamic.blua')
     assert open(b3blua, 'rb').read() == B.files[P_DYN]
     B.notes['dyn_retail_hook'] = Q.sv_main_dynamic(hook_retail)
-    B.put('REMATCH+FACILITYHACKMONS', P_DYN, Q.sv_main_dynamic(hook), chain=True)
+    if 'pcev_lua' in B.notes:
+        B.put('REMATCH+FACILITYHACKMONS+PCEVENTS', P_DYN, Q.sv_main_dynamic(B.notes['pcev_lua'] + hook), chain=True)
+    else:
+        B.put('REMATCH+FACILITYHACKMONS', P_DYN, Q.sv_main_dynamic(hook), chain=True)
 
 
 def build(game, ext, blocks, out, recipe_dir, tag, tmp):
@@ -206,6 +230,7 @@ def build(game, ext, blocks, out, recipe_dir, tag, tmp):
     if 'LEVEL255' in blocks: b_exefs(B, 'LEVEL255')
     if 'EVTOTAL' in blocks: b_exefs(B, 'EVTOTAL')
     if 'FACILITYHACKMONS' in blocks: b_live(B)
+    if 'PCEVENTS' in blocks: b_pcevents(B)
     if {'REMATCH', 'FACILITYHACKMONS', 'FACILITY255'} & set(blocks):
         assert 'B3' in blocks
         battle_romfs(B, 'GYMTEAMS' in blocks)
@@ -221,7 +246,7 @@ def build(game, ext, blocks, out, recipe_dir, tag, tmp):
     man = {'game': game, 'title_id': B.tid, 'build_id': B.bid, 'blocks': blocks,
            'main': {'clean_sha1': SU.sha1(bytes(img)), 'result_sha1': SU.sha1(bytes(pimg)), 'rows': n},
            'sections': [{'title': TITLES[k], 'block': k, 'rows': len(r), 'bytes': sum(len(d) for _, d in r)} for k, r in B.sections],
-           'exefs': {}, 'romfs': {}, 'gym': B.notes.get('gym', {}), 'gym_not_written': {k: v for k, v in GYM_HOOKED.items()} if 'GYMTEAMS' in blocks else {}}
+           'exefs': {}, 'romfs': {}, 'pcevents': B.notes.get('pcev', {}), 'gym': B.notes.get('gym', {}), 'gym_not_written': {k: v for k, v in GYM_HOOKED.items()} if 'GYMTEAMS' in blocks else {}}
     ex = os.path.join(root, 'exefs')
     os.makedirs(ex)
     titled = [(k, r) for k, r in B.sections]
@@ -280,7 +305,7 @@ def build(game, ext, blocks, out, recipe_dir, tag, tmp):
         man['recipe'] = {'name': zn, 'sha1': SU.sha1(zb), 'sha256': SU.sha256(zb), 'size': len(zb)}
     aux = os.path.join(out, 'aux', game)
     os.makedirs(aux, exist_ok=True)
-    for k in ('hook', 'hook_retail'):
+    for k in ('hook', 'hook_retail', 'pcev_lua'):
         if k in B.notes:
             open(os.path.join(aux, k + '.lua'), 'w').write(B.notes[k])
     for k in ('trdata_stock', 'dyn_retail_hook'):
@@ -312,7 +337,7 @@ def main():
     ap.add_argument('--clean', required=True)
     ap.add_argument('--out', required=True)
     ap.add_argument('--recipes')
-    ap.add_argument('--tag', default='unify-20261208')
+    ap.add_argument('--tag', default='unify-20261209')
     ap.add_argument('--game', action='append')
     ap.add_argument('blocks', nargs='+')
     a = ap.parse_args()

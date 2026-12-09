@@ -15,5 +15,6 @@ BLOCKS+=(REMATCH)
 BLOCKS+=(FACILITY255)
 BLOCKS+=(FACILITYHACKMONS)
 BLOCKS+=(GYMTEAMS)
+BLOCKS+=(PCEVENTS)
 export PATH=$HOME/.dotnet:$PATH TMPDIR="${TMPDIR:-/tmp}"
 PYTHONPATH="$WORK/tools/scripts:$WORK/caps/tools" python3 unify.py --extract "$WORK/extract" --clean "$CLEAN" --out "$OUT" --recipes "$REC" "${BLOCKS[@]}"
