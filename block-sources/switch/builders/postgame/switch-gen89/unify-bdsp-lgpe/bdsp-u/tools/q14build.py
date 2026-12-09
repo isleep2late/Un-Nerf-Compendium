@@ -16,6 +16,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(Q8), 'caps', 'tools'))
 import bdsp_blocks as BB
 import evpatch
 import a64, nso, apply as ipsapply
+import pcevents
 
 GAMES = {
     'bd': {'tid': '0100000011D90000', 'name': 'Brilliant Diamond', 'rm': 'brilliantdiamond', 'base_dir': 'BrilliantDiamond'},
@@ -68,6 +69,7 @@ def recipe_rows(game, block):
 
 def _recipe_rows(game, block):
     img, segs, bid = image(game)
+    if block == 'PCEVENTS': return pcevents.rows(sys.modules[__name__], game), bid
     bimg = image('bd')[0]
     rows = []
     for a, text in BB.CODE[block]:
@@ -150,6 +152,24 @@ def patch_masterdatas(game, K):
         row = [r for r in t['Data'] if r['ID'] == 'D27R0101_KABAN_02']; assert len(row) == 1
         row[0]['TalkLabel'] = 'ev_d27r0101_is2l_kaban'; row[0]['Work'] = BB.FLAG_KABAN
         o.save_typetree(t)
+    if 'PCEVENTS' in K:
+        n = 0
+        for name in sorted(objs):
+            if not (name.startswith('PlaceData_') and name.endswith('PC0101')): continue
+            o = objs[name]; t = o.read_typetree(); D = t['Data']
+            nurse = [r for r in D if r['ObjectGraphicIndex'] == BB.PCEV_NURSE_GRAPHIC]; assert len(nurse) == 1, name
+            busy = set()
+            for r in D:
+                if r['ObjectGraphicIndex'] < 0: continue
+                x, y = r['Position']['x'], r['Position']['y']; mx, my = int(r['MoveLimit']['x']), int(r['MoveLimit']['y'])
+                busy |= {(x + dx, y + dy) for dx in range(-mx - 1, mx + 2) for dy in range(-my - 1, my + 2)}
+            spot = [p for p in BB.PCEV_SPOTS if p not in busy]; assert spot, name
+            row = copy.deepcopy(nurse[0])
+            row.update({'ID': name[len('PlaceData_'):] + '_IS2L_PCEV', 'ObjectGraphicIndex': BB.PCEV_GRAPHIC,
+                        'Position': {'x': float(spot[0][0]), 'y': float(spot[0][1])}, 'TalkLabel': BB.PCEV_LABEL,
+                        'TalkToRange': 1.25, 'MoveCode': 0, 'Rotation': 0})
+            D.append(row); o.save_typetree(t); n += 1
+        assert n == BB.PCEV_CENTERS, n
     if 'GYMTEAMS' in K:
         en = trainer_enum(); G = {L['key']: L for L in gym(game)['leaders']}
         lvl = BB.GYM_LEVEL if 'LEVEL255' in K else BB.GYM_LEVEL_NO_LEVEL255
@@ -399,6 +419,86 @@ def s_gifts(b):
     s.insert_after(HOF[1], HOF[2], blk)
 
 
+def s_pcevents(b):
+    s = b.script('common_scr'); c = pcevents.CMD; ix = pcevents.WORK_IDX
+    s.add_label(BB.PCEV_LABEL, f"""_TALK_OBJ_START()
+_LDVAL(@SCWK_PARAM0, 0)
+{c}()
+_IFVAL_JUMP(@SCWK_ANSWER, 'EQ', 1, 'is2l_pcev_mon')
+_IFVAL_JUMP(@SCWK_ANSWER, 'EQ', 2, 'is2l_pcev_full')
+_IFVAL_JUMP(@SCWK_ANSWER, 'EQ', 3, 'is2l_pcev_item')
+_IFVAL_JUMP(@SCWK_ANSWER, 'EQ', 4, 'is2l_pcev_other')
+_IFVAL_JUMP(@SCWK_ANSWER, 'EQ', 5, 'is2l_pcev_err')
+_IFVAL_JUMP(@SCWK_ANSWER, 'EQ', 6, 'is2l_pcev_bagfull')
+_TALKMSG('ss_net_mystery%SS_net_mystery_012')
+_JUMP('is2l_pcev_close')""")
+    s.add_label('is2l_pcev_close', '_LAST_KEYWAIT()\n_TALK_CLOSE()\n_TALK_OBJ_END()\n_END()')
+    s.add_label('is2l_pcev_end', '_TALK_CLOSE()\n_TALK_OBJ_END()\n_END()')
+    s.add_label('is2l_pcev_mon', """_IFVAL_JUMP(@SCWK_TEMP1, 'EQ', 1, 'is2l_pcev_where')
+_PLAYER_NAME(0)
+_POKEMON_NAME_EXTRA(1, @SCWK_TEMP0, 0, 0)
+_ME_PLAY('M_FI013')
+_TALKMSG('dp_scenario1%78-msg_c03r0401_assistantm_11')
+_ME_WAIT()
+_JUMP('is2l_pcev_close')""")
+    s.add_label('is2l_pcev_where', """_IFVAL_JUMP(@SCWK_TEMP2, 'EQ', 1, 'is2l_pcev_box')
+_TALKMSG('ss_net_mystery%SS_net_mystery_025')
+_JUMP('is2l_pcev_close')""")
+    s.add_label('is2l_pcev_box', "_TALKMSG('ss_net_mystery%SS_net_mystery_024')\n_JUMP('is2l_pcev_close')")
+    s.add_label('is2l_pcev_full', "_TALKMSG('ss_net_mystery%SS_net_mystery_017')\n_JUMP('is2l_pcev_close')")
+    s.add_label('is2l_pcev_err', "_TALKMSG('ss_net_mystery%SS_net_mystery_011')\n_JUMP('is2l_pcev_close')")
+    s.add_label('is2l_pcev_other', "_ME_PLAY('M_FI013')\n_TALKMSG('ss_fld_shop%SS_fld_shop_237')\n_ME_WAIT()\n_JUMP('is2l_pcev_close')")
+    s.add_label('is2l_pcev_bagfull', "_CALL('ev_item_event_fail_sub')\n_JUMP('is2l_pcev_end')")
+    body = f'_LDVAL(@SCWK_PARAM0, 1)\n{c}()\n'
+    for k in range(7):
+        body += f"_LDVAL(@SCWK_PARAM0, 2)\n_LDVAL(@SCWK_PARAM1, {k})\n{c}()\n_IFVAL_CALL(@SCWK_TEMP0, 'NE', 0, 'ev_item_event_sub_keywait')\n"
+    s.add_label('is2l_pcev_item', body + "_JUMP('is2l_pcev_end')")
+    assert ix == BB.WORK_PCEV and not s.find_all(f'{c}()') == []
+
+
+def s_ramanas(b):
+    s = b.script('d10r0101'); F = BB.FLAG_RAMANAS_SWAP; lab = 'ev_d10r0101_init_change'
+    assert s.listing(lab) == ['_PM_VERSION_GET(@LOCALWORK0)', "_IFVAL_JUMP(@LOCALWORK0, 'EQ', 48, 'ev_d10r0101_door_exit_move_1')",
+                              "_IFVAL_JUMP(@LOCALWORK0, 'EQ', 49, 'ev_d10r0101_door_exit_move_2')", '_END()'], s.listing(lab)
+    s.add_label('is2l_rp_other', f"""_FLAG_RESET(#{F})
+_PM_VERSION_GET(@LOCALWORK0)
+_IFVAL_JUMP(@LOCALWORK0, 'EQ', 48, 'ev_d10r0101_door_exit_move_2')
+_IFVAL_JUMP(@LOCALWORK0, 'EQ', 49, 'ev_d10r0101_door_exit_move_1')
+_END()""")
+    s.label(lab)['Commands'][0:0] = s.cmds(f"_IF_FLAGON_JUMP(#{F}, 'is2l_rp_other')\n_FLAG_SET(#{F})")
+
+
+def s_spear(b):
+    F = BB.FLAG_SPEAR_SWAP; t = '_LDVAL_VERSION(483, 484)'
+    for scr, lab in (('d05r0114', 'pos_ad05r0114_sppoke_retry'), ('d05r0115', 'pos_bd05r0114_sppoke_retry')):
+        s = b.script(scr)
+        s.add_label('is2l_sp_other', '_LDVAL_VERSION(484, 483)\n_RET()')
+        C = s.label(lab)['Commands']
+        at = [i for i, c in enumerate(C) if s.fmt(c) == t]
+        assert len(at) == 2, (scr, at)
+        for i in reversed(at): C[i + 1:i + 1] = s.cmds(f"_IF_FLAGON_CALL(#{F}, 'is2l_sp_other')")
+    h = b.script(HOF[0])
+    h.add_label('is2l_sp_tog', f"_IF_FLAGON_JUMP(#{F}, 'is2l_sp_tog_off')\n_FLAG_SET(#{F})\n_RET()")
+    h.add_label('is2l_sp_tog_off', f'_FLAG_RESET(#{F})\n_RET()')
+    h.insert_after(HOF[1], HOF[2], "_IF_FLAGON_CALL(#FE_D05R0114_SPPOKE_GET, 'is2l_sp_tog')")
+
+
+def s_linked(b):
+    n = {}
+    for scr, pre, var, want in (('d05r0116', '_SAVE_RENDOU_ENABLE(', '@SCWK_ANSWER', 4), ('t01r0202', '_SAVE_RENDOU_ENABLE(', '@SCWK_ANSWER', 1),
+                                ('t03', '_SAVE_RENDOU_ENABLE(', '@SCWK_ANSWER', 2), ('c02', '_IS_HAIHU_EVENT_ENABLE(', '@LOCALWORK0', 1),
+                                ('c02r0401', '_IS_HAIHU_EVENT_ENABLE(', '@LOCALWORK0', 1), ('d18', '_IS_HAIHU_EVENT_ENABLE(', '@LOCALWORK0', 1),
+                                ('d30r0101', '_IS_HAIHU_EVENT_ENABLE(', '@LOCALWORK0', 1), ('r224', '_IS_HAIHU_EVENT_ENABLE(', '@LOCALWORK0', 1)):
+        s = b.script(scr); k = 0
+        for lab in s.labels():
+            C = s.label(lab)['Commands']
+            at = [i for i, c in enumerate(C) if s.fmt(c).startswith(pre)]
+            for i in reversed(at):
+                assert (s.fmt(C[i]).split(', ')[0] == pre + var) if 'RENDOU' in pre else s.fmt(C[i]).endswith(var + ')'), s.fmt(C[i])
+                C[i + 1:i + 1] = s.cmds(f'_LDVAL({var}, 1)'); k += 1
+        assert k == want, (scr, k)
+
+
 def patch_ev(game, K):
     b = evpatch.Bundle(retail_path(game, 'ev_script'))
     if 'STARTERS' in K: s_starters(b)
@@ -406,6 +506,10 @@ def patch_ev(game, K):
     if 'REMATCH' in K: s_rematch(b)
     if 'ARCEUS' in K: s_arceus(b)
     if 'GIFTS' in K: s_gifts(b)
+    if 'PCEVENTS' in K: s_pcevents(b)
+    if 'RAMANAS' in K: s_ramanas(b)
+    if 'SPEARPILLAR' in K: s_spear(b)
+    if 'LINKEDGIFTS' in K: s_linked(b)
     import tempfile
     with tempfile.NamedTemporaryFile(dir=os.environ.get('Q8TMP', '/tmp')) as f:
         b.save(f.name); return open(f.name, 'rb').read()

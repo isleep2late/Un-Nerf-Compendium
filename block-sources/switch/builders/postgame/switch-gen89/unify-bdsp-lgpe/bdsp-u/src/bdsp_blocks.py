@@ -30,6 +30,15 @@ FLAG_LEGEND_RESPAWN = {                   # set at the Hall of Fame for a legend
 FLAG_ARCEUS_RESPAWN = 3919                # ARCEUS: set at the Hall of Fame when Arceus was caught; cleared when caught again
 GIFT_WORKS = ['WK_SCENE_T03_SP_MADAM', 'WK_SCENE_T03_SP_GENTLEMAN']   # GIFTS: Floaroma Mew / Jirachi, 3 = given
 GIFT_GIVEN = 3
+WORK_PCEV = 484
+FLAG_PCEV_BASE = 3930
+PCEV_LABEL = 'ev_is2l_pcev'
+PCEV_GRAPHIC = 61
+PCEV_NURSE_GRAPHIC = 103
+PCEV_CENTERS = 17
+PCEV_SPOTS = [(14, 8), (7, 10), (5, 10), (10, 10), (6, 7), (14, 4)]
+FLAG_RAMANAS_SWAP = 3960
+FLAG_SPEAR_SWAP = 3961
 
 # key (rematch/out json), script, retail trainer label(s), TM item id given by the leader's own script (x5 there)
 LEADERS = [
@@ -108,6 +117,7 @@ CODE = {
         # instead of being dragged down to 50, so it can face the level-255 opponents.
         (0x2C9418C, 'mov w1, #2'),
     ],
+    'PCEVENTS': [],
     'ROAMERS': [
         # EncountDataWork.FukkatuMvPoke (run by DendouiriWork.GameClear at every Hall of Fame entry) revives a roamer
         # slot whose EncountStatus is 2 (Kill). Status 3 (Get, set by EncountTools.OnPostBattle on a catch) now
@@ -137,9 +147,13 @@ ROMFS = {
     'ROAMERS': [],
     'GIFTS': ['ev_script'],
     'GYMTEAMS': ['masterdatas'],
+    'PCEVENTS': ['ev_script', 'masterdatas'],
+    'RAMANAS': ['ev_script'],
+    'SPEARPILLAR': ['ev_script'],
+    'LINKEDGIFTS': ['ev_script'],
 }
 ORDER = ['STARTERS', 'BOTHOPTIONS', 'LEGENDS', 'REMATCH', 'LEVEL255', 'EVTOTAL', 'FACILITY255', 'FACILITYHACKMONS',
-         'ARCEUS', 'ROAMERS', 'GIFTS', 'GYMTEAMS']
+         'ARCEUS', 'ROAMERS', 'GIFTS', 'GYMTEAMS', 'PCEVENTS', 'RAMANAS', 'SPEARPILLAR', 'LINKEDGIFTS']
 ORDER_Q8 = ORDER[:8]
 REQUIRES = {'FACILITY255': ['LEVEL255']}
 EXEFS_FOLDER = {b: 'is2l-unc-' + b.lower() for b in ORDER}
