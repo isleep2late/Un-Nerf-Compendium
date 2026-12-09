@@ -28,6 +28,10 @@ Build: first `pla-v106/tools/build-latr.sh` (the trainer/gift-table FlatBuffers 
 
 Teams come from `pla-v106/teams/pool64.json` (the 64 MultiBot Hackmons teams built for the Reverie, Legends: Arceus species and moves only, effort level 10 on every stat). Trainer files are rebuilt with `pla-v106/tools/latr` (pkNX `TrainerData` FlatBuffers schema; every file re-read after writing); they are content-equal to retail except the team, not byte-equal.
 
+## Boot smoke test
+
+Not run (2026-12-09 round 2). Eden is on gyarados, but a Legends: Arceus boot needs a separate scratch Eden user folder with keys, firmware and the 1.1.1 update installed under Xvfb, which does not fit the 10-minute test budget. The block is UNTESTED.
+
 ## Open (needs a run on the game)
 - PCEVENTS round 2 fix: card 1201 Regigigas now gets its 3 guaranteed perfect IVs (round 1 read the IV code from the wrong slot and gave it random IVs).
 - PCEVENTS ability: Wonder Cards that fix the hidden ability (138, 301, 801, 9018-9020) are written with `poke_add` ability value 4 and fixed first-ability cards with 2; retail rows only use 0 (random first/second), so the 2/4 meaning is unchecked.

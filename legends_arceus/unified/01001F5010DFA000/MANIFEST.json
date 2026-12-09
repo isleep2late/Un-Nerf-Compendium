@@ -402,9 +402,9 @@
  ],
  "recipe": {
   "name": "is2l-legends-arceus-1.1.1-unify-20261209.recipe.zip",
-  "sha1": "284d3378c3094c87580fb460e3addd502cc029c0",
-  "sha256": "30a6582cffb8f575f9d4ee87247cc48a07d76437570138edea7b08ae0f737323",
-  "size": 353992
+  "sha1": "c9324fc1d471d564a3040034ccfa49ac68a1c166",
+  "sha256": "537b5e640974229236198ead2b048769100e827ecabb0e2f2c595e51509a05ab",
+  "size": 354020
  },
  "romfs": {
   "romfs/bin/archive/field/resident_release.gfpak": {
@@ -471,11 +471,11 @@
     "PCEVENTS"
    ],
    "kind": "bps",
-   "patch_sha1": "340ff3e5048c835e5c42f3d345bbd627a72a6d1c",
+   "patch_sha1": "ec2851e77ad58b7281d4b59f29ef639a81463daa",
    "path": "romfs/bin/haxe/release/event/ev_sub199_0000.blua.bps",
-   "result_sha1": "4275a8e47595650afa822a4c243bfafe66b7b62a",
-   "result_sha256": "79eed5d541da76a368e3825377de40b0d2545b1ca3940f70a794fd29512e52b9",
-   "result_size": 120859,
+   "result_sha1": "24f0243c8bd8c9603d69d4738f0c79637453ce40",
+   "result_sha256": "84486ff5a238e630ec6c480a2cb2b24d6a946fc564c12962712ba3f369be0f83",
+   "result_size": 120895,
    "source_crc32": "b6708993",
    "source_sha1": "e6f3d76c12a62d7a29abcf6e2f89b972bd4a218c",
    "source_size": 118068

@@ -125,7 +125,9 @@ def lua_branch(cs, its):
       ew:SetEventWork("{WORK}", mask | (1 << (pick - 1)))
       for j = 1, #it, 2 do
         bag:AddItemToLimit(it[j], it[j + 1])
-        L19_1.SoundCommand.PlayME("PLAY_ME_HA_EV_GET_ITEM", false)
+        if SoundCommand ~= nil and SoundCommand.PostEvent ~= nil then
+          SoundCommand.PostEvent("PLAY_ME_HA_EV_GET_ITEM")
+        end
         mw:WordSetPlayerName(0)
         mw:WordSetItemName(1, it[j], it[j + 1])
         local key = "msg_item_get_06"
