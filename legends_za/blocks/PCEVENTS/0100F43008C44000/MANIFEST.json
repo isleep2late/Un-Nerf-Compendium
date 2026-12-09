@@ -27,10 +27,11 @@
    "gifts": [
     {
      "card": 101,
-     "flag": "flag_Ev_temp_temp",
+     "flag": "flag_Ev_m04_4009",
      "form": 0,
      "id": "is2l_event_0101",
      "level": 5,
+     "met": "MAPNAME_POKEMONSENTAH",
      "species": 531
     },
     {
@@ -39,6 +40,7 @@
      "form": 0,
      "id": "is2l_event_0102",
      "level": 5,
+     "met": "MAPNAME_POKEMONSENTAH",
      "species": 79
     },
     {
@@ -47,6 +49,7 @@
      "form": 0,
      "id": "is2l_event_0105",
      "level": 5,
+     "met": "MAPNAME_POKEMONSENTAH",
      "species": 531
     },
     {
@@ -55,6 +58,7 @@
      "form": 0,
      "id": "is2l_event_0603",
      "level": 50,
+     "met": "MAPNAME_POKEMONIBENTO",
      "species": 658
     },
     {
@@ -63,6 +67,7 @@
      "form": 0,
      "id": "is2l_event_1601",
      "level": 6,
+     "met": "MAPNAME_SUTEKINABASYO",
      "species": 280
     },
     {
@@ -71,6 +76,7 @@
      "form": 0,
      "id": "is2l_event_1607",
      "level": 36,
+     "met": "MAPNAME_SUTEKINABASYO",
      "species": 6
     },
     {
@@ -79,6 +85,7 @@
      "form": 0,
      "id": "is2l_event_1613",
      "level": 100,
+     "met": "MAPNAME_SUTEKINABASYO",
      "species": 716
     },
     {
@@ -87,6 +94,7 @@
      "form": 0,
      "id": "is2l_event_1615_f00",
      "level": 11,
+     "met": "MAPNAME_SUTEKINABASYO",
      "species": 665
     },
     {
@@ -95,6 +103,7 @@
      "form": 1,
      "id": "is2l_event_1615_f01",
      "level": 11,
+     "met": "MAPNAME_SUTEKINABASYO",
      "species": 665
     },
     {
@@ -103,6 +112,7 @@
      "form": 2,
      "id": "is2l_event_1615_f02",
      "level": 11,
+     "met": "MAPNAME_SUTEKINABASYO",
      "species": 665
     },
     {
@@ -111,6 +121,7 @@
      "form": 3,
      "id": "is2l_event_1615_f03",
      "level": 11,
+     "met": "MAPNAME_SUTEKINABASYO",
      "species": 665
     },
     {
@@ -119,6 +130,7 @@
      "form": 5,
      "id": "is2l_event_1615_f05",
      "level": 11,
+     "met": "MAPNAME_SUTEKINABASYO",
      "species": 665
     },
     {
@@ -127,6 +139,7 @@
      "form": 7,
      "id": "is2l_event_1615_f07",
      "level": 11,
+     "met": "MAPNAME_SUTEKINABASYO",
      "species": 665
     },
     {
@@ -135,6 +148,7 @@
      "form": 9,
      "id": "is2l_event_1615_f09",
      "level": 11,
+     "met": "MAPNAME_SUTEKINABASYO",
      "species": 665
     },
     {
@@ -143,6 +157,7 @@
      "form": 10,
      "id": "is2l_event_1615_f10",
      "level": 11,
+     "met": "MAPNAME_SUTEKINABASYO",
      "species": 665
     },
     {
@@ -151,6 +166,7 @@
      "form": 11,
      "id": "is2l_event_1615_f11",
      "level": 11,
+     "met": "MAPNAME_SUTEKINABASYO",
      "species": 665
     },
     {
@@ -159,6 +175,7 @@
      "form": 12,
      "id": "is2l_event_1615_f12",
      "level": 11,
+     "met": "MAPNAME_SUTEKINABASYO",
      "species": 665
     },
     {
@@ -167,6 +184,7 @@
      "form": 13,
      "id": "is2l_event_1615_f13",
      "level": 11,
+     "met": "MAPNAME_SUTEKINABASYO",
      "species": 665
     },
     {
@@ -175,6 +193,7 @@
      "form": 14,
      "id": "is2l_event_1615_f14",
      "level": 11,
+     "met": "MAPNAME_SUTEKINABASYO",
      "species": 665
     },
     {
@@ -183,6 +202,7 @@
      "form": 15,
      "id": "is2l_event_1615_f15",
      "level": 11,
+     "met": "MAPNAME_SUTEKINABASYO",
      "species": 665
     },
     {
@@ -191,6 +211,7 @@
      "form": 16,
      "id": "is2l_event_1615_f16",
      "level": 11,
+     "met": "MAPNAME_SUTEKINABASYO",
      "species": 665
     },
     {
@@ -199,6 +220,7 @@
      "form": 17,
      "id": "is2l_event_1615_f17",
      "level": 11,
+     "met": "MAPNAME_SUTEKINABASYO",
      "species": 665
     },
     {
@@ -207,6 +229,7 @@
      "form": 18,
      "id": "is2l_event_1615_f18",
      "level": 11,
+     "met": "MAPNAME_SUTEKINABASYO",
      "species": 665
     },
     {
@@ -215,6 +238,7 @@
      "form": 19,
      "id": "is2l_event_1616",
      "level": 66,
+     "met": "MAPNAME_SUTEKINABASYO",
      "species": 666
     },
     {
@@ -223,6 +247,7 @@
      "form": 0,
      "id": "is2l_event_9031",
      "level": 5,
+     "met": "MAPNAME_MEGATURTLE",
      "species": 152
     },
     {
@@ -231,6 +256,7 @@
      "form": 0,
      "id": "is2l_event_9032",
      "level": 5,
+     "met": "MAPNAME_MEGATURTLE",
      "species": 498
     },
     {
@@ -239,6 +265,7 @@
      "form": 0,
      "id": "is2l_event_9033",
      "level": 5,
+     "met": "MAPNAME_MEGATURTLE",
      "species": 158
     },
     {
@@ -247,6 +274,7 @@
      "form": 0,
      "id": "is2l_event_9034",
      "level": 50,
+     "met": "MAPNAME_MEGATURTLE",
      "species": 721
     }
    ],
@@ -292,9 +320,9 @@
  },
  "recipe": {
   "name": "is2l-legends-z-a-1.0.1-add-pcevents-20261209.recipe.zip",
-  "sha1": "75018c6424488eac980c031c5649b5af07d808ef",
-  "sha256": "bc54f12d6e20dfc6f78b248d0ed02411848b3726cfbe325473c1c234fae9119d",
-  "size": 24914
+  "sha1": "9e86f14847c0c7ab77c0f4accd2d4bf86d1f3eaa",
+  "sha256": "d046803155965d103c0413aeddfd304bc7894adb84505a264fe4bca8e2e75ebc",
+  "size": 25141
  },
  "romfs": {
   "romfs/arc/data.trpfd": {
@@ -320,11 +348,11 @@
    ],
    "container": "romfs/arc/data.trpfs",
    "kind": "bps",
-   "patch_sha1": "0527c47840e4b73372ad19b26acda725e752de45",
+   "patch_sha1": "fe63c6f1434ec7c78b3c2102f7eb00d650e16511",
    "path": "romfs/ik_event/bin/trigger/map/trigger_map_t2.bin.bps",
-   "result_sha1": "f09d60303d62a53711f5b7f102ac6433458ee43b",
-   "result_sha256": "f5f2d27b3b1428a9362af3a3a04a432a257b92936b7c686aff7320472917b915",
-   "result_size": 155772,
+   "result_sha1": "3dbca7dbee3dc02a619fa5f2d2531f260be38cf2",
+   "result_sha256": "bc7c93ffa86050288b4bc9b2e70338764e5414e6419ab2134d27cbd2190328c3",
+   "result_size": 155860,
    "source_crc32": "829ce57d",
    "source_sha1": "1179547d4419ef208571b1f1e34cd621f6ea799d",
    "source_size": 78188

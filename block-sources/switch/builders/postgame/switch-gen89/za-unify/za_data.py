@@ -19,7 +19,7 @@ POOL_MOVES = [53, 56, 57, 58, 59, 63, 76, 85, 87, 89, 94, 126, 157, 188, 200, 24
               405, 406, 407, 409, 411, 412, 413, 414, 416, 430, 434, 437, 442, 444, 482, 529, 542, 583, 585, 591,
               592, 601, 613, 616, 617, 618, 619]
 
-EVENT_FLAGS = ['flag_Ev_temp_temp', 'flag_Ev_m01_0013', 'flag_Ev_m02_0080', 'flag_Ev_m04_2009', 'flag_Ev_m09_3009',
+EVENT_FLAGS = ['flag_Ev_m04_4009', 'flag_Ev_m01_0013', 'flag_Ev_m02_0080', 'flag_Ev_m04_2009', 'flag_Ev_m09_3009',
                'flag_Ev_m10_9110', 'flag_Ev_sub_011_020', 'flag_Ev_sub_030_010_boxfull', 'flag_Ev_sub_043_010_boxfull',
                'flag_Ev_sub_062_030', 'flag_Ev_sub_117_060', 'flag_Ev_sub_117_070', 'flag_Ev_sub_117_080',
                'flag_Ev_m02_0060', 'flag_Ev_m02_0100', 'flag_Ev_m02_2049', 'flag_Ev_m02_2099', 'flag_Ev_m03_1509',
@@ -33,6 +33,8 @@ PC_PHASE = '30600'
 RARE_NEVER = 0x1FFFFFFF
 RARE_ALWAYS = 0x2FFFFFFF
 WA9_SIZE = 0x2C8
+MET_LABELS = {40001: 'MAPNAME_SUTEKINABASYO', 40010: 'MAPNAME_POKEMONSENTAH', 40030: 'MAPNAME_POKEMONIBENTO',
+              30018: 'MAPNAME_MEGATURTLE', 30026: 'MAPNAME_LUMIOSE'}
 
 
 def slots(t):
@@ -108,7 +110,7 @@ def cards(pkl):
         c = {'card': cid, 'index': i, 'species': sp, 'form': d[0x272], 'gender': d[0x273], 'level': d[0x274],
              'nature': d[0x276], 'pid_type': d[0x278], 'item': struct.unpack_from('<H', d, 0x25E)[0],
              'moves': list(struct.unpack_from('<4H', d, 0x260)), 'iv': iv, 'alpha': d[0x2AE] != 0,
-             'scale': struct.unpack_from('<H', d, 0x2AC)[0]}
+             'scale': struct.unpack_from('<H', d, 0x2AC)[0], 'met': MET_LABELS[struct.unpack_from('<H', d, 0x25A)[0]]}
         out.append(c)
     multi = {}
     for c in out:
@@ -181,10 +183,10 @@ def edit_triggers(trs, cs, flag_names):
                                   [{'name': 'add_item_whole_condition', 'op': 1, 'args': ['1']}]],
                         'cmds': [[{'type': 22, 'args': ['PokemonCenterEvent', arg]},
                                   {'type': 8, 'args': ['flag_PokemonCenterEvent', 'TRUE']},
-                                  {'type': 10, 'args': [c['id'], 'NONE', 'NONE', 'NONE', 'MAPNAME_LUMIOSE']},
+                                  {'type': 10, 'args': [c['id'], 'NONE', 'NONE', 'NONE', c['met']]},
                                   {'type': 8, 'args': [f, 'TRUE']}]]})
         t['seqs'] = new + t['seqs']
         ladies.append({'npc': t['args'][0], 'center': arg})
     assert ladies
     return trs, {'ladies': ladies, 'gifts': [{'id': c['id'], 'card': c['card'], 'species': c['species'], 'form': c['form'],
-                                              'level': c['level'], 'flag': f} for c, f in plan]}
+                                              'level': c['level'], 'met': c['met'], 'flag': f} for c, f in plan]}
