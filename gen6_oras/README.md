@@ -96,7 +96,7 @@ that this save has not received yet is put into the save's Wonder Card album as 
 hands it over the usual way (party or box for a Pokemon, the bag for an item; her own "no room" lines apply, nothing is
 replaced). One gift per talk: her talk script (global script 66, id 10400) asks the game for a waiting gift each time,
 so talking to her again gives the next one. When every event has been received she says she has nothing, and she is
-gone on the next visit, as in the retail game. The Pokemon Center start script (12 zones) asks the same question to
+gone on the next visit, as in the retail game. The Pokemon Center start script (16 zones) asks the same question to
 decide whether she stands there, so she is present from the first Pokemon Center on.
 
 * **Events**: 467 cards per game (442 Pokemon and eggs, 25 item cards, the Eon Ticket
