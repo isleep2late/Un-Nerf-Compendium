@@ -20,14 +20,14 @@ Each block is one `DEF` line in the switch file (`DEF UNC_LEVEL255`, `DEF UNC_RE
 `block-sources/unified-g123/build.sh <out>` rebuilds every Gen 1 and Gen 2 tree. The old post-game builds, caps and
 add-ons moved to `history/` (not in the catalog).
 
-Form A (the Japanese-text Midori_UnNerf / Ao_UnNerf) is a byte patch, not a decomp build, so it did not get the
-blocks above; it stays the build 13 default with catch every Pokemon. Checked 2026-12-08 (round 2): there is no
-decomp of the Japanese Midori or Ao to build them from. pret has none (`~/AI/pret/pokejp` is a pokered fork whose
-`roms.sha1` lists the English Red and Blue), and the pocketrgb-en tree is the English translation (form B, which
-has the blocks). LEVEL255, REMATCH and GYMTEAMS are about 6 KB of code across the battle, experience, party and
-trainer engines, written against pokered's symbols; porting them to form A means locating each site by hand in the
-two Japanese ROMs, the way `tools/discover.py` found the catch-every sites. That is not done: form A keeps the old
-patches (Midori 96034aa3, Ao e570f03c).
+Form A (the Japanese-text Midori_UnNerf / Ao_UnNerf) is a byte patch, not a decomp build: there is no decomp of the
+Japanese Midori or Ao. Since 2026-12-08 it carries LEVEL255, REMATCH (ladder 100/100/150/200/250/255, then 255) and
+GYMTEAMS, ported by hand over build 13 with catch every Pokemon (Midori 5c4eee8d, Ao 6fd118e4). LEVEL255 and REMATCH
+come from `block-sources/gb-gen1/builders/w1live-q15b/gen1/c7tools/formA_rematch.py`; GYMTEAMS sits in bank $22:6800
+with its teams from `shared/gymteams/data/<midori|ao>/gym.json`. Checked in PyBoy: boot, every gym leader, Elite Four
+member and the Champion at level 255 with the gym.json species, and the rematch ladder levels. Not checked: a player
+Pokemon past level 100, the talk-to-leader rematch offer and winning a rematch. Form A still has no trading with
+yourself and no audit items.
 
 **There is no Japanese-text Aka (Red) patch in this folder.** No clean dump of the Japanese Aka was available, so
 none could be built or tested. Japanese-text patches exist for Midori and Ao only. Every file here whose name starts
@@ -130,8 +130,8 @@ checked against the USA Red, Japanese Midori and Japanese Ao dumps and all match
 | Red, English (form B) | `0b1656a1671edb2e7b89e6f0e1b802df9db44957` | `C3E137F2` |
 | Green, English (form B) | `1d11d5537fa737120a83c6cd69eb868e73146550` | `532AF5CD` |
 | Blue, English (form B) | `5c4c1efc98a3a649273e3c6e10c622656784f8ca` | `DDC1CE99` |
-| Midori, Japanese (form A) | `96034aa326dabc7858f40b97c9a4dd0b79b3076f` | `17B7F16E` |
-| Ao, Japanese (form A) | `e570f03c34ed045341c037facb44522f47170d16` | `4712BF0C` |
+| Midori, Japanese (form A) | `5c4eee8d54e1ad626405e05d846a59668191aa85` | `D2417AF4` |
+| Ao, Japanese (form A) | `6fd118e44a99d20030273d957c26e54ec5fcedab` | `DF3209C7` |
 
 Checked: form B assembles and links; every IPS and BPS here applies to each clean input it names and gives the output
 above. Not checked: playing any of them. The `postgame-untested/b13/` files are unchanged.
