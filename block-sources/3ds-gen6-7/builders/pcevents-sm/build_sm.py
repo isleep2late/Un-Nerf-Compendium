@@ -45,7 +45,7 @@ def scripts(defaults, work, report):
         src, _ = post67.ROM.read(key, GLOBAL)
         p = os.path.join(mine, "gen7_sm", "azahar-mods", tid, lab, "all", "romfs_ext", GLOBAL + ".bps")
         cur = bps.apply(src, open(p, "rb").read())
-        new, info = scripts7.edit(cur)
+        new, info = scripts7.edit(cur, scripts7.MOON if key.startswith("S") else scripts7.SUN)
         patch = tools_plan.make(src, new)
         if bps.apply(src, patch) != new:
             raise SystemExit("%s: global script patch does not round-trip" % key)

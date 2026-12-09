@@ -195,6 +195,9 @@ def evolve_site(clean, limit):
     return hits[0]
 
 
+OTHER_UB = {30: (794, 798), 31: (795, 797)}
+
+
 def origin(code, clean, exh, g):
     text_size = struct.unpack_from("<I", exh, 0x18)[0]
     manager, check = flag_reader(clean, text_size)
@@ -212,7 +215,7 @@ def origin(code, clean, exh, g):
     if code[evo - BASE:evo - BASE + 16] != clean[evo - BASE:evo - BASE + 16]:
         raise Refused("version evolution check is already patched")
     sym = dict(MONS=g["mons"], SETV=g["setv"], CHAIN=nexts.pop(), GAME_MANAGER=manager, CHECK_FLAG=check, SET_PLACE=set_place,
-               COSMOG=COSMOG, SECOND_FLAG=SECOND_FLAG, OTHER=g["other"], OTHER_PLACE=PLACE[g["other"]])
+               COSMOG=COSMOG, SECOND_FLAG=SECOND_FLAG, OTHER=g["other"], OTHER_PLACE=PLACE[g["other"]], UB_A=OTHER_UB[g["other"]][0], UB_B=OTHER_UB[g["other"]][1])
     probe = assemble(BASE, sym, "origin7.s")
     cave = free_cave(code, clean, exh, len(probe))
     blob = assemble(cave, sym, "origin7.s")

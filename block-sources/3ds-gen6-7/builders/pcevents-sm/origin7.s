@@ -6,6 +6,11 @@ cosmog_keep:
     mov r4, r0
     mov r5, r1
     bl MONS
+    ldr r1, =UB_A
+    cmp r0, r1
+    ldrne r1, =UB_B
+    cmpne r0, r1
+    beq other
     ldr r1, =COSMOG
     cmp r0, r1
     bne pass
@@ -22,6 +27,7 @@ cosmog_keep:
     ldr r1, =OTHER_PLACE
     mov r2, #1
     bl SET_PLACE
+other:
     mov r0, r4
     ldr r1, =OTHER
     pop {r4, r5, r6, lr}
