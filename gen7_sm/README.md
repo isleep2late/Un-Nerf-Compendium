@@ -268,7 +268,7 @@ Part of `v1.0/all` and `v1.2/all` (both games) since 2026-12-09 (local branch `l
   * Script: global script 39 (`a/0/9/2`).
 * **Type: Null is a recurring gift**: Gladion's gift check (`FlagGet(499)`, global script 478) always takes the
   give path, so you can get one every time you ask (party or box room needed as usual).
-* **Two Cosmogs**: after the retail Cosmog gift the script sets flag 503 and gives a second Cosmog. That second one
+* **Two Cosmogs**: after the retail Cosmog gift (global script 497) the script sets flag 503 (retail's own "Cosmog given" flag, which retail sets a few lines later anyway, so the man at the lake still leaves as before) and gives a second Cosmog. That second one
   is stored as the other game's Pokemon (origin Moon in Sun / Sun in Moon, met at that game's altar), so PKHeX sees
   it as caught by the other game; and Cosmoem's version evolution checks the Pokemon's own origin, not the
   cartridge: the first Cosmog becomes this game's legendary, the second the other one (Solgaleo and Lunala in one
@@ -277,6 +277,9 @@ Part of `v1.0/all` and `v1.2/all` (both games) since 2026-12-09 (local branch `l
   and refuses on a full bag like retail).
 * Files: `features/choices.a-0-9-2.bps` (now also holds the delivery count, Type: Null, Master Ball and Cosmog
   script edits), `all/romfs_ext/a/0/9/2.bps`, `all/exefs/code.ips` (rebuilt for all four sets).
+* Still not covered: the other game's Ultra Beast pair (Sun: Pheromosa, Celesteela; Moon: Buzzwole, Kartana). Their
+  static entries are already in both games' `a/1/5/5` (indexes 52-97), but which zone script picks them per version
+  was not found in time.
 * Builder: `block-sources/3ds-gen6-7/builders/pcevents-sm/` (`build_sm.py --defaults <unify defaults> --work <dir>`;
   `cards7.py` table, `code7.py` hooks, `events7.s`, `origin7.s`, `scripts7.py`).
 * Proof (static only): `ut_events7.py` runs the real hooked native in Unicorn: every card delivered once, all
