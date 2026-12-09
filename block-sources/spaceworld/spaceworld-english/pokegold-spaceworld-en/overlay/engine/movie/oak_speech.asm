@@ -248,6 +248,21 @@ GiveRandomPokemon::
 	ret
 
 GiveRandomJohto:: 
+IF DEF(UNC_STARTERS)
+	ld a, $98
+.loop
+	push af
+	ld b, $08
+	call GivePokemon
+	pop af
+	add a, 3
+	cp $98 + 9
+	jr c, .loop
+	ld a, $8D
+	ld [wPartyMon1 + 1], a
+	ret
+	ds 3, 0
+ELSE
 .loop
 	call Random
 	and $03
@@ -262,6 +277,7 @@ GiveRandomJohto::
 	ld a, $8D
 	ld [wPartyMon1 + 1], a
 	ret
+ENDC
 
 GiveKantoStarters::
 	ld a, $03
