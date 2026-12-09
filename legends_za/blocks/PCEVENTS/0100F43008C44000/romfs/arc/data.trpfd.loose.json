@@ -1,0 +1,22 @@
+{
+ "loose": [
+  "A222635FFE6B293C",
+  "FC4AFA9B03D9E490"
+ ],
+ "names": {
+  "A222635FFE6B293C": "ik_event/bin/trigger/map/trigger_map_t2.bin",
+  "FC4AFA9B03D9E490": "world/ik_data/field/pokemon/pokemon_data/pokemon_data/pokemon_data_array.bin"
+ },
+ "result": {
+  "sha1": "45eda3fe8aa91b93bc3f64af7bb914b3a346db81",
+  "sha256": "866c34c2eba38c6cbf5f58e5a23369d9052864d82bc3872f8fb737b2b58a3a2d",
+  "size": 7383776
+ },
+ "rule": "trpfd-loose",
+ "source": {
+  "crc32": "2fba3e79",
+  "sha1": "e4d0aa39d1bbec1c8b156e9d77599afc8dca81ba",
+  "size": 7383624
+ },
+ "target": "romfs/arc/data.trpfd"
+}

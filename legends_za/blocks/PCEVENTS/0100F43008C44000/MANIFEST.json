@@ -1,0 +1,350 @@
+{
+ "blocks": [
+  "PCEVENTS"
+ ],
+ "build_id": "7222E13ECF6ADB3249B5DD5C57FA40B102245FCE",
+ "exefs": {
+  "is2l-unc.pchtxt": {
+   "sha1": "cdd567fe31ecde7bdf045de8e439a6d59b556ff4",
+   "sha256": "059ca654116fd36088ad072a1479d3ca6560eff4b145a7de1f994a38b99d33d9",
+   "size": 81
+  }
+ },
+ "game": "legends-z-a",
+ "ips": {
+  "name": "7222E13ECF6ADB3249B5DD5C57FA40B102245FCE.ips",
+  "sha1": "9998e7826d164f47caf19ae42281b0c7cbd0048e",
+  "sha256": "94eeafd208ed83b2bdcd0e133c140220130b487ad12d1f70bdc5dd15de1d14d4",
+  "size": 9
+ },
+ "main": {
+  "clean_sha1": "ac59cac0cc7e734061aed5c9f020a4be5eae7534",
+  "result_sha1": "ac59cac0cc7e734061aed5c9f020a4be5eae7534",
+  "rows": 0
+ },
+ "notes": {
+  "pcevents": {
+   "gifts": [
+    {
+     "card": 101,
+     "flag": "flag_Ev_temp_temp",
+     "form": 0,
+     "id": "is2l_event_0101",
+     "level": 5,
+     "species": 531
+    },
+    {
+     "card": 102,
+     "flag": "flag_Ev_m01_0013",
+     "form": 0,
+     "id": "is2l_event_0102",
+     "level": 5,
+     "species": 79
+    },
+    {
+     "card": 105,
+     "flag": "flag_Ev_m02_0080",
+     "form": 0,
+     "id": "is2l_event_0105",
+     "level": 5,
+     "species": 531
+    },
+    {
+     "card": 603,
+     "flag": "flag_Ev_m04_2009",
+     "form": 0,
+     "id": "is2l_event_0603",
+     "level": 50,
+     "species": 658
+    },
+    {
+     "card": 1601,
+     "flag": "flag_Ev_m09_3009",
+     "form": 0,
+     "id": "is2l_event_1601",
+     "level": 6,
+     "species": 280
+    },
+    {
+     "card": 1607,
+     "flag": "flag_Ev_m10_9110",
+     "form": 0,
+     "id": "is2l_event_1607",
+     "level": 36,
+     "species": 6
+    },
+    {
+     "card": 1613,
+     "flag": "flag_Ev_sub_011_020",
+     "form": 0,
+     "id": "is2l_event_1613",
+     "level": 100,
+     "species": 716
+    },
+    {
+     "card": 1615,
+     "flag": "flag_Ev_sub_030_010_boxfull",
+     "form": 0,
+     "id": "is2l_event_1615_f00",
+     "level": 11,
+     "species": 665
+    },
+    {
+     "card": 1615,
+     "flag": "flag_Ev_sub_043_010_boxfull",
+     "form": 1,
+     "id": "is2l_event_1615_f01",
+     "level": 11,
+     "species": 665
+    },
+    {
+     "card": 1615,
+     "flag": "flag_Ev_sub_062_030",
+     "form": 2,
+     "id": "is2l_event_1615_f02",
+     "level": 11,
+     "species": 665
+    },
+    {
+     "card": 1615,
+     "flag": "flag_Ev_sub_117_060",
+     "form": 3,
+     "id": "is2l_event_1615_f03",
+     "level": 11,
+     "species": 665
+    },
+    {
+     "card": 1615,
+     "flag": "flag_Ev_sub_117_070",
+     "form": 5,
+     "id": "is2l_event_1615_f05",
+     "level": 11,
+     "species": 665
+    },
+    {
+     "card": 1615,
+     "flag": "flag_Ev_sub_117_080",
+     "form": 7,
+     "id": "is2l_event_1615_f07",
+     "level": 11,
+     "species": 665
+    },
+    {
+     "card": 1615,
+     "flag": "flag_Ev_m02_0060",
+     "form": 9,
+     "id": "is2l_event_1615_f09",
+     "level": 11,
+     "species": 665
+    },
+    {
+     "card": 1615,
+     "flag": "flag_Ev_m02_0100",
+     "form": 10,
+     "id": "is2l_event_1615_f10",
+     "level": 11,
+     "species": 665
+    },
+    {
+     "card": 1615,
+     "flag": "flag_Ev_m02_2049",
+     "form": 11,
+     "id": "is2l_event_1615_f11",
+     "level": 11,
+     "species": 665
+    },
+    {
+     "card": 1615,
+     "flag": "flag_Ev_m02_2099",
+     "form": 12,
+     "id": "is2l_event_1615_f12",
+     "level": 11,
+     "species": 665
+    },
+    {
+     "card": 1615,
+     "flag": "flag_Ev_m03_1509",
+     "form": 13,
+     "id": "is2l_event_1615_f13",
+     "level": 11,
+     "species": 665
+    },
+    {
+     "card": 1615,
+     "flag": "flag_Ev_m04_0029",
+     "form": 14,
+     "id": "is2l_event_1615_f14",
+     "level": 11,
+     "species": 665
+    },
+    {
+     "card": 1615,
+     "flag": "flag_Ev_m04_0079",
+     "form": 15,
+     "id": "is2l_event_1615_f15",
+     "level": 11,
+     "species": 665
+    },
+    {
+     "card": 1615,
+     "flag": "flag_Ev_m04_1509",
+     "form": 16,
+     "id": "is2l_event_1615_f16",
+     "level": 11,
+     "species": 665
+    },
+    {
+     "card": 1615,
+     "flag": "flag_Ev_m04_2509",
+     "form": 17,
+     "id": "is2l_event_1615_f17",
+     "level": 11,
+     "species": 665
+    },
+    {
+     "card": 1615,
+     "flag": "flag_Ev_m04_3509",
+     "form": 18,
+     "id": "is2l_event_1615_f18",
+     "level": 11,
+     "species": 665
+    },
+    {
+     "card": 1616,
+     "flag": "flag_Ev_m05_0400",
+     "form": 19,
+     "id": "is2l_event_1616",
+     "level": 66,
+     "species": 666
+    },
+    {
+     "card": 9031,
+     "flag": "flag_Ev_m06_2800",
+     "form": 0,
+     "id": "is2l_event_9031",
+     "level": 5,
+     "species": 152
+    },
+    {
+     "card": 9032,
+     "flag": "flag_Ev_m08_3800",
+     "form": 0,
+     "id": "is2l_event_9032",
+     "level": 5,
+     "species": 498
+    },
+    {
+     "card": 9033,
+     "flag": "flag_Ev_m04_3607",
+     "form": 0,
+     "id": "is2l_event_9033",
+     "level": 5,
+     "species": 158
+    },
+    {
+     "card": 9034,
+     "flag": "flag_Ev_m04_0030_btl01",
+     "form": 0,
+     "id": "is2l_event_9034",
+     "level": 50,
+     "species": 721
+    }
+   ],
+   "ladies": [
+    {
+     "center": "10",
+     "npc": "npc_t1veil01_pclady"
+    },
+    {
+     "center": "20",
+     "npc": "npc_t1blue01_pclady"
+    },
+    {
+     "center": "21",
+     "npc": "npc_t1blue02_pclady"
+    },
+    {
+     "center": "30",
+     "npc": "npc_t1rose01_pclady"
+    },
+    {
+     "center": "31",
+     "npc": "npc_t1rose02_pclady"
+    },
+    {
+     "center": "40",
+     "npc": "npc_t1rouge01_pclady"
+    },
+    {
+     "center": "50",
+     "npc": "npc_t1jaune01_pclady"
+    },
+    {
+     "center": "51",
+     "npc": "npc_t1jaune02_pclady"
+    },
+    {
+     "center": "60",
+     "npc": "npc_t1medio01_pclady"
+    }
+   ]
+  }
+ },
+ "recipe": {
+  "name": "is2l-legends-z-a-1.0.1-add-pcevents-20261209.recipe.zip",
+  "sha1": "75018c6424488eac980c031c5649b5af07d808ef",
+  "sha256": "bc54f12d6e20dfc6f78b248d0ed02411848b3726cfbe325473c1c234fae9119d",
+  "size": 24914
+ },
+ "romfs": {
+  "romfs/arc/data.trpfd": {
+   "blocks": [
+    "PCEVENTS"
+   ],
+   "kind": "trpfd-loose",
+   "loose": [
+    "ik_event/bin/trigger/map/trigger_map_t2.bin",
+    "world/ik_data/field/pokemon/pokemon_data/pokemon_data/pokemon_data_array.bin"
+   ],
+   "path": "romfs/arc/data.trpfd.loose.json",
+   "result_sha1": "45eda3fe8aa91b93bc3f64af7bb914b3a346db81",
+   "result_sha256": "866c34c2eba38c6cbf5f58e5a23369d9052864d82bc3872f8fb737b2b58a3a2d",
+   "result_size": 7383776,
+   "source_crc32": "2fba3e79",
+   "source_sha1": "e4d0aa39d1bbec1c8b156e9d77599afc8dca81ba",
+   "source_size": 7383624
+  },
+  "romfs/ik_event/bin/trigger/map/trigger_map_t2.bin": {
+   "blocks": [
+    "PCEVENTS"
+   ],
+   "container": "romfs/arc/data.trpfs",
+   "kind": "bps",
+   "patch_sha1": "0527c47840e4b73372ad19b26acda725e752de45",
+   "path": "romfs/ik_event/bin/trigger/map/trigger_map_t2.bin.bps",
+   "result_sha1": "f09d60303d62a53711f5b7f102ac6433458ee43b",
+   "result_sha256": "f5f2d27b3b1428a9362af3a3a04a432a257b92936b7c686aff7320472917b915",
+   "result_size": 155772,
+   "source_crc32": "829ce57d",
+   "source_sha1": "1179547d4419ef208571b1f1e34cd621f6ea799d",
+   "source_size": 78188
+  },
+  "romfs/world/ik_data/field/pokemon/pokemon_data/pokemon_data/pokemon_data_array.bin": {
+   "blocks": [
+    "PCEVENTS"
+   ],
+   "container": "romfs/arc/data.trpfs",
+   "kind": "bps",
+   "patch_sha1": "340315f5a062d522e71d05b0db54f03ce662b8a5",
+   "path": "romfs/world/ik_data/field/pokemon/pokemon_data/pokemon_data/pokemon_data_array.bin.bps",
+   "result_sha1": "662a9e67ffb934b205f810c57bec5fc559cd6ccf",
+   "result_sha256": "e0532d61e47d289471773cae32eae10ee007b49a4da4826c5dbbeaeed9718cd1",
+   "result_size": 56592,
+   "source_crc32": "56b78850",
+   "source_sha1": "132f00f826dbad42dbcd7fe921ab8471f01e5a63",
+   "source_size": 52704
+  }
+ },
+ "sections": [],
+ "title_id": "0100F43008C44000"
+}

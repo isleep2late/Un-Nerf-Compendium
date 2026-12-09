@@ -1,0 +1,128 @@
+{
+ "blocks": [
+  "LEVEL255",
+  "REMATCH"
+ ],
+ "build_id": "7222E13ECF6ADB3249B5DD5C57FA40B102245FCE",
+ "exefs": {
+  "is2l-unc.pchtxt": {
+   "sha1": "49f1402df68f62125e10fd8077e0c037cf312297",
+   "sha256": "92115ad8eda43fb6a8602b6affd5ebd194cc926e44363ef027f295a0c701cd56",
+   "size": 1096
+  }
+ },
+ "game": "legends-z-a",
+ "ips": {
+  "name": "7222E13ECF6ADB3249B5DD5C57FA40B102245FCE.ips",
+  "sha1": "7aa890c26a2b8d69877608ff5de907a8303ea7a3",
+  "sha256": "3a521c198d9ff24f9667c5d5f2b303c12991182d7d941ffd18110c295ef64568",
+  "size": 529
+ },
+ "main": {
+  "clean_sha1": "ac59cac0cc7e734061aed5c9f020a4be5eae7534",
+  "result_sha1": "6f206efb1e499199d32fe11202e6dcd691025309",
+  "rows": 22
+ },
+ "notes": {
+  "trainers": {
+   "facility255": [],
+   "hackmons": [],
+   "rematch": {
+    "za_inf_02": 100,
+    "za_inf_03": 100,
+    "za_inf_04": 100,
+    "za_inf_05": 100,
+    "za_inf_06": 100,
+    "za_inf_07": 100,
+    "za_inf_08": 100,
+    "za_inf_09": 100,
+    "za_inf_10": 100,
+    "za_inf_11": 100,
+    "za_inf_12": 100,
+    "za_inf_13": 100,
+    "za_inf_14": 100,
+    "za_inf_15": 100,
+    "za_inf_16": 100,
+    "za_inf_17": 100,
+    "za_inf_18": 100,
+    "za_inf_19": 100,
+    "za_inf_20": 100,
+    "za_inf_21": 100,
+    "za_inf_22": 100,
+    "za_inf_strong_01_hono": 255,
+    "za_inf_strong_01_kusa": 255,
+    "za_inf_strong_01_mizu": 255,
+    "za_inf_strong_02": 255,
+    "za_inf_strong_03": 255,
+    "za_inf_strong_04": 255,
+    "za_inf_strong_05": 255,
+    "za_inf_strong_06": 255,
+    "za_inf_strong_07": 255,
+    "za_inf_strong_08": 255,
+    "za_inf_strong_09": 255,
+    "za_inf_strong_10": 255,
+    "za_inf_strong_11": 255,
+    "za_inf_strong_12": 255,
+    "za_inf_strong_13": 255,
+    "za_inf_strong_14": 255,
+    "za_inf_strong_15": 255,
+    "za_inf_strong_16": 255,
+    "za_inf_strong_17": 255,
+    "za_inf_strong_18": 255,
+    "za_inf_strong_19": 255,
+    "za_inf_strong_20": 255,
+    "za_inf_strong_21": 255,
+    "za_inf_strong_22": 255,
+    "za_inf_strong_23": 255
+   }
+  }
+ },
+ "recipe": {
+  "name": "is2l-legends-z-a-1.0.1-add-rematch-20261209.recipe.zip",
+  "sha1": "b9e77b7f7d98f02c6d096bd907501f20695bba02",
+  "sha256": "8454f9aa7b3a3f2955e377adcc860e22b11047755358bd601b2f97490be7fc28",
+  "size": 1622
+ },
+ "romfs": {
+  "romfs/arc/data.trpfd": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "kind": "trpfd-loose",
+   "loose": [
+    "world/ik_data/trainer/trdata/trdata_array.bin"
+   ],
+   "path": "romfs/arc/data.trpfd.loose.json",
+   "result_sha1": "64e6676f871b4a3201c307c395647394afef3aeb",
+   "result_sha256": "0b6692532ff8198e9d72279d760c14e30dde9906c2e6b1dba41d2f576f5c055e",
+   "result_size": 7383736,
+   "source_crc32": "2fba3e79",
+   "source_sha1": "e4d0aa39d1bbec1c8b156e9d77599afc8dca81ba",
+   "source_size": 7383624
+  },
+  "romfs/world/ik_data/trainer/trdata/trdata_array.bin": {
+   "blocks": [
+    "REMATCH"
+   ],
+   "container": "romfs/arc/data.trpfs",
+   "kind": "bps",
+   "patch_sha1": "eaadff139590189a38612eafe8aec60e6b0a6f81",
+   "path": "romfs/world/ik_data/trainer/trdata/trdata_array.bin.bps",
+   "result_sha1": "7d3121fb2b0f9ba844d472fab7d59dd54793dc77",
+   "result_sha256": "8889ea52b68338a61bde9ff71c71f5aa1eca153b6cca9583721af0a11f3030ed",
+   "result_size": 312632,
+   "source_crc32": "953c419a",
+   "source_sha1": "15a3df47157f1076613c8ef4850c2ed10e64af68",
+   "source_size": 312632
+  }
+ },
+ "sections": [
+  {
+   "block": "LEVEL255",
+   "bytes": 388,
+   "rows": 22,
+   "title": "Level255"
+  }
+ ],
+ "title_id": "0100F43008C44000"
+}
