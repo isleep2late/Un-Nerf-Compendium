@@ -191,7 +191,7 @@ The script's `exclusives` feature (on by default) puts every wild Pokemon the ot
 | HeartGold gains (caught as SoulSilver) | SoulSilver gains (caught as HeartGold) |
 |---|---|
 | Vulpix, Meowth, Persian, Ledyba, Ledian, Teddiursa, Ursaring, Delibird, Skarmory (143 slots) | Mankey, Primeape, Growlithe, Spinarak, Ariados, Gligar, Mantine, Phanpy, Donphan (99 slots) |
-| not added: Mawile, Gulpin (swarm only in SoulSilver) | not added: Sableye, Baltoy (swarm only in HeartGold) |
+| Mawile, Gulpin (swarm only in SoulSilver): added 2026-12-09, see "Other version's swarms" above | Sableye, Baltoy (swarm only in HeartGold): added 2026-12-09, see above |
 
 Headbutt trees are not changed. `hgss_unnerf.py --features` without `exclusives` still gives the earlier output (`93f95059...`, `587ecbb1...`).
 
