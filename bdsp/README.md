@@ -165,15 +165,37 @@ One patch set per game holds every UNC feature. Built and checked on the host on
 | Part | Brilliant Diamond / Shining Pearl |
 |---|---|
 | `exefs/<BuildID>.ips` | Atmosphere: every ExeFS row below in one IPS32 (NoTowerClause and CatchEvery included) |
-| `exefs/unc.pchtxt` | emulators: the same rows, one `//` section per feature: NoTowerClause, CatchEvery, LEVEL255, EVTOTAL, FACILITY255, FACILITYHACKMONS, LIVE core, REMATCH, REMATCH LIVE, ROAMERS. It replaces `noclause.pchtxt` and `catchevery.pchtxt` (same bytes) |
+| `exefs/unc.pchtxt` | emulators: the same rows, one `//` section per feature: NoTowerClause, CatchEvery, LEVEL255, EVTOTAL, FACILITY255, FACILITYHACKMONS, LIVE core, REMATCH, REMATCH LIVE, ROAMERS, PCEVENTS. It replaces `noclause.pchtxt` and `catchevery.pchtxt` (same bytes) |
 | `exefs/subsdk9` | the LIVE generator module (REMATCH and FACILITYHACKMONS teams are generated at battle start) |
 | `romfs/Data/StreamingAssets/AssetAssistant/.../*.bps` | BPS over your clean 1.3.0 files: `Dpr/ev_script`, `Dpr/masterdatas`, `Pml/personal_masterdatas`, `DigFossil/dig/digfossilcontroller`; put each result at the same path in the LayeredFS romfs |
 | `bdsp_catch_every.py` | still run for `gamesettings` and `ugdata` (different files, no overlap) |
 
-Features: STARTERS, BOTHOPTIONS, GIFTS, LEGENDS, ROAMERS, ARCEUS, LEVEL255, EVTOTAL (1512), FACILITY255 and FACILITYHACKMONS (LIVE) at the Battle Tower, REMATCH (LIVE), GYMTEAMS, plus NoTowerClause and catch every. BDSP has no Restricted Sparring equivalent (the Battle Tower is its only solo facility).
+Features: STARTERS, BOTHOPTIONS, GIFTS, LEGENDS, ROAMERS, ARCEUS, LEVEL255, EVTOTAL (1512), FACILITY255 and FACILITYHACKMONS (LIVE) at the Battle Tower, REMATCH (LIVE), GYMTEAMS, PCEVENTS, plus NoTowerClause and catch every. BDSP has no Restricted Sparring equivalent (the Battle Tower is its only solo facility).
 
 REMATCH picks its row by the leader's won-rematch counter, not by the RNG: round = min(won, 5), levels 100/100/150/200/250/255, then 255. The fallback rows are `block-sources/shared/gymteams/data/<game>/ladder.json` (tier k = team k-1); the LIVE module replaces the party at battle start and keeps the row's level.
 
 GYMTEAMS: the first fight of every Gym Leader, Elite Four member and Cynthia uses the MultiBot type-themed Hackmons team in `gym.json`, level 255.
 
-Builder: `block-sources/switch/builders/postgame/switch-gen89/unify-bdsp-lgpe/bdsp-u` (`build_unify.sh`, one `BLOCKS+=` line per feature; run beside `bdsp-q8`, `caps` and `w5-live-l2`), then `unify/pkg_unify.py` and `unify/reapply.py`. SHA-1s are in `../SHA1SUMS-unc-default.txt`.
+Builder: `block-sources/switch/builders/postgame/switch-gen89/unify-bdsp-lgpe/bdsp-u` (`build_unify.sh`, one `BLOCKS+=` line per feature; run beside `bdsp-q8`, `caps` and `w5-live-l2`), then `unify/pkg_unify.py` and `unify/reapply.py`. SHA-1s are in `../SHA1SUMS-unc-default.txt` and, for this folder, `SHA1SUMS-unc.txt` (each line: patch SHA-1, file, clean SHA-1, result SHA-1).
+
+## PCEVENTS: Mystery Gift delivery person (UNTESTED in game, 2026-12-09)
+
+Part of the unified default above (ExeFS `// PCEVENTS` section plus the `Dpr/ev_script` and `Dpr/masterdatas` BPS). Built and re-applied to the clean 1.3.0 dump on the host only; not booted.
+
+A new person stands in every Pokemon Center (17 centers, a free tile beside the nurse). Each talk hands over one random Wonder Card you have not received yet, until none remain, then the usual "no gifts" line. The cards are every BDSP distribution in PKHeX's database (`PKHaX/PKHeX.Core/Resources/legality/mgdb/wb8.pkl`, 18 cards), embedded byte-for-byte; the game's own Mystery Gift code turns each into its Pokemon, items, clothing or Grand Underground items, so OT, ID, ball, ribbons, met location and the official distribution date are the card's own and PKHeX sees a legal event.
+
+| Card | Gift | Card | Gift |
+|---|---|---|---|
+| 9015 / 9016 / 9017 | Turtwig / Chimchar / Piplup Lv5 | 1201 | Arceus Lv100 |
+| 9026 | Manaphy Lv50 | 1202 | Piplup Lv50 |
+| 138 | Happiny Lv5 | 1701 | Manaphy Egg |
+| 151 | Clefairy Lv15 | 1702 | clothing |
+| 203 | Piplup Lv15 | 1703-1707 | item cards |
+| 201 / 202 | Grand Underground items | | |
+
+- Party full: the Pokemon goes to the first free box slot; no room anywhere: refused, nothing is marked.
+- Items are ADDED with the game's own add-item script, one line per item; if the bag cannot take every item the person refuses and the card stays unclaimed.
+- A card counts as received if it was claimed here (flags 3930-3947) or (cards below 2048) through the real Mystery Gift menu, so nothing is given twice.
+- How: the `_AK_LISNER_TRA` script command (unused in retail) now branches to a small routine placed over `Pml.DebugViewTable..cctor` (a debug-only static constructor no retail code reaches) that holds the code, the card table and the 18 cards. Script label `ev_is2l_pcev` in `common_scr`.
+
+Builder: `PCEVENTS` in `bdsp-u/build_unify.sh` (`tools/pcevents.py`, `src/pcevents_bdsp.c`, needs clang/LLVM 18 for aarch64), then `unify/pkg_unify.py` and `unify/reapply.py`. `unify/purepy/deltalib.py` is a numpy-free copy of the BPS writer used when numpy is not installed (point `UNNERF_TOOLS` at it); it writes different but equivalent BPS bytes (same results).

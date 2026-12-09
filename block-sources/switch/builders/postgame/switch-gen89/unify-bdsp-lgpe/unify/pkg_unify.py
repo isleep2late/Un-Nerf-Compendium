@@ -33,7 +33,8 @@ SECTIONS = {
     'bdsp': [('LEVEL255', 'is2l-unc-level255', 'built'), ('EVTOTAL', 'is2l-unc-evtotal', 'built'),
              ('FACILITY255', 'is2l-unc-facility255', 'built'), ('FACILITYHACKMONS', 'is2l-unc-live-facility', 'live'),
              ('LIVE core', 'is2l-unc-livegen', 'live'), ('REMATCH', 'is2l-unc-rematch', 'built'),
-             ('REMATCH LIVE', 'is2l-unc-live-rematch', 'live'), ('ROAMERS', 'is2l-unc-roamers', 'built')],
+             ('REMATCH LIVE', 'is2l-unc-live-rematch', 'live'), ('ROAMERS', 'is2l-unc-roamers', 'built'),
+             ('PCEVENTS', 'is2l-unc-pcevents', 'built')],
     'lgpe': [('LEVEL255', 'is2l-unc-level255', 'built'), ('LIVE core', 'is2l-unc-livegen', 'live'),
              ('REMATCH', 'is2l-unc-rematch', 'live'), ('REMATCH LIVE', 'is2l-unc-live-rematch', 'live')],
 }
@@ -92,7 +93,7 @@ def pack_game(g, repo, report):
     secs = []
     for name, rel in c['base']:
         secs.append((name, pch_rows(open(os.path.join(repo, rel)).read()), rel))
-    base_ips_rows = ips_rows(open(os.path.join(repo, c['base_ips']), 'rb').read())
+    base_ips_rows = sum([r for _, r, _ in secs], [])
     for name, folder, src in SECTIONS[c['fam']]:
         root = c[src]
         pt = os.path.join(root, 'emulator', tid, folder, 'exefs', bid + '.pchtxt')
