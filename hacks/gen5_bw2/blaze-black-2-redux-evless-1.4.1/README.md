@@ -1,7 +1,7 @@
-**UNTESTED BETA (built 2026-12-08). Booted on libmds only; nobody has played it.**
+**UNTESTED BETA (rebuilt 2026-12-09 with the event deliveryman; the rebuilt ROM was not booted). The 2026-12-08 build booted on libmds only; nobody has played it.**
 # Blaze Black 2 Redux EVless 1.4.1: the one Un-Nerf patch
 
-Apply to the plain hack (`Pokemon Black 2 Redux Complete EVless (v1.4.1)`, SHA-1 `4e7401bc9cc5564f7d7d3d9e6da184b54601fc6d`). Result: SHA-1 `d20e6a360199385ecd56acb0484896813604e76e`, CRC-32 `c16daa4b`, 291241248 bytes.
+Apply to the plain hack (`Pokemon Black 2 Redux Complete EVless (v1.4.1)`, SHA-1 `4e7401bc9cc5564f7d7d3d9e6da184b54601fc6d`). Result: SHA-1 `27dcea71a79adc807cb939aefb185b974c998191`, CRC-32 `12c219b6`, 291241248 bytes (the 2026-12-08 build without the deliveryman was `d20e6a360199385ecd56acb0484896813604e76e`; its patch is `history/BB2ReduxEVless1.4.1_UnNerf.20261208-before-pcevents.xdelta`).
 
 | file | format | apply |
 |---|---|---|
@@ -22,11 +22,13 @@ line out to drop that feature and rebuild):
 | FACILITYHACKMONS | LIVE: facility sets generated in the game (hackmons) |
 | POSTCREATE | REMATCH post-create step (EVs, nature, natural ability slot on the rematch members) |
 | GYMTEAMS | first-fight MultiBot type-themed Hackmons teams (Lv 255) for the gym leaders, Elite Four and Champion (`block-sources/shared/gymteams`) |
+| PCEVENTS | the Mystery Gift deliveryman hands out real English Black 2 / White 2 event Pokemon the save has not received, one random card per talk until none is left (12 cards, the same table and code as the Black 2 / White 2 default: `builders/pcevents-gen5/build.sh`, GAME=b2us); a real queued Wonder Card still comes first |
 
 Level 255: yes (display fixed). 510 EV total: lifted. The EVless build keeps EVless battle yields; vitamins and wings still give EVs.
 Gym teams: written by the shared Gen 5 writer, which finds every trainer with the leader's name and class (all starter and
 rematch-slot variants); the REMATCH trainers the block appends are kept as the REMATCH step built them.
 The UNNERF step reads the existing Redux Un-Nerf build (the same file the earlier add-ons used); its own source is not in this repository.
+PCEVENTS on this hack (2026-12-09): the builder checks the game code and that `FindMysteryCard` in overlay 33 has the retail bytes before it places the hook (both match in this hack), so the retail code went in unchanged. Checked: both patches re-apply to the plain hack and give the result SHA-1. NOT checked: the rebuilt ROM was not booted, and no event was handed out in this hack (the same code is proven on the retail default only).
 Not run: no take-all, self-trade or catch-every exists for this hack. No in-game test of REMATCH, the facilities or the gym fights.
 
 Every earlier add-on, mix and +pieces build is in `history/` (no catalog lists it).
