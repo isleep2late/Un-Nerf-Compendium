@@ -7,16 +7,56 @@ _sp = _iu.spec_from_file_location('swsh_unify', os.path.join(SG, 'swsh-unify', '
 SU = _iu.module_from_spec(_sp)
 sys.modules['swsh_unify'] = SU
 _sp.loader.exec_module(SU)
+_tp = _iu.spec_from_file_location('pla_teams', os.path.join(SG, 'pla-v106', 'teams', 'teams.py'))
+TEAMS = _iu.module_from_spec(_tp)
+_tp.loader.exec_module(TEAMS)
 
 REPO = SU.REPO
 TID = '01001F5010DFA000'
 BID = 'AEE8F150DDA1B5A838806E1A5EA6827AD9F3C51E'
 VER = '1.1.1'
 GAME = 'legends-arceus'
-ALL_BLOCKS = ['B3', 'LEVEL255', 'FACILITY255', 'FACILITYHACKMONS', 'RANKFILTER']
-TITLES = {'LEVEL255': 'Level255', 'LIVECORE': 'LiveCore', 'LIVEHOOK': 'LiveHook'}
+ALL_BLOCKS = ['B3', 'LEVEL255', 'EFFORT', 'FACILITY255', 'FACILITYHACKMONS', 'TEAMS', 'REMATCH', 'PCEVENTS', 'RESPAWNPLUS', 'RANKFILTER']
+REQUIRES = {'PCEVENTS': ['B3'], 'RESPAWNPLUS': ['B3'], 'FACILITY255': ['LEVEL255'], 'TEAMS': ['LEVEL255'], 'REMATCH': ['LEVEL255']}
+TITLES = {'LEVEL255': 'Level255', 'EFFORT': 'Effort', 'LIVECORE': 'LiveCore', 'LIVEHOOK': 'LiveHook'}
 P_EE = 'romfs/bin/pokemon/data/poke_event_encount.bin'
 P_RC = 'romfs/bin/haxe/release/event/arceuschallenge.blua'
+P_SUB199 = 'romfs/bin/event/event_progress/trigger/trigger_quest_sub199.bin'
+P_BODY = 'romfs/bin/haxe/release/event/ev_sub199_0000.blua'
+P_ADD = 'romfs/bin/pokemon/data/poke_add.bin'
+P_PAK = 'romfs/bin/archive/field/resident_release.gfpak'
+PLA_WORK = os.environ.get('PLA_WORK', '/home/gyarados/AI/is2l-cloud/unc-gbjp/work/postgame/switch-gen89')
+
+
+def respawnplus(b3_pak):
+    import tempfile, subprocess, shutil
+    tmp = tempfile.mkdtemp(prefix='pla-respawn-')
+    try:
+        b3r = os.path.join(PLA_WORK, 'pla-mod', 'work', 'resident')
+        chk = os.path.join(tmp, 'b3.gfpak')
+        subprocess.run([os.path.join(PLA_WORK, 'tools', 'nxtool.sh'), 'gfpak-repack', os.path.join(PLA_WORK, 'extract', 'pla', 'romfs', 'bin', 'archive', 'field', 'resident_release.gfpak'), b3r, chk], check=True, stdout=subprocess.DEVNULL)
+        assert open(chk, 'rb').read() == b3_pak, 'B3 resident dir does not rebuild the B3 gfpak'
+        o = os.path.join(tmp, 'out')
+        subprocess.run(['bash', os.path.join(SG, 'pla-v106', 'respawn', 'build.sh'), o, b3r], check=True, stdout=subprocess.DEVNULL)
+        return open(os.path.join(o, 'resident_release.gfpak'), 'rb').read()
+    finally:
+        shutil.rmtree(tmp)
+
+
+def pcevents(b3_sub199):
+    import tempfile, subprocess, shutil
+    tmp = tempfile.mkdtemp(prefix='pla-pcev-')
+    try:
+        t = os.path.join(tmp, 'b3_sub199.bin')
+        open(t, 'wb').write(b3_sub199)
+        o = os.path.join(tmp, 'out')
+        subprocess.run(['bash', os.path.join(SG, 'pla-v106', 'events', 'build.sh'), o], check=True, env=dict(os.environ, B3_SUB199=t), stdout=subprocess.DEVNULL)
+        r = {k: open(os.path.join(o, os.path.basename(k)), 'rb').read() for k in (P_SUB199, P_BODY, P_ADD)}
+        r['cards'] = json.load(open(os.path.join(o, 'work', 'cards.json')))
+        r['item_cards'] = json.load(open(os.path.join(o, 'work', 'item_cards.json')))
+        return r
+    finally:
+        shutil.rmtree(tmp)
 
 
 def layer(block):
@@ -60,8 +100,25 @@ def build(ext, blocks, out, recipe_dir, tag):
             assert SU.sha1(b) == r['result_sha1']
             put('B3', r['target'], b)
             b3p[r['target']] = z.read(pre + r['patch'])
+    if 'RESPAWNPLUS' in blocks:
+        files[P_PAK] = respawnplus(files[P_PAK])
+        owner[P_PAK] = ['B3', 'RESPAWNPLUS']
+        b3p.pop(P_PAK)
+    pcev = []
+    pcev_items = []
+    if 'PCEVENTS' in blocks:
+        ev = pcevents(files[P_SUB199])
+        for t in (P_SUB199, P_BODY):
+            files[t] = ev[t]
+            owner[t] = ['B3', 'PCEVENTS']
+            b3p.pop(t)
+        put('PCEVENTS', P_ADD, ev[P_ADD])
+        pcev = ev['cards']
+        pcev_items = ev['item_cards']
     if 'LEVEL255' in blocks:
         section('LEVEL255', SU.find_one(os.path.join(layer('LEVEL255'), 'emulator'), '.pchtxt'))
+    if 'EFFORT' in blocks:
+        section('EFFORT', SU.find_one(os.path.join(layer('EFFORT'), 'emulator'), '.pchtxt'))
     if 'FACILITYHACKMONS' in blocks:
         emu = os.path.join(layer('FACILITYHACKMONS'), 'emulator', TID)
         section('LIVECORE', SU.find_one(os.path.join(emu, 'is2l-unc-livegen'), '.pchtxt'))
@@ -74,6 +131,11 @@ def build(ext, blocks, out, recipe_dir, tag):
             assert 'LEVEL255' in blocks
         p = os.path.join(layer(name), 'atmosphere', 'contents', TID, P_EE + '.bps')
         put('+'.join(fac), P_EE, SU.bps_apply(open(p, 'rb').read(), clean(P_EE)))
+    tnotes = {}
+    if 'TEAMS' in blocks or 'REMATCH' in blocks:
+        tf, tnotes = TEAMS.build(ext, blocks)
+        for t in sorted(tf):
+            put(tf[t][0], t, tf[t][1])
     n = SU.check_overlap(sections)
     img, segs, bidraw = nso.load(os.path.join(ext, 'exefs', 'main'))
     assert bidraw[:20].hex().upper() == BID
@@ -85,7 +147,7 @@ def build(ext, blocks, out, recipe_dir, tag):
     man = {'game': GAME, 'title_id': TID, 'build_id': BID, 'blocks': blocks,
            'main': {'clean_sha1': SU.sha1(bytes(img)), 'result_sha1': SU.sha1(bytes(pimg)), 'rows': n},
            'sections': [{'title': TITLES[k], 'block': k, 'rows': len(r), 'bytes': sum(len(d) for _, d in r)} for k, r in sections],
-           'exefs': {}, 'romfs': {}, 'optional': {}}
+           'exefs': {}, 'romfs': {}, 'optional': {}, 'trainers': tnotes, 'pcevents': pcev, 'pcevents_items': pcev_items}
     os.makedirs(os.path.join(root, 'exefs'))
     out_txt = [f'@nsobid-{BID}', '@flag offset_shift 0x100', '']
     for k, r in sections:
@@ -146,6 +208,8 @@ def main():
     a = ap.parse_args()
     for b in a.blocks:
         assert b in ALL_BLOCKS, b
+        for r in REQUIRES.get(b, []):
+            assert r in a.blocks, (b, r)
     if os.path.exists(a.out):
         raise SystemExit('refusing an existing out folder')
     m = build(a.extract, a.blocks, a.out, a.recipes, a.tag)

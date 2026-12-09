@@ -1,0 +1,20 @@
+{
+ "sub_event_040": {
+  "source_sha1": "d3e9687661357a6331be4f0b112bb3ea0de56a70",
+  "result_sha1": "c7b73b0a3e7cd63205d4f5211a242c29b60547e2",
+  "bps_sha1": "ea9f85f9921a3d2e64a4452c6fbaf2aef32f8dc9",
+  "natives": 63,
+  "notes": [
+   "sub_event_040: Battle Tower League staff talk case 0xbee737b8900fb09b CALL 0x95C8 -> 0xAD50: the original handler 0x96D0, then, when Type: Null was already given before this talk, the offer of another one (every talk)"
+  ]
+ },
+ "rigel2_sub_event_017": {
+  "source_sha1": "e4fe481bfc33c41e535425c298a63302ac2b85cf",
+  "result_sha1": "48f296918b8e8e13c3ccfd5bb25eb17f93a88438",
+  "bps_sha1": "4c2d720e32ce18d672b79922993fe1c8690b776a",
+  "natives": 60,
+  "notes": [
+   "rigel2_sub_event_017: Freezington old lady talk case 0x5b85707e0112b234 CALL 0x7198 -> 0x8BE8: the original handler 0x7B18, then, when Cosmog was already given before this talk, the offer of another one (every talk)"
+  ]
+ }
+}

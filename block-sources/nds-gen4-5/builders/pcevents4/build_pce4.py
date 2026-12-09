@@ -17,21 +17,35 @@ def sha1(b):
     return hashlib.sha1(b).hexdigest()
 
 
-def load_rows(tsv, pkl, synth_base=SYNTH_BASE, lang=None):
+LANG_IDS = {'JPN': 1, 'ENG': 2, 'FRE': 3, 'ITA': 4, 'GER': 5, 'SPA': 7, 'KOR': 8}
+
+
+def card_lang(rec):
+    if u16(rec, 0) not in (1, 2):
+        return 0
+    p = rec[8:8 + 236]
+    if not pk4.is_plain(p):
+        p = pk4.decrypt(p)
+    return p[0x17]
+
+
+def load_rows(tsv, pkl, synth_base=SYNTH_BASE, lang=None, all_rows=False):
     db = open(pkl, 'rb').read()
     lines = open(tsv, encoding='utf-8').read().splitlines()
     cols = lines[0].split('\t')
     ref = cols.index('pkhex_ref')
     lcol = cols.index('languages')
-    rows, seen, synth, dup = [], set(), synth_base, []
+    rows, seen, synth, dup, used = [], set(), synth_base, [], set()
     for ln in lines[1:]:
         f = ln.split('\t')
         if len(f) <= ref or not f[ref].startswith('wc4.pkl#'):
             continue
         if lang and lang not in f[lcol].split(','):
             continue
-        for part in f[ref].split(';'):
-            k = int(part.split('#')[1])
+        parts = [int(part.split('#')[1]) for part in f[ref].split(';')]
+        if all_rows:
+            parts.sort(key=lambda k: 0 if card_lang(db[k * PCD:(k + 1) * PCD]) == LANG_IDS.get(lang, 2) else 1)
+        for k in parts:
             rec = db[k * PCD:(k + 1) * PCD]
             typ = u16(rec, 0)
             if not 0 < typ < 14:
@@ -41,9 +55,13 @@ def load_rows(tsv, pkl, synth_base=SYNTH_BASE, lang=None):
                 cid = synth
                 synth += 1
             if cid in seen:
-                dup.append((k, cid))
-                continue
+                if not all_rows or k in used or synth > 2046:
+                    dup.append((k, cid))
+                    continue
+                cid = synth
+                synth += 1
             seen.add(cid)
+            used.add(k)
             pgt = bytearray(rec[:PGT])
             if typ in (1, 2) and pk4.is_plain(pgt[8:8 + 236]):
                 pgt[8:8 + 236] = pk4.encrypt(pgt[8:8 + 236])
@@ -339,6 +357,7 @@ def main():
     ap.add_argument('--table-out')
     ap.add_argument('--lang')
     ap.add_argument('--table-narc')
+    ap.add_argument('--all-rows', action='store_true')
     args = ap.parse_args()
     rom = open(args.rom, 'rb').read()
     code = header(rom)['code']
@@ -348,7 +367,7 @@ def main():
     g = resolve(a, header(rom)['arm9_ram'], GAMES[code])
     if sha1(rom) != g['sha1']:
         print('base is not the clean dump; signatures match, sMysteryGift at 0x%08X' % g['smg'])
-    rows, dup = load_rows(os.path.join(args.events, g['tsv']), args.pkl, lang=args.lang)
+    rows, dup = load_rows(os.path.join(args.events, g['tsv']), args.pkl, lang=args.lang, all_rows=args.all_rows)
     if args.only:
         rows = [r for r in rows if r[0] in args.only]
     with tempfile.TemporaryDirectory() as work:

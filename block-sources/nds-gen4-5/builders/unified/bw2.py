@@ -12,6 +12,7 @@ STEPS = [
     "CATCH_EVERY",
     "TAKE_ALL",
     "POSTGAME",
+    "OTHERLEGEND",
     "PCEVENTS",
     "LEVEL255",
     "EVTOTAL",
@@ -115,10 +116,20 @@ def main():
              '--report', os.path.join(work, 'postgame.json')] + skip, log=log)
         cur = o
         trail.append(('POSTGAME', sha1(cur)))
+    if 'OTHERLEGEND' in STEPS:
+        o = nxt('otherlegend')
+        run([sys.executable, '-I', os.path.join(B, 'exclusives-gen5', 'other_legend5.py'), cur, o, '--report',
+             os.path.join(work, 'otherlegend.json')], log=log)
+        cur = o
+        trail.append(('OTHERLEGEND', sha1(cur)))
     if 'PCEVENTS' in STEPS:
         pd = os.path.join(work, 'pcevents')
         env = dict(os.environ, GAME=code, PGF=a.pgf)
-        run(['sh', os.path.join(B, 'pcevents-gen5', 'build.sh'), pd, cur, a.tsv], env=env, log=log)
+        tsv = a.tsv
+        other = os.path.join(os.path.dirname(tsv), 'events-black-white.tsv')
+        if ',' not in tsv and os.path.exists(other) and os.path.abspath(other) != os.path.abspath(tsv):
+            tsv += ',' + other
+        run(['sh', os.path.join(B, 'pcevents-gen5', 'build.sh'), pd, cur, tsv], env=env, log=log)
         o = nxt('pcevents')
         shutil.copyfile(os.path.join(pd, code + '-release.nds'), o)
         cur = o

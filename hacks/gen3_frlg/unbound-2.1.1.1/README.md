@@ -33,6 +33,28 @@ Apply with Floating IPS (`flips --apply Unbound_UnNerf.ips "Pokemon Unbound (v2.
 |---|---|---|---|
 | Union Room | `0x11B112` | `08 d8` -> `c0 46` | `HasAtLeastTwoMonsOfLevel30OrLower` (`0x0811B0F0`, byte-identical to FireRed, called at `0x08118CFA` and `0x0811925A`): `cmp r0,#30; bhi` -> `nop` |
 
+## Add-on blocks (in `addons/hack-b4776b82a4c7/`)
+
+**UNTESTED (build gate only: each builder ran clean and every file applies to a copy of the plain 2.1.1.1 ROM; nothing was booted).** All nine files are made against the plain hack (SHA-1 `b4776b82a4c7915d0fadeaa27e013523f99dfd94`), write disjoint bytes, and stack in any order with each other and with `Unbound_UnNerf.ips`. Files starting with `IPS32` use 4-byte offsets (the ROM is 32 MiB); use a patcher that reads IPS32.
+
+Until 2026-12-09 this folder held only FACILITYHACKMONS, REMATCH and REMATCH-POOL; the index pointed at the Unbound + Z-A Megas folder for the other six because the bytes are the same. The six are now here as well, so the plain hack no longer depends on the Z-A Megas folder.
+
+| File | Block | What | Bytes | SHA-1 |
+|---|---|---|---|---|
+| `Pokemon Unbound (v2.1.1.1) [FireRed].EVTOTAL.ips` | EVTOTAL | 510 EV total lifted to 1536, including Unbound's own EV-editor menu | 257 | `90473369c1da5c794976efd77331aab49f56a069` |
+| `Pokemon Unbound (v2.1.1.1) [FireRed].LEVEL255.ips` | LEVEL255 | levels past 100 up to 255 (Unbound already has a 256-level experience table; only the level-100 checks change) | 238 | `8dd21771821bf1c8d7e5483a70e9db1f0a224ea2` |
+| `unbound.CHOICES.ips` | CHOICES | the starter choice: the starters not picked can be taken as well, nothing is forced | 433 | `71e490f703ed998a382f84704cfce872c08410b8` |
+| `unbound.FACILITY255.ips` | FACILITY255 | solo battle facility opponents levelled to 255 (needs LEVEL255) | 286 | `69547634044c276f180eb501e6cab518e79415b4` |
+| `unbound.FACILITYHACKMONS-POOL.ips` | FACILITYHACKMONS-POOL | the same from the baked pool (use instead of FACILITYHACKMONS) | 8086 | `daf9c472aacd00b3e44cb73fac56a511ab4242be` |
+| `unbound.FACILITYHACKMONS.ips` | FACILITYHACKMONS | facility opponents use generated hackmons sets (live generator) | 24930 | `606b461e86e1c0349d4146f99c3138cb5366f060` |
+| `unbound.PIECES.ips` | PIECES | battled legendaries come back after the Champion | 168 | `e8e95e536df83cee75f79f40d3bd3d6e9e44a12a` |
+| `unbound.REMATCH-POOL.ips` | REMATCH-POOL | the same from the baked pool (use instead of REMATCH) | 19766 | `60b2d7deabe07bc7fc69e94f7f10d736b24f1e23` |
+| `unbound.REMATCH.ips` | REMATCH | post-Champion rematches with generated teams (live generator) | 27389 | `e7e04d7fb05001f0c0aab8a7b72788a4490fccde` |
+
+Default mix (LEVEL255 + EVTOTAL + FACILITY255 + FACILITYHACKMONS + REMATCH + CHOICES + PIECES) on the plain hack gives SHA-1 `b4156c73b778fb30306168e9ae97912740926bc0` (computed 2026-12-09 from the files here; the index's older mix value `ec5adb43...` does not match and should be refreshed); with `Unbound_UnNerf.ips` on top `29510680849c42771dda07a6749962d0343dce45`.
+
+Builders: `block-sources/gba-gen3-hacks/builders/postgame/gen3-hacks-h1` (LEVEL255), `gen3-hacks-h1-q13` (EVTOTAL), `gen3-hacks-live-l2/fr` (the rest).
+
 ## Already in Unbound (nothing to change)
 
 - **Union Room party menu**: CFRU replaced FireRed's `GetBattleEntryEligibility` (a jump at `0x08127550` to `0x089C3978`); outside a facility challenge it refuses only eggs and fainted Pokemon, with no level test, so FireRed's second Union Room edit has nothing to change (`N/A-native`).

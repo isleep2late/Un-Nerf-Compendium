@@ -514,7 +514,8 @@ BW1_GATE_HOOKS = [
      "args": (244, 0, 0x8030, 0x8033), "result": 0x8033},
 ]
 BW1_ROAMER = {"name": "Tornadus (Black) / Thundurus (White) roaming", "member": 674, "state": 0x40C0,
-              "state_done": 3, "slot_black": 1, "slot_white": 0}
+              "state_done": 3, "slot_black": 1, "slot_white": 0,
+              "species_black": 641, "species_white": 642}
 BW1_STATUES = {"name": "Darmanitan statues (Route 4)", "species": 555, "level": 35, "count": 5}
 BW1_PLACEMENTS = [
     {"name": "Meloetta", "member": 106, "species": 648, "level": 10, "entry": 1},
@@ -903,9 +904,19 @@ class Patcher:
         f.WorkSetConst(lv, 0)
         f.GameGetVersion(0x8010)
         f.unless_var_goto(0x8010, CMP_EQ, VERSION_BLACK, "roamer_white")
+        f.PokePartyFindEx(r["species_black"], 0, 0x8012, 0x8011)
+        f.unless_var_goto(0x8011, CMP_EQ, 1, "roamer_black_own")
+        f.SpawnMovePokemonIfInactive(r["slot_white"])
+        f.VMJump("roamer_end")
+        f.label("roamer_black_own")
         f.SpawnMovePokemonIfInactive(r["slot_black"])
         f.VMJump("roamer_end")
         f.label("roamer_white")
+        f.PokePartyFindEx(r["species_white"], 0, 0x8012, 0x8011)
+        f.unless_var_goto(0x8011, CMP_EQ, 1, "roamer_white_own")
+        f.SpawnMovePokemonIfInactive(r["slot_black"])
+        f.VMJump("roamer_end")
+        f.label("roamer_white_own")
         f.SpawnMovePokemonIfInactive(r["slot_white"])
         f.label("roamer_end")
         f.VMHalt()

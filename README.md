@@ -23,7 +23,7 @@ Join our Discord: https://discord.gg/hackmons
 | 2 | Gold/Silver/Crystal | **level up to 255** in the save editor;  **"No Move" glitch move (0x00)** | PKHaX | `PKHaX/` |
 | **UNTESTED DRAFT** 1 | Red / Blue | build 16 (default since 2026-12-08): **Pikachu learns Surf and Fly**; **Mew behind the truck** at the Vermilion dock (return after the S.S. Anne has left, STRENGTH, press A on the truck); **Pokemon Center New York moves** on wild and gift Pokemon (1 in 2); **all three starter balls, both Mt. Moon fossils and both Fighting Dojo balls can be taken**, and the post-game of build 16 | IPS + BPS | `gen1_rb/` |
 | **UNTESTED DRAFT** 1 | Yellow | build 16 (default since 2026-12-07): the Red / Blue set, plus **the starter Pikachu can evolve** and the Raichu still follows you with its friendship kept, **the EEVEE and CLEFAIRY balls in Oak's lab can be taken** (checked on an emulator core), and the post-game of build 16 | IPS + BPS | `gen1_yellow/` |
-| **UNTESTED BETA** 1 | Aka / Midori / Ao (Japanese Red / Green / Blue) | the Red / Blue set on the Japanese games, in two forms: **Japanese text kept** (Midori and Ao; no Aka patch, no clean Aka dump was available) and **English translation + Un-Nerf** (Red, Green, Blue; on pocketrgb-en v1.0.1) | IPS + BPS | `gen1_rgb_jp/` |
+| **UNTESTED BETA** 1 | Aka / Midori / Ao (Japanese Red / Green / Blue) | the Red / Blue set on the Japanese games, in two forms: **Japanese text kept** (Aka, Midori and Ao) and **English translation + Un-Nerf** (Red, Green, Blue; on pocketrgb-en v1.0.1) | IPS + BPS | `gen1_rgb_jp/` |
 | **UNTESTED DRAFT** 1 | Pocket Monsters Pikachu (Japanese Yellow, Rev 0 to 3) | build 13 (default since 2026-12-07): the Yellow set on the Japanese game, Japanese text kept (no English form), with **the EEVEE and CLEFAIRY balls in Oak's lab** (checked on an emulator core on all four revisions) and the post-game of build 13 | IPS + BPS | `gen1_yellow_jp/` |
 | **UNTESTED BETA** 2 | Gold / Silver | **Pikachu learns Surf and Fly**; **Pokemon Center New York moves** on wild Pokemon and hatching eggs (1 in 2) | IPS + BPS | `gen2_gs/` |
 | **UNTESTED BETA** 2 | Crystal (1.0 and 1.1) | **Battle Tower** ban list (Mewtwo, Mew, Lugia, Ho-Oh, Celebi) + Species/Item Clause + level limit removed, **auto-level to the room's level**; **Pikachu learns Surf and Fly**; **Pokemon Center New York moves** on wild Pokemon and hatching eggs (1 in 2) | IPS + BPS | `gen2_crystal/` |
@@ -38,6 +38,8 @@ Join our Discord: https://discord.gg/hackmons
 | 8 | Sword / Shield | Tower Species/Item Clause; Crowned + Eternamax persistence; Dynamax unlock; **the other version's wild-only Pokemon are wild in both, with their own version as origin** (UNTESTED, `CatchEvery` + `catch_every/`); **level up to 255** in the save editor | LayeredFS pchtxt/ips + BPS + Python | `gen8_swsh/` |
 | Switch | Brilliant Diamond / Shining Pearl | Tower ban list + Species/Item Clause; **every version exclusive is wild in both (field and Grand Underground), with its own version as origin** (UNTESTED, `catchevery.pchtxt` + `bdsp_catch_every.py`); **level up to 255** in the save editor | exefs ips/pchtxt + Python | `bdsp/` |
 | Switch | Let's Go Pikachu / Eevee | **every version exclusive is wild in both, with its own version as origin** (UNTESTED, `CatchEvery` + `lgpe_catch_every.py`) | exefs ips/pchtxt + Python | `lgpe/` |
+| **UNTESTED BETA** Switch | Legends: Arceus 1.1.1 | unified default: B3 take-every-choice, **level up to 255**, EFFORT (any Grit item raises any stat below effort level 10), FACILITY255, FACILITYHACKMONS, TEAMS and REMATCH (MultiBot Hackmons teams), **Wonder Card deliveries** (PCEVENTS), RESPAWNPLUS (Forces of Nature, Darkrai and Shaymin come back) | LayeredFS pchtxt/ips + recipe zip (RomFS BPS) | `legends_arceus/` |
+| **UNTESTED BETA** Switch | Legends: Z-A | unified default: **level up to 255**, EVTOTAL, REMATCH, FACILITY255, FACILITYHACKMONS, **event gifts from the Pokemon Center lady** (PCEVENTS) | LayeredFS pchtxt/ips + RomFS BPS + recipe zips | `legends_za/` |
 | 9 | Scarlet / Violet | **v1.0.0 Treasures of Ruin stats restored** (the day-one 1.0.1 nerf undone), optional Gen 8 Zacian/Zamazenta/Cresselia stats; **every version exclusive spawns in both versions** (UNTESTED, `sv_catch_every.py`); **level up to 255** in the save editor | Python (extracted romfs personal data) + PKHaX | `gen9_sv/` |
 | **UNTESTED BETA** 3 | Ruby / Sapphire (rev 0) | Battle Tower ban list + Lv 50 limit + Species/Item Clause; Soul Dew Tower gate; any-ability (PK3 byte 0x1E) | IPS + BPS | `gen3_rs/` |
 | **UNTESTED BETA** 4 | Diamond / Pearl (Rev 5) | Battle Tower ban list + Species/Item Clause + level rules; Soul Dew in the Tower; Arceus form-typing. melonDS check: ban list, Lv 50, Soul Dew, Arceus typing pass; the Tower counter still refuses a party without 3 different species/item pairs | xdelta + BPS + Python | `gen4_dp/` |
@@ -809,3 +811,29 @@ have a combined file, use the combined file instead of the two single ones.
 
 Some add-ons are not in this repository yet: their patch files still carried bytes from the retail games and are being
 rebuilt. `is2l/addons.json` already lists them, so the apps will not be able to download those until they are added.
+
+## Event deliveries and catch-every, Gens 1-9 (untested, 2026-12-09)
+
+Built on 2026-12-09 and **never played by a person**. Each patch was checked on copies only (it applies and its result
+matches by SHA-1; most blocks also passed host or Unicorn tests); round 2 added boot smoke tests: X, Omega Ruby, Sun, Moon, Ultra Sun, Ultra Moon and Let's Go Pikachu boot in an emulator, and the Gen 4/5 DS defaults boot to the intro; nothing was played past that). The SHA-1 of every default patch and of the file it
+gives is in `SHA1SUMS-unc-default.txt`, which now also lists the 3DS `code.ips` files. Each game folder's README has the
+details and limits.
+
+| Game(s) | New in the default | Folder |
+|---------|--------------------|--------|
+| Red / Blue / Yellow, Pikachu (JP), Aka / Midori / Ao | self-trade no longer answers YES by itself; Japanese Green/Blue and the English translation get the event delivery man; new Japanese Aka patch (full default: take-all, catch every, LEVEL255, REMATCH LIVE) | `gen1_rb/`, `gen1_yellow/`, `gen1_yellow_jp/`, `gen1_rgb_jp/` |
+| Space World '97 | optional `STARTERS` add-on: all three Johto starters at the start (and all three in the lab) | `gen2_spaceworld/` |
+| Diamond / Pearl | the other version's box legendary at Spear Pillar after the Champion; more PC events (47) | `gen4_dp/` |
+| HeartGold / SoulSilver | the other version's swarm species and Embedded Tower legend, caught as the other version; PC events 23 | `gen4_hgss/` |
+| Black / White, Black 2 / White 2 | the other version's dragon (and in B2/W2 the other Lati), roamer and swarm-only species, caught as the other version; PC events 33 | `gen5_bw/`, `gen5_bw2/` |
+| X / Y | **PCEVENTS**: the Mystery Gift delivery girl in every Pokemon Center hands out each X/Y Wonder Card Pokemon (392 cards) | `gen6_xy/` |
+| Omega Ruby / Alpha Sapphire | **PCEVENTS**: the delivery woman hands out every ORAS Wonder Card (467, items included) | `gen6_oras/` |
+| Sun / Moon | **PCEVENTS** (276 cards); Type: Null repeats; a second Cosmog with the other game as origin (both Solgaleo and Lunala); the Master Ball gift twice; Ultra Beasts after the Looker quest; boot fix (CRO mapping address moved, 1.0 sets boot in Azahar) | `gen7_sm/` |
+| Ultra Sun / Ultra Moon | **PCEVENTS** (102 cards); Type: Null repeats; a second Cosmog; the other game's Ultra Wormhole legendaries and Ultra Beasts; boot fix (CRO mapping address moved, 1.0 sets boot in Azahar) | `gen7_usum/` |
+| Let's Go Pikachu / Eevee | **PCEVENTS** (15 cards, to the Box after a heal); EVTOTAL and FACILITY255; the partner-move fix for the Polished Pikachu / Enhanced Eevee hack | `lgpe/` |
+| Sword / Shield | **PCEVENTS** (81 cards, from the Pokemon Center PC); Type: Null and Cosmog offered again; the unified RomFS files are now in the repository | `gen8_swsh/` |
+| Brilliant Diamond / Shining Pearl | **PCEVENTS** (all 18 cards; Underground items refused when that bag is full); Ramanas Park doors alternate between versions; the other box legendary at Spear Pillar; linked-save gifts enabled | `bdsp/` |
+| Scarlet / Violet | **PCEVENTS** (81 cards per version, to the Box after the nurse); the missing unified Lua patches are now in the repository | `gen9_sv/` |
+| Legends: Arceus | PCEVENTS, REMATCH, EFFORT, TEAMS, RESPAWNPLUS | `legends_arceus/` |
+| Legends: Z-A | PCEVENTS, REMATCH, FACILITY255, FACILITYHACKMONS | `legends_za/` |
+| Hacks | event delivery man in Following Renegade Platinum and the four Blaze Black 2 / Volt White 2 Redux builds; Unbound add-ons; EVTOTAL for Gaia, Odyssey, Vega and Ghost Grey | `hacks/`, `addons/` |

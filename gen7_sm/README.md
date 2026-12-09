@@ -195,8 +195,7 @@ Both archives grow (a/0/9/2 by about 2 KB, the zone archive by a few hundred byt
 `complete_unnerf.py` now rebuilds the RomFS when a file changes size (moving the data and recomputing every hash
 level; with no edits the rebuilt RomFS is byte-identical to the dump's). Files: `all/romfs_ext/a/0/9/2.bps`, the
 zone archive's `all` patch (encounters plus Hala), `features/choices.a-0-9-2.bps`, `features/choices.<zone>.bps`
-(Hala zone script alone). Not done: the Master Ball again; Type: Null and Cosmog
-are single gifts.
+(Hala zone script alone). The Master Ball, Type: Null and the second Cosmog: see "Event delivery, repeat gifts" below (2026-12-09).
 
 Fossils (2026-12-08, same `a/0/9/2` patches): the fossil seller (global script 492, text 396: "Only one per customer") lists Skull, Cover, Plume and Armor Fossil in both versions. Retail adds two rows after a `RomGetVersion() == 30` test and two after `== 31`; both tests become `CONST.P.pri 1` (one word each, nothing else changes). Each fossil is still one per save (its own flag). Builder: `block-sources/3ds-gen6-7/builders/takeall-gen7/fossil7.py`.
 
@@ -247,3 +246,84 @@ The default folders (`all/`, and `update-1.2/` for Ultra Sun/Ultra Moon 1.2; `v1
 - Builder: `block-sources/3ds-gen6-7/builders/unify-gen7/unify7.py` (switches `--postgame`, `--blocks`, `--rematch-mode`, `--facility-mode`, `--rematch-pick`, `--rematch-source`, `--gymteams`, `--gym-level`); checks in `check7.py`, image bake check in `bake7.py`.
 - `complete_unnerf.py` now applies `exheader.bin.bps` and a `.code` patch that grows the file (.3ds only).
 - The `features/` single patches and the post-game and add-on folders are unchanged.
+
+## Event delivery, repeat gifts (2026-12-09, UNTESTED in play)
+
+Part of `v1.0/all` and `v1.2/all` (both games) since 2026-12-09 (local branch `local/20261209-unc-sm`). Only an Azahar boot smoke test was run (see below); nothing was played.
+
+* **Event delivery person (PCEVENTS)**: the Pokemon Center delivery person now has one legal event Pokemon waiting
+  for you whenever you have nothing else to collect: each time the game asks how many gifts are waiting (kind 4,
+  all kinds) and the answer is 0, one random event you have not received yet is put in the gift list as a Wonder
+  Card and marked received; talk to the delivery person to take it. When every event has been received, nothing more
+  comes. The table is 276 Wonder Cards (12 eggs), from PKHeX.Core's `wc7full.pkl`/`wc7.pkl` (`PKHaX/.../mgdb`):
+  every Pokemon card (no items) usable in this game (version flags Sun or Moon, origin 0/30/31, English or fixed
+  language), duplicates removed. Each card keeps its own card id as its received bit when it can (165 do); the rest
+  get a free bit that no real card uses. A full card list of 48 drops the oldest collected card to make room. The
+  delivery person's own talk script counts quietly (`0x200` on its three count calls) so talking does not draw a
+  second card mid-talk.
+  * `.code`: the `PostmanGetGiftCount` native (found by its name, its table row and its first words) branches to a
+    cave after the `.text` end; `PushBackGiftData`, `DeleteGiftData` and `GetGiftDataNum` are found by signature;
+    random pick from `svcGetSystemTick`. The card table (0x11ECC bytes) sits in the LIVE extra region of the
+    grown `.code` (`exheader.bin.bps` is required, as before).
+  * Script: global script 39 (`a/0/9/2`).
+* **Type: Null is a recurring gift**: Gladion's gift check (`FlagGet(499)`, global script 478) always takes the
+  give path, so you can get one every time you ask (party or box room needed as usual).
+* **Two Cosmogs**: after the retail Cosmog gift (global script 497) the script sets flag 503 (retail's own "Cosmog given" flag, which retail sets a few lines later anyway, so the man at the lake still leaves as before) and gives a second Cosmog. That second one
+  is stored as the other game's Pokemon (origin Moon in Sun / Sun in Moon, met at that game's altar), so PKHeX sees
+  it as caught by the other game; and Cosmoem's version evolution checks the Pokemon's own origin, not the
+  cartridge: the first Cosmog becomes this game's legendary, the second the other one (Solgaleo and Lunala in one
+  save). Cave `origin7.s`, chained on the catch-every origin wrapper (it also handles the Ultra Beasts below).
+* **Master Ball again**: the take-every-choice Master Ball gift call runs twice (the game's own item gift; it adds
+  and refuses on a full bag like retail).
+* Files: `features/choices.a-0-9-2.bps` (now also holds the delivery count, Type: Null, Master Ball and Cosmog
+  script edits), `all/romfs_ext/a/0/9/2.bps`, `all/exefs/code.ips` (rebuilt for all four sets).
+* **The other game's Ultra Beast pair** (added 2026-12-09, round 2): Sun gets Pheromosa and Celesteela, Moon gets
+  Buzzwole and Kartana, after the Looker quest. Both games carry every UB object in their zone data and the same static
+  table (`a/1/5/5` indexes 52-97); the game picks per version through two flag tables in global script 22 (`a/0/9/2`).
+  When the quest's UBs of one area are all caught, retail clears that area's post-quest flags for this game only; the
+  patch makes the same call a second time with the other game's version, so the other game's post-quest UBs of that
+  area appear too (Sun: 1 Pheromosa spot and 9 Celesteela spots; Moon: 1 Buzzwole spot and 2 Kartana spots). They come
+  from the shared static table (level, 3 perfect IVs, never shiny), at the other game's own places. On capture,
+  `origin7.s` stores them as the other game's Pokemon (origin Moon in Sun / Sun in Moon), so PKHeX sees them as caught
+  by the other game. A save that finished that quest area before the patch does not get them (the call runs on the
+  last catch of an area).
+* **Azahar boot fix** (round 2): the unified `.code` grows the code set (bss end 0x6C9000), but the game maps its CRO
+  modules at a fixed base plus the heap offset (base 0x6A3000 in 1.0, 0x6A5000 in 1.2, three literals in
+  `nn::ro`), so the first CRO landed on the grown region: Azahar logged "Trying to map to already allocated memory"
+  and LoadCRO failed. This was already the case for the unified default on main (2026-12-08). The base literals now
+  point to 0x700000 (`code7.ro_base`, checked against both grown exheaders).
+* **Boot smoke test** (Azahar, 2026-12-09, Sun 1.0 `.3ds` baked from the clean dump with `complete_unnerf.py` and
+  `v1.0/all`): before the fix the first CRO failed to map (main's files fail the same way); after it `LangSelect` loads
+  at 0x709000 and the log goes on like the clean game's (save data creation). That is all that was checked: no
+  title screen screenshot, no play. Moon 1.0 (`0004000000175E00/v1.0/all`) gives the same result (`LangSelect` at 0x709000). The 1.2 sets were not booted.
+* Builder: `block-sources/3ds-gen6-7/builders/pcevents-sm/` (`build_sm.py --defaults <unify defaults> --work <dir>`;
+  `cards7.py` table, `code7.py` hooks, `events7.s`, `origin7.s`, `scripts7.py`).
+* Proof (static only): `ut_events7.py` runs the real hooked native in Unicorn: every card delivered once, all
+  different, 0 bad. `ut_origin7.py` runs the Cosmog origin wrapper and the patched evolution check: second Cosmog
+  gets the other origin and met place, the other game's two UBs get the other origin, this game's UBs, the first Cosmog and other species are unchanged, evolution follows the Pokemon's own
+  origin. Each patch round-trips on the clean files.
+
+The unified rebuild (2026-12-09; SHA-1 below are after round 2) grows the LIVE extra region to 0x13000 bytes for the card table, so the `exheader.bin.bps` files changed too; use them with the new `code.ips`. The `a/0/9/2` SHA-1 in the take-every-choice table above is the file before this block. Patch files now (Sun `0004000000164800`, Moon `0004000000175E00`; v1.0 on the clean 1.0 `.code`, v1.2 on the 1.2 update `.code`; `a/0/9/2` on the base-game RomFS file):
+
+| File | SHA-1 |
+|---|---|
+| `azahar-mods/0004000000164800/v1.0/all/exefs/code.ips` | `a6d8f4c958522d13c47435f6dbe2df9bdfd11a6d` |
+| `azahar-mods/0004000000164800/v1.2/all/exefs/code.ips` | `10693dec130922a41c6622c3edd7627ced1e456e` |
+| `azahar-mods/0004000000175E00/v1.0/all/exefs/code.ips` | `97f5d1a1c2d9d30e5caaffe006f38b7c5854ded9` |
+| `azahar-mods/0004000000175E00/v1.2/all/exefs/code.ips` | `44618d013f8b7c9432691cad328325f3b57f72ec` |
+| `azahar-mods/0004000000164800/v1.0/all/exheader.bin.bps` | `166731faa97c5d7688a2052b996213bffa0a328c` |
+| `azahar-mods/0004000000164800/v1.2/all/exheader.bin.bps` | `c39e4f3a3903513179a8a7b91a5ad0b7f84d4e2a` |
+| `azahar-mods/0004000000175E00/v1.0/all/exheader.bin.bps` | `f0c867adccd7c2da79f15d02c8ebcd907a182820` |
+| `azahar-mods/0004000000175E00/v1.2/all/exheader.bin.bps` | `745fdb60809c15c8c5cf79d177f06017016233ec` |
+| `azahar-mods/0004000000164800/v1.0/all/luma/exheader.bin.bps` | `23326329a5d3706da138c54e250d3559d3847934` |
+| `azahar-mods/0004000000164800/v1.2/all/luma/exheader.bin.bps` | `f0cdd71abbd06e7af1d2bede18cf1b6a2f8e618f` |
+| `azahar-mods/0004000000175E00/v1.0/all/luma/exheader.bin.bps` | `15753cdc949012fa9aa0cec4b1b50b40a56fa120` |
+| `azahar-mods/0004000000175E00/v1.2/all/luma/exheader.bin.bps` | `8030c1a54dfca07b4730f358216f9d9ae83a6f35` |
+| `azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/9/2.bps` | `d2ee39ad8e074571b01393008818c06c772ae3aa` |
+| `azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/9/2.bps` | `d2ee39ad8e074571b01393008818c06c772ae3aa` |
+| `azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/9/2.bps` | `6476be5ce0a0df071649773264dfc434ee130909` |
+| `azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/9/2.bps` | `6476be5ce0a0df071649773264dfc434ee130909` |
+| `azahar-mods/0004000000164800/v1.0/features/choices.a-0-9-2.bps` | `e9e445328d569f7dac8fecb9ef76e08597eb4a1e` |
+| `azahar-mods/0004000000164800/v1.2/features/choices.a-0-9-2.bps` | `e9e445328d569f7dac8fecb9ef76e08597eb4a1e` |
+| `azahar-mods/0004000000175E00/v1.0/features/choices.a-0-9-2.bps` | `67d796b98c53f525ccb84c58497acef3eb93fd7f` |
+| `azahar-mods/0004000000175E00/v1.2/features/choices.a-0-9-2.bps` | `67d796b98c53f525ccb84c58497acef3eb93fd7f` |

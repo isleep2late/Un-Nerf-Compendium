@@ -47,3 +47,21 @@ Apply with Floating IPS (`flips --apply RadicalRed_UnNerf.ips "Pokemon Radical R
 - **Soul Dew (restore the Gen 3-6 +50 % Sp. Atk / Sp. Def, DESIGN-8 R8-3)**: Radical Red ships CFRU's Gen 7 effect (1.2x Psychic/Dragon moves). CFRU sends the damage calculation to its own routine (battle command table `0x0903EF20`, damage entry `0x09087431`), so FireRed's Soul Dew gate in `CalculateBaseDamage` (whose bytes still match) is not on Radical Red's damage path. The restore needs new code inside CFRU's damage routine (`[M8-8]`, not located to the byte), so it is left out.
 - **Any ability**: CFRU stores PC Pokemon in a 58-byte compact record that drops PK3 bytes `0x1C-0x1F`, so the FireRed method (byte `0x1E`) would be lost on the first PC deposit. DESIGN-8's CFRU method (R8-6: an index in header byte `0x13` bits 3-7 into a per-save table of 31 abilities, with a hook at the entry of CFRU's ability getter `0x09079808`, reached through the veneer at `0x08040D38`) needs save space proven unused by a long run with a write watch (`[M8-5]`) and a census of every ability read (`[M8-22]`); both are runtime measurements, so it is left out.
 - **Deoxys formes**: already separate species (and the owner asked to skip Deoxys formes).
+
+## Add-on blocks (in `addons/hack-964f951a0fda/`)
+
+**UNTESTED (build gate only; nothing was booted).** These optional blocks were already in the Compendium; this list was added on 2026-12-09 so the hack folder points at them. Each file is made against the plain hack (the input SHA-1 above, whose first 12 digits name the folder) and they stack with each other and with the Un-Nerf patch. Use one of a block and its `-POOL` twin, not both.
+
+| File | Block | Bytes | SHA-1 |
+|---|---|---|---|
+| `Pokemon Radical Red (v4.1) [FireRed].EVTOTAL.ips` | EVTOTAL | 137 | `ae59e9503ead2c9a6c00438016a1641df8054774` |
+| `Pokemon Radical Red (v4.1) [FireRed].LEVEL255.ips` | LEVEL255 | 264 | `15e7c10a53071f93e552816895d51c7422260b7d` |
+| `radical-red.CHOICES.ips` | CHOICES | 982 | `daa63c80aed2ec73973d2c540827d2b6a7c13c79` |
+| `radical-red.FACILITY255.ips` | FACILITY255 | 126 | `c0019d88d10641cac39e14eeac9dd881e95afe27` |
+| `radical-red.FACILITYHACKMONS-POOL.ips` | FACILITYHACKMONS-POOL | 8414 | `96eaaed1febaf0d9d0e583f1a7d80c7b2ecb7ffa` |
+| `radical-red.FACILITYHACKMONS.ips` | FACILITYHACKMONS | 32060 | `fa960d197f4aea1cf50b9b4cdc469b67e6116345` |
+| `radical-red.PIECES.ips` | PIECES | 614 | `1c928d3977ec10725b25b9a4b71a69c25a00dd86` |
+| `radical-red.REMATCH-POOL.ips` | REMATCH-POOL | 19913 | `b9bf6984679c4e50fc98ad762a9599605c0a6753` |
+| `radical-red.REMATCH.ips` | REMATCH | 35204 | `005be41b3e175ecdb64f267b27505e0993cf984d` |
+
+Builders: `block-sources/gba-gen3-hacks/builders/postgame/` (see `block-sources/gba-gen3-hacks/<hack>/README.md` for which family folder builds each block).

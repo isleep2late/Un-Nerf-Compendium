@@ -1,0 +1,7813 @@
+{
+"source": "w6-livelua pool-out legendsarceus.facility.json, facility eternal_battle_reverie (MultiBot Hackmons, seed is2l-unc-facility-v1)",
+"teams": [
+[
+{
+"species": 201,
+"form": 0,
+"name": "Unown",
+"nature": 1,
+"moves": [
+413,
+94,
+370,
+58
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 477,
+"form": 0,
+"name": "Dusknoir",
+"nature": 3,
+"moves": [
+38,
+421,
+838,
+394
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 68,
+"form": 0,
+"name": "Machamp",
+"nature": 3,
+"moves": [
+38,
+370,
+413,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 395,
+"form": 0,
+"name": "Empoleon",
+"nature": 15,
+"moves": [
+56,
+430,
+585,
+315
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 400,
+"form": 0,
+"name": "Bibarel",
+"nature": 13,
+"moves": [
+242,
+38,
+834,
+370
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 463,
+"form": 0,
+"name": "Lickilicky",
+"nature": 1,
+"moves": [
+94,
+38,
+370,
+836
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 641,
+"form": 1,
+"name": "Tornadus-Therian",
+"nature": 13,
+"moves": [
+413,
+838,
+58,
+370
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 485,
+"form": 0,
+"name": "Heatran",
+"nature": 10,
+"moves": [
+315,
+430,
+414,
+58
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 472,
+"form": 0,
+"name": "Gliscor",
+"nature": 13,
+"moves": [
+838,
+413,
+370,
+836
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 38,
+"form": 1,
+"name": "Ninetales-Alola",
+"nature": 10,
+"moves": [
+58,
+585,
+414,
+126
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 426,
+"form": 0,
+"name": "Drifblim",
+"nature": 11,
+"moves": [
+247,
+413,
+414,
+370
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 493,
+"form": 0,
+"name": "Arceus",
+"nature": 13,
+"moves": [
+413,
+38,
+838,
+370
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 68,
+"form": 0,
+"name": "Machamp",
+"nature": 3,
+"moves": [
+370,
+413,
+838,
+556
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 478,
+"form": 0,
+"name": "Froslass",
+"nature": 11,
+"moves": [
+408,
+836,
+247,
+370
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 452,
+"form": 0,
+"name": "Drapion",
+"nature": 13,
+"moves": [
+836,
+827,
+242,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 902,
+"form": 0,
+"name": "Basculegion",
+"nature": 13,
+"moves": [
+452,
+834,
+421,
+370
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 700,
+"form": 0,
+"name": "Sylveon",
+"nature": 15,
+"moves": [
+585,
+414,
+58,
+315
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 904,
+"form": 0,
+"name": "Overqwil",
+"nature": 13,
+"moves": [
+242,
+827,
+370,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 413,
+"form": 1,
+"name": "Wormadam-Sandy",
+"nature": 3,
+"moves": [
+224,
+838,
+394,
+836
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 365,
+"form": 0,
+"name": "Walrein",
+"nature": 1,
+"moves": [
+460,
+58,
+834,
+315
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 407,
+"form": 0,
+"name": "Roserade",
+"nature": 10,
+"moves": [
+414,
+437,
+188,
+585
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 489,
+"form": 0,
+"name": "Phione",
+"nature": 13,
+"moves": [
+444,
+834,
+370,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 208,
+"form": 0,
+"name": "Steelix",
+"nature": 3,
+"moves": [
+370,
+442,
+838,
+413
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 282,
+"form": 0,
+"name": "Gardevoir",
+"nature": 10,
+"moves": [
+94,
+585,
+315,
+437
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 480,
+"form": 0,
+"name": "Uxie",
+"nature": 14,
+"moves": [
+94,
+370,
+58,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 477,
+"form": 0,
+"name": "Dusknoir",
+"nature": 3,
+"moves": [
+38,
+421,
+838,
+394
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 407,
+"form": 0,
+"name": "Roserade",
+"nature": 10,
+"moves": [
+414,
+437,
+188,
+585
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 905,
+"form": 1,
+"name": "Enamorus-Therian",
+"nature": 1,
+"moves": [
+405,
+585,
+413,
+414
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 47,
+"form": 0,
+"name": "Parasect",
+"nature": 3,
+"moves": [
+224,
+452,
+838,
+370
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 550,
+"form": 2,
+"name": "Basculin",
+"nature": 13,
+"moves": [
+394,
+834,
+583,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 488,
+"form": 0,
+"name": "Cresselia",
+"nature": 11,
+"moves": [
+370,
+94,
+58,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 392,
+"form": 0,
+"name": "Infernape",
+"nature": 11,
+"moves": [
+452,
+315,
+370,
+667
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 468,
+"form": 0,
+"name": "Togekiss",
+"nature": 10,
+"moves": [
+405,
+585,
+846,
+414
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 224,
+"form": 0,
+"name": "Octillery",
+"nature": 3,
+"moves": [
+834,
+370,
+413,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 59,
+"form": 1,
+"name": "Arcanine-Hisui",
+"nature": 13,
+"moves": [
+394,
+444,
+452,
+370
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 68,
+"form": 0,
+"name": "Machamp",
+"nature": 3,
+"moves": [
+370,
+413,
+838,
+556
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 488,
+"form": 0,
+"name": "Cresselia",
+"nature": 11,
+"moves": [
+370,
+94,
+58,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 242,
+"form": 0,
+"name": "Blissey",
+"nature": 15,
+"moves": [
+449,
+315,
+414,
+585
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 214,
+"form": 0,
+"name": "Heracross",
+"nature": 13,
+"moves": [
+224,
+370,
+838,
+452
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 430,
+"form": 0,
+"name": "Honchkrow",
+"nature": 13,
+"moves": [
+242,
+413,
+370,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 905,
+"form": 0,
+"name": "Enamorus",
+"nature": 11,
+"moves": [
+56,
+585,
+413,
+370
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 428,
+"form": 0,
+"name": "Lopunny",
+"nature": 13,
+"moves": [
+836,
+38,
+370,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 484,
+"form": 0,
+"name": "Palkia",
+"nature": 10,
+"moves": [
+56,
+460,
+315,
+94
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 465,
+"form": 0,
+"name": "Tangrowth",
+"nature": 16,
+"moves": [
+85,
+465,
+838,
+585
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 478,
+"form": 0,
+"name": "Froslass",
+"nature": 11,
+"moves": [
+836,
+247,
+838,
+370
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 432,
+"form": 0,
+"name": "Purugly",
+"nature": 13,
+"moves": [
+38,
+370,
+413,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 208,
+"form": 0,
+"name": "Steelix",
+"nature": 3,
+"moves": [
+370,
+442,
+838,
+413
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 479,
+"form": 5,
+"name": "Rotom-Mow",
+"nature": 10,
+"moves": [
+85,
+465,
+315,
+414
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 700,
+"form": 0,
+"name": "Sylveon",
+"nature": 15,
+"moves": [
+585,
+414,
+58,
+315
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 467,
+"form": 0,
+"name": "Magmortar",
+"nature": 10,
+"moves": [
+315,
+465,
+585,
+414
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 429,
+"form": 0,
+"name": "Mismagius",
+"nature": 10,
+"moves": [
+841,
+315,
+414,
+585
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 549,
+"form": 1,
+"name": "Lilligant-Hisui",
+"nature": 13,
+"moves": [
+337,
+452,
+370,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 489,
+"form": 0,
+"name": "Phione",
+"nature": 13,
+"moves": [
+444,
+834,
+370,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 491,
+"form": 0,
+"name": "Darkrai",
+"nature": 10,
+"moves": [
+85,
+399,
+315,
+414
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 242,
+"form": 0,
+"name": "Blissey",
+"nature": 15,
+"moves": [
+315,
+449,
+437,
+585
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 282,
+"form": 0,
+"name": "Gardevoir",
+"nature": 10,
+"moves": [
+399,
+94,
+585,
+315
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 700,
+"form": 0,
+"name": "Sylveon",
+"nature": 15,
+"moves": [
+58,
+585,
+414,
+126
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 68,
+"form": 0,
+"name": "Machamp",
+"nature": 3,
+"moves": [
+370,
+413,
+838,
+556
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 642,
+"form": 0,
+"name": "Thundurus",
+"nature": 11,
+"moves": [
+405,
+85,
+413,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 441,
+"form": 0,
+"name": "Chatot",
+"nature": 10,
+"moves": [
+94,
+449,
+846,
+396
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 395,
+"form": 0,
+"name": "Empoleon",
+"nature": 15,
+"moves": [
+414,
+56,
+430,
+585
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 398,
+"form": 0,
+"name": "Staraptor",
+"nature": 13,
+"moves": [
+444,
+38,
+413,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 413,
+"form": 1,
+"name": "Wormadam-Sandy",
+"nature": 3,
+"moves": [
+370,
+224,
+838,
+452
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 642,
+"form": 0,
+"name": "Thundurus",
+"nature": 11,
+"moves": [
+85,
+413,
+838,
+370
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 479,
+"form": 1,
+"name": "Rotom-Heat",
+"nature": 10,
+"moves": [
+396,
+85,
+315,
+414
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 214,
+"form": 0,
+"name": "Heracross",
+"nature": 13,
+"moves": [
+838,
+224,
+370,
+836
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 445,
+"form": 0,
+"name": "Garchomp",
+"nature": 13,
+"moves": [
+337,
+838,
+394,
+452
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 486,
+"form": 0,
+"name": "Regigigas",
+"nature": 13,
+"moves": [
+444,
+38,
+838,
+224
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 642,
+"form": 0,
+"name": "Thundurus",
+"nature": 11,
+"moves": [
+405,
+85,
+413,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 493,
+"form": 0,
+"name": "Arceus",
+"nature": 14,
+"moves": [
+449,
+667,
+224,
+58
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 490,
+"form": 0,
+"name": "Manaphy",
+"nature": 13,
+"moves": [
+836,
+834,
+370,
+413
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 414,
+"form": 0,
+"name": "Mothim",
+"nature": 3,
+"moves": [
+224,
+413,
+838,
+465
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 430,
+"form": 0,
+"name": "Honchkrow",
+"nature": 13,
+"moves": [
+224,
+242,
+413,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 122,
+"form": 0,
+"name": "Mr. Mime",
+"nature": 10,
+"moves": [
+846,
+94,
+585,
+414
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 389,
+"form": 0,
+"name": "Torterra",
+"nature": 3,
+"moves": [
+452,
+838,
+224,
+413
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 365,
+"form": 0,
+"name": "Walrein",
+"nature": 1,
+"moves": [
+58,
+834,
+370,
+413
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 641,
+"form": 0,
+"name": "Tornadus",
+"nature": 14,
+"moves": [
+315,
+413,
+465,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 900,
+"form": 0,
+"name": "Kleavor",
+"nature": 13,
+"moves": [
+452,
+224,
+444,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 38,
+"form": 0,
+"name": "Ninetales",
+"nature": 13,
+"moves": [
+394,
+838,
+585,
+452
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 157,
+"form": 1,
+"name": "Typhlosion-Hisui",
+"nature": 10,
+"moves": [
+408,
+315,
+247,
+465
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 134,
+"form": 0,
+"name": "Vaporeon",
+"nature": 15,
+"moves": [
+56,
+315,
+585,
+85
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 462,
+"form": 0,
+"name": "Magnezone",
+"nature": 15,
+"moves": [
+405,
+847,
+430,
+414
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 482,
+"form": 0,
+"name": "Azelf",
+"nature": 11,
+"moves": [
+394,
+94,
+834,
+224
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 479,
+"form": 2,
+"name": "Rotom-Wash",
+"nature": 10,
+"moves": [
+405,
+85,
+56,
+315
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 490,
+"form": 0,
+"name": "Manaphy",
+"nature": 13,
+"moves": [
+836,
+834,
+370,
+413
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 482,
+"form": 0,
+"name": "Azelf",
+"nature": 11,
+"moves": [
+394,
+94,
+834,
+224
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 421,
+"form": 0,
+"name": "Cherrim",
+"nature": 10,
+"moves": [
+247,
+465,
+315,
+585
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 358,
+"form": 0,
+"name": "Chimecho",
+"nature": 15,
+"moves": [
+847,
+94,
+414,
+405
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 491,
+"form": 0,
+"name": "Darkrai",
+"nature": 10,
+"moves": [
+399,
+414,
+58,
+396
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 550,
+"form": 2,
+"name": "Basculin",
+"nature": 13,
+"moves": [
+394,
+834,
+583,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 392,
+"form": 0,
+"name": "Infernape",
+"nature": 11,
+"moves": [
+452,
+315,
+370,
+667
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 484,
+"form": 0,
+"name": "Palkia",
+"nature": 10,
+"moves": [
+56,
+460,
+315,
+94
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 483,
+"form": 0,
+"name": "Dialga",
+"nature": 10,
+"moves": [
+465,
+430,
+460,
+126
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 454,
+"form": 0,
+"name": "Toxicroak",
+"nature": 13,
+"moves": [
+398,
+370,
+667,
+836
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 26,
+"form": 0,
+"name": "Raichu",
+"nature": 14,
+"moves": [
+85,
+370,
+413,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 226,
+"form": 0,
+"name": "Mantine",
+"nature": 10,
+"moves": [
+58,
+56,
+846,
+414
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 452,
+"form": 0,
+"name": "Drapion",
+"nature": 13,
+"moves": [
+836,
+827,
+242,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 904,
+"form": 0,
+"name": "Overqwil",
+"nature": 13,
+"moves": [
+370,
+242,
+398,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 899,
+"form": 0,
+"name": "Wyrdeer",
+"nature": 16,
+"moves": [
+449,
+94,
+370,
+58
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 437,
+"form": 0,
+"name": "Bronzong",
+"nature": 1,
+"moves": [
+242,
+442,
+94,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 409,
+"form": 0,
+"name": "Rampardos",
+"nature": 3,
+"moves": [
+444,
+370,
+413,
+452
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 395,
+"form": 0,
+"name": "Empoleon",
+"nature": 15,
+"moves": [
+414,
+56,
+430,
+585
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 700,
+"form": 0,
+"name": "Sylveon",
+"nature": 15,
+"moves": [
+58,
+585,
+414,
+126
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 409,
+"form": 0,
+"name": "Rampardos",
+"nature": 3,
+"moves": [
+444,
+370,
+413,
+452
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 491,
+"form": 0,
+"name": "Darkrai",
+"nature": 10,
+"moves": [
+399,
+414,
+58,
+396
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 483,
+"form": 0,
+"name": "Dialga",
+"nature": 10,
+"moves": [
+430,
+460,
+414,
+58
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 428,
+"form": 0,
+"name": "Lopunny",
+"nature": 13,
+"moves": [
+38,
+370,
+413,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 463,
+"form": 0,
+"name": "Lickilicky",
+"nature": 3,
+"moves": [
+38,
+838,
+413,
+370
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 905,
+"form": 1,
+"name": "Enamorus-Therian",
+"nature": 1,
+"moves": [
+585,
+413,
+838,
+465
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 135,
+"form": 0,
+"name": "Jolteon",
+"nature": 10,
+"moves": [
+85,
+315,
+414,
+585
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 68,
+"form": 0,
+"name": "Machamp",
+"nature": 3,
+"moves": [
+413,
+370,
+838,
+452
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 428,
+"form": 0,
+"name": "Lopunny",
+"nature": 13,
+"moves": [
+836,
+38,
+370,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 36,
+"form": 0,
+"name": "Clefable",
+"nature": 15,
+"moves": [
+188,
+585,
+414,
+315
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 405,
+"form": 0,
+"name": "Luxray",
+"nature": 13,
+"moves": [
+9,
+838,
+394,
+370
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 645,
+"form": 0,
+"name": "Landorus",
+"nature": 13,
+"moves": [
+836,
+838,
+413,
+370
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 122,
+"form": 0,
+"name": "Mr. Mime",
+"nature": 10,
+"moves": [
+94,
+585,
+315,
+465
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 483,
+"form": 0,
+"name": "Dialga",
+"nature": 10,
+"moves": [
+56,
+430,
+460,
+315
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 36,
+"form": 0,
+"name": "Clefable",
+"nature": 15,
+"moves": [
+188,
+585,
+414,
+315
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 475,
+"form": 0,
+"name": "Gallade",
+"nature": 13,
+"moves": [
+428,
+370,
+556,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 706,
+"form": 1,
+"name": "Goodra-Hisui",
+"nature": 1,
+"moves": [
+38,
+430,
+460,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 483,
+"form": 0,
+"name": "Dialga",
+"nature": 10,
+"moves": [
+56,
+430,
+460,
+315
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 700,
+"form": 0,
+"name": "Sylveon",
+"nature": 15,
+"moves": [
+585,
+414,
+58,
+315
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 201,
+"form": 0,
+"name": "Unown",
+"nature": 16,
+"moves": [
+94,
+370,
+58,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 157,
+"form": 1,
+"name": "Typhlosion-Hisui",
+"nature": 10,
+"moves": [
+85,
+315,
+841,
+585
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 73,
+"form": 0,
+"name": "Tentacruel",
+"nature": 11,
+"moves": [
+834,
+188,
+370,
+585
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 94,
+"form": 0,
+"name": "Gengar",
+"nature": 10,
+"moves": [
+408,
+247,
+188,
+412
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 462,
+"form": 0,
+"name": "Magnezone",
+"nature": 15,
+"moves": [
+85,
+430,
+414,
+585
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 490,
+"form": 0,
+"name": "Manaphy",
+"nature": 13,
+"moves": [
+834,
+370,
+413,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 480,
+"form": 0,
+"name": "Uxie",
+"nature": 14,
+"moves": [
+94,
+370,
+58,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 416,
+"form": 0,
+"name": "Vespiquen",
+"nature": 3,
+"moves": [
+224,
+413,
+838,
+58
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 466,
+"form": 0,
+"name": "Electivire",
+"nature": 13,
+"moves": [
+224,
+528,
+838,
+370
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 47,
+"form": 0,
+"name": "Parasect",
+"nature": 3,
+"moves": [
+444,
+224,
+452,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 483,
+"form": 0,
+"name": "Dialga",
+"nature": 10,
+"moves": [
+430,
+460,
+414,
+58
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 482,
+"form": 0,
+"name": "Azelf",
+"nature": 14,
+"moves": [
+94,
+370,
+836,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 477,
+"form": 0,
+"name": "Dusknoir",
+"nature": 3,
+"moves": [
+421,
+370,
+413,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 421,
+"form": 0,
+"name": "Cherrim",
+"nature": 10,
+"moves": [
+247,
+465,
+315,
+585
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 903,
+"form": 0,
+"name": "Sneasler",
+"nature": 13,
+"moves": [
+9,
+370,
+398,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 713,
+"form": 1,
+"name": "Avalugg-Hisui",
+"nature": 3,
+"moves": [
+398,
+836,
+444,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 78,
+"form": 0,
+"name": "Rapidash",
+"nature": 13,
+"moves": [
+444,
+394,
+370,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 480,
+"form": 0,
+"name": "Uxie",
+"nature": 14,
+"moves": [
+242,
+94,
+838,
+315
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 130,
+"form": 0,
+"name": "Gyarados",
+"nature": 13,
+"moves": [
+583,
+834,
+413,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 481,
+"form": 0,
+"name": "Mesprit",
+"nature": 14,
+"moves": [
+94,
+370,
+58,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 214,
+"form": 0,
+"name": "Heracross",
+"nature": 13,
+"moves": [
+838,
+224,
+370,
+836
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 426,
+"form": 0,
+"name": "Drifblim",
+"nature": 11,
+"moves": [
+247,
+413,
+414,
+370
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 482,
+"form": 0,
+"name": "Azelf",
+"nature": 14,
+"moves": [
+94,
+370,
+836,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 94,
+"form": 0,
+"name": "Gengar",
+"nature": 10,
+"moves": [
+408,
+247,
+188,
+412
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 136,
+"form": 0,
+"name": "Flareon",
+"nature": 3,
+"moves": [
+827,
+394,
+838,
+224
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 76,
+"form": 0,
+"name": "Golem",
+"nature": 3,
+"moves": [
+444,
+667,
+224,
+452
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 157,
+"form": 1,
+"name": "Typhlosion-Hisui",
+"nature": 10,
+"moves": [
+408,
+315,
+247,
+465
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 196,
+"form": 0,
+"name": "Espeon",
+"nature": 10,
+"moves": [
+414,
+94,
+58,
+315
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 340,
+"form": 0,
+"name": "Whiscash",
+"nature": 3,
+"moves": [
+834,
+838,
+413,
+370
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 472,
+"form": 0,
+"name": "Gliscor",
+"nature": 13,
+"moves": [
+838,
+413,
+370,
+836
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 487,
+"form": 0,
+"name": "Giratina",
+"nature": 14,
+"moves": [
+247,
+460,
+370,
+413
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 490,
+"form": 0,
+"name": "Manaphy",
+"nature": 11,
+"moves": [
+224,
+834,
+315,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 398,
+"form": 0,
+"name": "Staraptor",
+"nature": 13,
+"moves": [
+444,
+38,
+413,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 196,
+"form": 0,
+"name": "Espeon",
+"nature": 10,
+"moves": [
+94,
+315,
+465,
+585
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 479,
+"form": 3,
+"name": "Rotom-Frost",
+"nature": 10,
+"moves": [
+85,
+58,
+414,
+126
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 407,
+"form": 0,
+"name": "Roserade",
+"nature": 10,
+"moves": [
+414,
+437,
+188,
+585
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 905,
+"form": 1,
+"name": "Enamorus-Therian",
+"nature": 1,
+"moves": [
+449,
+585,
+413,
+414
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 212,
+"form": 0,
+"name": "Scizor",
+"nature": 3,
+"moves": [
+224,
+442,
+838,
+452
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 900,
+"form": 0,
+"name": "Kleavor",
+"nature": 13,
+"moves": [
+224,
+444,
+838,
+452
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 136,
+"form": 0,
+"name": "Flareon",
+"nature": 3,
+"moves": [
+394,
+838,
+370,
+452
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 460,
+"form": 0,
+"name": "Abomasnow",
+"nature": 16,
+"moves": [
+465,
+58,
+838,
+370
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 55,
+"form": 0,
+"name": "Golduck",
+"nature": 11,
+"moves": [
+408,
+834,
+585,
+414
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 706,
+"form": 1,
+"name": "Goodra-Hisui",
+"nature": 1,
+"moves": [
+38,
+430,
+460,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 464,
+"form": 0,
+"name": "Rhyperior",
+"nature": 3,
+"moves": [
+452,
+838,
+444,
+224
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 143,
+"form": 0,
+"name": "Snorlax",
+"nature": 3,
+"moves": [
+444,
+38,
+838,
+224
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 407,
+"form": 0,
+"name": "Roserade",
+"nature": 10,
+"moves": [
+465,
+188,
+414,
+585
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 68,
+"form": 0,
+"name": "Machamp",
+"nature": 3,
+"moves": [
+370,
+413,
+838,
+556
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 267,
+"form": 0,
+"name": "Beautifly",
+"nature": 15,
+"moves": [
+405,
+846,
+414,
+58
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 135,
+"form": 0,
+"name": "Jolteon",
+"nature": 10,
+"moves": [
+585,
+85,
+414,
+315
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 905,
+"form": 0,
+"name": "Enamorus",
+"nature": 11,
+"moves": [
+56,
+585,
+413,
+370
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 395,
+"form": 0,
+"name": "Empoleon",
+"nature": 15,
+"moves": [
+414,
+56,
+430,
+585
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 340,
+"form": 0,
+"name": "Whiscash",
+"nature": 3,
+"moves": [
+834,
+838,
+413,
+370
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 208,
+"form": 0,
+"name": "Steelix",
+"nature": 3,
+"moves": [
+370,
+442,
+838,
+413
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 481,
+"form": 0,
+"name": "Mesprit",
+"nature": 14,
+"moves": [
+247,
+94,
+370,
+58
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 473,
+"form": 0,
+"name": "Mamoswine",
+"nature": 13,
+"moves": [
+834,
+836,
+838,
+370
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 900,
+"form": 0,
+"name": "Kleavor",
+"nature": 13,
+"moves": [
+452,
+224,
+444,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 462,
+"form": 0,
+"name": "Magnezone",
+"nature": 15,
+"moves": [
+408,
+85,
+430,
+585
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 706,
+"form": 1,
+"name": "Goodra-Hisui",
+"nature": 16,
+"moves": [
+247,
+430,
+460,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 340,
+"form": 0,
+"name": "Whiscash",
+"nature": 3,
+"moves": [
+834,
+838,
+413,
+370
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 413,
+"form": 1,
+"name": "Wormadam-Sandy",
+"nature": 3,
+"moves": [
+370,
+224,
+838,
+452
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 450,
+"form": 0,
+"name": "Hippowdon",
+"nature": 3,
+"moves": [
+398,
+838,
+370,
+836
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 65,
+"form": 0,
+"name": "Alakazam",
+"nature": 10,
+"moves": [
+326,
+315,
+465,
+405
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 550,
+"form": 2,
+"name": "Basculin",
+"nature": 13,
+"moves": [
+834,
+370,
+413,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 479,
+"form": 4,
+"name": "Rotom-Fan",
+"nature": 10,
+"moves": [
+414,
+85,
+846,
+396
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 419,
+"form": 0,
+"name": "Floatzel",
+"nature": 13,
+"moves": [
+834,
+370,
+413,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 469,
+"form": 0,
+"name": "Yanmega",
+"nature": 10,
+"moves": [
+405,
+846,
+414,
+437
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 432,
+"form": 0,
+"name": "Purugly",
+"nature": 13,
+"moves": [
+421,
+38,
+838,
+394
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 900,
+"form": 0,
+"name": "Kleavor",
+"nature": 13,
+"moves": [
+224,
+444,
+838,
+452
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 430,
+"form": 0,
+"name": "Honchkrow",
+"nature": 13,
+"moves": [
+242,
+413,
+370,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 94,
+"form": 0,
+"name": "Gengar",
+"nature": 10,
+"moves": [
+408,
+247,
+188,
+412
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 706,
+"form": 1,
+"name": "Goodra-Hisui",
+"nature": 15,
+"moves": [
+430,
+460,
+414,
+58
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 55,
+"form": 0,
+"name": "Golduck",
+"nature": 11,
+"moves": [
+834,
+315,
+585,
+414
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 78,
+"form": 0,
+"name": "Rapidash",
+"nature": 13,
+"moves": [
+444,
+394,
+370,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 470,
+"form": 0,
+"name": "Leafeon",
+"nature": 13,
+"moves": [
+442,
+452,
+667,
+224
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 491,
+"form": 0,
+"name": "Darkrai",
+"nature": 10,
+"moves": [
+85,
+399,
+315,
+414
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 340,
+"form": 0,
+"name": "Whiscash",
+"nature": 3,
+"moves": [
+834,
+838,
+413,
+370
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 491,
+"form": 0,
+"name": "Darkrai",
+"nature": 10,
+"moves": [
+85,
+399,
+315,
+414
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 467,
+"form": 0,
+"name": "Magmortar",
+"nature": 10,
+"moves": [
+315,
+465,
+585,
+414
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 479,
+"form": 5,
+"name": "Rotom-Mow",
+"nature": 10,
+"moves": [
+414,
+85,
+465,
+585
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 224,
+"form": 0,
+"name": "Octillery",
+"nature": 3,
+"moves": [
+838,
+834,
+370,
+413
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 478,
+"form": 0,
+"name": "Froslass",
+"nature": 11,
+"moves": [
+836,
+247,
+838,
+370
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 641,
+"form": 0,
+"name": "Tornadus",
+"nature": 13,
+"moves": [
+413,
+370,
+414,
+58
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 902,
+"form": 0,
+"name": "Basculegion",
+"nature": 13,
+"moves": [
+834,
+421,
+370,
+413
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 479,
+"form": 1,
+"name": "Rotom-Heat",
+"nature": 10,
+"moves": [
+85,
+315,
+848,
+585
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 492,
+"form": 0,
+"name": "Shaymin",
+"nature": 11,
+"moves": [
+838,
+465,
+224,
+413
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 122,
+"form": 0,
+"name": "Mr. Mime",
+"nature": 10,
+"moves": [
+846,
+94,
+585,
+414
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 482,
+"form": 0,
+"name": "Azelf",
+"nature": 11,
+"moves": [
+394,
+94,
+834,
+224
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 416,
+"form": 0,
+"name": "Vespiquen",
+"nature": 3,
+"moves": [
+444,
+224,
+413,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 196,
+"form": 0,
+"name": "Espeon",
+"nature": 10,
+"moves": [
+94,
+315,
+465,
+585
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 101,
+"form": 1,
+"name": "Electrode-Hisui",
+"nature": 10,
+"moves": [
+85,
+465,
+414,
+585
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 503,
+"form": 1,
+"name": "Samurott-Hisui",
+"nature": 11,
+"moves": [
+370,
+834,
+399,
+413
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 706,
+"form": 1,
+"name": "Goodra-Hisui",
+"nature": 16,
+"moves": [
+247,
+430,
+460,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 905,
+"form": 0,
+"name": "Enamorus",
+"nature": 11,
+"moves": [
+56,
+585,
+413,
+370
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 482,
+"form": 0,
+"name": "Azelf",
+"nature": 14,
+"moves": [
+94,
+370,
+836,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 76,
+"form": 0,
+"name": "Golem",
+"nature": 3,
+"moves": [
+444,
+667,
+224,
+452
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 435,
+"form": 0,
+"name": "Skuntank",
+"nature": 13,
+"moves": [
+398,
+242,
+370,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 169,
+"form": 0,
+"name": "Crobat",
+"nature": 13,
+"moves": [
+827,
+413,
+370,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 488,
+"form": 0,
+"name": "Cresselia",
+"nature": 11,
+"moves": [
+370,
+94,
+58,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 479,
+"form": 0,
+"name": "Rotom",
+"nature": 10,
+"moves": [
+542,
+85,
+247,
+414
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 476,
+"form": 0,
+"name": "Probopass",
+"nature": 15,
+"moves": [
+585,
+408,
+430,
+315
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 47,
+"form": 0,
+"name": "Parasect",
+"nature": 3,
+"moves": [
+224,
+452,
+838,
+370
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 641,
+"form": 1,
+"name": "Tornadus-Therian",
+"nature": 13,
+"moves": [
+413,
+838,
+58,
+370
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 479,
+"form": 1,
+"name": "Rotom-Heat",
+"nature": 10,
+"moves": [
+396,
+85,
+315,
+414
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 226,
+"form": 0,
+"name": "Mantine",
+"nature": 10,
+"moves": [
+58,
+56,
+846,
+414
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 340,
+"form": 0,
+"name": "Whiscash",
+"nature": 3,
+"moves": [
+834,
+838,
+413,
+370
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 486,
+"form": 0,
+"name": "Regigigas",
+"nature": 13,
+"moves": [
+444,
+38,
+838,
+224
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 267,
+"form": 0,
+"name": "Beautifly",
+"nature": 15,
+"moves": [
+405,
+846,
+414,
+58
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 492,
+"form": 1,
+"name": "Shaymin-Sky",
+"nature": 14,
+"moves": [
+460,
+465,
+846,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 414,
+"form": 0,
+"name": "Mothim",
+"nature": 3,
+"moves": [
+224,
+413,
+838,
+465
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 467,
+"form": 0,
+"name": "Magmortar",
+"nature": 10,
+"moves": [
+315,
+465,
+585,
+414
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 395,
+"form": 0,
+"name": "Empoleon",
+"nature": 15,
+"moves": [
+414,
+56,
+430,
+585
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 59,
+"form": 1,
+"name": "Arcanine-Hisui",
+"nature": 13,
+"moves": [
+224,
+394,
+444,
+452
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 492,
+"form": 1,
+"name": "Shaymin-Sky",
+"nature": 14,
+"moves": [
+460,
+465,
+846,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 642,
+"form": 1,
+"name": "Thundurus-Therian",
+"nature": 10,
+"moves": [
+460,
+85,
+846,
+414
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 55,
+"form": 0,
+"name": "Golduck",
+"nature": 11,
+"moves": [
+408,
+834,
+585,
+414
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 38,
+"form": 0,
+"name": "Ninetales",
+"nature": 14,
+"moves": [
+834,
+315,
+585,
+414
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 201,
+"form": 0,
+"name": "Unown",
+"nature": 16,
+"moves": [
+94,
+370,
+58,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 549,
+"form": 1,
+"name": "Lilligant-Hisui",
+"nature": 13,
+"moves": [
+452,
+370,
+413,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 47,
+"form": 0,
+"name": "Parasect",
+"nature": 3,
+"moves": [
+224,
+452,
+838,
+370
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 902,
+"form": 1,
+"name": "Basculegion-F",
+"nature": 10,
+"moves": [
+85,
+56,
+247,
+315
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 169,
+"form": 0,
+"name": "Crobat",
+"nature": 13,
+"moves": [
+442,
+398,
+413,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 492,
+"form": 0,
+"name": "Shaymin",
+"nature": 14,
+"moves": [
+465,
+370,
+838,
+413
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 641,
+"form": 0,
+"name": "Tornadus",
+"nature": 11,
+"moves": [
+414,
+413,
+370,
+437
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 483,
+"form": 0,
+"name": "Dialga",
+"nature": 10,
+"moves": [
+56,
+430,
+460,
+315
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 441,
+"form": 0,
+"name": "Chatot",
+"nature": 10,
+"moves": [
+449,
+846,
+414,
+585
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 73,
+"form": 0,
+"name": "Tentacruel",
+"nature": 11,
+"moves": [
+834,
+188,
+370,
+585
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 706,
+"form": 1,
+"name": "Goodra-Hisui",
+"nature": 16,
+"moves": [
+247,
+430,
+460,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 424,
+"form": 0,
+"name": "Ambipom",
+"nature": 13,
+"moves": [
+38,
+370,
+413,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 212,
+"form": 0,
+"name": "Scizor",
+"nature": 3,
+"moves": [
+444,
+224,
+442,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 134,
+"form": 0,
+"name": "Vaporeon",
+"nature": 15,
+"moves": [
+585,
+56,
+53,
+465
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 484,
+"form": 0,
+"name": "Palkia",
+"nature": 10,
+"moves": [
+56,
+460,
+315,
+94
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 38,
+"form": 0,
+"name": "Ninetales",
+"nature": 14,
+"moves": [
+834,
+315,
+585,
+414
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 429,
+"form": 0,
+"name": "Mismagius",
+"nature": 10,
+"moves": [
+841,
+315,
+414,
+585
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 212,
+"form": 0,
+"name": "Scizor",
+"nature": 3,
+"moves": [
+224,
+442,
+838,
+452
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 461,
+"form": 0,
+"name": "Weavile",
+"nature": 13,
+"moves": [
+583,
+242,
+556,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 464,
+"form": 0,
+"name": "Rhyperior",
+"nature": 3,
+"moves": [
+838,
+444,
+224,
+452
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 479,
+"form": 0,
+"name": "Rotom",
+"nature": 10,
+"moves": [
+542,
+85,
+247,
+414
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 365,
+"form": 0,
+"name": "Walrein",
+"nature": 1,
+"moves": [
+58,
+834,
+370,
+413
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 706,
+"form": 1,
+"name": "Goodra-Hisui",
+"nature": 1,
+"moves": [
+38,
+430,
+460,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 478,
+"form": 0,
+"name": "Froslass",
+"nature": 11,
+"moves": [
+408,
+836,
+247,
+370
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 489,
+"form": 0,
+"name": "Phione",
+"nature": 13,
+"moves": [
+444,
+834,
+370,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 493,
+"form": 0,
+"name": "Arceus",
+"nature": 14,
+"moves": [
+449,
+667,
+224,
+58
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 136,
+"form": 0,
+"name": "Flareon",
+"nature": 3,
+"moves": [
+827,
+394,
+838,
+224
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 904,
+"form": 0,
+"name": "Overqwil",
+"nature": 13,
+"moves": [
+242,
+827,
+370,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 430,
+"form": 0,
+"name": "Honchkrow",
+"nature": 13,
+"moves": [
+242,
+413,
+370,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 267,
+"form": 0,
+"name": "Beautifly",
+"nature": 15,
+"moves": [
+405,
+846,
+414,
+58
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 902,
+"form": 1,
+"name": "Basculegion-F",
+"nature": 11,
+"moves": [
+834,
+841,
+315,
+585
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 462,
+"form": 0,
+"name": "Magnezone",
+"nature": 15,
+"moves": [
+85,
+430,
+414,
+585
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 489,
+"form": 0,
+"name": "Phione",
+"nature": 13,
+"moves": [
+834,
+394,
+585,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 421,
+"form": 0,
+"name": "Cherrim",
+"nature": 10,
+"moves": [
+465,
+315,
+585,
+414
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 477,
+"form": 0,
+"name": "Dusknoir",
+"nature": 3,
+"moves": [
+38,
+421,
+838,
+394
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 94,
+"form": 0,
+"name": "Gengar",
+"nature": 10,
+"moves": [
+408,
+247,
+188,
+412
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 479,
+"form": 4,
+"name": "Rotom-Fan",
+"nature": 10,
+"moves": [
+414,
+85,
+846,
+396
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 550,
+"form": 2,
+"name": "Basculin",
+"nature": 13,
+"moves": [
+834,
+370,
+413,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 462,
+"form": 0,
+"name": "Magnezone",
+"nature": 15,
+"moves": [
+408,
+85,
+430,
+585
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 481,
+"form": 0,
+"name": "Mesprit",
+"nature": 14,
+"moves": [
+94,
+370,
+58,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 503,
+"form": 1,
+"name": "Samurott-Hisui",
+"nature": 11,
+"moves": [
+370,
+834,
+399,
+413
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 479,
+"form": 4,
+"name": "Rotom-Fan",
+"nature": 10,
+"moves": [
+85,
+846,
+414,
+585
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 904,
+"form": 0,
+"name": "Overqwil",
+"nature": 13,
+"moves": [
+370,
+242,
+398,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 78,
+"form": 0,
+"name": "Rapidash",
+"nature": 13,
+"moves": [
+444,
+394,
+370,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 185,
+"form": 0,
+"name": "Sudowoodo",
+"nature": 3,
+"moves": [
+444,
+370,
+413,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 492,
+"form": 1,
+"name": "Shaymin-Sky",
+"nature": 14,
+"moves": [
+315,
+465,
+413,
+414
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 452,
+"form": 0,
+"name": "Drapion",
+"nature": 13,
+"moves": [
+827,
+242,
+838,
+370
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 428,
+"form": 0,
+"name": "Lopunny",
+"nature": 13,
+"moves": [
+38,
+370,
+413,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 94,
+"form": 0,
+"name": "Gengar",
+"nature": 10,
+"moves": [
+408,
+247,
+188,
+412
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 899,
+"form": 0,
+"name": "Wyrdeer",
+"nature": 16,
+"moves": [
+449,
+94,
+370,
+58
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 471,
+"form": 0,
+"name": "Glaceon",
+"nature": 15,
+"moves": [
+247,
+58,
+414,
+315
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 365,
+"form": 0,
+"name": "Walrein",
+"nature": 1,
+"moves": [
+460,
+58,
+834,
+315
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 442,
+"form": 0,
+"name": "Spiritomb",
+"nature": 1,
+"moves": [
+247,
+242,
+838,
+370
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 122,
+"form": 0,
+"name": "Mr. Mime",
+"nature": 10,
+"moves": [
+846,
+94,
+585,
+414
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 464,
+"form": 0,
+"name": "Rhyperior",
+"nature": 3,
+"moves": [
+452,
+838,
+444,
+224
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 455,
+"form": 0,
+"name": "Carnivine",
+"nature": 16,
+"moves": [
+465,
+370,
+413,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 724,
+"form": 1,
+"name": "Decidueye-Hisui",
+"nature": 3,
+"moves": [
+442,
+452,
+370,
+413
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 445,
+"form": 0,
+"name": "Garchomp",
+"nature": 13,
+"moves": [
+442,
+337,
+838,
+413
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 479,
+"form": 3,
+"name": "Rotom-Frost",
+"nature": 10,
+"moves": [
+85,
+58,
+414,
+126
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 26,
+"form": 0,
+"name": "Raichu",
+"nature": 14,
+"moves": [
+444,
+85,
+370,
+413
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 493,
+"form": 0,
+"name": "Arceus",
+"nature": 13,
+"moves": [
+413,
+38,
+838,
+370
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 36,
+"form": 0,
+"name": "Clefable",
+"nature": 15,
+"moves": [
+585,
+414,
+315,
+465
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 642,
+"form": 0,
+"name": "Thundurus",
+"nature": 11,
+"moves": [
+841,
+85,
+413,
+414
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 392,
+"form": 0,
+"name": "Infernape",
+"nature": 11,
+"moves": [
+838,
+315,
+370,
+58
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 130,
+"form": 0,
+"name": "Gyarados",
+"nature": 13,
+"moves": [
+834,
+413,
+370,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 503,
+"form": 1,
+"name": "Samurott-Hisui",
+"nature": 13,
+"moves": [
+834,
+242,
+370,
+413
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 469,
+"form": 0,
+"name": "Yanmega",
+"nature": 10,
+"moves": [
+585,
+405,
+542,
+414
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 706,
+"form": 1,
+"name": "Goodra-Hisui",
+"nature": 1,
+"moves": [
+38,
+430,
+460,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 492,
+"form": 1,
+"name": "Shaymin-Sky",
+"nature": 14,
+"moves": [
+460,
+465,
+846,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 55,
+"form": 0,
+"name": "Golduck",
+"nature": 11,
+"moves": [
+834,
+315,
+585,
+414
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 487,
+"form": 0,
+"name": "Giratina",
+"nature": 14,
+"moves": [
+247,
+460,
+370,
+413
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 485,
+"form": 0,
+"name": "Heatran",
+"nature": 10,
+"moves": [
+315,
+430,
+414,
+58
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 473,
+"form": 0,
+"name": "Mamoswine",
+"nature": 13,
+"moves": [
+836,
+838,
+370,
+413
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 455,
+"form": 0,
+"name": "Carnivine",
+"nature": 16,
+"moves": [
+465,
+370,
+413,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 413,
+"form": 1,
+"name": "Wormadam-Sandy",
+"nature": 3,
+"moves": [
+224,
+838,
+394,
+836
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 900,
+"form": 0,
+"name": "Kleavor",
+"nature": 13,
+"moves": [
+224,
+444,
+838,
+452
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 902,
+"form": 1,
+"name": "Basculegion-F",
+"nature": 10,
+"moves": [
+85,
+56,
+247,
+315
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 201,
+"form": 0,
+"name": "Unown",
+"nature": 1,
+"moves": [
+413,
+94,
+370,
+58
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 208,
+"form": 0,
+"name": "Steelix",
+"nature": 3,
+"moves": [
+442,
+838,
+224,
+452
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 480,
+"form": 0,
+"name": "Uxie",
+"nature": 14,
+"moves": [
+242,
+94,
+838,
+315
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 488,
+"form": 0,
+"name": "Cresselia",
+"nature": 14,
+"moves": [
+326,
+370,
+58,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 482,
+"form": 0,
+"name": "Azelf",
+"nature": 11,
+"moves": [
+394,
+94,
+834,
+224
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 550,
+"form": 2,
+"name": "Basculin",
+"nature": 13,
+"moves": [
+834,
+370,
+413,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 485,
+"form": 0,
+"name": "Heatran",
+"nature": 10,
+"moves": [
+188,
+315,
+430,
+414
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 706,
+"form": 1,
+"name": "Goodra-Hisui",
+"nature": 1,
+"moves": [
+38,
+430,
+460,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 452,
+"form": 0,
+"name": "Drapion",
+"nature": 13,
+"moves": [
+827,
+242,
+838,
+370
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 134,
+"form": 0,
+"name": "Vaporeon",
+"nature": 15,
+"moves": [
+56,
+315,
+585,
+85
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 407,
+"form": 0,
+"name": "Roserade",
+"nature": 10,
+"moves": [
+465,
+188,
+414,
+585
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 486,
+"form": 0,
+"name": "Regigigas",
+"nature": 13,
+"moves": [
+38,
+370,
+413,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 169,
+"form": 0,
+"name": "Crobat",
+"nature": 13,
+"moves": [
+421,
+827,
+413,
+370
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 450,
+"form": 0,
+"name": "Hippowdon",
+"nature": 3,
+"moves": [
+398,
+838,
+370,
+836
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 477,
+"form": 0,
+"name": "Dusknoir",
+"nature": 3,
+"moves": [
+421,
+370,
+413,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 78,
+"form": 0,
+"name": "Rapidash",
+"nature": 13,
+"moves": [
+444,
+394,
+370,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 59,
+"form": 1,
+"name": "Arcanine-Hisui",
+"nature": 13,
+"moves": [
+224,
+394,
+444,
+452
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 489,
+"form": 0,
+"name": "Phione",
+"nature": 13,
+"moves": [
+834,
+394,
+585,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 480,
+"form": 0,
+"name": "Uxie",
+"nature": 14,
+"moves": [
+94,
+370,
+58,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 282,
+"form": 0,
+"name": "Gardevoir",
+"nature": 10,
+"moves": [
+399,
+94,
+585,
+315
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 441,
+"form": 0,
+"name": "Chatot",
+"nature": 10,
+"moves": [
+449,
+846,
+414,
+585
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 462,
+"form": 0,
+"name": "Magnezone",
+"nature": 15,
+"moves": [
+85,
+430,
+414,
+585
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 413,
+"form": 0,
+"name": "Wormadam",
+"nature": 15,
+"moves": [
+841,
+405,
+437,
+414
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 724,
+"form": 1,
+"name": "Decidueye-Hisui",
+"nature": 3,
+"moves": [
+442,
+452,
+370,
+413
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 488,
+"form": 0,
+"name": "Cresselia",
+"nature": 11,
+"moves": [
+370,
+94,
+58,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 448,
+"form": 0,
+"name": "Lucario",
+"nature": 11,
+"moves": [
+834,
+370,
+430,
+413
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 482,
+"form": 0,
+"name": "Azelf",
+"nature": 14,
+"moves": [
+94,
+370,
+836,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 490,
+"form": 0,
+"name": "Manaphy",
+"nature": 11,
+"moves": [
+224,
+834,
+315,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 76,
+"form": 0,
+"name": "Golem",
+"nature": 3,
+"moves": [
+444,
+667,
+224,
+452
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 899,
+"form": 0,
+"name": "Wyrdeer",
+"nature": 16,
+"moves": [
+449,
+94,
+370,
+58
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 365,
+"form": 0,
+"name": "Walrein",
+"nature": 1,
+"moves": [
+58,
+834,
+370,
+413
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 435,
+"form": 0,
+"name": "Skuntank",
+"nature": 13,
+"moves": [
+398,
+242,
+370,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 65,
+"form": 0,
+"name": "Alakazam",
+"nature": 10,
+"moves": [
+326,
+315,
+465,
+405
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 642,
+"form": 0,
+"name": "Thundurus",
+"nature": 11,
+"moves": [
+841,
+85,
+413,
+414
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 571,
+"form": 1,
+"name": "Zoroark-Hisui",
+"nature": 10,
+"moves": [
+58,
+449,
+247,
+848
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 478,
+"form": 0,
+"name": "Froslass",
+"nature": 11,
+"moves": [
+836,
+247,
+838,
+370
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 471,
+"form": 0,
+"name": "Glaceon",
+"nature": 15,
+"moves": [
+542,
+58,
+414,
+396
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 395,
+"form": 0,
+"name": "Empoleon",
+"nature": 15,
+"moves": [
+56,
+430,
+585,
+315
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 416,
+"form": 0,
+"name": "Vespiquen",
+"nature": 3,
+"moves": [
+224,
+413,
+838,
+58
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 212,
+"form": 0,
+"name": "Scizor",
+"nature": 3,
+"moves": [
+224,
+442,
+838,
+452
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 78,
+"form": 0,
+"name": "Rapidash",
+"nature": 13,
+"moves": [
+444,
+394,
+370,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 468,
+"form": 0,
+"name": "Togekiss",
+"nature": 10,
+"moves": [
+405,
+585,
+846,
+414
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 482,
+"form": 0,
+"name": "Azelf",
+"nature": 14,
+"moves": [
+94,
+370,
+836,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 488,
+"form": 0,
+"name": "Cresselia",
+"nature": 14,
+"moves": [
+326,
+370,
+58,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 493,
+"form": 0,
+"name": "Arceus",
+"nature": 13,
+"moves": [
+834,
+38,
+370,
+413
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 267,
+"form": 0,
+"name": "Beautifly",
+"nature": 15,
+"moves": [
+315,
+405,
+542,
+465
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 476,
+"form": 0,
+"name": "Probopass",
+"nature": 15,
+"moves": [
+585,
+408,
+430,
+315
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 441,
+"form": 0,
+"name": "Chatot",
+"nature": 10,
+"moves": [
+94,
+449,
+846,
+396
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 645,
+"form": 0,
+"name": "Landorus",
+"nature": 13,
+"moves": [
+836,
+838,
+413,
+370
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 706,
+"form": 1,
+"name": "Goodra-Hisui",
+"nature": 1,
+"moves": [
+38,
+430,
+460,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 479,
+"form": 1,
+"name": "Rotom-Heat",
+"nature": 10,
+"moves": [
+396,
+85,
+315,
+414
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 201,
+"form": 0,
+"name": "Unown",
+"nature": 1,
+"moves": [
+413,
+94,
+370,
+58
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 157,
+"form": 1,
+"name": "Typhlosion-Hisui",
+"nature": 10,
+"moves": [
+85,
+315,
+841,
+585
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 901,
+"form": 0,
+"name": "Ursaluna",
+"nature": 3,
+"moves": [
+370,
+838,
+38,
+836
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 642,
+"form": 0,
+"name": "Thundurus",
+"nature": 11,
+"moves": [
+841,
+85,
+413,
+414
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 392,
+"form": 0,
+"name": "Infernape",
+"nature": 13,
+"moves": [
+394,
+370,
+838,
+58
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 68,
+"form": 0,
+"name": "Machamp",
+"nature": 3,
+"moves": [
+413,
+370,
+838,
+452
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 642,
+"form": 1,
+"name": "Thundurus-Therian",
+"nature": 10,
+"moves": [
+408,
+85,
+846,
+414
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 392,
+"form": 0,
+"name": "Infernape",
+"nature": 13,
+"moves": [
+394,
+370,
+838,
+58
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 493,
+"form": 0,
+"name": "Arceus",
+"nature": 13,
+"moves": [
+413,
+38,
+838,
+370
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 901,
+"form": 0,
+"name": "Ursaluna",
+"nature": 3,
+"moves": [
+370,
+838,
+38,
+836
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 905,
+"form": 0,
+"name": "Enamorus",
+"nature": 11,
+"moves": [
+585,
+413,
+414,
+465
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 479,
+"form": 1,
+"name": "Rotom-Heat",
+"nature": 10,
+"moves": [
+396,
+85,
+315,
+414
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+],
+[
+{
+"species": 641,
+"form": 1,
+"name": "Tornadus-Therian",
+"nature": 14,
+"moves": [
+315,
+413,
+838,
+437
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 452,
+"form": 0,
+"name": "Drapion",
+"nature": 13,
+"moves": [
+827,
+242,
+838,
+370
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 157,
+"form": 1,
+"name": "Typhlosion-Hisui",
+"nature": 10,
+"moves": [
+408,
+315,
+247,
+465
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 400,
+"form": 0,
+"name": "Bibarel",
+"nature": 13,
+"moves": [
+38,
+834,
+370,
+413
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 465,
+"form": 0,
+"name": "Tangrowth",
+"nature": 16,
+"moves": [
+437,
+315,
+838,
+585
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+},
+{
+"species": 362,
+"form": 0,
+"name": "Glalie",
+"nature": 14,
+"moves": [
+242,
+58,
+370,
+838
+],
+"gv": {
+"hp": 10,
+"atk": 10,
+"def": 10,
+"spa": 10,
+"spd": 10,
+"spe": 10
+}
+}
+]
+]
+}

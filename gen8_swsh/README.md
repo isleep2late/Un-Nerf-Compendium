@@ -11,10 +11,10 @@ Title IDs: **Sword `0100ABF008968000`**, **Shield `01008DB008C2C000`**.
 
 `unified/<title id>/` is the whole default in one LayeredFS set (game 1.3.1). Each feature is still its own part, so it can be switched off.
 
-- `exefs/is2l-unc.pchtxt`: one IPSwitch file. It has one `@enabled` section per feature: `Forme`, `NoClause`, `DynaCandy`, `CatchEvery`, `Level255`, `EvTotal`, `Fac255`, `LiveCore`, `FacHackmon`, `RematchHk`, `RematchIds`. To turn a feature off, change its `@enabled` to `@disabled`. `Fac255` needs `Level255`. `FacHackmon` and both `Rematch` sections need `LiveCore` and `exefs/subsdk9`.
-- `exefs/subsdk9`: the is2l LIVE module. It builds the Hackmons teams and sets in the game at battle start. Put it next to the pchtxt.
+- `exefs/is2l-unc.pchtxt`: one IPSwitch file. It has one `@enabled` section per feature: `Forme`, `NoClause`, `DynaCandy`, `CatchEvery`, `Level255`, `EvTotal`, `Fac255`, `LiveCore`, `FacHackmon`, `RematchHk`, `RematchIds`, `PcEvents`. To turn a feature off, change its `@enabled` to `@disabled`. `Fac255` needs `Level255`. `FacHackmon`, both `Rematch` sections and `PcEvents` need `LiveCore` and `exefs/subsdk9`.
+- `exefs/subsdk9`: the is2l LIVE module. It builds the Hackmons teams and sets in the game at battle start, and the Mystery Gift Pokémon at the PC. Put it next to the pchtxt.
 - `ips/<build id>.ips`: the same code rows as one IPS32, for Atmosphere (`atmosphere/exefs_patches/<name>/`). Use either the pchtxt or the IPS, not both.
-- `romfs/...`: `.bps` = apply it to your own clean file at that path. Files without `.bps` are new trainer files, used as they are. The is2l app does this for you from `switch-recipes/unify-20261208/is2l-<game>-1.3.1-unify-20261208.recipe.zip`.
+- `romfs/...`: `.bps` = apply it to your own clean file at that path. Files without `.bps` are new trainer files, used as they are. The is2l app does this for you from `switch-recipes/unify-20261209/is2l-<game>-1.3.1-unify-20261209.recipe.zip`.
 - `MANIFEST.json`: for every file, its blocks, kind and SHA-1/SHA-256, with the clean and patched `main` SHA-1.
 
 What is in it:
@@ -25,7 +25,10 @@ What is in it:
 - FACILITY255: Battle Tower and Restricted Sparring at level 255, for both sides.
 - FACILITYHACKMONS in its LIVE form, for the Battle Tower and Restricted Sparring.
 - REMATCH, LIVE. For Champion Cup rematches, the team is `min(won, 5)` for each leader, at levels 100/100/150/200/250/255. After that it stays at 255. Trainer ids are `437 + 40 * leader + round`, in the LIVE module's leader order. The level comes from `block-sources/shared/gymteams/data/<game>/ladder.json`, and the LIVE module rebuilds the team, type-themed, at battle start. The TM prize and the per-leader counters (capped at 6) are the same as before.
+- PCEVENTS: Mystery Gift deliveries at the Pokémon Center PC, and RECURGIFTS: Type: Null and Cosmog again. Both are described below.
 - GYMTEAMS. First-fight teams are MultiBot type-themed Hackmons teams from `gymteams/data/<game>/gym.json`. There are 6 Pokemon at level 255 on each first-fight trainer: the gym battles (Milo 32, Nessa 36, Kabu 37, Bea 77 or Allister 78, Opal 108, Gordie 135 or Melony 136, Piers 107, Raihan 144) and the first Champion Cup (Marnie 268, Bede 269, Hop 252-257, Leon 249-251).
+
+Not folded in: the `_2` Champion Cup, dream-match and Opal quiz trainer ids keep their retail teams, and the Dynamax unlock stays a separate script.
 
 Built by `block-sources/switch/builders/postgame/switch-gen89/swsh-unify/build.sh` (one `BLOCKS+=` line per feature; comment one out to leave it out) and proven by `verify.py` there. `swsh_dynamax_unlock.py` stays a separate, optional script.
 
@@ -106,6 +109,55 @@ Proof (host only): b3's verify (decomp disassembler: only the one talk-case CALL
 section unchanged, every native resolves) and `tools/test_choices.py` (b3's stub interpreter): no offer
 before the reward; for each Galar starter three talks give exactly the two missing Alola starters, one per
 talk, then nothing; No gives nothing; full Boxes give nothing and set no marker.
+
+## Mystery Gift deliveries at the Pokémon Center PC (`pcevents/`, part of the default, UNTESTED in game)
+
+The Rotomi PC in every Pokémon Center first asks the game's own "Get a Mystery Gift" yes/no. On Yes it gives one event Pokémon you
+have not received yet, picked at random, then asks again until you say No or nothing is left. After that the normal Rotomi menu opens.
+
+- 81 events per game. They are the real Sword/Shield distributions (wc8 cards), built ahead of time with PKHeX from its own event
+  database. The list is in `block-sources/switch/builders/postgame/switch-gen89/swsh-pcevents/data/events_<game>.tsv`. The Dialga card
+  is Shield only and the Palkia card is Sword only, as the real cards were.
+- Plus 7 Pokémon that neither game has in the wild, in raids or as a gift (only HOME brought them in): Kanto Farfetch'd, Kanto
+  Corsola, Treecko, Torchic, Mudkip, Kanto Zigzagoon and West Sea Shellos. Each comes as a level 1 Pokémon hatched in your game
+  (Poké Ball, Nursery egg, your name and ID, random PID), which is how the game itself makes them when you breed one.
+  Shellos evolves into West Sea Gastrodon. 88 deliveries per game in all.
+- Gifts that only Pokémon HOME could deliver (the 9000 series) are left out: they need a HOME tracker and would not be legal without one.
+- A gift goes to the party, or to the first free Box slot when the party is full. When party and Boxes are full it gives nothing, marks
+  nothing and shows the game's "Boxes are full" line.
+- Cards that take the player as the trainer get your name, ID and gender. The others keep the card's own trainer and get you as the
+  handler. Encryption constant and PID follow each card's rule (random, never shiny, star, square or fixed).
+- What you already received is kept in 10 save work values no script reads (`WK_EV_MEETFACE_*`), so a gift never comes twice.
+- Known limits: the Pokédex is not registered by the delivery, and
+  every gift carries the English language tag.
+
+Parts: `pcevents/<title id>/exefs/subsdk9` (the LIVE module with the event builder and the 81 templates),
+`pcevents/<title id>/exefs/pcevents.pchtxt` (sections `LiveCore` and `PcEvents`; this `LiveCore` replaces the older one because the
+module grew) and `pcevents/pokemoncenter.amx.bps` (apply to your clean `romfs/bin/script/amx/pokemoncenter.amx`, the same file in
+both games). In the unified pchtxt, `PcEvents` needs `LiveCore` and `exefs/subsdk9`.
+
+Proof (host only, nothing was booted): the module's builder and encryption were compiled for the PC and compared with PKHeX for all 88
+deliveries of each game, byte for byte (`test/host_test.c`); PKHeX judges every gift legal for 3 different trainers and 4 random seeds
+each (`gen/Program.cs`); the script change runs in b3's stub interpreter for yes, no, party full, Boxes full and nothing left
+(`test/test_amx.py`). Built by `swsh-pcevents/build.sh`.
+
+## Type: Null and Cosmog again (`recur_gifts/`, part of the default, UNTESTED in game)
+
+- `recur_gifts/sub_event_040.amx.bps`: the League staff member in the Battle Tower who gives Type: Null. After the first one, every
+  talk runs the normal talk and then offers another Type: Null with the same line as the first time. Yes gives one more, as often as you like.
+- `recur_gifts/rigel2_sub_event_017.amx.bps`: the old lady in Freezington who gives Cosmog (Fwoofy). After the first one, every talk
+  runs her normal talk and then asks again. Yes gives one more Cosmog, so you can raise one for each box Legendary and more.
+
+Both use the game's own gift entries and the same give routine as the b3 offers: party first, then a Box, and the game's "Boxes are
+full" line with nothing given when both are full. No flag or work value is written. Apply each `.bps` to your clean 1.3.1 file of the
+same name in `romfs/bin/script/amx/` (the same files in Sword and Shield). Proof (host only): `swsh-recurgifts/test_recur.py` in
+b3's stub interpreter: no offer before the first gift, Yes gives one, No gives nothing, full Boxes give nothing. Built by
+`swsh-recurgifts/build.sh`.
+
+## Boot test
+
+Not done for any of the UNTESTED parts above: this PC has no Switch emulator build (only 3DS, DS and GB/GBA emulators), so a
+boot smoke test was not possible here. The earlier exefs parts were confirmed on Eden v0.2.0 by the owner.
 
 ## Install (Eden / Yuzu LayeredFS)
 

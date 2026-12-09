@@ -133,9 +133,9 @@ Two parts, both needed:
 
 1. **ExeFS hook** (in the `.ips` above and in `catchevery.pchtxt`, 2 rows per game). `SetFromCapture`
    (`poketool_poke_memo`) sets the origin with `SetCassetteVersion(PmlUse.CassetVersion)`; the `bl` now
-   goes through a 156-byte routine in main's .text padding (0x2CF6E00, after the live generator's rows)
+   goes through a routine (156 bytes, 180 since SPEARPILLAR) in main's .text padding (0x2CF6E00, after the live generator's rows)
    that reads the species (`CoreParam.GetMonsNo`) and, for the other version's exclusives (a 512-bit
-   table, 32 species in Brilliant Diamond, 30 in Shining Pearl, the list PKHeX gates by version), passes
+   table, 32 species in Brilliant Diamond, 30 in Shining Pearl, now 37/35 with the RAMANAS and SPEARPILLAR legendaries below, the list PKHeX gates by version), passes
    the other version (48 <-> 49). Eggs, gifts, trades and every other species are untouched.
 2. **RomFS tables**: `bdsp_catch_every.py` edits your own dumped `Dpr/scriptableobjects/gamesettings`
    (same file in both games) and `UnderGround/data/ugdata`. Needs UnityPy (1.7.43 was used).
@@ -156,24 +156,55 @@ retail code keep it. PKHeX legality: 84 of 84 placements (field slots and underg
 with the other version as origin, and all 84 are illegal with the host version (negative control).
 Re-applied to the clean 1.3.0 dump (decompressed main for the IPS; gamesettings and ugdata for the script): clean and result SHA-1 in `SHA1SUMS-unc-default.txt`.
 
-Not covered: the version-exclusive static legendaries (Dialga/Palkia, Ramanas Park slates).
+Ramanas Park (RAMANAS block, 2026-12-09, UNTESTED in game): the hall's version doors now alternate on every entry, so each game reaches both its own rooms and the other version's (Brilliant Diamond also gets Articuno, Zapdos, Moltres and Lugia; Shining Pearl also gets Raikou, Entei, Suicune and Ho-Oh). Those 8 species were added to the catch-every table (BD 36 species, SP 34), so they carry the other version as origin; PKHeX's static encounters for them are at the same Ramanas locations (506/507) in both versions. `catchevery_hook.py` (below) holds the table; the unified `.ips`/`unc.pchtxt` are rebuilt from `catchevery.pchtxt`. Flag 3960 holds the door toggle.
+
+Spear Pillar (SPEARPILLAR block, 2026-12-09, UNTESTED in game): once your own version's box legendary is caught, each Hall of Fame flips flag 3961, and the post-game Spear Pillar battle alternates between the other version's legendary and your own (Palkia in Brilliant Diamond, Dialga in Shining Pearl, at level 47 like retail). The overworld model stays your version's. The catch hook now also rewrites the met location for that one species to the other version's Spear Pillar (BD Palkia -> 217, SP Dialga -> 216, PKHeX's static encounter locations) besides flipping the origin. It needs the LEGENDS block (also in the unified default, and the builder now refuses SPEARPILLAR without it): retail never re-arms Spear Pillar once your own legendary is caught, and LEGENDS is what brings the battle back after each Hall of Fame; SPEARPILLAR only picks which species it is. Proof (host, Unicorn, 0-1024 species on the unified mains): BD 37/37 and SP 35/35 species flip, the location write happens only for Palkia/Dialga respectively, 0 errors. `block-sources/.../bdsp-u/tools/catchevery_hook.py <repo>` rebuilds the 180-byte routine (table + location rewrite) into `catchevery.pchtxt` (idempotent).
 
 ## Unified UNC default (UNTESTED in game, 2026-12-08)
+
+Boot test (round 2, 2026-12-09): not possible on the build PC. It has no Switch emulator (only Azahar, melonDS and mGBA), so every BDSP block here is host-checked only (builder clean, 0 overlapping ExeFS bytes, every IPS/pchtxt/BPS re-applied to copies of the clean 1.3.0 dump with 0 errors).
 
 One patch set per game holds every UNC feature. Built and checked on the host only.
 
 | Part | Brilliant Diamond / Shining Pearl |
 |---|---|
 | `exefs/<BuildID>.ips` | Atmosphere: every ExeFS row below in one IPS32 (NoTowerClause and CatchEvery included) |
-| `exefs/unc.pchtxt` | emulators: the same rows, one `//` section per feature: NoTowerClause, CatchEvery, LEVEL255, EVTOTAL, FACILITY255, FACILITYHACKMONS, LIVE core, REMATCH, REMATCH LIVE, ROAMERS. It replaces `noclause.pchtxt` and `catchevery.pchtxt` (same bytes) |
+| `exefs/unc.pchtxt` | emulators: the same rows, one `//` section per feature: NoTowerClause, CatchEvery, LEVEL255, EVTOTAL, FACILITY255, FACILITYHACKMONS, LIVE core, REMATCH, REMATCH LIVE, ROAMERS, PCEVENTS. It replaces `noclause.pchtxt` and `catchevery.pchtxt` (same bytes) |
 | `exefs/subsdk9` | the LIVE generator module (REMATCH and FACILITYHACKMONS teams are generated at battle start) |
 | `romfs/Data/StreamingAssets/AssetAssistant/.../*.bps` | BPS over your clean 1.3.0 files: `Dpr/ev_script`, `Dpr/masterdatas`, `Pml/personal_masterdatas`, `DigFossil/dig/digfossilcontroller`; put each result at the same path in the LayeredFS romfs |
 | `bdsp_catch_every.py` | still run for `gamesettings` and `ugdata` (different files, no overlap) |
 
-Features: STARTERS, BOTHOPTIONS, GIFTS, LEGENDS, ROAMERS, ARCEUS, LEVEL255, EVTOTAL (1512), FACILITY255 and FACILITYHACKMONS (LIVE) at the Battle Tower, REMATCH (LIVE), GYMTEAMS, plus NoTowerClause and catch every. BDSP has no Restricted Sparring equivalent (the Battle Tower is its only solo facility).
+Features: STARTERS, BOTHOPTIONS, GIFTS, RAMANAS, SPEARPILLAR, LINKEDGIFTS, LEGENDS, ROAMERS, ARCEUS, LEVEL255, EVTOTAL (1512), FACILITY255 and FACILITYHACKMONS (LIVE) at the Battle Tower, REMATCH (LIVE), GYMTEAMS, PCEVENTS, plus NoTowerClause and catch every. BDSP has no Restricted Sparring equivalent (the Battle Tower is its only solo facility).
 
 REMATCH picks its row by the leader's won-rematch counter, not by the RNG: round = min(won, 5), levels 100/100/150/200/250/255, then 255. The fallback rows are `block-sources/shared/gymteams/data/<game>/ladder.json` (tier k = team k-1); the LIVE module replaces the party at battle start and keeps the row's level.
 
 GYMTEAMS: the first fight of every Gym Leader, Elite Four member and Cynthia uses the MultiBot type-themed Hackmons team in `gym.json`, level 255.
 
-Builder: `block-sources/switch/builders/postgame/switch-gen89/unify-bdsp-lgpe/bdsp-u` (`build_unify.sh`, one `BLOCKS+=` line per feature; run beside `bdsp-q8`, `caps` and `w5-live-l2`), then `unify/pkg_unify.py` and `unify/reapply.py`. SHA-1s are in `../SHA1SUMS-unc-default.txt`.
+Builder: `block-sources/switch/builders/postgame/switch-gen89/unify-bdsp-lgpe/bdsp-u` (`build_unify.sh`, one `BLOCKS+=` line per feature; run beside `bdsp-q8`, `caps` and `w5-live-l2`), then `unify/pkg_unify.py` and `unify/reapply.py`. SHA-1s are in `../SHA1SUMS-unc-default.txt` and, for this folder, `SHA1SUMS-unc.txt` (each line: patch SHA-1, file, clean SHA-1, result SHA-1).
+
+## PCEVENTS: Mystery Gift delivery person (UNTESTED in game, 2026-12-09)
+
+Part of the unified default above (ExeFS `// PCEVENTS` section plus the `Dpr/ev_script` and `Dpr/masterdatas` BPS). Built and re-applied to the clean 1.3.0 dump on the host only; not booted.
+
+A new person stands in every Pokemon Center (17 centers, a free tile beside the nurse). Each talk hands over one random Wonder Card you have not received yet, until none remain, then the usual "no gifts" line. The cards are every BDSP distribution in PKHeX's database (`PKHaX/PKHeX.Core/Resources/legality/mgdb/wb8.pkl`, 18 cards), embedded byte-for-byte; the game's own Mystery Gift code turns each into its Pokemon, items, clothing or Grand Underground items, so OT, ID, ball, ribbons, met location and the official distribution date are the card's own and PKHeX sees a legal event.
+
+| Card | Gift | Card | Gift |
+|---|---|---|---|
+| 9015 / 9016 / 9017 | Turtwig / Chimchar / Piplup Lv5 | 1201 | Arceus Lv100 |
+| 9026 | Manaphy Lv50 | 1202 | Piplup Lv50 |
+| 138 | Happiny Lv5 | 1701 | Manaphy Egg |
+| 151 | Clefairy Lv15 | 1702 | clothing |
+| 203 | Piplup Lv15 | 1703-1707 | item cards |
+| 201 / 202 | Grand Underground items | | |
+
+- Party full: the Pokemon goes to the first free box slot; no room anywhere: refused, nothing is marked.
+- Items are ADDED with the game's own add-item script, one line per item; if the bag cannot take every item the person refuses and the card stays unclaimed.
+- Grand Underground items are ADDED too; if the Underground bag cannot take one of them (`UgItemWork.IsAddItem`), the person refuses and the card stays unclaimed (round 2, 2026-12-09).
+- A card counts as received if it was claimed here (flags 3930-3947) or (cards below 2048) through the real Mystery Gift menu, so nothing is given twice.
+- How: the `_AK_LISNER_TRA` script command (unused in retail) now branches to a small routine placed over `Pml.DebugViewTable..cctor` (a debug-only static constructor no retail code reaches) that holds the code, the card table and the 18 cards. Script label `ev_is2l_pcev` in `common_scr`.
+
+Builder: `PCEVENTS` in `bdsp-u/build_unify.sh` (`tools/pcevents.py`, `src/pcevents_bdsp.c`, needs clang/LLVM 18 for aarch64), then `unify/pkg_unify.py` and `unify/reapply.py`. `unify/purepy/deltalib.py` is a numpy-free copy of the BPS writer used when numpy is not installed (point `UNNERF_TOOLS` at it); it writes different but equivalent BPS bytes (same results).
+
+## LINKEDGIFTS: no other-game save needed (UNTESTED in game, 2026-12-09)
+
+Part of the unified default. Every gift BDSP gates on another game's save data or on a distribution now counts as enabled: the Floaroma Mew (Let's Go save) and Jirachi (Sword/Shield save), the Azure Flute / Arceus at Spear Pillar and Hall of Origin (Legends: Arceus save), and the Darkrai (Member Card, Newmoon Island) and Shaymin (Oak's Letter, Route 224 / Flower Paradise) events. Each `_SAVE_RENDOU_ENABLE` (7 sites) and `_IS_HAIHU_EVENT_ENABLE` (5 sites) result is set to 1 right after the check; every other retail condition (game clear, National Dex, holding the Member Card / Oak's Letter, already caught) still applies. The Member Card and Oak's Letter themselves come from the PCEVENTS person (cards 1707 and 1706). The Pokemon are the game's own static encounters and gifts, so they match PKHeX's BDSP encounter data.

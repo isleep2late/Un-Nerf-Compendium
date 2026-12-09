@@ -60,6 +60,19 @@ Write the ability id into byte `0x1E` of the Pokemon's PK3 data (outside the che
 - Link battles and trades with a custom-ability Pokemon need both players on this patched file; an unpatched game uses the normal ability and a link battle can desync. The enemy AI still guesses abilities from the species.
 - The Union Room attendant still explains the old Lv 30 rule; the text is unchanged.
 
+## Add-on blocks (in `addons/hack-22b15310616c/`)
+
+**UNTESTED (build gate only; nothing was booted).** Every file is made against the plain hack (SHA-1 `22b15310616c36af5d7fff11198d2abe4759151d`) and they stack with each other. The EVTOTAL file was added here on 2026-12-09 (the index used the FireRed file, which is the same 79 bytes; it applies to a copy of the plain hack: 11 records, size unchanged). Odyssey has no reachable battle facility, so there is no FACILITY255 or FACILITYHACKMONS file (see below).
+
+| File | Block | Bytes | SHA-1 |
+|---|---|---|---|
+| `Pokemon Odyssey (v4.1) [FireRed].EVTOTAL.ips` | EVTOTAL | 79 | `62472d95a7a2326457df6b2b6a1234e830b2d120` |
+| `Pokemon Odyssey (v4.1) [FireRed].LEVEL255.bps` | LEVEL255 | 4178 | `bc24f68afcb2ff9334c43593e9d88a496482af29` |
+| `odyssey.CHOICES.ips` | CHOICES | 815 | `ed5d5bafa7ea2e546afd9fa6a3471388b19563f1` |
+| `odyssey.PIECES.ips` | PIECES | 168 | `b6233f45e7b984cdc072a1b5987aba969bb6a508` |
+| `odyssey.REMATCH-POOL.ips` | REMATCH-POOL | 15445 | `e6c472a338fd3f4c504ba06fcb28df1b0a133de2` |
+| `odyssey.REMATCH.ips` | REMATCH | 17220 | `dcb5fc0f4a8e5278675e3178a869eadff5df933a` |
+
 ## Not in this beta (skipped, and why)
 
 - **Deoxys formes**: Odyssey keeps FireRed's single Deoxys (Attack); four formes need a port of the FireRed Full build's stat and picture hooks with pictures taken from your own dumps (DESIGN-8 3.7, OQ-82): not in this beta (the owner asked to skip Deoxys formes).

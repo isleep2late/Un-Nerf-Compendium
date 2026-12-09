@@ -1,6 +1,14 @@
 # Gen 1 - Pokemon Yellow: Pikachu Surf and Fly, the starter evolves and still follows, the truck, New York moves, battle Professor Oak, Route 1 side grass, post-game areas, regenerating items, Glitch City
 **UNTESTED DRAFT, now the default Yellow patch (2026-12-07, owner approved).** Build 16. No person has played it yet; keep a backup of your save.
 
+
+## 2026-12-09: trading with yourself waits for YES / NO (UNTESTED)
+
+The "Trade by yourself?" question in the Cable Club answered itself: the menu's auto-answer counter
+(`wMenuJoypadPollCount`) was still set from the link check. It is now cleared before the YES / NO box
+(`engine/link/unnerf_self_trade.asm` in this game's overlay under `block-sources/gb-gen1/`), and the patches were
+rebuilt. Current SHA-1 values of every patch, input and result are in `SHA1SUMS.txt` in this folder. Not played in this game; the same one-line fix was checked in an emulator on Red (see `gen1_rb/README.md`).
+
 ## 2026-12-08: one unified default patch (untested)
 
 The default patch is now the only patch for this game. On top of everything it already held (take every choice,

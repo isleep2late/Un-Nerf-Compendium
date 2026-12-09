@@ -88,13 +88,85 @@ trader's offer is not used up, so self-trade can repeat. A trader whose own trad
 * Rebuild over another `a/0/1/3` (for example a merged one): `build6.py <repo> <extracted inputs> oras <out>`; it reads
   the current `all/romfs_ext/a/0/1/3` patch, re-applies the zone edits to its result and writes new patches.
 
+### Event delivery in every Pokemon Center: PCEVENTS (UNTESTED, 2026-12-09)
+
+Part of `all` (local branch `local/20261209-unc-oras`). The game's own Mystery Gift delivery girl (the woman who stands in
+a Pokemon Center while a Wonder Card gift waits) now has a gift on every visit: when no gift is waiting, one random event
+that this save has not received yet is put into the save's Wonder Card album as if it had just been downloaded, and she
+hands it over the usual way (party or box for a Pokemon, the bag for an item; her own "no room" lines apply, nothing is
+replaced). One gift per talk: her talk script (global script 66, id 10400) asks the game for a waiting gift each time,
+so talking to her again gives the next one. When every event has been received she says she has nothing, and she is
+gone on the next visit, as in the retail game. The Pokemon Center start script (16 zones) asks the same question to
+decide whether she stands there, so she is present from the first Pokemon Center on.
+
+* **Events**: 467 cards per game (442 Pokemon and eggs, 25 item cards, the Eon Ticket
+  card included), taken from PKHeX's own event database (`PKHaX/PKHeX.Core/Resources/legality/mgdb/wc6full.pkl` and
+  `wc6.pkl`): every Pokemon or item card that PKHeX lets this version receive (`RestrictVersion` unset or holding this
+  version; origin game unset, Omega Ruby or Alpha Sapphire). Language copies of one event (same card id, IDs, ball, item,
+  moves, species, form, nature, ability type, shiny type, level, egg) are folded into one, English first. The card bytes
+  are the database's, with two edits: the "gift used" bit is cleared, and a card that holds no valid received date gets
+  the event's first distribution date (`pcevents-gen6/dates-oras.tsv`, from the UE-1 event research) or 2016-01-01,
+  because the game copies the card's date into the Pokemon's met date.
+* **Received marks**: the game's own "card received" bits (2048 bits by card id in the Mystery Gift save block). Each
+  event uses its real card id; an event whose id is already taken by another event in the list (and the Eon Ticket, id
+  2048) uses a spare id that no card in the database has, counted down from 2047. A card you already received for real
+  is therefore not offered again.
+* **Album**: the card goes to the first free slot; with all 24 slots holding collected cards, slot 24 is reused.
+* **Code** (`.code`): a 252-byte cave at `0x579800` (`.text` page padding) that counts the album cards
+  (OR `0x4E8BE4`, AS `0x4E8BDC`), checks each one's used bit (`0x45F6F8` /
+  `0x45F6F0`), draws from GlobalRand (`0x173598`), and stores the card with the game's own
+  set-card function (`0x45F72C` / `0x45F724`). The card table (126976 bytes: the
+  cards, then one 16-bit mark id per card) is appended to `.code` at `0x6B6000`, after the LIVE region, so
+  `exheader.bin.bps` and `luma/exheader.bin.bps` grow by the same 31 pages (Azahar: `.bss`; Luma:
+  data segment). The game uses that much more application memory.
+* **Hook** (`DllField.cro`): the first call in the Postman "find a waiting gift" function (file offset
+  `0x7EAF4`, the `bl` at `0x7EB0C`, reached from the script natives `_PostmanGetParameter`
+  and `_PostmanReceivePresent`) goes through an 8-byte stub at `0xF04A0` (code segment page padding, after the
+  self-trade cave) to the `.code` cave, which returns the card count the replaced call returned.
+* **Proof** (`block-sources/3ds-gen6-7/builders/pcevents-gen6/ut6.py`, Unicorn, both games, 9 cases each, 0 bad): the
+  patched `DllField.cro` is loaded with its relocations and `|static|` imports, and the real "find a waiting gift"
+  function runs on an empty save block until the list is used up, with the game's own count, used-bit, set-card, memcpy
+  and mark-used code: all 467 cards are delivered exactly once, each equal to its table entry, each mark set; a
+  waiting gift is left alone; an exhausted list changes nothing; a full album stays at 24. `complete_unnerf.py --verify`
+  applies every patch of both sets to the clean Rev 2 dumps.
+* **PKHeX check** (2026-12-09, `pcevents-gen6/wccheck/`: `dump.py <dir>` writes the card tables, then
+  `dotnet run -- <dir>/OR.bin 27 270,271,302,336,337,539,692` and `<dir>/AS.bin 26 273,274,303,335,338,538,690`): every
+  Pokemon card is turned into a PK6 by PKHeX's own `WC6.ConvertToPKM` for this version, and a second time stamped with
+  the other version when the species is one the catch-every setters restamp (event Sableye in Omega Ruby, Mawile in
+  Alpha Sapphire and the other listed species, card origin unset). Omega Ruby 442 legal, Alpha Sapphire 433 legal; the
+  only flags (10 per game) are the five card-142 eggs, where PKHeX's own converter gives an unhatched egg a met date
+  with met location 0. The card bytes of those eggs are unchanged retail bytes and the game fills the egg the retail way;
+  a hatched egg gets a real met location and date.
+* **Boot smoke test** (2026-12-09, Azahar 2125, `all` baked into a copy of the Omega Ruby Rev 2 dump with
+  `complete_unnerf.py`): the grown exheader is accepted, the patched `.code` starts, the language-select module
+  (`DllLangSelect.cro`) loads at 4.7 s, and the game ran 135 s with no crash or exception in the log. No save was used,
+  so the field, the Pokemon Center and the delivery girl were not reached: in-game pick-up is still UNTESTED.
+* **Rebuild**: `python3 pcevents-gen6/extract6.py OR <Omega Ruby .3ds> <inputs>` (and `AS`), then
+  `python3 pcevents-gen6/build6.py --inputs <inputs>`: it reads the current `all` patches, removes an earlier PCEVENTS
+  layer if there is one, and writes `exefs/code.ips`, `exheader.bin.bps`, `luma/exheader.bin.bps` and
+  `romfs_ext/DllField.cro.ips` again (run it after any rebuild of the unified default). `manifest.json` lists every card.
+
+| File (`all`) | Omega Ruby `000400000011C400` | Alpha Sapphire `000400000011C500` |
+|---|---|---|
+| `exefs/code.ips` | `d190312ad88a68eddebf046e33df15351434d8ae` | `9e3e033c216715038979fe73d2e2cfe419eeb912` |
+| `exheader.bin.bps` | `12f133ef81194183684ccfe41b9c7277ce434d03` | `54ea4e8e65c0940e6eab7900e3dbb1124fcd0a49` |
+| `luma/exheader.bin.bps` | `a94fbb19af722302ad310b308f38f46f67855b01` | `65ee2393b93f187b855f47e48f1f79640f4673d7` |
+| `romfs_ext/DllField.cro.ips` | `5fe965f93c9bb2a34aec591b03df8124e3658772` | `2f920d74931c40487271b5b552be7ee7a242249b` |
+| `.code` after `all` | `32c81db19b5e10a49b8d7a0388dd57ecbcf5eb4a` | `52a533ddc72fe27a0f4bb8b97e3945ebbfcb7049` |
+| `DllField.cro` after `all` | `9376e8bd12ebf701d0c906fc53a8af4e2af063de` | `ecd6157a293152f284140ccd180a7c102a1b69f3` |
+| exheader after `all` (Azahar) | `cde30cfcff57b164f91caa4ebc97e851ff69ac25` | `18d955669c721afe9f1a7204d8b3e0365fd7ae4b` |
+| exheader after `all` (Luma) | `e53fffdcacf5dc7d7af68e23d8725552ddaf2d06` | `bcff7c02e2f815b5d23e5a210c22e616e2e5da2d` |
+| clean `.code` (Rev 2 dump) | `f0a007360be0e6ea096bb0518cef52c93cf4e165` | `8819d013d63a184d01954eed2f30eea68b9582c5` |
+| clean `DllField.cro` | `5331305e3f1247c5533a09d1ad0295f2c16deac5` | `97f6a558bd2ff91d17251503656499c6d352a3bc` |
+| clean exheader | `6ee1831e651ce29ffd82f38bc786aac88d69461e` | `d922df51811c7aafd4792518e9e1df51ed101369` |
+
 ## Untested post-game draft (2026-12-01)
 
 `postgame-untested/` holds an **UNTESTED DRAFT**, written and built but never played. Azahar mod folders (Un-Nerf plus a post-game code cave): 65 legendaries, statics and gifts recur after the Champion; two variants for the Eon Ticket. Nothing above in this README changes. Read `postgame-untested/README.md` first and keep a backup of your save.
 
 ## Unified default (2026-12-08, UNTESTED in play)
 
-The default folders (`all`) now hold one patch per file with everything folded in: Un-Nerf, catch every Pokemon, take every choice (all Hoenn starters, both desert fossils), Master Ball again, trade with yourself, the post-game (variant `all-optin`: `all` plus the opt-in rules, Cosplay Pikachu included), LEVEL255, EVTOTAL, FACILITY255, FACILITYHACKMONS (LIVE), REMATCH (LIVE; the rematch tier is min(won rematches, 5): levels 100, 100, 150, 200, 250, 255, then 255) and type-themed hackmons first-fight teams (level 255) for the Gym Leaders, Elite Four and Champion.
+The default folders (`all`) now hold one patch per file with everything folded in: Un-Nerf, catch every Pokemon, take every choice (all Hoenn starters, both desert fossils), Master Ball again, trade with yourself, the post-game (variant `all-optin`: `all` plus the opt-in rules, Cosplay Pikachu included), LEVEL255, EVTOTAL, FACILITY255, FACILITYHACKMONS (LIVE), REMATCH (LIVE; the rematch tier is min(won rematches, 5): levels 100, 100, 150, 200, 250, 255, then 255) and type-themed hackmons first-fight teams (level 255) for the Gym Leaders, Elite Four and Champion. Since 2026-12-09 the default also holds PCEVENTS (the event delivery above), layered over the unified files by `pcevents-gen6/build6.py`; the `.code` SHA-1 values in the tables above the PCEVENTS section are from before that layer.
 
 - `exefs/code.ips` is longer than the retail `.code` (the LIVE generator region); it needs `exheader.bin.bps` (Azahar; `luma/exheader.bin.bps` for Luma). The old `.bps`/`.ips` pairs are gone: one patch per file.
 - Builder: `block-sources/3ds-gen6-7/builders/unify-gen6/unify6.py` (the unify-gen7 switches: `--postgame`, `--blocks`, `--rematch-mode`, `--facility-mode`, `--rematch-pick`, `--rematch-source`, `--gymteams`, `--gym-level`); checks in `check6.py`, image bake check in `bake6.py`.

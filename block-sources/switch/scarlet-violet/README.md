@@ -1,6 +1,6 @@
 # Scarlet and Violet: block sources
 
-Family: Nintendo Switch. Blocks: LEVEL255, EVTOTAL, FACILITY255, FACILITYHACKMONS (+POOL), REMATCH (+POOL).
+Family: Nintendo Switch. Blocks: LEVEL255, EVTOTAL, FACILITY255, FACILITYHACKMONS (+POOL), REMATCH (+POOL), PCEVENTS.
 
 These are the editable sources the block builders read, copied from the newest build folder (is2l v1.0.4, LEFT-FINAL 1.2). No game data is here: no ROM bytes, no extracted assets, no tables dumped from a game; see ../../LEFT-OUT.tsv for every file left out and why.
 
@@ -46,4 +46,5 @@ The builders are in `../builders/` (paths there mirror the work folders under un
 - ROAMERS: `postgame/switch-gen89/bdsp-q14/tools/compose_w5.py`, `postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py`, `postgame/switch-gen89/bdsp-q14-l2/tools/compose_w5.py`, `postgame/switch-gen89/bdsp-q14-l2/src/bdsp_blocks.py`, `postgame/switch-gen89/bdsp-q14/build_q14.sh`, `postgame/switch-gen89/bdsp-q14/tools/q14build.py`
 - GIFTS: `postgame/switch-gen89/bdsp-q14/tools/compose_w5.py`, `postgame/switch-gen89/bdsp-q14/src/bdsp_blocks.py`, `postgame/switch-gen89/bdsp-q14-l2/tools/compose_w5.py`, `postgame/switch-gen89/bdsp-q14-l2/src/bdsp_blocks.py`, `postgame/switch-gen89/swsh-mod/tools/p_starters.py`, `postgame/switch-gen89/bdsp-q14/tools/q14build.py`
 - GIFTSBOTH: `postgame/switch-gen89/lgpe-q8/src/lgpe_blocks.py`, `postgame/switch-gen89/lgpe-q8/tools/q8build.py`, `postgame/switch-gen89/lgpe-q8/build_q8.sh`
+- PCEVENTS: `postgame/switch-gen89/sv-pcevents/` (README, sources, card tables, tests), wired in by `postgame/switch-gen89/sv-unify/unify.py` (`b_pcevents`); UNTESTED on a device
 - RETURNS: `postgame/switch-gen89/swsh-q8/tools/q8build.py`, `postgame/switch-gen89/swsh-q8/src/swsh_returns.py`, `postgame/switch-gen89/swsh-q8/build_q8.sh`

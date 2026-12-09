@@ -2,6 +2,7 @@
 MAX_LEVEL EQU 100
 ; UNC switch: comment the next line out to build without the level-255 block
 UNC_LEVEL255 EQU 1
+UNC_STARTERS EQU 1
 MIN_LEVEL EQU 2
 EGG_LEVEL EQU 5
 

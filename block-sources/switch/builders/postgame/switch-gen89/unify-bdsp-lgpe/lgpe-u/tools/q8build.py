@@ -3,8 +3,8 @@ import sys, os, json, hashlib, shutil, itertools, subprocess
 H = os.path.dirname(os.path.abspath(__file__)); Q = os.path.dirname(H); W = os.path.dirname(Q)
 sys.path.insert(0, os.path.join(Q, 'src')); sys.path.insert(0, os.path.join(W, 'caps', 'tools')); sys.path.insert(0, H)
 import lgpe_blocks as B, apply, l255build
-ORDER = ['LEVEL255', 'REMATCH', 'GIFTSBOTH', 'GYMTEAMS']
-FOLDER = {'LEVEL255': 'is2l-unc-level255'}
+ORDER = ['LEVEL255', 'EVTOTAL', 'REMATCH', 'GIFTSBOTH', 'GYMTEAMS', 'FACILITY255', 'PCEVENTS']
+FOLDER = {'LEVEL255': 'is2l-unc-level255', 'EVTOTAL': 'is2l-unc-evtotal'}
 EXT = os.path.join(W, 'extract')
 HACK = "/home/gyarados/AI/Games/Pokemon/Pokemon ROMs/Unnerfed Hacks/Pokemon Lets Go Polished Pikachu + Enhanced Eevee (LayeredFS mod, Nov 2018) [Un-Nerf]"
 def sha1(b): return hashlib.sha1(b).hexdigest()
@@ -16,11 +16,12 @@ def variant_files(variant, game, blocks, cache):
     romfs = os.path.join(EXT, game, 'romfs')
     hack_romfs = os.path.join(HACK, 'atmosphere', 'contents', tid, 'romfs') if variant == 'hack' else None
     files = {}
-    if 'LEVEL255' in blocks:
-        j = json.load(open(os.path.join(Q, 'recipes', game, 'LEVEL255.json')))
+    for blk in FOLDER:
+        if blk not in blocks: continue
+        j = json.load(open(os.path.join(Q, 'recipes', game, blk + '.json')))
         bid = j['build_id']
-        files[f'atmosphere/exefs_patches/{FOLDER["LEVEL255"]}/{bid}.ips'] = apply.ips32(j['rows'])
-        files[f'emulator/{tid}/{FOLDER["LEVEL255"]}/exefs/{bid}.pchtxt'] = open(os.path.join(Q, 'recipes', game, 'LEVEL255.pchtxt'), 'rb').read()
+        files[f'atmosphere/exefs_patches/{FOLDER[blk]}/{bid}.ips'] = apply.ips32(j['rows'])
+        files[f'emulator/{tid}/{FOLDER[blk]}/exefs/{bid}.pchtxt'] = open(os.path.join(Q, 'recipes', game, blk + '.pchtxt'), 'rb').read()
     rf, info = B.build_romfs(game, romfs, hack_romfs, blocks)
     for p, b in rf.items(): files[f'atmosphere/contents/{tid}/{p}'] = b
     cache[key] = (files, info)
@@ -45,7 +46,19 @@ def write_tree(root, t):
         for k in sorted(t): f.write(f'{sha1(t[k])}  {k}\n')
 def subsets(bl):
     return [list(c) for n in range(1, len(bl) + 1) for c in itertools.combinations(bl, n)]
+def main_all(out, variant, blocks):
+    if os.path.exists(out): raise SystemExit('refusing existing folder ' + out)
+    blocks = [b for b in ORDER if b in blocks]
+    report = {'variant': variant, 'blocks': blocks, 'games': {}}
+    for game in ('lgp', 'lge'):
+        allf, info = variant_files(variant, game, blocks, {})
+        write_tree(os.path.join(out, 'all-blocks', game), allf)
+        report['games'][game] = {'tid': l255build.GAMES[game]['tid'], 'all_blocks_tree_sha1': tree_sha(allf), 'changed_scripts': info, 'files': len(allf)}
+        print(game, variant, 'all-blocks', len(allf), 'files', tree_sha(allf))
+    json.dump(report, open(os.path.join(out, 'gate.json'), 'w'), indent=1)
+    return 0
 def main(out, variant, blocks):
+    if os.environ.get('LGPE_ALL_ONLY', '1') == '1': return main_all(out, variant, blocks)
     if os.path.exists(out): raise SystemExit('refusing existing folder ' + out)
     blocks = [b for b in ORDER if b in blocks]
     cache = {}; report = {'variant': variant, 'blocks': blocks, 'games': {}}

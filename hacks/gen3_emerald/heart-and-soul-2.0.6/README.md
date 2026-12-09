@@ -67,3 +67,21 @@ Every reader of this flag in the expansion source is a Battle Frontier check (re
 
 - Heart & Soul's own challenge option that lifts the Frontier bans (`tx_Features_FrontierBans`) still works and now has nothing left to lift.
 - Whether the hack lets you reach its Battle Frontier in normal play is the hack's own story; this patch only changes the entry rules.
+
+## Add-on blocks (in `addons/hack-79ee6df0869c/`)
+
+**UNTESTED (build gate only; nothing was booted).** These optional blocks were already in the Compendium; this list was added on 2026-12-09 so the hack folder points at them. Each file is made against the plain hack (the input SHA-1 above, whose first 12 digits name the folder) and they stack with each other and with the Un-Nerf patch. Use one of a block and its `-POOL` twin, not both.
+
+| File | Block | Bytes | SHA-1 |
+|---|---|---|---|
+| `Pokemon Heart & Soul (v2.0.6) [Emerald].EVTOTAL.ips` | EVTOTAL | 65 | `9fc0fe3e0bdd5e5c15cf2bbce720968e902f5f00` |
+| `Pokemon Heart & Soul (v2.0.6) [Emerald].LEVEL255.bps` | LEVEL255 | 7368 | `8f1c4dcf4d23cf753dbf5e5633a58245149795c0` |
+| `heart-and-soul.CHOICES.ips` | CHOICES | 1232 | `fdc03a2ca308b2da835e61a4ecbd9f30a0850b54` |
+| `heart-and-soul.FACILITY255.ips` | FACILITY255 | 604 | `62e22474d3cf80620d1517895a0c3dfde9ac3da3` |
+| `heart-and-soul.FACILITYHACKMONS-POOL.ips` | FACILITYHACKMONS-POOL | 40832 | `4cbbe14aedd0a517ebf658ae34db496d0e63712b` |
+| `heart-and-soul.FACILITYHACKMONS.ips` | FACILITYHACKMONS | 71102 | `8ca1bd2593500f3b0436cb51239f3a4fb5cc91d3` |
+| `heart-and-soul.PIECES.ips` | PIECES | 256 | `5dc9a25ab2113ab3ef8080ff0bd92a9387b361f8` |
+| `heart-and-soul.REMATCH-POOL.bps` | REMATCH-POOL | 26976 | `2951b9494e140c2054e3b3d804df0b8f70dcdb17` |
+| `heart-and-soul.REMATCH.bps` | REMATCH | 33188 | `8790281c1417f2d23340c43eee9149784e20523e` |
+
+Builders: `block-sources/gba-gen3-hacks/builders/postgame/` (see `block-sources/gba-gen3-hacks/<hack>/README.md` for which family folder builds each block).

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>14</LangVersion>
+    <Q7>/home/gyarados/AI/is2l-cloud/unc-gbjp/work/postgame/switch-gen89/w6-livelua/tools/q7fb/bin/out</Q7>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="pkNX.Structures.FlatBuffers.Arceus"><HintPath>$(Q7)/pkNX.Structures.FlatBuffers.Arceus.dll</HintPath></Reference>
+    <Reference Include="pkNX.Structures.FlatBuffers"><HintPath>$(Q7)/pkNX.Structures.FlatBuffers.dll</HintPath></Reference>
+    <Reference Include="pkNX.Structures"><HintPath>$(Q7)/pkNX.Structures.dll</HintPath></Reference>
+    <Reference Include="pkNX.Containers"><HintPath>$(Q7)/pkNX.Containers.dll</HintPath></Reference>
+    <Reference Include="FlatSharp.Runtime"><HintPath>$(Q7)/FlatSharp.Runtime.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>

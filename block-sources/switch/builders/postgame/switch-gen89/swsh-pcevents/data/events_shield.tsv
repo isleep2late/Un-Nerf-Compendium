@@ -1,0 +1,114 @@
+-	9000	Bulbasaur	SKIP Encounter:EncGiftNotFound; Fateful:FatefulInvalid enc=EncounterInvalid
+-	9000	Bulbasaur	SKIP Memory:TransferHandlerFlagRequired; Encounter:TransferTrackerMissing enc=WC8
+-	9001	Charmander	SKIP Encounter:EncGiftNotFound; Fateful:FatefulInvalid enc=EncounterInvalid
+-	9001	Charmander	SKIP Memory:TransferHandlerFlagRequired; Encounter:TransferTrackerMissing enc=WC8
+-	9002	Squirtle	SKIP Encounter:EncGiftNotFound; Fateful:FatefulInvalid enc=EncounterInvalid
+-	9002	Squirtle	SKIP Memory:TransferHandlerFlagRequired; Encounter:TransferTrackerMissing enc=WC8
+-	9003	Pikachu	SKIP Encounter:EncGiftNotFound; Fateful:FatefulInvalid enc=EncounterInvalid
+-	9003	Pikachu	SKIP Encounter:TransferTrackerMissing enc=WC8
+-	9004	Magearna	SKIP Encounter:EncGiftNotFound; Ribbon:FirstComplex; Fateful:FatefulInvalid enc=EncounterInvalid
+-	9004	Magearna	SKIP Memory:TransferHandlerFlagRequired; Encounter:TransferTrackerMissing enc=WC8
+-	9005	Eevee	SKIP Encounter:EncGiftNotFound; Fateful:FatefulInvalid enc=EncounterInvalid
+-	9005	Eevee	SKIP Memory:TransferHandlerFlagRequired; Encounter:TransferTrackerMissing enc=WC8
+-	9006	Rotom	SKIP Encounter:EncGiftNotFound; Fateful:FatefulInvalid enc=EncounterInvalid
+-	9006	Rotom	SKIP Memory:TransferHandlerFlagRequired; Encounter:TransferTrackerMissing enc=WC8
+-	9007	Pichu	SKIP Encounter:EncGiftNotFound; Fateful:FatefulInvalid enc=EncounterInvalid
+-	9007	Pichu	SKIP Memory:TransferHandlerFlagRequired; Encounter:TransferTrackerMissing enc=WC8
+-	9008	Grookey	SKIP Encounter:EncGiftNotFound; Fateful:FatefulInvalid enc=EncounterInvalid
+-	9009	Scorbunny	SKIP Encounter:EncGiftNotFound; Fateful:FatefulInvalid enc=EncounterInvalid
+-	9010	Sobble	SKIP Encounter:EncGiftNotFound; Fateful:FatefulInvalid enc=EncounterInvalid
+-	9011	Zeraora	SKIP Encounter:EncGiftNotFound; Ribbon:FirstComplex; Fateful:FatefulInvalid enc=EncounterInvalid
+-	9012	Melmetal	SKIP Encounter:EncGiftNotFound; Ribbon:FirstComplex; Misc:StatGigantamaxInvalid enc=EncounterInvalid
+-	9013	Bulbasaur	SKIP Encounter:EncGiftNotFound; Ribbon:FirstComplex; Misc:StatGigantamaxInvalid enc=EncounterInvalid
+-	9014	Squirtle	SKIP Encounter:EncGiftNotFound; Ribbon:FirstComplex; Misc:StatGigantamaxInvalid enc=EncounterInvalid
+-	9029	Keldeo	SKIP Encounter:TransferTrackerMissing enc=WC8
+-	9036	Celebi	SKIP not for SH
+0	101	Eevee	form 0	Lv 5	OT ポケセン	shiny Never	flags 0x02	lang English	Happy Birthday!
+1	101	Eevee	form 0	Lv 5	OT ポケセン	shiny FixedValue	flags 0x42	lang English	Happy Birthday!
+2	101	Pikachu	form 0	Lv 5	OT ポケセン	shiny Never	flags 0x02	lang English	Happy Birthday!
+3	101	Pikachu	form 0	Lv 5	OT ポケセン	shiny FixedValue	flags 0x42	lang English	Happy Birthday!
+4	107	Snorlax	form 0	Lv 50	OT (player)	shiny Never	flags 0x03	lang English	Gigantamax Snorlax Gift
+5	108	Celebi	form 0	Lv 60	OT Jungle	shiny AlwaysSquare	flags 0x32	lang English	Jungle’s Celebi Gift
+6	109	Zarude	form 0	Lv 60	OT Jungle	shiny Never	flags 0x02	lang English	Jungle’s Zarude Gift
+7	110	Zarude	form 1	Lv 70	OT Jungle	shiny Never	flags 0x02	lang English	Zarude (Dada) Gift
+8	115	Coalossal	form 0	Lv 50	OT (player)	shiny Never	flags 0x03	lang English	Gigantamax Coalossal Gift
+9	116	Lapras	form 0	Lv 50	OT (player)	shiny Never	flags 0x03	lang English	Gigantamax Lapras Gift
+10	118	Eevee	form 0	Lv 5	OT PCSG	shiny FixedValue	flags 0x42	lang English	Happy Birthday!
+11	118	Pikachu	form 0	Lv 5	OT PCSG	shiny FixedValue	flags 0x42	lang English	Happy Birthday!
+12	121	Gastrodon	form 1	Lv 50	OT カ・エール	shiny Never	flags 0x02	lang English	カ・エール’s Gastrodon Gift
+13	122	Milcery	form 0	Lv 5	OT ポケセン	shiny Never	flags 0x02	lang English	Happy Birthday!
+14	124	Chansey	form 0	Lv 7	OT ミスド	shiny Never	flags 0x02	lang English	ミスド’s Chansey Gift
+15	125	Milcery	form 0	Lv 5	OT PCSG	shiny Never	flags 0x02	lang English	Happy Birthday!
+16	127	Genesect	form 0	Lv 60	OT ゲッチャレ	shiny Never	flags 0x02	lang English	Mythical Pokémon Genesect Gift
+17	128	Volcanion	form 0	Lv 60	OT ゲッチャレ	shiny Never	flags 0x02	lang English	Mythical Pokémon Volcanion Gift
+18	129	Marshadow	form 0	Lv 60	OT ゲッチャレ	shiny Never	flags 0x02	lang English	Mythical Pokémon Marshadow Gift
+19	137	Torkoal	form 0	Lv 50	OT クララ	shiny Never	flags 0x02	lang English	クララ’s Torkoal Gift
+20	138	Happiny	form 0	Lv 5	OT Poké Center	shiny Never	flags 0x02	lang English	Happy Birthday!
+21	140	Sableye	form 0	Lv 50	OT コウ	shiny Never	flags 0x02	lang English	コウ’s Sableye Gift
+22	141	Clefairy	form 0	Lv 50	OT Jirawiwat	shiny AlwaysSquare	flags 0x32	lang English	Jirawiwat’s Clefairy Gift
+23	142	Latias	form 0	Lv 70	OT アルトマーレ	shiny Never	flags 0x02	lang English	アルトマーレ’s Latias Gift
+24	143	Jirachi	form 0	Lv 70	OT ネガイボシ	shiny Never	flags 0x02	lang English	ネガイボシ’s Jirachi Gift
+25	144	Dialga	form 0	Lv 70	OT アラモス	shiny Never	flags 0x02	lang English	アラモス’s Dialga Gift
+-	144	Palkia	SKIP not for SH
+26	145	Pikachu	form 9	Lv 80	OT サトシ	shiny Never	flags 0x02	lang English	サトシ’s Pikachu Gift
+27	146	Dracovish	form 0	Lv 80	OT サトシ	shiny Never	flags 0x02	lang English	サトシ’s Dracovish Gift
+28	147	Dragonite	form 0	Lv 80	OT サトシ	shiny Never	flags 0x02	lang English	サトシ’s Dragonite Gift
+29	148	Gengar	form 0	Lv 80	OT サトシ	shiny Never	flags 0x02	lang English	サトシ’s Gengar Gift
+30	149	Sirfetch’d	form 0	Lv 80	OT サトシ	shiny Never	flags 0x02	lang English	サトシ’s Sirfetch’d Gift
+31	150	Lucario	form 0	Lv 80	OT サトシ	shiny Never	flags 0x02	lang English	サトシ’s Lucario Gift
+32	151	Clefairy	form 0	Lv 15	OT おつきみ２２	shiny Never	flags 0x02	lang English	おつきみ２２’s Clefairy Gift
+33	505	Porygon2	form 0	Lv 50	OT VGC20	shiny Never	flags 0x02	lang English	Porygon2 Gift
+34	507	Zarude	form 0	Lv 60	OT Jungle	shiny Never	flags 0x02	lang English	Mythical Pokémon Zarude Gift
+35	509	Toxtricity	form 0	Lv 50	OT Rock Star	shiny AlwaysSquare	flags 0x32	lang English	Shiny Toxtricity Gift
+36	514	Coalossal	form 0	Lv 50	OT Wolfe	shiny Never	flags 0x02	lang English	Coalossal Gift
+37	520	Celebi	form 0	Lv 60	OT Jungle	shiny AlwaysSquare	flags 0x32	lang English	Mythical Pokémon Celebi Gift
+38	521	Zarude	form 1	Lv 70	OT Jungle	shiny Never	flags 0x02	lang English	Mythical Pokémon Zarude Gift
+39	522	Charizard	form 0	Lv 100	OT Leonardo	shiny Never	flags 0x02	lang English	Leonardo’s Charizard Gift
+40	523	Dracovish	form 0	Lv 50	OT Marco	shiny Never	flags 0x02	lang English	Marco’s Dracovish Gift
+41	524	Gastrodon	form 1	Lv 50	OT Eric	shiny Never	flags 0x02	lang English	Eric’s Gastrodon Gift
+42	525	Sinistea	form 1	Lv 50	OT WCS22	shiny Never	flags 0x02	lang English	Sinistea with Celebrate Gift
+43	526	Genesect	form 0	Lv 60	OT Mythical22	shiny Never	flags 0x02	lang English	Mythical Pokémon Genesect Gift
+44	527	Volcanion	form 0	Lv 60	OT Mythical22	shiny Never	flags 0x02	lang English	Mythical Pokémon Volcanion Gift
+45	528	Marshadow	form 0	Lv 60	OT Mythical22	shiny Never	flags 0x02	lang English	Mythical Pokémon Marshadow Gift
+46	1007	Charizard	form 0	Lv 50	OT 지우	shiny Never	flags 0x02	lang English	지우’s Charizard Gift
+47	1008	Amoonguss	form 0	Lv 50	OT 백종윤	shiny AlwaysSquare	flags 0x32	lang English	백종윤’s Amoonguss Gift
+48	1012	Genesect	form 0	Lv 60	OT 어드벤처	shiny Never	flags 0x02	lang English	Mythical Pokémon Genesect Gift
+49	1013	Volcanion	form 0	Lv 60	OT 어드벤처	shiny Never	flags 0x02	lang English	Mythical Pokémon Volcanion Gift
+50	1014	Marshadow	form 0	Lv 60	OT 어드벤처	shiny Never	flags 0x02	lang English	Mythical Pokémon Marshadow Gift
+51	1023	Porygon-Z	form 0	Lv 50	OT 정상윤	shiny Never	flags 0x02	lang English	정상윤’s Porygon-Z Gift
+52	1024	Celebi	form 0	Lv 60	OT Jungle	shiny AlwaysSquare	flags 0x32	lang English	Mythical Pokémon Celebi Gift
+53	1025	Zarude	form 0	Lv 60	OT Jungle	shiny Never	flags 0x02	lang English	Mythical Pokémon Zarude Gift
+54	1026	Zarude	form 1	Lv 70	OT Jungle	shiny Never	flags 0x02	lang English	Mythical Pokémon Zarude Gift
+55	1027	Grimmsnarl	form 0	Lv 50	OT 정원석	shiny Never	flags 0x02	lang English	정원석’s Grimmsnarl Gift
+56	1601	Meowth	form 0	Lv 5	OT (player)	shiny Never	flags 0x03	lang English	Gigantamax Meowth Gift
+57	1616	Mr. Mime	form 1	Lv 15	OT (player)	shiny Never	flags 0x03	lang English	Hidden Ability Mr. Mime Gift
+58	1618	Ponyta	form 1	Lv 15	OT (player)	shiny Never	flags 0x03	lang English	Hidden Ability Ponyta Gift
+59	1620	Corsola	form 1	Lv 15	OT (player)	shiny Never	flags 0x03	lang English	Hidden Ability Corsola Gift
+60	1622	Meowth	form 2	Lv 15	OT (player)	shiny Never	flags 0x03	lang English	Hidden Ability Meowth Gift
+61	1627	Pikachu	form 1	Lv 25	OT Ash	shiny Never	flags 0x02	lang English	Pikachu (Original) Gift
+62	1628	Pikachu	form 2	Lv 25	OT Ash	shiny Never	flags 0x02	lang English	Pikachu (Hoenn) Gift
+63	1629	Pikachu	form 3	Lv 25	OT Ash	shiny Never	flags 0x02	lang English	Pikachu (Sinnoh) Gift
+64	1630	Pikachu	form 4	Lv 25	OT Ash	shiny Never	flags 0x02	lang English	Pikachu (Unova) Gift
+65	1631	Pikachu	form 5	Lv 25	OT Ash	shiny Never	flags 0x02	lang English	Pikachu (Kalos) Gift
+66	1632	Pikachu	form 6	Lv 25	OT Ash	shiny Never	flags 0x02	lang English	Pikachu (Alola) Gift
+67	1633	Pikachu	form 7	Lv 25	OT Ash	shiny Never	flags 0x02	lang English	Pikachu (Partner) Gift
+68	1634	Pikachu	form 9	Lv 25	OT Ash	shiny Never	flags 0x02	lang English	Pikachu (World) Gift
+69	1635	Pikachu	form 0	Lv 21	OT KIBO	shiny Never	flags 0x02	lang English	KIBO’s Pikachu Gift
+70	1636	Pikachu	form 0	Lv 25	OT GF	shiny Never	flags 0x02	lang English	Pikachu with Sing Gift
+71	1639	Zacian	form 0	Lv 100	OT Lancer	shiny AlwaysSquare	flags 0x32	lang English	Shiny Zacian Gift
+72	1640	Zamazenta	form 0	Lv 100	OT Arthur	shiny AlwaysSquare	flags 0x32	lang English	Shiny Zamazenta Gift
+73	1641	Bulbasaur	form 0	Lv 14	OT HOME	shiny FixedValue	flags 0x42	lang English	Bulbasaur Gift
+74	1642	Squirtle	form 0	Lv 14	OT HOME	shiny FixedValue	flags 0x42	lang English	Squirtle Gift
+75	1643	Eternatus	form 0	Lv 100	OT Galar	shiny AlwaysSquare	flags 0x32	lang English	Shiny Eternatus Gift
+76	1644	Victini	form 0	Lv 50	OT Victory	shiny Never	flags 0x02	lang English	 Victini Gift
+77	2001	Mew	form 0	Lv 1	OT (player)	shiny Never	flags 0x03	lang English	Mythical Pokémon Mew Gift
+78	1	Moltres	form 1	Lv 70	OT Armor	shiny AlwaysSquare	flags 0x32	lang English	Shiny Moltres Gift
+79	1	Articuno	form 1	Lv 70	OT Crown	shiny AlwaysSquare	flags 0x32	lang English	Shiny Articuno Gift
+80	1	Zapdos	form 1	Lv 70	OT Wild	shiny AlwaysSquare	flags 0x32	lang English	Shiny Zapdos Gift
+81	egg	Farfetch’d	form 0	Lv 1	OT (player)	shiny Random	flags 0x13	lang English	bred in this game (HOME-only species)
+82	egg	Corsola	form 0	Lv 1	OT (player)	shiny Random	flags 0x13	lang English	bred in this game (HOME-only species)
+83	egg	Treecko	form 0	Lv 1	OT (player)	shiny Random	flags 0x13	lang English	bred in this game (HOME-only species)
+84	egg	Torchic	form 0	Lv 1	OT (player)	shiny Random	flags 0x13	lang English	bred in this game (HOME-only species)
+85	egg	Mudkip	form 0	Lv 1	OT (player)	shiny Random	flags 0x13	lang English	bred in this game (HOME-only species)
+86	egg	Zigzagoon	form 0	Lv 1	OT (player)	shiny Random	flags 0x13	lang English	bred in this game (HOME-only species)
+87	egg	Shellos	form 0	Lv 1	OT (player)	shiny Random	flags 0x13	lang English	bred in this game (HOME-only species)

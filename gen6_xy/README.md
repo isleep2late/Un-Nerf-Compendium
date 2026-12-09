@@ -228,3 +228,74 @@ The default folders (`v1.0/all` and `v1.5/all`) now hold one patch per file with
 - `complete_unnerf.py` now applies `exheader.bin.bps` and a `.code` patch that grows the file (.3ds only).
 - The `features/` single patches and the post-game and add-on folders are unchanged.
 - X/Y 1.0: the .text page padding is full (Un-Nerf + catch every Pokemon at 0x53BF40), so the post-game cave sits in 0x200 bytes reserved at the end of the LIVE region (0x675660), which crt0 makes executable before any game code runs.
+
+## Event delivery person (PCEVENTS, 2026-12-09, UNTESTED in play)
+
+Part of the default (`v1.0/all` and `v1.5/all`). The Mystery Gift delivery girl now stands in every Pokemon Center
+all the time. Each time you talk to her she hands over one event Pokemon you have not received yet, picked at random,
+until none are left; after that she is gone again, as in the retail game when no gift is waiting. Nothing is replaced:
+it is the game's own gift hand-over, so the game's own rules for a full party and a full PC apply (its own
+"cannot receive" answer; the gift then stays waiting).
+
+* **List**: 392 Wonder Cards (103 species) from PKHeX's event database (`PKHaX/PKHeX.Core/Resources/legality/mgdb/wc6.pkl`
+  and `wc6full.pkl`): every Pokemon card X or Y can receive (the card's version restriction; no OR/AS-only card, move
+  or item). The database marks no language restriction on any Gen 6 card. A Pokemon that was handed out with one card
+  per language is in the list once (the English or language-free card when there is one); Japanese-only and
+  Korean-only events are in the list with their own trainer names. Item cards are left out. The lists are
+  `block-sources/3ds-gen6-7/builders/pcevents-xy/events-x.tsv` and `events-y.tsv` (four X-only and three Y-only cards differ).
+* **How** (`.code` only, no RomFS file changes): the script command the Pokemon Centers and the delivery girl use to
+  ask "is a gift waiting?" (`_PostmanGetParameter`, mode 0, in `DllField.cro`) counts the save's Wonder Cards with
+  the static function at 1.0 `0x4AF0A8` / 1.5 `0x4B0BD8`. Its first instruction branches to a 312-byte routine in the
+  LIVE region (`0x675860`). Only when the caller is that script command (the two instructions before the call are
+  checked) and no card in the album is waiting, it picks a random card of the table (`0x6759A0`) whose received bit
+  is clear, copies it into the first free album slot (slot 24 when the album is full of delivered cards), and sets
+  the received bit. The rest is the game's own code: the Pokemon Center shows the delivery girl, she hands the gift
+  over and marks the card delivered. The Mystery Gift menu itself never triggers it.
+* **Received bits**: the save's own 2048 Wonder Card bits. A card whose ID has one list entry uses its own ID's bit, so an
+  event you already received for real is not given again. Card IDs with several different Pokemon (230 entries, for
+  example the ten Pokemon Center birthday Pokemon) use bits no known card uses (2047 downwards), one per entry.
+* **Size**: the LIVE region grows from `0x6000` to `0x20000` bytes, so `exheader.bin.bps` and `luma/exheader.bin.bps`
+  changed with `exefs/code.ips`; the three must be used together. The 28 (1.5: 27) RomFS patches are byte-identical
+  to the 2026-12-08 unified default.
+* **Builder**: `block-sources/3ds-gen6-7/builders/pcevents-xy/` (`cards6.py` list and table, `pcevents6.s` routine,
+  `pce6.py` placement, `unify6_pce.py` = `unify-gen6/unify6.py` with the block added: same switches, run it instead
+  of `unify6.py`; `ut_pce6.py` test).
+* **Checks**: the rebuilt default equals the 2026-12-08 one except the hook word, the region and its size. `ut_pce6.py`
+  runs the patched function in Unicorn on each of the four built `.code` files: 392 talks give 392 different cards,
+  each byte-identical to its list entry with its bits set; a waiting card is never replaced; another caller changes
+  nothing; nothing is given after the list runs out (0 bad on X 1.0, Y 1.0, X 1.5, Y 1.5). `bake6.py` baked the 1.0
+  default into copies of the clean X and Y dumps: 653 RomFS files, 28 patched, 0 bad, `.code` equal to the rows below.
+* **PKHeX legality (2026-12-09)**: `legal6/` (`dump.py` writes the 784 table entries, X 392 + Y 392; `Program.cs` builds
+  each with PKHeX.Core `WC6.ConvertToPKM` on a blank English X or Y save and runs `LegalityAnalysis`; result in
+  `legal6/result-pkhex.tsv`): 764 legal; the other 20 are the ten Japanese Mega Stone egg cards (card 142) in X and
+  Y, which PKHeX's own conversion gives a met date on an unhatched egg with met location 0
+  (`DateCalendarInvalidMet`); with that egg's met date left empty, as for an unhatched egg, all 20 are legal. In
+  game the egg gets its met data when it hatches.
+* **Boot smoke test (2026-12-09, Azahar, X 1.0)**: the 1.0 default baked into a copy of the clean X dump with
+  `complete_unnerf.py` boots in Azahar with the grown exheader and LIVE region: the game runs, loads `DllLangSelect`
+  and creates its save, no crash or abort in 120 seconds. The delivery girl herself was not reached (that needs a
+  save at a Pokemon Center), so the hand-over is still UNTESTED in play.
+* **Known limits**: about 392 talks to get everything. Deleting a delivered card from the album does not bring it
+  back (the bit stays). A Wonder Card received for real while the album is full of delivered cards works as in retail.
+
+| set | file | SHA-1 |
+|---|---|---|
+| X 1.0 | `exefs/code.ips` | `861c788c7cabd519eb9e429fe2575ccef22d3da7` |
+| X 1.0 | `exheader.bin.bps` | `29884d474ea9e150015301172aad5c1e27485e4a` |
+| X 1.0 | `luma/exheader.bin.bps` | `85439aceb5faf5762037bf333216a26b770a09aa` |
+| X 1.5 | `exefs/code.ips` | `bf2fae102c54d52f5ec089a90d6bbb4d5b602b73` |
+| X 1.5 | `exheader.bin.bps` | `271bb759c5fd920235d5141c0ba26b404931372e` |
+| X 1.5 | `luma/exheader.bin.bps` | `555eb206b2880578b07989933651874aea1e2f99` |
+| Y 1.0 | `exefs/code.ips` | `7a3bdf2ec2794d6be0fd4fc36a1a253ef3d33369` |
+| Y 1.0 | `exheader.bin.bps` | `5f2402c2ad5823b7c7a123f0d636ae9d6b7f65bb` |
+| Y 1.0 | `luma/exheader.bin.bps` | `f09822050ae69435aef53878e4bb776de682029b` |
+| Y 1.5 | `exefs/code.ips` | `9b130340f50f0c4e11bc9e5ec943f85279282a98` |
+| Y 1.5 | `exheader.bin.bps` | `b47b325bc70dd7c4155c9a34aa0ac31967b6643c` |
+| Y 1.5 | `luma/exheader.bin.bps` | `7e04f701e2beb3dc13e75a889364b67b042c8683` |
+
+| `.code` after `all` | SHA-1 |
+|---|---|
+| X 1.0 | `2e8f97240f1dd995b53801b12f33e305772ac073` |
+| Y 1.0 | `81555709c7b782506f46a487b7e4dc4c02f83dd2` |
+| X 1.5 | `9ee938ac901910ee6bd58e3545af135ed1c3f7f4` |
+| Y 1.5 | `a74ec24943cd18499864957f2bfffb24fb285b16` |

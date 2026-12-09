@@ -8,19 +8,20 @@
   "REMATCH",
   "FACILITY255",
   "FACILITYHACKMONS",
-  "GYMTEAMS"
+  "GYMTEAMS",
+  "PCEVENTS"
  ],
  "build_id": "709BFD66115298640155FCC4979DBA151C7CC79A",
  "exefs": {
   "is2l-unc.pchtxt": {
-   "sha1": "820aa8beeb4f2a6bde173c1f1b27932a9b497e4c",
-   "sha256": "a1686d4da2d36ff6e07269d4cb801a91993a6fa385036cd8448fb65f27237f6c",
+   "sha1": "c0b8ce40316598a10484399b0876696bc5aacbfa",
+   "sha256": "daaf258bc014cd883ae2751247d13cd3665f91aea3901aecccf68dc4a061b082",
    "size": 3084
   },
   "subsdk9": {
-   "sha1": "58621d6ec20ef854ee64a22c08db21c3905edc38",
-   "sha256": "ec3b79db313f4c034878e220d41e9dfc9a2c565a739759c315c071af99b4d29c",
-   "size": 45312
+   "sha1": "bde54e9a9aecd66956b07897f13e7bac902b813e",
+   "sha256": "0ac498905c30a870153486b8809254988d8a96c823e795be86687db7d73a3f6d",
+   "size": 143616
   }
  },
  "game": "violet",
@@ -49,20 +50,29 @@
  },
  "ips": {
   "name": "709BFD66115298640155FCC4979DBA151C7CC79A.ips",
-  "sha1": "ccb9e197240b96f1102bacb12823e5b05dd3f54a",
-  "sha256": "2a23be94757b5824e8913a8f63083abe56e3285b98a4e2135d08222caf928f46",
+  "sha1": "9af1547e1c7cc4c1d67cf9bfb16abf2252b764d1",
+  "sha256": "915e82c94f9c3e99dae13cebdf971d2a530cf998fc0ef7c841c3aee13252a23c",
   "size": 1541
  },
  "main": {
   "clean_sha1": "32e95d4c3cf298b7f51452a1f10614d8006c76e1",
-  "result_sha1": "017ee06018b502d12e4ac43764ae064524c58c2e",
+  "result_sha1": "cd421181a5f89bf7d5c70275e53d2067784b1d35",
   "rows": 68
  },
+ "pcevents": {
+  "blob": 59372,
+  "cards": 81,
+  "core_rows_changed": 1,
+  "static": "0x47350D8",
+  "subsdk9_sha1": "bde54e9a9aecd66956b07897f13e7bac902b813e",
+  "table_sha1": "b546a3bbd52c03e5893c44c77987b3cc900471cd",
+  "text_size": "0x20000"
+ },
  "recipe": {
-  "name": "is2l-violet-3.0.1-unify-20261208.recipe.zip",
-  "sha1": "a6a396651edb985c28ad40c2395a4ed9e63eb9ec",
-  "sha256": "8d9b36e52895d52c53b52ea33ffe93ae011491f954fd05a7e6c14647c1e77a27",
-  "size": 153327
+  "name": "is2l-violet-3.0.1-unify-20261209.recipe.zip",
+  "sha1": "b41d29ebdbd1f2fdbeb117167f3644c67ff2a35f",
+  "sha256": "b33fdfb7e2c11e67781fd02d7e2ef0804aca853ec9f1646434d462491b3b3251",
+  "size": 155500
  },
  "romfs": {
   "romfs/arc/data.trpfd": {
@@ -72,7 +82,7 @@
     "DENERF",
     "GYMTEAMS",
     "REMATCH+FACILITY255+FACILITYHACKMONS",
-    "REMATCH+FACILITYHACKMONS"
+    "REMATCH+FACILITYHACKMONS+PCEVENTS"
    ],
    "kind": "trpfd-loose",
    "loose": [
@@ -125,15 +135,15 @@
   "romfs/script/lua/bin/release/main_dynamic/main_dynamic.blua": {
    "blocks": [
     "B3",
-    "REMATCH+FACILITYHACKMONS"
+    "REMATCH+FACILITYHACKMONS+PCEVENTS"
    ],
    "container": "romfs/arc/data.trpfs",
    "kind": "bps",
-   "patch_sha1": "f70a3a28dc42c117c504171e88057525b11c6d79",
+   "patch_sha1": "be3f5da8a4754355d4131cd4ceccd15b1e7a821c",
    "path": "romfs/script/lua/bin/release/main_dynamic/main_dynamic.blua.bps",
-   "result_sha1": "33900928bb2a9a20bed9a1354cb3fc88d3cc00e4",
-   "result_sha256": "db07981012ae286d37d05596ae2ab370c2817b3322386fc9edaf5eb70f109935",
-   "result_size": 5351026,
+   "result_sha1": "e8757d0b6a635da337ee46abdcfe0bf0267627de",
+   "result_sha256": "4e1b643d086c0e06d379ce1674df033a1053dbe7acfcd7fa59154800149a01ad",
+   "result_size": 5354815,
    "source_crc32": "ba31065d",
    "source_sha1": "925174170281075f902f7120db8ed98cba219086",
    "source_size": 5342713

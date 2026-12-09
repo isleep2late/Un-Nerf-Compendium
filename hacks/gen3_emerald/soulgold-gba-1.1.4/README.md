@@ -74,3 +74,21 @@ Every reader of this flag in the expansion source is a Battle Frontier check (re
 - SoulGold applied its bans only in Lv 50 mode (Open Level already skipped them); with the flag cleared there are no bans in either mode.
 - SoulGold's Battle Frontier is its own map group (group 22). An earlier static survey (DESIGN-6 M6-10) found its maps call the Frontier party special, but the registration was never walked in game.
 - Whether the hack lets you reach its Battle Frontier in normal play is the hack's own story; this patch only changes the entry rules.
+
+## Add-on blocks (in `addons/hack-ea5d369cc8a3/`)
+
+**UNTESTED (build gate only; nothing was booted).** These optional blocks were already in the Compendium; this list was added on 2026-12-09 so the hack folder points at them. Each file is made against the plain hack (the input SHA-1 above, whose first 12 digits name the folder) and they stack with each other and with the Un-Nerf patch. Use one of a block and its `-POOL` twin, not both.
+
+| File | Block | Bytes | SHA-1 |
+|---|---|---|---|
+| `Pokemon SoulGold GBA (v1.1.4) [Emerald].EVTOTAL.ips` | EVTOTAL | 68 | `09cfe5cd9466656b7dc7f127b78ddb396bab3385` |
+| `Pokemon SoulGold GBA (v1.1.4) [Emerald].LEVEL255.bps` | LEVEL255 | 7108 | `bbf3ca11f7734bf6ed7c5ce29c0fbb92b8a44394` |
+| `soulgold-gba.CHOICES.ips` | CHOICES | 964 | `5fdbb6e6062601fabb622147d287fac861d86884` |
+| `soulgold-gba.FACILITY255.ips` | FACILITY255 | 268 | `cc373aef8b4d8c56032db03afaacad116ff717e5` |
+| `soulgold-gba.FACILITYHACKMONS-POOL.ips` | FACILITYHACKMONS-POOL | 43511 | `20dafa7e5bf4e2414ce1adcf7e69824b12e8c481` |
+| `soulgold-gba.FACILITYHACKMONS.ips` | FACILITYHACKMONS | 64225 | `f9f03f43c82711bc58da6bb83153c473eeed9e73` |
+| `soulgold-gba.PIECES.ips` | PIECES | 272 | `f5691f8a01aedc25c7c3d426858d867f87d9894b` |
+| `soulgold-gba.REMATCH-POOL.bps` | REMATCH-POOL | 26794 | `e927eddadb65e068f525814d24df7661490b2664` |
+| `soulgold-gba.REMATCH.bps` | REMATCH | 26159 | `587fd11a4a9e66bfe99170cf2f2883179e0a134f` |
+
+Builders: `block-sources/gba-gen3-hacks/builders/postgame/` (see `block-sources/gba-gen3-hacks/<hack>/README.md` for which family folder builds each block).

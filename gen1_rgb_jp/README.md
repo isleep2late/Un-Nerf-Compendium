@@ -1,6 +1,100 @@
 # Gen 1 - Pocket Monsters Aka / Midori / Ao (Japan): Pikachu Surf and Fly, the truck, New York moves
 **UNTESTED BETA (build 2, 2026-11-29; no person has played a patched game yet).**
 
+## 2026-12-09 (round 2): Japanese Aka (Red), form A, now delivered (checked in an emulator)
+
+New: `Aka_UnNerf.ips` and `bps/Aka_UnNerf.bps` (Japanese Aka dump -> the same default as Midori/Ao, Japanese text)
+and `bps/Aka_UnNerf_English.bps` (Japanese Aka dump -> the English Red translation with Un-Nerf, form B).
+Input: Pocket Monsters - Aka (Japan) (SGB Enhanced).gb, SHA-1 `0623ad12f48c259447980d68bd85ddbf8204b2cd` (the
+dump the pokered-jp disassembly's roms.md5 names; Rev 1 is not supported). Output SHA-1
+`735d039294592e4ffd85cf42326e4d33cb738a27` (1 MB), English output `152df22faa7de4e7814547420ada51e9b251af99`.
+
+The earlier text below said no Aka dump was on the build machine; one was (`unc-gbjp/work/oak/rgb-jp/e3aka/roms/`,
+used by the 2026-12-02 LEVEL255/REMATCH lane), so Aka now gets every form A block Midori and Ao have: build 13
+(take every choice, post-game, Pikachu Surf/Fly, the truck), catch every Pokemon (Red tables), LEVEL255, REMATCH
+LIVE with the ladder, GYMTEAMS (`shared/gymteams/data/aka/gym.json`), the delivery man and trading with yourself.
+Chain: `block-sources/gb-gen1/builders/formA-takeall/build_aka.sh <outdir> [<clean Aka>]` (build 13 base from the
+E3 lane, `tools/wild_union.py _RED`, the W1 LEVEL255 bytes, `formA-takeall/build_takeall.py` with
+`UNC_GYMTEAMS=1`, `formA_pcevents.py aka`, `formA_selftrade.py aka`). The same wrapper rebuilds the Midori
+take-all ROM byte for byte (5c4eee8d), so the Midori and Ao defaults are made the same way.
+
+Checked in the libmgx emulator on the output ROM: new game; Viridian and Pewter Centers' delivery man gave five
+different events (Stadium gifts ID 1999 at their levels); the plain-text Center people talk; Cable Club self-trade
+(question waits, Kadabra -> Alakazam, back in the Center); Brock and Lance battles started through wCurOpponent have
+six level-255 Pokemon with the gym.json species. Not checked: the wild tables in play, the rematch offer, saving.
+
+## 2026-12-09 (round 2): trading with yourself in Midori and Ao (form A), checked in an emulator
+
+Form A now has trading with yourself too. Talk to the Cable Club receptionist upstairs in any Pokemon Center
+with no link cable: after her usual text she asks だれも　つないで　いません / ひとりで　こうかん　しますか？ (no one is linked,
+trade by yourself?). YES: pick a Pokemon, the normal trade animation plays and the Pokemon comes back with its own
+OT and ID, and trade evolutions happen (Kadabra, Machoke, Graveler, Haunter). NO gives her old "this area is for two
+friends linked by cable" text; leaving the party menu gives her old "come again" text. YES / NO waits for the
+player (`wMenuJoypadPollCount` is cleared first).
+
+How it is built: `block-sources/gb-gen1/builders/formA-selftrade/formA_selftrade.py <midori|ao> <in.gb> <out.gb>
+<workdir>` over the delivery-man ROM. The routine (`unc_self_trade_jp.asm`, the same steps as the form B
+`engine/link/unnerf_self_trade.asm`) goes into the free bank $24. Every home routine it calls is found in the
+Japanese ROM by matching the pocketrgb-en code with its operands left open; the trade animation predef number is
+checked against the Japanese predef table. The hook is the first 12 bytes of the receptionist's "area reserved"
+text in bank $01 (only one reference to it): they become a text-script that calls the routine in bank $24 and ends
+the text. The old text bytes are copied into bank $24 first and used for NO. Only bank $24, those 12 bytes and
+the header checksum change.
+
+Checked in the libmgx emulator on both new ROMs (Midori 43ca8fe8, Ao e18d082a): new game, delivery man, Cable Club:
+the question waits; YES, pick a Kadabra (species byte set by the test), trade animation, it evolves into Alakazam
+and you are back in the Center; NO gives the old text; B in the party menu gives "come again". Not checked: saving
+after a trade, a trade in Ao of a real caught Pokemon (the test wrote the species byte), PKHeX on the result.
+
+## 2026-12-09: Pokemon Center event delivery man added (checked in an emulator)
+
+Also 2026-12-09: trading with yourself (English translation, form B) no longer answers its own "Trade by
+yourself?" question: the menu's auto-answer counter (`wMenuJoypadPollCount`) is now cleared first, so YES / NO waits
+for the player. The output SHA-1 values below include this fix.
+
+Until this build the Japanese Midori/Ao patches and the English-translation patches did not have the delivery man,
+although the text below said so. Every patch in this folder now has him. He is a scientist at tile 12,4 in the 11
+Pokemon Centers. Each talk gives one random real event Pokemon the save has not had yet; a full party gets nothing
+and nothing is recorded; when all are given he says so. The record is at wGameProgressFlagsEnd + 8 (saved, unused,
+zero in every old save).
+
+- **English translation (form B)**: the same 22 events as `gen1_rb` (the 13 tour Mews PKHeX accepts and the 9
+  Pokemon Stadium gifts, English names). Source: `block-sources/gb-gen1/aka-midori-ao-english/pocketrgb-en/overlay/`
+  (the 11 `scripts/*Pokecenter.asm` and `data/maps/objects/*Pokecenter.asm`, `engine/events/unc_pc_events.asm`,
+  `data/events/unc_pc_events.asm`), switch `DEF UNC_PCEVENTS EQU 1` in `constants.asm`; commented out, the build gives
+  the previous three ROMs byte for byte (checked: 7ff5788b, c53b0aad, 30795650). Written by
+  `block-sources/gb-gen1/builders/ue1a12-pc-events/apply_rgbjp_en.py <pocketrgb-en checkout> <overlay>`.
+- **Japanese text (form A, Midori and Ao)**: 12 Japanese events: three MEW (OT マリオ, フクオカ and マクハリ, level 5,
+  POUND, DVs A1C5, random ID) and the 9 Pokemon Stadium gifts (OT スタジアム, ID 1999). Built by
+  `block-sources/gb-gen1/builders/ue1a12-pc-events/formA_pcevents.py <midori|ao> <in.gb> <out.gb> <workdir>` over the
+  previous default ROM (5c4eee8d / 6fd118e4). The map banks of the Japanese ROMs have no room for one more person,
+  so the builder writes a new copy of each Pokemon Center's map header, blocks, script, text table and object list
+  into the free bank $23, next to the delivery routine and its table, and points the game's map header table at
+  it. The old people keep their own text: each plain text is a short text-script that switches to the old bank
+  and goes on reading the text there (the Japanese ROMs have no far-text command), the two
+  scripted ones (the Jigglypuff in Pewter, the Magikarp seller at Mt. Moon) run in their old bank. Only bank $23, the
+  11 map header pointers, the 11 map bank bytes and the header checksum change.
+
+Checked: both builders run clean; every IPS and BPS here re-applies to its clean input and gives the output below.
+Checked 2026-12-09 in the libmgx emulator (new game, then fly to each town): Midori and Ao (form A) and Red English
+(form B). In the Viridian, Pewter and Cerulean Centers the delivery man stands at 12,4; three talks each gave three
+different events until the party was full (form A: MEW with a random ID and Stadium gifts with ID 1999 at their
+levels; form B: tour MEW and Stadium gifts with ID 2000); with a full party he gives nothing. The nurse and the
+plain-text people in the copied Centers still say their own text in form A. Red English also passed the
+"Trade by yourself?" check (YES / NO waits). Not checked: saving and reloading, giving every event, Green and Blue
+English, the legality check of each gift in PKHeX.
+
+| Output | SHA-1 |
+|---|---|
+| Red, English (form B) | `152df22faa7de4e7814547420ada51e9b251af99` |
+| Green, English (form B) | `d555d8d1a3003c6dcc52fe718bf9d655aca4be25` |
+| Blue, English (form B) | `12ec44e28b6be3cd75ff5b530ea1aaed60ee45a1` |
+| Midori, Japanese (form A, with trading with yourself) | `43ca8fe846a1d8ac3391cd185cfdb059463676a3` |
+| Ao, Japanese (form A, with trading with yourself) | `e18d082a798fa4eef856c341a20603cf109cbe77` |
+
+The SHA-1 of every patch file, with its clean input and its result, is in `SHA1SUMS.txt` in this folder. Output
+hashes in the older sections below are the builds of their dates.
+
 ## 2026-12-08: one unified default patch (untested)
 
 The default patch is now the only patch for this game. On top of everything it already held (take every choice,
@@ -26,12 +120,11 @@ GYMTEAMS, ported by hand over build 13 with catch every Pokemon (Midori 5c4eee8d
 come from `block-sources/gb-gen1/builders/w1live-q15b/gen1/c7tools/formA_rematch.py`; GYMTEAMS sits in bank $22:6800
 with its teams from `shared/gymteams/data/<midori|ao>/gym.json`. Checked in PyBoy: boot, every gym leader, Elite Four
 member and the Champion at level 255 with the gym.json species, and the rematch ladder levels. Not checked: a player
-Pokemon past level 100, the talk-to-leader rematch offer and winning a rematch. Form A still has no trading with
-yourself and no audit items.
+Pokemon past level 100, the talk-to-leader rematch offer and winning a rematch. Form A has no audit items; trading
+with yourself was added on 2026-12-09 (see the top of this file).
 
-**There is no Japanese-text Aka (Red) patch in this folder.** No clean dump of the Japanese Aka was available, so
-none could be built or tested. Japanese-text patches exist for Midori and Ao only. Every file here whose name starts
-with `Aka_` is for the English translation of Red, not for the Japanese Aka cartridge.
+**Since 2026-12-09 there is a Japanese-text Aka (Red) patch** (`Aka_UnNerf.ips`, see the top of this file). The other
+files whose name starts with `Aka_UnNerf_English` are for the English translation of Red.
 
 Status: **not yet played by a person**. The same three Gen 1 Un-Nerf features as `gen1_rb`, for the Japanese games, in two
 forms: (A) on the Japanese game with the Japanese text kept, and (B) on the English translation of the Japanese games
@@ -39,7 +132,7 @@ forms: (A) on the Japanese game with the Japanese text kept, and (B) on the Engl
 key presses; what it did and did not do is listed at the end. Keep a backup of your save, and please report what
 misbehaves.
 
-**Not delivered: Aka (Japanese Red) in form A, and any patch whose input is the Japanese Aka dump.** There is no clean
+**(Old text, replaced on 2026-12-09: Aka form A is now delivered, see the top of this file.)** Not delivered at the time: Aka (Japanese Red) in form A. There was thought to be no clean
 Aka dump on the build machine and no disassembly that builds the Japanese Red/Green/Blue byte for byte, so nothing
 could be made or checked for it. The English Red translation with Un-Nerf is delivered (its input is the plain
 translated ROM or the USA Red dump). With an Aka dump, `tools/build_jp.py aka <dump> <folder>` finds every site in it
@@ -143,8 +236,8 @@ Mt. Moon fossils and both Fighting Dojo balls can be taken. The build 2 beta des
 
 - **Japanese text (form A)**, `Midori_UnNerf.ips`, `Ao_UnNerf.ips` and their BPS: the same files as
   `postgame-untested/b13/` (Midori output SHA-1 `3d9aaaea52d70fbfb06afbe15c583f7ad3ec4efa`, CRC32 `370A8B12`;
-  Ao `a472310f8154cb70aa859253e94e9fd11db239d0`, CRC32 `25E0B9AF`; the ROM grows to 1 MB). Form A does **not** have
-  trading with yourself: it is built from byte patches, not from a disassembly.
+  Ao `a472310f8154cb70aa859253e94e9fd11db239d0`, CRC32 `25E0B9AF`; the ROM grows to 1 MB). Form A did **not** have
+  trading with yourself in build 13 (added 2026-12-09, see the top of this file).
 - **English translation (form B)**, every `*_English*` file: build 13 plus **trading with yourself**, rebuilt from
   `block-sources/gb-gen1/aka-midori-ao-english/pocketrgb-en/overlay/` (LEVEL255 and REMATCH off) on pocketrgb-en
   `5ca72647` with rgbds 0.6.1. Talk to the Cable Club receptionist upstairs in any Pokemon Center: with a link cable
@@ -182,7 +275,7 @@ describe the build 2 beta.
 | `tools/` | | | the build: `build_jp.py` (form A from a clean dump), `discover.py` (finds the sites and the free space), `package.py` (makes the patches), `freespace.py`, `flagscan.py` |
 | `tests/` | | | the emulator tests and their results |
 
-Not made: `Aka_UnNerf.ips/.bps` and `Aka_UnNerf_English.bps` (no Aka dump, see above). No IPS is given for the
+`Aka_UnNerf.ips/.bps` and `Aka_UnNerf_English.bps` were added on 2026-12-09 (see the top of this file). No IPS is given for the
 Japanese-dump-to-English patches: almost every byte differs and the size doubles, so an IPS would simply be the whole
 ROM.
 

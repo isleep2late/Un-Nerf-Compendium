@@ -22,12 +22,31 @@ list (top of the file) has one line per feature; comment a line out to build wit
 | `FACILITY255` | Battle Tower singles and doubles: both sides at level 255 |
 | `FACILITYHACKMONS` | Battle Tower sets generated in the game (LIVE generator), 255 EVs per flagged stat |
 | `REMATCH` | after the Champion, leaders, Elite Four and Champion rebattle with LIVE type-themed teams; level ladder 100/100/150/200/250/255 by rematches won |
-| `PCEVENTS` | the Poke Mart deliveryman hands out every English-distributed Diamond/Pearl event (35 cards, one per card ID, each once) |
+| `OTHERDRAGON` | after the Champion, with this version's dragon in the party, Spear Pillar holds the other version's (Diamond: PALKIA, Pearl: DIALGA), caught as that version (below) |
+| `PCEVENTS` | the Poke Mart deliveryman hands out every English-distributed Diamond/Pearl event card (47 cards, each once; cards that shared a card ID get their own) |
 | `GYMTEAMS` | first-fight leaders, Elite Four and Champion use MultiBot type-themed Hackmons teams |
 
 The deliveryman: after the Champion he first gives the Member Card, Oak's Letter and the Azure Flute (one per talk,
-until you hold each), then the PC event cards. The post-game draft's new-placement Manaphy Egg is left out, because the
-event table already carries the real Manaphy Egg cards.
+until you hold each), then the post-game Manaphy Egg once, then the PC event cards.
+
+## 2026-12-09 update: the other version's dragon, every event card (untested)
+
+Boot smoke test (2026-12-09, libmds headless melonDS core, no save): both outputs in the table above (Diamond and Pearl) boot and reach Professor Rowan's introduction after a few A presses. Nothing past the intro was played.
+
+The outputs above (Diamond `9b557dc9...`, Pearl `8b78eb3f...`; before: `5359795c...`, `92443397...`) add:
+
+- **OTHERDRAGON** (`../block-sources/nds-gen4-5/builders/exclusives-gen4/other_dragon.py`). Spear Pillar's script
+  (file 230) picks the dragon's overworld sprite and the battle species with one rule: after the post-game re-arm, if
+  this version's dragon is in the party, the other version's appears (Diamond: PALKIA, Pearl: DIALGA). It is caught as
+  the other version (origin game Pearl in Diamond, Diamond in Pearl) by the catch-every origin wrapper's static table,
+  so PKHeX reads it as that version's Spear Pillar encounter. With every other party it is this version's dragon, as
+  before.
+- **Every English event card.** The deliveryman now gives every English card in PKHeX's `wc4.pkl` for these games
+  (47), not one per card ID; cards that shared a card ID get a free ID (2000 and up) so the save keeps them apart.
+- The post-game Manaphy Egg (a new placement) is given again besides the event cards.
+
+Checked: the builder runs clean from the clean dumps and both patches (xdelta and BPS) re-apply to give the SHA-1s
+above. Not checked: playing it, the Spear Pillar battle, receiving the new cards.
 
 Levels and EVs: the level cap and the EV-total cap are bypassed in the patch; levels 128-255 show correctly on the summary
 screen (checked, Lv.200 and Lv.255).
@@ -150,12 +169,12 @@ it gives the Un-Nerf build without the catch-every-Pokemon change (Diamond `597a
 | | file | size | SHA-1 | CRC32 |
 |---|---|---|---|---|
 | Diamond input | `Pokemon - Diamond Version (USA) (Rev 5).nds` | 67108864 | `a46233d8b79a69ea87aa295a0efad5237d02841e` | `84427823` |
-| Diamond output | `Pokemon - Diamond Version (USA) (Rev 5) [Un-Nerf UNTESTED].nds` | 67108864 | `5359795cdb87f21555247dd43334308ffdb8e347` | `32A2E12B` |
+| Diamond output | `Pokemon - Diamond Version (USA) (Rev 5) [Un-Nerf UNTESTED].nds` | 67108864 | `9b557dc98075987fd17c090a7d9afb9726e243ff` | `E7B96D2F` |
 | Pearl input | `Pokemon - Pearl Version (USA) (Rev 5).nds` | 67108864 | `99083bf15ec7c6b81b4ba241ee10abd9e80999ac` | `E2D87EBF` |
-| Pearl output | `Pokemon - Pearl Version (USA) (Rev 5) [Un-Nerf UNTESTED].nds` | 67108864 | `92443397bf53b7b76849b920818a285444c7c86c` | `23C724B0` |
+| Pearl output | `Pokemon - Pearl Version (USA) (Rev 5) [Un-Nerf UNTESTED].nds` | 67108864 | `8b78eb3f0f7db463cfb4d822329353cfacbf9652` | `685E144A` |
 
 The BPS files refuse any other source CRC32. Diamond and Pearl patches are not interchangeable, and earlier
-revisions of either game are not supported. The xdelta files are made with `xdelta3 -e -9 -B 134217728`.
+revisions of either game are not supported. The xdelta files are made with `xdelta3 -e -9 -S djw -B 67108864`.
 
 ## Take every choice and trade with yourself (2026-12-08, untested)
 
@@ -174,7 +193,7 @@ The patches (`*_UnNerf.xdelta`, `bps/*_UnNerf.bps`) now also put every wild Poke
 | Diamond gains (caught as Pearl) | Pearl gains (caught as Diamond) |
 |---|---|
 | Slowpoke, Sudowoodo, Misdreavus, Houndoom, Stantler, Cascoon, Dustox, Spheal, Sealeo, Bagon, Glameow, Purugly (34 slots) | Seel, Dewgong, Mr. Mime, Murkrow, Larvitar, Mightyena, Silcoon, Aron, Kecleon, Stunky, Skuntank (37 slots) |
-| not added: Pinsir (Great Marsh only in Pearl) | not added: Scyther (Great Marsh only in Diamond) |
+| not added: Pinsir (in PKHeX's Pearl tables only at Route 229 grass slot 6, where Diamond has its only Scyther slot; PKHeX checks the slot number, so it cannot move) | not added: Scyther (same slot, the other way round) |
 
 Silcoon and Cascoon stay in honey trees in both versions.
 
