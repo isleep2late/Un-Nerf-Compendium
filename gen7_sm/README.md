@@ -283,3 +283,8 @@ Part of `v1.0/all` and `v1.2/all` (both games) since 2026-12-09 (local branch `l
   different, 0 bad. `ut_origin7.py` runs the Cosmog origin wrapper and the patched evolution check: second Cosmog
   gets the other origin and met place, first and other species are unchanged, evolution follows the Pokemon's own
   origin. Each patch round-trips on the clean files.
+
+The unified rebuild (2026-12-09) grows the LIVE extra region to 0x13000 bytes for the card table, so the `exheader.bin.bps` files changed too; use them with the new `code.ips`. The `a/0/9/2` SHA-1 in the take-every-choice table above is the file before this block. Patch files now (Sun `0004000000164800`, Moon `0004000000175E00`; v1.0 on the clean 1.0 `.code`, v1.2 on the 1.2 update `.code`; `a/0/9/2` on the base-game RomFS file):
+
+| File | SHA-1 |
+|---|---|
