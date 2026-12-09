@@ -2,6 +2,8 @@
 
 Game version **1.0.2**. UNTESTED in game: built and checked on the host only.
 
+Boot smoke test (2026-12-09, Pikachu only, Eden emulator, retail 1.0.2 update, `UNC/exefs` as a LayeredFS mod): Eden applied the 1.0.2 update, loaded the UNC `subsdk9` module, applied both `unc.pchtxt` and the `.ips` to `main` (build `C208DB6A...`), and the game ran past save-data open into rendering with no crash or abort for the whole run. Not played: no Pokemon Center heal, battle or Box was reached, so the features themselves are still UNTESTED in game. Eevee was not booted (no Eevee dump on this machine).
+
 | Game | Title ID | Build ID |
 |---|---|---|
 | Let's Go Pikachu | `010003F003A34000` | `C208DB6A4EF4361F28B8402BE0F7CD9A` |
