@@ -508,7 +508,9 @@ def patch_ev(game, K):
     if 'GIFTS' in K: s_gifts(b)
     if 'PCEVENTS' in K: s_pcevents(b)
     if 'RAMANAS' in K: s_ramanas(b)
-    if 'SPEARPILLAR' in K: s_spear(b)
+    if 'SPEARPILLAR' in K:
+        assert 'LEGENDS' in K
+        s_spear(b)
     if 'LINKEDGIFTS' in K: s_linked(b)
     import tempfile
     with tempfile.NamedTemporaryFile(dir=os.environ.get('Q8TMP', '/tmp')) as f:

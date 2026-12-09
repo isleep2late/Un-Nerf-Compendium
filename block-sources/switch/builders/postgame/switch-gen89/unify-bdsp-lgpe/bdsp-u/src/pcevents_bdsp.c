@@ -127,6 +127,12 @@ __attribute__((used, noinline)) static u64 pcev_main(void *self, u8 *blob) {
         cinit(mainb, S_UGITEM);
         for (k = 0; k < n; k++) {
             u64 e = *(u64 *)(a + 0x20 + 0x10 * k);
+            if ((e & 0xffff) && !(FN(int, A_UGISADD, u32, u32, void *)((u32)(e & 0xffff), (u32)((e >> 16) & 0xffff), 0) & 1)) {
+                SETWORK(W_ANSWER, 6); return 1;
+            }
+        }
+        for (k = 0; k < n; k++) {
+            u64 e = *(u64 *)(a + 0x20 + 0x10 * k);
             if (e & 0xffff) FN(void, A_UGADD, u32, u32, void *)((u32)(e & 0xffff), (u32)((e >> 16) & 0xffff), 0);
         }
         mark(mainb, tab, i);
