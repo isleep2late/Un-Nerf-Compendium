@@ -4,6 +4,8 @@ UnNerfSelfTrade::
 	call SaveScreenTilesToBuffer2
 	ld hl, UnNerfSelfTradeAskText
 	call PrintText
+	xor a
+	ld [wMenuJoypadPollCount], a
 	call YesNoChoice
 	ld a, [wCurrentMenuItem]
 	and a

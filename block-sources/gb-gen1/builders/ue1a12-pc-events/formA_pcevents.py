@@ -53,7 +53,7 @@ def center(rom, out, name, mid):
         if b0 in (0xFF, 0xF6):
             L.append("\tdb $%02x" % b0)
         elif b0 == 0x00:
-            L.append("\tdb $17, LOW(%s), HIGH(%s), $%02x, $50" % (w16(a), w16(a), bank))
+            L += ["\tdb $08", "\tld b, $%02x" % bank, "\tld hl, %s" % w16(a), "\tjp Bankswitch + 15"]
         elif b0 == 0x08:
             L += ["\tdb $08", "\tld b, $%02x" % bank, "\tld hl, %s" % w16(a + 1), "\tcall Bankswitch", "\tret"]
         else:
@@ -75,6 +75,7 @@ def build(key, inp, outp, wd):
     rom = bytearray(open(inp, "rb").read())
     out, sites, A = F.discover_all(key, rom)
     R = F.ram(key)
+    assert bytes(rom[out["Bankswitch"] + 14:out["Bankswitch"] + 22]) == bytes([0xC1, 0x78, 0xE0, 0xB8, 0xEA, 0x00, 0x20, 0xC9])
     assert set(rom[BANK * 0x4000:(BANK + 1) * 0x4000]) == {0xFF}, "bank $23 not free"
     d = ["DEF %s EQU $%04x" % (n, R[n]) for n in RAMS]
     for n in ("PrintText", "Bankswitch", "Random", "CalcStats", "AddNTimes", "CopyData", "GetMonHeader"):
