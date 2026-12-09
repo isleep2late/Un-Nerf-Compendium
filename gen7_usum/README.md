@@ -51,8 +51,8 @@ negative control with the own game as origin: 35/35 and 34/34 illegal. Both clea
 `849a0190918b57b7f7486bc6947698db8b0ebdcd`, Ultra Moon `98fd7489263f21b57d8c516810e6b7ffbf09341c`, 1.2 Ultra Sun
 `4091938148c5f1efab40271b39697ae599a65160`, 1.2 Ultra Moon `fc830c7e8f759abe3f3fd293cac0ed03848133b0`).
 
-Not covered: Ultra Wormhole, Ultra Beasts and other statics, Island Scan, the Supernova/Penumbra hacks (their own
-encounter files).
+Not covered: Ultra Beasts and other statics, Island Scan, the Supernova/Penumbra hacks (their own
+encounter files). The Ultra Wormhole legendaries: see below (2026-12-09).
 
 ## Take every choice (UNTESTED, 2026-12-08)
 
@@ -170,6 +170,43 @@ Not checked: a boot, Gladion's and the altar's scenes run twice.
 
 `a/0/9/2` after the patch: 1.0 `df29924d938686c378c71e30dbc896891fcb9b5f`, 1.2 `fc85e04dee06bbed89aaa3e5466ced8e780d5de9`;
 zone archive: Ultra Sun `4b6c8066931464662d63966e9122d567474b3394`, Ultra Moon `5468054ab5a1bb43d17a9502054576f681c3b3eb`.
+
+
+## Catch every Pokemon: Ultra Wormhole legendaries of both games (UNTESTED, 2026-12-09)
+
+Part of `all` and `update-1.2` since 2026-12-09 (`.code` only). Nobody has booted it.
+
+* The Ultra Warp Ride picks its legendary from a table in `.code`: four groups (one per wormhole kind) of nine rows
+  (caught flag, species, two species that must be registered first, a distance condition). Each game's table only has
+  its own version's legendaries. The patch moves the table to the LIVE pages (`0x6ECA00`, 4 groups of 10 rows) and adds
+  the other game's rows (same flags, same conditions, same group), and the picker loop now reads up to 10 rows.
+* Ultra Sun gains Entei, Lugia, Latias, Kyogre, Palkia, Regigigas, Thundurus, Zekrom, Yveltal; Ultra Moon gains Raikou,
+  Ho-Oh, Latios, Groudon, Dialga, Heatran, Tornadus, Reshiram, Xerneas. Every row keeps its retail flag (the other
+  game's flag numbers are free in this game).
+* Caught as the other game's Pokemon: the nine species are added to the catch-every origin list (moved to `0x6ECC00`;
+  the cave's list address is now a literal), so the wild finaliser marks them with the other game's id. The static
+  encounter table (`a/1/5/9`) already holds every wormhole legendary in both games (entries 165-221), so no RomFS change.
+* Builder: `block-sources/3ds-gen6-7/builders/wormhole-gen7/` (`wormhole7.py --repo <repo> --work <dir>`, applies on top
+  of the current default and refuses to run twice; `pick7.s` the new group selection; `ut_wh7.py` the check).
+
+Checked (static): `ut_wh7.py` runs the real picker function in Unicorn on all four `.code` files: for every wormhole
+kind each row is drawn exactly once, the candidate count is right, a caught row drops out (79 cases each, 0 bad), and
+the moved origin list is read through the new literal. PKHeX lists each added species as a static encounter of the
+other game at Ultra Space Wilds (location 222).
+Not checked: a boot, the Ultra Warp Ride, that the Ultra Space Wilds encounter takes the added species (it is
+expected to, since the static table is shared), and that static battles pass the wild finaliser (if not, these
+catches keep this game's id).
+
+| code | picker | old table | list reference | `.code` SHA-1 after the patch |
+|---|---|---|---|---|
+| Ultra Sun 1.0 | `0x2DCEFC` | `0x5FC2E8` | `0x5B9EAC` | `1f80fcb6be7a4ea4fd65c200b8249de7a013f8d8` |
+| Ultra Moon 1.0 | `0x2DCEFC` | `0x5FC2E8` | `0x5B9EAC` | `ff62468b474ad4929dc8ff0f00256a65ecc8ea15` |
+| Ultra Sun 1.2 | `0x2DD150` | `0x5FE2E8` | `0x5BBEAC` | `c4a624d0567561990237c00e2df4b676d1951c3f` |
+| Ultra Moon 1.2 | `0x2DD150` | `0x5FE2E8` | `0x5BBEAC` | `7379d59361e6807a9bedcdcf45a8d9caf16032e2` |
+
+Still not covered (version-exclusive, no patch yet): the Ultra Beasts of the Ultra Space worlds (Buzzwole, Kartana,
+Blacephalon in Ultra Sun; Pheromosa, Celesteela, Stakataka in Ultra Moon), Ultra Moon's Route 15 Sandygast static, and
+the Totem-size forms.
 
 ## Untested post-game draft (2026-12-01)
 
