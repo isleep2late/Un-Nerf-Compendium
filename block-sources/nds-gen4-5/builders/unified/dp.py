@@ -4,6 +4,7 @@ STEPS = [
     "CATCHEVERY",
     "TAKEALL",
     "POSTGAME",
+    "OTHERDRAGON",
     "LEVEL255",
     "EVTOTAL",
     "FACILITY255",
@@ -79,14 +80,15 @@ def main():
             out = nxt("postgame")
             cmd = [py, os.path.join(BUILDERS, "postgame", "dp", "build_postgame.py"), "--rom", cur, "--out", out,
                    "--report", out + ".json"]
-            if "PCEVENTS" in STEPS:
-                cmd.append("--no-egg")
             run(cmd)
             run([py, os.path.join(BUILDERS, "postgame", "dp", "verify.py"), out, out + ".json"])
+        elif step == "OTHERDRAGON":
+            out = nxt("otherdragon")
+            run([py, os.path.join(BUILDERS, "exclusives-gen4", "other_dragon.py"), cur, out])
         elif step == "PCEVENTS":
             out = nxt("pcevents")
             cmd = [py, "build_pce4.py", os.path.abspath(cur), "--out", os.path.abspath(out), "--pkl", os.path.abspath(a.pkl),
-                   "--lang", "ENG", "--table-narc", "fielddata/script/scr_seq_release.narc", "--table-out", os.path.abspath(out) + ".tsv"]
+                   "--lang", "ENG", "--all-rows", "--table-narc", "fielddata/script/scr_seq_release.narc", "--table-out", os.path.abspath(out) + ".tsv"]
             if a.events:
                 cmd += ["--events", os.path.abspath(a.events)]
             run(cmd, cwd=os.path.join(BUILDERS, "pcevents4"))

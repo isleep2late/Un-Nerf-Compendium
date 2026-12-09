@@ -7,8 +7,8 @@ import plan4
 
 ENC = 'fielddata/encountdata/%s_enc_data.narc'
 GAMES = {
-    'ADAE': dict(name='Diamond', ver=10, met=0x79, own='d', others=[(11, 'p')], honey=[2, 3, 4], ohoney={11: [5, 6, 7]}),
-    'APAE': dict(name='Pearl', ver=11, met=0x79, own='p', others=[(10, 'd')], honey=[5, 6, 7], ohoney={10: [2, 3, 4]}),
+    'ADAE': dict(name='Diamond', ver=10, met=0x79, own='d', others=[(11, 'p')], honey=[2, 3, 4], ohoney={11: [5, 6, 7]}, static={484: 11}),
+    'APAE': dict(name='Pearl', ver=11, met=0x79, own='p', others=[(10, 'd')], honey=[5, 6, 7], ohoney={10: [2, 3, 4]}, static={483: 10}),
     'CPUE': dict(name='Platinum', ver=12, met=0x7A, own='pl', others=[(10, 'd'), (11, 'p')], honey=[2, 3, 4], ohoney={10: [2, 3, 4], 11: [5, 6, 7]}),
 }
 PT_SHARED = sorted(set(range(0, 60)) | set(range(63, 80)) | set(range(106, 183)))
@@ -96,14 +96,16 @@ def main():
     aw = find_addwild(d)
     cap = find_capture(a, ram, g['met'])
     cave, lit = find_arena(a, mp, ram)
-    origins = sorted({excl[s] for s in placed})
+    excl.update(g.get('static', {}))
+    listed = placed + sorted(g.get('static', {}))
+    origins = sorted({excl[s] for s in listed})
     defs = dict(MET_GAME=g['met'])
     if len(origins) == 1:
         defs['ORIGIN'] = origins[0]
-        tab = b''.join(struct.pack('<H', s) for s in placed) + b'\0\0'
+        tab = b''.join(struct.pack('<H', s) for s in listed) + b'\0\0'
         tab += b'\0' * ((-len(tab)) % 4)
     else:
-        tab = b''.join(struct.pack('<HH', s, excl[s]) for s in placed) + b'\0\0\0\0'
+        tab = b''.join(struct.pack('<HH', s, excl[s]) for s in listed) + b'\0\0\0\0'
     with tempfile.TemporaryDirectory() as work:
         code, syms, dis = compile_cave(os.path.join(HERE, 'src', 'x4.c'), cave,
                                        dict(defs, GetMonData=aw['get'], SetMonData=aw['set'], Party_AddMon=aw['party_add'],
@@ -118,7 +120,7 @@ def main():
     d[aw['site_off']:aw['site_off'] + 4] = bl(aw['site'], syms['x4_add'])
     fix_header_crc(d)
     open(args.out, 'wb').write(d)
-    rep = dict(game=g['name'], met=g['met'], placed=placed, missing=missing, removed_from_tables=lost, origin={str(s): excl[s] for s in placed},
+    rep = dict(game=g['name'], met=g['met'], placed=placed, missing=missing, removed_from_tables=lost, origin={str(s): excl[s] for s in listed},
                records=recs, cave=cave, x4_add=syms['x4_add'], x4_cap=syms['x4_cap'], addwild=aw, capture=cap, install=info,
                sha1=sha1(d))
     if args.report:

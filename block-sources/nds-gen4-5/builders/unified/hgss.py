@@ -182,7 +182,7 @@ def main():
         cur = o
     if "PCEVENTS" in STEPS:
         o = nxt("pcevents")
-        run([sys.executable, PCE, cur, "--out", o, "--pkl", WC4, "--lang", PCEVENTS_LANG,
+        run([sys.executable, PCE, cur, "--out", o, "--pkl", WC4, "--lang", PCEVENTS_LANG, "--all-rows",
              "--table-out", os.path.join(a.work, game + ".pcevents.tsv")], cwd=os.path.dirname(PCE))
         cur = o
     if "GYMTEAMS" in STEPS:
