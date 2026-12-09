@@ -1,6 +1,44 @@
 # Gen 1 - Pocket Monsters Aka / Midori / Ao (Japan): Pikachu Surf and Fly, the truck, New York moves
 **UNTESTED BETA (build 2, 2026-11-29; no person has played a patched game yet).**
 
+## 2026-12-09: Pokemon Center event delivery man added (UNTESTED)
+
+Until this build the Japanese Midori/Ao patches and the English-translation patches did not have the delivery man,
+although the text below said so. Every patch in this folder now has him. He is a scientist at tile 12,4 in the 11
+Pokemon Centers. Each talk gives one random real event Pokemon the save has not had yet; a full party gets nothing
+and nothing is recorded; when all are given he says so. The record is at wGameProgressFlagsEnd + 8 (saved, unused,
+zero in every old save).
+
+- **English translation (form B)**: the same 22 events as `gen1_rb` (the 13 tour Mews PKHeX accepts and the 9
+  Pokemon Stadium gifts, English names). Source: `block-sources/gb-gen1/aka-midori-ao-english/pocketrgb-en/overlay/`
+  (the 11 `scripts/*Pokecenter.asm` and `data/maps/objects/*Pokecenter.asm`, `engine/events/unc_pc_events.asm`,
+  `data/events/unc_pc_events.asm`), switch `DEF UNC_PCEVENTS EQU 1` in `constants.asm`; commented out, the build gives
+  the previous three ROMs byte for byte (checked: 7ff5788b, c53b0aad, 30795650). Written by
+  `block-sources/gb-gen1/builders/ue1a12-pc-events/apply_rgbjp_en.py <pocketrgb-en checkout> <overlay>`.
+- **Japanese text (form A, Midori and Ao)**: 12 Japanese events: three MEW (OT マリオ, フクオカ and マクハリ, level 5,
+  POUND, DVs A1C5, random ID) and the 9 Pokemon Stadium gifts (OT スタジアム, ID 1999). Built by
+  `block-sources/gb-gen1/builders/ue1a12-pc-events/formA_pcevents.py <midori|ao> <in.gb> <out.gb> <workdir>` over the
+  previous default ROM (5c4eee8d / 6fd118e4). The map banks of the Japanese ROMs have no room for one more person,
+  so the builder writes a new copy of each Pokemon Center's map header, blocks, script, text table and object list
+  into the free bank $23, next to the delivery routine and its table, and points the game's map header table at
+  it. The old people keep their own text: plain texts are read from the old bank with a far-text command, the two
+  scripted ones (the Jigglypuff in Pewter, the Magikarp seller at Mt. Moon) run in their old bank. Only bank $23, the
+  11 map header pointers, the 11 map bank bytes and the header checksum change.
+
+Checked: both builders run clean; every IPS and BPS here re-applies to its clean input and gives the output below.
+**Not checked: playing any of them; nobody has talked to the delivery man in these builds.**
+
+| Output | SHA-1 |
+|---|---|
+| Red, English (form B) | `bca995e0715e04c590226075bba969c72f5f4b47` |
+| Green, English (form B) | `ecf9ab5354d75939f8babbc7344b5e91184be5ea` |
+| Blue, English (form B) | `b76f8035de209764ba17164bfb10b860c05680b9` |
+| Midori, Japanese (form A) | `5e84ddaac0cf57c574fcd26d1554f9414142f5e7` |
+| Ao, Japanese (form A) | `ade90bd946d8dfb57a3bcad66edd4cba184b486d` |
+
+The SHA-1 of every patch file, with its clean input and its result, is in `SHA1SUMS.txt` in this folder. Output
+hashes in the older sections below are the builds of their dates.
+
 ## 2026-12-08: one unified default patch (untested)
 
 The default patch is now the only patch for this game. On top of everything it already held (take every choice,
