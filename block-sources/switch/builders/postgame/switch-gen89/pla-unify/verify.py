@@ -80,7 +80,7 @@ def main():
     check('subsdk9 is the FACILITYHACKMONS LIVE module', open(os.path.join(gr, 'exefs', 'subsdk9'), 'rb').read() == open(
         os.path.join(U.layer('FACILITYHACKMONS'), 'atmosphere', 'contents', U.TID, 'exefs', 'subsdk9'), 'rb').read())
     if m.get('pcevents'):
-        check(f'PCEVENTS: {len(m["pcevents"])} Pokemon cards, poke_add/trigger/script written', all(m['romfs'][t]['blocks'][-1] == 'PCEVENTS' for t in (U.P_ADD, U.P_SUB199, U.P_BODY)))
+        check(f'PCEVENTS: {len(m["pcevents"])} Pokemon cards and {len(m.get("pcevents_items", []))} item cards, poke_add/trigger/script written', all(m['romfs'][t]['blocks'][-1] == 'PCEVENTS' for t in (U.P_ADD, U.P_SUB199, U.P_BODY)))
     for t, r in sorted(m.get('trainers', {}).items()):
         f = f'romfs/bin/trainer/trdata_{t}.bin'
         check(f'{f} is a {r["block"]} file at Lv {r["level"]}', f in m['romfs'] and m['romfs'][f]['blocks'] == [r['block']] and r['level'] <= 255)

@@ -337,11 +337,74 @@
    "species": 905
   }
  ],
+ "pcevents_items": [
+  {
+   "card": 303,
+   "items": [
+    [
+     92,
+     50
+    ]
+   ]
+  },
+  {
+   "card": 802,
+   "items": [
+    [
+     1713,
+     20
+    ]
+   ]
+  },
+  {
+   "card": 1803,
+   "items": [
+    [
+     1748,
+     30
+    ]
+   ]
+  },
+  {
+   "card": 1805,
+   "items": [
+    [
+     1712,
+     30
+    ],
+    [
+     1750,
+     30
+    ],
+    [
+     1747,
+     30
+    ]
+   ]
+  },
+  {
+   "card": 1806,
+   "items": [
+    [
+     1761,
+     5
+    ],
+    [
+     50,
+     5
+    ],
+    [
+     91,
+     5
+    ]
+   ]
+  }
+ ],
  "recipe": {
   "name": "is2l-legends-arceus-1.1.1-unify-20261209.recipe.zip",
-  "sha1": "2635f3b9ee4e333345e3660a35aa1b981a7e16d9",
-  "sha256": "8621cec39e1161819964cb26a60a399e83ca59b715a6533a7fac288deca3f88d",
-  "size": 353467
+  "sha1": "c9324fc1d471d564a3040034ccfa49ac68a1c166",
+  "sha256": "537b5e640974229236198ead2b048769100e827ecabb0e2f2c595e51509a05ab",
+  "size": 354020
  },
  "romfs": {
   "romfs/bin/archive/field/resident_release.gfpak": {
@@ -393,10 +456,10 @@
     "PCEVENTS"
    ],
    "kind": "bps",
-   "patch_sha1": "813e9cedefa201cb513660e07afe192a304bdc6d",
+   "patch_sha1": "eadfbcef649eaaa31fa69fd0cdb34d2cb06974db",
    "path": "romfs/bin/event/event_progress/trigger/trigger_quest_sub199.bin.bps",
-   "result_sha1": "2d1f1f72f29c7ba95f54826de0904821185cfb6e",
-   "result_sha256": "6188cdacfa9583deb5c7f7f07ae52ff60f6bec226bf8e20b151903d6b2ef9915",
+   "result_sha1": "7f506efec69ca1e9d0ce25a669000a06bee19e7c",
+   "result_sha256": "2cf8344f2fef73479432ed7dfb20a308bfb6c69e5e617e4a90a5adac9c20e658",
    "result_size": 8023,
    "source_crc32": "5728ff1d",
    "source_sha1": "a70dd9bbd8ef3da64f72f9451e2cd8c611b6c0e4",
@@ -408,11 +471,11 @@
     "PCEVENTS"
    ],
    "kind": "bps",
-   "patch_sha1": "d66f6dc49f172c8972616fb821e540de4e9f99de",
+   "patch_sha1": "ec2851e77ad58b7281d4b59f29ef639a81463daa",
    "path": "romfs/bin/haxe/release/event/ev_sub199_0000.blua.bps",
-   "result_sha1": "baad4bc8e8b370a3efe3351a7a1315e9359e0208",
-   "result_sha256": "f59bf880deffa916c96bbdd3e076364ae4abb8808472b459b8d0e92fad669488",
-   "result_size": 119832,
+   "result_sha1": "24f0243c8bd8c9603d69d4738f0c79637453ce40",
+   "result_sha256": "84486ff5a238e630ec6c480a2cb2b24d6a946fc564c12962712ba3f369be0f83",
+   "result_size": 120895,
    "source_crc32": "b6708993",
    "source_sha1": "e6f3d76c12a62d7a29abcf6e2f89b972bd4a218c",
    "source_size": 118068
@@ -422,11 +485,11 @@
     "PCEVENTS"
    ],
    "kind": "bps",
-   "patch_sha1": "165e1b81203d398094cc0666a34223db3b43e4ac",
+   "patch_sha1": "0490b8a7634868fbaf596b1fc9f38cf953eb274f",
    "path": "romfs/bin/pokemon/data/poke_add.bin.bps",
-   "result_sha1": "a023fba19934e7a25974717255e8ce08997dcc38",
-   "result_sha256": "d8bb292daede1a6587bbe8b955008ec540ab8d478d36bb06790b3a3cc8426989",
-   "result_size": 2679,
+   "result_sha1": "f192babc3323cc910c99f88fe38801e2b29179b6",
+   "result_sha256": "f92f39540ec740facf3be48a3ce0d33c6806e7d0038ffbbee01dd3f69f38f08c",
+   "result_size": 2755,
    "source_crc32": "0a400c70",
    "source_sha1": "356a5f17e2eaf8d4271af4bf5dbf7b0bdb4ace13",
    "source_size": 1008
