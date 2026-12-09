@@ -1,6 +1,29 @@
 # Gen 1 - Pocket Monsters Aka / Midori / Ao (Japan): Pikachu Surf and Fly, the truck, New York moves
 **UNTESTED BETA (build 2, 2026-11-29; no person has played a patched game yet).**
 
+## 2026-12-09 (round 2): trading with yourself in Midori and Ao (form A), checked in an emulator
+
+Form A now has trading with yourself too. Talk to the Cable Club receptionist upstairs in any Pokemon Center
+with no link cable: after her usual text she asks だれも　つないで　いません / ひとりで　こうかん　しますか？ (no one is linked,
+trade by yourself?). YES: pick a Pokemon, the normal trade animation plays and the Pokemon comes back with its own
+OT and ID, and trade evolutions happen (Kadabra, Machoke, Graveler, Haunter). NO gives her old "this area is for two
+friends linked by cable" text; leaving the party menu gives her old "come again" text. YES / NO waits for the
+player (`wMenuJoypadPollCount` is cleared first).
+
+How it is built: `block-sources/gb-gen1/builders/formA-selftrade/formA_selftrade.py <midori|ao> <in.gb> <out.gb>
+<workdir>` over the delivery-man ROM. The routine (`unc_self_trade_jp.asm`, the same steps as the form B
+`engine/link/unnerf_self_trade.asm`) goes into the free bank $24. Every home routine it calls is found in the
+Japanese ROM by matching the pocketrgb-en code with its operands left open; the trade animation predef number is
+checked against the Japanese predef table. The hook is the first 12 bytes of the receptionist's "area reserved"
+text in bank $01 (only one reference to it): they become a text-script that calls the routine in bank $24 and ends
+the text. The old text bytes are copied into bank $24 first and used for NO. Only bank $24, those 12 bytes and
+the header checksum change.
+
+Checked in the libmgx emulator on both new ROMs (Midori 43ca8fe8, Ao e18d082a): new game, delivery man, Cable Club:
+the question waits; YES, pick a Kadabra (species byte set by the test), trade animation, it evolves into Alakazam
+and you are back in the Center; NO gives the old text; B in the party menu gives "come again". Not checked: saving
+after a trade, a trade in Ao of a real caught Pokemon (the test wrote the species byte), PKHeX on the result.
+
 ## 2026-12-09: Pokemon Center event delivery man added (checked in an emulator)
 
 Also 2026-12-09: trading with yourself (English translation, form B) no longer answers its own "Trade by
@@ -44,8 +67,8 @@ English, the legality check of each gift in PKHeX.
 | Red, English (form B) | `152df22faa7de4e7814547420ada51e9b251af99` |
 | Green, English (form B) | `d555d8d1a3003c6dcc52fe718bf9d655aca4be25` |
 | Blue, English (form B) | `12ec44e28b6be3cd75ff5b530ea1aaed60ee45a1` |
-| Midori, Japanese (form A) | `c870c0c6b49ca950ba59f8f5ee347345bdab01e2` |
-| Ao, Japanese (form A) | `f7d9ce539fe51ad03c28454540418d23002bb81b` |
+| Midori, Japanese (form A, with trading with yourself) | `43ca8fe846a1d8ac3391cd185cfdb059463676a3` |
+| Ao, Japanese (form A, with trading with yourself) | `e18d082a798fa4eef856c341a20603cf109cbe77` |
 
 The SHA-1 of every patch file, with its clean input and its result, is in `SHA1SUMS.txt` in this folder. Output
 hashes in the older sections below are the builds of their dates.
@@ -75,8 +98,8 @@ GYMTEAMS, ported by hand over build 13 with catch every Pokemon (Midori 5c4eee8d
 come from `block-sources/gb-gen1/builders/w1live-q15b/gen1/c7tools/formA_rematch.py`; GYMTEAMS sits in bank $22:6800
 with its teams from `shared/gymteams/data/<midori|ao>/gym.json`. Checked in PyBoy: boot, every gym leader, Elite Four
 member and the Champion at level 255 with the gym.json species, and the rematch ladder levels. Not checked: a player
-Pokemon past level 100, the talk-to-leader rematch offer and winning a rematch. Form A still has no trading with
-yourself and no audit items.
+Pokemon past level 100, the talk-to-leader rematch offer and winning a rematch. Form A has no audit items; trading
+with yourself was added on 2026-12-09 (see the top of this file).
 
 **There is no Japanese-text Aka (Red) patch in this folder.** No clean dump of the Japanese Aka was available, so
 none could be built or tested. Japanese-text patches exist for Midori and Ao only. Every file here whose name starts
@@ -192,8 +215,8 @@ Mt. Moon fossils and both Fighting Dojo balls can be taken. The build 2 beta des
 
 - **Japanese text (form A)**, `Midori_UnNerf.ips`, `Ao_UnNerf.ips` and their BPS: the same files as
   `postgame-untested/b13/` (Midori output SHA-1 `3d9aaaea52d70fbfb06afbe15c583f7ad3ec4efa`, CRC32 `370A8B12`;
-  Ao `a472310f8154cb70aa859253e94e9fd11db239d0`, CRC32 `25E0B9AF`; the ROM grows to 1 MB). Form A does **not** have
-  trading with yourself: it is built from byte patches, not from a disassembly.
+  Ao `a472310f8154cb70aa859253e94e9fd11db239d0`, CRC32 `25E0B9AF`; the ROM grows to 1 MB). Form A did **not** have
+  trading with yourself in build 13 (added 2026-12-09, see the top of this file).
 - **English translation (form B)**, every `*_English*` file: build 13 plus **trading with yourself**, rebuilt from
   `block-sources/gb-gen1/aka-midori-ao-english/pocketrgb-en/overlay/` (LEVEL255 and REMATCH off) on pocketrgb-en
   `5ca72647` with rgbds 0.6.1. Talk to the Cable Club receptionist upstairs in any Pokemon Center: with a link cable
