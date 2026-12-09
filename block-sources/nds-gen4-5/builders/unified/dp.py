@@ -4,6 +4,7 @@ STEPS = [
     "CATCHEVERY",
     "TAKEALL",
     "POSTGAME",
+    "OTHERDRAGON",
     "LEVEL255",
     "EVTOTAL",
     "FACILITY255",
@@ -81,6 +82,9 @@ def main():
                    "--report", out + ".json"]
             run(cmd)
             run([py, os.path.join(BUILDERS, "postgame", "dp", "verify.py"), out, out + ".json"])
+        elif step == "OTHERDRAGON":
+            out = nxt("otherdragon")
+            run([py, os.path.join(BUILDERS, "exclusives-gen4", "other_dragon.py"), cur, out])
         elif step == "PCEVENTS":
             out = nxt("pcevents")
             cmd = [py, "build_pce4.py", os.path.abspath(cur), "--out", os.path.abspath(out), "--pkl", os.path.abspath(a.pkl),
