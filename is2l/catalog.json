@@ -23255,39 +23255,39 @@
       "files": [
         {
           "path": "gen1_rgb_jp/Midori_UnNerf.ips",
-          "sha256": "4ec96d9fa5fde320ba663b54b14c3811dc025007ce80d7f3ff29c4f83704bb96",
-          "size": 4369,
+          "sha256": "f00eb871e00915f892712dfdbd58fbe74e2c255c0ac3f40b5d02f8ed4924b4f3",
+          "size": 15268,
           "result": {
-            "sha1": "96034aa326dabc7858f40b97c9a4dd0b79b3076f",
-            "crc32": "17B7F16E",
+            "sha1": "5c4eee8d54e1ad626405e05d846a59668191aa85",
+            "crc32": "D2417AF4",
             "size": 1048576
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf default, Japanese text (form A byte patches, build 13 with catch every Pokemon). Not rebuilt in the 2026-12-08 unification: this form has no decomp tree, so LEVEL255, REMATCH and the gym teams are not in it; the stale add-ons built over build 13 moved to history/ (untested)",
+          "description": "Un-Nerf default, Japanese text (form A byte patches over build 13 with catch every Pokemon), plus LEVEL255, REMATCH (ladder 100/100/150/200/250/255, then 255) and the type-themed Hackmons gym teams, ported by hand on 2026-12-08. Trading with yourself and the audit items are not in this form (untested)",
           "published_in": null
         },
         {
           "path": "gen1_rgb_jp/bps/Midori_UnNerf.bps",
-          "sha256": "be49cfba6a73b01d518ff4fc214ef133482762b1b47466f7d715e63dd51b56f6",
-          "size": 4065,
+          "sha256": "379cb0b7de3d31cf6665da341c77ba7c34bda448ea0b1d8dceccde248c7ad0a8",
+          "size": 13415,
           "result": {
-            "sha1": "96034aa326dabc7858f40b97c9a4dd0b79b3076f",
-            "crc32": "17B7F16E",
+            "sha1": "5c4eee8d54e1ad626405e05d846a59668191aa85",
+            "crc32": "D2417AF4",
             "size": 1048576
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf default, Japanese text (form A byte patches, build 13 with catch every Pokemon). Not rebuilt in the 2026-12-08 unification: this form has no decomp tree, so LEVEL255, REMATCH and the gym teams are not in it; the stale add-ons built over build 13 moved to history/ (untested)",
+          "description": "Un-Nerf default, Japanese text (form A byte patches over build 13 with catch every Pokemon), plus LEVEL255, REMATCH (ladder 100/100/150/200/250/255, then 255) and the type-themed Hackmons gym teams, ported by hand on 2026-12-08. Trading with yourself and the audit items are not in this form (untested)",
           "published_in": null
         }
       ],
       "notes": [
-        "UNTESTED DRAFT. Form A (Japanese text) is a byte patch over the clean dump; the unified blocks need a decomp tree and are only in the English-translation rows of this game."
+        "UNTESTED DRAFT. Form A (Japanese text) is a byte patch over the clean dump. LEVEL255, REMATCH and the gym teams were ported by hand and checked in PyBoy; trading with yourself is only in the English-translation rows of this game."
       ],
       "sources_md": "gen1_rgb_jp/README.md",
       "offer": "switch",
@@ -23310,39 +23310,39 @@
       "files": [
         {
           "path": "gen1_rgb_jp/Ao_UnNerf.ips",
-          "sha256": "03a80655a661a0140e010a6889ba194db70f105ab9af1ec51d1c7a6705dff546",
-          "size": 4390,
+          "sha256": "8217b2d15d231927a5b5b287f7cb2ef7002a8c3e040d77f482116d2787bd20af",
+          "size": 15289,
           "result": {
-            "sha1": "e570f03c34ed045341c037facb44522f47170d16",
-            "crc32": "4712BF0C",
+            "sha1": "6fd118e44a99d20030273d957c26e54ec5fcedab",
+            "crc32": "DF3209C7",
             "size": 1048576
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf default, Japanese text (form A byte patches, build 13 with catch every Pokemon). Not rebuilt in the 2026-12-08 unification: this form has no decomp tree, so LEVEL255, REMATCH and the gym teams are not in it; the stale add-ons built over build 13 moved to history/ (untested)",
+          "description": "Un-Nerf default, Japanese text (form A byte patches over build 13 with catch every Pokemon), plus LEVEL255, REMATCH (ladder 100/100/150/200/250/255, then 255) and the type-themed Hackmons gym teams, ported by hand on 2026-12-08. Trading with yourself and the audit items are not in this form (untested)",
           "published_in": null
         },
         {
           "path": "gen1_rgb_jp/bps/Ao_UnNerf.bps",
-          "sha256": "2dc39e6d46e6305e36cfdf29d4d054bf09898a7c93baf4b7d0950a3947d1ef4e",
-          "size": 4079,
+          "sha256": "5dbfa5ece7a1f46fdeefb371b11306c52148fa91565ef1ad299ce7aae5f2ad42",
+          "size": 13428,
           "result": {
-            "sha1": "e570f03c34ed045341c037facb44522f47170d16",
-            "crc32": "4712BF0C",
+            "sha1": "6fd118e44a99d20030273d957c26e54ec5fcedab",
+            "crc32": "DF3209C7",
             "size": 1048576
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf default, Japanese text (form A byte patches, build 13 with catch every Pokemon). Not rebuilt in the 2026-12-08 unification: this form has no decomp tree, so LEVEL255, REMATCH and the gym teams are not in it; the stale add-ons built over build 13 moved to history/ (untested)",
+          "description": "Un-Nerf default, Japanese text (form A byte patches over build 13 with catch every Pokemon), plus LEVEL255, REMATCH (ladder 100/100/150/200/250/255, then 255) and the type-themed Hackmons gym teams, ported by hand on 2026-12-08. Trading with yourself and the audit items are not in this form (untested)",
           "published_in": null
         }
       ],
       "notes": [
-        "UNTESTED DRAFT. Form A (Japanese text) is a byte patch over the clean dump; the unified blocks need a decomp tree and are only in the English-translation rows of this game."
+        "UNTESTED DRAFT. Form A (Japanese text) is a byte patch over the clean dump. LEVEL255, REMATCH and the gym teams were ported by hand and checked in PyBoy; trading with yourself is only in the English-translation rows of this game."
       ],
       "sources_md": "gen1_rgb_jp/README.md",
       "offer": "switch",
