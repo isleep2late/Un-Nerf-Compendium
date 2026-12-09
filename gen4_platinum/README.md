@@ -26,6 +26,8 @@ Output: `Platinum_UnNerf_Full.nds`, 134217728 bytes, SHA-1 `2bfb49df828b9e6ab2d1
 
 Rebuild: `python3 unified/pt.py <c5072bf5 or rev 0 dump> <out.nds> --work <dir> --pret <pret pokeplatinum 79f40c44 checkout> --pkl <PKHeX mgdb/wc4.pkl> --events <events folder> --xdelta3 <xdelta3>` with a python that has ndspy 4.2.0, plus arm-none-eabi tools and gcc; the REMATCH/FACILITYHACKMONS data folder `rematch/` (generator tables) must sit in `builders/`. Same input, same output.
 
+Post-game drafts check (2026-12-09): the `POSTGAME` step uses the same files as the old draft (`history/postgame-untested/q4c/source/tools` and `source/pt_regen_table.tsv` are byte-identical to `../block-sources/nds-gen4-5/builders/postgame-pt/`). In the built ROM `2bfb49df...`, all 189 script files the step changes are present: 181 are byte-identical to the step's own output and the 8 gym scripts keep the post-game bytes with the `REMATCH` script added after them (all but 2 offset bytes of each kept); none went back to the pre-post-game script. The National Dex gate variant is not part of the default (it is still in `history/`). Not played.
+
 Old add-ons, post-game drafts, Un-Nerf C subsets and the PC events layer are in `history/`; they do not apply to this ROM.
 
 Below: history of the earlier steps.
