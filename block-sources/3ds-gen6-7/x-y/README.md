@@ -39,3 +39,7 @@ The builders are in `../builders/` (paths there mirror the work folders under un
 - REMATCH: `postgame/gen67/live-z1/hack-r3/tools/addons_hack.py`, `postgame/gen67/live-z1-l2/hack-r3/tools/addons_hack.py`, `postgame/gen67/live-z1/tools/addons67.py`, `postgame/gen67/live-z1-l2/tools/addons67.py`, `postgame/gen67/live-z1/tools/post67.py`, `postgame/gen67/live-z1-l2/tools/post67.py`
 - FACILITY255: `postgame/gen67/live-z1/hack-r3/tools/addons_hack.py`, `postgame/gen67/live-z1-l2/hack-r3/tools/addons_hack.py`, `postgame/gen67/post-e1/tools/post67.py`, `postgame/gen67/live-z1/tools/post67.py`, `postgame/gen67/live-z1-l2/tools/post67.py`, `postgame/gen67/live-w4/tools/post67.py`
 - FACILITYHACKMONS: `postgame/gen67/live-z1/hack-r3/tools/addons_hack.py`, `postgame/gen67/live-z1-l2/hack-r3/tools/addons_hack.py`, `postgame/gen67/live-z1/tools/addons67.py`, `postgame/gen67/live-z1-l2/tools/addons67.py`, `postgame/gen67/live-z1/hack-z1/tools/addons_hack.py`, `postgame/gen67/live-z1-l2/hack-z1/tools/addons_hack.py`
+
+## PCEVENTS (event delivery person, 2026-12-09)
+
+`../builders/pcevents-xy/`: `cards6.py` (Wonder Card list from `PKHaX/PKHeX.Core/Resources/legality/mgdb`), `pcevents6.s`, `pce6.py`, `unify6_pce.py` (runs `../builders/unify-gen6/unify6.py` with the block added), `ut_pce6.py`, `events-x.tsv`, `events-y.tsv`. Turn it off by running `unify6.py` instead of `unify6_pce.py`.
