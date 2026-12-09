@@ -91,11 +91,32 @@ def game_checks(game, ext, root, work, recipes):
     pk = U.read_pack(os.path.join(U.REPO, 'addons', f'switch-{game}', 'packs', 'REMATCH.is2lpack'))
     src_rows['RematchHk'] = U.read_pchtxt(pk['exefs/is2l-unc-live-rematch.pchtxt'][1].decode())[1]
     src_rows['RematchIds'] = U.read_pchtxt(pk['exefs/is2l-unc-rematch.pchtxt'][1].decode())[1]
+    pce = 'PCEVENTS' in m['blocks']
+    if pce:
+        pd = os.path.join(U.REPO, 'gen8_swsh', 'pcevents', t['tid'], 'exefs')
+        ps = U.read_sections(open(os.path.join(pd, 'pcevents.pchtxt')).read())
+        old_stubs = sorted(a for a, d in src_rows['LiveCore'] if len(d) == 8)
+        src_rows['LiveCore'] = ps['LiveCore']
+        src_rows['PcEvents'] = ps['PcEvents']
+        stubs = sorted(a for a, d in ps['LiveCore'] if len(d) == 8)
+        check(f'{game} PCEVENTS core keeps the four LIVE stubs where the hook rows expect them', stubs == old_stubs)
+        tg = []
+        for key in ('FacHackmon', 'RematchHk', 'PcEvents'):
+            for a, d in src_rows[key]:
+                w = struct.unpack('<I', d[:4])[0]
+                if len(d) == 4 and w >> 26 == 0x25:
+                    o = w & 0x3FFFFFF
+                    tg.append(a + ((o - 0x4000000 if o & 0x2000000 else o) << 2))
+        ev_stub = [a for a, d in ps['PcEvents'] if len(d) == 8]
+        check(f'{game} every LIVE hook row calls a stub ({len(tg)} hooks)', len(tg) == 5 and set(tg) == set(stubs + ev_stub))
     for title, _, rows in secs:
         check(f'{game} section {title}: rows equal its source patch', src_rows.get(title) == rows)
     sub = open(os.path.join(gr, 'exefs', 'subsdk9'), 'rb').read()
-    check(f'{game} subsdk9 is the LIVE module FACILITYHACKMONS and REMATCH both ship', sub == pk['exefs/subsdk9'][1] == open(
-        os.path.join(U.addon_layer(game, 'FACILITYHACKMONS'), 'atmosphere', 'contents', t['tid'], 'exefs', 'subsdk9'), 'rb').read())
+    if pce:
+        check(f'{game} subsdk9 is the PCEVENTS build of the LIVE module', sub == open(os.path.join(pd, 'subsdk9'), 'rb').read())
+    else:
+        check(f'{game} subsdk9 is the LIVE module FACILITYHACKMONS and REMATCH both ship', sub == pk['exefs/subsdk9'][1] == open(
+            os.path.join(U.addon_layer(game, 'FACILITYHACKMONS'), 'atmosphere', 'contents', t['tid'], 'exefs', 'subsdk9'), 'rb').read())
     return m, bytes(img), bytes(p)
 
 

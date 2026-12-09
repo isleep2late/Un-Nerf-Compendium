@@ -1,0 +1,751 @@
+ok   sword romfs/bin/appli/kumite/bin/fb_pokemon.bin: source is the clean file
+ok   sword romfs/bin/appli/kumite/bin/fb_pokemon.bin (FACILITYHACKMONS) re-applied to clean matches a37a586c3ae0
+ok   sword romfs/bin/archive/field/resident/data_table.gfpak: source is the clean file
+ok   sword romfs/bin/archive/field/resident/data_table.gfpak (CATCHEVERY) re-applied to clean matches 472f99c74b68
+ok   sword romfs/bin/archive/field/resident/placement.gfpak: source is the clean file
+ok   sword romfs/bin/archive/field/resident/placement.gfpak (B3) re-applied to clean matches 99478bb1220a
+ok   sword romfs/bin/field/param/battle_tower/battle_tower_poke_table.bin: source is the clean file
+ok   sword romfs/bin/field/param/battle_tower/battle_tower_poke_table.bin (FACILITYHACKMONS) re-applied to clean matches e27ac44909e7
+ok   sword romfs/bin/message/English/common/trname.dat: source is the clean file
+ok   sword romfs/bin/message/English/common/trname.dat (REMATCH) re-applied to clean matches 26ea28d8bd39
+ok   sword romfs/bin/message/English/common/trname.tbl: source is the clean file
+ok   sword romfs/bin/message/English/common/trname.tbl (REMATCH) re-applied to clean matches c92b36f8236e
+ok   sword romfs/bin/message/French/common/trname.dat: source is the clean file
+ok   sword romfs/bin/message/French/common/trname.dat (REMATCH) re-applied to clean matches 9672e714ed38
+ok   sword romfs/bin/message/French/common/trname.tbl: source is the clean file
+ok   sword romfs/bin/message/French/common/trname.tbl (REMATCH) re-applied to clean matches c92b36f8236e
+ok   sword romfs/bin/message/German/common/trname.dat: source is the clean file
+ok   sword romfs/bin/message/German/common/trname.dat (REMATCH) re-applied to clean matches 2f7ed3fd0984
+ok   sword romfs/bin/message/German/common/trname.tbl: source is the clean file
+ok   sword romfs/bin/message/German/common/trname.tbl (REMATCH) re-applied to clean matches c92b36f8236e
+ok   sword romfs/bin/message/Italian/common/trname.dat: source is the clean file
+ok   sword romfs/bin/message/Italian/common/trname.dat (REMATCH) re-applied to clean matches 499609f644fa
+ok   sword romfs/bin/message/Italian/common/trname.tbl: source is the clean file
+ok   sword romfs/bin/message/Italian/common/trname.tbl (REMATCH) re-applied to clean matches c92b36f8236e
+ok   sword romfs/bin/message/JPN/common/trname.dat: source is the clean file
+ok   sword romfs/bin/message/JPN/common/trname.dat (REMATCH) re-applied to clean matches 01cc8c4962ef
+ok   sword romfs/bin/message/JPN/common/trname.tbl: source is the clean file
+ok   sword romfs/bin/message/JPN/common/trname.tbl (REMATCH) re-applied to clean matches c92b36f8236e
+ok   sword romfs/bin/message/JPN_KANJI/common/trname.dat: source is the clean file
+ok   sword romfs/bin/message/JPN_KANJI/common/trname.dat (REMATCH) re-applied to clean matches 01cc8c4962ef
+ok   sword romfs/bin/message/JPN_KANJI/common/trname.tbl: source is the clean file
+ok   sword romfs/bin/message/JPN_KANJI/common/trname.tbl (REMATCH) re-applied to clean matches c92b36f8236e
+ok   sword romfs/bin/message/Korean/common/trname.dat: source is the clean file
+ok   sword romfs/bin/message/Korean/common/trname.dat (REMATCH) re-applied to clean matches 948d53be88b5
+ok   sword romfs/bin/message/Korean/common/trname.tbl: source is the clean file
+ok   sword romfs/bin/message/Korean/common/trname.tbl (REMATCH) re-applied to clean matches c92b36f8236e
+ok   sword romfs/bin/message/Simp_Chinese/common/trname.dat: source is the clean file
+ok   sword romfs/bin/message/Simp_Chinese/common/trname.dat (REMATCH) re-applied to clean matches e58a559c5d40
+ok   sword romfs/bin/message/Simp_Chinese/common/trname.tbl: source is the clean file
+ok   sword romfs/bin/message/Simp_Chinese/common/trname.tbl (REMATCH) re-applied to clean matches c92b36f8236e
+ok   sword romfs/bin/message/Spanish/common/trname.dat: source is the clean file
+ok   sword romfs/bin/message/Spanish/common/trname.dat (REMATCH) re-applied to clean matches 508615734db7
+ok   sword romfs/bin/message/Spanish/common/trname.tbl: source is the clean file
+ok   sword romfs/bin/message/Spanish/common/trname.tbl (REMATCH) re-applied to clean matches c92b36f8236e
+ok   sword romfs/bin/message/Trad_Chinese/common/trname.dat: source is the clean file
+ok   sword romfs/bin/message/Trad_Chinese/common/trname.dat (REMATCH) re-applied to clean matches 54aa3b27dd53
+ok   sword romfs/bin/message/Trad_Chinese/common/trname.tbl: source is the clean file
+ok   sword romfs/bin/message/Trad_Chinese/common/trname.tbl (REMATCH) re-applied to clean matches c92b36f8236e
+ok   sword romfs/bin/script/amx/init_z_d0801.amx: source is the clean file
+ok   sword romfs/bin/script/amx/init_z_d0801.amx (RETURNS) re-applied to clean matches 03d7fdc77229
+ok   sword romfs/bin/script/amx/init_z_d0802.amx: source is the clean file
+ok   sword romfs/bin/script/amx/init_z_d0802.amx (RETURNS) re-applied to clean matches b1c45b96731e
+ok   sword romfs/bin/script/amx/init_z_d0803.amx: source is the clean file
+ok   sword romfs/bin/script/amx/init_z_d0803.amx (RETURNS) re-applied to clean matches 488662d8ecbe
+ok   sword romfs/bin/script/amx/init_z_d0811.amx: source is the clean file
+ok   sword romfs/bin/script/amx/init_z_d0811.amx (B3+RETURNS) re-applied to clean matches 88c05cdd2677
+ok   sword romfs/bin/script/amx/init_z_wr0101.amx: source is the clean file
+ok   sword romfs/bin/script/amx/init_z_wr0101.amx (RETURNS) re-applied to clean matches c9f0e7f4c816
+ok   sword romfs/bin/script/amx/init_z_wr0201.amx: source is the clean file
+ok   sword romfs/bin/script/amx/init_z_wr0201.amx (RETURNS) re-applied to clean matches ab458c986a56
+ok   sword romfs/bin/script/amx/init_z_wr03onload.amx: source is the clean file
+ok   sword romfs/bin/script/amx/init_z_wr03onload.amx (RETURNS) re-applied to clean matches dee74095e839
+ok   sword romfs/bin/script/amx/pokemoncenter.amx: source is the clean file
+ok   sword romfs/bin/script/amx/pokemoncenter.amx (PCEVENTS) re-applied to clean matches a7fca9fac746
+ok   sword romfs/bin/script/amx/rigel01_main_event_0080.amx: source is the clean file
+ok   sword romfs/bin/script/amx/rigel01_main_event_0080.amx (B3) re-applied to clean matches 1c73810a0a7a
+ok   sword romfs/bin/script/amx/rigel1_sub_event_006.amx: source is the clean file
+ok   sword romfs/bin/script/amx/rigel1_sub_event_006.amx (B3) re-applied to clean matches 230af2bc6f2d
+ok   sword romfs/bin/script/amx/rigel1_sub_event_011.amx: source is the clean file
+ok   sword romfs/bin/script/amx/rigel1_sub_event_011.amx (DIGLETT) re-applied to clean matches dcfa80a83a34
+ok   sword romfs/bin/script/amx/rigel1_sub_event_023.amx: source is the clean file
+ok   sword romfs/bin/script/amx/rigel1_sub_event_023.amx (B3) re-applied to clean matches 929dbb703fd3
+ok   sword romfs/bin/script/amx/rigel2_sub_event_017.amx: source is the clean file
+ok   sword romfs/bin/script/amx/rigel2_sub_event_017.amx (RECURGIFTS) re-applied to clean matches 48f296918b8e
+ok   sword romfs/bin/script/amx/sub_event_040.amx: source is the clean file
+ok   sword romfs/bin/script/amx/sub_event_040.amx (RECURGIFTS) re-applied to clean matches c7b73b0a3e7c
+ok   sword romfs/bin/script/amx/tournament.amx: source is the clean file
+ok   sword romfs/bin/script/amx/tournament.amx (REMATCH) re-applied to clean matches 59764fabbb21
+ok   sword romfs/bin/script/amx/z_d0102.amx: source is the clean file
+ok   sword romfs/bin/script/amx/z_d0102.amx (B3) re-applied to clean matches 9128269acc7b
+ok   sword romfs/bin/script/amx/z_d0602.amx: source is the clean file
+ok   sword romfs/bin/script/amx/z_d0602.amx (B3) re-applied to clean matches d065f5351f33
+ok   sword romfs/bin/script/amx/z_d0701.amx: source is the clean file
+ok   sword romfs/bin/script/amx/z_d0701.amx (B3) re-applied to clean matches 1450ffd2d71a
+ok   sword romfs/bin/script/amx/z_t0101_i0101.amx: source is the clean file
+ok   sword romfs/bin/script/amx/z_t0101_i0101.amx (B3) re-applied to clean matches 737fc202a1c6
+ok   sword romfs/bin/script_event_data/event_encount_data.bin: source is the clean file
+ok   sword romfs/bin/script_event_data/event_encount_data.bin (B3) re-applied to clean matches 625cb001cedb
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_032.bin: source is the clean file
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_032.bin (GYMTEAMS) re-applied to clean matches ede51a320f0e
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_036.bin: source is the clean file
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_036.bin (GYMTEAMS) re-applied to clean matches a9be018cf68e
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_037.bin: source is the clean file
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_037.bin (GYMTEAMS) re-applied to clean matches c80289ddf567
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_077.bin: source is the clean file
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_077.bin (GYMTEAMS) re-applied to clean matches 2f26fd4902f4
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_107.bin: source is the clean file
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_107.bin (GYMTEAMS) re-applied to clean matches fd5679aab644
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_108.bin: source is the clean file
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_108.bin (GYMTEAMS) re-applied to clean matches d8fe0c50f439
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_135.bin: source is the clean file
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_135.bin (GYMTEAMS) re-applied to clean matches 3bab2d249a72
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_144.bin: source is the clean file
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_144.bin (GYMTEAMS) re-applied to clean matches bb4cf27803e7
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_249.bin: source is the clean file
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_249.bin (GYMTEAMS) re-applied to clean matches a36506b0cc4b
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_250.bin: source is the clean file
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_250.bin (GYMTEAMS) re-applied to clean matches a36506b0cc4b
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_251.bin: source is the clean file
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_251.bin (GYMTEAMS) re-applied to clean matches a36506b0cc4b
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_252.bin: source is the clean file
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_252.bin (GYMTEAMS) re-applied to clean matches 17c14f092290
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_253.bin: source is the clean file
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_253.bin (GYMTEAMS) re-applied to clean matches 17c14f092290
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_254.bin: source is the clean file
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_254.bin (GYMTEAMS) re-applied to clean matches 17c14f092290
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_255.bin: source is the clean file
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_255.bin (GYMTEAMS) re-applied to clean matches 17c14f092290
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_256.bin: source is the clean file
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_256.bin (GYMTEAMS) re-applied to clean matches 17c14f092290
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_257.bin: source is the clean file
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_257.bin (GYMTEAMS) re-applied to clean matches 17c14f092290
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_268.bin: source is the clean file
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_268.bin (GYMTEAMS) re-applied to clean matches 770287338ef1
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_269.bin: source is the clean file
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_269.bin (GYMTEAMS) re-applied to clean matches becca2daf991
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_437.bin (REMATCH) re-applied to clean matches a72790986c5b
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_438.bin (REMATCH) re-applied to clean matches a72790986c5b
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_439.bin (REMATCH) re-applied to clean matches a72790986c5b
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_440.bin (REMATCH) re-applied to clean matches a72790986c5b
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_441.bin (REMATCH) re-applied to clean matches a72790986c5b
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_442.bin (REMATCH) re-applied to clean matches a72790986c5b
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_477.bin (REMATCH) re-applied to clean matches 8a9eb93b3718
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_478.bin (REMATCH) re-applied to clean matches 8a9eb93b3718
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_479.bin (REMATCH) re-applied to clean matches 8a9eb93b3718
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_480.bin (REMATCH) re-applied to clean matches 8a9eb93b3718
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_481.bin (REMATCH) re-applied to clean matches 8a9eb93b3718
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_482.bin (REMATCH) re-applied to clean matches 8a9eb93b3718
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_517.bin (REMATCH) re-applied to clean matches 96516935aadc
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_518.bin (REMATCH) re-applied to clean matches 96516935aadc
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_519.bin (REMATCH) re-applied to clean matches 96516935aadc
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_520.bin (REMATCH) re-applied to clean matches 96516935aadc
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_521.bin (REMATCH) re-applied to clean matches 96516935aadc
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_522.bin (REMATCH) re-applied to clean matches 96516935aadc
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_557.bin (REMATCH) re-applied to clean matches 4df13a0512fc
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_558.bin (REMATCH) re-applied to clean matches 4df13a0512fc
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_559.bin (REMATCH) re-applied to clean matches 4df13a0512fc
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_560.bin (REMATCH) re-applied to clean matches 4df13a0512fc
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_561.bin (REMATCH) re-applied to clean matches 4df13a0512fc
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_562.bin (REMATCH) re-applied to clean matches 4df13a0512fc
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_597.bin (REMATCH) re-applied to clean matches 23cd9ba283ca
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_598.bin (REMATCH) re-applied to clean matches 23cd9ba283ca
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_599.bin (REMATCH) re-applied to clean matches 23cd9ba283ca
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_600.bin (REMATCH) re-applied to clean matches 23cd9ba283ca
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_601.bin (REMATCH) re-applied to clean matches 23cd9ba283ca
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_602.bin (REMATCH) re-applied to clean matches 23cd9ba283ca
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_637.bin (REMATCH) re-applied to clean matches fa0b1f735796
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_638.bin (REMATCH) re-applied to clean matches fa0b1f735796
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_639.bin (REMATCH) re-applied to clean matches fa0b1f735796
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_640.bin (REMATCH) re-applied to clean matches fa0b1f735796
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_641.bin (REMATCH) re-applied to clean matches fa0b1f735796
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_642.bin (REMATCH) re-applied to clean matches fa0b1f735796
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_677.bin (REMATCH) re-applied to clean matches f1bd0f1519fd
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_678.bin (REMATCH) re-applied to clean matches f1bd0f1519fd
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_679.bin (REMATCH) re-applied to clean matches f1bd0f1519fd
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_680.bin (REMATCH) re-applied to clean matches f1bd0f1519fd
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_681.bin (REMATCH) re-applied to clean matches f1bd0f1519fd
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_682.bin (REMATCH) re-applied to clean matches f1bd0f1519fd
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_717.bin (REMATCH) re-applied to clean matches 973270776b39
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_718.bin (REMATCH) re-applied to clean matches 973270776b39
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_719.bin (REMATCH) re-applied to clean matches 973270776b39
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_720.bin (REMATCH) re-applied to clean matches 973270776b39
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_721.bin (REMATCH) re-applied to clean matches 973270776b39
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_722.bin (REMATCH) re-applied to clean matches 973270776b39
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_757.bin (REMATCH) re-applied to clean matches 79b0027c0c8c
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_758.bin (REMATCH) re-applied to clean matches 79b0027c0c8c
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_759.bin (REMATCH) re-applied to clean matches 79b0027c0c8c
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_760.bin (REMATCH) re-applied to clean matches 79b0027c0c8c
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_761.bin (REMATCH) re-applied to clean matches 79b0027c0c8c
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_762.bin (REMATCH) re-applied to clean matches 79b0027c0c8c
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_797.bin (REMATCH) re-applied to clean matches a4dce91fc0af
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_798.bin (REMATCH) re-applied to clean matches a4dce91fc0af
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_799.bin (REMATCH) re-applied to clean matches a4dce91fc0af
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_800.bin (REMATCH) re-applied to clean matches a4dce91fc0af
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_801.bin (REMATCH) re-applied to clean matches a4dce91fc0af
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_802.bin (REMATCH) re-applied to clean matches a4dce91fc0af
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_837.bin (REMATCH) re-applied to clean matches 0d2c63722033
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_838.bin (REMATCH) re-applied to clean matches 0d2c63722033
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_839.bin (REMATCH) re-applied to clean matches 0d2c63722033
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_840.bin (REMATCH) re-applied to clean matches 0d2c63722033
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_841.bin (REMATCH) re-applied to clean matches 0d2c63722033
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_842.bin (REMATCH) re-applied to clean matches 0d2c63722033
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_877.bin (REMATCH) re-applied to clean matches b4ceefe1834b
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_878.bin (REMATCH) re-applied to clean matches b4ceefe1834b
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_879.bin (REMATCH) re-applied to clean matches b4ceefe1834b
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_880.bin (REMATCH) re-applied to clean matches b4ceefe1834b
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_881.bin (REMATCH) re-applied to clean matches b4ceefe1834b
+ok   sword romfs/bin/trainer/trainer_data/trainer_data_882.bin (REMATCH) re-applied to clean matches b4ceefe1834b
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_032.bin: source is the clean file
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_032.bin (GYMTEAMS) re-applied to clean matches b53af2716384
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_036.bin: source is the clean file
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_036.bin (GYMTEAMS) re-applied to clean matches e53c026f0079
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_037.bin: source is the clean file
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_037.bin (GYMTEAMS) re-applied to clean matches 5f52d7c70464
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_077.bin: source is the clean file
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_077.bin (GYMTEAMS) re-applied to clean matches 968dffc4d52b
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_107.bin: source is the clean file
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_107.bin (GYMTEAMS) re-applied to clean matches 97aa5ef56951
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_108.bin: source is the clean file
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_108.bin (GYMTEAMS) re-applied to clean matches 853b8be9cca9
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_135.bin: source is the clean file
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_135.bin (GYMTEAMS) re-applied to clean matches 14b89ced131c
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_144.bin: source is the clean file
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_144.bin (GYMTEAMS) re-applied to clean matches 5f7b58ebaf8d
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_249.bin: source is the clean file
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_249.bin (GYMTEAMS) re-applied to clean matches a6a6952f36b8
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_250.bin: source is the clean file
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_250.bin (GYMTEAMS) re-applied to clean matches a6a6952f36b8
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_251.bin: source is the clean file
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_251.bin (GYMTEAMS) re-applied to clean matches a6a6952f36b8
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_252.bin: source is the clean file
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_252.bin (GYMTEAMS) re-applied to clean matches 2595255c1b3c
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_253.bin: source is the clean file
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_253.bin (GYMTEAMS) re-applied to clean matches 2595255c1b3c
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_254.bin: source is the clean file
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_254.bin (GYMTEAMS) re-applied to clean matches 2595255c1b3c
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_255.bin: source is the clean file
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_255.bin (GYMTEAMS) re-applied to clean matches 2595255c1b3c
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_256.bin: source is the clean file
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_256.bin (GYMTEAMS) re-applied to clean matches 2595255c1b3c
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_257.bin: source is the clean file
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_257.bin (GYMTEAMS) re-applied to clean matches 2595255c1b3c
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_268.bin: source is the clean file
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_268.bin (GYMTEAMS) re-applied to clean matches 641cb08b9de6
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_269.bin: source is the clean file
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_269.bin (GYMTEAMS) re-applied to clean matches bbf738037d40
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_437.bin (REMATCH) re-applied to clean matches 5c052f7039ea
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_438.bin (REMATCH) re-applied to clean matches 5e6525f14be5
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_439.bin (REMATCH) re-applied to clean matches ef35b43b024e
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_440.bin (REMATCH) re-applied to clean matches cfa96267679a
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_441.bin (REMATCH) re-applied to clean matches d5112aeb6201
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_442.bin (REMATCH) re-applied to clean matches f46b3abd2628
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_477.bin (REMATCH) re-applied to clean matches 0b8b2a95d25f
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_478.bin (REMATCH) re-applied to clean matches 76bf24426f9b
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_479.bin (REMATCH) re-applied to clean matches 10d24ea307be
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_480.bin (REMATCH) re-applied to clean matches 6bf8ea6e3950
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_481.bin (REMATCH) re-applied to clean matches 34f15a7a98a2
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_482.bin (REMATCH) re-applied to clean matches bf1019f7680e
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_517.bin (REMATCH) re-applied to clean matches f1941a9a3f8e
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_518.bin (REMATCH) re-applied to clean matches 3baa11a80ddd
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_519.bin (REMATCH) re-applied to clean matches 059b50fb011f
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_520.bin (REMATCH) re-applied to clean matches 68e61d252033
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_521.bin (REMATCH) re-applied to clean matches 7d9a364d2c6b
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_522.bin (REMATCH) re-applied to clean matches 8fb795761044
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_557.bin (REMATCH) re-applied to clean matches db74cdf15807
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_558.bin (REMATCH) re-applied to clean matches 6c78ab5609c5
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_559.bin (REMATCH) re-applied to clean matches 14647a2f4507
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_560.bin (REMATCH) re-applied to clean matches 80bef4860ff4
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_561.bin (REMATCH) re-applied to clean matches 46f5bd888c0a
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_562.bin (REMATCH) re-applied to clean matches 80bbbcd00dee
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_597.bin (REMATCH) re-applied to clean matches e8a45f183bf2
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_598.bin (REMATCH) re-applied to clean matches 5e76de7df171
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_599.bin (REMATCH) re-applied to clean matches 9efbb3a32926
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_600.bin (REMATCH) re-applied to clean matches 3ba9f94e42df
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_601.bin (REMATCH) re-applied to clean matches 617b3d9653d4
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_602.bin (REMATCH) re-applied to clean matches 7052a0177665
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_637.bin (REMATCH) re-applied to clean matches d2d72045b385
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_638.bin (REMATCH) re-applied to clean matches 3df83bd3af11
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_639.bin (REMATCH) re-applied to clean matches c71e3e6d63e2
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_640.bin (REMATCH) re-applied to clean matches 41be146a539d
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_641.bin (REMATCH) re-applied to clean matches 5defaa0293fc
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_642.bin (REMATCH) re-applied to clean matches f1e06025e160
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_677.bin (REMATCH) re-applied to clean matches e2285c74626a
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_678.bin (REMATCH) re-applied to clean matches 13440430b254
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_679.bin (REMATCH) re-applied to clean matches fa64009d30fa
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_680.bin (REMATCH) re-applied to clean matches 9f4923b3d84e
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_681.bin (REMATCH) re-applied to clean matches bfaddccf82d5
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_682.bin (REMATCH) re-applied to clean matches 089f0e469f83
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_717.bin (REMATCH) re-applied to clean matches b000f1b0c0b4
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_718.bin (REMATCH) re-applied to clean matches 47166c5d51e5
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_719.bin (REMATCH) re-applied to clean matches 8f2a2b0d7f71
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_720.bin (REMATCH) re-applied to clean matches de566e66c571
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_721.bin (REMATCH) re-applied to clean matches c6ef2e628ffe
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_722.bin (REMATCH) re-applied to clean matches 26d6883509ab
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_757.bin (REMATCH) re-applied to clean matches 8ae8ed1ba55d
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_758.bin (REMATCH) re-applied to clean matches 062201bfe889
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_759.bin (REMATCH) re-applied to clean matches 0197bf58a2f6
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_760.bin (REMATCH) re-applied to clean matches 7d19b15f03ce
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_761.bin (REMATCH) re-applied to clean matches 3977db8d2be1
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_762.bin (REMATCH) re-applied to clean matches c1fa60ee16ee
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_797.bin (REMATCH) re-applied to clean matches d811f5bbed77
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_798.bin (REMATCH) re-applied to clean matches 35177a48725d
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_799.bin (REMATCH) re-applied to clean matches 9106d24287a3
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_800.bin (REMATCH) re-applied to clean matches df85fd26746b
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_801.bin (REMATCH) re-applied to clean matches c6961b1e871e
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_802.bin (REMATCH) re-applied to clean matches dfa25f4b6533
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_837.bin (REMATCH) re-applied to clean matches 3cfa790fce70
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_838.bin (REMATCH) re-applied to clean matches 9307e3976d9a
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_839.bin (REMATCH) re-applied to clean matches 9abe2f133143
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_840.bin (REMATCH) re-applied to clean matches e6c19f2cf104
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_841.bin (REMATCH) re-applied to clean matches dce2c85db7f6
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_842.bin (REMATCH) re-applied to clean matches e3e548f4affa
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_877.bin (REMATCH) re-applied to clean matches 99e4c19b5a7e
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_878.bin (REMATCH) re-applied to clean matches fe511ddfb650
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_879.bin (REMATCH) re-applied to clean matches 595eda5e25e5
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_880.bin (REMATCH) re-applied to clean matches 739e51fe58a0
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_881.bin (REMATCH) re-applied to clean matches ed2e18e93c38
+ok   sword romfs/bin/trainer/trainer_poke/trainer_poke_882.bin (REMATCH) re-applied to clean matches 82b36de61f3d
+ok   sword recipe rebuilds all 226 romfs files from the clean dump
+ok   sword pchtxt: 12 sections, all enabled, titles under 11 characters
+ok   sword pchtxt: no two patch rows write the same address (111 rows)
+ok   sword clean main 9950693d99e0
+ok   sword pchtxt re-applied to clean main matches f34c326671b0
+ok   sword IPS32 re-applied to clean main gives the same image
+ok   sword PCEVENTS core keeps the four LIVE stubs where the hook rows expect them
+ok   sword every LIVE hook row calls a stub (5 hooks)
+ok   sword section Forme: rows equal its source patch
+ok   sword section NoClause: rows equal its source patch
+ok   sword section DynaCandy: rows equal its source patch
+ok   sword section CatchEvery: rows equal its source patch
+ok   sword section Level255: rows equal its source patch
+ok   sword section EvTotal: rows equal its source patch
+ok   sword section Fac255: rows equal its source patch
+ok   sword section LiveCore: rows equal its source patch
+ok   sword section FacHackmon: rows equal its source patch
+ok   sword section RematchHk: rows equal its source patch
+ok   sword section RematchIds: rows equal its source patch
+ok   sword section PcEvents: rows equal its source patch
+ok   sword subsdk9 is the PCEVENTS build of the LIVE module
+ok   sword gym milo trainer 32: reads back 787@268 Lv255, 841@213 Lv255, 272@243 Lv255, 549@275 Lv255, 598@540 Lv255, 275@1120 Lv255
+ok   sword gym nessa trainer 36: reads back 342@240 Lv255, 99@640 Lv255, 647@270 Lv255, 382@234 Lv255, 131@246 Lv255, 768@234 Lv255
+ok   sword gym kabu trainer 37: reads back 727@1120 Lv255, 244@157 Lv255, 609@158 Lv255, 758@245 Lv255, 839@275 Lv255, 494@540 Lv255
+ok   sword gym bea trainer 77: reads back 853@253 Lv255, 62@243 Lv255, 647@243 Lv255, 675@240 Lv255, 701@158 Lv255, 889@268 Lv255
+ok   sword gym opal trainer 108: reads back 785@644 Lv255, 861@240 Lv255, 869@157 Lv255, 683@1120 Lv255, 719@640 Lv255, 888@268 Lv255
+ok   sword gym gordie trainer 135: reads back 526@158 Lv255, 689@270 Lv255, 139@234 Lv255, 793@640 Lv255, 377@158 Lv255, 142@540 Lv255
+ok   sword gym piers trainer 107: reads back 717@234 Lv255, 799@240 Lv255, 635@240 Lv255, 828@275 Lv255, 625@270 Lv255, 687@248 Lv255
+ok   sword gym raihan trainer 144: reads back 644@242 Lv255, 784@241 Lv255, 780@275 Lv255, 381@248 Lv255, 487@270 Lv255, 612@1120 Lv255
+ok   sword gym marnie trainer 268: reads back 687@248 Lv255, 861@275 Lv255, 442@247 Lv255, 828@157 Lv255, 717@240 Lv255, 553@158 Lv255
+ok   sword gym bede trainer 269: reads back 685@1120 Lv255, 888@644 Lv255, 786@268 Lv255, 36@639 Lv255, 719@270 Lv255, 787@157 Lv255
+ok   sword gym hop trainer 252: reads back 798@158 Lv255, 896@275 Lv255, 792@270 Lv255, 644@157 Lv255, 802@247 Lv255, 890@268 Lv255
+ok   sword gym hop trainer 253: reads back 798@158 Lv255, 896@275 Lv255, 792@270 Lv255, 644@157 Lv255, 802@247 Lv255, 890@268 Lv255
+ok   sword gym hop trainer 254: reads back 798@158 Lv255, 896@275 Lv255, 792@270 Lv255, 644@157 Lv255, 802@247 Lv255, 890@268 Lv255
+ok   sword gym hop trainer 255: reads back 798@158 Lv255, 896@275 Lv255, 792@270 Lv255, 644@157 Lv255, 802@247 Lv255, 890@268 Lv255
+ok   sword gym hop trainer 256: reads back 798@158 Lv255, 896@275 Lv255, 792@270 Lv255, 644@157 Lv255, 802@247 Lv255, 890@268 Lv255
+ok   sword gym hop trainer 257: reads back 798@158 Lv255, 896@275 Lv255, 792@270 Lv255, 644@157 Lv255, 802@247 Lv255, 890@268 Lv255
+ok   sword gym champion trainer 249: reads back 612@1120 Lv255, 793@268 Lv255, 250@249 Lv255, 792@157 Lv255, 381@640 Lv255, 896@275 Lv255
+ok   sword gym champion trainer 250: reads back 612@1120 Lv255, 793@268 Lv255, 250@249 Lv255, 792@157 Lv255, 381@640 Lv255, 896@275 Lv255
+ok   sword gym champion trainer 251: reads back 612@1120 Lv255, 793@268 Lv255, 250@249 Lv255, 792@157 Lv255, 381@640 Lv255, 896@275 Lv255
+ok   sword REMATCH milo: won 0..9 -> team min(won,5) (ids 437..442), levels [[100], [100], [150], [200], [250], [255]]
+ok   sword REMATCH milo: a win counts 2->3, the counter stops at 6 (then the 255 team stays)
+ok   sword REMATCH nessa: won 0..9 -> team min(won,5) (ids 477..482), levels [[100], [100], [150], [200], [250], [255]]
+ok   sword REMATCH nessa: a win counts 2->3, the counter stops at 6 (then the 255 team stays)
+ok   sword REMATCH kabu: won 0..9 -> team min(won,5) (ids 517..522), levels [[100], [100], [150], [200], [250], [255]]
+ok   sword REMATCH kabu: a win counts 2->3, the counter stops at 6 (then the 255 team stays)
+ok   sword REMATCH bea: won 0..9 -> team min(won,5) (ids 557..562), levels [[100], [100], [150], [200], [250], [255]]
+ok   sword REMATCH bea: a win counts 2->3, the counter stops at 6 (then the 255 team stays)
+ok   sword REMATCH opal: won 0..9 -> team min(won,5) (ids 597..602), levels [[100], [100], [150], [200], [250], [255]]
+ok   sword REMATCH opal: a win counts 2->3, the counter stops at 6 (then the 255 team stays)
+ok   sword REMATCH gordie: won 0..9 -> team min(won,5) (ids 637..642), levels [[100], [100], [150], [200], [250], [255]]
+ok   sword REMATCH gordie: a win counts 2->3, the counter stops at 6 (then the 255 team stays)
+ok   sword REMATCH piers: won 0..9 -> team min(won,5) (ids 677..682), levels [[100], [100], [150], [200], [250], [255]]
+ok   sword REMATCH piers: a win counts 2->3, the counter stops at 6 (then the 255 team stays)
+ok   sword REMATCH raihan: won 0..9 -> team min(won,5) (ids 717..722), levels [[100], [100], [150], [200], [250], [255]]
+ok   sword REMATCH raihan: a win counts 2->3, the counter stops at 6 (then the 255 team stays)
+ok   sword REMATCH marnie: won 0..9 -> team min(won,5) (ids 757..762), levels [[100], [100], [150], [200], [250], [255]]
+ok   sword REMATCH marnie: a win counts 2->3, the counter stops at 6 (then the 255 team stays)
+ok   sword REMATCH bede: won 0..9 -> team min(won,5) (ids 797..802), levels [[100], [100], [150], [200], [250], [255]]
+ok   sword REMATCH bede: a win counts 2->3, the counter stops at 6 (then the 255 team stays)
+ok   sword REMATCH hop: won 0..9 -> team min(won,5) (ids 837..842), levels [[100], [100], [150], [200], [250], [255]]
+ok   sword REMATCH hop: a win counts 2->3, the counter stops at 6 (then the 255 team stays)
+ok   sword REMATCH champion: won 0..9 -> team min(won,5) (ids 877..882), levels [[100], [100], [150], [200], [250], [255]]
+ok   sword REMATCH champion: a win counts 2->3, the counter stops at 6 (then the 255 team stays)
+ok   sword REMATCH: other trainer 104 unchanged
+ok   sword REMATCH: a retail trainer win counts nothing
+ok   sword REMATCH: the LIVE id range (RematchIds clamp 0x394) covers every picked id
+ok   shield romfs/bin/appli/kumite/bin/fb_pokemon.bin: source is the clean file
+ok   shield romfs/bin/appli/kumite/bin/fb_pokemon.bin (FACILITYHACKMONS) re-applied to clean matches 75dba6dc1960
+ok   shield romfs/bin/archive/field/resident/data_table.gfpak: source is the clean file
+ok   shield romfs/bin/archive/field/resident/data_table.gfpak (CATCHEVERY) re-applied to clean matches 472f99c74b68
+ok   shield romfs/bin/archive/field/resident/placement.gfpak: source is the clean file
+ok   shield romfs/bin/archive/field/resident/placement.gfpak (B3) re-applied to clean matches 99478bb1220a
+ok   shield romfs/bin/field/param/battle_tower/battle_tower_poke_table.bin: source is the clean file
+ok   shield romfs/bin/field/param/battle_tower/battle_tower_poke_table.bin (FACILITYHACKMONS) re-applied to clean matches deb1070d0be2
+ok   shield romfs/bin/message/English/common/trname.dat: source is the clean file
+ok   shield romfs/bin/message/English/common/trname.dat (REMATCH) re-applied to clean matches b76c7fa58df0
+ok   shield romfs/bin/message/English/common/trname.tbl: source is the clean file
+ok   shield romfs/bin/message/English/common/trname.tbl (REMATCH) re-applied to clean matches c92b36f8236e
+ok   shield romfs/bin/message/French/common/trname.dat: source is the clean file
+ok   shield romfs/bin/message/French/common/trname.dat (REMATCH) re-applied to clean matches 8de0ac55e984
+ok   shield romfs/bin/message/French/common/trname.tbl: source is the clean file
+ok   shield romfs/bin/message/French/common/trname.tbl (REMATCH) re-applied to clean matches c92b36f8236e
+ok   shield romfs/bin/message/German/common/trname.dat: source is the clean file
+ok   shield romfs/bin/message/German/common/trname.dat (REMATCH) re-applied to clean matches 1e9cbecb15b7
+ok   shield romfs/bin/message/German/common/trname.tbl: source is the clean file
+ok   shield romfs/bin/message/German/common/trname.tbl (REMATCH) re-applied to clean matches c92b36f8236e
+ok   shield romfs/bin/message/Italian/common/trname.dat: source is the clean file
+ok   shield romfs/bin/message/Italian/common/trname.dat (REMATCH) re-applied to clean matches 9640656edbec
+ok   shield romfs/bin/message/Italian/common/trname.tbl: source is the clean file
+ok   shield romfs/bin/message/Italian/common/trname.tbl (REMATCH) re-applied to clean matches c92b36f8236e
+ok   shield romfs/bin/message/JPN/common/trname.dat: source is the clean file
+ok   shield romfs/bin/message/JPN/common/trname.dat (REMATCH) re-applied to clean matches e96f4a691706
+ok   shield romfs/bin/message/JPN/common/trname.tbl: source is the clean file
+ok   shield romfs/bin/message/JPN/common/trname.tbl (REMATCH) re-applied to clean matches c92b36f8236e
+ok   shield romfs/bin/message/JPN_KANJI/common/trname.dat: source is the clean file
+ok   shield romfs/bin/message/JPN_KANJI/common/trname.dat (REMATCH) re-applied to clean matches e96f4a691706
+ok   shield romfs/bin/message/JPN_KANJI/common/trname.tbl: source is the clean file
+ok   shield romfs/bin/message/JPN_KANJI/common/trname.tbl (REMATCH) re-applied to clean matches c92b36f8236e
+ok   shield romfs/bin/message/Korean/common/trname.dat: source is the clean file
+ok   shield romfs/bin/message/Korean/common/trname.dat (REMATCH) re-applied to clean matches 92e62ec99911
+ok   shield romfs/bin/message/Korean/common/trname.tbl: source is the clean file
+ok   shield romfs/bin/message/Korean/common/trname.tbl (REMATCH) re-applied to clean matches c92b36f8236e
+ok   shield romfs/bin/message/Simp_Chinese/common/trname.dat: source is the clean file
+ok   shield romfs/bin/message/Simp_Chinese/common/trname.dat (REMATCH) re-applied to clean matches 794ffeda756c
+ok   shield romfs/bin/message/Simp_Chinese/common/trname.tbl: source is the clean file
+ok   shield romfs/bin/message/Simp_Chinese/common/trname.tbl (REMATCH) re-applied to clean matches c92b36f8236e
+ok   shield romfs/bin/message/Spanish/common/trname.dat: source is the clean file
+ok   shield romfs/bin/message/Spanish/common/trname.dat (REMATCH) re-applied to clean matches 4921132c1ca6
+ok   shield romfs/bin/message/Spanish/common/trname.tbl: source is the clean file
+ok   shield romfs/bin/message/Spanish/common/trname.tbl (REMATCH) re-applied to clean matches c92b36f8236e
+ok   shield romfs/bin/message/Trad_Chinese/common/trname.dat: source is the clean file
+ok   shield romfs/bin/message/Trad_Chinese/common/trname.dat (REMATCH) re-applied to clean matches d5bbf959c6ba
+ok   shield romfs/bin/message/Trad_Chinese/common/trname.tbl: source is the clean file
+ok   shield romfs/bin/message/Trad_Chinese/common/trname.tbl (REMATCH) re-applied to clean matches c92b36f8236e
+ok   shield romfs/bin/script/amx/init_z_d0801.amx: source is the clean file
+ok   shield romfs/bin/script/amx/init_z_d0801.amx (RETURNS) re-applied to clean matches 03d7fdc77229
+ok   shield romfs/bin/script/amx/init_z_d0802.amx: source is the clean file
+ok   shield romfs/bin/script/amx/init_z_d0802.amx (RETURNS) re-applied to clean matches b1c45b96731e
+ok   shield romfs/bin/script/amx/init_z_d0803.amx: source is the clean file
+ok   shield romfs/bin/script/amx/init_z_d0803.amx (RETURNS) re-applied to clean matches 488662d8ecbe
+ok   shield romfs/bin/script/amx/init_z_d0811.amx: source is the clean file
+ok   shield romfs/bin/script/amx/init_z_d0811.amx (B3+RETURNS) re-applied to clean matches 88c05cdd2677
+ok   shield romfs/bin/script/amx/init_z_wr0101.amx: source is the clean file
+ok   shield romfs/bin/script/amx/init_z_wr0101.amx (RETURNS) re-applied to clean matches c9f0e7f4c816
+ok   shield romfs/bin/script/amx/init_z_wr0201.amx: source is the clean file
+ok   shield romfs/bin/script/amx/init_z_wr0201.amx (RETURNS) re-applied to clean matches ab458c986a56
+ok   shield romfs/bin/script/amx/init_z_wr03onload.amx: source is the clean file
+ok   shield romfs/bin/script/amx/init_z_wr03onload.amx (RETURNS) re-applied to clean matches dee74095e839
+ok   shield romfs/bin/script/amx/pokemoncenter.amx: source is the clean file
+ok   shield romfs/bin/script/amx/pokemoncenter.amx (PCEVENTS) re-applied to clean matches a7fca9fac746
+ok   shield romfs/bin/script/amx/rigel01_main_event_0080.amx: source is the clean file
+ok   shield romfs/bin/script/amx/rigel01_main_event_0080.amx (B3) re-applied to clean matches 1c73810a0a7a
+ok   shield romfs/bin/script/amx/rigel1_sub_event_006.amx: source is the clean file
+ok   shield romfs/bin/script/amx/rigel1_sub_event_006.amx (B3) re-applied to clean matches 230af2bc6f2d
+ok   shield romfs/bin/script/amx/rigel1_sub_event_011.amx: source is the clean file
+ok   shield romfs/bin/script/amx/rigel1_sub_event_011.amx (DIGLETT) re-applied to clean matches dcfa80a83a34
+ok   shield romfs/bin/script/amx/rigel1_sub_event_023.amx: source is the clean file
+ok   shield romfs/bin/script/amx/rigel1_sub_event_023.amx (B3) re-applied to clean matches 929dbb703fd3
+ok   shield romfs/bin/script/amx/rigel2_sub_event_017.amx: source is the clean file
+ok   shield romfs/bin/script/amx/rigel2_sub_event_017.amx (RECURGIFTS) re-applied to clean matches 48f296918b8e
+ok   shield romfs/bin/script/amx/sub_event_040.amx: source is the clean file
+ok   shield romfs/bin/script/amx/sub_event_040.amx (RECURGIFTS) re-applied to clean matches c7b73b0a3e7c
+ok   shield romfs/bin/script/amx/tournament.amx: source is the clean file
+ok   shield romfs/bin/script/amx/tournament.amx (REMATCH) re-applied to clean matches cf0c5298723e
+ok   shield romfs/bin/script/amx/z_d0102.amx: source is the clean file
+ok   shield romfs/bin/script/amx/z_d0102.amx (B3) re-applied to clean matches 9128269acc7b
+ok   shield romfs/bin/script/amx/z_d0602.amx: source is the clean file
+ok   shield romfs/bin/script/amx/z_d0602.amx (B3) re-applied to clean matches d065f5351f33
+ok   shield romfs/bin/script/amx/z_d0701.amx: source is the clean file
+ok   shield romfs/bin/script/amx/z_d0701.amx (B3) re-applied to clean matches 1450ffd2d71a
+ok   shield romfs/bin/script/amx/z_t0101_i0101.amx: source is the clean file
+ok   shield romfs/bin/script/amx/z_t0101_i0101.amx (B3) re-applied to clean matches 737fc202a1c6
+ok   shield romfs/bin/script_event_data/event_encount_data.bin: source is the clean file
+ok   shield romfs/bin/script_event_data/event_encount_data.bin (B3) re-applied to clean matches 625cb001cedb
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_032.bin: source is the clean file
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_032.bin (GYMTEAMS) re-applied to clean matches ede51a320f0e
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_036.bin: source is the clean file
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_036.bin (GYMTEAMS) re-applied to clean matches a9be018cf68e
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_037.bin: source is the clean file
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_037.bin (GYMTEAMS) re-applied to clean matches c80289ddf567
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_078.bin: source is the clean file
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_078.bin (GYMTEAMS) re-applied to clean matches 3cd4638e35ea
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_107.bin: source is the clean file
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_107.bin (GYMTEAMS) re-applied to clean matches fd5679aab644
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_108.bin: source is the clean file
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_108.bin (GYMTEAMS) re-applied to clean matches d8fe0c50f439
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_136.bin: source is the clean file
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_136.bin (GYMTEAMS) re-applied to clean matches 515587230b5f
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_144.bin: source is the clean file
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_144.bin (GYMTEAMS) re-applied to clean matches bb4cf27803e7
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_249.bin: source is the clean file
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_249.bin (GYMTEAMS) re-applied to clean matches a36506b0cc4b
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_250.bin: source is the clean file
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_250.bin (GYMTEAMS) re-applied to clean matches a36506b0cc4b
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_251.bin: source is the clean file
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_251.bin (GYMTEAMS) re-applied to clean matches a36506b0cc4b
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_252.bin: source is the clean file
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_252.bin (GYMTEAMS) re-applied to clean matches 17c14f092290
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_253.bin: source is the clean file
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_253.bin (GYMTEAMS) re-applied to clean matches 17c14f092290
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_254.bin: source is the clean file
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_254.bin (GYMTEAMS) re-applied to clean matches 17c14f092290
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_255.bin: source is the clean file
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_255.bin (GYMTEAMS) re-applied to clean matches 17c14f092290
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_256.bin: source is the clean file
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_256.bin (GYMTEAMS) re-applied to clean matches 17c14f092290
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_257.bin: source is the clean file
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_257.bin (GYMTEAMS) re-applied to clean matches 17c14f092290
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_268.bin: source is the clean file
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_268.bin (GYMTEAMS) re-applied to clean matches 770287338ef1
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_269.bin: source is the clean file
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_269.bin (GYMTEAMS) re-applied to clean matches becca2daf991
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_437.bin (REMATCH) re-applied to clean matches a72790986c5b
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_438.bin (REMATCH) re-applied to clean matches a72790986c5b
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_439.bin (REMATCH) re-applied to clean matches a72790986c5b
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_440.bin (REMATCH) re-applied to clean matches a72790986c5b
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_441.bin (REMATCH) re-applied to clean matches a72790986c5b
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_442.bin (REMATCH) re-applied to clean matches a72790986c5b
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_477.bin (REMATCH) re-applied to clean matches 8a9eb93b3718
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_478.bin (REMATCH) re-applied to clean matches 8a9eb93b3718
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_479.bin (REMATCH) re-applied to clean matches 8a9eb93b3718
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_480.bin (REMATCH) re-applied to clean matches 8a9eb93b3718
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_481.bin (REMATCH) re-applied to clean matches 8a9eb93b3718
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_482.bin (REMATCH) re-applied to clean matches 8a9eb93b3718
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_517.bin (REMATCH) re-applied to clean matches 96516935aadc
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_518.bin (REMATCH) re-applied to clean matches 96516935aadc
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_519.bin (REMATCH) re-applied to clean matches 96516935aadc
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_520.bin (REMATCH) re-applied to clean matches 96516935aadc
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_521.bin (REMATCH) re-applied to clean matches 96516935aadc
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_522.bin (REMATCH) re-applied to clean matches 96516935aadc
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_557.bin (REMATCH) re-applied to clean matches 6f8d1013337d
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_558.bin (REMATCH) re-applied to clean matches 6f8d1013337d
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_559.bin (REMATCH) re-applied to clean matches 6f8d1013337d
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_560.bin (REMATCH) re-applied to clean matches 6f8d1013337d
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_561.bin (REMATCH) re-applied to clean matches 6f8d1013337d
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_562.bin (REMATCH) re-applied to clean matches 6f8d1013337d
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_597.bin (REMATCH) re-applied to clean matches 23cd9ba283ca
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_598.bin (REMATCH) re-applied to clean matches 23cd9ba283ca
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_599.bin (REMATCH) re-applied to clean matches 23cd9ba283ca
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_600.bin (REMATCH) re-applied to clean matches 23cd9ba283ca
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_601.bin (REMATCH) re-applied to clean matches 23cd9ba283ca
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_602.bin (REMATCH) re-applied to clean matches 23cd9ba283ca
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_637.bin (REMATCH) re-applied to clean matches 7e6df38ffbc4
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_638.bin (REMATCH) re-applied to clean matches 7e6df38ffbc4
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_639.bin (REMATCH) re-applied to clean matches 7e6df38ffbc4
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_640.bin (REMATCH) re-applied to clean matches 7e6df38ffbc4
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_641.bin (REMATCH) re-applied to clean matches 7e6df38ffbc4
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_642.bin (REMATCH) re-applied to clean matches 7e6df38ffbc4
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_677.bin (REMATCH) re-applied to clean matches f1bd0f1519fd
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_678.bin (REMATCH) re-applied to clean matches f1bd0f1519fd
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_679.bin (REMATCH) re-applied to clean matches f1bd0f1519fd
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_680.bin (REMATCH) re-applied to clean matches f1bd0f1519fd
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_681.bin (REMATCH) re-applied to clean matches f1bd0f1519fd
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_682.bin (REMATCH) re-applied to clean matches f1bd0f1519fd
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_717.bin (REMATCH) re-applied to clean matches 973270776b39
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_718.bin (REMATCH) re-applied to clean matches 973270776b39
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_719.bin (REMATCH) re-applied to clean matches 973270776b39
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_720.bin (REMATCH) re-applied to clean matches 973270776b39
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_721.bin (REMATCH) re-applied to clean matches 973270776b39
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_722.bin (REMATCH) re-applied to clean matches 973270776b39
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_757.bin (REMATCH) re-applied to clean matches 79b0027c0c8c
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_758.bin (REMATCH) re-applied to clean matches 79b0027c0c8c
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_759.bin (REMATCH) re-applied to clean matches 79b0027c0c8c
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_760.bin (REMATCH) re-applied to clean matches 79b0027c0c8c
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_761.bin (REMATCH) re-applied to clean matches 79b0027c0c8c
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_762.bin (REMATCH) re-applied to clean matches 79b0027c0c8c
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_797.bin (REMATCH) re-applied to clean matches a4dce91fc0af
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_798.bin (REMATCH) re-applied to clean matches a4dce91fc0af
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_799.bin (REMATCH) re-applied to clean matches a4dce91fc0af
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_800.bin (REMATCH) re-applied to clean matches a4dce91fc0af
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_801.bin (REMATCH) re-applied to clean matches a4dce91fc0af
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_802.bin (REMATCH) re-applied to clean matches a4dce91fc0af
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_837.bin (REMATCH) re-applied to clean matches 0d2c63722033
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_838.bin (REMATCH) re-applied to clean matches 0d2c63722033
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_839.bin (REMATCH) re-applied to clean matches 0d2c63722033
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_840.bin (REMATCH) re-applied to clean matches 0d2c63722033
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_841.bin (REMATCH) re-applied to clean matches 0d2c63722033
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_842.bin (REMATCH) re-applied to clean matches 0d2c63722033
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_877.bin (REMATCH) re-applied to clean matches b4ceefe1834b
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_878.bin (REMATCH) re-applied to clean matches b4ceefe1834b
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_879.bin (REMATCH) re-applied to clean matches b4ceefe1834b
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_880.bin (REMATCH) re-applied to clean matches b4ceefe1834b
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_881.bin (REMATCH) re-applied to clean matches b4ceefe1834b
+ok   shield romfs/bin/trainer/trainer_data/trainer_data_882.bin (REMATCH) re-applied to clean matches b4ceefe1834b
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_032.bin: source is the clean file
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_032.bin (GYMTEAMS) re-applied to clean matches 9987f930d957
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_036.bin: source is the clean file
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_036.bin (GYMTEAMS) re-applied to clean matches 4586ce26ce26
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_037.bin: source is the clean file
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_037.bin (GYMTEAMS) re-applied to clean matches 27742d84fdec
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_078.bin: source is the clean file
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_078.bin (GYMTEAMS) re-applied to clean matches 60f83fabb3a7
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_107.bin: source is the clean file
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_107.bin (GYMTEAMS) re-applied to clean matches 433e3b43f64c
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_108.bin: source is the clean file
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_108.bin (GYMTEAMS) re-applied to clean matches 4fae0c71d226
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_136.bin: source is the clean file
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_136.bin (GYMTEAMS) re-applied to clean matches 49b4e51ac241
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_144.bin: source is the clean file
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_144.bin (GYMTEAMS) re-applied to clean matches d4d7e22c6e70
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_249.bin: source is the clean file
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_249.bin (GYMTEAMS) re-applied to clean matches 555e42277999
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_250.bin: source is the clean file
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_250.bin (GYMTEAMS) re-applied to clean matches 555e42277999
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_251.bin: source is the clean file
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_251.bin (GYMTEAMS) re-applied to clean matches 555e42277999
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_252.bin: source is the clean file
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_252.bin (GYMTEAMS) re-applied to clean matches 8ae560c85116
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_253.bin: source is the clean file
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_253.bin (GYMTEAMS) re-applied to clean matches 8ae560c85116
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_254.bin: source is the clean file
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_254.bin (GYMTEAMS) re-applied to clean matches 8ae560c85116
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_255.bin: source is the clean file
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_255.bin (GYMTEAMS) re-applied to clean matches 8ae560c85116
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_256.bin: source is the clean file
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_256.bin (GYMTEAMS) re-applied to clean matches 8ae560c85116
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_257.bin: source is the clean file
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_257.bin (GYMTEAMS) re-applied to clean matches 8ae560c85116
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_268.bin: source is the clean file
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_268.bin (GYMTEAMS) re-applied to clean matches 92ec6a19017c
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_269.bin: source is the clean file
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_269.bin (GYMTEAMS) re-applied to clean matches 7f49c85074dc
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_437.bin (REMATCH) re-applied to clean matches 7c4e31692670
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_438.bin (REMATCH) re-applied to clean matches 8a361d9db20f
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_439.bin (REMATCH) re-applied to clean matches e16b97c249d5
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_440.bin (REMATCH) re-applied to clean matches 06f7c2fd9322
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_441.bin (REMATCH) re-applied to clean matches dc1e2d8104ed
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_442.bin (REMATCH) re-applied to clean matches 1c5e10b7a23f
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_477.bin (REMATCH) re-applied to clean matches eab7b2004cad
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_478.bin (REMATCH) re-applied to clean matches d3b880d9d959
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_479.bin (REMATCH) re-applied to clean matches fe0b07770cdb
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_480.bin (REMATCH) re-applied to clean matches 0d2d852d36f9
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_481.bin (REMATCH) re-applied to clean matches a87b59fb4d5e
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_482.bin (REMATCH) re-applied to clean matches 49ad07a4788e
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_517.bin (REMATCH) re-applied to clean matches 30aa764c536c
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_518.bin (REMATCH) re-applied to clean matches dd444e6e0aa0
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_519.bin (REMATCH) re-applied to clean matches e72ed0c81c02
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_520.bin (REMATCH) re-applied to clean matches 53fe798e4e43
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_521.bin (REMATCH) re-applied to clean matches 3dca53c03595
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_522.bin (REMATCH) re-applied to clean matches ef09c6449053
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_557.bin (REMATCH) re-applied to clean matches 4b283d945cc9
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_558.bin (REMATCH) re-applied to clean matches 2436869c44e0
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_559.bin (REMATCH) re-applied to clean matches 73a4217a4ebf
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_560.bin (REMATCH) re-applied to clean matches 77175c5d1cc9
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_561.bin (REMATCH) re-applied to clean matches 08e8282b1a34
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_562.bin (REMATCH) re-applied to clean matches 7a2327ab4982
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_597.bin (REMATCH) re-applied to clean matches c0786b52953e
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_598.bin (REMATCH) re-applied to clean matches 9d13fb224c5e
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_599.bin (REMATCH) re-applied to clean matches 8e0859938638
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_600.bin (REMATCH) re-applied to clean matches 1c176e68d4e6
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_601.bin (REMATCH) re-applied to clean matches 6116b294eb39
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_602.bin (REMATCH) re-applied to clean matches 4c26a606be9f
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_637.bin (REMATCH) re-applied to clean matches 55d01119c53c
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_638.bin (REMATCH) re-applied to clean matches 8f0a4585c257
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_639.bin (REMATCH) re-applied to clean matches e42c718d7196
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_640.bin (REMATCH) re-applied to clean matches fbe8d447716b
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_641.bin (REMATCH) re-applied to clean matches d524322d1c9c
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_642.bin (REMATCH) re-applied to clean matches 60d7a6b76239
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_677.bin (REMATCH) re-applied to clean matches 0760996e8fd5
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_678.bin (REMATCH) re-applied to clean matches 375f586f5784
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_679.bin (REMATCH) re-applied to clean matches b04098806a85
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_680.bin (REMATCH) re-applied to clean matches 27201fec44f5
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_681.bin (REMATCH) re-applied to clean matches bdb4dc92d8d3
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_682.bin (REMATCH) re-applied to clean matches 314eb1306f6d
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_717.bin (REMATCH) re-applied to clean matches a5ef31c6847a
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_718.bin (REMATCH) re-applied to clean matches 6424ff7a78cb
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_719.bin (REMATCH) re-applied to clean matches 18834cc80ac1
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_720.bin (REMATCH) re-applied to clean matches e547ec806118
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_721.bin (REMATCH) re-applied to clean matches b7ec192b7956
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_722.bin (REMATCH) re-applied to clean matches fd3691361ec3
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_757.bin (REMATCH) re-applied to clean matches fadc688632ad
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_758.bin (REMATCH) re-applied to clean matches 57d2ac73232a
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_759.bin (REMATCH) re-applied to clean matches 6b2264a2af6f
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_760.bin (REMATCH) re-applied to clean matches 66f81eadb8c9
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_761.bin (REMATCH) re-applied to clean matches 497057370ca5
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_762.bin (REMATCH) re-applied to clean matches 5c134c2728c2
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_797.bin (REMATCH) re-applied to clean matches 38c70d6431a1
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_798.bin (REMATCH) re-applied to clean matches eb9d55ecc3c0
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_799.bin (REMATCH) re-applied to clean matches 819284ad042c
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_800.bin (REMATCH) re-applied to clean matches b560fdedee08
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_801.bin (REMATCH) re-applied to clean matches 53c779020eb0
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_802.bin (REMATCH) re-applied to clean matches 6dd5a54bf0b6
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_837.bin (REMATCH) re-applied to clean matches 7f4c227da9fe
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_838.bin (REMATCH) re-applied to clean matches e311e7a75c08
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_839.bin (REMATCH) re-applied to clean matches 331f4082054c
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_840.bin (REMATCH) re-applied to clean matches bf57b3460d9c
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_841.bin (REMATCH) re-applied to clean matches ed630962dce9
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_842.bin (REMATCH) re-applied to clean matches 51d3eb6f0ecc
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_877.bin (REMATCH) re-applied to clean matches a27ce3dc1a9b
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_878.bin (REMATCH) re-applied to clean matches 11becc9e0728
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_879.bin (REMATCH) re-applied to clean matches e9d160eb0a6c
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_880.bin (REMATCH) re-applied to clean matches 4da2c138cd2d
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_881.bin (REMATCH) re-applied to clean matches dd5c4c0ba667
+ok   shield romfs/bin/trainer/trainer_poke/trainer_poke_882.bin (REMATCH) re-applied to clean matches cad55c76b1bd
+ok   shield recipe rebuilds all 226 romfs files from the clean dump
+ok   shield pchtxt: 12 sections, all enabled, titles under 11 characters
+ok   shield pchtxt: no two patch rows write the same address (111 rows)
+ok   shield clean main 80b50ff7a36c
+ok   shield pchtxt re-applied to clean main matches b560b39c0804
+ok   shield IPS32 re-applied to clean main gives the same image
+ok   shield PCEVENTS core keeps the four LIVE stubs where the hook rows expect them
+ok   shield every LIVE hook row calls a stub (5 hooks)
+ok   shield section Forme: rows equal its source patch
+ok   shield section NoClause: rows equal its source patch
+ok   shield section DynaCandy: rows equal its source patch
+ok   shield section CatchEvery: rows equal its source patch
+ok   shield section Level255: rows equal its source patch
+ok   shield section EvTotal: rows equal its source patch
+ok   shield section Fac255: rows equal its source patch
+ok   shield section LiveCore: rows equal its source patch
+ok   shield section FacHackmon: rows equal its source patch
+ok   shield section RematchHk: rows equal its source patch
+ok   shield section RematchIds: rows equal its source patch
+ok   shield section PcEvents: rows equal its source patch
+ok   shield subsdk9 is the PCEVENTS build of the LIVE module
+ok   shield gym milo trainer 32: reads back 470@639 Lv255, 724@540 Lv255, 45@157 Lv255, 103@1120 Lv255, 598@230 Lv255, 591@245 Lv255
+ok   shield gym nessa trainer 36: reads back 834@540 Lv255, 721@249 Lv255, 484@268 Lv255, 80@275 Lv255, 245@640 Lv255, 369@1120 Lv255
+ok   shield gym kabu trainer 37: reads back 78@640 Lv255, 250@268 Lv255, 467@540 Lv255, 637@222 Lv255, 839@158 Lv255, 721@158 Lv255
+ok   shield gym allister trainer 78: reads back 302@253 Lv255, 709@239 Lv255, 426@244 Lv255, 563@158 Lv255, 487@234 Lv255, 292@275 Lv255
+ok   shield gym opal trainer 108: reads back 778@247 Lv255, 787@234 Lv255, 743@222 Lv255, 36@540 Lv255, 719@238 Lv255, 785@644 Lv255
+ok   shield gym melony trainer 136: reads back 646@250 Lv255, 699@270 Lv255, 615@1120 Lv255, 124@640 Lv255, 378@234 Lv255, 461@158 Lv255
+ok   shield gym piers trainer 107: reads back 359@158 Lv255, 893@158 Lv255, 828@1120 Lv255, 442@247 Lv255, 435@540 Lv255, 862@540 Lv255
+ok   shield gym raihan trainer 144: reads back 373@640 Lv255, 784@270 Lv255, 715@639 Lv255, 635@240 Lv255, 334@244 Lv255, 230@158 Lv255
+ok   shield gym marnie trainer 268: reads back 571@240 Lv255, 248@234 Lv255, 510@275 Lv255, 828@639 Lv255, 319@640 Lv255, 893@240 Lv255
+ok   shield gym bede trainer 269: reads back 303@639 Lv255, 785@242 Lv255, 786@644 Lv255, 764@158 Lv255, 719@640 Lv255, 778@275 Lv255
+ok   shield gym hop trainer 252: reads back 644@1120 Lv255, 809@270 Lv255, 897@247 Lv255, 567@244 Lv255, 801@644 Lv255, 485@249 Lv255
+ok   shield gym hop trainer 253: reads back 644@1120 Lv255, 809@270 Lv255, 897@247 Lv255, 567@244 Lv255, 801@644 Lv255, 485@249 Lv255
+ok   shield gym hop trainer 254: reads back 644@1120 Lv255, 809@270 Lv255, 897@247 Lv255, 567@244 Lv255, 801@644 Lv255, 485@249 Lv255
+ok   shield gym hop trainer 255: reads back 644@1120 Lv255, 809@270 Lv255, 897@247 Lv255, 567@244 Lv255, 801@644 Lv255, 485@249 Lv255
+ok   shield gym hop trainer 256: reads back 644@1120 Lv255, 809@270 Lv255, 897@247 Lv255, 567@244 Lv255, 801@644 Lv255, 485@249 Lv255
+ok   shield gym hop trainer 257: reads back 644@1120 Lv255, 809@270 Lv255, 897@247 Lv255, 567@244 Lv255, 801@644 Lv255, 485@249 Lv255
+ok   shield gym champion trainer 249: reads back 250@249 Lv255, 889@268 Lv255, 484@157 Lv255, 805@233 Lv255, 890@234 Lv255, 646@250 Lv255
+ok   shield gym champion trainer 250: reads back 250@249 Lv255, 889@268 Lv255, 484@157 Lv255, 805@233 Lv255, 890@234 Lv255, 646@250 Lv255
+ok   shield gym champion trainer 251: reads back 250@249 Lv255, 889@268 Lv255, 484@157 Lv255, 805@233 Lv255, 890@234 Lv255, 646@250 Lv255
+ok   shield REMATCH milo: won 0..9 -> team min(won,5) (ids 437..442), levels [[100], [100], [150], [200], [250], [255]]
+ok   shield REMATCH milo: a win counts 2->3, the counter stops at 6 (then the 255 team stays)
+ok   shield REMATCH nessa: won 0..9 -> team min(won,5) (ids 477..482), levels [[100], [100], [150], [200], [250], [255]]
+ok   shield REMATCH nessa: a win counts 2->3, the counter stops at 6 (then the 255 team stays)
+ok   shield REMATCH kabu: won 0..9 -> team min(won,5) (ids 517..522), levels [[100], [100], [150], [200], [250], [255]]
+ok   shield REMATCH kabu: a win counts 2->3, the counter stops at 6 (then the 255 team stays)
+ok   shield REMATCH allister: won 0..9 -> team min(won,5) (ids 557..562), levels [[100], [100], [150], [200], [250], [255]]
+ok   shield REMATCH allister: a win counts 2->3, the counter stops at 6 (then the 255 team stays)
+ok   shield REMATCH opal: won 0..9 -> team min(won,5) (ids 597..602), levels [[100], [100], [150], [200], [250], [255]]
+ok   shield REMATCH opal: a win counts 2->3, the counter stops at 6 (then the 255 team stays)
+ok   shield REMATCH melony: won 0..9 -> team min(won,5) (ids 637..642), levels [[100], [100], [150], [200], [250], [255]]
+ok   shield REMATCH melony: a win counts 2->3, the counter stops at 6 (then the 255 team stays)
+ok   shield REMATCH piers: won 0..9 -> team min(won,5) (ids 677..682), levels [[100], [100], [150], [200], [250], [255]]
+ok   shield REMATCH piers: a win counts 2->3, the counter stops at 6 (then the 255 team stays)
+ok   shield REMATCH raihan: won 0..9 -> team min(won,5) (ids 717..722), levels [[100], [100], [150], [200], [250], [255]]
+ok   shield REMATCH raihan: a win counts 2->3, the counter stops at 6 (then the 255 team stays)
+ok   shield REMATCH marnie: won 0..9 -> team min(won,5) (ids 757..762), levels [[100], [100], [150], [200], [250], [255]]
+ok   shield REMATCH marnie: a win counts 2->3, the counter stops at 6 (then the 255 team stays)
+ok   shield REMATCH bede: won 0..9 -> team min(won,5) (ids 797..802), levels [[100], [100], [150], [200], [250], [255]]
+ok   shield REMATCH bede: a win counts 2->3, the counter stops at 6 (then the 255 team stays)
+ok   shield REMATCH hop: won 0..9 -> team min(won,5) (ids 837..842), levels [[100], [100], [150], [200], [250], [255]]
+ok   shield REMATCH hop: a win counts 2->3, the counter stops at 6 (then the 255 team stays)
+ok   shield REMATCH champion: won 0..9 -> team min(won,5) (ids 877..882), levels [[100], [100], [150], [200], [250], [255]]
+ok   shield REMATCH champion: a win counts 2->3, the counter stops at 6 (then the 255 team stays)
+ok   shield REMATCH: other trainer 104 unchanged
+ok   shield REMATCH: a retail trainer win counts nothing
+ok   shield REMATCH: the LIVE id range (RematchIds clamp 0x394) covers every picked id
+FAILS 0

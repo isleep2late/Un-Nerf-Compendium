@@ -18,4 +18,6 @@ BLOCKS+=(FACILITY255)
 BLOCKS+=(FACILITYHACKMONS)
 BLOCKS+=(REMATCH)
 BLOCKS+=(GYMTEAMS)
-python3 unify.py --extract "$WORK/extract" --work "$WORK" --out "$OUT" --recipes "$REC" "${BLOCKS[@]}"
+BLOCKS+=(PCEVENTS)
+BLOCKS+=(RECURGIFTS)
+python3 unify.py --extract "$WORK/extract" --work "$WORK" --out "$OUT" --recipes "$REC" --tag unify-20261209 "${BLOCKS[@]}"

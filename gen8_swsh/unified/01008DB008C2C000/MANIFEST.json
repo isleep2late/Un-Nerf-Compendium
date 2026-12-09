@@ -12,7 +12,9 @@
   "FACILITY255",
   "FACILITYHACKMONS",
   "REMATCH",
-  "GYMTEAMS"
+  "GYMTEAMS",
+  "PCEVENTS",
+  "RECURGIFTS"
  ],
  "build_id": "DBDDD13845ACD2BD3FEA87F717ED7FA86C34178B",
  "chained": [
@@ -29,33 +31,33 @@
  ],
  "exefs": {
   "is2l-unc.pchtxt": {
-   "sha1": "df644c6c43e887994ab727c1ea3325c3cf9edc31",
-   "sha256": "86add75f59c951fc3f4704040476ee1a3b85bbfd03d9a0ec3b2bb99f46bdfce6",
-   "size": 10278
+   "sha1": "80100f5aec8868e0d2de219c821f099c4f299da6",
+   "sha256": "00f830f0254b6f28010b237343e9986f5dfc56eab55d3ed2fbc4b19b47643ad1",
+   "size": 10349
   },
   "subsdk9": {
-   "sha1": "9f227fd0e8f56701a5d5c331c61461db06e188b1",
-   "sha256": "cd827167747f870735e543a335198438b3fda635eef4d4a6668ccb1c40d2b920",
-   "size": 41216
+   "sha1": "5a3db213d31ee48ba938a90ca9e049ada009c893",
+   "sha256": "4e571781c0f87be486b3dc281429cbda5e0f54692509a6ab790e9417b863babb",
+   "size": 73984
   }
  },
  "game": "shield",
  "ips": {
   "name": "DBDDD13845ACD2BD3FEA87F717ED7FA86C34178B.ips",
-  "sha1": "0d7d573423ee003426be96cc92b814856b37432d",
-  "sha256": "ca312fa9a05b21842bdd9222d23c6c32c726437adaad7bbda25b2a7b02bec359",
-  "size": 5111
+  "sha1": "ba4a8ddb48cb3c6d7e7443ec477995c478d61d77",
+  "sha256": "689a4c49ec0448283ac771183a0732757788e9fcf76100e1408e9e7b19dcf34b",
+  "size": 5139
  },
  "main": {
   "clean_sha1": "80b50ff7a36c724075d02b4993a67b873cee45b1",
-  "result_sha1": "a4758e471b4202eaf70bdb36dfa10a5c7a93fea8",
-  "rows": 109
+  "result_sha1": "b560b39c0804a32cc2cad53f1b0809c38e6ce5d0",
+  "rows": 111
  },
  "recipe": {
-  "name": "is2l-shield-1.3.1-unify-20261208.recipe.zip",
-  "sha1": "5cf3e80b9c73129105eb9f2502ba83239774dc76",
-  "sha256": "63823df6ed0e533156112fb23e818855eb4178af3a195afe3975a991685a6875",
-  "size": 309195
+  "name": "is2l-shield-1.3.1-unify-20261209.recipe.zip",
+  "sha1": "1f44a1385f04a06a607005bc61eeed7a3bd55425",
+  "sha256": "7b2a69abbcf6b823e509bbb682c065dba7683198c330e5226d4252a9073eef19",
+  "size": 311640
  },
  "romfs": {
   "romfs/bin/appli/kumite/bin/fb_pokemon.bin": {
@@ -493,6 +495,20 @@
    "source_sha1": "9363736f64a0f52c5e59b7c35c4adcd3abb5a3fd",
    "source_size": 333
   },
+  "romfs/bin/script/amx/pokemoncenter.amx": {
+   "blocks": [
+    "PCEVENTS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "1e3d03db621ce2673ebef9df61ef8c70285b2bc4",
+   "path": "romfs/bin/script/amx/pokemoncenter.amx.bps",
+   "result_sha1": "a7fca9fac746ec252885b50946985aebfc551f9a",
+   "result_sha256": "140c80752e903b8e638447fce5c3b5566423545fdf4f90fe56139bd265059702",
+   "result_size": 40209,
+   "source_crc32": "57836cf3",
+   "source_sha1": "32b9dbe07aee9ed227fe462d59dfd1851fdd98e7",
+   "source_size": 39392
+  },
   "romfs/bin/script/amx/rigel01_main_event_0080.amx": {
    "blocks": [
     "B3"
@@ -548,6 +564,34 @@
    "source_crc32": "621b557b",
    "source_sha1": "7efe7b173e46614dc394f29135d1c733c97acdf0",
    "source_size": 7926
+  },
+  "romfs/bin/script/amx/rigel2_sub_event_017.amx": {
+   "blocks": [
+    "RECURGIFTS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "4c2d720e32ce18d672b79922993fe1c8690b776a",
+   "path": "romfs/bin/script/amx/rigel2_sub_event_017.amx.bps",
+   "result_sha1": "48f296918b8e8e13c3ccfd5bb25eb17f93a88438",
+   "result_sha256": "d689906889541ad85e9910f50ad98d306806b5d8f96a8407b8c8eda70600c32a",
+   "result_size": 20580,
+   "source_crc32": "1e567115",
+   "source_sha1": "e4fe481bfc33c41e535425c298a63302ac2b85cf",
+   "source_size": 19902
+  },
+  "romfs/bin/script/amx/sub_event_040.amx": {
+   "blocks": [
+    "RECURGIFTS"
+   ],
+   "kind": "bps",
+   "patch_sha1": "ea9f85f9921a3d2e64a4452c6fbaf2aef32f8dc9",
+   "path": "romfs/bin/script/amx/sub_event_040.amx.bps",
+   "result_sha1": "c7b73b0a3e7cd63205d4f5211a242c29b60547e2",
+   "result_sha256": "4f3a7802f1eb1c67f8f34ca43512262cef3b8ee449d8542e519699097e4b2849",
+   "result_size": 26049,
+   "source_crc32": "71e7ab6b",
+   "source_sha1": "d3e9687661357a6331be4f0b112bb3ea0de56a70",
+   "source_size": 25355
   },
   "romfs/bin/script/amx/tournament.amx": {
    "blocks": [
@@ -2651,7 +2695,7 @@
   },
   {
    "block": "LIVECORE",
-   "bytes": 124,
+   "bytes": 128,
    "rows": 5,
    "title": "LiveCore"
   },
@@ -2672,6 +2716,12 @@
    "bytes": 4,
    "rows": 1,
    "title": "RematchIds"
+  },
+  {
+   "block": "PCEVENTS",
+   "bytes": 12,
+   "rows": 2,
+   "title": "PcEvents"
   }
  ],
  "title_id": "01008DB008C2C000"
