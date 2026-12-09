@@ -300,4 +300,4 @@ global-checksum bytes, which the Game Boy does not check.
 
 Not feasible in this demo, so not offered: EVTOTAL (Gen 2 uses Stat Experience, no 510 total); REMATCH, FACILITY255 and
 FACILITYHACKMONS (no Elite Four, Champion or battle facility); PCEVENTS (the demo has no event distributions to hand
-out); trading with yourself (the demo's cable club trade code is incomplete and was not rebuilt).
+out). Trading with yourself was not written for the demo.

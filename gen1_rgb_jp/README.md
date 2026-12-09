@@ -3,6 +3,10 @@
 
 ## 2026-12-09: Pokemon Center event delivery man added (UNTESTED)
 
+Also 2026-12-09: trading with yourself (English translation, form B) no longer answers its own "Trade by
+yourself?" question: the menu's auto-answer counter (`wMenuJoypadPollCount`) is now cleared first, so YES / NO waits
+for the player. The output SHA-1 values below include this fix.
+
 Until this build the Japanese Midori/Ao patches and the English-translation patches did not have the delivery man,
 although the text below said so. Every patch in this folder now has him. He is a scientist at tile 12,4 in the 11
 Pokemon Centers. Each talk gives one random real event Pokemon the save has not had yet; a full party gets nothing
@@ -21,7 +25,8 @@ zero in every old save).
   previous default ROM (5c4eee8d / 6fd118e4). The map banks of the Japanese ROMs have no room for one more person,
   so the builder writes a new copy of each Pokemon Center's map header, blocks, script, text table and object list
   into the free bank $23, next to the delivery routine and its table, and points the game's map header table at
-  it. The old people keep their own text: plain texts are read from the old bank with a far-text command, the two
+  it. The old people keep their own text: each plain text is a short text-script that switches to the old bank
+  and goes on reading the text there (the Japanese ROMs have no far-text command), the two
   scripted ones (the Jigglypuff in Pewter, the Magikarp seller at Mt. Moon) run in their old bank. Only bank $23, the
   11 map header pointers, the 11 map bank bytes and the header checksum change.
 
@@ -30,11 +35,11 @@ Checked: both builders run clean; every IPS and BPS here re-applies to its clean
 
 | Output | SHA-1 |
 |---|---|
-| Red, English (form B) | `bca995e0715e04c590226075bba969c72f5f4b47` |
-| Green, English (form B) | `ecf9ab5354d75939f8babbc7344b5e91184be5ea` |
-| Blue, English (form B) | `b76f8035de209764ba17164bfb10b860c05680b9` |
-| Midori, Japanese (form A) | `5e84ddaac0cf57c574fcd26d1554f9414142f5e7` |
-| Ao, Japanese (form A) | `ade90bd946d8dfb57a3bcad66edd4cba184b486d` |
+| Red, English (form B) | `152df22faa7de4e7814547420ada51e9b251af99` |
+| Green, English (form B) | `d555d8d1a3003c6dcc52fe718bf9d655aca4be25` |
+| Blue, English (form B) | `12ec44e28b6be3cd75ff5b530ea1aaed60ee45a1` |
+| Midori, Japanese (form A) | `c870c0c6b49ca950ba59f8f5ee347345bdab01e2` |
+| Ao, Japanese (form A) | `f7d9ce539fe51ad03c28454540418d23002bb81b` |
 
 The SHA-1 of every patch file, with its clean input and its result, is in `SHA1SUMS.txt` in this folder. Output
 hashes in the older sections below are the builds of their dates.
