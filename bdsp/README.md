@@ -172,7 +172,7 @@ One patch set per game holds every UNC feature. Built and checked on the host on
 | `romfs/Data/StreamingAssets/AssetAssistant/.../*.bps` | BPS over your clean 1.3.0 files: `Dpr/ev_script`, `Dpr/masterdatas`, `Pml/personal_masterdatas`, `DigFossil/dig/digfossilcontroller`; put each result at the same path in the LayeredFS romfs |
 | `bdsp_catch_every.py` | still run for `gamesettings` and `ugdata` (different files, no overlap) |
 
-Features: STARTERS, BOTHOPTIONS, GIFTS, RAMANAS, SPEARPILLAR, LEGENDS, ROAMERS, ARCEUS, LEVEL255, EVTOTAL (1512), FACILITY255 and FACILITYHACKMONS (LIVE) at the Battle Tower, REMATCH (LIVE), GYMTEAMS, PCEVENTS, plus NoTowerClause and catch every. BDSP has no Restricted Sparring equivalent (the Battle Tower is its only solo facility).
+Features: STARTERS, BOTHOPTIONS, GIFTS, RAMANAS, SPEARPILLAR, LINKEDGIFTS, LEGENDS, ROAMERS, ARCEUS, LEVEL255, EVTOTAL (1512), FACILITY255 and FACILITYHACKMONS (LIVE) at the Battle Tower, REMATCH (LIVE), GYMTEAMS, PCEVENTS, plus NoTowerClause and catch every. BDSP has no Restricted Sparring equivalent (the Battle Tower is its only solo facility).
 
 REMATCH picks its row by the leader's won-rematch counter, not by the RNG: round = min(won, 5), levels 100/100/150/200/250/255, then 255. The fallback rows are `block-sources/shared/gymteams/data/<game>/ladder.json` (tier k = team k-1); the LIVE module replaces the party at battle start and keeps the row's level.
 
@@ -201,3 +201,7 @@ A new person stands in every Pokemon Center (17 centers, a free tile beside the 
 - How: the `_AK_LISNER_TRA` script command (unused in retail) now branches to a small routine placed over `Pml.DebugViewTable..cctor` (a debug-only static constructor no retail code reaches) that holds the code, the card table and the 18 cards. Script label `ev_is2l_pcev` in `common_scr`.
 
 Builder: `PCEVENTS` in `bdsp-u/build_unify.sh` (`tools/pcevents.py`, `src/pcevents_bdsp.c`, needs clang/LLVM 18 for aarch64), then `unify/pkg_unify.py` and `unify/reapply.py`. `unify/purepy/deltalib.py` is a numpy-free copy of the BPS writer used when numpy is not installed (point `UNNERF_TOOLS` at it); it writes different but equivalent BPS bytes (same results).
+
+## LINKEDGIFTS: no other-game save needed (UNTESTED in game, 2026-12-09)
+
+Part of the unified default. Every gift BDSP gates on another game's save data or on a distribution now counts as enabled: the Floaroma Mew (Let's Go save) and Jirachi (Sword/Shield save), the Azure Flute / Arceus at Spear Pillar and Hall of Origin (Legends: Arceus save), and the Darkrai (Member Card, Newmoon Island) and Shaymin (Oak's Letter, Route 224 / Flower Paradise) events. Each `_SAVE_RENDOU_ENABLE` (7 sites) and `_IS_HAIHU_EVENT_ENABLE` (5 sites) result is set to 1 right after the check; every other retail condition (game clear, National Dex, holding the Member Card / Oak's Letter, already caught) still applies. The Member Card and Oak's Letter themselves come from the PCEVENTS person (cards 1707 and 1706). The Pokemon are the game's own static encounters and gifts, so they match PKHeX's BDSP encounter data.

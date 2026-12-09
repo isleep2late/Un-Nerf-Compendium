@@ -483,6 +483,22 @@ def s_spear(b):
     h.insert_after(HOF[1], HOF[2], "_IF_FLAGON_CALL(#FE_D05R0114_SPPOKE_GET, 'is2l_sp_tog')")
 
 
+def s_linked(b):
+    n = {}
+    for scr, pre, var, want in (('d05r0116', '_SAVE_RENDOU_ENABLE(', '@SCWK_ANSWER', 4), ('t01r0202', '_SAVE_RENDOU_ENABLE(', '@SCWK_ANSWER', 1),
+                                ('t03', '_SAVE_RENDOU_ENABLE(', '@SCWK_ANSWER', 2), ('c02', '_IS_HAIHU_EVENT_ENABLE(', '@LOCALWORK0', 1),
+                                ('c02r0401', '_IS_HAIHU_EVENT_ENABLE(', '@LOCALWORK0', 1), ('d18', '_IS_HAIHU_EVENT_ENABLE(', '@LOCALWORK0', 1),
+                                ('d30r0101', '_IS_HAIHU_EVENT_ENABLE(', '@LOCALWORK0', 1), ('r224', '_IS_HAIHU_EVENT_ENABLE(', '@LOCALWORK0', 1)):
+        s = b.script(scr); k = 0
+        for lab in s.labels():
+            C = s.label(lab)['Commands']
+            at = [i for i, c in enumerate(C) if s.fmt(c).startswith(pre)]
+            for i in reversed(at):
+                assert (s.fmt(C[i]).split(', ')[0] == pre + var) if 'RENDOU' in pre else s.fmt(C[i]).endswith(var + ')'), s.fmt(C[i])
+                C[i + 1:i + 1] = s.cmds(f'_LDVAL({var}, 1)'); k += 1
+        assert k == want, (scr, k)
+
+
 def patch_ev(game, K):
     b = evpatch.Bundle(retail_path(game, 'ev_script'))
     if 'STARTERS' in K: s_starters(b)
@@ -493,6 +509,7 @@ def patch_ev(game, K):
     if 'PCEVENTS' in K: s_pcevents(b)
     if 'RAMANAS' in K: s_ramanas(b)
     if 'SPEARPILLAR' in K: s_spear(b)
+    if 'LINKEDGIFTS' in K: s_linked(b)
     import tempfile
     with tempfile.NamedTemporaryFile(dir=os.environ.get('Q8TMP', '/tmp')) as f:
         b.save(f.name); return open(f.name, 'rb').read()

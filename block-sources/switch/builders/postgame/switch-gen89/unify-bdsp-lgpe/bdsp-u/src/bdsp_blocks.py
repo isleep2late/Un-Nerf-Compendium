@@ -150,9 +150,10 @@ ROMFS = {
     'PCEVENTS': ['ev_script', 'masterdatas'],
     'RAMANAS': ['ev_script'],
     'SPEARPILLAR': ['ev_script'],
+    'LINKEDGIFTS': ['ev_script'],
 }
 ORDER = ['STARTERS', 'BOTHOPTIONS', 'LEGENDS', 'REMATCH', 'LEVEL255', 'EVTOTAL', 'FACILITY255', 'FACILITYHACKMONS',
-         'ARCEUS', 'ROAMERS', 'GIFTS', 'GYMTEAMS', 'PCEVENTS', 'RAMANAS', 'SPEARPILLAR']
+         'ARCEUS', 'ROAMERS', 'GIFTS', 'GYMTEAMS', 'PCEVENTS', 'RAMANAS', 'SPEARPILLAR', 'LINKEDGIFTS']
 ORDER_Q8 = ORDER[:8]
 REQUIRES = {'FACILITY255': ['LEVEL255']}
 EXEFS_FOLDER = {b: 'is2l-unc-' + b.lower() for b in ORDER}
