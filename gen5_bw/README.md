@@ -28,14 +28,14 @@ remove a line and rebuild to leave that feature out:
 
 | Game | Output SHA-1 | CRC32 | Size |
 |---|---|---|---|
-| Black | `73379467dc2378af67ada3f6dbbbb92c2c251d41` | `134115BF` | 268435456 |
-| White | `759b0b4d13d4fe95a10dc2233298261168310694` | `42B02822` | 268435456 |
+| Black | `c2a2a0834997d469809c5ea0e7914cf69e994c8d` | `AD6FB167` | 268435456 |
+| White | `1923cf8ea10a3747a73a22b4ab22e6416a24e11a` | `C680AE03` | 268435456 |
 
 Inputs: Black `26ad0b9967aa279c4a266ee69f52b9b2332399a5`, White `bc696a0dfb448c7b3a8a206f0f8214411a039208` (No-Intro, NDSi Enhanced).
 
 ## 2026-12-09 update: the other version's legends, more event cards (untested)
 
-The outputs above (Black `73379467...`, White `759b0b4d...`; before: `8db8313a...`, `6bc60ff5...`) add:
+The outputs above (Black `c2a2a083...`, White `1923cf8e...`; before: `8db8313a...`, `6bc60ff5...`) add:
 
 - **The other version's dragon** (step OTHERLEGEND, `exclusives-gen5/other_legend5.py`). After the Champion the
   re-armed Dragonspiral Tower battle (script file 426) is the other version's dragon when this version's is in the
@@ -47,13 +47,19 @@ The outputs above (Black `73379467...`, White `759b0b4d...`; before: `8db8313a..
   the met data, a caught ZEKROM or THUNDURUS (Black) / RESHIRAM or TORNADUS (White) gets the other version as origin
   game, so PKHeX reads it as that version's static or roaming encounter. Nothing else is changed by it; the unit test
   `exclusives-gen5/tests/unit_static_origin.py` runs it for every game and species.
+- **The other version's swarm Pokemon.** Species found only in the other version's swarms are put in one grass slot
+  of the same route (a slot whose species stays on that route), level 15-20, caught as the other version: Black gets
+  ILLUMISE (met location 16), MINUN (19), POOCHYENA (22), PARAS (24); White gets VOLBEAT, PLUSLE, HOUNDOUR,
+  SHROOMISH on the same routes (`SWARMS` in `exclusives5.py`).
 - **33 event cards.** The deliveryman now also takes the Black 2/White 2 list. A card that only Black 2/White 2 could
   receive comes with Black 2 or White 2 as origin game (PKHeX reads it as received there and moved over); cards that
   shared a card ID get their own.
 
 Checked: the builder runs clean from the clean dumps; the xdelta, nocomp xdelta and BPS re-apply to give the SHA-1s
-above; the origin code passes its unit test. Not checked: playing it, the Dragonspiral battle, the roamer (in
-particular that the roamer slot picks the species), receiving the new cards. Still not done: swarms.
+above; the origin code passes its unit test; a PKHeX.Core model check (species, met location, level, origin game; the
+v105 `pk5check` tool) passes all 8 new Black/White encounters as the other version and fails them as this version.
+Not checked: playing it, the Dragonspiral battle, the roamer (in particular that the roamer slot picks the species),
+receiving the new cards. Not done: the swarms themselves (the species are placed as normal grass slots).
 
 **DSi mode / DS area.** A DS (NTR) mode read past the NTR region end (header 0x90, 0x0C400000 in retail) returns nothing:
 the earlier LEVEL255 / LIVE / PCEVENTS drafts put files there and never booted (black or white screen in libmds). TWLMOVE fixes
@@ -132,7 +138,7 @@ The patches (`*_UnNerf.xdelta`, `bps/*_UnNerf.bps`) now also put every wild entr
 | Metapod, Butterfree, Misdreavus, Mismagius, Gorebyss, Petilil, Lilligant, Solosis, Duosion, Reuniclus, Rufflet, Braviary | Kakuna, Beedrill, Murkrow, Honchkrow, Huntail, Cottonee, Whimsicott, Gothita, Gothorita, Gothitelle, Vullaby, Mandibuzz |
 | also on more maps: Throh, Sawk, both Basculin forms (143 entries) | also on more maps: Throh, Sawk, both Basculin forms (143 entries) |
 
-Checked: each patch applies to its clean dump and gives the output above; both wrappers and the slot code were run from the patched ROMs in an ARM emulator; a Pokemon built for every placed species, form, map and level passes PKHeX legality as a wild Pokemon of the other version. Not checked: playing it. Not done here: swarms (the roamer and Reshiram / Zekrom are in the 2026-12-09 update above). Add-on rows keyed to the older output are unchanged.
+Checked: each patch applies to its clean dump and gives the output above; both wrappers and the slot code were run from the patched ROMs in an ARM emulator; a Pokemon built for every placed species, form, map and level passes PKHeX legality as a wild Pokemon of the other version. Not checked: playing it. Not done here: the roamer, Reshiram / Zekrom and the swarm-only species are in the 2026-12-09 update above. Add-on rows keyed to the older output are unchanged.
 
 The capture wrapper is 58 bytes of Thumb code at arm9 0x0200408C-0x020040C5, in filler of the secure area between the SDK's live `svc; bx lr` stubs (the first build put it at 0x02004700, over one of those stubs; moved 2026-12-08). Boot and catch were then run on melonDS: in each game a wild native Pokemon was caught on the save's own route, and a placed exclusive was caught on a test copy that only points that route at the Route 5 table (zone data, no code change); both were read back and pass PKHeX legality with the right origin game, met location and ball.
 
