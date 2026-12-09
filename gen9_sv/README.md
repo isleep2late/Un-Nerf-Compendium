@@ -124,5 +124,26 @@ Pokémon and does nothing when the Boxes are full. Sources, tests and the open d
 `block-sources/switch/builders/postgame/switch-gen89/sv-pcevents/README.md`. UNTESTED on a game or device. It changes the
 `subsdk9` module (card table and handler added, one instruction of the LiveCore section changes) and adds a Lua hook in front of
 the battle hook in `main_dynamic.blua`.
+What the B3 part does in Scarlet/Violet (from `switch-recipes/b3-20261202`; sources `sv-work/src/{starters,ruins,legends}_hook.lua` in the
+switch-gen89 work tree): Mom in Cabo Poco offers each starter you have not caught yet once the pick scene is over; after the game is
+cleared each Treasures of Ruin shrine whose legend you caught runs its unseal and battle again; and Ogerpon (Dreaded Den examine spot),
+Bloodmoon Ursaluna (Mossui community center examine spot) and Terapagos (Zero Lab examine spot) can be battled again after their
+stories. All UNTESTED on a game.
+
+Legality of those re-battles (PKHeX.Core `Encounters9.cs`, checked 2026-12-09): the starters (met Cabo Poco, 80), the four Treasures
+of Ruin (their own shrines) and Ogerpon (Dreaded Den, 146) are fought at their retail places, so a second copy matches the same
+encounter. Bloodmoon Ursaluna (retail met location 166, Timeless Woods) and Terapagos (198, Area Zero Underdepths) are fought at the
+host spot instead, because those areas have no examine spot. If the game writes the place where you stand as the met location,
+PKHeX will flag those two re-battle copies (met location mismatch); the first, story copy is not affected. Not measured: no Switch
+emulator run exists for Scarlet/Violet. Loyal Three (Okidogi, Munkidori, Fezandipiti) re-battles were looked at and not added: their
+retail places (Paradise Barrens 162, Wistful Fields 156, Oni Mountain 144) have no examine spot, and bringing them back by clearing
+`FEVT_S1_SUB_01x_CAPTURED` could block Mochi Mayhem, which needs them caught.
+
+Boot test: none. This machine has an Eden build (Switch) but no Scarlet/Violet boot set up (keys, firmware, game and update install,
+shader cache), which does not fit in a 10-minute smoke test. Everything in this folder is UNTESTED on a game or device.
+
+PCEVENTS cards that use the player as OT keep the card's language and species name (the table is built with English); each card's
+language was checked legal by PKHeX, but in a game set to another language they show the English name.
+
 The two `romfs/script/lua/bin/release/.../*.blua.bps` files are part of the set (the earlier unify-20261208 commit missed them
 because of the `**/bin/` ignore rule; they are force-added now). Per-file SHA-1: `SHA1SUMS.txt` in this folder.
