@@ -234,8 +234,8 @@ The default folders (`v1.0/all` and `v1.5/all`) now hold one patch per file with
 Part of the default (`v1.0/all` and `v1.5/all`). The Mystery Gift delivery girl now stands in every Pokemon Center
 all the time. Each time you talk to her she hands over one event Pokemon you have not received yet, picked at random,
 until none are left; after that she is gone again, as in the retail game when no gift is waiting. Nothing is replaced:
-it is the game's own gift hand-over, so a full party sends the Pokemon to the PC and a full PC gets the game's own
-"no room" answer and the gift stays waiting.
+it is the game's own gift hand-over, so the game's own rules for a full party and a full PC apply (its own
+"cannot receive" answer; the gift then stays waiting).
 
 * **List**: 392 Wonder Cards (103 species) from PKHeX's event database (`PKHaX/PKHeX.Core/Resources/legality/mgdb/wc6.pkl`
   and `wc6full.pkl`): every Pokemon card X or Y can receive (the card's version restriction; no OR/AS-only card, move
