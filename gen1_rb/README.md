@@ -2,12 +2,17 @@
 **UNTESTED DRAFT, now the default Red / Blue patch (2026-12-08, owner approved).** Build 16. No person has played it yet; keep a backup of your save.
 
 
-## 2026-12-09: trading with yourself waits for YES / NO (UNTESTED)
+## 2026-12-09: trading with yourself waits for YES / NO (checked in an emulator on Red)
 
 The "Trade by yourself?" question in the Cable Club answered itself: the menu's auto-answer counter
 (`wMenuJoypadPollCount`) was still set from the link check. It is now cleared before the YES / NO box
 (`engine/link/unnerf_self_trade.asm` in this game's overlay under `block-sources/gb-gen1/`), and the patches were
-rebuilt. Current SHA-1 values of every patch, input and result are in `SHA1SUMS.txt` in this folder. Not played.
+rebuilt. Current SHA-1 values of every patch, input and result are in `SHA1SUMS.txt` in this folder.
+
+Checked 2026-12-09 in the libmgx emulator on Red_UnNerf (result 6c977005): new game, fly to Viridian City, three talks
+with the delivery man (three different events, Stadium ones with OT STADIUM and ID 2000), then the Cable Club
+receptionist with no link: "Trade by yourself?" with YES / NO stays on screen for 400 frames without input. The
+previous build (origin 24fb21dac) on the same input went past the question by itself. Blue was not run (same source).
 
 ## 2026-12-08: one unified default patch (untested)
 

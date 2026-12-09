@@ -1,7 +1,7 @@
 # Gen 1 - Pocket Monsters Aka / Midori / Ao (Japan): Pikachu Surf and Fly, the truck, New York moves
 **UNTESTED BETA (build 2, 2026-11-29; no person has played a patched game yet).**
 
-## 2026-12-09: Pokemon Center event delivery man added (UNTESTED)
+## 2026-12-09: Pokemon Center event delivery man added (checked in an emulator)
 
 Also 2026-12-09: trading with yourself (English translation, form B) no longer answers its own "Trade by
 yourself?" question: the menu's auto-answer counter (`wMenuJoypadPollCount`) is now cleared first, so YES / NO waits
@@ -31,7 +31,13 @@ zero in every old save).
   11 map header pointers, the 11 map bank bytes and the header checksum change.
 
 Checked: both builders run clean; every IPS and BPS here re-applies to its clean input and gives the output below.
-**Not checked: playing any of them; nobody has talked to the delivery man in these builds.**
+Checked 2026-12-09 in the libmgx emulator (new game, then fly to each town): Midori and Ao (form A) and Red English
+(form B). In the Viridian, Pewter and Cerulean Centers the delivery man stands at 12,4; three talks each gave three
+different events until the party was full (form A: MEW with a random ID and Stadium gifts with ID 1999 at their
+levels; form B: tour MEW and Stadium gifts with ID 2000); with a full party he gives nothing. The nurse and the
+plain-text people in the copied Centers still say their own text in form A. Red English also passed the
+"Trade by yourself?" check (YES / NO waits). Not checked: saving and reloading, giving every event, Green and Blue
+English, the legality check of each gift in PKHeX.
 
 | Output | SHA-1 |
 |---|---|
