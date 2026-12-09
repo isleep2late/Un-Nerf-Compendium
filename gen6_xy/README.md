@@ -263,7 +263,8 @@ it is the game's own gift hand-over, so the game's own rules for a full party an
 * **Checks**: the rebuilt default equals the 2026-12-08 one except the hook word, the region and its size. `ut_pce6.py`
   runs the patched function in Unicorn on each of the four built `.code` files: 392 talks give 392 different cards,
   each byte-identical to its list entry with its bits set; a waiting card is never replaced; another caller changes
-  nothing; nothing is given after the list runs out (0 bad on X 1.0, Y 1.0, X 1.5, Y 1.5). Not booted; PKHeX legality
+  nothing; nothing is given after the list runs out (0 bad on X 1.0, Y 1.0, X 1.5, Y 1.5). `bake6.py` baked the 1.0
+  default into copies of the clean X and Y dumps: 653 RomFS files, 28 patched, 0 bad, `.code` equal to the rows below. Not booted; PKHeX legality
   of the delivered Pokemon rests on the cards being PKHeX's own templates and was not run.
 * **Known limits**: about 392 talks to get everything. Deleting a delivered card from the album does not bring it
   back (the bit stays). A Wonder Card received for real while the album is full of delivered cards works as in retail.
