@@ -288,3 +288,23 @@ The unified rebuild (2026-12-09) grows the LIVE extra region to 0x13000 bytes fo
 
 | File | SHA-1 |
 |---|---|
+| `azahar-mods/0004000000164800/v1.0/all/exefs/code.ips` | `f3cf69ef9ba92003c3365ffa101502ff1d17d8bc` |
+| `azahar-mods/0004000000164800/v1.2/all/exefs/code.ips` | `b1c70badc60e59a5cddedb64d5bdd10b1b4eb21e` |
+| `azahar-mods/0004000000175E00/v1.0/all/exefs/code.ips` | `a964a8aa2a8a8608b386bdb5c05fb7a8a83a2471` |
+| `azahar-mods/0004000000175E00/v1.2/all/exefs/code.ips` | `659b6be65ec58c698cbf2d951b288ba0abcd037f` |
+| `azahar-mods/0004000000164800/v1.0/all/exheader.bin.bps` | `166731faa97c5d7688a2052b996213bffa0a328c` |
+| `azahar-mods/0004000000164800/v1.2/all/exheader.bin.bps` | `c39e4f3a3903513179a8a7b91a5ad0b7f84d4e2a` |
+| `azahar-mods/0004000000175E00/v1.0/all/exheader.bin.bps` | `f0c867adccd7c2da79f15d02c8ebcd907a182820` |
+| `azahar-mods/0004000000175E00/v1.2/all/exheader.bin.bps` | `745fdb60809c15c8c5cf79d177f06017016233ec` |
+| `azahar-mods/0004000000164800/v1.0/all/luma/exheader.bin.bps` | `23326329a5d3706da138c54e250d3559d3847934` |
+| `azahar-mods/0004000000164800/v1.2/all/luma/exheader.bin.bps` | `f0cdd71abbd06e7af1d2bede18cf1b6a2f8e618f` |
+| `azahar-mods/0004000000175E00/v1.0/all/luma/exheader.bin.bps` | `15753cdc949012fa9aa0cec4b1b50b40a56fa120` |
+| `azahar-mods/0004000000175E00/v1.2/all/luma/exheader.bin.bps` | `8030c1a54dfca07b4730f358216f9d9ae83a6f35` |
+| `azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/9/2.bps` | `565148364c68e16027ddc02295146b67ce717fd4` |
+| `azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/9/2.bps` | `565148364c68e16027ddc02295146b67ce717fd4` |
+| `azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/9/2.bps` | `565148364c68e16027ddc02295146b67ce717fd4` |
+| `azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/9/2.bps` | `565148364c68e16027ddc02295146b67ce717fd4` |
+| `azahar-mods/0004000000164800/v1.0/features/choices.a-0-9-2.bps` | `4a3e2e1cc03707af02e0df0db5b09d18758f5e09` |
+| `azahar-mods/0004000000164800/v1.2/features/choices.a-0-9-2.bps` | `4a3e2e1cc03707af02e0df0db5b09d18758f5e09` |
+| `azahar-mods/0004000000175E00/v1.0/features/choices.a-0-9-2.bps` | `4a3e2e1cc03707af02e0df0db5b09d18758f5e09` |
+| `azahar-mods/0004000000175E00/v1.2/features/choices.a-0-9-2.bps` | `4a3e2e1cc03707af02e0df0db5b09d18758f5e09` |
