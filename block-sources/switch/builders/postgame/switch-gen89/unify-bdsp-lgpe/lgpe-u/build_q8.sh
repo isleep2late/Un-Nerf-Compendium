@@ -8,6 +8,10 @@ BLOCKS=()
 BLOCKS+=(LEVEL255)     # max level 255 (ExeFS code patch); experience past 100 follows each growth curve
 BLOCKS+=(REMATCH)      # post-Champion Gym Leader / Elite Four / Champion rematches with generated teams, ladder 100..255
 BLOCKS+=(GYMTEAMS)
+BLOCKS+=(EVTOTAL)
+BLOCKS+=(FACILITY255)
+BLOCKS+=(PCEVENTS)
 BLOCKS+=(GIFTSBOTH)    # both Mt. Moon fossils and both Fighting Dojo Pokemon (the other stays, optional and quiet)
 python3 -B tools/l255build.py
+python3 -B tools/evbuild.py
 python3 -B tools/q8build.py "$1" "${2:-retail}" "${BLOCKS[@]}"

@@ -36,20 +36,24 @@ code never flips. PKHeX: 45 of 45 placed species/level ranges are legal with the
 and all 45 are illegal with the host version (negative control). Both patches re-applied to the clean
 1.0.2 dump: clean and result SHA-1 in `../SHA1SUMS-unc-default.txt`.
 
-## Unified UNC default (UNTESTED in game, 2026-12-08)
+## Unified UNC default (UNTESTED in game, 2026-12-09)
 
 `<Game>/<TitleID>/UNC/` holds every UNC feature for 1.0.2 in one set. Built and checked on the host only.
 
 | Part | |
 |---|---|
 | `exefs/<BuildID>.ips` | Atmosphere: every ExeFS row in one IPS32 (CatchEvery included) |
-| `exefs/unc.pchtxt` | emulators: the same rows, one `//` section per feature: CatchEvery, LEVEL255, LIVE core, REMATCH (trainer id range), REMATCH LIVE. It replaces `CatchEvery/exefs/catchevery.pchtxt` (same bytes) |
+| `exefs/unc.pchtxt` | emulators: the same rows, one `//` section per feature: CatchEvery, LEVEL255, EVTOTAL, LIVE core, REMATCH (trainer id range), REMATCH LIVE. It replaces `CatchEvery/exefs/catchevery.pchtxt` (same bytes) |
 | `exefs/subsdk9` | the LIVE generator module for REMATCH |
-| `romfs.is2lpack` | 2130 romfs entries (51 BPS over clean files, 2079 new trainer files) for isleep2late Files; read with `deltalib.pack_read` |
+| `romfs.is2lpack` | 2276 romfs entries (197 BPS over clean files, 2079 new trainer files) for isleep2late Files; read with `deltalib.pack_read` |
 | `../../lgpe_catch_every.py` | still run for the encounter tables (different files, no overlap) |
 
-Features: LEVEL255, REMATCH (LIVE), GIFTSBOTH, GYMTEAMS and catch every. GIFTSBOTH and REMATCH are built in one pass over `script_amx.gfpak` (13 rematch scripts and the 2 gift scripts changed in the same archive). Let's Go has no EV total (Awakening Values) and no battle facility, so EVTOTAL, FACILITY255 and FACILITYHACKMONS do not apply.
+Features: LEVEL255, EVTOTAL, FACILITY255, REMATCH (LIVE), GIFTSBOTH, GYMTEAMS and catch every. GIFTSBOTH and REMATCH are built in one pass over `script_amx.gfpak` (13 rematch scripts and the 2 gift scripts changed in the same archive).
+
+EVTOTAL (UNTESTED in game): Let's Go has Awakening Values (AVs) instead of EVs, with no total limit and 200 per stat. The block lifts the per-stat limit from 200 to 255 (the field is one byte). Seven ExeFS rows, found by address in Pikachu and carried to Eevee by code match: the `CoreParam` AV setter clamp (2 rows), the candy screen's running-total clamp (2 rows), its "already at the limit" test (1 row) and the two places that read the limit from the AV table header (2 rows). PKHeX flags an AV above 200, the same way it flags EVs above 510 in the other games' EVTOTAL. Source `lgpe-u/src/lgpe_evtotal.py`, builder `lgpe-u/tools/evbuild.py`.
+
+FACILITY255 (UNTESTED in game): Let's Go has no Battle Tower; its post-game solo challenge is the Master Trainers. All 146 `TRID_MASTER_*` trainers (the 145 species Master Trainers and Red) fight at level 255 with IVs 31 and AVs 200 in every stat (level 100 when LEVEL255 is left out); species, moves and rules are retail. There is no FACILITYHACKMONS here: a Master Trainer battle is fixed to one species on both sides, so there is no team to generate.
 
 REMATCH picks the trainer by the leader's won-rematch counter, not by `GetPublicRand`: round = min(won, 5), levels 100/100/150/200/250/255, then 255, teams from `block-sources/shared/gymteams/data/letsgo*/ladder.json`. GYMTEAMS: the first fight of every Gym Leader, Elite Four member and the Champion rival uses the `gym.json` team at level 255.
 
-Builder: `block-sources/switch/builders/postgame/switch-gen89/unify-bdsp-lgpe/lgpe-u` (`build_q8.sh`, one `BLOCKS+=` line per feature), then `unify/pkg_unify.py` and `unify/reapply.py`.
+Builder: `block-sources/switch/builders/postgame/switch-gen89/unify-bdsp-lgpe/lgpe-u` (`build_q8.sh`, one `BLOCKS+=` line per feature), then `lgpe-u/tools/pkg_lgpe.py <Compendium> <build output> <re-apply output>` (it runs `unify/pkg_unify.py` and `unify/reapply.py` for the two Let's Go games). SHA-1 of every file in this folder: `SHA1SUMS.txt`.

@@ -36,6 +36,10 @@ GYMDATA = os.environ.get('GYMDATA', os.path.normpath(os.path.join(HERE, *(['..']
 GYM_FIRST = {'brock': [5], 'misty': [9], 'lt_surge': [15], 'erika': [18], 'sabrina': [35], 'koga': [36], 'blaine': [37],
              'giovanni': [38], 'lorelei': [41], 'bruno': [42], 'agatha': [43], 'lance': [44], 'champion': [45, 46]}
 GYM_LEVEL = 255
+FACILITY_PREFIX = 'TRID_MASTER_'
+FACILITY_COUNT = 146
+FACILITY_LEVEL = 255
+FACILITY_AV = 200
 NXTOOL = os.path.join(W, 'tools', 'nxtool.sh')
 TIERS = sorted(set(LADDER + [AFTER])); NT = len(TIERS)
 def round_tier(c):
@@ -308,6 +312,27 @@ def gym_data(game, romfs, hack_romfs, level255):
             out[f'romfs/bin/trainer/trainer_poke/trainer_poke_{i:03d}.bin'] = b''.join(mon_bytes(m, lv) for m in party)
     return out
 
+def facility_data(game, romfs, hack_romfs, level255, taken):
+    out = {}
+    tr = os.path.join(romfs, 'bin', 'trainer')
+    tbl = M.read_tbl(open(os.path.join(tr, 'trainer_id_hash_table.tbl'), 'rb').read())
+    lv = FACILITY_LEVEL if level255 else NO_LEVEL255_LEVEL
+    for i, (h, name) in enumerate(tbl):
+        if not name.startswith(FACILITY_PREFIX): continue
+        rel = f'romfs/bin/trainer/trainer_poke/trainer_poke_{i:03d}.bin'
+        assert rel not in taken, rel
+        p = os.path.join(tr, 'trainer_poke', f'trainer_poke_{i:03d}.bin')
+        hp = os.path.join(hack_romfs, 'bin', 'trainer', 'trainer_poke', f'trainer_poke_{i:03d}.bin') if hack_romfs else None
+        if hp and os.path.exists(hp): p = hp
+        d = bytearray(open(p, 'rb').read()); assert d and len(d) % 0x28 == 0
+        for k in range(0, len(d), 0x28):
+            d[k + 8:k + 14] = bytes([FACILITY_AV] * 6)
+            struct.pack_into('<I', d, k + 0x10, sum(31 << (5 * n) for n in range(6)))
+            struct.pack_into('<H', d, k + 0x16, lv)
+        out[rel] = bytes(d)
+    assert len(out) == FACILITY_COUNT, len(out)
+    return out
+
 def build_romfs(game, romfs, hack_romfs, blocks):
     """All RomFS files the selected blocks write (paths relative to the title folder)."""
     out = {}; info = {}
@@ -315,6 +340,8 @@ def build_romfs(game, romfs, hack_romfs, blocks):
         out.update(gym_data(game, romfs, hack_romfs, 'LEVEL255' in blocks))
     if 'REMATCH' in blocks:
         out.update(rematch_data(game, romfs, hack_romfs, 'LEVEL255' in blocks))
+    if 'FACILITY255' in blocks:
+        out.update(facility_data(game, romfs, hack_romfs, 'LEVEL255' in blocks, out))
     if 'REMATCH' in blocks or 'GIFTSBOTH' in blocks:
         with tempfile.TemporaryDirectory(dir=os.environ.get('TMPDIR')) as w:
             pak, info = script_pak(game, romfs, blocks, w)
