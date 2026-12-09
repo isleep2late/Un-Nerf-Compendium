@@ -245,8 +245,8 @@ already ended at `0x6E6000` then), so every earlier default image had the same h
 Fix (`block-sources/3ds-gen6-7/builders/romap-gen7/romap7.py`, run LAST, after every layer that grows `.code`; it can
 be re-run and always writes the current end): the three literals now hold the grown end (`0x6ED000`), so CROs map above
 the LIVE pages. After the fix the same boot gets as far as the clean dump does (CRO "LangSelect" loaded at `0x6F6000`,
-the log then matches the clean control run to the first save access; a 60 second run, no crash). Only Ultra Sun 1.0 was
-booted; Ultra Moon and the 1.2 sets get the same edit (sites found by the builder in each `.code`). Nothing past the
+the log then matches the clean control run to the first save access; a 60 second run, no crash). Ultra Moon 1.0 was booted the same way with the same result (LangSelect at `0x6F6000`).
+The 1.2 sets get the same edit (sites found by the builder in each `.code`) but were not booted. Nothing past the
 first screens was played.
 
 | code | literal sites | `exefs/code.ips` SHA-1 | `.code` SHA-1 after the patch |
