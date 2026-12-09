@@ -120,7 +120,7 @@ have not received yet, picked at random, then asks again until you say No or not
   is Shield only and the Palkia card is Sword only, as the real cards were.
 - Plus 7 Pokémon that neither game has in the wild, in raids or as a gift (only HOME brought them in): Kanto Farfetch'd, Kanto
   Corsola, Treecko, Torchic, Mudkip, Kanto Zigzagoon and West Sea Shellos. Each comes as a level 1 Pokémon hatched in your game
-  (Poké Ball, Nursery egg, your name and ID, random PID), which is how the game itself makes them when you breed one. Evolve
+  (Poké Ball, Nursery egg, your name and ID, random PID), which is how the game itself makes them when you breed one.
   Shellos evolves into West Sea Gastrodon. 88 deliveries per game in all.
 - Gifts that only Pokémon HOME could deliver (the 9000 series) are left out: they need a HOME tracker and would not be legal without one.
 - A gift goes to the party, or to the first free Box slot when the party is full. When party and Boxes are full it gives nothing, marks
