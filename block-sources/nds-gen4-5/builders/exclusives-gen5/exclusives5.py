@@ -41,6 +41,7 @@ SWARMS = {
 STATICS = {"black": [644, 642], "white": [643, 641], "black2": [380, 643], "white2": [381, 644]}
 MARK = 0x10
 GROUPS = [range(0, 12), range(12, 24), range(24, 36), range(36, 41), range(41, 46), range(46, 51), range(51, 56)]
+GROTTO = {"black2": 1, "white2": 0}
 GNAMES = ["grass", "dark_grass", "special", "surf", "surf_special", "fish", "fish_special"]
 
 
@@ -269,6 +270,37 @@ def place_swarms(files, loc, fc, swarms):
     return placed, unplaced
 
 
+def place_grotto(files, mine):
+    other = 1 - mine
+    placed = []
+    out = []
+    for h, f in enumerate(files):
+        nf = bytearray(f)
+        own_sp = {struct.unpack_from("<H", f, mine * 78 + ra * 26 + 2 * k)[0] for ra in range(3) for k in range(4)}
+        for ra in range(3):
+            ob, mb = other * 78 + ra * 26, mine * 78 + ra * 26
+            need = []
+            for k in range(4):
+                sp = struct.unpack_from("<H", f, ob + 2 * k)[0]
+                if sp and sp not in own_sp and sp not in [n[1] for n in need]:
+                    need.append((k, sp))
+            cur = [struct.unpack_from("<H", nf, mb + 2 * k)[0] for k in range(4)]
+            for k, sp in need:
+                pick = next((j for j in (3, 2, 1, 0) if cur.count(cur[j]) > 1), None)
+                if pick is None:
+                    continue
+                rec = {"hollow": h, "rarity": ra, "group": pick, "species": sp, "replaced": cur[pick],
+                       "levels": [f[ob + 12 + k], f[ob + 8 + k]], "met": [143], "from": "grotto"}
+                cur[pick] = sp
+                struct.pack_into("<H", nf, mb + 2 * pick, sp)
+                for fld in (8, 12, 16, 20):
+                    nf[mb + fld + pick] = f[ob + fld + k]
+                placed.append(rec)
+            assert set(cur) >= {struct.unpack_from("<H", f, mb + 2 * k)[0] for k in range(4)}
+        out.append(bytes(nf))
+    return out, placed
+
+
 def build(game, own_clean, other_clean, base, out, report, with_statics=True):
     g = GAMES[game]
     rom = Rom(base)
@@ -289,6 +321,12 @@ def build(game, own_clean, other_clean, base, out, report, with_statics=True):
     placed += sw_placed
     unplaced += sw_unplaced
     rom.write(g["narc"], narc_pack(files))
+    grotto = []
+    if with_statics and game in GROTTO:
+        assert narc_unpack(rom.read("a/2/7/3")) == narc_unpack(clean.read("a/2/7/3"))
+        gfiles, grotto = place_grotto(narc_unpack(clean.read("a/2/7/3")), GROTTO[game])
+        rom.write("a/2/7/3", narc_pack(gfiles))
+        placed += grotto
 
     raw, base_addr = ov_read(rom, g["field_ov"])
     cave = g["debug"] + 4
@@ -311,7 +349,7 @@ def build(game, own_clean, other_clean, base, out, report, with_statics=True):
     assert a9ram == 0x02004000 and a9entry == 0x02004800
     mcave = a9ram + MCAVE_OFF
     c9 = struct.unpack_from("<I", clean.data, 0x20)[0]
-    statics = STATICS[game] if with_statics else []
+    statics = (STATICS[game] + sorted({p["species"] for p in grotto})) if with_statics else []
     ext = None
     e = b""
     if statics:

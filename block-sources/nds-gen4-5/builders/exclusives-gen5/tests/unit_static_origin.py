@@ -7,8 +7,8 @@ import exclusives5 as X
 MON, RET, CAVE = 0x02300000, 0x02310000, 0x020040EC
 bad = 0
 for game, g in X.GAMES.items():
-    code = X.static_ext(g, CAVE, X.STATICS[game])
-    for species in list(X.STATICS[game]) + [1, 25, 380, 381, 641, 642, 643, 644, 646]:
+    code = X.static_ext(g, CAVE, (X.STATICS[game] + ([12] if game == "black2" else [15] if game == "white2" else [])))
+    for species in list((X.STATICS[game] + ([12] if game == "black2" else [15] if game == "white2" else []))) + [1, 25, 380, 381, 641, 642, 643, 644, 646, 12, 15]:
         for old in (g["own"], g["other"]):
             u = Uc(UC_ARCH_ARM, UC_MODE_THUMB)
             u.mem_map(0x02000000, 0x400000)
@@ -23,7 +23,7 @@ for game, g in X.GAMES.items():
             u.reg_write(UC_ARM_REG_LR, RET | 1)
             u.emu_start(CAVE | 1, RET, count=200)
             got = struct.unpack("<I", u.mem_read(MON + 4, 4))[0]
-            want = g["other"] if (old == g["other"] or species in X.STATICS[game]) else old
+            want = g["other"] if (old == g["other"] or species in (X.STATICS[game] + ([12] if game == "black2" else [15] if game == "white2" else []))) else old
             if got != want:
                 bad += 1
                 print("FAIL", game, species, old, got, want)

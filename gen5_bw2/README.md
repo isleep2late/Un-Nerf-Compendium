@@ -11,8 +11,8 @@ There is one patch per game and nothing else to stack. `Black2_UnNerf_Pokestar.x
 
 | Game | Clean SHA-1 | Output SHA-1 | Output CRC32 | Size |
 |---|---|---|---|---|
-| Black 2 | `e51e6dfb8678a3d19dcd2a10691b96a569ca0abb` | `979837a6b0655055ae017a24c1274b60722d4a75` | `32A589F0` | 289715492 |
-| White 2 | `b5d7490be7b415b8f1e672a53e978a9cc667e56a` | `6281c55895d3fa52f8e5537f5e431b1f62e3fdd9` | `B3BDE255` | 289376036 |
+| Black 2 | `e51e6dfb8678a3d19dcd2a10691b96a569ca0abb` | `98603e108ef36ec5aefe3445294f7e95054c5cc7` | `0BE1754D` | 289715492 |
+| White 2 | `b5d7490be7b415b8f1e672a53e978a9cc667e56a` | `dfa5326d8e0c8bc4513f912e8ba023e249f74098` | `56BE74EE` | 289376036 |
 
 Built in one pass from the clean dump by `block-sources/nds-gen4-5/builders/unified/bw2.py`. Each line of its `STEPS` list is one feature; remove a line to leave that feature out:
 
@@ -33,17 +33,25 @@ The Day Care experience clamp in overlay 36 is left at its retail value so overl
 
 ## 2026-12-09 update: the other version's legends, more event cards (untested)
 
-The outputs above (Black 2 `979837a6...`, White 2 `6281c558...`; before: `6030e079...`, `c7638539...`) add:
+The outputs above (Black 2 `98603e10...`, White 2 `dfa5326d...`; first 12-09 build `979837a6...` / `6281c558...` without the Hidden Grotto entry; before: `6030e079...`, `c7638539...`) add:
 
 - **The other version's legends** (step OTHERLEGEND, `block-sources/nds-gen4-5/builders/exclusives-gen5/other_legend5.py`).
   After the Champion, the re-armed battles give the other version's Pokemon when this version's is in the party:
   Dragonspiral Tower (script file 426, level 70): Black 2 gets RESHIRAM, White 2 ZEKROM; the Dreamyard (script file 304,
   level 68): Black 2 gets LATIAS, White 2 LATIOS. With any other party it is this version's, as before.
-- **Caught as the other version.** The capture wrapper now calls 54 bytes of Thumb code placed in a free window of the
+- **Caught as the other version.** The capture wrapper now calls 64 bytes of Thumb code placed in a free window of the
   arm9 secure-area filler (the builder picks a window with no SDK stub nearby). After the game writes the met data, a
-  caught RESHIRAM or LATIAS (Black 2) / ZEKROM or LATIOS (White 2) gets the other version as origin game, so PKHeX reads
+  caught RESHIRAM, LATIAS or BUTTERFREE (Black 2) / ZEKROM, LATIOS or BEEDRILL (White 2) gets the other version as origin game, so PKHeX reads
   it as that version's static encounter. The unit test `exclusives-gen5/tests/unit_static_origin.py` runs the code for
   every game and species.
+- **The other version's Hidden Grotto Pokemon.** The only grotto-only version exclusives are BEEDRILL (Black 2) and
+  BUTTERFREE (White 2), both in grotto 14 (the `a/2/7/3` file holds both versions' tables). One of the four group
+  entries of that rarity (the last one, its species stays in the other three) now gives the other version's species
+  at the other version's levels (55-60), and the static-origin code stamps it as the other version: Black 2 gets
+  BUTTERFREE caught as White 2, White 2 gets BEEDRILL caught as Black 2. The grotto's own hidden ability and shiny
+  lock are the game's (PKHeX's grotto slot at location 143 wants both); neither species has any other wild
+  encounter in Black 2/White 2, so stamping by species cannot touch a native capture (`place_grotto` in
+  `exclusives5.py`).
 - **The other version's swarm Pokemon.** Species found only in the other version's swarms are put in one grass slot
   of the same route (a slot whose species stays on that route), level 40-45, caught as the other version: Black 2 gets
   ILLUMISE (location 16), MINUN (19), MR. MIME (125), LEDIAN (127); White 2 gets VOLBEAT, PLUSLE, SUDOWOODO, ARIADOS on
@@ -56,9 +64,8 @@ The outputs above (Black 2 `979837a6...`, White 2 `6281c558...`; before: `6030e0
 Checked: the builder runs clean from the No-Intro dumps; the xdelta, nocomp xdelta and BPS re-apply to give the SHA-1s
 above; the origin code passes its unit test; a PKHeX.Core model check (species, met location, level, origin game; the
 v105 `pk5check` tool) passes all 8 new Black 2/White 2 encounters as the other version and fails them as this version.
-Not checked: playing it, the two battles, receiving the new cards. Not done: Hidden Grotto exclusives (the only
-grotto-only ones are Butterfree in White 2 and Beedrill in Black 2; PKHeX wants a hidden ability for a grotto Pokemon,
-which a grass slot cannot give).
+Not checked: playing it, the two battles, the grotto, receiving the new cards. The grotto entry was checked only
+against PKHeX's encounter table (location 143, levels 55-60, both versions) and the unit test (12 and 15 added).
 
 ## Catch every Pokemon (2026-12-08, untested; step CATCH_EVERY, the output table is that step alone)
 
@@ -74,7 +81,7 @@ The default patches (`*_UnNerf_Pokestar.xdelta`, `bps/*_UnNerf_Pokestar.bps` and
 | Black 2 | `659d37ca14004cecfb8f819b3c121724970aa610` | `6D0C6EE6` | 288049760 |
 | White 2 | `77c3231565bbb13d0890f4f642fd0ee79420ca33` | `F672FFF2` | 287710304 |
 
-Checked: each patch applies to its No-Intro dump and gives the output above; both wrappers and the slot code were run from the patched ROMs in an ARM emulator; a Pokemon built for every placed species, form, map and level (min and max, Poke Ball and Ultra Ball) passes PKHeX legality as a wild Pokemon of the other version. Not checked: playing it. The top-level `.xdelta` files are now keyed to the No-Intro dumps as well (the owner's own dumps were not available). Not done: Hidden Grotto exclusives (the Dreamyard Latios / Latias and the swarm-only species are in the 2026-12-09 update above). The `live/` patches and the add-on rows keyed to the older default output are unchanged.
+Checked: each patch applies to its No-Intro dump and gives the output above; both wrappers and the slot code were run from the patched ROMs in an ARM emulator; a Pokemon built for every placed species, form, map and level (min and max, Poke Ball and Ultra Ball) passes PKHeX legality as a wild Pokemon of the other version. Not checked: playing it. The top-level `.xdelta` files are now keyed to the No-Intro dumps as well (the owner's own dumps were not available). Hidden Grotto exclusives, the Dreamyard Latios / Latias and the swarm-only species are in the 2026-12-09 update above. The `live/` patches and the add-on rows keyed to the older default output are unchanged.
 
 The capture wrapper is 58 bytes of Thumb code at arm9 0x0200408C-0x020040C5, in filler of the secure area between the SDK's live `svc; bx lr` stubs (the first build put it at 0x02004700, over one of those stubs; moved 2026-12-08). Boot and catch were then run on melonDS: in each game a wild native Pokemon was caught on the save's own route, and a placed exclusive was caught on a test copy that only points that route at the Route 5 table (zone data, no code change); both were read back and pass PKHeX legality with the right origin game, met location and ball.
 
