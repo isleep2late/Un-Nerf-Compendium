@@ -204,9 +204,18 @@ catches keep this game's id).
 | Ultra Sun 1.2 | `0x2DD150` | `0x5FE2E8` | `0x5BBEAC` | `c4a624d0567561990237c00e2df4b676d1951c3f` |
 | Ultra Moon 1.2 | `0x2DD150` | `0x5FE2E8` | `0x5BBEAC` | `7379d59361e6807a9bedcdcf45a8d9caf16032e2` |
 
-Still not covered (version-exclusive, no patch yet): the Ultra Beasts of the Ultra Space worlds (Buzzwole, Kartana,
-Blacephalon in Ultra Sun; Pheromosa, Celesteela, Stakataka in Ultra Moon), Ultra Moon's Route 15 Sandygast static, and
-the Totem-size forms.
+Ultra Beast worlds (same builder folder, `ub7.py` after `wormhole7.py`; `ub7.s` the cave, `ut_ub7.py` the check): the
+Ultra Warp Ride's world list (`321, 330, 326, 329, 331` in Ultra Sun, `321, 328, 326, 327, 331` in Ultra Moon) only
+differs in two slots, and all world zones (327 to 330) have the same data in both games. When the ride picks slot 1 or 3,
+an odd roll now sends you to the other game's world instead (cave on the zone store, Ultra Sun 1.0 `0x2DD48C`, 1.2
+`0x2DD6E0`): Ultra Sun can reach Ultra Desert (Pheromosa) and Ultra Crater (Celesteela), Ultra Moon Ultra Jungle
+(Buzzwole) and Ultra Forest (Kartana). Those two Ultra Beasts are added to the catch-every origin list, so they are
+caught as the other game's. Unicorn: 43 cases per `.code`, 0 bad. `.code` SHA-1 after both layers: Ultra Sun 1.0
+`ca05bc4214c6b2a7f5143671590ac867d2eaa098`, Ultra Moon 1.0 `053e6c79230874fc3c0d02dda4146e627486b3eb`, Ultra Sun 1.2
+`8a6392839c107e48ca3fedc5a6202af007984a01`, Ultra Moon 1.2 `12145ca1b7a51e3132667337671b3378db577f77`. Not booted.
+
+Still not covered (version-exclusive, no patch yet): Blacephalon (Ultra Sun) / Stakataka (Ultra Moon) at Poni Grove,
+Ultra Moon's Route 15 Sandygast static, and the Totem-size forms.
 
 ## Untested post-game draft (2026-12-01)
 
