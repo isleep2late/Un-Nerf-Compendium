@@ -195,8 +195,7 @@ Both archives grow (a/0/9/2 by about 2 KB, the zone archive by a few hundred byt
 `complete_unnerf.py` now rebuilds the RomFS when a file changes size (moving the data and recomputing every hash
 level; with no edits the rebuilt RomFS is byte-identical to the dump's). Files: `all/romfs_ext/a/0/9/2.bps`, the
 zone archive's `all` patch (encounters plus Hala), `features/choices.a-0-9-2.bps`, `features/choices.<zone>.bps`
-(Hala zone script alone). Not done: the Master Ball again; Type: Null and Cosmog
-are single gifts.
+(Hala zone script alone). The Master Ball, Type: Null and the second Cosmog: see "Event delivery, repeat gifts" below (2026-12-09).
 
 Fossils (2026-12-08, same `a/0/9/2` patches): the fossil seller (global script 492, text 396: "Only one per customer") lists Skull, Cover, Plume and Armor Fossil in both versions. Retail adds two rows after a `RomGetVersion() == 30` test and two after `== 31`; both tests become `CONST.P.pri 1` (one word each, nothing else changes). Each fossil is still one per save (its own flag). Builder: `block-sources/3ds-gen6-7/builders/takeall-gen7/fossil7.py`.
 
@@ -247,3 +246,40 @@ The default folders (`all/`, and `update-1.2/` for Ultra Sun/Ultra Moon 1.2; `v1
 - Builder: `block-sources/3ds-gen6-7/builders/unify-gen7/unify7.py` (switches `--postgame`, `--blocks`, `--rematch-mode`, `--facility-mode`, `--rematch-pick`, `--rematch-source`, `--gymteams`, `--gym-level`); checks in `check7.py`, image bake check in `bake7.py`.
 - `complete_unnerf.py` now applies `exheader.bin.bps` and a `.code` patch that grows the file (.3ds only).
 - The `features/` single patches and the post-game and add-on folders are unchanged.
+
+## Event delivery, repeat gifts (2026-12-09, UNTESTED in play)
+
+Part of `v1.0/all` and `v1.2/all` (both games) since 2026-12-09 (local branch `local/20261209-unc-sm`). Nobody has booted it.
+
+* **Event delivery person (PCEVENTS)**: the Pokemon Center delivery person now has one legal event Pokemon waiting
+  for you whenever you have nothing else to collect: each time the game asks how many gifts are waiting (kind 4,
+  all kinds) and the answer is 0, one random event you have not received yet is put in the gift list as a Wonder
+  Card and marked received; talk to the delivery person to take it. When every event has been received, nothing more
+  comes. The table is 276 Wonder Cards (12 eggs), from PKHeX.Core's `wc7full.pkl`/`wc7.pkl` (`PKHaX/.../mgdb`):
+  every Pokemon card (no items) usable in this game (version flags Sun or Moon, origin 0/30/31, English or fixed
+  language), duplicates removed. Each card keeps its own card id as its received bit when it can (165 do); the rest
+  get a free bit that no real card uses. A full card list of 48 drops the oldest collected card to make room. The
+  delivery person's own talk script counts quietly (`0x200` on its three count calls) so talking does not draw a
+  second card mid-talk.
+  * `.code`: the `PostmanGetGiftCount` native (found by its name, its table row and its first words) branches to a
+    cave after the `.text` end; `PushBackGiftData`, `DeleteGiftData` and `GetGiftDataNum` are found by signature;
+    random pick from `svcGetSystemTick`. The card table (0x11ECC bytes) sits in the LIVE extra region of the
+    grown `.code` (`exheader.bin.bps` is required, as before).
+  * Script: global script 39 (`a/0/9/2`).
+* **Type: Null is a recurring gift**: Gladion's gift check (`FlagGet(499)`, global script 478) always takes the
+  give path, so you can get one every time you ask (party or box room needed as usual).
+* **Two Cosmogs**: after the retail Cosmog gift the script sets flag 503 and gives a second Cosmog. That second one
+  is stored as the other game's Pokemon (origin Moon in Sun / Sun in Moon, met at that game's altar), so PKHeX sees
+  it as caught by the other game; and Cosmoem's version evolution checks the Pokemon's own origin, not the
+  cartridge: the first Cosmog becomes this game's legendary, the second the other one (Solgaleo and Lunala in one
+  save). Cave `origin7.s`, chained on the catch-every origin wrapper.
+* **Master Ball again**: the take-every-choice Master Ball gift call runs twice (the game's own item gift; it adds
+  and refuses on a full bag like retail).
+* Files: `features/choices.a-0-9-2.bps` (now also holds the delivery count, Type: Null, Master Ball and Cosmog
+  script edits), `all/romfs_ext/a/0/9/2.bps`, `all/exefs/code.ips` (rebuilt for all four sets).
+* Builder: `block-sources/3ds-gen6-7/builders/pcevents-sm/` (`build_sm.py --defaults <unify defaults> --work <dir>`;
+  `cards7.py` table, `code7.py` hooks, `events7.s`, `origin7.s`, `scripts7.py`).
+* Proof (static only): `ut_events7.py` runs the real hooked native in Unicorn: every card delivered once, all
+  different, 0 bad. `ut_origin7.py` runs the Cosmog origin wrapper and the patched evolution check: second Cosmog
+  gets the other origin and met place, first and other species are unchanged, evolution follows the Pokemon's own
+  origin. Each patch round-trips on the clean files.
