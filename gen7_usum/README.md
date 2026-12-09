@@ -194,8 +194,7 @@ kind each row is drawn exactly once, the candidate count is right, a caught row 
 the moved origin list is read through the new literal. PKHeX lists each added species as a static encounter of the
 other game at Ultra Space Wilds (location 222).
 Not checked: a boot, the Ultra Warp Ride, that the Ultra Space Wilds encounter takes the added species (it is
-expected to, since the static table is shared), and that static battles pass the wild finaliser (if not, these
-catches keep this game's id).
+expected to, since the static table is shared). Static battles do not pass the wild finaliser; the origin fix below covers them.
 
 | code | picker | old table | list reference | `.code` SHA-1 after the patch |
 |---|---|---|---|---|
@@ -214,8 +213,48 @@ caught as the other game's. Unicorn: 43 cases per `.code`, 0 bad. `.code` SHA-1 
 `ca05bc4214c6b2a7f5143671590ac867d2eaa098`, Ultra Moon 1.0 `053e6c79230874fc3c0d02dda4146e627486b3eb`, Ultra Sun 1.2
 `8a6392839c107e48ca3fedc5a6202af007984a01`, Ultra Moon 1.2 `12145ca1b7a51e3132667337671b3378db577f77`. Not booted.
 
+Origin fix for static catches (2026-12-09, round 2, `wormhole-gen7/origin7.py` + `origin7.s`, applied after `ub7.py`): a code
+check showed that the catch-every finaliser hook only sits in the wild-table encounter makers (grass/SOS/slot paths); static
+encounters such as the Ultra Space Wilds legendaries and the Ultra Beast world statics never pass it, so before this fix those
+catches kept this game's id (illegal in PKHeX for the added species). Now the five capture-time origin setters first go
+through a 68-byte cave: when the game sets its own id, the met location (read with the game's own getter, field `0xDA`) is
+212-222 (Ultra Crater, Ultra Desert, Ultra Forest, Ultra Jungle, Ultra Space Wilds and the odd ids between them) and the
+species/form is on the catch-every list, the other game's id is set instead; everything else passes through unchanged to the
+Cosmog and catch-every hooks. Unicorn (cave plus the real list check): 108 cases per `.code`, 0 bad. Not booted.
+
+| code | cave | met-location getter | `.code` SHA-1 after the patch | `exefs/code.ips` SHA-1 |
+|---|---|---|---|---|
+| Ultra Sun 1.0 | `0x5B9DA4` | `0x4AD0B4` | `5d6646c02c96bd4c4d429914d1b15a451906d58f` | `b0cdc332bf85ba0e1765b2e61891dcd75f028e2e` |
+| Ultra Moon 1.0 | `0x5B9DB4` | `0x4AD0BC` | `45f43e2b0c11108b89ddd57a8341edb53bec4aa4` | `3177cfd2d98fd01512d9ccaa3ff18cb5d628802a` |
+| Ultra Sun 1.2 | `0x5BBC2C` | `0x4AEC64` | `b46b88b470b340313c56fdf272114f6b9554c240` | `21359dca79742b3849ea07c9e7ca2190e91de073` |
+| Ultra Moon 1.2 | `0x5BBC2C` | `0x4AEC64` | `5ac52711205f3d17d17d6133c1a63f74967a8085` | `c6bce0afb1776a0c5bba95bc18c5528cb34cf8d0` |
+
 Still not covered (version-exclusive, no patch yet): Blacephalon (Ultra Sun) / Stakataka (Ultra Moon) at Poni Grove,
 Ultra Moon's Route 15 Sandygast static, and the Totem-size forms.
+
+## Boot fix: CRO mapping address (2026-12-09, round 2)
+
+Boot smoke test (Azahar 2125 AppImage, clean Ultra Sun USA dump baked with `complete_unnerf.py --mods
+azahar-mods/00040000001B5000/all`, fresh Azahar profile): before this fix the unified default did NOT boot. About 3.5
+seconds in, `ldr:ro` failed to map the first CRO ("Trying to map to already allocated memory", LoadCRO error
+`E0A01BF5`) and the game hung. The cause: the game maps each CRO at heap offset + the end of its own BSS (`0x6D4000` in
+1.0, `0x6D6000` in 1.2; three literals in `.code`), but the unified exheaders grow the process to `0x6ED000` (the LIVE
+pages), so the first CRO (`0x6DD000`) landed inside the grown region. This dates from the 2026-12-08 unify (the process
+already ended at `0x6E6000` then), so every earlier default image had the same hang.
+
+Fix (`block-sources/3ds-gen6-7/builders/romap-gen7/romap7.py`, run LAST, after every layer that grows `.code`; it can
+be re-run and always writes the current end): the three literals now hold the grown end (`0x6ED000`), so CROs map above
+the LIVE pages. After the fix the same boot gets as far as the clean dump does (CRO "LangSelect" loaded at `0x6F6000`,
+the log then matches the clean control run to the first save access; a 60 second run, no crash). Ultra Moon 1.0 was booted the same way with the same result (LangSelect at `0x6F6000`).
+The 1.2 sets get the same edit (sites found by the builder in each `.code`) but were not booted. Nothing past the
+first screens was played.
+
+| code | literal sites | `exefs/code.ips` SHA-1 | `.code` SHA-1 after the patch |
+|---|---|---|---|
+| Ultra Sun 1.0 | `0x17308C`, `0x173A5C`, `0x54585C` | `dfbb62b9128293169ff2e82d341b82ae5c3618fa` | `605ce2f77567a0a5199797cf4702a9c6414c6dc5` |
+| Ultra Moon 1.0 | `0x17308C`, `0x173A5C`, `0x545864` | `d3f10393386dafd99714cdffa1ae78455c4f2da8` | `5e3b837e83975060bc73b75f02325bd7094d5cf5` |
+| Ultra Sun 1.2 | `0x1731B0`, `0x173B80`, `0x54754C` | `636d72bd4f2b28869060f05f508c88f2e4b72407` | `976d8d1a00edffb0a825f0e17115bfddec0ae346` |
+| Ultra Moon 1.2 | `0x1731B0`, `0x173B80`, `0x54754C` | `600a64b331e0b16221b29843ba867ac8eec67b5e` | `3ce8e7683c00c6b6f9f95d450f46910e730c099d` |
 
 ## Untested post-game draft (2026-12-01)
 
@@ -225,7 +264,7 @@ Ultra Moon's Route 15 Sandygast static, and the Totem-size forms.
 
 The default folders (`all/`, and `update-1.2/` for Ultra Sun/Ultra Moon 1.2; `v1.0/all` and `v1.2/all` for Sun/Moon) now hold one patch per file with everything folded in: Un-Nerf, catch every Pokemon, Hala's other two starters, both fossil sets, trade with yourself, the post-game (variant `all`; Sun/Moon and Ultra Sun/Ultra Moon have no opt-in rules, so `all-optin` is the same set), LEVEL255, EVTOTAL, FACILITY255, FACILITYHACKMONS (LIVE), REMATCH (LIVE; the rematch tier is min(won rematches, 5): levels 100, 100, 150, 200, 250, 255, then 255) and type-themed hackmons first-fight teams (level 255) for the captains, kahunas, Elite Four and Champion.
 
-Since 2026-12-09 the default also holds, layered in this order over the unified files: PCEVENTS (`pcevents-gen7/pcevents7.py`), the repeat gifts (`takeall-gen7/more7/more7.py`), the Ultra Wormhole legendaries of both games (`wormhole-gen7/wormhole7.py`) and the other game's Ultra Beast worlds (`wormhole-gen7/ub7.py`); see their sections above. All UNTESTED in play.
+Since 2026-12-09 the default also holds, layered in this order over the unified files: PCEVENTS (`pcevents-gen7/pcevents7.py`), the repeat gifts (`takeall-gen7/more7/more7.py`), the Ultra Wormhole legendaries of both games (`wormhole-gen7/wormhole7.py`), the other game's Ultra Beast worlds (`wormhole-gen7/ub7.py`) and the static-catch origin fix (`wormhole-gen7/origin7.py`) and, last, the CRO mapping boot fix (`romap-gen7/romap7.py`); see their sections above. All UNTESTED in play.
 
 - `exefs/code.ips` is longer than the retail `.code` (the LIVE generator region); it needs `exheader.bin.bps` (Azahar; `luma/exheader.bin.bps` for Luma). The old `code.bps` is gone.
 - Builder: `block-sources/3ds-gen6-7/builders/unify-gen7/unify7.py` (switches `--postgame`, `--blocks`, `--rematch-mode`, `--facility-mode`, `--rematch-pick`, `--rematch-source`, `--gymteams`, `--gym-level`); checks in `check7.py`, image bake check in `bake7.py`.
