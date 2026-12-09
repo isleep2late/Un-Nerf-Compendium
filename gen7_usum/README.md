@@ -194,7 +194,7 @@ kind each row is drawn exactly once, the candidate count is right, a caught row 
 the moved origin list is read through the new literal. PKHeX lists each added species as a static encounter of the
 other game at Ultra Space Wilds (location 222).
 Not checked: a boot, the Ultra Warp Ride, that the Ultra Space Wilds encounter takes the added species (it is
-expected to, since the static table is shared), (static battles do not pass the wild finaliser; the origin fix below covers them).
+expected to, since the static table is shared). Static battles do not pass the wild finaliser; the origin fix below covers them.
 
 | code | picker | old table | list reference | `.code` SHA-1 after the patch |
 |---|---|---|---|---|
@@ -240,7 +240,7 @@ Ultra Moon's Route 15 Sandygast static, and the Totem-size forms.
 
 The default folders (`all/`, and `update-1.2/` for Ultra Sun/Ultra Moon 1.2; `v1.0/all` and `v1.2/all` for Sun/Moon) now hold one patch per file with everything folded in: Un-Nerf, catch every Pokemon, Hala's other two starters, both fossil sets, trade with yourself, the post-game (variant `all`; Sun/Moon and Ultra Sun/Ultra Moon have no opt-in rules, so `all-optin` is the same set), LEVEL255, EVTOTAL, FACILITY255, FACILITYHACKMONS (LIVE), REMATCH (LIVE; the rematch tier is min(won rematches, 5): levels 100, 100, 150, 200, 250, 255, then 255) and type-themed hackmons first-fight teams (level 255) for the captains, kahunas, Elite Four and Champion.
 
-Since 2026-12-09 the default also holds, layered in this order over the unified files: PCEVENTS (`pcevents-gen7/pcevents7.py`), the repeat gifts (`takeall-gen7/more7/more7.py`), the Ultra Wormhole legendaries of both games (`wormhole-gen7/wormhole7.py`) the other game's Ultra Beast worlds (`wormhole-gen7/ub7.py`) and the static-catch origin fix (`wormhole-gen7/origin7.py`); see their sections above. All UNTESTED in play.
+Since 2026-12-09 the default also holds, layered in this order over the unified files: PCEVENTS (`pcevents-gen7/pcevents7.py`), the repeat gifts (`takeall-gen7/more7/more7.py`), the Ultra Wormhole legendaries of both games (`wormhole-gen7/wormhole7.py`), the other game's Ultra Beast worlds (`wormhole-gen7/ub7.py`) and the static-catch origin fix (`wormhole-gen7/origin7.py`); see their sections above. All UNTESTED in play.
 
 - `exefs/code.ips` is longer than the retail `.code` (the LIVE generator region); it needs `exheader.bin.bps` (Azahar; `luma/exheader.bin.bps` for Luma). The old `code.bps` is gone.
 - Builder: `block-sources/3ds-gen6-7/builders/unify-gen7/unify7.py` (switches `--postgame`, `--blocks`, `--rematch-mode`, `--facility-mode`, `--rematch-pick`, `--rematch-source`, `--gymteams`, `--gym-level`); checks in `check7.py`, image bake check in `bake7.py`.
