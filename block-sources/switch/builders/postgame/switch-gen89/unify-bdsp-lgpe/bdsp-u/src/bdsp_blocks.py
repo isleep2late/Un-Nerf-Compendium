@@ -38,6 +38,7 @@ PCEV_NURSE_GRAPHIC = 103
 PCEV_CENTERS = 17
 PCEV_SPOTS = [(14, 8), (7, 10), (5, 10), (10, 10), (6, 7), (14, 4)]
 FLAG_RAMANAS_SWAP = 3960
+FLAG_SPEAR_SWAP = 3961
 
 # key (rematch/out json), script, retail trainer label(s), TM item id given by the leader's own script (x5 there)
 LEADERS = [
@@ -148,9 +149,10 @@ ROMFS = {
     'GYMTEAMS': ['masterdatas'],
     'PCEVENTS': ['ev_script', 'masterdatas'],
     'RAMANAS': ['ev_script'],
+    'SPEARPILLAR': ['ev_script'],
 }
 ORDER = ['STARTERS', 'BOTHOPTIONS', 'LEGENDS', 'REMATCH', 'LEVEL255', 'EVTOTAL', 'FACILITY255', 'FACILITYHACKMONS',
-         'ARCEUS', 'ROAMERS', 'GIFTS', 'GYMTEAMS', 'PCEVENTS', 'RAMANAS']
+         'ARCEUS', 'ROAMERS', 'GIFTS', 'GYMTEAMS', 'PCEVENTS', 'RAMANAS', 'SPEARPILLAR']
 ORDER_Q8 = ORDER[:8]
 REQUIRES = {'FACILITY255': ['LEVEL255']}
 EXEFS_FOLDER = {b: 'is2l-unc-' + b.lower() for b in ORDER}

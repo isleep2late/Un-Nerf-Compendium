@@ -468,6 +468,21 @@ _END()""")
     s.label(lab)['Commands'][0:0] = s.cmds(f"_IF_FLAGON_JUMP(#{F}, 'is2l_rp_other')\n_FLAG_SET(#{F})")
 
 
+def s_spear(b):
+    F = BB.FLAG_SPEAR_SWAP; t = '_LDVAL_VERSION(483, 484)'
+    for scr, lab in (('d05r0114', 'pos_ad05r0114_sppoke_retry'), ('d05r0115', 'pos_bd05r0114_sppoke_retry')):
+        s = b.script(scr)
+        s.add_label('is2l_sp_other', '_LDVAL_VERSION(484, 483)\n_RET()')
+        C = s.label(lab)['Commands']
+        at = [i for i, c in enumerate(C) if s.fmt(c) == t]
+        assert len(at) == 2, (scr, at)
+        for i in reversed(at): C[i + 1:i + 1] = s.cmds(f"_IF_FLAGON_CALL(#{F}, 'is2l_sp_other')")
+    h = b.script(HOF[0])
+    h.add_label('is2l_sp_tog', f"_IF_FLAGON_JUMP(#{F}, 'is2l_sp_tog_off')\n_FLAG_SET(#{F})\n_RET()")
+    h.add_label('is2l_sp_tog_off', f'_FLAG_RESET(#{F})\n_RET()')
+    h.insert_after(HOF[1], HOF[2], "_IF_FLAGON_CALL(#FE_D05R0114_SPPOKE_GET, 'is2l_sp_tog')")
+
+
 def patch_ev(game, K):
     b = evpatch.Bundle(retail_path(game, 'ev_script'))
     if 'STARTERS' in K: s_starters(b)
@@ -477,6 +492,7 @@ def patch_ev(game, K):
     if 'GIFTS' in K: s_gifts(b)
     if 'PCEVENTS' in K: s_pcevents(b)
     if 'RAMANAS' in K: s_ramanas(b)
+    if 'SPEARPILLAR' in K: s_spear(b)
     import tempfile
     with tempfile.NamedTemporaryFile(dir=os.environ.get('Q8TMP', '/tmp')) as f:
         b.save(f.name); return open(f.name, 'rb').read()
