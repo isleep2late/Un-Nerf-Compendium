@@ -1,8 +1,8 @@
 # UNC Switch Let's Go Pikachu / Eevee 1.0.2 source: blocks REMATCH and GIFTSBOTH (LEVEL255 is lgpe_level255.py).
 # UNTESTED DRAFT (is2l quant8 R8d). Each block is selected in ../build_q8.sh (one BLOCKS+= line per block).
-# Let's Go has Awakening Values, not EVs: there is no EVTOTAL block. It has no battle facility: no FACILITY255 /
-# FACILITYHACKMONS. Every script site below is found by content (trainer-id constants, native names, flag/object
-# hashes), never by a fixed script index or address.
+# EVTOTAL is the Awakening Value limit (lgpe_evtotal.py); FACILITY255 is the Master Trainers (facility_data).
+# Every script site below is found by content (trainer-id constants, native names, flag/object hashes), never by a
+# fixed script index or address.
 # ---------------------------------------------------------------- editable table (REMATCH)
 LADDER = [100, 100, 150, 200, 250, 255]   # level by rematch round 1..6; round 7+ uses AFTER
 AFTER = 255
