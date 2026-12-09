@@ -1,0 +1,24 @@
+{
+ "sword": {
+  "subsdk9_sha1": "5a2e6b8651ab5c5c2111f0d3cbb4ebd7864c4a62",
+  "pchtxt_sha1": "5d3c40ba4eba9ca8e4c09f48f96487ae0eb82425",
+  "amx_source_sha1": "32b9dbe07aee9ed227fe462d59dfd1851fdd98e7",
+  "amx_result_sha1": "a7fca9fac746ec252885b50946985aebfc551f9a",
+  "events": 81,
+  "site": "0x14af728",
+  "notes": [
+   "pokemoncenter: Rotomi talk case 0xba7578b2d64cc142 CALL 0xB750 -> pe_hook (0x11E50): the delivery offer, then the original handler 0xEC58"
+  ]
+ },
+ "shield": {
+  "subsdk9_sha1": "5a3db213d31ee48ba938a90ca9e049ada009c893",
+  "pchtxt_sha1": "cafb497331f31405ff5d2be35fd45031ae97a758",
+  "amx_source_sha1": "32b9dbe07aee9ed227fe462d59dfd1851fdd98e7",
+  "amx_result_sha1": "a7fca9fac746ec252885b50946985aebfc551f9a",
+  "events": 81,
+  "site": "0x14af758",
+  "notes": [
+   "pokemoncenter: Rotomi talk case 0xba7578b2d64cc142 CALL 0xB750 -> pe_hook (0x11E50): the delivery offer, then the original handler 0xEC58"
+  ]
+ }
+}

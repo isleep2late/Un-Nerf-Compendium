@@ -11,10 +11,10 @@ GAMES = {
     'shield': dict(tid='01008DB008C2C000', bid='DBDDD13845ACD2BD3FEA87F717ED7FA86C34178B'),
 }
 ALL_BLOCKS = ['FORMEPERSIST', 'NOTOWERCLAUSE', 'DYNAMAXCANDY', 'CATCHEVERY', 'DIGLETT', 'B3', 'RETURNS', 'LEVEL255', 'EVTOTAL',
-              'FACILITY255', 'FACILITYHACKMONS', 'REMATCH', 'GYMTEAMS']
+              'FACILITY255', 'FACILITYHACKMONS', 'REMATCH', 'GYMTEAMS', 'PCEVENTS', 'RECURGIFTS']
 TITLES = {'FORMEPERSIST': 'Forme', 'NOTOWERCLAUSE': 'NoClause', 'DYNAMAXCANDY': 'DynaCandy', 'CATCHEVERY': 'CatchEvery',
           'LEVEL255': 'Level255', 'EVTOTAL': 'EvTotal', 'FACILITY255': 'Fac255', 'LIVECORE': 'LiveCore',
-          'FACILITYHACKMONS': 'FacHackmon', 'REMATCH_HOOK': 'RematchHk', 'REMATCH_IDS': 'RematchIds'}
+          'FACILITYHACKMONS': 'FacHackmon', 'REMATCH_HOOK': 'RematchHk', 'REMATCH_IDS': 'RematchIds', 'PCEVENTS': 'PcEvents'}
 REQUIRES = {'FACILITY255': ['LEVEL255'], 'REMATCH': ['LEVEL255']}
 
 RM_BASE = 437
@@ -477,6 +477,45 @@ def b_gymteams(B):
             B.put('GYMTEAMS', tp, b''.join(SB.mon_bytes(m, GYM_LEVEL) for m in team))
 
 
+def read_sections(text):
+    out, title, rows, on = {}, None, [], False
+    for line in text.splitlines():
+        s = line.strip()
+        if not s or s.startswith('@nsobid') or s.startswith('@flag'):
+            continue
+        if s.startswith('@stop'):
+            break
+        if s.startswith('@enabled'):
+            on = True
+            continue
+        if on and len(s) >= 11 and ' ' in s and all(c in '0123456789ABCDEFabcdef' for c in s.split()[0]):
+            a, h = s.split(None, 1)
+            out[title].append((int(a, 16), bytes.fromhex(h.strip())))
+            continue
+        title, on = s, False
+        out[title] = []
+    return out
+
+
+def b_pcevents(B):
+    d = os.path.join(REPO, 'gen8_swsh', 'pcevents')
+    text = open(os.path.join(d, B.tid, 'exefs', 'pcevents.pchtxt')).read()
+    assert read_pchtxt(text)[0] == B.bid
+    sec = read_sections(text)
+    B.sections = [(k, sec['LiveCore'] if k == 'LIVECORE' else r) for k, r in B.sections]
+    if not any(k == 'LIVECORE' for k, _ in B.sections):
+        B.sections.append(('LIVECORE', sec['LiveCore']))
+    B.sections.append(('PCEVENTS', sec['PcEvents']))
+    B.extra_exefs['subsdk9'] = open(os.path.join(d, B.tid, 'exefs', 'subsdk9'), 'rb').read()
+    B.put_bps('PCEVENTS', 'romfs/bin/script/amx/pokemoncenter.amx', open(os.path.join(d, 'pokemoncenter.amx.bps'), 'rb').read())
+
+
+def b_recurgifts(B):
+    d = os.path.join(REPO, 'gen8_swsh', 'recur_gifts')
+    for name in ('sub_event_040', 'rigel2_sub_event_017'):
+        B.put_bps('RECURGIFTS', f'romfs/bin/script/amx/{name}.amx', open(os.path.join(d, name + '.amx.bps'), 'rb').read())
+
+
 def merged_pchtxt(B):
     out = [f'@nsobid-{B.bid}', '@flag offset_shift 0x100', '']
     for key, rows in B.sections:
@@ -522,7 +561,7 @@ STEPS = [('FORMEPERSIST', lambda B: b_exefs_default(B, 'FORMEPERSIST', 'FormePer
          ('CATCHEVERY', b_catchevery), ('DIGLETT', b_diglett), ('B3', b_b3), ('RETURNS', b_returns),
          ('LEVEL255', lambda B: b_simple(B, 'LEVEL255')), ('EVTOTAL', lambda B: b_simple(B, 'EVTOTAL')),
          ('FACILITY255', lambda B: b_simple(B, 'FACILITY255')), ('FACILITYHACKMONS', b_fh),
-         ('REMATCH', b_rematch), ('GYMTEAMS', b_gymteams)]
+         ('REMATCH', b_rematch), ('GYMTEAMS', b_gymteams), ('PCEVENTS', b_pcevents), ('RECURGIFTS', b_recurgifts)]
 
 
 def build(game, ext, blocks, out, recipe_dir, tag):
