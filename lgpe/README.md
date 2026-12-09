@@ -36,6 +36,10 @@ code never flips. PKHeX: 45 of 45 placed species/level ranges are legal with the
 and all 45 are illegal with the host version (negative control). Both patches re-applied to the clean
 1.0.2 dump: clean and result SHA-1 in `../SHA1SUMS-unc-default.txt`.
 
+## Polished Pikachu / Enhanced Eevee Un-Nerf
+
+`PolishedPikachu-EnhancedEevee/`: `lgpe_hack_unnerf.py` restores the 11 partner moves the hack weakens (it sets aside the hack's move table, so the game's own is used), and how the UNC ExeFS set is used with the hack.
+
 ## Unified UNC default (UNTESTED in game, 2026-12-09)
 
 `<Game>/<TitleID>/UNC/` holds every UNC feature for 1.0.2 in one set. Built and checked on the host only.

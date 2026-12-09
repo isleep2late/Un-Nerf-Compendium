@@ -11,4 +11,6 @@ e09e9c4a72d50f4a64649f2ad38f5c99312b6c9d  ./LetsGoPikachu/010003F003A34000/Catch
 20fd66d5f1bd7c91568f001f21f5ec997883b973  ./LetsGoPikachu/010003F003A34000/UNC/exefs/unc.pchtxt
 68c89e0ebeb42aa6b75273c6a6442f4fa0e7e71f  ./LetsGoPikachu/010003F003A34000/UNC/romfs.is2lpack
 dbae890ed605d1a6aed4beb85137cd02ee06729e  ./lgpe_catch_every.py
-9711c0ce558d923f01d1baefceb02388d17bc625  ./README.md
+8aafa0e12e2d6b116f7695b132b95c623aad718c  ./PolishedPikachu-EnhancedEevee/lgpe_hack_unnerf.py
+b6e0d229f7e1bbc7cb5eff9e736134199ab926ea  ./PolishedPikachu-EnhancedEevee/README.md
+c961c968d2922d6c3434ccebc28e04ce2efe9996  ./README.md
