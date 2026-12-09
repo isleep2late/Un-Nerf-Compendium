@@ -60,6 +60,22 @@ Write the ability id into byte `0x1E` of the Pokemon's PK3 data (outside the che
 - Link battles and trades with a custom-ability Pokemon need both players on this patched file; an unpatched game uses the normal ability and a link battle can desync. The enemy AI still guesses abilities from the species.
 - The Union Room attendant still explains the old Lv 30 rule; the text is unchanged.
 
+## Add-on blocks (in `addons/hack-46e1cbb178df/`)
+
+**UNTESTED (build gate only; nothing was booted).** Every file is made against the plain hack (SHA-1 `46e1cbb178df0bed76f703dd2148e703b409e60d`) and they stack with each other. The EVTOTAL file was added here on 2026-12-09 (the index used the FireRed file, which is the same 79 bytes; it applies to a copy of the plain hack: 11 records, size unchanged).
+
+| File | Block | Bytes | SHA-1 |
+|---|---|---|---|
+| `Pokemon Ghost Grey Version (v1.03) [FireRed].EVTOTAL.ips` | EVTOTAL | 79 | `62472d95a7a2326457df6b2b6a1234e830b2d120` |
+| `Pokemon Ghost Grey Version (v1.03) [FireRed].LEVEL255.bps` | LEVEL255 | 4177 | `e316e59bdb3e0e0d7fdc241594a384f08e688427` |
+| `ghost-grey.CHOICES.ips` | CHOICES | 308 | `723da8c66e09753cd4e75ffa198824dbc6b10d55` |
+| `ghost-grey.FACILITY255.ips` | FACILITY255 | 126 | `b43f30208902a3be3307256844f31230c8f885f5` |
+| `ghost-grey.FACILITYHACKMONS-POOL.ips` | FACILITYHACKMONS-POOL | 9026 | `748341812c4140b2caae57d843a378d866f3dd7f` |
+| `ghost-grey.FACILITYHACKMONS.ips` | FACILITYHACKMONS | 13765 | `fb94bd6e3a817b7ad2000a548834a33aafee3585` |
+| `ghost-grey.PIECES.ips` | PIECES | 614 | `83064f402782351d5d3290e71ab3f65e57b89589` |
+| `ghost-grey.REMATCH-POOL.ips` | REMATCH-POOL | 19526 | `66131652cd26dbb628445d2f4a5bf40e6aba7bd7` |
+| `ghost-grey.REMATCH.ips` | REMATCH | 16110 | `20141c8213e785ea4dc603e06f458806faf92a03` |
+
 ## Not in this beta (skipped, and why)
 
 - **Deoxys formes**: Ghost Grey changed the Deoxys stat row (6 of 12 bytes differ, DESIGN-8 3.7): not in this beta (the owner asked to skip Deoxys formes).

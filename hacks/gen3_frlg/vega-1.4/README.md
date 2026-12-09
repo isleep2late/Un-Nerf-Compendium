@@ -60,6 +60,19 @@ Write the ability id into byte `0x1E` of the Pokemon's PK3 data (outside the che
 - Link battles and trades with a custom-ability Pokemon need both players on this patched file; an unpatched game uses the normal ability and a link battle can desync. The enemy AI still guesses abilities from the species.
 - The Union Room attendant still explains the old Lv 30 rule; the text is unchanged.
 
+## Add-on blocks (in `addons/hack-3875cd9eb97a/`)
+
+**UNTESTED (build gate only; nothing was booted).** Every file is made against the plain hack (SHA-1 `3875cd9eb97ac685811cc6a054d6c5564bfef9fa`) and they stack with each other. The EVTOTAL file was added here on 2026-12-09 (the index used the FireRed file, which is the same 79 bytes; it applies to a copy of the plain hack: 11 records, size unchanged). Vega has no reachable battle facility, so there is no FACILITY255 or FACILITYHACKMONS file (see below).
+
+| File | Block | Bytes | SHA-1 |
+|---|---|---|---|
+| `Pokemon Vega Fairy Edition EX (v1.4) [FireRed].EVTOTAL.ips` | EVTOTAL | 79 | `62472d95a7a2326457df6b2b6a1234e830b2d120` |
+| `Pokemon Vega Fairy Edition EX (v1.4) [FireRed].LEVEL255.bps` | LEVEL255 | 4177 | `7607d8f41ba9939b094c77331c0dd4621f80d99c` |
+| `vega.CHOICES.ips` | CHOICES | 308 | `1ffefa4bcfa18089a6ac17e0060bc0b9aeaf69c2` |
+| `vega.PIECES.ips` | PIECES | 170 | `ab30e5ca20367cbe87bbd82a6ac79216926d8ef2` |
+| `vega.REMATCH-POOL.ips` | REMATCH-POOL | 18635 | `cc4afa89f9733d0dc7e3ce75febcba63dacadd44` |
+| `vega.REMATCH.ips` | REMATCH | 17953 | `8618db062e50882a7a80d1ef7b8fd4ef789e0d84` |
+
 ## Not in this beta (skipped, and why)
 
 - **Deoxys formes**: Vega is a fakemon region and changed the Deoxys stat row (6 of 12 bytes differ, DESIGN-8 3.7): not in this beta (the owner asked to skip Deoxys formes).
