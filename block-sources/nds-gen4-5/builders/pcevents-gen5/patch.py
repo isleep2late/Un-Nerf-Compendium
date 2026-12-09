@@ -85,6 +85,13 @@ dirs[0][2].append((b'is2l', newdir))
 fnt = build_fnt(dirs)
 
 used = struct.unpack_from('<I', d, 0x80)[0]
+regions = [used, r.fnt_off + r.fnt_len, r.fat_off + r.fat_len, r.ovt9_off + r.ovt9_len]
+regions += [struct.unpack_from('<I', d, 0x20 + 16 * k)[0] + struct.unpack_from('<I', d, 0x2c + 16 * k)[0] for k in range(2)]
+regions += [struct.unpack_from('<I', d, 0x58)[0] + struct.unpack_from('<I', d, 0x5c)[0]]
+if struct.unpack_from('<I', d, 0x68)[0]:
+    regions.append(struct.unpack_from('<I', d, 0x68)[0] + 0x23c0)
+regions += [b for a, b in (r.fat(i) for i in range(nfiles)) if b > a]
+used = max(regions)
 end = (used + 0x1ff) & ~0x1ff
 blob = bytearray()
 
