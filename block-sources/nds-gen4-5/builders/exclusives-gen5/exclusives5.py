@@ -32,6 +32,12 @@ OTHER = {"white2": "black2", "black2": "white2", "white": "black", "black": "whi
 DEBUG_FN = bytes.fromhex("38b5051c2888002805d169680e4a0020fff7eeff38bd012815d16968686a0968fff71cf86968041c686a4968fff716f8051c0648211c0022fff7daff0448024a291cfff7d5ff38bd")
 MCAVE_OFF = 0x8C
 MCAVE_END = 0xC8
+SWARMS = {
+    "black": [(16, 314, 15, 20), (19, 312, 15, 20), (22, 261, 15, 20), (24, 46, 15, 20)],
+    "white": [(16, 313, 15, 20), (19, 311, 15, 20), (22, 228, 15, 20), (24, 285, 15, 20)],
+    "black2": [(16, 314, 40, 45), (19, 312, 40, 45), (125, 122, 40, 45), (127, 166, 40, 45)],
+    "white2": [(16, 313, 40, 45), (19, 311, 40, 45), (125, 185, 40, 45), (127, 168, 40, 45)],
+}
 STATICS = {"black": [644, 642], "white": [643, 641], "black2": [380, 643], "white2": [381, 644]}
 MARK = 0x10
 GROUPS = [range(0, 12), range(12, 24), range(24, 36), range(36, 41), range(41, 46), range(46, 51), range(51, 56)]
@@ -227,6 +233,42 @@ def merge(other, own, fc):
     return out, placed, unplaced
 
 
+def place_swarms(files, loc, fc, swarms):
+    placed, unplaced = [], []
+    for where, sp, lo, hi in swarms:
+        done = False
+        for z in sorted(loc):
+            if where not in loc[z] or done:
+                continue
+            f = bytearray(files[z])
+            got = []
+            for blk in range(0, len(f), 232):
+                rng = GROUPS[0]
+                ws = {i: slot(f, blk, i) for i in rng}
+                if all(ws[i][0] == 0 for i in rng):
+                    continue
+                count = {}
+                for i in rng:
+                    if not (ws[i][0] >> 11) & MARK:
+                        k = norm(ws[i], fc)[0]
+                        count[k] = count.get(k, 0) + 1
+                pick = next((i for i in rng if ws[i][0] and not (ws[i][0] >> 11) & MARK
+                             and count[norm(ws[i], fc)[0]] > 1), None)
+                if pick is None:
+                    continue
+                got.append({"file": z, "season": blk // 232, "group": "grass", "own_slot": pick, "species": sp,
+                            "form": 0, "levels": [lo, hi], "replaced": ws[pick][0] & 0x7FF, "met": loc[z],
+                            "from": "swarm"})
+                struct.pack_into("<HBB", f, blk + 8 + 4 * pick, sp | (MARK << 11), lo, hi)
+            if got:
+                files[z] = bytes(f)
+                placed += got
+                done = True
+        if not done:
+            unplaced.append({"species": sp, "met": [where], "from": "swarm"})
+    return placed, unplaced
+
+
 def build(game, own_clean, other_clean, base, out, report, with_statics=True):
     g = GAMES[game]
     rom = Rom(base)
@@ -243,6 +285,9 @@ def build(game, own_clean, other_clean, base, out, report, with_statics=True):
     for p in placed + unplaced:
         p["met"] = loc.get(p["file"], [])
         assert p["met"] == oloc.get(p["file"], []), p
+    sw_placed, sw_unplaced = place_swarms(files, loc, fc, SWARMS[game] if with_statics else [])
+    placed += sw_placed
+    unplaced += sw_unplaced
     rom.write(g["narc"], narc_pack(files))
 
     raw, base_addr = ov_read(rom, g["field_ov"])
