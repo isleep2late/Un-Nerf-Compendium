@@ -46,7 +46,7 @@ def tree(work, rematch):
     if not os.path.isdir(t):
         shutil.copytree(BS, os.path.join(t, 'block-sources'), symlinks=True)
         shutil.copytree(rematch, os.path.join(t, 'block-sources', 'nds-gen4-5', 'builders', 'rematch'),
-                        symlinks=True, ignore=shutil.ignore_patterns('logs'))
+                        symlinks=True, ignore=shutil.ignore_patterns('logs'), dirs_exist_ok=True)
     return os.path.join(t, 'block-sources')
 
 

@@ -18,9 +18,9 @@ LIVE, gym teams) is now inside the default. The older add-ons and drafts are in 
 | | file | size | SHA-1 | CRC32 |
 |---|---|---|---|---|
 | HeartGold input | `Pokemon - HeartGold Version (USA).nds` | 134217728 | `4fcded0e2713dc03929845de631d0932ea2b5a37` | `C180A0E9` |
-| HeartGold output | `Pokemon - HeartGold Version (USA) [Un-Nerf].nds` | 134217728 | `e7455b67a793345f039d35e3c822b281c603fd58` | `7006B34E` |
+| HeartGold output | `Pokemon - HeartGold Version (USA) [Un-Nerf].nds` | 134217728 | `84a16537f2ddf23abf306c93443017e42dd51e38` | `F13BA595` |
 | SoulSilver input | `Pokemon - SoulSilver Version (USA).nds` | 134217728 | `f8dc38ea20c17541a43b58c5e6d18c1732c7e582` | `D8EA6090` |
-| SoulSilver output | `Pokemon - SoulSilver Version (USA) [Un-Nerf].nds` | 134217728 | `b302cf0f9254d89ae76753df71a0bf01635d9c76` | `CD4C7B89` |
+| SoulSilver output | `Pokemon - SoulSilver Version (USA) [Un-Nerf].nds` | 134217728 | `d89fc25198a3fa999b6d65aaae7beee5456a46c4` | `3750B524` |
 
 Both the xdelta and the BPS were re-applied to the clean dumps and give these SHA-1s.
 
@@ -40,7 +40,7 @@ Comment a line out of `STEPS` in `unified/hgss.py` and rebuild to leave that fea
 | FACILITY255 | Frontier singles/doubles at Lv 255 for both sides (multi keeps the retail rule) |
 | FACILITYHACKMONS | Frontier sets with 255 EVs in every flagged stat |
 | LIVE | REMATCH teams and Frontier sets are generated in the game (MultiBot rules) instead of baked pools |
-| PCEVENTS | the Mart deliveryman hands out the 17 English-distributed event cards the save has not received (Mew, Celebi, Jirachi, Deoxys, Darkrai, Shaymin, Heatran, Raikou/Entei/Suicune, Pikachu x2, Eevee, Crobat, Riolu, Electivire, Magmortar), real event data |
+| PCEVENTS | the Mart deliveryman hands out the 23 English-distributed event cards the save has not received (every English card, also those that shared a card ID: Mew, Celebi x3, Jirachi x2, Deoxys, Darkrai, Shaymin, Heatran, Raikou/Entei/Suicune x2, Pikachu x2, Eevee, Crobat, Riolu, Electivire, Magmortar), real event data |
 | GYMTEAMS | first-fight gym leader teams: MultiBot type-themed Hackmons teams |
 
 Post-game deliveryman and the PC event cards: the cards cover Celebi and Jirachi, so the post-game new-placement
@@ -51,6 +51,22 @@ first; once those are all received (or none is pending) he gives the post-game g
 
 255 / EV bypass: LEVEL255 and EVTOTAL are on. Levels 128-255 are drawn by the R8a display fix (static check of all 35
 sites on both games; no screen with a level above 127 has been looked at yet).
+
+## 2026-12-09 update: more of the other version, more event cards (untested)
+
+The outputs above (SHA-1 `84a16537...` HeartGold, `d89fc251...` SoulSilver; before: `e7455b67...`, `b302cf0f...`) add:
+
+- **Other version's swarms.** The swarm exclusives join the catch-every tables on the same swarm maps and slots:
+  HeartGold gets SoulSilver's MAWILE and GULPIN, SoulSilver gets HeartGold's SABLEYE and BALTOY. They are caught as
+  the other version (origin game SoulSilver in HeartGold, HeartGold in SoulSilver), like every other catch-every Pokemon.
+- **The other Embedded Tower legend.** Once the Embedded Tower event is done (`VAR_SCENE_EMBEDDED_TOWER` 4) and this
+  version's legend is caught, the other room opens: HeartGold can catch GROUDON, SoulSilver KYOGRE (both caught as the
+  other version, the same origin wrapper). The Route 47 warp follows the same rule.
+- **Every English event card.** PC events now give every English card in PKHeX's `wc4.pkl` (23), not one per card ID;
+  cards that shared an ID get a free ID (2000 and up) so the save keeps them apart.
+
+Checked: the builder runs clean from the clean dumps and both patches (xdelta and BPS) re-apply to give the SHA-1s
+above. Not checked: playing it, catching the new Pokemon, receiving the new cards.
 
 ## Building it yourself
 
