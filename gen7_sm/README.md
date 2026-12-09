@@ -249,7 +249,7 @@ The default folders (`all/`, and `update-1.2/` for Ultra Sun/Ultra Moon 1.2; `v1
 
 ## Event delivery, repeat gifts (2026-12-09, UNTESTED in play)
 
-Part of `v1.0/all` and `v1.2/all` (both games) since 2026-12-09 (local branch `local/20261209-unc-sm`). Nobody has booted it.
+Part of `v1.0/all` and `v1.2/all` (both games) since 2026-12-09 (local branch `local/20261209-unc-sm`). Only an Azahar boot smoke test was run (see below); nothing was played.
 
 * **Event delivery person (PCEVENTS)**: the Pokemon Center delivery person now has one legal event Pokemon waiting
   for you whenever you have nothing else to collect: each time the game asks how many gifts are waiting (kind 4,
@@ -272,29 +272,45 @@ Part of `v1.0/all` and `v1.2/all` (both games) since 2026-12-09 (local branch `l
   is stored as the other game's Pokemon (origin Moon in Sun / Sun in Moon, met at that game's altar), so PKHeX sees
   it as caught by the other game; and Cosmoem's version evolution checks the Pokemon's own origin, not the
   cartridge: the first Cosmog becomes this game's legendary, the second the other one (Solgaleo and Lunala in one
-  save). Cave `origin7.s`, chained on the catch-every origin wrapper.
+  save). Cave `origin7.s`, chained on the catch-every origin wrapper (it also handles the Ultra Beasts below).
 * **Master Ball again**: the take-every-choice Master Ball gift call runs twice (the game's own item gift; it adds
   and refuses on a full bag like retail).
 * Files: `features/choices.a-0-9-2.bps` (now also holds the delivery count, Type: Null, Master Ball and Cosmog
   script edits), `all/romfs_ext/a/0/9/2.bps`, `all/exefs/code.ips` (rebuilt for all four sets).
-* Still not covered: the other game's Ultra Beast pair (Sun: Pheromosa, Celesteela; Moon: Buzzwole, Kartana). Their
-  static entries are already in both games' `a/1/5/5` (indexes 52-97), but which zone script picks them per version
-  was not found in time.
+* **The other game's Ultra Beast pair** (added 2026-12-09, round 2): Sun gets Pheromosa and Celesteela, Moon gets
+  Buzzwole and Kartana, after the Looker quest. Both games carry every UB object in their zone data and the same static
+  table (`a/1/5/5` indexes 52-97); the game picks per version through two flag tables in global script 22 (`a/0/9/2`).
+  When the quest's UBs of one area are all caught, retail clears that area's post-quest flags for this game only; the
+  patch makes the same call a second time with the other game's version, so the other game's post-quest UBs of that
+  area appear too (Sun: 1 Pheromosa spot and 9 Celesteela spots; Moon: 1 Buzzwole spot and 2 Kartana spots). They come
+  from the shared static table (level, 3 perfect IVs, never shiny), at the other game's own places. On capture,
+  `origin7.s` stores them as the other game's Pokemon (origin Moon in Sun / Sun in Moon), so PKHeX sees them as caught
+  by the other game. A save that finished that quest area before the patch does not get them (the call runs on the
+  last catch of an area).
+* **Azahar boot fix** (round 2): the unified `.code` grows the code set (bss end 0x6C9000), but the game maps its CRO
+  modules at a fixed base plus the heap offset (base 0x6A3000 in 1.0, 0x6A5000 in 1.2, three literals in
+  `nn::ro`), so the first CRO landed on the grown region: Azahar logged "Trying to map to already allocated memory"
+  and LoadCRO failed. This was already the case for the unified default on main (2026-12-08). The base literals now
+  point to 0x700000 (`code7.ro_base`, checked against both grown exheaders).
+* **Boot smoke test** (Azahar, 2026-12-09, Sun 1.0 `.3ds` baked from the clean dump with `complete_unnerf.py` and
+  `v1.0/all`): before the fix the first CRO failed to map (main's files fail the same way); after it `LangSelect` loads
+  at 0x709000 and the log goes on like the clean game's (save data creation). That is all that was checked: no
+  title screen screenshot, no play. Moon and the 1.2 sets were not booted.
 * Builder: `block-sources/3ds-gen6-7/builders/pcevents-sm/` (`build_sm.py --defaults <unify defaults> --work <dir>`;
   `cards7.py` table, `code7.py` hooks, `events7.s`, `origin7.s`, `scripts7.py`).
 * Proof (static only): `ut_events7.py` runs the real hooked native in Unicorn: every card delivered once, all
   different, 0 bad. `ut_origin7.py` runs the Cosmog origin wrapper and the patched evolution check: second Cosmog
-  gets the other origin and met place, first and other species are unchanged, evolution follows the Pokemon's own
+  gets the other origin and met place, the other game's two UBs get the other origin, this game's UBs, the first Cosmog and other species are unchanged, evolution follows the Pokemon's own
   origin. Each patch round-trips on the clean files.
 
-The unified rebuild (2026-12-09) grows the LIVE extra region to 0x13000 bytes for the card table, so the `exheader.bin.bps` files changed too; use them with the new `code.ips`. The `a/0/9/2` SHA-1 in the take-every-choice table above is the file before this block. Patch files now (Sun `0004000000164800`, Moon `0004000000175E00`; v1.0 on the clean 1.0 `.code`, v1.2 on the 1.2 update `.code`; `a/0/9/2` on the base-game RomFS file):
+The unified rebuild (2026-12-09; SHA-1 below are after round 2) grows the LIVE extra region to 0x13000 bytes for the card table, so the `exheader.bin.bps` files changed too; use them with the new `code.ips`. The `a/0/9/2` SHA-1 in the take-every-choice table above is the file before this block. Patch files now (Sun `0004000000164800`, Moon `0004000000175E00`; v1.0 on the clean 1.0 `.code`, v1.2 on the 1.2 update `.code`; `a/0/9/2` on the base-game RomFS file):
 
 | File | SHA-1 |
 |---|---|
-| `azahar-mods/0004000000164800/v1.0/all/exefs/code.ips` | `f3cf69ef9ba92003c3365ffa101502ff1d17d8bc` |
-| `azahar-mods/0004000000164800/v1.2/all/exefs/code.ips` | `b1c70badc60e59a5cddedb64d5bdd10b1b4eb21e` |
-| `azahar-mods/0004000000175E00/v1.0/all/exefs/code.ips` | `a964a8aa2a8a8608b386bdb5c05fb7a8a83a2471` |
-| `azahar-mods/0004000000175E00/v1.2/all/exefs/code.ips` | `659b6be65ec58c698cbf2d951b288ba0abcd037f` |
+| `azahar-mods/0004000000164800/v1.0/all/exefs/code.ips` | `a6d8f4c958522d13c47435f6dbe2df9bdfd11a6d` |
+| `azahar-mods/0004000000164800/v1.2/all/exefs/code.ips` | `10693dec130922a41c6622c3edd7627ced1e456e` |
+| `azahar-mods/0004000000175E00/v1.0/all/exefs/code.ips` | `97f5d1a1c2d9d30e5caaffe006f38b7c5854ded9` |
+| `azahar-mods/0004000000175E00/v1.2/all/exefs/code.ips` | `44618d013f8b7c9432691cad328325f3b57f72ec` |
 | `azahar-mods/0004000000164800/v1.0/all/exheader.bin.bps` | `166731faa97c5d7688a2052b996213bffa0a328c` |
 | `azahar-mods/0004000000164800/v1.2/all/exheader.bin.bps` | `c39e4f3a3903513179a8a7b91a5ad0b7f84d4e2a` |
 | `azahar-mods/0004000000175E00/v1.0/all/exheader.bin.bps` | `f0c867adccd7c2da79f15d02c8ebcd907a182820` |
@@ -303,11 +319,11 @@ The unified rebuild (2026-12-09) grows the LIVE extra region to 0x13000 bytes fo
 | `azahar-mods/0004000000164800/v1.2/all/luma/exheader.bin.bps` | `f0cdd71abbd06e7af1d2bede18cf1b6a2f8e618f` |
 | `azahar-mods/0004000000175E00/v1.0/all/luma/exheader.bin.bps` | `15753cdc949012fa9aa0cec4b1b50b40a56fa120` |
 | `azahar-mods/0004000000175E00/v1.2/all/luma/exheader.bin.bps` | `8030c1a54dfca07b4730f358216f9d9ae83a6f35` |
-| `azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/9/2.bps` | `565148364c68e16027ddc02295146b67ce717fd4` |
-| `azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/9/2.bps` | `565148364c68e16027ddc02295146b67ce717fd4` |
-| `azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/9/2.bps` | `565148364c68e16027ddc02295146b67ce717fd4` |
-| `azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/9/2.bps` | `565148364c68e16027ddc02295146b67ce717fd4` |
-| `azahar-mods/0004000000164800/v1.0/features/choices.a-0-9-2.bps` | `4a3e2e1cc03707af02e0df0db5b09d18758f5e09` |
-| `azahar-mods/0004000000164800/v1.2/features/choices.a-0-9-2.bps` | `4a3e2e1cc03707af02e0df0db5b09d18758f5e09` |
-| `azahar-mods/0004000000175E00/v1.0/features/choices.a-0-9-2.bps` | `4a3e2e1cc03707af02e0df0db5b09d18758f5e09` |
-| `azahar-mods/0004000000175E00/v1.2/features/choices.a-0-9-2.bps` | `4a3e2e1cc03707af02e0df0db5b09d18758f5e09` |
+| `azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/9/2.bps` | `d2ee39ad8e074571b01393008818c06c772ae3aa` |
+| `azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/9/2.bps` | `d2ee39ad8e074571b01393008818c06c772ae3aa` |
+| `azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/9/2.bps` | `6476be5ce0a0df071649773264dfc434ee130909` |
+| `azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/9/2.bps` | `6476be5ce0a0df071649773264dfc434ee130909` |
+| `azahar-mods/0004000000164800/v1.0/features/choices.a-0-9-2.bps` | `e9e445328d569f7dac8fecb9ef76e08597eb4a1e` |
+| `azahar-mods/0004000000164800/v1.2/features/choices.a-0-9-2.bps` | `e9e445328d569f7dac8fecb9ef76e08597eb4a1e` |
+| `azahar-mods/0004000000175E00/v1.0/features/choices.a-0-9-2.bps` | `67d796b98c53f525ccb84c58497acef3eb93fd7f` |
+| `azahar-mods/0004000000175E00/v1.2/features/choices.a-0-9-2.bps` | `67d796b98c53f525ccb84c58497acef3eb93fd7f` |
