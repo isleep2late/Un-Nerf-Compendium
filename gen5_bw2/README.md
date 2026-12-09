@@ -11,8 +11,8 @@ There is one patch per game and nothing else to stack. `Black2_UnNerf_Pokestar.x
 
 | Game | Clean SHA-1 | Output SHA-1 | Output CRC32 | Size |
 |---|---|---|---|---|
-| Black 2 | `e51e6dfb8678a3d19dcd2a10691b96a569ca0abb` | `6030e079ef530b2350cb3757c93603c454531efd` | `6D05C331` | 289710372 |
-| White 2 | `b5d7490be7b415b8f1e672a53e978a9cc667e56a` | `c76385396fd692483e05843c15265102905faa4d` | `2416B8F7` | 289370916 |
+| Black 2 | `e51e6dfb8678a3d19dcd2a10691b96a569ca0abb` | `57bd66e118e7669fa9b504a1d23ce3926faf3080` | `FED6FC14` | 289715492 |
+| White 2 | `b5d7490be7b415b8f1e672a53e978a9cc667e56a` | `688a85d1b00255203aa8b7a997bfbe8ecfe17d6d` | `2CD98025` | 289376036 |
 
 Built in one pass from the clean dump by `block-sources/nds-gen4-5/builders/unified/bw2.py`. Each line of its `STEPS` list is one feature; remove a line to leave that feature out:
 
@@ -20,15 +20,38 @@ Built in one pass from the clean dump by `block-sources/nds-gen4-5/builders/unif
 2. `CATCH_EVERY`: the other version's wild Pokemon (below).
 3. `TAKE_ALL`: take every one-of choice and trade with yourself (below).
 4. `POSTGAME`: after the Champion, the recurring legendaries, the new-placement Victini (Liberty Garden, Lv 15), the other version's Key System keys and the City key, the gifts (`postgame/gen5/gen5_postgame.py --no-choices`). The new-placement Keldeo, Meloetta and Genesect are left out because the PC event cards give those species.
-5. `PCEVENTS`: the deliveryman in every Pokemon Center hands out the 12 English event cards (Genesect, Meloetta, Metagross, Mewtwo, Dialga, Palkia, Giratina, Keldeo, Cloyster, Ludicolo, Deoxys, Smeargle) through the game's own Mystery Gift code, once each. The table now takes the English card of each event (the earlier build picked the Italian Smeargle card).
-6. `LEVEL255`: levels to 255, experience follows the curves; the party list, summary, PC box and battle party show 3-digit levels.
-7. `EVTOTAL`: the 510 EV total is lifted.
-8. `REMATCH`: after the first Champion win, gym leaders, Elite Four and Champion rebattle with generated MultiBot-style Hackmons teams (LIVE, made in the game), team tier = wins so far (levels 100/100/150/200/250/255).
-9. `FACILITY255`: Battle Subway, Trial House and PWT singles/doubles at level 255 for both sides.
-10. `FACILITYHACKMONS`: Subway/Trial House/PWT sets generated on the fly (LIVE), 255 EVs in each flagged stat.
-11. `GYMTEAMS`: first-fight gym leader, Elite Four and Champion teams are type-themed Hackmons teams (`block-sources/shared/gymteams`).
+5. `OTHERLEGEND`: after the Champion, the other version's Dragonspiral dragon and Dreamyard Lati when this version's is in the party (below).
+6. `PCEVENTS`: the deliveryman in every Pokemon Center hands out 33 English/any-language event cards (the Black 2/White 2 list and the Black/White list) through the game's own Mystery Gift code, once each (below).
+7. `LEVEL255`: levels to 255, experience follows the curves; the party list, summary, PC box and battle party show 3-digit levels.
+8. `EVTOTAL`: the 510 EV total is lifted.
+9. `REMATCH`: after the first Champion win, gym leaders, Elite Four and Champion rebattle with generated MultiBot-style Hackmons teams (LIVE, made in the game), team tier = wins so far (levels 100/100/150/200/250/255).
+10. `FACILITY255`: Battle Subway, Trial House and PWT singles/doubles at level 255 for both sides.
+11. `FACILITYHACKMONS`: Subway/Trial House/PWT sets generated on the fly (LIVE), 255 EVs in each flagged stat.
+12. `GYMTEAMS`: first-fight gym leader, Elite Four and Champion teams are type-themed Hackmons teams (`block-sources/shared/gymteams`).
 
-The Day Care experience clamp in overlay 36 is left at its retail value so overlays 36, 166 and 330 stay byte-identical to the previous default (the capture wrapper at arm9 0x0200408C and the secure-area windows are unchanged too). Black 2 is now built from the No-Intro dump, so its Pokestar validator cave no longer sits in the arm9 secure area (the previous Black 2 default wrote 0x02004620-0x020046FF over an SDK stub at 0x02004666).
+The Day Care experience clamp in overlay 36 is left at its retail value so overlays 36, 166 and 330 stay byte-identical to the previous default. Since 2026-12-09 the capture wrapper at arm9 0x0200408C calls the static-origin code (update below). Black 2 is now built from the No-Intro dump, so its Pokestar validator cave no longer sits in the arm9 secure area (the previous Black 2 default wrote 0x02004620-0x020046FF over an SDK stub at 0x02004666).
+
+## 2026-12-09 update: the other version's legends, more event cards (untested)
+
+The outputs above (Black 2 `57bd66e1...`, White 2 `688a85d1...`; before: `6030e079...`, `c7638539...`) add:
+
+- **The other version's legends** (step OTHERLEGEND, `block-sources/nds-gen4-5/builders/exclusives-gen5/other_legend5.py`).
+  After the Champion, the re-armed battles give the other version's Pokemon when this version's is in the party:
+  Dragonspiral Tower (script file 426, level 70): Black 2 gets RESHIRAM, White 2 ZEKROM; the Dreamyard (script file 304,
+  level 68): Black 2 gets LATIAS, White 2 LATIOS. With any other party it is this version's, as before.
+- **Caught as the other version.** The capture wrapper now calls 54 bytes of Thumb code placed in a free window of the
+  arm9 secure-area filler (the builder picks a window with no SDK stub nearby). After the game writes the met data, a
+  caught RESHIRAM or LATIAS (Black 2) / ZEKROM or LATIOS (White 2) gets the other version as origin game, so PKHeX reads
+  it as that version's static encounter. The unit test `exclusives-gen5/tests/unit_static_origin.py` runs the code for
+  every game and species.
+- **33 event cards.** The deliveryman now also takes the Black/White list (Victini, Darkrai, Zoroark, Reshiram, Zekrom,
+  Mewtwo, Keldeo, Pikachu, ...). A card that only Black or White could receive comes with Black or White as origin game
+  (PKHeX reads it as received there and moved over); cards that shared a card ID get their own. The English Mewtwo
+  card (Black/White only) is back this way.
+
+Checked: the builder runs clean from the No-Intro dumps; the xdelta, nocomp xdelta and BPS re-apply to give the SHA-1s
+above; the origin code passes its unit test. Not checked: playing it, the two battles, receiving the new cards. Still not
+done: Hidden Grotto exclusives and swarms.
 
 ## Catch every Pokemon (2026-12-08, untested; step CATCH_EVERY, the output table is that step alone)
 
@@ -44,7 +67,7 @@ The default patches (`*_UnNerf_Pokestar.xdelta`, `bps/*_UnNerf_Pokestar.bps` and
 | Black 2 | `659d37ca14004cecfb8f819b3c121724970aa610` | `6D0C6EE6` | 288049760 |
 | White 2 | `77c3231565bbb13d0890f4f642fd0ee79420ca33` | `F672FFF2` | 287710304 |
 
-Checked: each patch applies to its No-Intro dump and gives the output above; both wrappers and the slot code were run from the patched ROMs in an ARM emulator; a Pokemon built for every placed species, form, map and level (min and max, Poke Ball and Ultra Ball) passes PKHeX legality as a wild Pokemon of the other version. Not checked: playing it. The top-level `.xdelta` files are now keyed to the No-Intro dumps as well (the owner's own dumps were not available). Not done: Hidden Grotto exclusives, swarms, and the Dreamyard Latios / Latias (a scripted encounter, not a wild table). The `live/` patches and the add-on rows keyed to the older default output are unchanged.
+Checked: each patch applies to its No-Intro dump and gives the output above; both wrappers and the slot code were run from the patched ROMs in an ARM emulator; a Pokemon built for every placed species, form, map and level (min and max, Poke Ball and Ultra Ball) passes PKHeX legality as a wild Pokemon of the other version. Not checked: playing it. The top-level `.xdelta` files are now keyed to the No-Intro dumps as well (the owner's own dumps were not available). Not done: Hidden Grotto exclusives and swarms (the Dreamyard Latios / Latias are in the 2026-12-09 update above). The `live/` patches and the add-on rows keyed to the older default output are unchanged.
 
 The capture wrapper is 58 bytes of Thumb code at arm9 0x0200408C-0x020040C5, in filler of the secure area between the SDK's live `svc; bx lr` stubs (the first build put it at 0x02004700, over one of those stubs; moved 2026-12-08). Boot and catch were then run on melonDS: in each game a wild native Pokemon was caught on the save's own route, and a placed exclusive was caught on a test copy that only points that route at the Route 5 table (zone data, no code change); both were read back and pass PKHeX legality with the right origin game, met location and ball.
 
