@@ -264,8 +264,17 @@ it is the game's own gift hand-over, so the game's own rules for a full party an
   runs the patched function in Unicorn on each of the four built `.code` files: 392 talks give 392 different cards,
   each byte-identical to its list entry with its bits set; a waiting card is never replaced; another caller changes
   nothing; nothing is given after the list runs out (0 bad on X 1.0, Y 1.0, X 1.5, Y 1.5). `bake6.py` baked the 1.0
-  default into copies of the clean X and Y dumps: 653 RomFS files, 28 patched, 0 bad, `.code` equal to the rows below. Not booted; PKHeX legality
-  of the delivered Pokemon rests on the cards being PKHeX's own templates and was not run.
+  default into copies of the clean X and Y dumps: 653 RomFS files, 28 patched, 0 bad, `.code` equal to the rows below.
+* **PKHeX legality (2026-12-09)**: `legal6/` (`dump.py` writes the 784 table entries, X 392 + Y 392; `Program.cs` builds
+  each with PKHeX.Core `WC6.ConvertToPKM` on a blank English X or Y save and runs `LegalityAnalysis`; result in
+  `legal6/result-pkhex.tsv`): 764 legal; the other 20 are the ten Japanese Mega Stone egg cards (card 142) in X and
+  Y, which PKHeX's own conversion gives a met date on an unhatched egg with met location 0
+  (`DateCalendarInvalidMet`); with that egg's met date left empty, as for an unhatched egg, all 20 are legal. In
+  game the egg gets its met data when it hatches.
+* **Boot smoke test (2026-12-09, Azahar, X 1.0)**: the 1.0 default baked into a copy of the clean X dump with
+  `complete_unnerf.py` boots in Azahar with the grown exheader and LIVE region: the game runs, loads `DllLangSelect`
+  and creates its save, no crash or abort in 120 seconds. The delivery girl herself was not reached (that needs a
+  save at a Pokemon Center), so the hand-over is still UNTESTED in play.
 * **Known limits**: about 392 talks to get everything. Deleting a delivered card from the album does not bring it
   back (the bit stays). A Wonder Card received for real while the album is full of delivered cards works as in retail.
 
