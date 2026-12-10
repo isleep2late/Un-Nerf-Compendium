@@ -284,7 +284,7 @@ Build 13 fixes the cause instead of walling the spots:
 - the south-edge sea (`UNNERF_SOUTH_SEA=1`): Route 19 east and west, Route 21 north-east and south and the
   Vermilion south cove, with level-100 water encounters;
 - `UNNERF_EDGE_POCKETS=0` gives build 12's walls back.
-Build with these set in the environment of `areas/mkareas.py` and then `build13.sh`.
+Build with these set in the environment of `areas/mkareas.py` and then `build13.sh` (work-folder tools, not included in the Compendium).
 
 **Files and fingerprints of build 13** (SHA-1):
 
