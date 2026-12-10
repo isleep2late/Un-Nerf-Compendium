@@ -97,6 +97,10 @@ Checked: each patch re-applied to the clean files; images baked with `complete_u
 | baked `Ultra Sun` image | `897a0ec918ae6ecd1fed99f5c8cc3a290b5ce3c3` |
 | baked `Ultra Moon` image | `a3f8d9639ae81c3491d2e685adb73d1855366079` |
 
+These rows are `all` at that point; the event delivery below changed `all` again. The current default (2026-12-09)
+baked with `complete_unnerf.py` from the clean dumps: Ultra Sun `76fc29017c739a5ce8825970270c5f110dae109a`, Ultra Moon
+`58f472b52aee08823aa2cb35bf65b1b6abc1e494` (1.0 `.code` CRC-32 `F7E1CE73` / `BDA0BDA7`, `a/0/9/2` `62850F63`).
+
 ## Event delivery (PCEVENTS, UNTESTED, 2026-12-09)
 
 Part of `all` and `update-1.2` since 2026-12-09 (code and exheader patches only). The deliveryman in every Pokemon

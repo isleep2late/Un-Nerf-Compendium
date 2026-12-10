@@ -61,6 +61,10 @@ trainer, so no trade path can use them.
 | baked Omega Ruby Rev 2 image | starts `0b34e39d` |
 | baked Alpha Sapphire Rev 2 image | starts `60ffbf5b` |
 
+These rows are `all` at that point; later sections changed `all`. The current default (2026-12-09) baked with
+`complete_unnerf.py` from the clean Rev 2 dumps: Omega Ruby `57fd9c4e3b597620fb16ed54a3467f3f89eb7057`, Alpha Sapphire
+`da56f21f6ceb34da8aecbc49fad15e5a78132a82`; current `.code` after `all`: the table in the event delivery section.
+
 ### Trade with yourself (UNTESTED, 2026-12-08)
 
 Part of `all` (new `romfs_ext/DllField.cro.bps/.ips` and story-text `.bps` files; the `a/0/1/3` rows re-hashed). Talk to an
