@@ -2,7 +2,8 @@
 # Sun / Moon
 
 The Ultra Sun / Ultra Moon Un-Nerf set (`../gen7_usum/`) carried over to Pokemon Sun and Pokemon Moon, for the
-1.0 cartridge files and for the files of the 1.2 update. Nothing here has been booted or played. Every site was
+1.0 cartridge files and for the files of the 1.2 update. Nothing here has been played; the only boots are the Azahar
+smoke tests further down (2026-12-09). Every site was
 found by masked ARM signature against the US/UM files the Compendium already ships patches for, its original bytes
 were checked, and each patch was only re-applied to its clean input and compared byte for byte with the built ROM
 (`results-logs/unnerf-untested/sm/apply.log`).

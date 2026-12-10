@@ -118,7 +118,7 @@ the `.code` rows above are the four Un-Nerf features alone.
 - **Full-file `romfs/` overrides** for Azahar are not shipped (they would be game files); use `complete_unnerf.py`.
 - **A `.cia` whose `.code` is compressed** is refused by `complete_unnerf.py` (as in OR/AS); extract and use
   `xy_unnerf.py`, or use the `.3ds`.
-- Nothing was tested in game or in an emulator.
+- Nothing was tested in game; the only emulator run is the Azahar boot smoke test further down (2026-12-09).
 
 ## Catch every Pokemon and take every choice (UNTESTED, 2026-12-08)
 
