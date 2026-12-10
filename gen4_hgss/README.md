@@ -55,6 +55,9 @@ sites on both games; no screen with a level above 127 has been looked at yet).
 ## 2026-12-09 update: more of the other version, more event cards (untested)
 
 Boot smoke test (2026-12-09, libmds headless melonDS core, no save): both outputs in the table above (HeartGold and SoulSilver) boot and reach the opening controls explanation after a few A presses. Nothing past the intro was played.
+Later the same night (same core, harness-driven, test saves): CONTINUE works on two saves and the party reads from RAM; in Ice
+Path a wild battle starts and ends with RUN (Swinub Lv21 in HeartGold, Golbat Lv22 in SoulSilver). No gift (Elm's machine, the
+Poke Mart deliveryman) was checked.
 
 The outputs above (SHA-1 `84a16537...` HeartGold, `d89fc251...` SoulSilver; before: `e7455b67...`, `b302cf0f...`) add:
 
