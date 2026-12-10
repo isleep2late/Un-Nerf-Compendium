@@ -1,6 +1,6 @@
 # Emerald — 6-Pokémon Battle Tower (singles)
 
-`emerald_6pokemon_singles.patch` lets you select and field **6 Pokémon** in the Battle Tower
+`emerald_6pokemon_full.patch` lets you select and field **6 Pokémon** in the Battle Tower
 **Singles** challenge (instead of 3), against the pret [`pokeemerald`](https://github.com/pret/pokeemerald)
 decomp. Built and verified to compile + fit the save; **needs an in-game test** (battle a Tower
 singles run with a 6-mon team).
@@ -25,10 +25,10 @@ this introduces a **separate** constant for just the player's selection and leav
 ```sh
 git clone https://github.com/pret/pokeemerald && cd pokeemerald
 # set up agbcc (or a modern arm-none-eabi toolchain) per pokeemerald INSTALL.md
-git apply ../emerald_6pokemon_singles.patch
+git apply ../emerald_6pokemon_full.patch
 make            # -> pokeemerald.gba  (a clean Emerald + 6-mon Tower singles)
 ```
-A pre-built ROM is in `patched_roms/Emerald_6Pokemon_BattleTower.gba`.
+A pre-built ROM (`patched_roms/Emerald_6Pokemon_BattleTower.gba`) is not in this repository.
 
 ## Notes / to verify in-game
 - Only **Battle Tower Singles** is bumped to 6 here. Doubles/Multi and the other facilities (Palace,

@@ -22,6 +22,8 @@ Each block is one word in `--blocks`; with none of them and without `apply.py` t
 byte for byte. The old post-game builds, caps and add-ons moved to `history/`
 (not in the catalog).
 
+The dated sections below are earlier steps of these patches: an output SHA-1 named in one of them is the output of that step, not of the patch published now (that one is in the table under "Input (exact), how to apply, output" and in `SHA1SUMS-unc-default.txt`).
+
 
 
 Status: **untested**. These patches were built from static analysis only (the pokeruby decomp's symbols and a
@@ -45,7 +47,7 @@ clean game):
 - **After the Champion, the post-game draft is part of the default.** 103 item, TM, HM, Master Ball and legendary
   flags come back on every map load; at each Hall of Fame the game gives the EON TICKET if you do not own one (the
   harbor then sails to Southern Island) and restarts the roaming Lati; Groudon or Kyogre can be fought again in the
-  Cave of Origin (details in `postgame-untested/README.md`). Ruby and Sapphire have no other ticket islands.
+  Cave of Origin (details in `history/gen3_rs/postgame-untested/README.md`). Ruby and Sapphire have no other ticket islands.
 - **A delivery man in every Pokemon Center 1F** gives one random real event Pokemon the save has not had yet (112).
 
 | Game | Output SHA-1 |
@@ -55,7 +57,7 @@ clean game):
 
 Rebuild: `block-sources/gba-gen3/builders/default/build_default.sh <game> <previous default output> <clean dump> <out> <work>`.
 It runs two lines, each of which can be commented out to leave that part out: the PC events layer
-(`builders/pcevents`) and the post-game layer (`builders/default/postgame_layer.py`, which applies `postgame-untested/<game>_Postgame_over_UnNerf.ips` and joins its
+(`builders/pcevents`) and the post-game layer (`builders/default/postgame_layer.py`, which applies `history/gen3_rs/postgame-untested/<game>_Postgame_over_UnNerf.ips` and joins its
 Mystery Gift man to the ticket man). The previous default output is the one named in the update below this one.
 
 Checked (mGBA core, scripts injected into a save): the delivery man proof passes every check on each game, every
@@ -76,8 +78,8 @@ regeneration and legendaries on this build, the Ruby/Sapphire Hall of Fame ticke
 
 | Game | Clean input (No-Intro) | Input SHA-1 | Input CRC32 | Output SHA-1 | Output CRC32 |
 |---|---|---|---|---|---|
-| Ruby | `Pokemon - Ruby Version (USA).gba` (rev 0) | `f28b6ffc97847e94a6c21a63cacf633ee5c8df1e` | `f0815ee7` | `8f5f4e5155976fc68a043140cb1808ba90fc06d4` | `fa04abfb` |
-| Sapphire | `Pokemon - Sapphire Version (USA).gba` (rev 0) | `3ccbbd45f8553c36463f13b938e833f652b793e4` | `554dedc4` | `b2a3e5a423bf1afef327c29a1941e250454ad276` | `c974edc8` |
+| Ruby | `Pokemon - Ruby Version (USA).gba` (rev 0) | `f28b6ffc97847e94a6c21a63cacf633ee5c8df1e` | `f0815ee7` | `ef1c182238064f3cd821c6c8e9c78b531ed87f2d` | `41e5ae8a` |
+| Sapphire | `Pokemon - Sapphire Version (USA).gba` (rev 0) | `3ccbbd45f8553c36463f13b938e833f652b793e4` | `554dedc4` | `f1e59da9337024373352bf1cdcbd70c0941aa999` | `3f537ebf` |
 
 Only rev 0 is supported. Rev 1 and rev 2 dumps (and European or Japanese ones) have different code addresses; check your
 dump's SHA-1 first. The IPS files do not check the input; the BPS files refuse a wrong input.
@@ -86,7 +88,7 @@ Apply with Floating IPS (`flips --apply Ruby_UnNerf.ips "Pokemon - Ruby Version 
 Rom Patcher JS or any IPS/BPS tool; the BPS files work the same way. The result must have the output SHA-1 above. The
 ROM size (16 MiB) and the cartridge header are unchanged, so no checksum fix is needed.
 
-Saves are compatible both ways with the clean game (code-only change). A clean game ignores byte `0x1E` and shows the
+Saves are compatible both ways with the clean game (code-only change; UNTESTED for the 2026-12-08 default, which also changes data such as levels past 100). A clean game ignores byte `0x1E` and shows the
 normal ability.
 
 ## What each change does (ROM offsets; Ruby = Sapphire unless both are given)
@@ -138,7 +140,7 @@ Ability box and save. Picking one of the species' own two abilities clears the o
 
 ## Untested post-game draft (2026-12-01)
 
-`postgame-untested/` holds an **UNTESTED DRAFT**, written and built but never played. Post-game for Ruby and Sapphire rev 0. It fits on the patches above (`Ruby_Postgame_over_UnNerf.ips`, `Sapphire_Postgame_over_UnNerf.ips`), on their all-choices builds in `postgame-untested/q3/`, and on the in-place pipeline builds. It boots on the mGBA core and its regeneration fires after the Champion (2026-12-08); nothing else in it was run. It has: regeneration, the Eon Ticket at the Hall of Fame, the roaming Lati, Steven, the Cave of Origin legendary, Mirage Island. Nothing above in this README changes. Read `postgame-untested/README.md` first and keep a backup of your save.
+`history/gen3_rs/postgame-untested/` holds an **UNTESTED DRAFT**, written and built but never played. Post-game for Ruby and Sapphire rev 0. It fits on the patches above (`Ruby_Postgame_over_UnNerf.ips`, `Sapphire_Postgame_over_UnNerf.ips`), on their all-choices builds in `history/gen3_rs/postgame-untested/q3/`, and on the in-place pipeline builds. It boots on the mGBA core and its regeneration fires after the Champion (2026-12-08); nothing else in it was run. It has: regeneration, the Eon Ticket at the Hall of Fame, the roaming Lati, Steven, the Cave of Origin legendary, Mirage Island. Nothing above in this README changes. Read `history/gen3_rs/postgame-untested/README.md` first and keep a backup of your save.
 
 ## Take-all choices and trading with yourself (2026-12-08, untested)
 
