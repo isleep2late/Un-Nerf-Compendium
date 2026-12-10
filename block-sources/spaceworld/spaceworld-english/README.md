@@ -16,7 +16,7 @@ The builders are in `../builders/` (paths there mirror the work folders under un
 
 ## Decomp overlay
 
-- `pokegold-spaceworld-en/`: upstream https://github.com/pokegold-spaceworld-en/pokegold-spaceworld-en at f4abc3d4f5fcd7d4b66cde2d0fcae13a5a6566a3. 12 files staged whole in `pokegold-spaceworld-en/overlay/`, 2 as minimal diffs in `pokegold-spaceworld-en/overlay-patches/`, 0 deleted upstream files listed in `pokegold-spaceworld-en/overlay-deleted/`, 1 left out.
+- `pokegold-spaceworld-en/`: upstream https://github.com/pokegold-spaceworld-en/pokegold-spaceworld-en at f4abc3d4f5fcd7d4b66cde2d0fcae13a5a6566a3. 14 files staged whole in `pokegold-spaceworld-en/overlay/`, 2 as minimal diffs in `pokegold-spaceworld-en/overlay-patches/`, 0 deleted upstream files listed in `pokegold-spaceworld-en/overlay-deleted/`, 1 left out.
 
 ## Builder files that name this game
 

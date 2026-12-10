@@ -16,7 +16,7 @@ The builders are in `../builders/` (paths there mirror the work folders under un
 
 ## Decomp overlay
 
-- `pocketrgb-en/`: upstream https://github.com/Dracrius/pocketrgb-en at 5ca726479830da61dc03b86513f7b4411756d848. 88 files staged whole in `pocketrgb-en/overlay/`, 0 as minimal diffs in `pocketrgb-en/overlay-patches/`, 0 deleted upstream files listed in `pocketrgb-en/overlay-deleted/`, 0 left out.
+- `pocketrgb-en/`: upstream https://github.com/Dracrius/pocketrgb-en at 5ca726479830da61dc03b86513f7b4411756d848. 150 files staged whole in `pocketrgb-en/overlay/`, 0 as minimal diffs in `pocketrgb-en/overlay-patches/`, 0 deleted upstream files listed in `pocketrgb-en/overlay-deleted/`, 0 left out.
 
 ## Builder files that name this game
 
