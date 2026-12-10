@@ -1050,6 +1050,31 @@ def game_sites(g, build_dir, modes=None):
     return G, fam, clean, bases, out, pg, {"source": reb["schema"], "rematch_json": reb.get("seed"), "facility_seed": fac.get("seed")}
 
 
+def other_caves(fam):
+    """The code caves the other default layers own in this game (catch-every: exclusives.py CAVE/CAVE_MAX; event
+    islands: events.py CAVE, 0x1000 long), read from those builders' sources. The blocks must not write over them:
+    in the 2026-12-08 Emerald default the LEVEL255 table did, and the game gave no Pokemon."""
+    import ast
+    root = os.path.normpath(os.path.join(HERE, "..", ".."))
+    found = []
+    for rel, size_name, size in (("exclusives/exclusives.py", "CAVE_MAX", 0x400), ("events/events.py", None, 0x1000)):
+        p = os.path.join(root, rel)
+        if not os.path.exists(p):
+            print("other_caves: %s not found, cave check skipped for it" % p, file=sys.stderr)
+            continue
+        txt = open(p).read()
+        m = re.search(r"^CAVE = (\{[^\n]*\})", txt, re.M)
+        if not m:
+            raise Q7Error("other_caves: no CAVE table in %s" % rel)
+        if size_name:
+            mm = re.search(r"^%s = (0x[0-9A-Fa-f]+|\d+)" % size_name, txt, re.M)
+            size = int(mm.group(1), 0) if mm else size
+        caves = ast.literal_eval(m.group(1))
+        if fam in caves:
+            found.append((caves[fam] - GBA, caves[fam] - GBA + size, rel))
+    return found
+
+
 def main(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument("games", nargs="+")
@@ -1071,6 +1096,11 @@ def main(argv):
         try:
             G, fam, clean, bases, out, pg, src = game_sites(g, a.build, modes)
             chosen = [s for b in BLOCK_ORDER if b in blocks for s in out[b]["sites"]]
+            for lo, hi, who in other_caves(fam):
+                for s in chosen:
+                    if s["off"] < hi and lo < s["off"] + len(s["post"]):
+                        raise Q7Error("%s: %s (0x%06X, %d bytes) overlaps the %s cave 0x%06X-0x%06X" % (
+                            g, s.get("what", s.get("func")), s["off"], len(s["post"]), who, lo, hi))
             res = {}
             for bk, base in bases.items():
                 rom = apply_sites(base, chosen)

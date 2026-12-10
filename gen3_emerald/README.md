@@ -21,6 +21,16 @@ Checked on the mGBA core, driven by a test harness: in a new game the first pick
 wild encounter on Route 101 starts (Zigzagoon, level 2). Not checked: catching, the ticket man, Faraway Island, anything
 on hardware. Everything else below is as untested as before.
 
+Rebuilt from the sources and checked again the same night. `q7.py` run fresh from this repository (all five blocks,
+LIVE) gives the same blocks IPS as before; laid over the previous default with the two caves at their new addresses and
+followed by `apply.py emerald`, it gives exactly `3914e4efc37312ab51d8b075024b2c6279c6ab4c`, the output of the IPS and BPS
+here, and none of its records lands on bytes an earlier layer changed. `q7.py` now refuses a block whose bytes overlap
+the catch-every cave (`exclusives.py`) or the event-islands cave (`events.py`); with the old addresses it stops with
+"extended experience table (0xE4C000, 6148 bytes) overlaps the exclusives/exclusives.py cave". One new game on the clean
+dump patched with the IPS here (mGBA core, harness-driven): the first pick from Birch's bag gives TORCHIC (party 1), the
+Zigzagoon battle runs to its end, a scripted `givemon` then gives twice in the same game (party 2, then 3), and a random
+wild encounter in Route 101's grass (POOCHYENA, level 3) starts, is fought to the end and returns to the field.
+
 ## 2026-12-08: one unified default patch (untested)
 
 The default patch is now the only patch for this game: `3_Emerald_Full_Hackmons_v3.ips` (IPS from the clean dump) and its `bps/` form. On top of
