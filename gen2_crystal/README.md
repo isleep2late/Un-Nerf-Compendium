@@ -23,7 +23,7 @@ trade with yourself, catch every Pokemon, the post-game, the event delivery man,
 Each block is one `DEF` line in `includes.asm` (`UNC_LEVEL255`, `UNC_REMATCH`, `UNC_REMATCH_LIVE`, `UNC_GYMTEAMS`,
 `UNC_FACILITY255`, `UNC_FACILITY255_ROOM`, `UNC_FACILITYHACKMONS`, `UNC_FACILITYHACKMONS_LIVE`). With those lines
 commented out the build is the previous default byte for byte. `block-sources/unified-g123/build.sh <out>` rebuilds
-every Gen 1 and Gen 2 tree. The old post-game builds, caps and add-ons moved to `history/` (not in the catalog).
+every Gen 1 and Gen 2 tree on the build PC (it reads the pret clones, rgbds 0.6.1 and the Gold/Silver livegen tables from local paths named at its top; the tables are not in the Compendium). The old post-game builds, caps and add-ons moved to `history/` (not in the catalog). The SHA-1 of every patch file, with its clean input and its result, is in `SHA1SUMS-unc-default.txt` at the top of the Compendium. Output hashes in the older sections below are the builds of their dates.
 
 
 ## 2026-12-08 update: the post-game is part of the default (untested)
@@ -117,7 +117,7 @@ The default patches here are now rebuilt from `block-sources/gb-gen2/crystal/pok
 REMATCH and the facility blocks left out) on the pret commit in its `UPSTREAM.txt`. They still contain everything
 below, plus:
 
-- **Every Elm's lab starter ball can be taken.** After your first pick the other two balls ask "Take it?". A full
+- **Every Elm's lab starter ball can be taken.** After your first pick the other two balls ask Elm's own question for that Pokemon (for example "TOTODILE, the water POKeMON?"; seen in an emulator 2026-12-09 on Crystal 1.0 and 1.1, all three taken). A full
   party sends the Pokemon to the PC box; a full box refuses and the ball stays.
 - **Bill's EEVEE can be taken 5 times** (Goldenrod, Bill's family house), with the same party/box rule.
 - **Trading with yourself.** Talk to the trade receptionist upstairs in any Pokemon Center. With a link cable and a
@@ -137,7 +137,7 @@ below, plus:
 
 Checked: each patch applies to its clean input and gives the output above; the ROM assembles and links, and every
 byte of the earlier build 4 patch is still in it (only the header checksums differ). Not checked: playing it. The
-sizes, hashes and offsets further down describe build 4. The `postgame-untested/` patches and the add-ons are unchanged
+sizes, hashes and offsets further down describe build 4, except the tables in "Files" and "Input (exact), how to apply, output", which are the current patches. The `history/gen2_crystal/postgame-untested/` patches and the add-ons are unchanged
 and are still built over build 4.
 
 
@@ -166,17 +166,17 @@ identical to the clean game. An automated tester then played Gold and Crystal 1.
 
 | File | For | What |
 |---|---|---|
-| `Crystal_UnNerf.ips` | Crystal 1.0 | everything above, IPS (615 bytes, 25 records) |
+| `Crystal_UnNerf.ips` | Crystal 1.0 | everything above, IPS (154826 bytes, 1627 records) |
 | `bps/Crystal_UnNerf.bps` | Crystal 1.0 | the same change as a BPS (checks the input CRC32) |
-| `Crystal11_UnNerf.ips` | Crystal 1.1 | everything above, IPS (616 bytes, 25 records) |
+| `Crystal11_UnNerf.ips` | Crystal 1.1 | everything above, IPS (154827 bytes, 1627 records) |
 | `bps/Crystal11_UnNerf.bps` | Crystal 1.1 | the same change as a BPS (checks the input CRC32) |
 
 ## Input (exact), how to apply, output
 
 | Game | Clean input (No-Intro) | Input SHA-1 | Input CRC32 | Output SHA-1 | Output CRC32 |
 |---|---|---|---|---|---|
-| Crystal 1.0 | `Pokemon - Crystal Version (USA, Europe).gbc` | `f4cd194bdee0d04ca4eac29e09b8e4e9d818c133` | `ee6f5188` | `a978a288b70476645d687ed4cfb13eeac0fd8c65` | `e870d884` |
-| Crystal 1.1 | `Pokemon - Crystal Version (USA, Europe) (Rev 1).gbc` | `f2f52230b536214ef7c9924f483392993e226cfb` | `3358e30a` | `2349027aacaeb846eb7e8695c49cb472fb53d15a` | `8b90fcde` |
+| Crystal 1.0 | `Pokemon - Crystal Version (USA, Europe).gbc` | `f4cd194bdee0d04ca4eac29e09b8e4e9d818c133` | `ee6f5188` | `9e11d3aed7713c19219b29d3e7f7b81d64bc2109` | `0283a517` |
+| Crystal 1.1 | `Pokemon - Crystal Version (USA, Europe) (Rev 1).gbc` | `f2f52230b536214ef7c9924f483392993e226cfb` | `3358e30a` | `da2ca1443cb962b5dbefcef51e823b6595807695` | `0ab6a265` |
 
 Check your dump's SHA-1 first; other regions and revisions are not supported. The IPS files do not check the input; the
 BPS files refuse a wrong input. Apply with Floating IPS, Lunar IPS, Rom Patcher JS or any IPS/BPS tool. The result must
@@ -323,4 +323,4 @@ Pokemon.
 
 ## Untested post-game draft (2026-12-01)
 
-`postgame-untested/` holds an **UNTESTED DRAFT**, written and built but never played. Post-game for Crystal 1.0 and 1.1 (on top of build 4, from the clean dump): TMs, vitamins and gifts come back, Lugia/Ho-Oh and the roaming beasts come back, the GS Ball chain repeats, Tin Tower Suicune. Nothing above in this README changes. Read `postgame-untested/README.md` first and keep a backup of your save.
+`history/gen2_crystal/postgame-untested/` (at the top of the Compendium) holds an **UNTESTED DRAFT**, written and built but never played. Post-game for Crystal 1.0 and 1.1 (on top of build 4, from the clean dump): TMs, vitamins and gifts come back, Lugia/Ho-Oh and the roaming beasts come back, the GS Ball chain repeats, Tin Tower Suicune. Nothing above in this README changes. Read `history/gen2_crystal/postgame-untested/README.md` first and keep a backup of your save.

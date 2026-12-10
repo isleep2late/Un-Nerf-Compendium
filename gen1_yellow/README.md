@@ -7,7 +7,7 @@
 The "Trade by yourself?" question in the Cable Club answered itself: the menu's auto-answer counter
 (`wMenuJoypadPollCount`) was still set from the link check. It is now cleared before the YES / NO box
 (`engine/link/unnerf_self_trade.asm` in this game's overlay under `block-sources/gb-gen1/`), and the patches were
-rebuilt. Current SHA-1 values of every patch, input and result are in `SHA1SUMS.txt` in this folder. Not played in this game; the same one-line fix was checked in an emulator on Red (see `gen1_rb/README.md`).
+rebuilt. Current SHA-1 values of every patch, input and result are in `SHA1SUMS.txt` in this folder. Output hashes in the older sections below are the builds of their dates. Not played in this game; the same one-line fix was checked in an emulator on Red (see `gen1_rb/README.md`).
 
 ## 2026-12-08: one unified default patch (untested)
 
@@ -24,8 +24,8 @@ trade with yourself, catch every Pokemon, the post-game, the event delivery man)
 - Gen 1 has no 510 EV total and no battle facility, so EVTOTAL, FACILITY255 and FACILITYHACKMONS do not apply.
 
 Each block is one `DEF` line in the switch file (`DEF UNC_LEVEL255`, `DEF UNC_REMATCH`, `DEF UNC_REMATCH_LIVE`,
-`DEF UNC_GYMTEAMS`). With those four lines commented out the build is the previous default byte for byte.
-`block-sources/unified-g123/build.sh <out>` rebuilds every Gen 1 and Gen 2 tree. The old post-game builds, caps and
+`DEF UNC_GYMTEAMS`). With those four lines commented out the blocks are left out (written on 2026-12-08; the 2026-12-09 changes were built in afterwards, and the build without them was not compared byte for byte with a published default since).
+`block-sources/unified-g123/build.sh <out>` rebuilds every Gen 1 and Gen 2 tree on the build PC (it reads the pret clones, rgbds 0.6.1 and the Gold/Silver livegen tables from local paths named at its top; the tables are not in the Compendium). The old post-game builds, caps and
 add-ons moved to `history/` (not in the catalog).
 
 
@@ -103,19 +103,19 @@ Already in build 16: the EEVEE and CLEFAIRY lab balls, both Mt. Moon fossils and
 | Yellow | `4453b6c80118ae99b60913d31ff54753b0f7b51c` | `5C7DC43A` |
 
 Checked: each patch applies to its clean input and gives the output above; the ROM assembles and links. Not checked:
-playing it. The LEVEL255 / REMATCH add-ons in `addons/` are still built over build 16 (`bf24678b...`) and
-do not apply over this ROM until they are rebuilt; the build 16 patches in `postgame-untested/b16/` are unchanged.
+playing it. The LEVEL255 / REMATCH add-ons in `history/addons/` are still built over build 16 (`bf24678b...`) and
+do not apply over this ROM until they are rebuilt; the build 16 patches in `history/gen1_yellow/postgame-untested/b16/` are unchanged.
 Older hashes and sizes further down describe earlier builds.
 
 ## Default since 2026-12-07: build 16 replaces build 4
 
 Until 2026-12-07 this folder held build 4 (880-byte IPS, output `e504570d...`). Build 16, which was the newest draft in
-`postgame-untested/b16/`, is now the default: it is build 4 plus everything in builds 5 to 16 below, including the
-EEVEE and CLEFAIRY balls in Professor Oak's lab. The patch here and `postgame-untested/b16/` give the same ROM byte for
+`history/gen1_yellow/postgame-untested/b16/`, is now the default: it is build 4 plus everything in builds 5 to 16 below, including the
+EEVEE and CLEFAIRY balls in Professor Oak's lab. The patch here and `history/gen1_yellow/postgame-untested/b16/` give the same ROM byte for
 byte (output SHA-1 `bf24678b...`). It was rebuilt from the Compendium's own source overlay
 (`block-sources/gb-gen1/yellow/pokeyellow/overlay/` with the LEVEL255, REMATCH and PC events add-ons left out) on pret
 pokeyellow `b452f2ab`, whose unmodified build reproduces the clean dump. The Yellow add-on blocks in
-`addons/pokemon-yellow-usa-europe-1-0-bf24678b/` are built over this same ROM.
+`history/addons/pokemon-yellow-usa-europe-1-0-bf24678b/` are built over this same ROM.
 
 **The lab balls, checked on an emulator core (libmgx, by key presses) on 2026-12-07** from a new game on the patched
 ROM: Oak's intro, the rival takes EEVEE, the player gets PIKACHU; both balls stay on the table. Pressing A on the
@@ -284,7 +284,7 @@ Build 13 fixes the cause instead of walling the spots:
 - the south-edge sea (`UNNERF_SOUTH_SEA=1`): Route 19 east and west, Route 21 north-east and south and the
   Vermilion south cove, with level-100 water encounters;
 - `UNNERF_EDGE_POCKETS=0` gives build 12's walls back.
-Build with these set in the environment of `areas/mkareas.py` and then `build13.sh`.
+Build with these set in the environment of `areas/mkareas.py` and then `build13.sh` (work-folder tools, not included in the Compendium).
 
 **Files and fingerprints of build 13** (SHA-1):
 
@@ -670,14 +670,14 @@ build 8 (none were found there). After the Hall of Fame that Glitch City has the
 
 | File | For | What |
 |---|---|---|
-| `Yellow_UnNerf.ips` | Yellow | everything above, IPS (18895 bytes, 781 records) |
+| `Yellow_UnNerf.ips` | Yellow | everything above, IPS (61461 bytes, 412 records) |
 | `bps/Yellow_UnNerf.bps` | Yellow | the same change as a BPS (checks the input CRC32) |
 
 ## Input (exact), how to apply, output
 
 | Game | Clean input (No-Intro) | Input SHA-1 | Input CRC32 | Output SHA-1 | Output CRC32 |
 |---|---|---|---|---|---|
-| Yellow | `Pokemon - Yellow Version - Special Pikachu Edition (USA, Europe) (CGB+SGB Enhanced).gb` | `cc7d03262ebfaf2f06772c1a480c7d9d5f4a38e1` | `7d527d62` | `bf24678b7198b9141d67be4252d05c74b52a80b0` | `4b57d6fd` |
+| Yellow | `Pokemon - Yellow Version - Special Pikachu Edition (USA, Europe) (CGB+SGB Enhanced).gb` | `cc7d03262ebfaf2f06772c1a480c7d9d5f4a38e1` | `7d527d62` | `fe9b799d6834a1d76fed4b7d28f9117c3329b865` | `b4e51176` |
 
 Check your dump's SHA-1 first; other regions and revisions are not supported. The IPS files do not check the input; the
 BPS files refuse a wrong input. Apply with Floating IPS, Lunar IPS, Rom Patcher JS or any IPS/BPS tool. The result must
@@ -1030,5 +1030,5 @@ warp), link play and trades.
 
 ## Post-game drafts folder
 
-`postgame-untested/` keeps the earlier drafts (build 11 at its top, builds 14, 15 and 16 in their own folders) for
-reference. Build 16 there is the same as the default patch in this folder.
+`history/gen1_yellow/postgame-untested/` (at the top of the Compendium) keeps the earlier drafts (build 11 at its top, builds 14, 15 and 16 in their own folders) for
+reference. Build 16 there is the build the default patch in this folder was built on; the default has had blocks added since (see the dated sections above).

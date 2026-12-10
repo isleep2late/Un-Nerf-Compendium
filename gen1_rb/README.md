@@ -7,7 +7,7 @@
 The "Trade by yourself?" question in the Cable Club answered itself: the menu's auto-answer counter
 (`wMenuJoypadPollCount`) was still set from the link check. It is now cleared before the YES / NO box
 (`engine/link/unnerf_self_trade.asm` in this game's overlay under `block-sources/gb-gen1/`), and the patches were
-rebuilt. Current SHA-1 values of every patch, input and result are in `SHA1SUMS.txt` in this folder.
+rebuilt. Current SHA-1 values of every patch, input and result are in `SHA1SUMS.txt` in this folder. Output hashes in the older sections below are the builds of their dates.
 
 Checked 2026-12-09 in the libmgx emulator on Red_UnNerf (result 6c977005): new game, fly to Viridian City, three talks
 with the delivery man (three different events, Stadium ones with OT STADIUM and ID 2000), then the Cable Club
@@ -29,8 +29,8 @@ trade with yourself, catch every Pokemon, the post-game, the event delivery man)
 - Gen 1 has no 510 EV total and no battle facility, so EVTOTAL, FACILITY255 and FACILITYHACKMONS do not apply.
 
 Each block is one `DEF` line in the switch file (`DEF UNC_LEVEL255`, `DEF UNC_REMATCH`, `DEF UNC_REMATCH_LIVE`,
-`DEF UNC_GYMTEAMS`). With those four lines commented out the build is the previous default byte for byte.
-`block-sources/unified-g123/build.sh <out>` rebuilds every Gen 1 and Gen 2 tree. The old post-game builds, caps and
+`DEF UNC_GYMTEAMS`). With those four lines commented out the blocks are left out (written on 2026-12-08; the 2026-12-09 changes were built in afterwards, and the build without them was not compared byte for byte with a published default since).
+`block-sources/unified-g123/build.sh <out>` rebuilds every Gen 1 and Gen 2 tree on the build PC (it reads the pret clones, rgbds 0.6.1 and the Gold/Silver livegen tables from local paths named at its top; the tables are not in the Compendium). The old post-game builds, caps and
 add-ons moved to `history/` (not in the catalog).
 
 
@@ -124,17 +124,17 @@ Already in build 16: all three starter balls, both Mt. Moon fossils and both Fig
 | Blue | `b48744f9eff94066024b499684f8a9858d494448` | `F49CD0B5` |
 
 Checked: each patch applies to its clean input and gives the output above; the ROM assembles and links. Not checked:
-playing it. The LEVEL255 / REMATCH add-ons in `addons/` are still built over build 16 (`ffb93427...`, `8cf3b30f...`) and
-do not apply over this ROM until they are rebuilt; the build 16 patches in `postgame-untested/b16/` are unchanged.
-Older hashes and sizes further down describe earlier builds.
+playing it. The LEVEL255 / REMATCH add-ons in `history/addons/` are still built over build 16 (`ffb93427...`, `8cf3b30f...`) and
+do not apply over this ROM until they are rebuilt; the build 16 patches in `history/gen1_rb/postgame-untested/b16/` are unchanged.
+Older hashes and sizes further down describe earlier builds, except the tables in "Files" and "Input (exact), how to apply, output", which are the current patches.
 
 ## Default since 2026-12-08: build 16 replaces build 4
 
 Until 2026-12-08 this folder held build 4 (826-byte IPS, Red output `4719f60e...`, Blue output `3b1f69cc...`). Build 16,
-the newest draft in `postgame-untested/b16/`, is now the default: it is build 4 plus the post-game of builds 5 to 11
-(see `postgame-untested/README.md`), all three starter balls in Professor Oak's lab, both Mt. Moon fossils, both
+the newest draft in `history/gen1_rb/postgame-untested/b16/`, is now the default: it is build 4 plus the post-game of builds 5 to 11
+(see `history/gen1_rb/postgame-untested/README.md`), all three starter balls in Professor Oak's lab, both Mt. Moon fossils, both
 Fighting Dojo balls, and every gift Pokemon, both fossils and the Old Amber given again each time their map is entered
-after the Hall of Fame. The patches here and `postgame-untested/b16/` give the same ROM byte for byte (Red output
+after the Hall of Fame. The patches here and `history/gen1_rb/postgame-untested/b16/` give the same ROM byte for byte (Red output
 SHA-1 `ffb93427...`, CRC-32 `DD77BA59`; Blue output SHA-1 `8cf3b30f...`, CRC-32 `A2D4D52A`). The IPS files were made
 from the b16 BPS output against a clean build of pret pokered `ba9c0568`, which reproduces the clean dumps.
 Not checked for this promotion (the owner waived testing): playing the game on this build.
@@ -213,17 +213,17 @@ Saffron City and Lavender Town edges; Lance's room (the side chamber); one block
 
 | File | For | What |
 |---|---|---|
-| `Red_UnNerf.ips` | Red | everything above, IPS (826 bytes, 25 records) |
+| `Red_UnNerf.ips` | Red | everything above, IPS (59334 bytes, 384 records) |
 | `bps/Red_UnNerf.bps` | Red | the same change as a BPS (checks the input CRC32) |
-| `Blue_UnNerf.ips` | Blue | everything above, IPS (826 bytes, 25 records) |
+| `Blue_UnNerf.ips` | Blue | everything above, IPS (59329 bytes, 383 records) |
 | `bps/Blue_UnNerf.bps` | Blue | the same change as a BPS (checks the input CRC32) |
 
 ## Input (exact), how to apply, output
 
 | Game | Clean input (No-Intro) | Input SHA-1 | Input CRC32 | Output SHA-1 | Output CRC32 |
 |---|---|---|---|---|---|
-| Red | `Pokemon - Red Version (USA, Europe) (SGB Enhanced).gb` | `ea9bcae617fdf159b045185467ae58b2e4a48b9a` | `9f7fdd53` | `4719f60ec6fe1f0785dce0477d378ac14a41a182` | `052cb98d` |
-| Blue | `Pokemon - Blue Version (USA, Europe) (SGB Enhanced).gb` | `d7037c83e1ae5b39bde3c30787637ba1d4c48ce2` | `d6da8a1a` | `3b1f69cc4ecf8452d03a11acec69620c5e39119f` | `28510095` |
+| Red | `Pokemon - Red Version (USA, Europe) (SGB Enhanced).gb` | `ea9bcae617fdf159b045185467ae58b2e4a48b9a` | `9f7fdd53` | `6c977005690b5d057115e7ce8bd426050a4b04ce` | `1e74671e` |
+| Blue | `Pokemon - Blue Version (USA, Europe) (SGB Enhanced).gb` | `d7037c83e1ae5b39bde3c30787637ba1d4c48ce2` | `d6da8a1a` | `33fbfe5999622759e1f7d78c5ef6c990c063e7f0` | `05c230d0` |
 
 Check your dump's SHA-1 first; other regions and revisions are not supported. The IPS files do not check the input; the
 BPS files refuse a wrong input. Apply with Floating IPS, Lunar IPS, Rom Patcher JS or any IPS/BPS tool. The result must
@@ -305,4 +305,4 @@ Source: Bulbapedia, "List of PCNY event Pokemon distributions in Generation II".
 
 ## Untested post-game draft (2026-12-01)
 
-`postgame-untested/` holds an **UNTESTED DRAFT**, written and built but never played. Un-Nerf build 11 for Red and Blue from the clean dump: Professor Oak battle, post-game areas with level 100 encounters, regenerating TMs and items, the Master Ball again, legendaries and both Snorlax again, Glitch City through Bill's capsules with a safe MissingNo. An automated emulator suite passed; no person has played it. Nothing above in this README changes. Read `postgame-untested/README.md` first and keep a backup of your save.
+`history/gen1_rb/postgame-untested/` (at the top of the Compendium) holds an **UNTESTED DRAFT**, written and built but never played. Un-Nerf build 11 for Red and Blue from the clean dump: Professor Oak battle, post-game areas with level 100 encounters, regenerating TMs and items, the Master Ball again, legendaries and both Snorlax again, Glitch City through Bill's capsules with a safe MissingNo. An automated emulator suite passed; no person has played it. Nothing above in this README changes. Read `history/gen1_rb/postgame-untested/README.md` first and keep a backup of your save.

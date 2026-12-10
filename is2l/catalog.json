@@ -17,11 +17,11 @@
       "files": [
         {
           "path": "gen3_emerald/3_Emerald_Full_Hackmons_v3.ips",
-          "sha256": "05b6f86f0b87c9667fdab0bb120705a280efa12c9d12bafcfda658812860f466",
-          "size": 56149,
+          "sha256": "c35744d1452b4e9993c8f4353803daa8bd412c03f3f6b3d5f3f469979b7e101b",
+          "size": 60017,
           "result": {
-            "sha1": "1502df33f69297678645fd23298573837128a816",
-            "crc32": "ABB879E6",
+            "sha1": "3914e4efc37312ab51d8b075024b2c6279c6ab4c",
+            "crc32": "ED414F41",
             "size": 16777216
           },
           "target": "rom",
@@ -33,11 +33,11 @@
         },
         {
           "path": "gen3_emerald/bps/Emerald_UnNerf_Full.bps",
-          "sha256": "de9e40aac736ba565aa4c1f6ef173d099f377722e20858d972443a099ff9c519",
-          "size": 56661,
+          "sha256": "9adcd44bd79cfbbaa400f07fdbeb86f451e37e35ba349d2c3e15145182c00708",
+          "size": 57470,
           "result": {
-            "sha1": "1502df33f69297678645fd23298573837128a816",
-            "crc32": "ABB879E6",
+            "sha1": "3914e4efc37312ab51d8b075024b2c6279c6ab4c",
+            "crc32": "ED414F41",
             "size": 16777216
           },
           "target": "rom",

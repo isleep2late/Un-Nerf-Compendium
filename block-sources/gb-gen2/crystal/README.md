@@ -16,7 +16,7 @@ The builders are in `../builders/` (paths there mirror the work folders under un
 
 ## Decomp overlay
 
-- `pokecrystal/`: upstream https://github.com/pret/pokecrystal.git at 9ce4c4e5068ffdf56e23ca3d8dc9178b2465d482. 51 files staged whole in `pokecrystal/overlay/`, 1 as minimal diffs in `pokecrystal/overlay-patches/`, 0 deleted upstream files listed in `pokecrystal/overlay-deleted/`, 3 left out.
+- `pokecrystal/`: upstream https://github.com/pret/pokecrystal.git at 9ce4c4e5068ffdf56e23ca3d8dc9178b2465d482. 99 files staged whole in `pokecrystal/overlay/`, 1 as minimal diffs in `pokecrystal/overlay-patches/`, 0 deleted upstream files listed in `pokecrystal/overlay-deleted/`, 3 left out.
 
 ## Builder files that name this game
 

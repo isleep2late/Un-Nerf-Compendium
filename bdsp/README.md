@@ -17,15 +17,15 @@ hardware (Atmosphère LayeredFS).
 ## What's in here
 
 ```
-NoTowerClause_BrilliantDiamond/exefs/
-    94CEAE325C205C4B9D6F7235552F28FD.ips   (IPS32, 8 records)
-    noclause.pchtxt                        (IPSwitch pchtxt, self-IDs via @nsobid)
-NoTowerClause_ShiningPearl/exefs/
+BrilliantDiamond/exefs/
+    94CEAE325C205C4B9D6F7235552F28FD.ips   (IPS32, the unified default: see "Unified UNC default" below)
+    noclause.pchtxt                        (IPSwitch pchtxt, the 8 clause edits alone, self-IDs via @nsobid)
+ShiningPearl/exefs/
     38F59CBDA2EB9C44B72F94C4D25935A2.ips
     noclause.pchtxt
-bdsp_tower_clause_repatch.py               (regenerate for any game version)
-re_tools/                                  (RE tooling: NSP/NSO extractors, disasm, clean masterdatas)
-SaveData_ShiningPearl_converted.bin        (helper: a BD save converted to SP, see "Saves" below)
+bdsp_tower_clause_repatch.py               (regenerate for any game version; not in this repository)
+re_tools/                                  (RE tooling: NSP/NSO extractors, disasm, clean masterdatas; not in this repository)
+SaveData_ShiningPearl_converted.bin        (helper: a BD save converted to SP, see "Saves" below; not in this repository)
 ```
 
 | Game | Title ID | Build ID (1.3.0) |
@@ -49,7 +49,7 @@ Drop the game's folder into the mod directory and enable it:
 ```
 
 - Ryujinx/Yuzu desktop: right-click game → *Open Mods Directory*.
-- Eden (Android): *Add-Ons → Install* → point at the `NoTowerClause_<Game>` folder (the one that
+- Eden (Android): *Add-Ons → Install* → point at the `BrilliantDiamond` or `ShiningPearl` folder (the one that
   contains `exefs`), then toggle it on.
 - The `.ips` filename **must equal the Build ID**. Alternatively use `noclause.pchtxt`, which carries
   `@nsobid-<BuildID>` and self-matches.
@@ -88,6 +88,8 @@ aren't in the species list. (Older-gen "nullify" behavior is a separate engine m
 ---
 
 ## Regenerate for another version
+
+`bdsp_tower_clause_repatch.py` and `re_tools/` are not in this repository (2026-12-09).
 
 ```
 pip install capstone

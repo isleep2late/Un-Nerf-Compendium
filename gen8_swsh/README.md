@@ -1,7 +1,8 @@
 # Gen 8 — Pokémon Sword / Shield (Switch)
 
 LayeredFS code mods for Sword/Shield, delivered as IPSwitch `.pchtxt` files (no patcher needed —
-the emulator/CFW applies them at load). Built and **confirmed working on Eden v0.2.0, game v1.3.1**.
+the emulator/CFW applies them at load). Built and **confirmed working on Eden v0.2.0, game v1.3.1** (the earlier exefs parts;
+the parts marked UNTESTED below, the unified default included, were not run).
 
 > You supply your own legally-dumped game. Nothing copyrighted is distributed — only tiny patch text.
 

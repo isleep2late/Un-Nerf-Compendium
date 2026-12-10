@@ -55,6 +55,9 @@ sites on both games; no screen with a level above 127 has been looked at yet).
 ## 2026-12-09 update: more of the other version, more event cards (untested)
 
 Boot smoke test (2026-12-09, libmds headless melonDS core, no save): both outputs in the table above (HeartGold and SoulSilver) boot and reach the opening controls explanation after a few A presses. Nothing past the intro was played.
+Later the same night (same core, harness-driven, test saves): CONTINUE works on two saves and the party reads from RAM; in Ice
+Path a wild battle starts and ends with RUN (Swinub Lv21 in HeartGold, Golbat Lv22 in SoulSilver). No gift (Elm's machine, the
+Poke Mart deliveryman) was checked.
 
 The outputs above (SHA-1 `84a16537...` HeartGold, `d89fc251...` SoulSilver; before: `e7455b67...`, `b302cf0f...`) add:
 
@@ -182,7 +185,7 @@ The script's `takeall` feature (on by default; it needs `exclusives`) adds:
 
 How: script edits in `a/0/1/2` members 740, 837, 843, 864 (in-place overwrites plus code appended to the member) and new lines appended to `a/0/2/7` banks 537, 543, 562; both archives grow and are moved to the free space at the ROM end. The trade wrapper (268 bytes) goes into ITCM right after the `exclusives` wrappers (0x01FF86A0); the `CallTask_NPCTrade` task literal (0x02067A5C) points to it. The grown ARM9 no longer fits before the ARM9 overlay table, so the table moves to the ROM end. New flags 0x18C-0x18E (Johto) and 0x230-0x232 (Hoenn), unused by the game. HeartGold and SoulSilver get the same edits. HG/SS has no fossil choice (Rock Smash gives fossils at random).
 
-Checked (2026-12-08, on the `hgss_unnerf.py` output): the script gives `bed05fd1...` / `76f8e0e8...` from the clean dumps (`--features` without `takeall` still gives the catch-every-Pokemon output `115d2614...` / `715b4923...`); the edited archive members equal the ones the builder makes; the trade wrapper was run from both patched ROMs in an ARM emulator (other trades untouched, self-trade copy, trade evolution started and finished); both ROMs boot on libmds to the opening and load a completed save into the overworld. Not checked: playing through the four scripts, a PKHeX check of a Pokemon they give, a console.
+Checked (2026-12-08, on the `hgss_unnerf.py` output): the script gives `bed05fd1...` / `76f8e0e8...` from the clean dumps (`--features` without `takeall` still gives the catch-every-Pokemon output `115d2614...` / `715b4923...`; since the 2026-12-09 update added species to its catch-every lists (#93) the script gives `4a8892dc...` / `d1d14070...`, without `takeall` `758e7564...` / `1bb428a9...` (checked 2026-12-09, ndspy 4.2.0), and it still prints the 12-08 hash as the expected one; the patch files are not affected); the edited archive members equal the ones the builder makes; the trade wrapper was run from both patched ROMs in an ARM emulator (other trades untouched, self-trade copy, trade evolution started and finished); both ROMs boot on libmds to the opening and load a completed save into the overworld. Not checked: playing through the four scripts, a PKHeX check of a Pokemon they give, a console.
 
 Builder: `../block-sources/nds-gen4-5/builders/takeall-gen4/takeall_hgss.py` (writes the recipe that is in `hgss_unnerf.py` as `TAKEALL`).
 
@@ -216,4 +219,4 @@ Analysis tool: `../block-sources/nds-gen4-5/builders/exclusives-gen4/hgss4.py`.
 ## Older Un-Nerf-only builds
 
 `python3 hgss_unnerf.py <clean dump>` still writes the Un-Nerf + catch every + take every choice ROM
-(`bed05fd1...` HeartGold, `76f8e0e8...` SoulSilver), which is the first step of the builder; it is not the default.
+(`bed05fd1...` HeartGold, `76f8e0e8...` SoulSilver before the 2026-12-09 update; `4a8892dc...` / `d1d14070...` since), which is the first step of the builder; it is not the default.

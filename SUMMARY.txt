@@ -1,3 +1,4 @@
+Out of date: this is the summary of the 2026-12-04 index build. The current index is is2l/unc-index.json (generated 2026-12-09T10:59:45Z, 2120 patch files, 61 add-on games); its five data files carry their current size and SHA-256 there.
 UNC index 2026-12-04T07:02:40Z (schema 2)
 data catalog: is2l/catalog.json, 1120204 bytes, dd02a07ce59c3a265bcdac662ef33a9dfe9a387939f7253d974faa9d9bdc6ffd
 data addons: is2l/addons.json, 144440 bytes, cd4f011fb1116c0380f0c662d480999c5d429cc5c0ab7201dbb6377f9159baec

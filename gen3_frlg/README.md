@@ -21,16 +21,18 @@ Each block is one word in `--blocks`; with none of them and without `apply.py` t
 byte for byte. The live-safe and step IPS (`2_*_live.ips`) no longer match the default and moved to `history/` with the old
 post-game builds, caps and add-ons (not in the catalog).
 
+The dated sections below are earlier steps of these patches: an output SHA-1 named in one of them is the output of that step, not of the patch published now (that one is in `SHA1SUMS-unc-default.txt`).
 
 
-`1_FireRed_UnNerf.ips` and `1_LeafGreen_UnNerf.ips` (and their `2_*_live.ips` and `bps/` forms) are untested Un-Nerf patches for rev 0. FireRed hacks are in `../hacks/gen3_frlg/`.
+
+`1_FireRed_UnNerf.ips` and `1_LeafGreen_UnNerf.ips` (and their `bps/` forms; the older `2_*_live.ips` are in `history/gen3_frlg/`) are untested Un-Nerf patches for rev 0. FireRed hacks are in `../hacks/gen3_frlg/`.
 
 
 ## 2026-12-08 update: post-game and Pokemon Center events in the default (untested)
 
 - **After the Champion, the post-game draft is part of the default.** The 79 item and TM flags (Giovanni and the
   Silph president's Master Ball included), Mewtwo, the birds, Lugia, Ho-Oh, Deoxys, the Snorlax, the Electrodes and
-  the roamer come back (details in `postgame-untested/README.md`; Trainer Tower's unused floors too).
+  the roamer come back (details in `history/gen3_frlg/postgame-untested/README.md`; Trainer Tower's unused floors too).
 - **The Mystery Gift man** first gives the MYSTIC and AURORA TICKET (the earlier default), then on every further talk
   moves Altering Cave to its next native set. The Surf Pichu egg is left out: PKHeX reports it as illegal.
 - **A delivery man in every Pokemon Center 1F** gives one random real event Pokemon the save has not had yet (67).
@@ -42,7 +44,7 @@ post-game builds, caps and add-ons (not in the catalog).
 
 Rebuild: `block-sources/gba-gen3/builders/default/build_default.sh <game> <previous default output> <clean dump> <out> <work>`.
 It runs two lines, each of which can be commented out to leave that part out: the PC events layer
-(`builders/pcevents`) and the post-game layer (`builders/default/postgame_layer.py`, which applies `postgame-untested/<game>_Postgame_over_UnNerf.ips` and joins its
+(`builders/pcevents`) and the post-game layer (`builders/default/postgame_layer.py`, which applies `history/gen3_frlg/postgame-untested/<game>_Postgame_over_UnNerf.ips` and joins its
 Mystery Gift man to the ticket man). The previous default output is the one named in the update below this one.
 
 Checked (mGBA core, scripts injected into a save): the delivery man proof passes every check on each game, every
@@ -52,14 +54,14 @@ regeneration and legendaries on this build, the Ruby/Sapphire Hall of Fame ticke
 
 ## Untested post-game draft
 
-`postgame-untested/` holds an **UNTESTED DRAFT (2026-12-01)**: the Un-Nerf in-place features plus post-game
+`history/gen3_frlg/postgame-untested/` holds an **UNTESTED DRAFT (2026-12-01)**: the Un-Nerf in-place features plus post-game
 regeneration (TMs, vitamins, legendaries, statics, the roamer), the Mystery Gift man handing out the native event
 tickets, and the unused Trainer Tower floors, for FireRed and LeafGreen rev 0. Built, never played; it boots on the mGBA core and its regeneration fires after the Champion (2026-12-08). Read
-`postgame-untested/README.md` first and keep a backup of your save.
+`history/gen3_frlg/postgame-untested/README.md` first and keep a backup of your save.
 
 ## Take-all choices and trading with yourself (2026-12-08, untested)
 
-`1_FireRed_UnNerf.ips`, `1_LeafGreen_UnNerf.ips` and `bps/` now also carry: all three starters in Oak's lab (the rival still takes his; the other balls stay), both Mt. Moon fossils (Miguel's stays; the Cinnabar Lab revives both), both Fighting Dojo balls, and the Celadon Condominiums EEVEE 5 times, one for each Gen 3 evolution (counter in VAR 0x407A). The `2_*_live.ips` files are unchanged.
+`1_FireRed_UnNerf.ips`, `1_LeafGreen_UnNerf.ips` and `bps/` now also carry: all three starters in Oak's lab (the rival still takes his; the other balls stay), both Mt. Moon fossils (Miguel's stays; the Cinnabar Lab revives both), both Fighting Dojo balls, and the Celadon Condominiums EEVEE 5 times, one for each Gen 3 evolution (counter in VAR 0x407A). The `2_*_live.ips` files (now in `history/gen3_frlg/`) are unchanged.
 
 | Game | Output SHA-1 | Output CRC32 |
 |---|---|---|
@@ -98,7 +100,7 @@ The default patches (`1_*_UnNerf.ips` and `bps/*_UnNerf.bps`) now also put each 
 | FireRed | `bb94ff918d7f0d93030f36d3e366a8c4c557d9eb` | `0F59B66D` |
 | LeafGreen | `153b01f30a574dde29131633e14b9e404986be53` | `CD50C7D9` |
 
-Checked: each patch applies to its clean dump and gives the output above; the hook was run on the patched ROM code in an ARM emulator for every added species and the Pokemon it made passed PKHeX legality. Not checked: playing it. The `2_*_live.ips` patches and the add-on rows keyed to the older default output are unchanged.
+Checked: each patch applies to its clean dump and gives the output above; the hook was run on the patched ROM code in an ARM emulator for every added species and the Pokemon it made passed PKHeX legality. Not checked: playing it. The `2_*_live.ips` patches (now in `history/gen3_frlg/`) and the add-on rows keyed to the older default output are unchanged.
 
 Builder: `block-sources/gba-gen3/builders/exclusives/`.
 

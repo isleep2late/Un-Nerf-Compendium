@@ -16,7 +16,7 @@ The builders are in `../builders/` (paths there mirror the work folders under un
 
 ## Decomp overlay
 
-- `pokered/`: upstream https://github.com/pret/pokered.git at ba9c0568f64ae602fadda577a08c66639f93082a. 86 files staged whole in `pokered/overlay/`, 0 as minimal diffs in `pokered/overlay-patches/`, 0 deleted upstream files listed in `pokered/overlay-deleted/`, 2 left out.
+- `pokered/`: upstream https://github.com/pret/pokered.git at ba9c0568f64ae602fadda577a08c66639f93082a. 144 files staged whole in `pokered/overlay/`, 0 as minimal diffs in `pokered/overlay-patches/`, 0 deleted upstream files listed in `pokered/overlay-deleted/`, 2 left out.
 
 ## Builder files that name this game
 

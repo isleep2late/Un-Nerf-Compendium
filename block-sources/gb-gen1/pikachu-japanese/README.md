@@ -16,7 +16,7 @@ The builders are in `../builders/` (paths there mirror the work folders under un
 
 ## Decomp overlay
 
-- `pokeyellow-jp/`: upstream https://github.com/Narishma-gb/pokeyellow-jp at f282e72ae26232790fdb780aa5a5db7ec8ebf572. 95 files staged whole in `pokeyellow-jp/overlay/`, 0 as minimal diffs in `pokeyellow-jp/overlay-patches/`, 0 deleted upstream files listed in `pokeyellow-jp/overlay-deleted/`, 2 left out.
+- `pokeyellow-jp/`: upstream https://github.com/Narishma-gb/pokeyellow-jp at f282e72ae26232790fdb780aa5a5db7ec8ebf572. 144 files staged whole in `pokeyellow-jp/overlay/`, 0 as minimal diffs in `pokeyellow-jp/overlay-patches/`, 0 deleted upstream files listed in `pokeyellow-jp/overlay-deleted/`, 2 left out.
 
 ## Builder files that name this game
 

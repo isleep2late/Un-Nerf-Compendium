@@ -20,7 +20,7 @@ trade with yourself, catch every Pokemon, the post-game, the event delivery man)
 
 Each block is one `DEF` line in `includes.asm` (`UNC_LEVEL255`, `UNC_REMATCH`, `UNC_REMATCH_LIVE`, `UNC_GYMTEAMS`). With those lines
 commented out the build is the previous default byte for byte. `block-sources/unified-g123/build.sh <out>` rebuilds
-every Gen 1 and Gen 2 tree. The old post-game builds, caps and add-ons moved to `history/` (not in the catalog).
+every Gen 1 and Gen 2 tree on the build PC (it reads the pret clones, rgbds 0.6.1 and the Gold/Silver livegen tables from local paths named at its top; the tables are not in the Compendium). The old post-game builds, caps and add-ons moved to `history/` (not in the catalog). The SHA-1 of every patch file, with its clean input and its result, is in `SHA1SUMS-unc-default.txt` at the top of the Compendium. Output hashes in the older sections below are the builds of their dates.
 
 
 ## 2026-12-08 update: the post-game is part of the default (untested)
@@ -162,7 +162,7 @@ The default patches here are now rebuilt from `block-sources/gb-gen2/gold-silver
 REMATCH and the facility blocks left out) on the pret commit in its `UPSTREAM.txt`. They still contain everything
 below, plus:
 
-- **Every Elm's lab starter ball can be taken.** After your first pick the other two balls ask "Take it?". A full
+- **Every Elm's lab starter ball can be taken.** After your first pick the other two balls ask Elm's own question for that Pokemon (for example "TOTODILE, the water POKeMON?"; seen in an emulator 2026-12-09 in Gold and Silver, all three taken). A full
   party sends the Pokemon to the PC box; a full box refuses and the ball stays.
 - **Bill's EEVEE can be taken 5 times** (Goldenrod, Bill's family house), with the same party/box rule.
 - **Trading with yourself.** Talk to the trade receptionist upstairs in any Pokemon Center. With a link cable and a
@@ -178,7 +178,7 @@ below, plus:
 
 Checked: each patch applies to its clean input and gives the output above; the ROM assembles and links, and every
 byte of the earlier build 4 patch is still in it (only the header checksums differ). Not checked: playing it. The
-sizes, hashes and offsets further down describe build 4. The `postgame-untested/` patches and the add-ons are unchanged
+sizes, hashes and offsets further down describe build 4, except the tables in "Files" and "Input (exact), how to apply, output", which are the current patches. The `history/gen2_gs/postgame-untested/` patches and the add-ons are unchanged
 and are still built over build 4.
 
 
@@ -199,17 +199,17 @@ Gold and Silver have no Battle Tower, so there is no ban list to remove here.
 
 | File | For | What |
 |---|---|---|
-| `Gold_UnNerf.ips` | Gold | everything above, IPS (458 bytes, 14 records) |
+| `Gold_UnNerf.ips` | Gold | everything above, IPS (111265 bytes, 1159 records) |
 | `bps/Gold_UnNerf.bps` | Gold | the same change as a BPS (checks the input CRC32) |
-| `Silver_UnNerf.ips` | Silver | everything above, IPS (459 bytes, 14 records) |
+| `Silver_UnNerf.ips` | Silver | everything above, IPS (111067 bytes, 1127 records) |
 | `bps/Silver_UnNerf.bps` | Silver | the same change as a BPS (checks the input CRC32) |
 
 ## Input (exact), how to apply, output
 
 | Game | Clean input (No-Intro) | Input SHA-1 | Input CRC32 | Output SHA-1 | Output CRC32 |
 |---|---|---|---|---|---|
-| Gold | `Pokemon - Gold Version (USA, Europe) (SGB Enhanced) (GB Compatible).gbc` | `d8b8a3600a465308c9953dfa04f0081c05bdcb94` | `6bde3c3e` | `6adc662f080968d65ff758cae22289a77b2439e3` | `8a79edb1` |
-| Silver | `Pokemon - Silver Version (USA, Europe) (SGB Enhanced) (GB Compatible).gbc` | `49b163f7e57702bc939d642a18f591de55d92dae` | `8ad48636` | `405623d0fa3e61227d809e13e24210df99137075` | `e8281f4b` |
+| Gold | `Pokemon - Gold Version (USA, Europe) (SGB Enhanced) (GB Compatible).gbc` | `d8b8a3600a465308c9953dfa04f0081c05bdcb94` | `6bde3c3e` | `759c4620da95c3cec26a41c5c976cdb10adfcacb` | `44bb461e` |
+| Silver | `Pokemon - Silver Version (USA, Europe) (SGB Enhanced) (GB Compatible).gbc` | `49b163f7e57702bc939d642a18f591de55d92dae` | `8ad48636` | `768862306c909322904ee7c87dae37cca4995639` | `4628a023` |
 
 Check your dump's SHA-1 first; other regions and revisions are not supported. The IPS files do not check the input; the
 BPS files refuse a wrong input. Apply with Floating IPS, Lunar IPS, Rom Patcher JS or any IPS/BPS tool. The result must
@@ -348,4 +348,4 @@ Pokemon.
 
 ## Untested post-game draft (2026-12-01)
 
-`postgame-untested/` holds an **UNTESTED DRAFT**, written and built but never played. Post-game for Gold and Silver (on top of build 4, from the clean dump): TMs, vitamins and gifts come back, Lugia/Ho-Oh and the three roaming beasts come back, a new Ilex shrine Celebi battle. Nothing above in this README changes. Read `postgame-untested/README.md` first and keep a backup of your save.
+`history/gen2_gs/postgame-untested/` (at the top of the Compendium) holds an **UNTESTED DRAFT**, written and built but never played. Post-game for Gold and Silver (on top of build 4, from the clean dump): TMs, vitamins and gifts come back, Lugia/Ho-Oh and the three roaming beasts come back, a new Ilex shrine Celebi battle. Nothing above in this README changes. Read `history/gen2_gs/postgame-untested/README.md` first and keep a backup of your save.

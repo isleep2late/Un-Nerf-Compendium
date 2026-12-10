@@ -1,5 +1,36 @@
 # Gen 3 — Pokémon Emerald: Hackmons / No-Ban-List + Any-Ability
 
+## 2026-12-09: the default patch gives Pokemon again
+
+The 2026-12-08 default (output SHA-1 `1502df33f69297678645fd23298573837128a816`) gave no Pokemon at all: no starter from
+Birch's bag, no gift, nothing from a scripted `givemon`. Cause: the LEVEL255 experience table (ROM 0xE4C000-0xE4D800) was
+written over the catch-every hook code (0xE4C000) and the event-islands code (0xE4D000). `GiveMonToPlayer` calls into the
+second and `CreateWildMon` jumps into the first, so both ran table numbers as code. The Mystery Gift man's ticket script and
+the Faraway Island Mew call pointed into the same place.
+
+Fix: the two pieces of code now sit below the table, at 0xE4A000 and 0xE4B000 (`builders/exclusives/exclusives.py`,
+`builders/events/events.py`, and the matching site in `builders/default/postgame_layer.py`). Nothing else changed: 794 bytes
+differ from the 2026-12-08 output. Patch the clean dump again with the current file; do not use the 2026-12-08 one.
+
+| Game | Output SHA-1 | CRC32 |
+|---|---|---|
+| Emerald | `3914e4efc37312ab51d8b075024b2c6279c6ab4c` | `ED414F41` |
+
+Checked on the mGBA core, driven by a test harness: in a new game the first pick from Birch's bag gives the starter
+(TORCHIC, level 5) and the Zigzagoon battle opens with "Go! TORCHIC!"; a scripted `givemon` gives twice (party 0, 1, 2); a
+wild encounter on Route 101 starts (Zigzagoon, level 2). Not checked: catching, the ticket man, Faraway Island, anything
+on hardware. Everything else below is as untested as before.
+
+Rebuilt from the sources and checked again the same night. `q7.py` run fresh from this repository (all five blocks,
+LIVE) gives the same blocks IPS as before; laid over the previous default with the two caves at their new addresses and
+followed by `apply.py emerald`, it gives exactly `3914e4efc37312ab51d8b075024b2c6279c6ab4c`, the output of the IPS and BPS
+here, and none of its records lands on bytes an earlier layer changed. `q7.py` now refuses a block whose bytes overlap
+the catch-every cave (`exclusives.py`) or the event-islands cave (`events.py`); with the old addresses it stops with
+"extended experience table (0xE4C000, 6148 bytes) overlaps the exclusives/exclusives.py cave". One new game on the clean
+dump patched with the IPS here (mGBA core, harness-driven): the first pick from Birch's bag gives TORCHIC (party 1), the
+Zigzagoon battle runs to its end, a scripted `givemon` then gives twice in the same game (party 2, then 3), and a random
+wild encounter in Route 101's grass (POOCHYENA, level 3) starts, is fought to the end and returns to the field.
+
 ## 2026-12-08: one unified default patch (untested)
 
 The default patch is now the only patch for this game: `3_Emerald_Full_Hackmons_v3.ips` (IPS from the clean dump) and its `bps/` form. On top of
@@ -28,15 +59,18 @@ Frontier entry restriction, un-nerfs Soul Dew inside the Frontier, and — new f
 lets **any Pokémon have any ability**, set in PKHeX.
 
 All three patches are **IPS**, made against a clean **Pokémon Emerald (USA/Europe)** ROM
-(base used: md5 `7b058a7aea5bfbb352026727ebd87e17`). Apply with Lunar IPS, Floating IPS (flips),
-or any IPS tool. Saves are compatible across all three (code-only changes).
+(base used: md5 `605b89b67018abcea91e693a4dd25be3`). Apply with Lunar IPS, Floating IPS (flips),
+or any IPS tool. Saves are compatible across patches 1 and 2 (code-only changes); the current default also changes
+data (levels past 100, the EV total, trainer teams), and keeping a save across it is UNTESTED.
+
+The dated sections below are earlier steps of this patch: an output SHA-1 named in one of them is the output of that step, not of the patch published now (that one is in `SHA1SUMS-unc-default.txt`).
 
 
 ## 2026-12-08 update: post-game and Pokemon Center events in the default (untested)
 
 - **After the Champion, the post-game draft is part of the default.** TM balls, vitamins, Rare Candies, the Aqua
   Hideout Master Ball, the gym leader and NPC TMs, Steven, the legendaries and statics and the Kecleon come back on
-  every warp; the roaming Lati is re-created (details in `postgame-untested/README.md`).
+  every warp; the roaming Lati is re-created (details in `history/gen3_emerald/postgame-untested/README.md`).
 - **The Mystery Gift man** first gives the EON TICKET, AURORA TICKET, MYSTIC TICKET and OLD SEA MAP (the earlier
   default), then on every further talk moves Altering Cave to its next native set. The post-game's Jirachi and Celebi
   (new placement) and the Surf Pichu egg are left out: PKHeX reports all three as illegal (checked on this build).
@@ -48,7 +82,7 @@ or any IPS tool. Saves are compatible across all three (code-only changes).
 
 Rebuild: `block-sources/gba-gen3/builders/default/build_default.sh <game> <previous default output> <clean dump> <out> <work>`.
 It runs two lines, each of which can be commented out to leave that part out: the PC events layer
-(`builders/pcevents`) and the post-game layer (`builders/default/postgame_layer.py`, which applies `postgame-untested/q4/4_Emerald_Postgame_no-newplacement.ips` and joins its
+(`builders/pcevents`) and the post-game layer (`builders/default/postgame_layer.py`, which applies `history/gen3_emerald/postgame-untested/q4/4_Emerald_Postgame_no-newplacement.ips` and joins its
 Mystery Gift man to the ticket man). The previous default output is the one named in the update below this one.
 
 Checked (mGBA core, scripts injected into a save): the delivery man proof passes every check on each game, every
@@ -56,15 +90,15 @@ delivered Pokemon passes PKHeX; the Mystery Gift man gives the tickets on the fi
 the next ones (Emerald, FireRed, LeafGreen); the patches re-apply to the clean dumps. Not checked: playing it, the
 regeneration and legendaries on this build, the Ruby/Sapphire Hall of Fame ticket. Previous default output: d2566ac2....
 
-## Patches (`patches/`)
+## Patches (this folder; 1 and 2 moved to `history/gen3_emerald/`)
 
 | File | What it does |
 |---|---|
 | `1_Emerald_FrontierUnlock_SoulDew.ips` | Removes ALL Battle Frontier entry restrictions + un-nerfs Soul Dew |
 | `2_Emerald_AnyAbility.ips` | Any-ability engine (use with the patched PKHeX) |
-| `3_Emerald_Full_Hackmons_v3.ips` | Everything: patch 1 + patch 2 + the flash save-reliability fix. **This is the full build.** |
+| `3_Emerald_Full_Hackmons_v3.ips` | The unified default: patch 1 + patch 2 + the flash save-reliability fix, the dated sections of this README and the 2026-12-08 blocks. **This is the full build.** |
 
-Patch 3 is self-contained; patches 1 and 2 are the individual components if you only want one.
+Patch 3 is self-contained; patches 1 and 2 are the individual components if you only want one (older builds, now in `history/gen3_emerald/`; they do not match the current default).
 
 ## Battle Frontier restrictions removed (patch 1 & 3)
 
@@ -89,28 +123,28 @@ The engine reads it through small injected routines (free space @ `0x0837F260`) 
 - battle **switch-in data update** @ `0x0803AD68`  ← the one that runs every send-in
 - player battle-load @ `0x0806BC62`
 
-### Setting an ability (PKHeX in this folder)
+### Setting an ability (patched PKHeX: `PKHaX/` at the repository root)
 
-Use **`PKHeX/PKHeX.exe`** (patched build). Open a Gen-3 mon → the **Ability dropdown now lists all 78 abilities** for Gen 3. Pick one and save. (Picking one of the species' two normal slot abilities clears the override; picking anything else writes the override byte.) It also shows correctly on the hover tooltip and summary. Requires the free **.NET 10 Desktop Runtime** (same as official PKHeX): https://dotnet.microsoft.com/download/dotnet/10.0
+Use **`PKHeX.exe`** from `PKHaX/PKHaX_win-x64_net10.zip` (patched build). Open a Gen-3 mon → the **Ability dropdown now lists all 78 abilities** for Gen 3. Pick one and save. (Picking one of the species' two normal slot abilities clears the override; picking anything else writes the override byte.) It also shows correctly on the hover tooltip and summary. Requires the free **.NET 10 Desktop Runtime** (same as official PKHeX): https://dotnet.microsoft.com/download/dotnet/10.0
 
 Reserved: ability IDs 0 (None) and 1 (Stench) act as the slot markers and can't be force-assigned; everything else (2–77) works.
 
-## PKHeX source (`PKHeX/src/`)
-Modified files from PKHeX master (net10): `PK3.cs`, `G3PKM.cs`, `EditPK3.cs`, `PKMEditor.cs`. See `PKHeX_CHANGES.md` for the exact edits.
+## PKHeX source (`PKHaX/`)
+Modified files from PKHeX master (net10): `PK3.cs`, `G3PKM.cs`, `EditPK3.cs`, `PKMEditor.cs`. The exact edits are marked `PKHaX` in those files.
 
 ## BPS keyed to the No-Intro dump
 
-Since 2026-12-08 `bps/Emerald_UnNerf_Full.bps`, `bps/Emerald_UnNerf_Full.nocomp.xdelta` and `Emerald_UnNerf_Full.xdelta` give the same ROM as `3_Emerald_Full_Hackmons_v3.ips` (SHA-1 `7fbeb1e3...`), keyed to `Pokemon - Emerald Version (USA, Europe).gba` (CRC32 `1F1C08FB`). The earlier rebuilt decomp image with the Deoxys forms is kept in `bps/deoxys-forms-before-20261208/`; it has none of the 2026-12-08 features. Hashes: `bps/SOURCES.md`.
+`bps/Emerald_UnNerf_Full.bps` gives the same ROM as `3_Emerald_Full_Hackmons_v3.ips` (since 2026-12-09 SHA-1 `3914e4ef...`, CRC32 `ED414F41`), keyed to `Pokemon - Emerald Version (USA, Europe).gba` (CRC32 `1F1C08FB`). The two xdelta forms were made for the 2026-12-08 build (`7fbeb1e3...`), moved to `history/gen3_emerald/` and do not give the current default. The earlier rebuilt decomp image with the Deoxys forms is kept in `bps/deoxys-forms-before-20261208/`; it has none of the 2026-12-08 features. Hashes: `bps/SOURCES.md`.
 
 ## Untested post-game draft (2026-12-01)
 
-`postgame-untested/` holds an **UNTESTED DRAFT**, written and built but never played. A fourth IPS on top of `3_Emerald_Full_Hackmons_v3.ips` (and the choices patch in `postgame-untested/q4/`): TMs, vitamins, gifts and legendaries come back, the Mystery Gift man hands out the event tickets, Steven gives TM47 again, Mirage Island (three variants, all rebuilt on q4 on 2026-12-08). It boots on the mGBA core and its regeneration fires after the Champion; nothing else in it was run. Nothing above in this README changes. Read `postgame-untested/README.md` first and keep a backup of your save.
+`history/gen3_emerald/postgame-untested/` holds an **UNTESTED DRAFT**, written and built but never played. A fourth IPS on top of `3_Emerald_Full_Hackmons_v3.ips` (and the choices patch in `history/gen3_emerald/postgame-untested/q4/`): TMs, vitamins, gifts and legendaries come back, the Mystery Gift man hands out the event tickets, Steven gives TM47 again, Mirage Island (three variants, all rebuilt on q4 on 2026-12-08). It boots on the mGBA core and its regeneration fires after the Champion; nothing else in it was run. Nothing above in this README changes. Read `history/gen3_emerald/postgame-untested/README.md` first and keep a backup of your save.
 
 ## Take-all choices and trading with yourself (2026-12-08, untested)
 
-`3_Emerald_Full_Hackmons_v3.ips` now also carries: all three Hoenn starters from Birch's bag, all three Johto starters in Birch's lab, both Mirage Tower fossils (the tower falls after the second; the Desert Underpass still gives one more), both of Rydel's bikes, and both DEEPSEA items. Output SHA-1 `836d5e74d096d117754b2508ccf8166dffa16e11`, CRC32 `CE77E42F`.
+`3_Emerald_Full_Hackmons_v3.ips` now also carries: all three Hoenn starters from Birch's bag, all three Johto starters in Birch's lab, both Mirage Tower fossils (the tower falls after the second; the Desert Underpass still gives one more), both of Rydel's bikes, and both DEEPSEA items. Output SHA-1 of this step (superseded; the current one is in `SHA1SUMS-unc-default.txt`) `836d5e74d096d117754b2508ccf8166dffa16e11`, CRC32 `CE77E42F`.
 
-`Emerald_UnNerf_Full.xdelta` and `bps/Emerald_UnNerf_Full.*` now give the same ROM as `3_Emerald_Full_Hackmons_v3.ips`, so they have these features too (see `bps/SOURCES.md`).
+`bps/Emerald_UnNerf_Full.bps` gives the same ROM as `3_Emerald_Full_Hackmons_v3.ips`, so it has these features too (see `bps/SOURCES.md`); the xdelta forms in `history/gen3_emerald/` are of an earlier build.
 
 Every one-of-N choice can be taken in full: the gift is added, never swapped (a full party sends a Pokemon to the PC box; a full box or a full bag pocket refuses and the offer stays).
 

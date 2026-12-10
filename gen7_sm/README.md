@@ -2,7 +2,8 @@
 # Sun / Moon
 
 The Ultra Sun / Ultra Moon Un-Nerf set (`../gen7_usum/`) carried over to Pokemon Sun and Pokemon Moon, for the
-1.0 cartridge files and for the files of the 1.2 update. Nothing here has been booted or played. Every site was
+1.0 cartridge files and for the files of the 1.2 update. Nothing here has been played; the only boots are the Azahar
+smoke tests further down (2026-12-09). Every site was
 found by masked ARM signature against the US/UM files the Compendium already ships patches for, its original bytes
 were checked, and each patch was only re-applied to its clean input and compared byte for byte with the built ROM
 (`results-logs/unnerf-untested/sm/apply.log`).
@@ -93,10 +94,10 @@ replace the patched 1.0 ones. Run the `[Un-Nerf UNTESTED].3ds` without the updat
 
 | output | SHA-1 |
 |---|---|
-| `Pokemon Sun (USA) (En,Ja,Fr,De,Es,It,Zh,Ko) [Un-Nerf UNTESTED].3ds` (with catch every Pokemon) | `04551cf4717f3af7a80f88d778294822d0753cf9` |
-| `Pokemon Moon (USA) (En,Ja,Fr,De,Es,It,Zh,Ko) [Un-Nerf UNTESTED].3ds` (with catch every Pokemon) | `10c18ecbc813e69cd600d60195fffc0ad8318b45` |
-| Sun 1.0 `.code` after `all` (CRC-32 `E0B64267`) | `3359f48d5c15b8d5bbdd03ad5525007bd6fe82e8` |
-| Moon 1.0 `.code` after `all` (`487A8020`) | `b6b8a34bef7c6f93ec6393b1cbff8620254fd937` |
+| `Pokemon Sun (USA) (En,Ja,Fr,De,Es,It,Zh,Ko) [Un-Nerf UNTESTED].3ds` (with catch every Pokemon) | `0f8175a805d2805205656a9add3faac2378a4f7a` |
+| `Pokemon Moon (USA) (En,Ja,Fr,De,Es,It,Zh,Ko) [Un-Nerf UNTESTED].3ds` (with catch every Pokemon) | `c341612e11433b2337327e0125b867cf2fbb57bb` |
+| Sun 1.0 `.code` after `all` (CRC-32 `C0BA5B60`) | `5ed97e0d899cb1854cc057c2499e4f3d77e90b70` |
+| Moon 1.0 `.code` after `all` (`0CBACBE9`) | `55f400c8da3750f9ef86dff7de863b64a346459f` |
 | Sun `a/0/8/2` after `all` (`1EA1A776`) | `aff7c6cb728f16f7fa2bcaf95064ae1d0620bc3a` |
 | Moon `a/0/8/3` after `all` (`EE7CD936`) | `0cc4af291de0f3d35b41ce17aee7bcc9f85bd5df` |
 | 1.0 `Battle.cro` after `all` (`4CE8DC54`) | `862f1415036ea13b3d7002aca8b4ab65571c8de6` |
@@ -106,6 +107,10 @@ replace the patched 1.0 ones. Run the `[Un-Nerf UNTESTED].3ds` without the updat
 | Moon 1.2 `.code` after `all` (`108CBE46`) | `5245885ec6ab6f7c4c43e6a6e673f7ad16d6fec7` |
 | 1.2 `Battle.cro` after `all` (`D50DC232`) | `a2a204ea23060eeae271a865de7e394691479978` |
 | 1.2 `a/0/3/2` after `all` (`6023034E`) | `01d923c6ff51503aa42d5cd65dc093f7e5e2da10` |
+
+The two images and the two 1.0 `.code` rows were recomputed on 2026-12-09 from the current default. The other rows
+are `all` at that point (before the later sections): the current 1.0 set writes `Battle.cro` `8F65224A`, `a/0/3/2`
+`FC34E5AB`, Sun `a/0/8/2` `848D7256` (CRC-32); `a/1/3/7` is unchanged; the 1.2 rows were not re-checked.
 
 ## Static checks (the only checks run)
 
@@ -233,6 +238,9 @@ Checked: each patch re-applied to the clean files; images baked with `complete_u
 | Moon 1.2 `.code` after `all` (`96FE6A13`) | `9946ce55600af30128d7df8f53199e515c1594ec` |
 | baked `Sun` image | `f94be7f986709deb416c67e4ea1c46d984ad2230` |
 | baked `Moon` image | `b0ebbf35dbbbbda9b159ad9024934dd4e15fff95` |
+
+These rows are `all` at that point; the event delivery below changed `all` again (current images and 1.0 `.code`:
+Outputs above; current 1.0 `a/0/9/2` CRC-32: Sun `F56C9AAD`, Moon `DD5CE0EB`).
 
 ## Untested post-game draft (2026-12-01)
 

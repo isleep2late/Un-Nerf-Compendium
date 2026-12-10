@@ -16,7 +16,7 @@ The builders are in `../builders/` (paths there mirror the work folders under un
 
 ## Decomp overlay
 
-- `pokeyellow/`: upstream https://github.com/pret/pokeyellow.git at b452f2ab07185075140061c5084ab866d5e4a794. 90 files staged whole in `pokeyellow/overlay/`, 0 as minimal diffs in `pokeyellow/overlay-patches/`, 0 deleted upstream files listed in `pokeyellow/overlay-deleted/`, 1 left out.
+- `pokeyellow/`: upstream https://github.com/pret/pokeyellow.git at b452f2ab07185075140061c5084ab866d5e4a794. 140 files staged whole in `pokeyellow/overlay/`, 0 as minimal diffs in `pokeyellow/overlay-patches/`, 0 deleted upstream files listed in `pokeyellow/overlay-deleted/`, 1 left out.
 
 ## Builder files that name this game
 

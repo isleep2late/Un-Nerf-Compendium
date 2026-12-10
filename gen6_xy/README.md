@@ -73,8 +73,8 @@ code patch below as well.
 
 | output | SHA-1 |
 |---|---|
-| `Pokemon X (USA) (En,Ja,Fr,De,Es,It,Ko) [Un-Nerf UNTESTED].3ds` | `1ec6639b96acf97a9b097aa3923a026152275b78` |
-| `Pokemon Y (USA) (En,Ja,Fr,De,Es,It,Ko) [Un-Nerf UNTESTED].3ds` | `2dcfef17be87276a518ea672f08277c83bb93338` |
+| `Pokemon X (USA) (En,Ja,Fr,De,Es,It,Ko) [Un-Nerf UNTESTED].3ds` | `093296c58fb9397d0c478d11b0e614801831a4ee` |
+| `Pokemon Y (USA) (En,Ja,Fr,De,Es,It,Ko) [Un-Nerf UNTESTED].3ds` | `8bed5c8893509e10b54a109a9d7642c574ab173f` |
 
 **Azahar `load/mods` (code features only):** copy the contents of `azahar-mods/<TID>/v1.0/all/` (or `v1.5/all/` if
 the 1.5 update is installed; Azahar applies mods to the update's `.code` when one is installed) into
@@ -118,7 +118,7 @@ the `.code` rows above are the four Un-Nerf features alone.
 - **Full-file `romfs/` overrides** for Azahar are not shipped (they would be game files); use `complete_unnerf.py`.
 - **A `.cia` whose `.code` is compressed** is refused by `complete_unnerf.py` (as in OR/AS); extract and use
   `xy_unnerf.py`, or use the `.3ds`.
-- Nothing was tested in game or in an emulator.
+- Nothing was tested in game; the only emulator run is the Azahar boot smoke test further down (2026-12-09).
 
 ## Catch every Pokemon and take every choice (UNTESTED, 2026-12-08)
 
@@ -187,6 +187,9 @@ trainer, so no trade path can use them.
 | Y 1.5 update `a/0/1/2` after `all` (`5838B05E`) | `d736cba838a90df92c5d44f2d2d1996668544303` |
 | `Pokemon X (USA) (En,Ja,Fr,De,Es,It,Ko) [Un-Nerf UNTESTED].3ds` | starts `775249eb` |
 | `Pokemon Y (USA) (En,Ja,Fr,De,Es,It,Ko) [Un-Nerf UNTESTED].3ds` | starts `c4ee5986` |
+
+These rows are `all` at that point; later sections changed `all` (2026-12-09: the current `.code` after `all` is in the
+last table of this file, the current images in the table under "A whole decrypted cartridge dump").
 
 ### Trade with yourself (UNTESTED, 2026-12-08)
 

@@ -16,7 +16,7 @@ The builders are in `../builders/` (paths there mirror the work folders under un
 
 ## Decomp overlay
 
-- `pokegold/`: upstream https://github.com/pret/pokegold.git at 2bbfba60051acfbed96d68fb5e40173a06df67d8. 42 files staged whole in `pokegold/overlay/`, 0 as minimal diffs in `pokegold/overlay-patches/`, 0 deleted upstream files listed in `pokegold/overlay-deleted/`, 3 left out.
+- `pokegold/`: upstream https://github.com/pret/pokegold.git at 2bbfba60051acfbed96d68fb5e40173a06df67d8. 88 files staged whole in `pokegold/overlay/`, 0 as minimal diffs in `pokegold/overlay-patches/`, 0 deleted upstream files listed in `pokegold/overlay-deleted/`, 3 left out.
 
 ## Builder files that name this game
 

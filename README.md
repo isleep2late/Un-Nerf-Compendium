@@ -30,7 +30,7 @@ Join our Discord: https://discord.gg/hackmons
 | **UNTESTED BETA** 2 proto | **Space World '97 demo** (Gold / Silver prototype) | **working Save and Continue** (the prototype could not keep a game), for Gold and Silver with and without the debug menu, and as **English translation + saving** for Gold (on pokegold-spaceworld-en f4abc3d); keep one save per language | IPS + BPS | `gen2_spaceworld/` |
 | 2 proto | **Space World '97 demo** (Gold/Silver prototype) | **save-state (RAM) editing**: party, level 255, DVs, moves, **persistent disguises**, **volatile battle typing** — the unpatched prototype cannot reload its own save, so RAM is the only place edits survive there | PKHaX + PKHaX Mobile | `PKHaX/`, `PKHaX-Mobile/` |
 | 1-7 | Retail games in an emulator | **save-state editing** (mGBA, BGB, SameBoy, VBA-M, melonDS, DeSmuME, Citra/Azahar): the embedded cartridge save opens in the full editor and writes back into the state; the live in-RAM party is editable directly — incl. persistent Gen 1 typing/sprite desyncs and mid-battle typing edits for Gens 2-5 | PKHaX + PKHaX Mobile | `PKHaX/`, `PKHaX-Mobile/` |
-| 3 | Emerald | Frontier ban list + level cap + Species/Item Clause; Soul Dew un-nerf; any-ability; **level up to 255** in the save editor. Deoxys forms are only in the source build (`Emerald_UnNerf_Full.xdelta`), not in the IPS line or the AllChoices default; the 6-Pokemon Tower is a separate source patch, not in AllChoices and not checked in game | IPS + source patch + PKHaX | `gen3_emerald/`, `PKHaX/` |
+| 3 | Emerald | Frontier ban list + level cap + Species/Item Clause; Soul Dew un-nerf; any-ability; **level up to 255** in the save editor. The default `3_Emerald_Full_Hackmons_v3.ips` / `bps/Emerald_UnNerf_Full.bps` is the unified one (take every choice, self-trade, catch every, post-game, events, LEVEL255, EVTOTAL, REMATCH, FACILITY, GYMTEAMS); its 2026-12-08 build (`1502df33...`) gave no Pokemon and was rebuilt on 2026-12-09 (`3914e4ef...`: a new game gives the starter, `givemon` and a wild encounter on the mGBA core; the rest is untested). Deoxys forms are only in the older source build (`gen3_emerald/bps/deoxys-forms-before-20261208/`), not in the default; the 6-Pokemon Tower is a separate source patch, not in AllChoices and not checked in game | IPS + source patch + PKHaX | `gen3_emerald/`, `PKHaX/` |
 | 4 | Platinum | Frontier ban list + Species/Item Clause; permanent Giratina-O/Rotom/Sky-Shaymin; Soul Dew un-nerf; Arceus form-typing (incl. doubles); 6-Pokemon Tower; AbilityLock; **level up to 255** in the save editor. Covers Platinum rev 0 only (rev 1 dumps are not covered yet); the post-game lane has an open Route 201 fault (HK-10) | xdelta + source patches | `gen4_platinum/` |
 | 5 | Black 2 / White 2 | Subway + Institute + PWT ban list + Species/Item Clause (legal party size kept, no PWT freeze); Arceus form-typing; **Pokéstar Studios props usable (no Bad Egg)**; **level up to 255** in the save editor | Python + xdelta + PKHaX | `gen5_bw2/`, `gen45_nds_arceus_typefix/` |
 | 6 | Omega Ruby / Alpha Sapphire | Maison ban list + clauses + team-size + 510 EV cap; forme persistence (full Hoopa); Arceus form-typing; **hacked Abilities stay on Xerneas**; **any Pokemon can use Hyperspace Fury**; **level up to 255** in the save editor | Python (cia/3ds) + Azahar load/mods + **one complete patch** | `gen6_oras/`, `gen67_arceus_typefix/` |
@@ -43,7 +43,7 @@ Join our Discord: https://discord.gg/hackmons
 | 9 | Scarlet / Violet | **v1.0.0 Treasures of Ruin stats restored** (the day-one 1.0.1 nerf undone), optional Gen 8 Zacian/Zamazenta/Cresselia stats; **every version exclusive spawns in both versions** (UNTESTED, `sv_catch_every.py`); **level up to 255** in the save editor | Python (extracted romfs personal data) + PKHaX | `gen9_sv/` |
 | **UNTESTED BETA** 3 | Ruby / Sapphire (rev 0) | Battle Tower ban list + Lv 50 limit + Species/Item Clause; Soul Dew Tower gate; any-ability (PK3 byte 0x1E) | IPS + BPS | `gen3_rs/` |
 | **UNTESTED BETA** 4 | Diamond / Pearl (Rev 5) | Battle Tower ban list + Species/Item Clause + level rules; Soul Dew in the Tower; Arceus form-typing. melonDS check: ban list, Lv 50, Soul Dew, Arceus typing pass; the Tower counter still refuses a party without 3 different species/item pairs | xdelta + BPS + Python | `gen4_dp/` |
-| **CORE-PROVEN BETA** 4 | HeartGold / SoulSilver | Battle Frontier ban list (all five facilities) + Species/Item Clause; Soul Dew in the Frontier; Arceus form-typing; permanent Giratina-O/Shaymin-Sky/Rotom. Proven on melonDS in the Battle Tower: ban list, clauses, Lv 50, Soul Dew, Arceus typing, Shaymin-Sky, Giratina-O in battle; not yet checked: the other four facilities, Day Care/link form resets, hardware | Python (ndspy) | `gen4_hgss/` |
+| **CORE-PROVEN BETA** 4 | HeartGold / SoulSilver | Battle Frontier ban list (all five facilities) + Species/Item Clause; Soul Dew in the Frontier; Arceus form-typing; permanent Giratina-O/Shaymin-Sky/Rotom. Proven on melonDS in the Battle Tower (2026-12-07, the Un-Nerf-only build before the 2026-12-08 unified default, which has had a boot test and, on 2026-12-09, a wild battle from a save, no gift checked): ban list, clauses, Lv 50, Soul Dew, Arceus typing, Shaymin-Sky, Giratina-O in battle; not yet checked: the other four facilities, Day Care/link form resets, hardware | BPS + xdelta + Python (ndspy) | `gen4_hgss/` |
 | **UNTESTED BETA** 5 | Black / White | Subway/link ban list + Species/Item Clause; Arceus form-typing | xdelta + BPS + Python | `gen5_bw/` |
 | **UNTESTED BETA** 6 | X / Y | Maison ban list + Soul Dew ban; Maison 510 EV cap; hacked Abilities stay on Xerneas; Arceus form-typing; forme persistence | Python (3ds) + Azahar load/mods (1.0 and 1.5) | `gen6_xy/` |
 | **UNTESTED BETA** 7 | Sun / Moon | Tree ban list + clauses; Prankster/Gale Wings/Parental Bond/Soul Dew un-nerfs (+ matching text); forme persistence; Arceus+Silvally form-typing; any Pokemon can use Hyperspace Fury and Dark Void | Python (3ds) + xdelta + Azahar load/mods (1.0 and 1.2) | `gen7_sm/` |
@@ -86,8 +86,8 @@ exact input dump it needs. Keep a backup of your save before you try one, and pl
   emulator (PyBoy) by key presses, no person has played them
 - `gen3_rs/` (Ruby / Sapphire), `gen4_dp/` (Diamond / Pearl), `gen5_bw/` (Black / White), `gen6_xy/` (X / Y),
   `gen7_sm/` (Sun / Moon). `gen4_dp/` was run on the melonDS core on 2026-12-07 (one check failed, see its README)
-- `gen4_hgss/` (HeartGold / SoulSilver), marked **CORE-PROVEN BETA**: run on the melonDS core on 2026-12-07; the
-  Battle Tower checks pass, the other four Frontier facilities and hardware are not checked yet (see its README)
+- `gen4_hgss/` (HeartGold / SoulSilver), marked **CORE-PROVEN BETA**: run on the melonDS core on 2026-12-07 (the Un-Nerf-only build; the 2026-12-08 unified
+  default has had a boot test and, on 2026-12-09, a wild battle from a save, no gift checked); the Battle Tower checks pass, the other four Frontier facilities and hardware are not checked yet (see its README)
 - `hacks/gen3_emerald/`: `heart-and-soul-2.0.6/`, `lazarus-2/`, `seaglass-3.0/`, `soulgold-gba-1.1.4/`
 - `hacks/gen3_frlg/`: `gaia-3.2/`, `odyssey-4.1/`, `vega-1.4/`, `ghostgrey-1.03/`, `unbound-2.1.1.1/`, `radicalred-4.1/`
 - `hacks/gen4_platinum/frp-2.0/`
@@ -508,16 +508,21 @@ feature below you get the exact thing to remove. Two patch kinds:
   drop a feature, use the per-feature **single-purpose patch** instead of the all-in-one, or skip the
   listed byte edit. The per-feature breakdown below lets you rebuild a custom binary.
 
+**Correction (2026-12-09):** the tags named in this guide (`// UN-NERF BanList`, `// PKHaX AnyAbility`, `# UNNERF: [name]`
+and the rest) are not in the files shipped here: the `.patch` files use free-form `// UN-NERF:` comments and no `.py`
+script carries `# UNNERF:` tags.
+
 **Gen 3 - Emerald (`gen3_emerald/`).** For **everything in one file** (Frontier unban + clauses + Soul
-Dew + any-ability + **Deoxys forms**), apply the prebuilt **`Emerald_UnNerf_Full.xdelta`** to a clean
+Dew + any-ability + **Deoxys forms**), apply the prebuilt **`bps/deoxys-forms-before-20261208/Emerald_UnNerf_Full.xdelta`** to a clean
 Emerald — it reproduces the finished decomp build (`Emerald_UNBANNED_..._DEOXYS.gba`). The `.ips` files
 below are a lighter, retail-native subset (they do **not** include Deoxys forms or 6-mon, which are
 decomp-source changes):
 - **All-in-one IPS** `3_Emerald_Full_Hackmons_v3.ips` = patch 1 + patch 2 + flash-save fix (Frontier
-  unban + clauses + Soul Dew + any-ability). **No Deoxys / 6-mon** — use the full xdelta for those.
-- **Frontier unban + clauses + Soul Dew un-nerf** -> apply only `1_Emerald_FrontierUnlock_SoulDew.ips`
+  unban + clauses + Soul Dew + any-ability); since 2026-12-08 it is the unified default, which also carries
+  everything in `gen3_emerald/README.md` (rebuilt 2026-12-09, output `3914e4ef...`). **No Deoxys / 6-mon** — use the full xdelta for those.
+- **Frontier unban + clauses + Soul Dew un-nerf** -> apply only `history/gen3_emerald/1_Emerald_FrontierUnlock_SoulDew.ips`
   (decomp tags `// UN-NERF Frontier`, `// UN-NERF SoulDew`).
-- **Any-ability (PK3 0x1E)** -> apply only `2_Emerald_AnyAbility.ips` (decomp tag `// PKHaX AnyAbility`).
+- **Any-ability (PK3 0x1E)** -> apply only `history/gen3_emerald/2_Emerald_AnyAbility.ips` (decomp tag `// PKHaX AnyAbility`).
 - **Deoxys forms** -> in the decomp `.patch`, delete the `// UN-NERF Deoxys*` blocks (stats / sprites /
   icons / summary / default-form / trade); each sub-feature is its own tag. (Already in the full xdelta.)
 - **6-Pokemon party** -> `emerald_6pokemon_full.patch`; omit (or delete `// UN-NERF PartySize`) for legal sizes.
@@ -536,7 +541,7 @@ custom subset instead.
 - **Soul Dew un-nerf** -> overlay `0x0225A5F0` + `0x0225A61E` (restore stock bytes; tag `// UN-NERF SoulDew`).
 - **Arceus doubles typing** -> the doubles eligibility/distinctness neutralization (tag `// UN-NERF ArceusDoubles`).
 - **6-Pokemon** -> `platinum_6pokemon_singles.patch`; omit for legal sizes (tag `// UN-NERF PartySize`).
-- **AbilityLock** -> `Platinum_AbilityLock_pokemon_c.patch`; omit to recompute default ability (tag `// PKHaX AbilityLock`).
+- **AbilityLock** -> carried by the full build only: its source patch (`Platinum_AbilityLock_pokemon_c.patch`) is not in the Compendium.
 - **Arceus form-typing (incl. the ??? form!)** -> `platinum_arceus_formtype.patch`; makes a no-plate
   Arceus keep its PKHeX-set form's type (form id == type id, so the Gen-4-only **???** form = type 9
   works and is Battle-Tower-legal). Omit for stock plate-only typing (tag `// UN-NERF ArceusFormType`).
@@ -748,31 +753,31 @@ USUM descriptions) are silently skipped. The complete patches and the Python too
 learnset (`a/0/1/8`) or evolution (`a/0/1/9`) rows for them, so levelling up an Arceus holding a plate
 crashed the game ("An error has occurred"). `gen45_nds_arceus_typefix/bw2_arceus_typefix.py` now adds those
 rows, and the `gen5_bw2/` xdeltas and `gen5_bw2/bps/` files were rebuilt; the new target hashes are in
-`gen5_bw2/bps/SOURCES.md`. The `gen5_bw2/live/` ban-list patches do not touch these files and are unchanged.
+`gen5_bw2/bps/SOURCES.md`. The `gen5_bw2/history/live/` ban-list patches do not touch these files and are unchanged.
 
 ## Live (in-place) patches (added 2026-09)
 
-Some of the un-nerfs are same-size, in-place edits and can be applied to a game that is already running; others are rebuilt ROMs and cannot. Each folder now says which: `gen5_bw2/live/` holds the Black 2 / White 2 ban-list + clause removal as length-preserving IPS32 and BPS patches (the Arceus and Pokéstar parts stay whole-ROM), and `gen3_emerald/LIVE.md`, `gen4_platinum/LIVE.md`, `gen6_oras/azahar-mods/LIVE.md`, `gen7_usum/azahar-mods/LIVE.md` state what is live-safe there and what a running game would see. No new features; the same edits, classified.
+Some of the un-nerfs are same-size, in-place edits and can be applied to a game that is already running; others are rebuilt ROMs and cannot. Each folder now says which: `gen5_bw2/history/live/` (moved there on 2026-12-08) holds the Black 2 / White 2 ban-list + clause removal as length-preserving IPS32 and BPS patches (the Arceus and Pokéstar parts stay whole-ROM), and `gen3_emerald/LIVE.md`, `gen4_platinum/LIVE.md`, `gen6_oras/azahar-mods/LIVE.md`, `gen7_usum/azahar-mods/LIVE.md` state what is live-safe there and what a running game would see. No new features; the same edits, classified.
 
 ## Untested post-game drafts (2026-12-01)
 
-Written and built, **never played by a person**. Each lives in a `postgame-untested/` subfolder next to the tested
-patches, which are unchanged. Read that folder's README first, check your dump's SHA-1, and keep a backup of your save.
+Written and built, **never played by a person**. Each lives in a `postgame-untested/` subfolder; for Gens 1-5 that folder moved under `history/` when the
+one-patch-per-game defaults came in on 2026-12-08 (paths below). Read that folder's README first, check your dump's SHA-1, and keep a backup of your save.
 
 | Gen | Game(s) | Folder | Delivered as |
 |-----|---------|--------|--------------|
-| 1 | Red / Blue, Yellow (build 11) | `gen1_rb/postgame-untested/`, `gen1_yellow/postgame-untested/` | IPS + BPS (automated suite passed)  Red / Blue build 16 is now the default in `gen1_rb/` and Yellow build 16 in `gen1_yellow/`. |
-| 1 | Midori / Ao and the RGB translations (build 9) | `gen1_rgb_jp/postgame-untested/` | IPS + BPS (automated suite, one known red row) |
-| 1 | Japanese Yellow Rev 0-3 (build 8) | `gen1_yellow_jp/postgame-untested/` | IPS + BPS (automated suite passed) |
-| 2 | Crystal 1.0/1.1, Gold / Silver | `gen2_crystal/postgame-untested/`, `gen2_gs/postgame-untested/` | IPS + BPS |
+| 1 | Red / Blue, Yellow (build 11) | `history/gen1_rb/postgame-untested/`, `history/gen1_yellow/postgame-untested/` | IPS + BPS (automated suite passed)  Red / Blue build 16 is now the default in `gen1_rb/` and Yellow build 16 in `gen1_yellow/`. |
+| 1 | Midori / Ao and the RGB translations (build 9) | `history/gen1_rgb_jp/postgame-untested/` | IPS + BPS (automated suite, one known red row) |
+| 1 | Japanese Yellow Rev 0-3 (build 8) | `history/gen1_yellow_jp/postgame-untested/` | IPS + BPS (automated suite passed) |
+| 2 | Crystal 1.0/1.1, Gold / Silver | `history/gen2_crystal/postgame-untested/`, `history/gen2_gs/postgame-untested/` | IPS + BPS |
 | 2 proto | Space World '97 (on Save and Continue) | `gen2_spaceworld/postgame-untested/` | IPS + BPS |
-| 3 | Emerald (on the Hackmons v3 IPS) | `gen3_emerald/postgame-untested/` | IPS |
-| 3 | FireRed / LeafGreen rev 0 (Un-Nerf + post-game) | `gen3_frlg/postgame-untested/` | IPS + BPS |
-| 3 | Ruby / Sapphire rev 0 | `gen3_rs/postgame-untested/` | IPS |
-| 4 | Diamond / Pearl Rev 5 | `gen4_dp/postgame-untested/` | BPS |
-| 4 | Platinum rev 0 | `gen4_platinum/postgame-untested/` | xdelta |
-| 4 | HeartGold / SoulSilver | `gen4_hgss/postgame-untested/` | source and build scripts only |
-| 5 | Black / White, Black 2 / White 2 | `gen5_bw/postgame-untested/`, `gen5_bw2/postgame-untested/` | Python patch tool |
+| 3 | Emerald (on the Hackmons v3 IPS) | `history/gen3_emerald/postgame-untested/` | IPS |
+| 3 | FireRed / LeafGreen rev 0 (Un-Nerf + post-game) | `history/gen3_frlg/postgame-untested/` | IPS + BPS |
+| 3 | Ruby / Sapphire rev 0 | `history/gen3_rs/postgame-untested/` | IPS |
+| 4 | Diamond / Pearl Rev 5 | `gen4_dp/history/postgame-untested/` | BPS |
+| 4 | Platinum rev 0 | `gen4_platinum/history/postgame-untested/` | xdelta |
+| 4 | HeartGold / SoulSilver | `gen4_hgss/history/postgame-untested/` | source and build scripts only |
+| 5 | Black / White, Black 2 / White 2 | `gen5_bw/history/postgame-untested/`, `gen5_bw2/history/postgame-untested/` | Python patch tool |
 | 6 | X / Y, Omega Ruby / Alpha Sapphire | `gen6_xy/postgame-untested/`, `gen6_oras/postgame-untested/` | Azahar load/mods (IPS) |
 | 7 | Sun / Moon, Ultra Sun / Ultra Moon | `gen7_sm/postgame-untested/`, `gen7_usum/postgame-untested/` | Azahar load/mods (IPS) |
 
@@ -816,7 +821,8 @@ rebuilt. `is2l/addons.json` already lists them, so the apps will not be able to 
 
 Built on 2026-12-09 and **never played by a person**. Each patch was checked on copies only (it applies and its result
 matches by SHA-1; most blocks also passed host or Unicorn tests); round 2 added boot smoke tests: X, Omega Ruby, Sun, Moon, Ultra Sun, Ultra Moon and Let's Go Pikachu boot in an emulator, and the Gen 4/5 DS defaults boot to the intro; nothing was played past that). The SHA-1 of every default patch and of the file it
-gives is in `SHA1SUMS-unc-default.txt`, which now also lists the 3DS `code.ips` files. Each game folder's README has the
+gives is in `SHA1SUMS-unc-default.txt`, which now also lists the 3DS `code.ips` files (the two Let's Go `romfs.is2lpack`
+lines carry counts in those fields instead: 2276 romfs entries, 197 of them BPS). Each game folder's README has the
 details and limits.
 
 | Game(s) | New in the default | Folder |
