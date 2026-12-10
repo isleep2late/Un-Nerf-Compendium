@@ -7,7 +7,7 @@
 The "Trade by yourself?" question in the Cable Club answered itself: the menu's auto-answer counter
 (`wMenuJoypadPollCount`) was still set from the link check. It is now cleared before the YES / NO box
 (`engine/link/unnerf_self_trade.asm` in this game's overlay under `block-sources/gb-gen1/`), and the patches were
-rebuilt. Current SHA-1 values of every patch, input and result are in `SHA1SUMS.txt` in this folder. Not played in this game; the same one-line fix was checked in an emulator on Red (see `gen1_rb/README.md`).
+rebuilt. Current SHA-1 values of every patch, input and result are in `SHA1SUMS.txt` in this folder. Output hashes in the older sections below are the builds of their dates. Not played in this game; the same one-line fix was checked in an emulator on Red (see `gen1_rb/README.md`).
 
 ## 2026-12-08: one unified default patch (untested)
 
@@ -670,14 +670,14 @@ build 8 (none were found there). After the Hall of Fame that Glitch City has the
 
 | File | For | What |
 |---|---|---|
-| `Yellow_UnNerf.ips` | Yellow | everything above, IPS (18895 bytes, 781 records) |
+| `Yellow_UnNerf.ips` | Yellow | everything above, IPS (61461 bytes, 412 records) |
 | `bps/Yellow_UnNerf.bps` | Yellow | the same change as a BPS (checks the input CRC32) |
 
 ## Input (exact), how to apply, output
 
 | Game | Clean input (No-Intro) | Input SHA-1 | Input CRC32 | Output SHA-1 | Output CRC32 |
 |---|---|---|---|---|---|
-| Yellow | `Pokemon - Yellow Version - Special Pikachu Edition (USA, Europe) (CGB+SGB Enhanced).gb` | `cc7d03262ebfaf2f06772c1a480c7d9d5f4a38e1` | `7d527d62` | `bf24678b7198b9141d67be4252d05c74b52a80b0` | `4b57d6fd` |
+| Yellow | `Pokemon - Yellow Version - Special Pikachu Edition (USA, Europe) (CGB+SGB Enhanced).gb` | `cc7d03262ebfaf2f06772c1a480c7d9d5f4a38e1` | `7d527d62` | `fe9b799d6834a1d76fed4b7d28f9117c3329b865` | `b4e51176` |
 
 Check your dump's SHA-1 first; other regions and revisions are not supported. The IPS files do not check the input; the
 BPS files refuse a wrong input. Apply with Floating IPS, Lunar IPS, Rom Patcher JS or any IPS/BPS tool. The result must
@@ -1030,5 +1030,5 @@ warp), link play and trades.
 
 ## Post-game drafts folder
 
-`postgame-untested/` keeps the earlier drafts (build 11 at its top, builds 14, 15 and 16 in their own folders) for
-reference. Build 16 there is the same as the default patch in this folder.
+`history/gen1_yellow/postgame-untested/` (at the top of the Compendium) keeps the earlier drafts (build 11 at its top, builds 14, 15 and 16 in their own folders) for
+reference. Build 16 there is the build the default patch in this folder was built on; the default has had blocks added since (see the dated sections above).

@@ -7,7 +7,7 @@
 The "Trade by yourself?" question in the Cable Club answered itself: the menu's auto-answer counter
 (`wMenuJoypadPollCount`) was still set from the link check. It is now cleared before the YES / NO box
 (`engine/link/unnerf_self_trade.asm` in this game's overlay under `block-sources/gb-gen1/`), and the patches were
-rebuilt. Current SHA-1 values of every patch, input and result are in `SHA1SUMS.txt` in this folder. Not played in this game; the same one-line fix was checked in an emulator on Red (see `gen1_rb/README.md`).
+rebuilt. Current SHA-1 values of every patch, input and result are in `SHA1SUMS.txt` in this folder. Output hashes in the older sections below are the builds of their dates. Not played in this game; the same one-line fix was checked in an emulator on Red (see `gen1_rb/README.md`).
 
 ## 2026-12-08: one unified default patch (untested)
 
@@ -177,14 +177,14 @@ The three new messages on the truck:
 
 | File | For | What |
 |---|---|---|
-| `Pikachu_UnNerf.ips` | Rev 0 | everything above, IPS (5034 bytes, 64 records) |
-| `bps/Pikachu_UnNerf.bps` | Rev 0 | the same change as a BPS (5004 bytes, checks the input CRC32) |
-| `Pikachu11_UnNerf.ips` | Rev 1 | everything above, IPS (5035 bytes, 64 records) |
-| `bps/Pikachu11_UnNerf.bps` | Rev 1 | the same change as a BPS (5009 bytes, checks the input CRC32) |
-| `Pikachu12_UnNerf.ips` | Rev 2 | everything above, IPS (5035 bytes, 64 records) |
-| `bps/Pikachu12_UnNerf.bps` | Rev 2 | the same change as a BPS (5015 bytes, checks the input CRC32) |
-| `Pikachu13_UnNerf.ips` | Rev 3 | everything above, IPS (5024 bytes, 64 records) |
-| `bps/Pikachu13_UnNerf.bps` | Rev 3 | the same change as a BPS (5005 bytes, checks the input CRC32) |
+| `Pikachu_UnNerf.ips` | Rev 0 | everything above, IPS (80775 bytes, 352 records) |
+| `bps/Pikachu_UnNerf.bps` | Rev 0 | the same change as a BPS (24057 bytes, checks the input CRC32) |
+| `Pikachu11_UnNerf.ips` | Rev 1 | everything above, IPS (80776 bytes, 352 records) |
+| `bps/Pikachu11_UnNerf.bps` | Rev 1 | the same change as a BPS (24055 bytes, checks the input CRC32) |
+| `Pikachu12_UnNerf.ips` | Rev 2 | everything above, IPS (80776 bytes, 352 records) |
+| `bps/Pikachu12_UnNerf.bps` | Rev 2 | the same change as a BPS (24056 bytes, checks the input CRC32) |
+| `Pikachu13_UnNerf.ips` | Rev 3 | everything above, IPS (78611 bytes, 423 records) |
+| `bps/Pikachu13_UnNerf.bps` | Rev 3 | the same change as a BPS (23957 bytes, checks the input CRC32) |
 
 One patch per revision; a patch for one revision does not fit another.
 
@@ -192,16 +192,16 @@ One patch per revision; a patch for one revision does not fit another.
 
 | Game | Input SHA-1 | Input CRC32 | Output SHA-1 | Output CRC32 |
 |---|---|---|---|---|
-| Rev 0 | `1fb6c264e950d97ce3fd99b347e485b2150df4ff` | `4ec85504` | `3ad3e7d7894815f7c22a88f6b198628118110bc6` | `0872c80a` |
-| Rev 1 | `28e4b8531ea4ea1de5a396fccb0cfba51b06b149` | `a2545d33` | `9df9802f939ad8c5436a31f2a91c1970426798cd` | `94569966` |
-| Rev 2 | `91864ecdf26d1c593bde4d9ed615520eb57d5e41` | `fd3da7ff` | `1b4fa1524d703c78795cfd1f794acab433c78752` | `584938a9` |
-| Rev 3 | `a40298a8123613ee60cd7aab204d788b8425976e` | `e9e6483a` | `51fe9f5625bbc9508635a487327d808b2f44e196` | `1980a763` |
+| Rev 0 | `1fb6c264e950d97ce3fd99b347e485b2150df4ff` | `4ec85504` | `ebade8d34dba88dd07fe1ea3963eb9e0ae8d39ff` | `e454888a` |
+| Rev 1 | `28e4b8531ea4ea1de5a396fccb0cfba51b06b149` | `a2545d33` | `f6975b6d24f3d806e77bb01ea6e853b459b6be2c` | `e8992824` |
+| Rev 2 | `91864ecdf26d1c593bde4d9ed615520eb57d5e41` | `fd3da7ff` | `8b5f53d81365ccef57872f4325535c0c81b759bc` | `f31e3f9d` |
+| Rev 3 | `a40298a8123613ee60cd7aab204d788b8425976e` | `e9e6483a` | `aa50b913a41d85a8cfa9521909ae98f7a01d05df` | `5aac3b61` |
 
 The inputs are the four revisions of ポケットモンスター ピカチュウ (Japan, Game Boy, SGB enhanced, 1,048,576 bytes),
 listed in the disassembly as "Pocket Monsters - Yellow (J) (V1.0)" to "(V1.3)". The header version byte at `0x14C` is
 `00`, `01`, `02` or `03`. Check your dump's SHA-1 first; other games and regions are not supported. The IPS files do
 not check the input; the BPS files refuse a wrong input. Apply with Floating IPS, Lunar IPS, Rom Patcher JS or any
-IPS/BPS tool. The result must have the output SHA-1 above. The ROM size is unchanged; the header checksums are already
+IPS/BPS tool. The result must have the output SHA-1 above. The ROM size is unchanged in Rev 3 and grows to 2,097,152 bytes in Rev 0 to Rev 2; the header checksums are already
 correct in the output.
 
 Saves are compatible both ways with the clean game: nothing in the save file or in RAM was added or moved. The truck
@@ -346,4 +346,4 @@ trainer battle was run).
 
 ## Untested post-game draft (2026-12-01)
 
-`postgame-untested/` holds an **UNTESTED DRAFT**, written and built but never played. Un-Nerf build 8 for all four revisions of Japanese Yellow, with the post-game set. An automated suite passed; no person has played it. Nothing above in this README changes. Read `postgame-untested/README.md` first and keep a backup of your save.
+`history/gen1_yellow_jp/postgame-untested/` (at the top of the Compendium) holds an **UNTESTED DRAFT**, written and built but never played. Un-Nerf build 8 for all four revisions of Japanese Yellow, with the post-game set. An automated suite passed; no person has played it. Nothing above in this README changes. Read `history/gen1_yellow_jp/postgame-untested/README.md` first and keep a backup of your save.

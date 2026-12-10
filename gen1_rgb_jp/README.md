@@ -252,25 +252,25 @@ Mt. Moon fossils and both Fighting Dojo balls can be taken. The build 2 beta des
 
 Checked: every patch applies to its stated input (translation, USA dump or Japanese dump) and gives the output above;
 the ROMs assemble and link. Not checked: playing them. The add-ons for the English translations in `addons/` are built
-over build 13 and do not apply over these ROMs until rebuilt. Sizes, hashes and the feature list further down
-describe the build 2 beta.
+over build 13 and do not apply over these ROMs until rebuilt. The feature list further down
+describes the build 2 beta; the tables in "Files" and "Input (exact), how to apply, output" are the current patches.
 
 ## Files
 
 | File | Input | Output | What |
 |---|---|---|---|
-| `Midori_UnNerf.ips` | Japanese Midori | Midori + Un-Nerf, Japanese text | IPS, 582 bytes, 17 records |
-| `bps/Midori_UnNerf.bps` | Japanese Midori | the same | BPS, 583 bytes (checks the input CRC32) |
-| `Ao_UnNerf.ips` | Japanese Ao | Ao + Un-Nerf, Japanese text | IPS, 583 bytes, 17 records |
-| `bps/Ao_UnNerf.bps` | Japanese Ao | the same | BPS, 584 bytes |
-| `bps/Midori_UnNerf_English.bps` | Japanese Midori | Green translation + Un-Nerf | BPS, 250,416 bytes (see the note below) |
-| `bps/Ao_UnNerf_English.bps` | Japanese Ao | Blue translation + Un-Nerf | BPS, 237,011 bytes (see the note below) |
-| `Aka_UnNerf_English_from_translation.ips`, `bps/...bps` | Red translation | Red translation + Un-Nerf | IPS 778 bytes, 13 records; BPS 650 bytes |
-| `Midori_UnNerf_English_from_translation.ips`, `bps/...bps` | Green translation | Green translation + Un-Nerf | IPS 778 bytes, 13 records; BPS 650 bytes |
-| `Ao_UnNerf_English_from_translation.ips`, `bps/...bps` | Blue translation | Blue translation + Un-Nerf | IPS 778 bytes, 13 records; BPS 653 bytes |
-| `bps/Aka_UnNerf_English_from_USA_Red.bps` | USA Red | Red translation + Un-Nerf | BPS, 156,156 bytes |
-| `bps/Midori_UnNerf_English_from_USA_Blue.bps` | USA Blue | Green translation + Un-Nerf | BPS, 161,140 bytes |
-| `bps/Ao_UnNerf_English_from_USA_Blue.bps` | USA Blue | Blue translation + Un-Nerf | BPS, 83,405 bytes |
+| `Midori_UnNerf.ips` | Japanese Midori | Midori + Un-Nerf, Japanese text | IPS, 18086 bytes, 154 records |
+| `bps/Midori_UnNerf.bps` | Japanese Midori | the same | BPS, 15161 bytes (checks the input CRC32) |
+| `Ao_UnNerf.ips` | Japanese Ao | Ao + Un-Nerf, Japanese text | IPS, 18107 bytes, 156 records |
+| `bps/Ao_UnNerf.bps` | Japanese Ao | the same | BPS, 15167 bytes |
+| `bps/Midori_UnNerf_English.bps` | Japanese Midori | Green translation + Un-Nerf | BPS, 264,107 bytes (see the note below) |
+| `bps/Ao_UnNerf_English.bps` | Japanese Ao | Blue translation + Un-Nerf | BPS, 250,723 bytes (see the note below) |
+| `Aka_UnNerf_English_from_translation.ips`, `bps/...bps` | Red translation | Red translation + Un-Nerf | IPS 59777 bytes, 391 records; BPS 25033 bytes |
+| `Midori_UnNerf_English_from_translation.ips`, `bps/...bps` | Green translation | Green translation + Un-Nerf | IPS 70766 bytes, 395 records; BPS 26966 bytes |
+| `Ao_UnNerf_English_from_translation.ips`, `bps/...bps` | Blue translation | Blue translation + Un-Nerf | IPS 70731 bytes, 401 records; BPS 26984 bytes |
+| `bps/Aka_UnNerf_English_from_USA_Red.bps` | USA Red | Red translation + Un-Nerf | BPS, 173,193 bytes |
+| `bps/Midori_UnNerf_English_from_USA_Blue.bps` | USA Blue | Green translation + Un-Nerf | BPS, 177,891 bytes |
+| `bps/Ao_UnNerf_English_from_USA_Blue.bps` | USA Blue | Blue translation + Un-Nerf | BPS, 99,925 bytes |
 | `source/` | | | form A source (`unnerf_jp.asm`, its character map, the move table, the addresses found in each ROM) and the form B source change (`pocketrgb-en-unnerf.diff`) |
 | `tools/` | | | the build: `build_jp.py` (form A from a clean dump), `discover.py` (finds the sites and the free space), `package.py` (makes the patches), `freespace.py`, `flagscan.py` |
 | `tests/` | | | the emulator tests and their results |
@@ -300,11 +300,11 @@ whether the large Japanese-input ones belong in a public repository is for the o
 
 | Output | Size | SHA-1 | CRC32 |
 |---|---|---|---|
-| Midori + Un-Nerf (Japanese text) | 524,288 | `e31d4a01bb34d62140e01ae5590aaea41ef3a0ef` | `ecabab78` |
-| Ao + Un-Nerf (Japanese text) | 524,288 | `6d95075a3891040ca018c962362c40b413e45b86` | `71c7bc41` |
-| Red translation + Un-Nerf | 1,048,576 | `265db1c747340f6c3ed432cce796e1ac08813685` | `37174bda` |
-| Green translation + Un-Nerf | 1,048,576 | `4e0cf5c4cadd968cd930e4c59aed505a31f9e9bf` | `77ced836` |
-| Blue translation + Un-Nerf | 1,048,576 | `79b891b3b1497b52d6a493fb34f12d17f4d16c29` | `1af0ae2d` |
+| Midori + Un-Nerf (Japanese text) | 1,048,576 | `43ca8fe846a1d8ac3391cd185cfdb059463676a3` | `8b49ba93` |
+| Ao + Un-Nerf (Japanese text) | 1,048,576 | `e18d082a798fa4eef856c341a20603cf109cbe77` | `bdea9be8` |
+| Red translation + Un-Nerf | 1,048,576 | `152df22faa7de4e7814547420ada51e9b251af99` | `27b70490` |
+| Green translation + Un-Nerf | 1,048,576 | `d555d8d1a3003c6dcc52fe718bf9d655aca4be25` | `e94afb18` |
+| Blue translation + Un-Nerf | 1,048,576 | `12ec44e28b6be3cd75ff5b530ea1aaed60ee45a1` | `09a3b27e` |
 
 The three translation CRC32s are the target CRC32s written in the translation's own BPS patches, so "the plain
 translated ROM" is exactly what those patches produce. Other revisions of the Japanese games are not supported.
@@ -312,7 +312,7 @@ Check your dump's SHA-1 first. The IPS files do not check the input; the BPS fil
 Floating IPS, Rom Patcher JS or any IPS/BPS tool. The result must have the output SHA-1 above. The header checksums
 are already correct in the output.
 
-**Where the new code went in the Japanese games.** The Japanese ROMs are 512 KB and stay 512 KB, MBC1, as before.
+**Where the new code went in the Japanese games.** In the build 2 beta the Japanese ROMs were 512 KB and stayed 512 KB, MBC1, as before (the current default grows them to 1 MB).
 They have no zero padding, but the space the original build left unused at the end of most banks, and between the
 interrupt vectors and the header, is filled with leftover noise instead of zeros. The patch puts its 453 bytes of new
 code and text into seven of those leftover areas (table below). They were identified like this: the last game content
@@ -475,4 +475,4 @@ battles only) was never the one that decided.
 
 ## Untested post-game draft (2026-12-01)
 
-`postgame-untested/` holds an **UNTESTED DRAFT**, written and built but never played. Un-Nerf build 9 for Midori, Ao and the Red/Green/Blue translations, with the post-game set (Oak battle, areas, items, Master Ball, legendaries and Snorlax, Glitch City and MissingNo.). An automated suite passed 485 of 486 runs (one known Ao glitch-battle stall); no person has played it. Nothing above in this README changes. Read `postgame-untested/README.md` first and keep a backup of your save.
+`history/gen1_rgb_jp/postgame-untested/` (at the top of the Compendium) holds an **UNTESTED DRAFT**, written and built but never played. Un-Nerf build 9 for Midori, Ao and the Red/Green/Blue translations, with the post-game set (Oak battle, areas, items, Master Ball, legendaries and Snorlax, Glitch City and MissingNo.). An automated suite passed 485 of 486 runs (one known Ao glitch-battle stall); no person has played it. Nothing above in this README changes. Read `history/gen1_rgb_jp/postgame-untested/README.md` first and keep a backup of your save.
