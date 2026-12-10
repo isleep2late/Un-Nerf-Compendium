@@ -20,7 +20,7 @@ trade with yourself, catch every Pokemon, the post-game, the event delivery man)
 
 Each block is one `DEF` line in `includes.asm` (`UNC_LEVEL255`, `UNC_REMATCH`, `UNC_REMATCH_LIVE`, `UNC_GYMTEAMS`). With those lines
 commented out the build is the previous default byte for byte. `block-sources/unified-g123/build.sh <out>` rebuilds
-every Gen 1 and Gen 2 tree. The old post-game builds, caps and add-ons moved to `history/` (not in the catalog). The SHA-1 of every patch file, with its clean input and its result, is in `SHA1SUMS-unc-default.txt` at the top of the Compendium. Output hashes in the older sections below are the builds of their dates.
+every Gen 1 and Gen 2 tree on the build PC (it reads the pret clones, rgbds 0.6.1 and the Gold/Silver livegen tables from local paths named at its top; the tables are not in the Compendium). The old post-game builds, caps and add-ons moved to `history/` (not in the catalog). The SHA-1 of every patch file, with its clean input and its result, is in `SHA1SUMS-unc-default.txt` at the top of the Compendium. Output hashes in the older sections below are the builds of their dates.
 
 
 ## 2026-12-08 update: the post-game is part of the default (untested)
