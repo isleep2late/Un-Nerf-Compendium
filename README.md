@@ -821,7 +821,8 @@ rebuilt. `is2l/addons.json` already lists them, so the apps will not be able to 
 
 Built on 2026-12-09 and **never played by a person**. Each patch was checked on copies only (it applies and its result
 matches by SHA-1; most blocks also passed host or Unicorn tests); round 2 added boot smoke tests: X, Omega Ruby, Sun, Moon, Ultra Sun, Ultra Moon and Let's Go Pikachu boot in an emulator, and the Gen 4/5 DS defaults boot to the intro; nothing was played past that). The SHA-1 of every default patch and of the file it
-gives is in `SHA1SUMS-unc-default.txt`, which now also lists the 3DS `code.ips` files. Each game folder's README has the
+gives is in `SHA1SUMS-unc-default.txt`, which now also lists the 3DS `code.ips` files (the two Let's Go `romfs.is2lpack`
+lines carry counts in those fields instead: 2276 romfs entries, 197 of them BPS). Each game folder's README has the
 details and limits.
 
 | Game(s) | New in the default | Folder |
