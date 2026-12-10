@@ -1,7 +1,7 @@
 import argparse, hashlib, sys
 
 SITES = {
-    "emerald": {"man": 0x276B03, "pgEntry": 0x08E402B4, "orig": (0xE4D0E0, bytes.fromhex("260d80f801")), "flags": [(0xE40388, 0x1D, 0x864)]},
+    "emerald": {"man": 0x276B03, "pgEntry": 0x08E402B4, "orig": (0xE4B0E0, bytes.fromhex("260d80f801")), "flags": [(0xE40388, 0x1D, 0x864)]},
     "firered": {"man": 0x1BB1D2, "pgEntry": 0x08C80440 + 14, "orig": (0xC940AD, b"\x05" + (0x081BB1D2 + 14).to_bytes(4, "little")), "flags": [(0xC8045B, 0x2A7, 0x84B), (0xC80464, 0x2A8, 0x84A), (0xC8046D, 0x3D8, 0x82C)]},
     "leafgreen": {"man": 0x1BB1AE, "pgEntry": 0x08C80440 + 14, "orig": (0xC940AD, b"\x05" + (0x081BB1AE + 14).to_bytes(4, "little")), "flags": [(0xC8045B, 0x2A7, 0x84B), (0xC80464, 0x2A8, 0x84A), (0xC8046D, 0x3D8, 0x82C)]},
     "ruby": None,

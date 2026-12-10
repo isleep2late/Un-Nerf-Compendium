@@ -21,7 +21,7 @@ TEXTS = {
     "frlg": {"PgCh_Text_EvIntro": r"You're a HALL OF FAME trainer!\pThese were sent to the POKéMON\nCENTER for you.$",
              "PgCh_Text_EvHarbor": r"Show them to the SEAGALLOP\nsailor at VERMILION CITY's harbor.$"},
 }
-CAVE = {"em": 0x08E4D000, "frlg": 0x08C94000}
+CAVE = {"em": 0x08E4B000, "frlg": 0x08C94000}
 MAN = {"em": (5, b"\x26\x0d\x80"), "frlg": (14, b"\x25")}
 GAMES = {"emerald": "em", "fr": "frlg", "lg": "frlg"}
 

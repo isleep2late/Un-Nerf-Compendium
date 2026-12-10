@@ -1,5 +1,26 @@
 # Gen 3 — Pokémon Emerald: Hackmons / No-Ban-List + Any-Ability
 
+## 2026-12-09: the default patch gives Pokemon again
+
+The 2026-12-08 default (output SHA-1 `1502df33f69297678645fd23298573837128a816`) gave no Pokemon at all: no starter from
+Birch's bag, no gift, nothing from a scripted `givemon`. Cause: the LEVEL255 experience table (ROM 0xE4C000-0xE4D800) was
+written over the catch-every hook code (0xE4C000) and the event-islands code (0xE4D000). `GiveMonToPlayer` calls into the
+second and `CreateWildMon` jumps into the first, so both ran table numbers as code. The Mystery Gift man's ticket script and
+the Faraway Island Mew call pointed into the same place.
+
+Fix: the two pieces of code now sit below the table, at 0xE4A000 and 0xE4B000 (`builders/exclusives/exclusives.py`,
+`builders/events/events.py`, and the matching site in `builders/default/postgame_layer.py`). Nothing else changed: 794 bytes
+differ from the 2026-12-08 output. Patch the clean dump again with the current file; do not use the 2026-12-08 one.
+
+| Game | Output SHA-1 | CRC32 |
+|---|---|---|
+| Emerald | `3914e4efc37312ab51d8b075024b2c6279c6ab4c` | `ED414F41` |
+
+Checked on the mGBA core, driven by a test harness: in a new game the first pick from Birch's bag gives the starter
+(TORCHIC, level 5) and the Zigzagoon battle opens with "Go! TORCHIC!"; a scripted `givemon` gives twice (party 0, 1, 2); a
+wild encounter on Route 101 starts (Zigzagoon, level 2). Not checked: catching, the ticket man, Faraway Island, anything
+on hardware. Everything else below is as untested as before.
+
 ## 2026-12-08: one unified default patch (untested)
 
 The default patch is now the only patch for this game: `3_Emerald_Full_Hackmons_v3.ips` (IPS from the clean dump) and its `bps/` form. On top of

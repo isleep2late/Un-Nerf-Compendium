@@ -23,7 +23,7 @@ FAMILY = {"ruby": "rs", "sapphire": "rs", "emerald": "em", "fr": "frlg", "lg": "
 HOOK = {"rs": ("CreateWildMon", "30b581b0041c0d1c2404240c"),
         "em": ("CreateWildMon", "f0b583b00004060c0906 0f0e".replace(" ", "")),
         "frlg": ("GenerateWildMon", "70b584b00004040c0906 0e0e".replace(" ", ""))}
-CAVE = {"rs": 0x086C3000, "em": 0x08E4C000, "frlg": 0x08C93000}
+CAVE = {"rs": 0x086C3000, "em": 0x08E4A000, "frlg": 0x08C93000}
 CAVE_MAX = 0x400
 SOURCES = {"ruby": ["sapphire"], "sapphire": ["ruby"], "fr": ["lg"], "lg": ["fr"], "emerald": ["ruby", "sapphire"]}
 COUNTS = (("land", 12), ("water", 5), ("rock", 5), ("fish", 10))
