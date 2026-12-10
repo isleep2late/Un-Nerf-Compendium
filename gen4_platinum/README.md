@@ -1,6 +1,6 @@
 # Platinum
 
-One patch, one ROM (UNTESTED DRAFT, 2026-12-08: built from the builders in one pass, checked on an emulator core and in an ARM emulator; nobody has played it).
+One patch, one ROM (UNTESTED DRAFT, 2026-12-08: built from the builders in one pass, checked on an emulator core and in an ARM emulator; nobody has played it through. 2026-12-09: the Route 201 briefcase was played on the libmds DS core from a test save and gave the other two starters; everything else is still untested).
 
 * `Platinum_UnNerf_Full.xdelta` - the whole ROM as a delta from the US `Platinum.nds` dump SHA-1 `c5072bf51a5ecc51ade99d3506c023f5bac3eeb3`; it also decodes from the No-Intro rev 0 dump (`ce81046eda7d232513069519cb2085349896dec7`) to the same ROM. Rev 1 is not supported.
 * `bps/Platinum_UnNerf_Full.bps` (from `c5072bf5`), `bps/Platinum_UnNerf_Full.rev0.bps` (from the No-Intro rev 0 dump), `bps/Platinum_UnNerf_Full.nocomp.xdelta` (no secondary compression, decodes from either).

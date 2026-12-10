@@ -109,8 +109,8 @@ Old post-game drafts, caps and q5 files are in `history/` (not listed by any cat
 | `bw_arceus_typefix.py` | change 3 on your own `.nds`, Python 3 standard library only | `python3 bw_arceus_typefix.py step1.nds --out final.nds` |
 
 The patches copy the three moved tables out of your own dump (source copies), so they carry only the changed
-bytes and the new FAT and row values (under 1 KB of new data each). The two scripts give exactly the patch
-target from a clean dump, in either order. Both refuse a ROM that is not clean Black (`IRBO`) or White (`IRAO`)
+bytes and the new FAT and row values (the unified default patches are about 1 MB each, with all the steps above). The two scripts give
+changes 1 to 3 only, the same ROM in either order (Black `cac3a0da...`, White `f85c9a35...`), not the patch target. Both refuse a ROM that is not clean Black (`IRBO`) or White (`IRAO`)
 or that does not have the expected layout (29 regulation records with 18 banning ones; an unpatched Arceus row;
 tables that rebuild byte for byte; free space after the NTR data), so running them twice stops at the second
 run. `bw_nobanlist.py` takes `--narc`, `--records` and `--banning`
@@ -122,9 +122,9 @@ run. `bw_nobanlist.py` takes `--narc`, `--records` and `--banning`
 | | file | size | SHA-1 | CRC32 |
 |---|---|---|---|---|
 | Black input | `Pokemon - Black Version (USA, Europe) (NDSi Enhanced).nds` | 268435456 | `26ad0b9967aa279c4a266ee69f52b9b2332399a5` | `4F6E5580` |
-| Black output | `Pokemon - Black Version (USA, Europe) (NDSi Enhanced) [Un-Nerf UNTESTED].nds` | 268435456 | `23fd156981b66c8dc206314cf358c01d3f355add` | `B9B98FC2` |
+| Black output | `Pokemon - Black Version (USA, Europe) (NDSi Enhanced) [Un-Nerf UNTESTED].nds` | 268435456 | `c2a2a0834997d469809c5ea0e7914cf69e994c8d` | `AD6FB167` |
 | White input | `Pokemon - White Version (USA, Europe) (NDSi Enhanced).nds` | 268435456 | `bc696a0dfb448c7b3a8a206f0f8214411a039208` | `B552501C` |
-| White output | `Pokemon - White Version (USA, Europe) (NDSi Enhanced) [Un-Nerf UNTESTED].nds` | 268435456 | `4d32d703f4779782ac689bd5fdbc0baced0fb88f` | `871EB457` |
+| White output | `Pokemon - White Version (USA, Europe) (NDSi Enhanced) [Un-Nerf UNTESTED].nds` | 268435456 | `1923cf8ea10a3747a73a22b4ab22e6416a24e11a` | `C680AE03` |
 
 The BPS files refuse any other source CRC32. Black and White patches are not interchangeable.
 
