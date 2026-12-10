@@ -45,7 +45,7 @@ Works for **OR/AS and US/UM** (identical personal layout).
   item every turn (active, not passive) — in that case the type must instead be driven by a small
   Battle.cro edit; open an issue. (In testing the personal route is expected to work because
   Multitype/RKS only act when the item is held.)
-- Pairs with `gen67_formepersist/` — the form already persists across save+reload after that patch,
+- Pairs with the forme-persist patch (`gen6_oras/formepersist.py`, `gen7_usum/formepersist.py`) — the form already persists across save+reload after that patch,
   so the form now carries both the look **and** the type.
 
 ## Gen 4 / Gen 5 ports
