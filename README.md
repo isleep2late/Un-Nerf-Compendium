@@ -508,6 +508,10 @@ feature below you get the exact thing to remove. Two patch kinds:
   drop a feature, use the per-feature **single-purpose patch** instead of the all-in-one, or skip the
   listed byte edit. The per-feature breakdown below lets you rebuild a custom binary.
 
+**Correction (2026-12-09):** the tags named in this guide (`// UN-NERF BanList`, `// PKHaX AnyAbility`, `# UNNERF: [name]`
+and the rest) are not in the files shipped here: the `.patch` files use free-form `// UN-NERF:` comments and no `.py`
+script carries `# UNNERF:` tags.
+
 **Gen 3 - Emerald (`gen3_emerald/`).** For **everything in one file** (Frontier unban + clauses + Soul
 Dew + any-ability + **Deoxys forms**), apply the prebuilt **`Emerald_UnNerf_Full.xdelta`** to a clean
 Emerald — it reproduces the finished decomp build (`Emerald_UNBANNED_..._DEOXYS.gba`). The `.ips` files
@@ -536,7 +540,7 @@ custom subset instead.
 - **Soul Dew un-nerf** -> overlay `0x0225A5F0` + `0x0225A61E` (restore stock bytes; tag `// UN-NERF SoulDew`).
 - **Arceus doubles typing** -> the doubles eligibility/distinctness neutralization (tag `// UN-NERF ArceusDoubles`).
 - **6-Pokemon** -> `platinum_6pokemon_singles.patch`; omit for legal sizes (tag `// UN-NERF PartySize`).
-- **AbilityLock** -> `Platinum_AbilityLock_pokemon_c.patch`; omit to recompute default ability (tag `// PKHaX AbilityLock`).
+- **AbilityLock** -> carried by the full build only: its source patch (`Platinum_AbilityLock_pokemon_c.patch`) is not in the Compendium.
 - **Arceus form-typing (incl. the ??? form!)** -> `platinum_arceus_formtype.patch`; makes a no-plate
   Arceus keep its PKHeX-set form's type (form id == type id, so the Gen-4-only **???** form = type 9
   works and is Battle-Tower-legal). Omit for stock plate-only typing (tag `// UN-NERF ArceusFormType`).
