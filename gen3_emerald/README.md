@@ -60,7 +60,8 @@ lets **any Pokémon have any ability**, set in PKHeX.
 
 All three patches are **IPS**, made against a clean **Pokémon Emerald (USA/Europe)** ROM
 (base used: md5 `605b89b67018abcea91e693a4dd25be3`). Apply with Lunar IPS, Floating IPS (flips),
-or any IPS tool. Saves are compatible across all three (code-only changes).
+or any IPS tool. Saves are compatible across patches 1 and 2 (code-only changes); the current default also changes
+data (levels past 100, the EV total, trainer teams), and keeping a save across it is UNTESTED.
 
 The dated sections below are earlier steps of this patch: an output SHA-1 named in one of them is the output of that step, not of the patch published now (that one is in `SHA1SUMS-unc-default.txt`).
 
@@ -95,7 +96,7 @@ regeneration and legendaries on this build, the Ruby/Sapphire Hall of Fame ticke
 |---|---|
 | `1_Emerald_FrontierUnlock_SoulDew.ips` | Removes ALL Battle Frontier entry restrictions + un-nerfs Soul Dew |
 | `2_Emerald_AnyAbility.ips` | Any-ability engine (use with the patched PKHeX) |
-| `3_Emerald_Full_Hackmons_v3.ips` | Everything: patch 1 + patch 2 + the flash save-reliability fix. **This is the full build.** |
+| `3_Emerald_Full_Hackmons_v3.ips` | The unified default: patch 1 + patch 2 + the flash save-reliability fix, the dated sections of this README and the 2026-12-08 blocks. **This is the full build.** |
 
 Patch 3 is self-contained; patches 1 and 2 are the individual components if you only want one (older builds, now in `history/gen3_emerald/`; they do not match the current default).
 
@@ -133,7 +134,7 @@ Modified files from PKHeX master (net10): `PK3.cs`, `G3PKM.cs`, `EditPK3.cs`, `P
 
 ## BPS keyed to the No-Intro dump
 
-Since 2026-12-08 `bps/Emerald_UnNerf_Full.bps`, `bps/Emerald_UnNerf_Full.nocomp.xdelta` and `Emerald_UnNerf_Full.xdelta` give the same ROM as `3_Emerald_Full_Hackmons_v3.ips` (SHA-1 `7fbeb1e3...`), keyed to `Pokemon - Emerald Version (USA, Europe).gba` (CRC32 `1F1C08FB`). The earlier rebuilt decomp image with the Deoxys forms is kept in `bps/deoxys-forms-before-20261208/`; it has none of the 2026-12-08 features. Hashes: `bps/SOURCES.md`.
+`bps/Emerald_UnNerf_Full.bps` gives the same ROM as `3_Emerald_Full_Hackmons_v3.ips` (since 2026-12-09 SHA-1 `3914e4ef...`, CRC32 `ED414F41`), keyed to `Pokemon - Emerald Version (USA, Europe).gba` (CRC32 `1F1C08FB`). The two xdelta forms were made for the 2026-12-08 build (`7fbeb1e3...`), moved to `history/gen3_emerald/` and do not give the current default. The earlier rebuilt decomp image with the Deoxys forms is kept in `bps/deoxys-forms-before-20261208/`; it has none of the 2026-12-08 features. Hashes: `bps/SOURCES.md`.
 
 ## Untested post-game draft (2026-12-01)
 
@@ -143,7 +144,7 @@ Since 2026-12-08 `bps/Emerald_UnNerf_Full.bps`, `bps/Emerald_UnNerf_Full.nocomp.
 
 `3_Emerald_Full_Hackmons_v3.ips` now also carries: all three Hoenn starters from Birch's bag, all three Johto starters in Birch's lab, both Mirage Tower fossils (the tower falls after the second; the Desert Underpass still gives one more), both of Rydel's bikes, and both DEEPSEA items. Output SHA-1 of this step (superseded; the current one is in `SHA1SUMS-unc-default.txt`) `836d5e74d096d117754b2508ccf8166dffa16e11`, CRC32 `CE77E42F`.
 
-`Emerald_UnNerf_Full.xdelta` and `bps/Emerald_UnNerf_Full.*` now give the same ROM as `3_Emerald_Full_Hackmons_v3.ips`, so they have these features too (see `bps/SOURCES.md`).
+`bps/Emerald_UnNerf_Full.bps` gives the same ROM as `3_Emerald_Full_Hackmons_v3.ips`, so it has these features too (see `bps/SOURCES.md`); the xdelta forms in `history/gen3_emerald/` are of an earlier build.
 
 Every one-of-N choice can be taken in full: the gift is added, never swapped (a full party sends a Pokemon to the PC box; a full box or a full bag pocket refuses and the offer stays).
 

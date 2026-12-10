@@ -16,7 +16,14 @@ written as seventeen short records, so no record is larger than 0xB4 bytes eithe
 |---|---|---|---|---|---|---|
 | `1_Emerald_FrontierUnlock_SoulDew.ips` | 71 | 9 | 18 | 2 | `0x611C9C` | none |
 | `2_Emerald_AnyAbility.ips` | 297 | 23 | 174 | 30 | `0x37F314` | none |
-| `3_Emerald_Full_Hackmons_v3.ips` | 375 | 34 | 197 | 30 | `0x611C9C` | none |
+| `3_Emerald_Full_Hackmons_v3.ips` (2026-12-04) | 375 | 34 | 197 | 30 | `0x611C9C` | none |
+| `3_Emerald_Full_Hackmons_v3.ips` (2026-12-09 default) | 60017 | 1053 | 54744 | 1644 | `0xFFFFDF` | none |
+
+Since 2026-12-08 `3_Emerald_Full_Hackmons_v3.ips` is the unified default (2026-12-09 rebuild: output `3914e4efc37312ab51d8b075024b2c6279c6ab4c`).
+It still has no trailer and no RLE, and every record ends below 16 MiB, but its records go up to 1644 bytes and it is no
+longer only patch 1 + patch 2 + the save fix: it also writes the code and data of every dated section of `README.md`.
+Writing it into a running game has not been tested; apply it to a file before boot. Patches 1 and 2 are in
+`history/gen3_emerald/`. Below, what is said about patch 3 describes the 2026-12-04 file.
 
 Patch 3 is the union of 1 and 2 plus the two flash save-reliability records at `0x2E1D95` (3 bytes) and
 `0x2E1D9A` (2 bytes). Patch 1 and patch 2 write disjoint offsets, and patch 3 repeats their bytes exactly.
@@ -45,9 +52,9 @@ the app can take from its copy of the untouched image; there is no truncation to
 
 ## The whole-ROM BPS / xdelta
 
-Since 2026-12-08 `bps/Emerald_UnNerf_Full.bps`, `bps/Emerald_UnNerf_Full.nocomp.xdelta` and
-`Emerald_UnNerf_Full.xdelta` give the same ROM as patch 3 (`7fbeb1e3...`), so the result is the in-place image;
-the app still applies them to a file before boot only. The old Deoxys-forms build in
+`bps/Emerald_UnNerf_Full.bps` gives the same ROM as patch 3 (since 2026-12-09 `3914e4ef...`), so the result is the in-place
+image; the app still applies it to a file before boot only. The two xdelta forms of the 2026-12-08 build (`7fbeb1e3...`)
+are in `history/gen3_emerald/`. The old Deoxys-forms build in
 `bps/deoxys-forms-before-20261208/` is a **rebuilt decomp image**: functions, tables and strings sit at other
 addresses from retail, so it must never be written over a running game. Apply it only to a file before boot, and
 only to the dump named in its `SOURCES.md`.

@@ -30,7 +30,7 @@ Join our Discord: https://discord.gg/hackmons
 | **UNTESTED BETA** 2 proto | **Space World '97 demo** (Gold / Silver prototype) | **working Save and Continue** (the prototype could not keep a game), for Gold and Silver with and without the debug menu, and as **English translation + saving** for Gold (on pokegold-spaceworld-en f4abc3d); keep one save per language | IPS + BPS | `gen2_spaceworld/` |
 | 2 proto | **Space World '97 demo** (Gold/Silver prototype) | **save-state (RAM) editing**: party, level 255, DVs, moves, **persistent disguises**, **volatile battle typing** — the unpatched prototype cannot reload its own save, so RAM is the only place edits survive there | PKHaX + PKHaX Mobile | `PKHaX/`, `PKHaX-Mobile/` |
 | 1-7 | Retail games in an emulator | **save-state editing** (mGBA, BGB, SameBoy, VBA-M, melonDS, DeSmuME, Citra/Azahar): the embedded cartridge save opens in the full editor and writes back into the state; the live in-RAM party is editable directly — incl. persistent Gen 1 typing/sprite desyncs and mid-battle typing edits for Gens 2-5 | PKHaX + PKHaX Mobile | `PKHaX/`, `PKHaX-Mobile/` |
-| 3 | Emerald | Frontier ban list + level cap + Species/Item Clause; Soul Dew un-nerf; any-ability; **level up to 255** in the save editor. Deoxys forms are only in the source build (`Emerald_UnNerf_Full.xdelta`), not in the IPS line or the AllChoices default; the 6-Pokemon Tower is a separate source patch, not in AllChoices and not checked in game | IPS + source patch + PKHaX | `gen3_emerald/`, `PKHaX/` |
+| 3 | Emerald | Frontier ban list + level cap + Species/Item Clause; Soul Dew un-nerf; any-ability; **level up to 255** in the save editor. The default `3_Emerald_Full_Hackmons_v3.ips` / `bps/Emerald_UnNerf_Full.bps` is the unified one (take every choice, self-trade, catch every, post-game, events, LEVEL255, EVTOTAL, REMATCH, FACILITY, GYMTEAMS); its 2026-12-08 build (`1502df33...`) gave no Pokemon and was rebuilt on 2026-12-09 (`3914e4ef...`: a new game gives the starter, `givemon` and a wild encounter on the mGBA core; the rest is untested). Deoxys forms are only in the older source build (`gen3_emerald/bps/deoxys-forms-before-20261208/`), not in the default; the 6-Pokemon Tower is a separate source patch, not in AllChoices and not checked in game | IPS + source patch + PKHaX | `gen3_emerald/`, `PKHaX/` |
 | 4 | Platinum | Frontier ban list + Species/Item Clause; permanent Giratina-O/Rotom/Sky-Shaymin; Soul Dew un-nerf; Arceus form-typing (incl. doubles); 6-Pokemon Tower; AbilityLock; **level up to 255** in the save editor. Covers Platinum rev 0 only (rev 1 dumps are not covered yet); the post-game lane has an open Route 201 fault (HK-10) | xdelta + source patches | `gen4_platinum/` |
 | 5 | Black 2 / White 2 | Subway + Institute + PWT ban list + Species/Item Clause (legal party size kept, no PWT freeze); Arceus form-typing; **Pokéstar Studios props usable (no Bad Egg)**; **level up to 255** in the save editor | Python + xdelta + PKHaX | `gen5_bw2/`, `gen45_nds_arceus_typefix/` |
 | 6 | Omega Ruby / Alpha Sapphire | Maison ban list + clauses + team-size + 510 EV cap; forme persistence (full Hoopa); Arceus form-typing; **hacked Abilities stay on Xerneas**; **any Pokemon can use Hyperspace Fury**; **level up to 255** in the save editor | Python (cia/3ds) + Azahar load/mods + **one complete patch** | `gen6_oras/`, `gen67_arceus_typefix/` |
@@ -513,15 +513,16 @@ and the rest) are not in the files shipped here: the `.patch` files use free-for
 script carries `# UNNERF:` tags.
 
 **Gen 3 - Emerald (`gen3_emerald/`).** For **everything in one file** (Frontier unban + clauses + Soul
-Dew + any-ability + **Deoxys forms**), apply the prebuilt **`Emerald_UnNerf_Full.xdelta`** to a clean
+Dew + any-ability + **Deoxys forms**), apply the prebuilt **`bps/deoxys-forms-before-20261208/Emerald_UnNerf_Full.xdelta`** to a clean
 Emerald — it reproduces the finished decomp build (`Emerald_UNBANNED_..._DEOXYS.gba`). The `.ips` files
 below are a lighter, retail-native subset (they do **not** include Deoxys forms or 6-mon, which are
 decomp-source changes):
 - **All-in-one IPS** `3_Emerald_Full_Hackmons_v3.ips` = patch 1 + patch 2 + flash-save fix (Frontier
-  unban + clauses + Soul Dew + any-ability). **No Deoxys / 6-mon** — use the full xdelta for those.
-- **Frontier unban + clauses + Soul Dew un-nerf** -> apply only `1_Emerald_FrontierUnlock_SoulDew.ips`
+  unban + clauses + Soul Dew + any-ability); since 2026-12-08 it is the unified default, which also carries
+  everything in `gen3_emerald/README.md` (rebuilt 2026-12-09, output `3914e4ef...`). **No Deoxys / 6-mon** — use the full xdelta for those.
+- **Frontier unban + clauses + Soul Dew un-nerf** -> apply only `history/gen3_emerald/1_Emerald_FrontierUnlock_SoulDew.ips`
   (decomp tags `// UN-NERF Frontier`, `// UN-NERF SoulDew`).
-- **Any-ability (PK3 0x1E)** -> apply only `2_Emerald_AnyAbility.ips` (decomp tag `// PKHaX AnyAbility`).
+- **Any-ability (PK3 0x1E)** -> apply only `history/gen3_emerald/2_Emerald_AnyAbility.ips` (decomp tag `// PKHaX AnyAbility`).
 - **Deoxys forms** -> in the decomp `.patch`, delete the `// UN-NERF Deoxys*` blocks (stats / sprites /
   icons / summary / default-form / trade); each sub-feature is its own tag. (Already in the full xdelta.)
 - **6-Pokemon party** -> `emerald_6pokemon_full.patch`; omit (or delete `// UN-NERF PartySize`) for legal sizes.
