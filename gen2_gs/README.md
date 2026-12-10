@@ -162,7 +162,7 @@ The default patches here are now rebuilt from `block-sources/gb-gen2/gold-silver
 REMATCH and the facility blocks left out) on the pret commit in its `UPSTREAM.txt`. They still contain everything
 below, plus:
 
-- **Every Elm's lab starter ball can be taken.** After your first pick the other two balls ask "Take it?". A full
+- **Every Elm's lab starter ball can be taken.** After your first pick the other two balls ask Elm's own question for that Pokemon (for example "TOTODILE, the water POKeMON?"). A full
   party sends the Pokemon to the PC box; a full box refuses and the ball stays.
 - **Bill's EEVEE can be taken 5 times** (Goldenrod, Bill's family house), with the same party/box rule.
 - **Trading with yourself.** Talk to the trade receptionist upstairs in any Pokemon Center. With a link cable and a
@@ -178,7 +178,7 @@ below, plus:
 
 Checked: each patch applies to its clean input and gives the output above; the ROM assembles and links, and every
 byte of the earlier build 4 patch is still in it (only the header checksums differ). Not checked: playing it. The
-sizes, hashes and offsets further down describe build 4, except the tables in "Files" and "Input (exact), how to apply, output", which are the current patches. The `postgame-untested/` patches and the add-ons are unchanged
+sizes, hashes and offsets further down describe build 4, except the tables in "Files" and "Input (exact), how to apply, output", which are the current patches. The `history/gen2_gs/postgame-untested/` patches and the add-ons are unchanged
 and are still built over build 4.
 
 

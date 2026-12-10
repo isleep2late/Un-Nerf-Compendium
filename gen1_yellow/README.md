@@ -103,19 +103,19 @@ Already in build 16: the EEVEE and CLEFAIRY lab balls, both Mt. Moon fossils and
 | Yellow | `4453b6c80118ae99b60913d31ff54753b0f7b51c` | `5C7DC43A` |
 
 Checked: each patch applies to its clean input and gives the output above; the ROM assembles and links. Not checked:
-playing it. The LEVEL255 / REMATCH add-ons in `addons/` are still built over build 16 (`bf24678b...`) and
-do not apply over this ROM until they are rebuilt; the build 16 patches in `postgame-untested/b16/` are unchanged.
+playing it. The LEVEL255 / REMATCH add-ons in `history/addons/` are still built over build 16 (`bf24678b...`) and
+do not apply over this ROM until they are rebuilt; the build 16 patches in `history/gen1_yellow/postgame-untested/b16/` are unchanged.
 Older hashes and sizes further down describe earlier builds.
 
 ## Default since 2026-12-07: build 16 replaces build 4
 
 Until 2026-12-07 this folder held build 4 (880-byte IPS, output `e504570d...`). Build 16, which was the newest draft in
-`postgame-untested/b16/`, is now the default: it is build 4 plus everything in builds 5 to 16 below, including the
-EEVEE and CLEFAIRY balls in Professor Oak's lab. The patch here and `postgame-untested/b16/` give the same ROM byte for
+`history/gen1_yellow/postgame-untested/b16/`, is now the default: it is build 4 plus everything in builds 5 to 16 below, including the
+EEVEE and CLEFAIRY balls in Professor Oak's lab. The patch here and `history/gen1_yellow/postgame-untested/b16/` give the same ROM byte for
 byte (output SHA-1 `bf24678b...`). It was rebuilt from the Compendium's own source overlay
 (`block-sources/gb-gen1/yellow/pokeyellow/overlay/` with the LEVEL255, REMATCH and PC events add-ons left out) on pret
 pokeyellow `b452f2ab`, whose unmodified build reproduces the clean dump. The Yellow add-on blocks in
-`addons/pokemon-yellow-usa-europe-1-0-bf24678b/` are built over this same ROM.
+`history/addons/pokemon-yellow-usa-europe-1-0-bf24678b/` are built over this same ROM.
 
 **The lab balls, checked on an emulator core (libmgx, by key presses) on 2026-12-07** from a new game on the patched
 ROM: Oak's intro, the rival takes EEVEE, the player gets PIKACHU; both balls stay on the table. Pressing A on the

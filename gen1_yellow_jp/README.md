@@ -114,17 +114,17 @@ Mt. Moon fossils and both Fighting Dojo balls can be taken.
 | Rev 3 | `Pikachu13_UnNerf.ips` | `8c88b0041c5cf04822500b4d32e5f46dbc93cf82` | `8805368A` |
 
 Checked: each patch applies to its clean input and gives the output above; the ROMs assemble and link. Not checked:
-playing them. The patches here are no longer the same files as `postgame-untested/b13/`, which is unchanged; the
-add-ons in `addons/pocket-monsters-pikachu-japan-*` are still built over build 13 and do not apply over these ROMs
+playing them. The patches here are no longer the same files as `history/gen1_yellow_jp/postgame-untested/b13/`, which is unchanged; the
+add-ons in `history/addons/pocket-monsters-pikachu-japan-*` are still built over build 13 and do not apply over these ROMs
 until they are rebuilt. Older hashes further down describe earlier builds.
 
 ## Default since 2026-12-07: build 13 replaces the beta
 
 Until 2026-12-07 this folder held the beta (798-byte IPS files). Build 13, which was the newest draft in
-`postgame-untested/b13/`, is now the default for all four revisions. It contains everything below plus the post-game
+`history/gen1_yellow_jp/postgame-untested/b13/`, is now the default for all four revisions. It contains everything below plus the post-game
 of builds 5 to 13, including the CLEFAIRY ball in Professor Oak's lab and the EEVEE ball that stays on the table. The
-build-by-build changes are listed in `postgame-untested/b13/README.md`, and the post-game itself in
-`postgame-untested/README.md`. The patches here and in `postgame-untested/b13/` are the same files. They were rebuilt
+build-by-build changes are listed in `history/gen1_yellow_jp/postgame-untested/b13/README.md`, and the post-game itself in
+`history/gen1_yellow_jp/postgame-untested/README.md`. The patches here and in `history/gen1_yellow_jp/postgame-untested/b13/` are the same files. They were rebuilt
 from the Compendium's source overlay (`block-sources/gb-gen1/pikachu-japanese/pokeyellow-jp/overlay/`, with the LEVEL255
 and REMATCH add-ons off) on pokeyellow-jp `f282e72a`, whose unmodified build reproduces each clean dump, and gave the
 same four ROMs byte for byte. The ROM-offset table further down describes the beta changes only.

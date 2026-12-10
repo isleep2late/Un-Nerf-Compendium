@@ -227,7 +227,7 @@ checked against the USA Red, Japanese Midori and Japanese Ao dumps and all match
 | Ao, Japanese (form A) | `6fd118e44a99d20030273d957c26e54ec5fcedab` | `DF3209C7` |
 
 Checked: form B assembles and links; every IPS and BPS here applies to each clean input it names and gives the output
-above. Not checked: playing any of them. The `postgame-untested/b13/` files are unchanged.
+above. Not checked: playing any of them. The `history/gen1_rgb_jp/postgame-untested/b13/` files are unchanged.
 
 ## 2026-12-08: build 13 with take-all is now the default (untested, owner waived testing)
 
@@ -235,7 +235,7 @@ Every patch in this folder now gives a build 13 ROM: the post-game, every starte
 Mt. Moon fossils and both Fighting Dojo balls can be taken. The build 2 beta described below is replaced.
 
 - **Japanese text (form A)**, `Midori_UnNerf.ips`, `Ao_UnNerf.ips` and their BPS: the same files as
-  `postgame-untested/b13/` (Midori output SHA-1 `3d9aaaea52d70fbfb06afbe15c583f7ad3ec4efa`, CRC32 `370A8B12`;
+  `history/gen1_rgb_jp/postgame-untested/b13/` (Midori output SHA-1 `3d9aaaea52d70fbfb06afbe15c583f7ad3ec4efa`, CRC32 `370A8B12`;
   Ao `a472310f8154cb70aa859253e94e9fd11db239d0`, CRC32 `25E0B9AF`; the ROM grows to 1 MB). Form A did **not** have
   trading with yourself in build 13 (added 2026-12-09, see the top of this file).
 - **English translation (form B)**, every `*_English*` file: build 13 plus **trading with yourself**, rebuilt from
@@ -251,7 +251,7 @@ Mt. Moon fossils and both Fighting Dojo balls can be taken. The build 2 beta des
 | Blue translation + Un-Nerf | `953ce8f06256b748315d15e54ed8991becbc6748` | `C2E9BCD0` |
 
 Checked: every patch applies to its stated input (translation, USA dump or Japanese dump) and gives the output above;
-the ROMs assemble and link. Not checked: playing them. The add-ons for the English translations in `addons/` are built
+the ROMs assemble and link. Not checked: playing them. The add-ons for the English translations in `history/addons/` are built
 over build 13 and do not apply over these ROMs until rebuilt. The feature list further down
 describes the build 2 beta; the tables in "Files" and "Input (exact), how to apply, output" are the current patches.
 
@@ -273,7 +273,7 @@ describes the build 2 beta; the tables in "Files" and "Input (exact), how to app
 | `bps/Ao_UnNerf_English_from_USA_Blue.bps` | USA Blue | Blue translation + Un-Nerf | BPS, 99,925 bytes |
 | `source/` | | | form A source (`unnerf_jp.asm`, its character map, the move table, the addresses found in each ROM) and the form B source change (`pocketrgb-en-unnerf.diff`) |
 | `tools/` | | | the build: `build_jp.py` (form A from a clean dump), `discover.py` (finds the sites and the free space), `package.py` (makes the patches), `freespace.py`, `flagscan.py` |
-| `tests/` | | | the emulator tests and their results |
+| `tests/` | | | the emulator tests and their results (not included in the Compendium) |
 
 `Aka_UnNerf.ips/.bps` and `Aka_UnNerf_English.bps` were added on 2026-12-09 (see the top of this file). No IPS is given for the
 Japanese-dump-to-English patches: almost every byte differs and the size doubles, so an IPS would simply be the whole
@@ -421,7 +421,7 @@ are not independent draws; the count of odd DVs is whatever the game's own rando
 
 The three event flags: `tools/flagscan.py` lists every place the address bytes of `$D782` and `$D783` occur in the two
 Japanese ROMs, as an instruction operand or as plain data (trainer flag pointers are plain data). `$D782` occurs 9
-times in each ROM; `$D783` does not occur at all (`tests/results/flagscan.txt`). The clean game uses **bits 0 to 5**
+times in each ROM; `$D783` does not occur at all (`tests/results/flagscan.txt` of the build, not included in the Compendium). The clean game uses **bits 0 to 5**
 of `$D782`. Bit 5 is used by the dock's own script in both clean ROMs: `bit 5,[hl]` at `0x1E562` (bytes `CB 6E`) and
 `set 5,[hl]` at `0x1E56D` (bytes `CB EE`), with HL still holding `$D782`; in the pret source this flag is
 `EVENT_WALKED_OUT_OF_DOCK`. `flagscan.txt` does not show these two: the tool reads straight on and does not follow

@@ -124,17 +124,17 @@ Already in build 16: all three starter balls, both Mt. Moon fossils and both Fig
 | Blue | `b48744f9eff94066024b499684f8a9858d494448` | `F49CD0B5` |
 
 Checked: each patch applies to its clean input and gives the output above; the ROM assembles and links. Not checked:
-playing it. The LEVEL255 / REMATCH add-ons in `addons/` are still built over build 16 (`ffb93427...`, `8cf3b30f...`) and
-do not apply over this ROM until they are rebuilt; the build 16 patches in `postgame-untested/b16/` are unchanged.
+playing it. The LEVEL255 / REMATCH add-ons in `history/addons/` are still built over build 16 (`ffb93427...`, `8cf3b30f...`) and
+do not apply over this ROM until they are rebuilt; the build 16 patches in `history/gen1_rb/postgame-untested/b16/` are unchanged.
 Older hashes and sizes further down describe earlier builds, except the tables in "Files" and "Input (exact), how to apply, output", which are the current patches.
 
 ## Default since 2026-12-08: build 16 replaces build 4
 
 Until 2026-12-08 this folder held build 4 (826-byte IPS, Red output `4719f60e...`, Blue output `3b1f69cc...`). Build 16,
-the newest draft in `postgame-untested/b16/`, is now the default: it is build 4 plus the post-game of builds 5 to 11
-(see `postgame-untested/README.md`), all three starter balls in Professor Oak's lab, both Mt. Moon fossils, both
+the newest draft in `history/gen1_rb/postgame-untested/b16/`, is now the default: it is build 4 plus the post-game of builds 5 to 11
+(see `history/gen1_rb/postgame-untested/README.md`), all three starter balls in Professor Oak's lab, both Mt. Moon fossils, both
 Fighting Dojo balls, and every gift Pokemon, both fossils and the Old Amber given again each time their map is entered
-after the Hall of Fame. The patches here and `postgame-untested/b16/` give the same ROM byte for byte (Red output
+after the Hall of Fame. The patches here and `history/gen1_rb/postgame-untested/b16/` give the same ROM byte for byte (Red output
 SHA-1 `ffb93427...`, CRC-32 `DD77BA59`; Blue output SHA-1 `8cf3b30f...`, CRC-32 `A2D4D52A`). The IPS files were made
 from the b16 BPS output against a clean build of pret pokered `ba9c0568`, which reproduces the clean dumps.
 Not checked for this promotion (the owner waived testing): playing the game on this build.
