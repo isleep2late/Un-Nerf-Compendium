@@ -162,7 +162,7 @@ The default patches here are now rebuilt from `block-sources/gb-gen2/gold-silver
 REMATCH and the facility blocks left out) on the pret commit in its `UPSTREAM.txt`. They still contain everything
 below, plus:
 
-- **Every Elm's lab starter ball can be taken.** After your first pick the other two balls ask Elm's own question for that Pokemon (for example "TOTODILE, the water POKeMON?"). A full
+- **Every Elm's lab starter ball can be taken.** After your first pick the other two balls ask Elm's own question for that Pokemon (for example "TOTODILE, the water POKeMON?"; seen in an emulator 2026-12-09 in Gold and Silver, all three taken). A full
   party sends the Pokemon to the PC box; a full box refuses and the ball stays.
 - **Bill's EEVEE can be taken 5 times** (Goldenrod, Bill's family house), with the same party/box rule.
 - **Trading with yourself.** Talk to the trade receptionist upstairs in any Pokemon Center. With a link cable and a
