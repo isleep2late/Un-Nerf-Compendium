@@ -1,6 +1,10 @@
 **UNTESTED BETA (built 2026-12-10; the patched game boots and was checked at the title and save screens, but nobody has played it past level 100 yet).**
 # Boundless Black 2: Background_Border_33 Definitive Edition v1.0.9.3
 
+**Known problem (2026-12-11): this patch has the bug fixed in `../boundless-1.0.9/` the same day.** It moves the
+hack's own ITCM code block (its autoload entry `0x01FF93A0` becomes `0x01FF9800`), and the plain v1.0.9 patch built the
+same way froze after NEW GAME. It has not been rebuilt because the Definitive Edition ROM was not available.
+
 The Boundless Black 2 Un-Nerf (`../boundless-1.0.9/`) for the community Definitive Edition add-on by
 u/Background_Border_33 (https://rep0mancer.github.io/boundless-black-2-graf-keks-definitive-edition/). Same changes at
 the same places (16 level sites, 7 EV sites and the seal check): the add-on leaves every one of them exactly as
