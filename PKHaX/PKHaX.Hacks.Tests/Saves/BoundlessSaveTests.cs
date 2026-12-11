@@ -15,7 +15,9 @@ public class BoundlessSaveTests
     private const uint MediumFastStep = 1_000_000 - 970_299;
     private const int Stored = 0x88;
 
-    private static BoundlessTables Tables()
+    private static BoundlessTables Tables() => Tables(new byte[920]);
+
+    private static BoundlessTables Tables(byte[] pp)
     {
         var map = new ushort[BoundlessTables.RawSpeciesCount];
         for (ushort i = 1; i <= 649; i++)
@@ -29,7 +31,6 @@ public class BoundlessSaveTests
         Array.Fill(items, "x");
         var pockets = new byte[1179];
         var types = new byte[920];
-        var pp = new byte[920];
         return BoundlessTables.Create(map, personal, abilities, items, pockets, types, pp);
     }
 
@@ -204,5 +205,23 @@ public class BoundlessSaveTests
         Assert.Equal("Aqua Fang", patch.Moves[622]);
         Assert.False(patch.Moves.ContainsKey(563));
         Assert.Single(patch.Moves);
+    }
+
+    [Fact]
+    public void A_save_picks_the_imported_rom_whose_moves_fit_it()
+    {
+        var fits = new byte[920];
+        var other = new byte[920];
+        fits[33] = 35;
+        other[33] = 5;
+        var sav = new BoundlessSave(Blank(), Tables(fits));
+        var pk = Mon(Species.Corviknight);
+        pk.Move1_PP = 35;
+        pk.RefreshChecksum();
+        sav.SetBoxSlotAtIndex(pk, 0, 0);
+        var file = sav.Write().ToArray();
+
+        Assert.Equal(0, PKHaX.Hacks.Intake.BoundlessOpen.Misfit(file, Tables(fits)));
+        Assert.True(PKHaX.Hacks.Intake.BoundlessOpen.Misfit(file, Tables(other)) > 0);
     }
 }
