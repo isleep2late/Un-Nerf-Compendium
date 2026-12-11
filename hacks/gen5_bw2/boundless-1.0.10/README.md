@@ -11,8 +11,8 @@ change that lets an edited save load.
    CRC32 `244B8704`, SHA-1 `816de7f31deb7a487a78c0584fdab5cf836a00af`, SHA-256
    `0461a6c1d68633d9dbe8fc842134d6373cb6221999abfd9881f084dfb1c0d9fc` (the hash the official download page lists).
 2. Apply `Boundless_Black_2_v1.0.10_UnNerf.xdelta` to that ROM (any xdelta patcher: xdelta3, Delta Patcher, Rom
-   Patcher JS; it uses no secondary compression). The result has CRC32 `7E13ADB6`, SHA-1
-   `0ab83c844e124af6b34b2d5dbedd4f0abc7df7d3`.
+   Patcher JS; it uses no secondary compression). The result has CRC32 `B699C211`, SHA-1
+   `dee20c89d75157319e0bea8cb2cbcedeff2459b0`.
 
 The patch does not apply to plain Black 2 or to another Boundless version. Players still on v1.0.9 use
 `../boundless-1.0.9/`, which is kept. For the Definitive Edition add-on, use `../boundless-definitive-1.0.9.3/`.
@@ -34,9 +34,11 @@ Saves from the plain hack keep working.
 4. **Edited saves load.** Boundless seals the save with a SHA-256 of its main blocks and erases the save at boot when
    that does not match. The patch ignores only that one mismatch (2 bytes, moved to arm9 `0x020A4918` in v1.0.10).
 
-The helpers sit in ITCM right after Boundless's own ITCM code block (`0x01FFFDA0`, 0xB0 bytes), and the ITCM arena
-start moves past them. The ARM9 is recompressed into the room the hack leaves before the DSi digest table, and nine
-overlays are stored uncompressed in free space. The header, arm9i and arm7i are not touched.
+The helpers sit in ITCM right after Boundless's own ITCM code block (`0x01FFFDA0`, 0xC0 bytes, in their own ARM9
+autoload entry), and the ITCM arena start moves past them. The ARM9 is recompressed into the room the hack leaves
+before the DSi digest table, and the nine changed overlays are recompressed in their own places (overlay 72 stays
+uncompressed, as it was). Nothing is moved into the DSi-only area of the cart, which a DS-mode game cannot read. The
+header, arm9i and arm7i are not touched.
 
 ## Tested
 
