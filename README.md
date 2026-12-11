@@ -59,6 +59,7 @@ Join our Discord: https://discord.gg/hackmons
 | **UNTESTED BETA** 3 (hack) | Radical Red 4.1 (FireRed hack, CFRU) | Union Room Lv 30 invite/accept check only | IPS + BPS from the plain hack | `hacks/gen3_frlg/radicalred-4.1/` |
 | **UNTESTED BETA** 4 (hack) | Following Renegade Platinum 2.0 (Platinum hack) | Frontier ban list + Species/Item Clause + level and rule caps; Soul Dew in the Frontier; Arceus form-typing; permanent Giratina-O/Sky-Shaymin; AbilityLock. melonDS check: ban list, Tower party-menu duplicates, the Tower counter (Pikachu@Leftovers x3 enters and battles) and Arceus typing pass | xdelta + BPS + Python from the plain hack | `hacks/gen4_platinum/frp-2.0/` |
 | **UNTESTED BETA** 5 (hack) | Boundless Black 2 v1.0.9 (Black 2 hack) | level 255; no 510 EV total; edited saves are not erased | xdelta from the plain hack + PKHaX | `hacks/gen5_bw2/boundless-1.0.9/` |
+| **UNTESTED BETA** 5 (hack) | Boundless Black 2 Definitive Edition v1.0.9.3 (Boundless add-on) | the same as Boundless v1.0.9 | xdelta from the plain add-on + PKHaX | `hacks/gen5_bw2/boundless-definitive-1.0.9.3/` |
 | **UNTESTED BETA** 6 (hack) | Rising Ruby 2.1.0 (Omega Ruby hack) | the OR/AS set (Maison rules, EV cap, Xerneas Ability, Arceus form-typing, forme persistence, Hyperspace Fury) | Python (3ds) + Azahar load/mods (IPS + BPS) from the plain hack | `hacks/gen6_oras/rising-ruby-2.1.0/` |
 | **UNTESTED BETA** 6 (hack) | Rutile Ruby 2.2 (Omega Ruby hack) | the OR/AS set (Maison rules, EV cap, Xerneas Ability, Arceus form-typing, forme persistence, Hyperspace Fury) | Python (3ds) + Azahar load/mods (IPS + BPS) from the plain hack | `hacks/gen6_oras/rutile-ruby-2.2/` |
 | **UNTESTED BETA** 6 (hack) | Sinking Sapphire 2.1.0 (Alpha Sapphire hack) | the OR/AS set (Maison rules, EV cap, Xerneas Ability, Arceus form-typing, forme persistence, Hyperspace Fury) | Python (3ds) + Azahar load/mods (IPS + BPS) from the plain hack | `hacks/gen6_oras/sinking-sapphire-2.1.0/` |
@@ -92,6 +93,7 @@ exact input dump it needs. Keep a backup of your save before you try one, and pl
 - `hacks/gen3_frlg/`: `gaia-3.2/`, `odyssey-4.1/`, `vega-1.4/`, `ghostgrey-1.03/`, `unbound-2.1.1.1/`, `radicalred-4.1/`
 - `hacks/gen4_platinum/frp-2.0/`
 - `hacks/gen5_bw2/boundless-1.0.9/`
+- `hacks/gen5_bw2/boundless-definitive-1.0.9.3/`
 - `hacks/gen6_xy/`: `rav-yin-y/`, `xtreme-yang-x/`
 - `hacks/gen7_sm/`: `nova-sun-1.9/`, `umbra-moon-1.9/`
 - `hacks/gen7_usum/`: `supernova-sun-1.0.5/`, `penumbra-moon-1.0.5/`

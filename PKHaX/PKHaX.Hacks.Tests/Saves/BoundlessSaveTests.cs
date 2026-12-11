@@ -190,4 +190,19 @@ public class BoundlessSaveTests
         pk.Ability = past;
         Assert.DoesNotContain(sav.EvaluateCompatibility(pk), e => e.Contains(past.ToString()));
     }
+
+    [Fact]
+    public void Moves_the_hack_renamed_take_the_hack_name()
+    {
+        var map = new ushort[BoundlessTables.RawSpeciesCount];
+        var moves = new string[920];
+        Array.Copy(GameInfo.GetStrings("en").movelist, moves, moves.Length);
+        moves[622] = "Aqua Fang";
+        moves[563] = "-----";
+        var t = BoundlessTables.Create(map, new byte[PersonalInfo5B2W2.SIZE], ["x"], ["x"], [0], new byte[920], new byte[920], moves);
+        var patch = BoundlessScope.Strings(t, out _);
+        Assert.Equal("Aqua Fang", patch.Moves[622]);
+        Assert.False(patch.Moves.ContainsKey(563));
+        Assert.Single(patch.Moves);
+    }
 }

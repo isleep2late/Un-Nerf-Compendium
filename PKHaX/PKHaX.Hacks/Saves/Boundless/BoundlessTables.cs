@@ -25,14 +25,16 @@ public sealed class BoundlessTables
     public byte[] Pockets { get; }
     public byte[] MoveTypes { get; }
     public byte[] MovePP { get; }
+    public string[] Moves { get; }
     public string RomSha1 { get; }
 
     public ushort MaxMove => (ushort)(MovePP.Length - 1);
     public int MaxItem => Items.Length - 1;
     public int MaxAbility => Abilities.Length - 1;
 
-    private BoundlessTables(ushort[] rawToNational, byte[] personal, string[] abilities, string[] items, byte[] pockets, byte[] moveTypes, byte[] movePP, string romSha1)
+    private BoundlessTables(ushort[] rawToNational, byte[] personal, string[] abilities, string[] items, byte[] pockets, byte[] moveTypes, byte[] movePP, string[] moves, string romSha1)
     {
+        Moves = moves;
         RawToNational = rawToNational;
         Personal = personal;
         Abilities = abilities;
@@ -50,8 +52,8 @@ public sealed class BoundlessTables
         }
     }
 
-    internal static BoundlessTables Create(ushort[] rawToNational, byte[] personal, string[] abilities, string[] items, byte[] pockets, byte[] moveTypes, byte[] movePP) =>
-        new(rawToNational, personal, abilities, items, pockets, moveTypes, movePP, string.Empty);
+    internal static BoundlessTables Create(ushort[] rawToNational, byte[] personal, string[] abilities, string[] items, byte[] pockets, byte[] moveTypes, byte[] movePP, string[]? moves = null) =>
+        new(rawToNational, personal, abilities, items, pockets, moveTypes, movePP, moves ?? new string[movePP.Length], string.Empty);
 
     public ushort ToNational(ushort raw)
     {
@@ -129,7 +131,7 @@ public sealed class BoundlessTables
             types[i] = row[0];
             pp[i] = row[5];
         }
-        return new BoundlessTables(map, personal, abilities, items, pockets, types, pp, romSha1);
+        return new BoundlessTables(map, personal, abilities, items, pockets, types, pp, moveNames, romSha1);
     }
 
     private static IReadOnlyList<ReadOnlyMemory<byte>> Need(IReadOnlyList<ReadOnlyMemory<byte>>? narc, string path) =>

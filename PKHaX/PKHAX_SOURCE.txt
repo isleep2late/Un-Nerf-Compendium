@@ -1,11 +1,11 @@
 pkhax-source/1
-is2l-commit=3ee22df1e5b01e6b06441859644ad6433b89f614
+is2l-commit=b8fb18dbd804f549d90201d6c3797606fcd82811
 state=clean
 pkhex-version=26.12.02
 map-sha256=53032eac448c179f5ebfd377bb4edfb0f07de1df686e527190a1744911920204
 files=3902
-tree=PKHaX/PKHaX.Hacks 2f9ae9cc4e95aefd1ac7307aca46659ef0045eb8
-tree=PKHaX/PKHaX.Hacks.Tests 65cd92cbc15877af8ab06d709ef1b333fce25d85
+tree=PKHaX/PKHaX.Hacks 3ab56e24bff0793d5df5bbd5781cdaf2ebdb7ce0
+tree=PKHaX/PKHaX.Hacks.Tests 5d73679c4624bbe2056abf35295f35813bc06d27
 tree=PKHaX/PKHeX.Core 80c18263d819ef36cdef242cea31cfc1b9bcc7c4
 tree=PKHaX-Linux e1867261b302cb0b4b95ac1ccfc635c9abebd51e
 absent=PKHaX-Mobile/Shared/Hacks
@@ -78,7 +78,7 @@ e19f20ffa4737fd80f3dd33c6788ca52276723e006234f4242cdfa4bd6509e76  100644  PKHaX/
 afbb0fa5ad167f0d2cd8d8403eeaee90498ab20d2bc28df74b2920d3a2750c47  100644  PKHaX/PKHaX.Hacks.Tests/RhhHackDataTests.cs
 48a3040321bae86c82559d421f2ee45978f37c6f792e6356439b486fcc00fee1  100644  PKHaX/PKHaX.Hacks.Tests/SaveProfileResolverTests.cs
 54ab2fc1add8ca7949785e09ada164670f5e676f65de523542fb1017ef59432d  100644  PKHaX/PKHaX.Hacks.Tests/SaveShapeTests.cs
-28af05662382e4bdf385993619e59546806c36f6c5b3647f78a2d8a3dd882ec1  100644  PKHaX/PKHaX.Hacks.Tests/Saves/BoundlessSaveTests.cs
+4bf1f87b491a4fff36ac9b2edcf8d01e07a751f2217c077d04e842914402a460  100644  PKHaX/PKHaX.Hacks.Tests/Saves/BoundlessSaveTests.cs
 732b394860ddc0696fc032c9e34e10bcc6f643e3e7769b2a9f9a5c110d891789  100644  PKHaX/PKHaX.Hacks.Tests/Saves/CfruBridgeTests.cs
 ecb4b8b5a6644fd0ed6fd9cbcc534a495bfacd5a6c54c147d699d36c571d8aad  100644  PKHaX/PKHaX.Hacks.Tests/Saves/CfruSaveTests.cs
 5ceab5d9885f3a552ce72f03880300bd87165f35168f191bb9321c44916a520c  100644  PKHaX/PKHaX.Hacks.Tests/Saves/ExpansionSaveTests.cs
@@ -136,7 +136,7 @@ aa4dc30308366cb8fddd78d17b97f1d09c598fc19d96614cdf28b0d5df741248  100644  PKHaX/
 227af29b87c440a80bb7d005529ae7b010095dd2b39455ed3a60abf0100b5663  100644  PKHaX/PKHaX.Hacks/Editing/HackMonEditModel.cs
 a883327e9628fc97717ad3798295c8d1ebf1f6c7e1c0d217006515348b3571f0  100644  PKHaX/PKHaX.Hacks/Editing/HackNames.cs
 5da3c33d19431fd2ebd76538e9b9548ccf879289a44de44a4edeb35ef461e709  100644  PKHaX/PKHaX.Hacks/Editing/HackSaveModel.cs
-7565167a1247586aa12f8fce45fcb3a1190c5b2b3edbc778c7487df26445ab76  100644  PKHaX/PKHaX.Hacks/Intake/BoundlessOpen.cs
+7fa4a86ef1c92922b3a5b206809c09d5689c85da3d04c7af6712367e5c626853  100644  PKHaX/PKHaX.Hacks/Intake/BoundlessOpen.cs
 4dc897d8d1823c0b4bffa69e202e002f02e952361b39d665e6e8d359506bec18  100644  PKHaX/PKHaX.Hacks/Intake/DropClassifier.cs
 5e90792fb09701b47bef7e38c86411b7f3a72d64e45d8a440a85200d4b2064ad  100644  PKHaX/PKHaX.Hacks/Intake/HackIntake.cs
 2ba74685088cdecc2e6d851b70cc139ff0b86d13c54a90de421017dc23cb0047  100644  PKHaX/PKHaX.Hacks/Intake/HackKit.cs
@@ -234,7 +234,7 @@ a8526b2531f79df469da69c216d0a9ebed33820dca453382dd7fa18c75c4f4fd  100644  PKHaX/
 538cf796d43bb8d924aa5bc6c9c5bf18fe2b8f3a6e3135f6a32299822172f06b  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/y-usa+unnerf-postgame-q5.pkhaxprofile.json
 2a1297352fc2832d1c0c0f431f0c201cbfe9b3af1b39f30d06f5b5c5de56fb37  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/y-usa+unnerf-postgame-q6.pkhaxprofile.json
 231e165a2fa3ae173a64ec05e67a2c2405f294b236b0369a260a5a21034e1a8d  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/y-usa+unnerf-postgame.pkhaxprofile.json
-e1c68482e0207b8fe9b7f9f8ec4d44b903a22c62dec2deadac39655f431fd3d3  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/yellow-en+unnerf-yellow.pkhaxprofile.json
+e794d82b660171f629e35affb5e18a94b2de757f2c6b833420ea76cc096eddd1  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/yellow-en+unnerf-yellow.pkhaxprofile.json
 f95229fc890491a31993b452fadd09c65d457742c5307cfc205cce7530edde29  100644  PKHaX/PKHaX.Hacks/Profiles/PairingMemory.cs
 d4be57a56c0ee143d5796d0c4ac47f5e45bbf28c771b4ba152d4218b70e043d8  100644  PKHaX/PKHaX.Hacks/Profiles/PkhaxProfile.cs
 16e6ad19e08ee6f9c6de02cf7123679389f034ef76fd801dcb8ed60f60950f57  100644  PKHaX/PKHaX.Hacks/Profiles/PkhaxProfileReader.cs
@@ -268,8 +268,8 @@ eeea416af55f791b331c588d2f97efa41b156b8815766049738cb7440144b4a7  100644  PKHaX/
 0f78b6bd4c3a048f0ac280a5f2f26cfb71e75cf40fd185b9a89833b30e8318cf  100644  PKHaX/PKHaX.Hacks/Records/RecordPlausibility.cs
 92aeabda1aeb9988211db8b41486df49e75c14fe5f60984958ac2f2ff1a3e0d8  100644  PKHaX/PKHaX.Hacks/Records/RecordVectors.cs
 55c1150aa643025c055313314716d9b65beb38584b0fd1ca0c223b22210f2768  100644  PKHaX/PKHaX.Hacks/Saves/Boundless/BoundlessSave.cs
-9740466dcfaf188cf1b03387eac0a96b4b38c5c36169e9f494e7b1ad359bca06  100644  PKHaX/PKHaX.Hacks/Saves/Boundless/BoundlessScope.cs
-9d8351c1d1c78e1ad59a83bc31c0296775f940fd064f80139e688f57b77bb9ae  100644  PKHaX/PKHaX.Hacks/Saves/Boundless/BoundlessTables.cs
+a567663523a601dce1afb7c2f17d9941fb2673ffa4997dae74bb9e626a7da056  100644  PKHaX/PKHaX.Hacks/Saves/Boundless/BoundlessScope.cs
+abd492c599660573819c8ba64a45807978e2cca84cd5f3f990c8b9338718a080  100644  PKHaX/PKHaX.Hacks/Saves/Boundless/BoundlessTables.cs
 62266d727acf00362896558e2d7fa78ba28956ad5e856fb7a56a5e350c7ad46f  100644  PKHaX/PKHaX.Hacks/Saves/Cfru/CfruPk3Bridge.cs
 1e10a7530bc0ea563e2e336397956cbc4b52f1f2ff4fae8788ffdeeb5ae4a3be  100644  PKHaX/PKHaX.Hacks/Saves/Cfru/CfruSave.cs
 ec78592e5e9144c17aa5548422bb414c14c75c8213684609eae257ce03c83f13  100644  PKHaX/PKHaX.Hacks/Saves/EngineAcceptance.cs

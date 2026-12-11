@@ -11,7 +11,7 @@ Level 255 and no 510 EV total for magickappy's Boundless Black 2, plus the chang
 2. Apply `Boundless_Black_2_v1.0.9_UnNerf.xdelta` to that ROM (any xdelta patcher: xdelta3, Delta Patcher, Rom
    Patcher JS; it uses no secondary compression). The result has SHA-1 `9485678fed7ef95e41a0a84d6f1138ece4824a5b`.
 
-The patch does not apply to plain Black 2 or to another Boundless version. Saves from the plain hack keep working.
+The patch does not apply to plain Black 2 or to another Boundless version. For the Definitive Edition add-on, use `../boundless-definitive-1.0.9.3/`. Saves from the plain hack keep working.
 
 ## What changes
 
