@@ -215,7 +215,7 @@ public sealed class MainWindow : Window
 			OpenKind.Stock => $"{(r.Kit is { } kit ? $"{kit.Kit.Name}, a hack on " : "")}{r.Stock?.GetType().Name ?? "a save"}{(r.OverlayActive ? "; the hack's names and stats are shown" : "")}",
 			OpenKind.Native => $"{r.Kit?.Kit.Name ?? "a ROM hack"}: the hack's own save format{(r.Native is { } model ? $" ({model.Variant})" : "")}",
 			OpenKind.Ask => r.Sentence ?? IntakeText.Question,
-			_ => r.Sentence ?? IntakeText.NotASave,
+			_ => s.Elsewhere ?? r.Sentence ?? IntakeText.NotASave,
 		};
 		Question(s);
 		host.Content = r.Kind switch

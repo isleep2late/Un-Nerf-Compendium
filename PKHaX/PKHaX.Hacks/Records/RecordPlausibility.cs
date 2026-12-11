@@ -6,7 +6,8 @@ public static class RecordPlausibility
 {
     public const string Prefix = "implausible: ";
     public const int CfruSpeciesCap = 0x7FF;
-    public const int MaxLevel = 100;
+    public const int MaxLevel = 255;
+    public const int RetailMaxLevel = 100;
     public const int MaxStat = 999;
     public const int MaxGen3Pp = 64;
     public const uint GbMaxExp = 1_250_000;
@@ -24,10 +25,14 @@ public static class RecordPlausibility
         return null;
     }
 
-    public static string? Gen3Party(HackPartyStats party)
+    public const uint Gen3LeastExpPast100 = 600_000;
+
+    public static string? Gen3Party(HackPartyStats party, uint exp)
     {
         if (party.Level is < 1 or > MaxLevel)
             return $"{Prefix}party level {party.Level} is outside 1..{MaxLevel}";
+        if (party.Level > RetailMaxLevel && exp < Gen3LeastExpPast100)
+            return $"{Prefix}party level {party.Level} with EXP {exp}, below the level-100 EXP of every growth rate ({Gen3LeastExpPast100})";
         return Stats(party);
     }
 
@@ -38,13 +43,15 @@ public static class RecordPlausibility
         return Stats(party);
     }
 
-    public static string? GbLevelAndExp(byte level, uint exp)
+    public static string? GbLevelAndExp(byte level, uint exp, bool party = true)
     {
         if (level < 1)
             return $"{Prefix}level 0";
+        if (party && level > RetailMaxLevel && exp > GbMaxExp)
+            return GbCurveHolds(level, exp) ? null : $"{Prefix}EXP {exp} is not on any growth rate's span for level {level}";
         if (exp > GbMaxExp)
             return $"{Prefix}EXP {exp} is above the level-100 EXP of the slowest growth rate ({GbMaxExp})";
-        var floor = GbMinExp(Math.Min((int)level, MaxLevel));
+        var floor = GbMinExp(Math.Min((int)level, RetailMaxLevel));
         if (exp < floor)
             return $"{Prefix}EXP {exp} is below the least EXP any growth rate needs for level {level} ({floor})";
         return null;
@@ -75,6 +82,34 @@ public static class RecordPlausibility
         return null;
     }
 
+    public static int MaxStatAt(int level) => Math.Max(MaxStat, (604 * level / 100) + level + 10);
+
+    private static readonly int[] GbSpeciesCurves = [0, 3, 4, 5];
+
+    public static bool GbCurveHolds(int level, uint exp)
+    {
+        foreach (var c in GbSpeciesCurves)
+        {
+            if (GbCurve(c, level) <= exp && exp < GbCurve(c, level + 1))
+                return true;
+        }
+        return false;
+    }
+
+    private static long GbCurve(int curve, long n)
+    {
+        var cube = n * n * n;
+        return curve switch
+        {
+            0 => cube,
+            1 => (3 * cube / 4) + (10 * n * n) - 30,
+            2 => (3 * cube / 4) + (20 * n * n) - 70,
+            3 => (6 * cube / 5) - (15 * n * n) + (100 * n) - 140,
+            4 => 4 * cube / 5,
+            _ => 5 * cube / 4,
+        };
+    }
+
     public static uint GbMinExp(int level)
     {
         if (level <= 1)
@@ -103,10 +138,11 @@ public static class RecordPlausibility
             return $"{Prefix}max HP 0";
         if (party.CurrentHp > s.Hp)
             return $"{Prefix}current HP {party.CurrentHp} is above max HP {s.Hp}";
+        var max = MaxStatAt(party.Level);
         for (var i = 0; i < 6; i++)
         {
-            if (s[i] > MaxStat)
-                return $"{Prefix}stat {i} is {s[i]}, above {MaxStat}";
+            if (s[i] > max)
+                return $"{Prefix}stat {i} is {s[i]}, above {max}";
         }
         return null;
     }

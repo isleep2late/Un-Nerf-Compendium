@@ -9,6 +9,7 @@ public enum UnNerfExpCurve : byte
     Scaled21,
     Scaled21Slow,
     Linear100, // PKHaX
+    JohtoRocket, // PKHaX
 }
 
 public sealed record UnNerfRuleSet(bool Level255, bool EvTotalLifted, bool Events, byte Generation = 0)
@@ -109,6 +110,23 @@ public static class UnNerfExperience
         return (uint)(e100 + ((Scaled21Top - e100) * (Formula(level, growth, 3) - f100) / (f255 - f100)));
     }
 
+    public const byte JohtoRocketKnee = 150; // PKHaX
+    public const uint JohtoRocketAtKnee = 924750; // PKHaX
+
+    public static uint JohtoRocketErratic(int level) // PKHaX
+    {
+        if (level <= UnNerfRules.RetailLevel) // PKHaX
+            return Experience.GetEXP((byte)Math.Max(1, level), Experience.GetTable(1)); // PKHaX
+        long n = Math.Min(level, (int)UnNerfRules.UnNerfLevel); // PKHaX
+        if (n <= JohtoRocketKnee) // PKHaX
+            return (uint)(n * n * n * ((1911 - (10 * n)) / 3) / 500); // PKHaX
+        long knee = 3L * JohtoRocketKnee * JohtoRocketKnee * JohtoRocketKnee / 5; // PKHaX
+        long prev = JohtoRocketAtKnee; // PKHaX
+        for (long k = JohtoRocketKnee + 1; k <= n; k++) // PKHaX
+            prev = Math.Max(prev + 1, JohtoRocketAtKnee * (3 * k * k * k / 5) / knee); // PKHaX
+        return (uint)prev; // PKHaX
+    }
+
     public static bool ErraticHoldsAtPeak(byte generation) => generation >= 6;
 
     public static long Formula(int level, byte growth, byte generation)
@@ -165,7 +183,9 @@ public static class UnNerfExperience
         var curve = CurveFor(generation);
         if (curve == UnNerfExpCurve.Linear100) // PKHaX
             return Linear100(level, growth);
-        if (curve != UnNerfExpCurve.Formula)
+        if (curve == UnNerfExpCurve.JohtoRocket && growth == 1) // PKHaX
+            return JohtoRocketErratic(level); // PKHaX
+        if (curve is not (UnNerfExpCurve.Formula or UnNerfExpCurve.JohtoRocket)) // PKHaX
             return Scaled21(level, growth, curve == UnNerfExpCurve.Scaled21Slow);
         var top = TopLevel(growth, generation);
         if (level > top)
@@ -186,7 +206,14 @@ public static class UnNerfExperience
             var steps = (exp - lt[^1]) / (lt[^1] - lt[^2]);
             return (byte)Math.Min(UnNerfRules.UnNerfLevel, UnNerfRules.RetailLevel + steps);
         }
-        if (curve != UnNerfExpCurve.Formula)
+        if (curve == UnNerfExpCurve.JohtoRocket && growth == 1) // PKHaX
+        {
+            byte at = 1; // PKHaX
+            while (at < UnNerfRules.UnNerfLevel && JohtoRocketErratic(at + 1) <= exp) // PKHaX
+                at++; // PKHaX
+            return at; // PKHaX
+        }
+        if (curve is not (UnNerfExpCurve.Formula or UnNerfExpCurve.JohtoRocket)) // PKHaX
         {
             var slow = curve == UnNerfExpCurve.Scaled21Slow;
             var g = slow ? SlowGrowth : growth;

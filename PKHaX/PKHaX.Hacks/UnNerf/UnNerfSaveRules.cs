@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
+using System.Threading;
 using PKHeX.Core;
 
 namespace PKHaX.Hacks.UnNerf;
@@ -273,12 +274,47 @@ public sealed class UnNerfRulesStore
     {
         lock (gate)
         {
+            using var held = Hold(path);
+            if (held is not null)
+            {
+                var fresh = Load(path);
+                entries.Clear();
+                foreach (var (k, v) in fresh)
+                    entries[k] = v;
+            }
             if (manual is null)
                 entries.Remove(key);
             else
                 entries[key] = manual;
             Save();
         }
+    }
+
+    public const int HoldTries = 100;
+
+    private static FileStream? Hold(string? path)
+    {
+        if (path is null)
+            return null;
+        var dir = System.IO.Path.GetDirectoryName(path);
+        for (var i = 0; i < HoldTries; i++)
+        {
+            try
+            {
+                if (!string.IsNullOrEmpty(dir))
+                    Directory.CreateDirectory(dir);
+                return new FileStream(path + ".lock", FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None, 1, FileOptions.None);
+            }
+            catch (IOException)
+            {
+                Thread.Sleep(20);
+            }
+            catch (UnauthorizedAccessException)
+            {
+                return null;
+            }
+        }
+        return null;
     }
 
     public int Count
@@ -370,6 +406,8 @@ public static class UnNerfHackCurves
         ("soulgoldgba", UnNerfExpCurve.Scaled21),
         ("elite-redux", UnNerfExpCurve.Scaled21Slow),
         ("eliteredux", UnNerfExpCurve.Scaled21Slow),
+        ("team-rocket-edition", UnNerfExpCurve.JohtoRocket),
+        ("teamrocketedition", UnNerfExpCurve.JohtoRocket),
     ];
 
     public static UnNerfExpCurve Of(string? name)

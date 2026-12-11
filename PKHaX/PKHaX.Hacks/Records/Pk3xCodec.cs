@@ -125,7 +125,7 @@ internal sealed class Pk3SoulGold96Codec : IHackRecordCodec
         why = RecordPlausibility.Gen3Header(language, record[0x15], ivWord)
             ?? (nature >= 25 ? $"{RecordPlausibility.Prefix}nature {nature} (PID nature {pidNature} XOR modifier {hiddenNature}) is not below 25" : null)
             ?? RecordPlausibility.Gen3Pp(a.Slice(8, 4), 0x7F)
-            ?? (party is null ? null : RecordPlausibility.Gen3Party(party));
+            ?? (party is null ? null : RecordPlausibility.Gen3Party(party, BinaryPrimitives.ReadUInt32LittleEndian(g[4..]) & 0x1FFFFF));
         if (why is not null)
             return null;
         return new HackMon

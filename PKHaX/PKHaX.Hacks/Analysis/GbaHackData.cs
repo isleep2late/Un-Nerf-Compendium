@@ -15,6 +15,15 @@ public static class GbaHackData
 
     public static HackDataResult Read(ReadOnlyMemory<byte> bytes, IdMapper? mapper = null)
     {
+        var result = ReadTables(bytes, mapper);
+        if (result.Data is not { } data || HackExpTable.Find(bytes.Span) is not { } exp)
+            return result;
+        var table = exp.WithGrowthStep(data.Species.Select(s => s.Growth));
+        return result with { Data = data with { Exp = table, Notes = [.. data.Notes, table.Describe] } };
+    }
+
+    private static HackDataResult ReadTables(ReadOnlyMemory<byte> bytes, IdMapper? mapper)
+    {
         GbaImage rom;
         try
         {

@@ -59,6 +59,11 @@ public static class HackDataCache
             },
             ["typeNames"] = new JsonArray(d.TypeNames.Select(n => (JsonNode)JsonValue.Create(n)!).ToArray()),
             ["notes"] = new JsonArray(d.Notes.Select(n => (JsonNode)JsonValue.Create(n)!).ToArray()),
+            ["exp"] = d.Exp is { } e ? new JsonObject
+            {
+                ["offset"] = e.Offset, ["spacing"] = e.Spacing, ["maxLevel"] = e.MaxLevel, ["growthStep"] = e.GrowthStep,
+                ["curves"] = new JsonArray(e.Curves.Select(c => (JsonNode)new JsonArray(c.Select(v => (JsonNode)JsonValue.Create(v)).ToArray())).ToArray()),
+            } : null,
         };
         return o.ToJsonString(new JsonSerializerOptions { WriteIndented = true });
     }
@@ -121,7 +126,19 @@ public static class HackDataCache
                     kv => (IReadOnlyList<HackLearn>)Array(kv.Value).Select(e => new HackLearn((int)e[0]!, (int)e[1]!)).ToList())
                 : new Dictionary<int, IReadOnlyList<HackLearn>>(),
             Notes = Array(o["notes"]).Select(n => (string)n!).ToList(),
+            Exp = ExpTable(o["exp"]),
         };
+    }
+
+    private static HackExpTable? ExpTable(JsonNode? e)
+    {
+        if (e is not JsonObject)
+            return null;
+        var max = (int)e["maxLevel"]!;
+        var curves = Array(e["curves"]).Select(c => (IReadOnlyList<uint>)Array(c).Select(v => (uint)v).ToList()).ToList();
+        if (curves.Count != HackExpTable.CurveCount || curves.Any(c => c.Count != max + 1) || max is < 2 or > HackExpTable.TopLevel)
+            return null;
+        return new HackExpTable((int)e["offset"]!, (int)e["spacing"]!, max, curves) { GrowthStep = (int?)e["growthStep"] ?? 1 };
     }
 
     private static HackTableStatus? StatusRow(JsonNode t) =>

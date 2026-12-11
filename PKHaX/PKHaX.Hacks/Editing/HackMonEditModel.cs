@@ -218,11 +218,13 @@ public sealed class HackMonEditModel
 
     private void GuardRange(PartyStatsRow row, byte lv)
     {
+        if (PartyStats.LevelProblem(row, lv) is { } bad)
+            throw new InvalidOperationException(bad);
         if (ivs is { } i && nature is { } n && PartyStats.RangeProblem(row, lv, i, evs, n) is { } range)
             throw new InvalidOperationException(range);
     }
 
-    public byte? LevelFromExp => Row(species) is { } row ? PartyStats.LevelOf(exp, row.Growth) : null;
+    public byte? LevelFromExp => Row(species) is { } row ? PartyStats.LevelOf(exp, row) : null;
 
     private PartyStatsRow? Row(ushort id) => PartyStats.Row(context.Data, id, out _);
 
@@ -243,7 +245,7 @@ public sealed class HackMonEditModel
             var lv = level ?? Original.Party.Level;
             GuardRange(row, lv);
             species = value;
-            exp = Unchanged(lv) ? Original.Exp : PartyStats.MinExp(lv, row.Growth);
+            exp = Unchanged(lv) ? Original.Exp : PartyStats.MinExp(lv, row);
             MarkParty();
         }
     }
@@ -262,7 +264,7 @@ public sealed class HackMonEditModel
                 return;
             Guard("Exp", value);
             var row = PartyStats.Row(context.Data, species, out var why) ?? throw new InvalidOperationException(why);
-            var lv = PartyStats.LevelOf(value, row.Growth);
+            var lv = PartyStats.LevelOf(value, row);
             GuardRange(row, lv);
             exp = value;
             level = lv;
@@ -286,7 +288,7 @@ public sealed class HackMonEditModel
             var row = PartyStats.Row(context.Data, species, out var why) ?? throw new InvalidOperationException(why);
             GuardRange(row, lv);
             level = lv;
-            exp = Unchanged(lv) ? Original.Exp : PartyStats.MinExp(lv, row.Growth);
+            exp = Unchanged(lv) ? Original.Exp : PartyStats.MinExp(lv, row);
             MarkParty();
         }
     }

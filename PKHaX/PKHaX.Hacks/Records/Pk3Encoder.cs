@@ -166,7 +166,7 @@ public static class Pk3Encoder
             yield return "Party status";
         if (after.Party is { } party && (party.Level is < 1 or > RecordPlausibility.MaxLevel || party.CurrentHp < 0 || party.CurrentHp > party.Stats.Hp))
             yield return $"Party level (1-{RecordPlausibility.MaxLevel}) or current HP (0 to max HP)";
-        if (after.Party is { } edited && edited.Stats != before.Party?.Stats && (edited.Stats.Hp < 1 || Enumerable.Range(0, 6).Any(i => edited.Stats[i] is < 0 or > RecordPlausibility.MaxStat)))
-            yield return $"Party stats {edited.Stats} (max HP at least 1, each stat 0 to {RecordPlausibility.MaxStat})";
+        if (after.Party is { } edited && edited.Stats != before.Party?.Stats && (edited.Stats.Hp < 1 || Enumerable.Range(0, 6).Any(i => edited.Stats[i] < 0 || edited.Stats[i] > RecordPlausibility.MaxStatAt(edited.Level))))
+            yield return $"Party stats {edited.Stats} (max HP at least 1, each stat 0 to {RecordPlausibility.MaxStatAt(edited.Level)})";
     }
 }

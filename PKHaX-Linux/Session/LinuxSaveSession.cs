@@ -142,8 +142,15 @@ public sealed class LinuxSaveSession : IDisposable
 			throw new InvalidDataException(string.Create(CultureInfo.InvariantCulture, $"{info.Name} is {info.Length:N0} bytes, larger than any save PKHaX opens ({MaxSaveBytes:N0} bytes)"));
 		var bytes = File.ReadAllBytes(full);
 		var result = HackOpen.Open(bytes, full, store, null, hint);
-		return new LinuxSaveSession(full, bytes, result);
+		return new LinuxSaveSession(full, bytes, result) { Elsewhere = ElsewhereFor(bytes, full, result.Kind) };
 	}
+
+	public const string SpaceWorldElsewhere = "This is a Space World '97 save. PKHaX for Linux does not edit it yet; open it in the Windows or Android PKHaX, or with isleep2late-Files --editor.";
+
+	public string? Elsewhere { get; private init; }
+
+	public static string? ElsewhereFor(byte[] bytes, string path, OpenKind kind) =>
+		kind is not (OpenKind.Stock or OpenKind.Native or OpenKind.Ask) && SW97Save.TryLoad(bytes, path, out _) ? SpaceWorldElsewhere : null;
 
 	public void Dispose() => Result.Dispose();
 

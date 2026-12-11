@@ -34,7 +34,7 @@ internal sealed class Pk3CfruPlainCodec : IHackRecordCodec
             ? $"{RecordPlausibility.Prefix}checksum field 0x{checksum:X4} is not 0 (CFRU party records are plaintext with a zero checksum)"
             : species > RecordPlausibility.CfruSpeciesCap
                 ? $"{RecordPlausibility.Prefix}species {species} is above {RecordPlausibility.CfruSpeciesCap}"
-                : RecordPlausibility.Gen3Header(language, record[0x13], ivWord) ?? RecordPlausibility.Gen3Party(party);
+                : RecordPlausibility.Gen3Header(language, record[0x13], ivWord) ?? RecordPlausibility.Gen3Party(party, BinaryPrimitives.ReadUInt32LittleEndian(g[4..]));
         if (why is not null)
             return null;
         return new HackMon

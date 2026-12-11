@@ -124,7 +124,7 @@ public static class CfruPk3Bridge
         var growth = data.Species.FirstOrDefault(s => s.Id == original.Species)?.Growth;
         if (pk.EXP != was.EXP && original.Party is not null && growth is null)
             problems.Add("EXP (this species' growth rate is not read from the hack, so the level it gives is unknown)");
-        if (pk.EXP != was.EXP && original.Party is { } partyStats && growth is { } g && Experience.GetLevel(pk.EXP, (byte)g) != partyStats.Level)
+        if (pk.EXP != was.EXP && original.Party is { } partyStats && growth is { } g && (data.Exp is { } t && t.Holds(g) ? t.Level(pk.EXP, g) : Experience.GetLevel(pk.EXP, (byte)g)) != partyStats.Level)
             problems.Add("EXP that changes the level (party stats are not recalculated yet)");
         if (problems.Count > 0)
         {
