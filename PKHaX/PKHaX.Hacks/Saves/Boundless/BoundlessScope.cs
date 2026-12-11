@@ -59,7 +59,14 @@ public static class BoundlessScope
             if (name.Length != 0 && name != "???" && IdMapper.Normalise(en.itemlist[i]) != IdMapper.Normalise(name))
                 items[i] = name;
         }
-        return new StringsPatch { Abilities = abilities, Items = items };
+        var moves = new Dictionary<int, string>();
+        for (var i = 1; i < tables.Moves.Length && i < en.movelist.Length; i++)
+        {
+            var name = tables.Moves[i];
+            if (!string.IsNullOrEmpty(name) && name.Trim('-').Length != 0 && IdMapper.Normalise(en.movelist[i]) != IdMapper.Normalise(name))
+                moves[i] = name;
+        }
+        return new StringsPatch { Abilities = abilities, Items = items, Moves = moves };
     }
 
     private sealed class All(List<IDisposable> scopes) : IDisposable

@@ -20,7 +20,7 @@ public static class BoundlessOpen
     {
         if (BoundlessSave.Problem(bytes) is { } problem)
             return new OpenResult(OpenKind.Refused, $"Boundless Black 2: {problem}.", null, [], notes);
-        var kits = store.List().Where(k => k.Usable && string.Equals(k.Kit.GameCode, BoundlessTables.GameCode, StringComparison.Ordinal)).ToList();
+        var kits = store.List().Where(k => k.Usable && string.Equals(k.Kit.GameCode, BoundlessTables.GameCode, StringComparison.Ordinal)).OrderByDescending(k => k.Kit.At).ToList();
         BoundlessTables? tables = null;
         StoredKit? used = null;
         string? why = null;
@@ -53,6 +53,8 @@ public static class BoundlessOpen
         }
         BoundlessScope.Strings(tables, out var unnamed);
         notes.Add($"Boundless Black 2: 40 boxes; species past #649 are translated between the game's numbering and the National Dex; the save is re-sealed on every write");
+        if (kits.Count > 1 && used is not null)
+            notes.Add($"{kits.Count} Boundless ROMs are imported; the names and data come from {used.Kit.Name}");
         if (unnamed > 0)
             notes.Add($"{unnamed} Boundless abilities lie past PKHeX's ability list and show as their number");
         return new OpenResult(save, used, scope, null, null, [], notes);
