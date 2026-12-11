@@ -108,10 +108,10 @@ Mt. Moon fossils and both Fighting Dojo balls can be taken.
 
 | Revision | Patch | Output SHA-1 | Output CRC32 |
 |---|---|---|---|
-| Rev 0 | `Pikachu_UnNerf.ips` | `69318369b9fe74bc4420b8c4b70013883b40e4f4` | `E8570C0C` |
-| Rev 1 | `Pikachu11_UnNerf.ips` | `aab59e7e0b90984a911f26f82d6f98f5d510ee8a` | `C5012CD7` |
-| Rev 2 | `Pikachu12_UnNerf.ips` | `813d67754e459ad4748d6dab7c1313e6a389aee9` | `1E130504` |
-| Rev 3 | `Pikachu13_UnNerf.ips` | `8c88b0041c5cf04822500b4d32e5f46dbc93cf82` | `8805368A` |
+| Rev 0 | `Pikachu_UnNerf.ips` | `ebade8d34dba88dd07fe1ea3963eb9e0ae8d39ff` | `E454888A` |
+| Rev 1 | `Pikachu11_UnNerf.ips` | `f6975b6d24f3d806e77bb01ea6e853b459b6be2c` | `E8992824` |
+| Rev 2 | `Pikachu12_UnNerf.ips` | `8b5f53d81365ccef57872f4325535c0c81b759bc` | `F31E3F9D` |
+| Rev 3 | `Pikachu13_UnNerf.ips` | `aa50b913a41d85a8cfa9521909ae98f7a01d05df` | `5AAC3B61` |
 
 Checked: each patch applies to its clean input and gives the output above; the ROMs assemble and link. Not checked:
 playing them. The patches here are no longer the same files as `history/gen1_yellow_jp/postgame-untested/b13/`, which is unchanged; the
