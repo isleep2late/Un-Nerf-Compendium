@@ -62,7 +62,7 @@ public sealed record HackTableStatus(string Table, string Status, string? Reason
 public sealed record HackData
 {
     public const string Schema = "hackdata/1";
-    public const int CurrentReaderVersion = 6;
+    public const int CurrentReaderVersion = 7;
     public const int MinReaderVersion = 4;
     public const int FirstStatusVersion = 5;
 
@@ -83,6 +83,7 @@ public sealed record HackData
     public IReadOnlyList<HackTableStatus> Tables { get; init; } = [];
     public IReadOnlyList<string> TypeNames { get; init; } = [];
     public IReadOnlyList<string> Notes { get; init; } = [];
+    public HackExpTable? Exp { get; init; }
 
     public HackDataCounts Counts => new(Species.Count, Moves.Count, Items.Count, Abilities.Count, Forms.Count, LevelUp.Count);
 

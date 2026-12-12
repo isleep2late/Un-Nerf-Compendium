@@ -72,11 +72,11 @@ internal sealed class Pk1Codec : IHackRecordCodec
         var level = shape == RecordShape.Party ? record[0x21] : record[3];
         var exp = GbRecord.Exp(record[0x0E..]);
         var currentHp = BinaryPrimitives.ReadUInt16BigEndian(record[1..]);
-        why = RecordPlausibility.GbLevelAndExp(level, exp)
+        why = RecordPlausibility.GbLevelAndExp(level, exp, party is not null)
             ?? RecordPlausibility.GbStatus(record[4])
             ?? (party is not null
                 ? RecordPlausibility.GbParty(party)
-                : currentHp > RecordPlausibility.MaxStat ? $"{RecordPlausibility.Prefix}current HP {currentHp} is above {RecordPlausibility.MaxStat}" : null);
+                : currentHp > RecordPlausibility.MaxStatAt(level) ? $"{RecordPlausibility.Prefix}current HP {currentHp} is above {RecordPlausibility.MaxStatAt(level)}" : null);
         if (why is not null)
             return null;
         return new HackMon
@@ -134,7 +134,7 @@ internal sealed class Pk2Codec : IHackRecordCodec
                     BinaryPrimitives.ReadUInt16BigEndian(record[0x2A..])));
         }
         var exp = GbRecord.Exp(record[0x08..]);
-        why = RecordPlausibility.GbLevelAndExp(record[0x1F], exp)
+        why = RecordPlausibility.GbLevelAndExp(record[0x1F], exp, party is not null)
             ?? RecordPlausibility.Gen2Pokerus(record[0x1C])
             ?? (party is null ? null : RecordPlausibility.GbStatus(record[0x20]) ?? RecordPlausibility.GbParty(party));
         if (why is not null)

@@ -7,7 +7,12 @@ using PKHeX.Core;
 
 namespace PKHaX.Hacks.Records;
 
-public sealed record PartyStatsRow(int Species, string Name, StatSet Base, byte Growth);
+public sealed record PartyStatsRow(int Species, string Name, StatSet Base, byte Growth)
+{
+    public HackExpTable? Exp { get; init; }
+
+    public byte MaxLevel => Exp is { } t ? (byte)t.MaxLevel : (byte)Experience.MaxLevel;
+}
 
 public sealed record PartyStatsVerdict(bool Agree, string? Sentence, IReadOnlyList<string> Checked)
 {
@@ -39,25 +44,46 @@ public static class PartyStats
             return null;
         }
         var rows = data.Species.Where(s => s.Id == species).Take(2).ToList();
-        if (rows.Count != 1 || rows[0] is not { BaseStats.Count: 6, Growth: >= 0 and < GrowthCurves } s || s.BaseStats.Any(b => b is < 1 or > 255))
+        var table = data.Exp;
+        if (rows.Count != 1 || rows[0] is not { BaseStats.Count: 6, Growth: { } g } s || !(table?.Holds(g) ?? g is >= 0 and < GrowthCurves) || s.BaseStats.Any(b => b is < 1 or > 255))
         {
             why = NoRow(species);
             return null;
         }
         var b = s.BaseStats;
         why = null;
-        return new PartyStatsRow(species, s.Name is { Length: > 0 } name ? name : $"#{species}", new StatSet(b[0], b[1], b[2], b[4], b[5], b[3]), (byte)s.Growth.Value);
+        return new PartyStatsRow(species, s.Name is { Length: > 0 } name ? name : $"#{species}", new StatSet(b[0], b[1], b[2], b[4], b[5], b[3]), (byte)g) { Exp = table };
     }
 
     public static byte LevelOf(uint exp, byte growth) => Experience.GetLevel(exp, growth);
 
     public static uint MinExp(byte level, byte growth) => Experience.GetEXP(level, growth);
 
+    public static byte LevelOf(uint exp, PartyStatsRow row)
+    {
+        ArgumentNullException.ThrowIfNull(row);
+        return row.Exp is { } t ? t.Level(exp, row.Growth) : LevelOf(exp, row.Growth);
+    }
+
+    public static uint MinExp(byte level, PartyStatsRow row)
+    {
+        ArgumentNullException.ThrowIfNull(row);
+        return row.Exp is { } t ? t.Exp(level, row.Growth) : MinExp(level, row.Growth);
+    }
+
+    public static string? LevelProblem(PartyStatsRow row, byte level)
+    {
+        ArgumentNullException.ThrowIfNull(row);
+        return level < Experience.MinLevel || level > row.MaxLevel
+            ? $"level {level} is past this game's EXP table, which runs from {Experience.MinLevel} to {row.MaxLevel}{(row.Exp is null ? " (no level-255 EXP table was found in the ROM)" : "")}"
+            : null;
+    }
+
     public static StatSet Compute(PartyStatsRow row, byte level, StatSet ivs, StatSet evs, byte nature)
     {
         ArgumentNullException.ThrowIfNull(row);
-        if (level is < Experience.MinLevel or > Experience.MaxLevel)
-            throw new ArgumentOutOfRangeException(nameof(level), level, $"a level is {Experience.MinLevel} to {Experience.MaxLevel}");
+        if (LevelProblem(row, level) is { } bad)
+            throw new ArgumentOutOfRangeException(nameof(level), level, bad);
         if (nature >= 25)
             throw new ArgumentOutOfRangeException(nameof(nature), nature, "a nature is 0 to 24");
         if (RangeProblem(row, level, ivs, evs, nature) is { } range)
@@ -123,7 +149,7 @@ public static class PartyStats
             return $"{row.Name}: the record has no party stats";
         if (mon.Ivs is not { } ivs || mon.Nature is not { } nature || nature >= 25)
             return $"{row.Name}: {NoIvs}";
-        var level = LevelOf(mon.Exp, row.Growth);
+        var level = LevelOf(mon.Exp, row);
         if (level != party.Level)
             return $"{row.Name}: the game stored level {party.Level}, EXP {mon.Exp} on this species' curve gives level {level}";
         if (RangeProblem(row, party.Level, ivs, mon.Evs, nature) is { } range)

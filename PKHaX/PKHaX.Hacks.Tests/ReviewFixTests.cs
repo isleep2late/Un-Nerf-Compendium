@@ -129,7 +129,7 @@ public class ReviewFixTests
         var sha = new string('b', 40);
         string Json(int version) => "{\"schema\":\"hackdata/1\",\"readerVersion\":" + version + ",\"romSha1\":\"" + sha + "\",\"reader\":\"gba-gf\"}";
         Assert.Equal(4, HackData.MinReaderVersion);
-        Assert.Equal(6, HackData.CurrentReaderVersion);
+        Assert.Equal(7, HackData.CurrentReaderVersion);
         Assert.Null(HackDataCache.FromJson(Json(HackData.MinReaderVersion - 1), sha));
         Assert.Null(HackDataCache.FromJson(Json(HackData.CurrentReaderVersion + 1), sha));
         Assert.Equal(HackData.MinReaderVersion, HackDataCache.FromJson(Json(HackData.MinReaderVersion), sha)!.ReaderVersion);

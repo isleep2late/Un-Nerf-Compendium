@@ -62,7 +62,9 @@ writes until the save is opened again.
 ## What it does not do
 
 No event flags, mystery gifts, batch editor, box layout tools or legality
-panel; no 3DS images (export a profile from isleep2late Files instead). For
+panel; no 3DS images (export a profile from isleep2late Files instead); no
+Space World '97 saves (it names them and points to the Windows or Android
+PKHaX, which edit them). For
 the full editor: `isleep2late-Files --editor <save>`. The Windows
 `PKHaX.exe` does not work under Wine 9.0 as tested: the zip's exe needs a
 .NET 10 Desktop Runtime in the Wine prefix, and a self-contained build draws

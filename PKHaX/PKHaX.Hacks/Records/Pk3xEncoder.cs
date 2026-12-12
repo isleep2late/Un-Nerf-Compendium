@@ -181,8 +181,8 @@ public static class Pk3xEncoder
             yield return "Party status";
         if (ap.Level is < 1 or > RecordPlausibility.MaxLevel)
             yield return $"Party level {ap.Level} (1 to {RecordPlausibility.MaxLevel})";
-        if (ap.Stats.Hp < 1 || Enumerable.Range(0, 6).Any(i => ap.Stats[i] is < 0 or > RecordPlausibility.MaxStat))
-            yield return $"Party stats {ap.Stats} (max HP at least 1, each stat 0 to {RecordPlausibility.MaxStat})";
+        if (ap.Stats.Hp < 1 || Enumerable.Range(0, 6).Any(i => ap.Stats[i] < 0 || ap.Stats[i] > RecordPlausibility.MaxStatAt(ap.Level)))
+            yield return $"Party stats {ap.Stats} (max HP at least 1, each stat 0 to {RecordPlausibility.MaxStatAt(ap.Level)})";
         if (ap.CurrentHp < 0 || ap.CurrentHp > ap.Stats.Hp)
             yield return $"current HP {ap.CurrentHp} (0 to max HP {ap.Stats.Hp})";
     }

@@ -59,7 +59,7 @@ public sealed class SW97Mon(byte[] data, int offset, int otOffset, int nicknameO
 
     public bool IsShiny => SW97Legality.IsShinyDVs(DVs); // PKHaX: Gen 2 rule, all four DVs 10 or more
 
-    public int DVHP => ((DVAttack & 1) << 3) | ((DVDefense & 1) << 2) | ((DVSpeed & 1) << 1) | (DVSpecial & 1);
+    public int DVHP => ((DVAttack & 1) << 4) + ((DVDefense & 1) << 3) + (DVSpeed & 1) + (DVSpecial & 1); // PKHaX
 
     public int GetMove(int index) => Raw[OffsetMoves + index];
 
