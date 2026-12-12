@@ -28,7 +28,9 @@ def update_warning(tid):
     print("  The update replaces the game code, so the patched code (level 255, EV total and the rest) is not used.")
     print("  A Pokemon above level 100 then shows a negative Exp. to next level and drops back to 100 after a battle.")
     if folder:
-        print("  Remove the update, or keep it and also install azahar-mods/%016X/%s as a code mod." % (0x0004000000000000 | (tid & 0xFFFFFFFF), folder))
+        print("  Remove the update, or keep it and run this tool on the update file too: it writes a mods folder")
+        print("  to copy into Azahar's load/mods/%016X/ or luma/titles/%016X/ (do not copy azahar-mods/%016X/%s by hand:" % ((0x0004000000000000 | (tid & 0xFFFFFFFF),) * 3 + (folder,)))
+        print("  Azahar and Luma skip its exheader patch, and the level 255 code then breaks).")
     else:
         print("  Remove the update: this folder has no patch set for the %s update." % ver)
 
@@ -446,6 +448,32 @@ def tmd_fix(c, dst):
     dst.seek(c.tmd_off); dst.write(tmd)
 
 
+def write_mods(out, mods, code_patch, new_exh, edits, rf, table):
+    if os.path.exists(out) and os.listdir(out):
+        raise SystemExit("%s is not empty; give an empty or new folder. Nothing was written." % out)
+    by_off = {o: n for o, _x, n in edits}
+    names = {off: path for path, (off, _s) in table.items()}
+    os.makedirs(out, exist_ok=True)
+    if new_exh is not None:
+        with open(os.path.join(out, "exheader.bin"), "wb") as f:
+            f.write(new_exh)
+        print("[mods] exheader.bin")
+    if code_patch:
+        os.makedirs(os.path.join(out, "exefs"), exist_ok=True)
+        dst = os.path.join(out, "exefs", os.path.basename(code_patch))
+        with open(code_patch, "rb") as f, open(dst, "wb") as g:
+            g.write(f.read())
+        print("[mods] exefs/%s" % os.path.basename(code_patch))
+    for off, new in sorted(by_off.items()):
+        path = names[off]
+        dst = os.path.join(out, "romfs", *path.split("/"))
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        with open(dst, "wb") as f:
+            f.write(new)
+        print("[mods] romfs/%s" % path)
+    print("[done] %s: copy what is inside it to Azahar's load/mods/<title id>/ or to luma/titles/<title id>/ on a 3DS" % out)
+
+
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
     ap = argparse.ArgumentParser(description="Bake every Un-Nerf Compendium patch for this generation into a copy of a decrypted .3ds or .cia")
@@ -453,13 +481,23 @@ def main():
     ap.add_argument("--out", help="output file (default: next to the input, named '<input name> [Un-Nerf Complete]')")
     ap.add_argument("--mods", help="patch set directory (default: azahar-mods/<title id>/all next to this script)")
     ap.add_argument("--verify", action="store_true", help="check that every patch applies, write nothing")
+    ap.add_argument("--mods-out", help="write a ready mods folder (exheader.bin, exefs code patch, full patched RomFS files under romfs/) into this folder instead of a new game file; for Azahar load/mods/<title id>/ or Luma luma/titles/<title id>/")
     a = ap.parse_args()
     src = open(a.game, "rb")
     c = Container(src)
-    title = TITLES.get(c.tid)
+    base_tid = c.tid & ~0xE00000000
+    update = base_tid != c.tid
+    title = TITLES.get(base_tid)
     if title is None:
         raise SystemExit("title %016X is not one this tool knows" % c.tid)
-    mods = a.mods or os.path.join(here, "azahar-mods", "%016X" % c.tid, "all")
+    if update:
+        sets = sorted(d for d in os.listdir(os.path.join(here, "azahar-mods", "%016X" % base_tid)) if d.startswith("update-")) if os.path.isdir(os.path.join(here, "azahar-mods", "%016X" % base_tid)) else []
+        if not a.mods and not sets:
+            raise SystemExit("%s: this is an update, and there is no update patch set for it" % title)
+        mods = a.mods or os.path.join(here, "azahar-mods", "%016X" % base_tid, sets[-1])
+        title += " update"
+    else:
+        mods = a.mods or os.path.join(here, "azahar-mods", "%016X" % c.tid, "all")
     if not os.path.isdir(mods):
         raise SystemExit("no patch set for %s at %s; run the copy of this tool that sits in that game's folder" % (title, mods))
     code_patch, romfs_patches = load_patch_set(mods)
@@ -490,8 +528,12 @@ def main():
         rf = RomFS(src, c.ncch + c.romfs_rel)
         table = rf.files()
         edits = []
+        skipped = []
         for path in sorted(romfs_patches):
             if path not in table:
+                if update:
+                    skipped.append(path)
+                    continue
                 raise SystemExit("RomFS has no %s" % path)
             off, size = table[path]
             src.seek(rf.l3 + off); old = src.read(size)
@@ -502,6 +544,15 @@ def main():
             raise SystemExit("the RomFS hash tree of the input does not verify; refusing to patch a damaged dump")
     except PatchError as e:
         raise SystemExit("[abort] %s. Nothing was written." % e)
+    if skipped:
+        print("[romfs] %d patched files are not in the update; the game reads them from the base game, so patch the base game with this tool too" % len(skipped))
+    if update and not a.mods_out:
+        a.mods_out = os.path.join(os.path.dirname(os.path.abspath(a.game)), "%s [Un-Nerf mods %016X]" % (os.path.splitext(os.path.basename(a.game))[0], base_tid))
+    if a.mods_out:
+        if a.verify:
+            print("[verify] every patch applies; nothing written"); return
+        write_mods(a.mods_out, mods, code_patch, new_exh, edits, rf, table)
+        return
     plan = None
     grow = any(len(n) != len(x) for _o, x, n in edits)
     relayout = c.compressed or len(new_code) != len(code) or (new_exh is not None and new_exh != bytes(c.exh))

@@ -72,6 +72,10 @@ Taken from the loader source (`core/file_sys/ncch_container.cpp`, `layered_fs.cp
   not replace `a/1/4/1`). Those are not the files the patches were derived from (see the table below): the
   BPS files will be refused, the IPS files will corrupt them. Use these only on the base game, or remove
   the update first.
+  For the 1.2 update use `update-1.2/` through `../complete_unnerf.py <decrypted 1.2 update .cia>`, which writes a
+  ready mods folder with a full `exheader.bin` and full patched RomFS files. Azahar reads only a full
+  `exheader.bin` from the mods folder, never `exheader.bin.bps`, so copying `update-1.2/` or `all/` here by hand
+  leaves out the exheader that the level 255 code needs.
 
 ## Base these were derived from (v1.0)
 
