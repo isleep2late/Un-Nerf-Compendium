@@ -11,8 +11,8 @@ There is one patch per game and nothing else to stack. `Black2_UnNerf_Pokestar.x
 
 | Game | Clean SHA-1 | Output SHA-1 | Output CRC32 | Size |
 |---|---|---|---|---|
-| Black 2 | `e51e6dfb8678a3d19dcd2a10691b96a569ca0abb` | `98603e108ef36ec5aefe3445294f7e95054c5cc7` | `0BE1754D` | 289715492 |
-| White 2 | `b5d7490be7b415b8f1e672a53e978a9cc667e56a` | `dfa5326d8e0c8bc4513f912e8ba023e249f74098` | `56BE74EE` | 289376036 |
+| Black 2 | `e51e6dfb8678a3d19dcd2a10691b96a569ca0abb` | `d51c45e43ac5fbb4e7bdaad8e872e05126175f83` | `37053D15` | 289750308 |
+| White 2 | `b5d7490be7b415b8f1e672a53e978a9cc667e56a` | `1db6b909b9662a74a57afa09606738fcb8723e70` | `8F200FFC` | 289410852 |
 
 Built in one pass from the clean dump by `block-sources/nds-gen4-5/builders/unified/bw2.py`. Each line of its `STEPS` list is one feature; remove a line to leave that feature out:
 
@@ -30,6 +30,12 @@ Built in one pass from the clean dump by `block-sources/nds-gen4-5/builders/unif
 12. `GYMTEAMS`: first-fight gym leader, Elite Four and Champion teams are type-themed Hackmons teams (`block-sources/shared/gymteams`).
 
 The Day Care experience clamp in overlay 36 is left at its retail value so overlays 36, 166 and 330 stay byte-identical to the previous default. Since 2026-12-09 the capture wrapper at arm9 0x0200408C calls the static-origin code (update below). Black 2 is now built from the No-Intro dump, so its Pokestar validator cave no longer sits in the arm9 secure area (the previous Black 2 default wrote 0x02004620-0x020046FF over an SDK stub at 0x02004666).
+
+## 2026-12-11 update: experience shown past level 100 (LEVEL255)
+
+Five more LEVEL255 sites (`caps.py`), all display only: the summary screen's "To Next Lv." (overlay 207) and its experience bar showed 0 and no bar at exactly level 100; the in-battle summary (overlay 287) showed "NEXT LV 0" and no bar at every level from 100 up; the battle party list's next-level value (overlay 287) at level 100. Each `cmp #100` becomes `cmp #255`. Nothing else in the ROM changed (overlay 207 is stored uncompressed now, so the ROM is 34816 bytes larger). Before: Black 2 `98603e10...` (`0BE1754D`, 289715492), White 2 `dfa5326d...` (`56BE74EE`, 289376036).
+
+Checked (libmds, White 2, PKHeX-edited save): a Lv 101 Arceus shows 38624 to Lv 102 and a Lv 100 Giratina 1 point short shows "To Next Lv. 1" (was 0).
 
 ## 2026-12-09 update: the other version's legends, more event cards (untested)
 

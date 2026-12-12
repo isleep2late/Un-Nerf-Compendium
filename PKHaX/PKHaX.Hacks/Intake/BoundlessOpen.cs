@@ -29,14 +29,25 @@ public static class BoundlessOpen
             tables = Load(hint.Rom, IntakeHash.Sha1(hint.Rom.Span), out why);
             used = kits.FirstOrDefault(k => k.Kit.Key == tables?.RomSha1);
         }
-        foreach (var kit in kits)
+        if (tables is null)
         {
-            if (tables is not null)
-                break;
-            if (FromKit(kit, out why) is { } read)
+            var best = int.MaxValue;
+            foreach (var kit in kits)
             {
-                tables = read;
-                used = kit;
+                if (FromKit(kit, out var kitWhy) is not { } read)
+                {
+                    why ??= kitWhy;
+                    continue;
+                }
+                var misfit = Misfit(bytes, read);
+                if (misfit < best)
+                {
+                    best = misfit;
+                    tables = read;
+                    used = kit;
+                }
+                if (misfit == 0)
+                    break;
             }
         }
         if (tables is null)
@@ -58,6 +69,42 @@ public static class BoundlessOpen
         if (unnamed > 0)
             notes.Add($"{unnamed} Boundless abilities lie past PKHeX's ability list and show as their number");
         return new OpenResult(save, used, scope, null, null, [], notes);
+    }
+
+    internal static int Misfit(byte[] bytes, BoundlessTables tables)
+    {
+        try
+        {
+            var save = new BoundlessSave(bytes.ToArray(), tables);
+            var misfit = 0;
+            foreach (var pk in save.PartyData.Concat(save.BoxData))
+            {
+                if (pk.Species == 0)
+                    continue;
+                ReadOnlySpan<(ushort Move, int PP, int Ups)> slots =
+                [
+                    (pk.Move1, pk.Move1_PP, pk.Move1_PPUps), (pk.Move2, pk.Move2_PP, pk.Move2_PPUps),
+                    (pk.Move3, pk.Move3_PP, pk.Move3_PPUps), (pk.Move4, pk.Move4_PP, pk.Move4_PPUps),
+                ];
+                foreach (var (move, pp, ups) in slots)
+                {
+                    if (move == 0)
+                        continue;
+                    if (move > tables.MaxMove)
+                    {
+                        misfit += 4;
+                        continue;
+                    }
+                    if (pp > tables.MovePP[move] * (5 + ups) / 5)
+                        misfit++;
+                }
+            }
+            return misfit;
+        }
+        catch (Exception ex) when (ex is ArgumentException or IndexOutOfRangeException or InvalidOperationException)
+        {
+            return int.MaxValue - 1;
+        }
     }
 
     private static BoundlessTables? FromKit(StoredKit kit, out string? why)
