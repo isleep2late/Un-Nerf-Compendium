@@ -13,9 +13,9 @@ creating the patch and it is expected.
 | | name | size | SHA-1 | CRC32 |
 |---|---|---|---|---|
 | B2 source | `Pokemon - Black Version 2 (USA, Europe) (NDSi Enhanced).nds` (No-Intro) | 536870912 | `e51e6dfb8678a3d19dcd2a10691b96a569ca0abb` | `D4427FD1` |
-| B2 target | the one default (`../README.md`) | 289715492 | `98603e108ef36ec5aefe3445294f7e95054c5cc7` | `0BE1754D` |
+| B2 target | the one default (`../README.md`) | 289750308 | `d51c45e43ac5fbb4e7bdaad8e872e05126175f83` | `37053D15` |
 | W2 source | `Pokemon - White Version 2 (USA, Europe) (NDSi Enhanced).nds` (No-Intro) | 536870912 | `b5d7490be7b415b8f1e672a53e978a9cc667e56a` | `777EB04F` |
-| W2 target | the one default (`../README.md`) | 289376036 | `dfa5326d8e0c8bc4513f912e8ba023e249f74098` | `56BE74EE` |
+| W2 target | the one default (`../README.md`) | 289410852 | `1db6b909b9662a74a57afa09606738fcb8723e70` | `8F200FFC` |
 
 Both targets are byte-for-byte what the shipped xdeltas produce from the owner's dumps and what
 `bw2_nobanlist.py` builds from them (the White 2 target is the same from the No-Intro dump). Feature list:
