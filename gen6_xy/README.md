@@ -10,6 +10,10 @@ Maison or fought a battle with it yet. Keep a backup of your save before you try
 This is the OR/AS Un-Nerf set for X and Y. X/Y has no Hyperspace Fury, no Hoopa and no Mega Rayquaza, so the OR/AS
 pieces for those have nothing to change here.
 
+## Game updates (read first)
+
+`complete_unnerf.py` patches the cartridge files only. If the 1.5 update for Pokemon X/Y is installed, the game runs the update's code instead of the patched code, and level 255, the EV total, trade with yourself and the other code changes stop working. A Pokemon above level 100 then shows a negative Exp. to next level in its summary and drops back to level 100 after a battle. Either remove the update, or keep it and also install `azahar-mods/<title id>/v1.5/all/` as a code mod (Azahar `load/mods/<title id>/`, or Luma `luma/titles/<title id>/`). The patcher prints this warning too.
+
 ## What it changes
 
 | feature | file | what it does |

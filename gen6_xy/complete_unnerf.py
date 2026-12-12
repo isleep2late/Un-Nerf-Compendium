@@ -7,6 +7,28 @@ TITLES = {
     0x0004000000055E00: "Pokemon Y",
 }
 CHUNK = 64 << 20
+UPDATES = {
+    0x0000000000055D00: ("1.5", "v1.5/all"),
+    0x0000000000055E00: ("1.5", "v1.5/all"),
+    0x000000000011C400: ("1.4", None),
+    0x000000000011C500: ("1.4", None),
+    0x0000000000164800: ("1.2", "v1.2/all"),
+    0x0000000000175E00: ("1.2", "v1.2/all"),
+    0x00000000001B5000: ("1.2", "update-1.2"),
+    0x00000000001B5100: ("1.2", "update-1.2"),
+}
+def update_warning(tid):
+    ver, folder = UPDATES.get(tid & 0xFFFFFFFF, ("", None))
+    if not ver:
+        return
+    print()
+    print("[WARNING] Do not install the %s update for this game on top of this file." % ver)
+    print("  The update replaces the game code, so the patched code (level 255, EV total and the rest) is not used.")
+    print("  A Pokemon above level 100 then shows a negative Exp. to next level and drops back to 100 after a battle.")
+    if folder:
+        print("  Remove the update, or keep it and also install azahar-mods/%016X/%s as a code mod." % (0x0004000000000000 | (tid & 0xFFFFFFFF), folder))
+    else:
+        print("  Remove the update: this folder has no patch set for the %s update." % ver)
 
 
 def u32(b, o): return struct.unpack_from("<I", b, o)[0]
@@ -547,6 +569,7 @@ def main():
             os.remove(tmp)
         raise
     print("[done] %s" % out)
+    update_warning(c.tid)
 
 
 if __name__ == "__main__":

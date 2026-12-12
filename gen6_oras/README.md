@@ -13,6 +13,10 @@ Windows wrappers. The repo root README describes each feature.
 running these scripts and diffing the files they change; its README has the layout, the base-file hashes and the
 update caveat.
 
+## Game updates (read first)
+
+`complete_unnerf.py` patches the cartridge files only. If the 1.4 update for Omega Ruby/Alpha Sapphire is installed, the game runs the update's code instead of the patched code, and level 255, the EV total, trade with yourself and the other code changes stop working. A Pokemon above level 100 then shows a negative Exp. to next level in its summary and drops back to level 100 after a battle. Remove the update: there is no patch set for the 1.4 update here. The patcher prints this warning too.
+
 ## Catch every Pokemon and take every choice (UNTESTED, 2026-12-08)
 
 Part of `all` since 2026-12-08 (local branch, not on compendium main): the other version's wild exclusives are

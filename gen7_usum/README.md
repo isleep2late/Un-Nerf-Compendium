@@ -13,6 +13,10 @@ describes each feature.
 running these scripts and diffing the files they change; its README has the layout, the base-file hashes and the
 update caveat.
 
+## Game updates (read first)
+
+`complete_unnerf.py` patches the cartridge files only. If the 1.2 update for Ultra Sun/Ultra Moon is installed, the game runs the update's code instead of the patched code, and level 255, the EV total, trade with yourself and the other code changes stop working. A Pokemon above level 100 then shows a negative Exp. to next level in its summary and drops back to level 100 after a battle. Either remove the update, or keep it and also install `azahar-mods/<title id>/update-1.2/` as a code mod (Azahar `load/mods/<title id>/`, or Luma `luma/titles/<title id>/`). The patcher prints this warning too.
+
 ## Catch every Pokemon (UNTESTED, 2026-12-08)
 
 Part of `azahar-mods/<title id>/all/` (and so of `complete_unnerf.py`) since 2026-12-08: the other game's version
