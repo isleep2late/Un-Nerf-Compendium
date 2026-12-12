@@ -28,10 +28,16 @@ remove a line and rebuild to leave that feature out:
 
 | Game | Output SHA-1 | CRC32 | Size |
 |---|---|---|---|
-| Black | `c2a2a0834997d469809c5ea0e7914cf69e994c8d` | `AD6FB167` | 268435456 |
-| White | `1923cf8ea10a3747a73a22b4ab22e6416a24e11a` | `C680AE03` | 268435456 |
+| Black | `27270783dd8c7bb5044cd4674eb74334e9cf20bc` | `D76D6E7B` | 268435456 |
+| White | `5aa46f83a437a1248a75eb3c903c9125eb447fd3` | `63E8F0EE` | 268435456 |
 
 Inputs: Black `26ad0b9967aa279c4a266ee69f52b9b2332399a5`, White `bc696a0dfb448c7b3a8a206f0f8214411a039208` (No-Intro, NDSi Enhanced).
+
+## 2026-12-11 update: experience shown past level 100 (LEVEL255)
+
+Five more LEVEL255 sites (`caps.py`), all display only: the summary screen's "To Next Lv." (overlay 131) and its experience bar showed 0 and no bar at exactly level 100; the in-battle summary (overlay 198) showed "NEXT LV 0" and no bar at every level from 100 up; the battle party list's next-level value (overlay 198) at level 100. Each `cmp #100` becomes `cmp #255`. Nothing else in the ROM changed (the two overlays are stored uncompressed now). Before: Black `c2a2a083...` (`AD6FB167`), White `1923cf8e...` (`C680AE03`).
+
+Checked (libmds, White, PKHeX-edited saves): a Lv 100 Tepig 1 point short shows "To Next Lv. 1" (was 0) and wins a battle to Lv 101; at Lv 101 the summary shows 34133 to Lv 102 and the in-battle summary shows 34133 (was 0); a won battle at Lv 101 leaves it Lv 101; a Rare Candy at Lv 100 gives Lv 101. Black/White have no level-100 clamp on added experience outside battle (the arm9 one is Black 2/White 2 only, already patched).
 
 ## 2026-12-09 update: the other version's legends, more event cards (untested)
 
@@ -122,9 +128,9 @@ run. `bw_nobanlist.py` takes `--narc`, `--records` and `--banning`
 | | file | size | SHA-1 | CRC32 |
 |---|---|---|---|---|
 | Black input | `Pokemon - Black Version (USA, Europe) (NDSi Enhanced).nds` | 268435456 | `26ad0b9967aa279c4a266ee69f52b9b2332399a5` | `4F6E5580` |
-| Black output | `Pokemon - Black Version (USA, Europe) (NDSi Enhanced) [Un-Nerf UNTESTED].nds` | 268435456 | `c2a2a0834997d469809c5ea0e7914cf69e994c8d` | `AD6FB167` |
+| Black output | `Pokemon - Black Version (USA, Europe) (NDSi Enhanced) [Un-Nerf UNTESTED].nds` | 268435456 | `27270783dd8c7bb5044cd4674eb74334e9cf20bc` | `D76D6E7B` |
 | White input | `Pokemon - White Version (USA, Europe) (NDSi Enhanced).nds` | 268435456 | `bc696a0dfb448c7b3a8a206f0f8214411a039208` | `B552501C` |
-| White output | `Pokemon - White Version (USA, Europe) (NDSi Enhanced) [Un-Nerf UNTESTED].nds` | 268435456 | `1923cf8ea10a3747a73a22b4ab22e6416a24e11a` | `C680AE03` |
+| White output | `Pokemon - White Version (USA, Europe) (NDSi Enhanced) [Un-Nerf UNTESTED].nds` | 268435456 | `5aa46f83a437a1248a75eb3c903c9125eb447fd3` | `63E8F0EE` |
 
 The BPS files refuse any other source CRC32. Black and White patches are not interchangeable.
 

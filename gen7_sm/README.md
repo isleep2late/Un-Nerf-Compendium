@@ -11,6 +11,10 @@ were checked, and each patch was only re-applied to its clean input and compared
 All edits keep every file the same size. Sun and Moon share `Battle.cro`, `a/1/3/7` and `a/0/3/2`; only the
 ExeFS `.code` differs per title, and every `.code` site sits at the same address in both.
 
+## Game updates (read first)
+
+`complete_unnerf.py` patches the cartridge files only. If the 1.2 update for Sun/Moon is installed, the game runs the update's code instead of the patched code, and level 255, the EV total, trade with yourself and the other code changes stop working. A Pokemon above level 100 then shows a negative Exp. to next level in its summary and drops back to level 100 after a battle. Either remove the update, or keep it and also install `azahar-mods/<title id>/v1.2/all/` as a code mod (Azahar `load/mods/<title id>/`, or Luma `luma/titles/<title id>/`). The patcher prints this warning too.
+
 ## What changes
 
 Offsets are file offsets inside the named file (`.code`: virtual address minus `0x100000`). "1.0" is the cartridge
