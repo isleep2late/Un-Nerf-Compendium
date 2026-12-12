@@ -7,6 +7,7 @@ echo   Every un-nerf for this game, baked into a NEW copy of your dump.
 echo   Omega Ruby / Alpha Sapphire: use the copy in gen6_oras
 echo   Ultra Sun / Ultra Moon:      use the copy in gen7_usum
 echo   Works on a DECRYPTED .3ds (or a .cia whose .code is flat)
+echo   A decrypted 1.2 update .cia gives a mods folder to copy instead
 echo ==================================================================
 echo.
 set "PY="
