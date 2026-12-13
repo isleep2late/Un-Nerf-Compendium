@@ -70,8 +70,8 @@ Join our Discord: https://discord.gg/hackmons
 | **UNTESTED BETA** 6 (hack) | Xtreme-Yang X (X hack) | the X/Y set (Maison rules, EV cap, Xerneas Ability, Arceus form-typing, forme persistence) | Azahar load/mods (IPS + BPS) from the plain hack | `hacks/gen6_xy/xtreme-yang-x/` |
 | **UNTESTED BETA** 7 (hack) | Nova Sun Expanded 1.9 (Sun hack) | the Sun/Moon set; the two new descriptions go into the hack's own text | xdelta + Azahar load/mods (IPS + BPS) from the plain hack | `hacks/gen7_sm/nova-sun-1.9/` |
 | **UNTESTED BETA** 7 (hack) | Umbra Moon Expanded 1.9 (Moon hack) | the Sun/Moon set; the two new descriptions go into the hack's own text | xdelta + Azahar load/mods (IPS + BPS) from the plain hack | `hacks/gen7_sm/umbra-moon-1.9/` |
-| **UNTESTED BETA** 7 (hack) | Supernova Sun Expanded 1.0.5 (Ultra Sun hack) | the complete Ultra Sun / Ultra Moon set; the two new descriptions merged into the hack's own text | Python (3ds) + Azahar load/mods from the plain hack; a 1.2 update set too (untested) | `hacks/gen7_usum/supernova-sun-1.0.5/` |
-| **UNTESTED BETA** 7 (hack) | Penumbra Moon Expanded 1.0.5 (Ultra Moon hack) | the complete Ultra Sun / Ultra Moon set; the two new descriptions merged into the hack's own text | Python (3ds) + Azahar load/mods from the plain hack; a 1.2 update set too (untested) | `hacks/gen7_usum/penumbra-moon-1.0.5/` |
+| **UNTESTED BETA** 7 (hack) | Supernova Sun Expanded 1.0.5 (Ultra Sun hack) | level 255 and no 510 EV total (added 2026-12-12) plus the Ultra Sun / Ultra Moon move and ability set; the two new descriptions merged into the hack's own text | Python (3ds) + Azahar load/mods from the plain hack; a 1.2 update set too (untested) | `hacks/gen7_usum/supernova-sun-1.0.5/` |
+| **UNTESTED BETA** 7 (hack) | Penumbra Moon Expanded 1.0.5 (Ultra Moon hack) | level 255 and no 510 EV total (added 2026-12-12) plus the Ultra Sun / Ultra Moon move and ability set; the two new descriptions merged into the hack's own text | Python (3ds) + Azahar load/mods from the plain hack; a 1.2 update set too (untested) | `hacks/gen7_usum/penumbra-moon-1.0.5/` |
 
 ### Untested beta folders
 

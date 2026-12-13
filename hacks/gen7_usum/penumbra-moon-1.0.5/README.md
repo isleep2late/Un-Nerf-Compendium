@@ -1,4 +1,29 @@
 # Penumbra Moon Expanded 1.0.5 (Ultra Moon hack) + Un-Nerf
+
+**2026-12-12: level 255 and no 510 EV total added.** `all/` now also carries the Compendium's LEVEL255 and EVTOTAL
+blocks for this hack (the rows of `is2l/caps-signatures.json` for revision `hack-PenumbraMoon`), on top of the
+October set below. Checked in Azahar on a ROM patched with `complete_unnerf.py` (no update installed): a level 101
+Pokemon shows 30,907 Exp. to next level, stays level 101 after a battle (+94 EXP), and HP Up still raises a Pokemon that
+already has 510 total EVs (520 after saving, valid checksums). Not tested: a new game, levels well past 101.
+
+What changed in `all/`:
+
+| file | input CRC32 | result CRC32 | what |
+| --- | --- | --- | --- |
+| `exefs/code.bps` | `1C3F1290` | `2EBC18EB` | the October code changes + 23 LEVEL255 and 3 EVTOTAL code words |
+| `romfs_ext/Battle.cro.bps` | `1025191A` | `2C7A94D9` | the October changes + 4 LEVEL255 and 1 EVTOTAL words (equal to the main game's `Battle.cro` result) |
+| `romfs_ext/Resort.cro.bps` (new) | `432908CA` | `2FE04BF8` | EVTOTAL (Poke Pelago Isle Evelup) |
+| `romfs_ext/StatusUpper.cro.bps` (new) | `331C15F3` | `3FDFAB12` | EVTOTAL (stat item screen) |
+| `romfs_ext/a/0/1/6.bps` (new) | `B56BF236` | `F93151E3` | growth table to level 255, the same file as `gen7_usum` `all/` (the hack keeps the retail table) |
+
+`a/1/4/1` and the hack's own text `a/0/3/2` are unchanged. The `.ips` copies were removed; use the `.bps` files.
+No exheader change is needed (the code keeps its size).
+
+**Patch the ROM with `complete_unnerf.py`** (below). Do not copy `all/` into Azahar's mods folder: Azahar applies
+`romfs_ext` patches only to files at the top of the RomFS, so the growth table `a/0/1/6`, `a/1/4/1` and the text would
+be skipped (and a ROM that already has the set built in refuses the code patch). `complete_unnerf.py ... --mods-out
+<folder>` writes a mods folder with full files that works for Azahar or Luma. The `update-1.2/` set does not have the
+new blocks yet: play these on the base game without the update.
 **UNTESTED BETA (built 2026-10-23; 1.2 update set added 2026-12-08 with no in-game test; the owner asked for an untested beta first).**
 
 The complete Ultra Sun / Ultra Moon Un-Nerf set (`gen7_usum/azahar-mods/00040000001B5100/all/`) carried over to

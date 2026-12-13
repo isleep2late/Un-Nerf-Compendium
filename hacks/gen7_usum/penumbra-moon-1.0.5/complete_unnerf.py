@@ -7,10 +7,32 @@ TITLES = {
     0x000400000011C500: "Pokemon Alpha Sapphire",
     0x00040000001B5000: "Pokemon Ultra Sun",
     0x00040000001B5100: "Pokemon Ultra Moon",
-    0x0004000E001B5000: "Pokemon Ultra Sun 1.2 update",
-    0x0004000E001B5100: "Pokemon Ultra Moon 1.2 update",
 }
 CHUNK = 64 << 20
+UPDATES = {
+    0x0000000000055D00: ("1.5", "v1.5/all"),
+    0x0000000000055E00: ("1.5", "v1.5/all"),
+    0x000000000011C400: ("1.4", None),
+    0x000000000011C500: ("1.4", None),
+    0x0000000000164800: ("1.2", "v1.2/all"),
+    0x0000000000175E00: ("1.2", "v1.2/all"),
+    0x00000000001B5000: ("1.2", "update-1.2"),
+    0x00000000001B5100: ("1.2", "update-1.2"),
+}
+def update_warning(tid):
+    ver, folder = UPDATES.get(tid & 0xFFFFFFFF, ("", None))
+    if not ver:
+        return
+    print()
+    print("[WARNING] Do not install the %s update for this game on top of this file." % ver)
+    print("  The update replaces the game code, so the patched code (level 255, EV total and the rest) is not used.")
+    print("  A Pokemon above level 100 then shows a negative Exp. to next level and drops back to 100 after a battle.")
+    if folder:
+        print("  Remove the update, or keep it and run this tool on the update file too: it writes a mods folder")
+        print("  to copy into Azahar's load/mods/%016X/ or luma/titles/%016X/ (do not copy azahar-mods/%016X/%s by hand:" % ((0x0004000000000000 | (tid & 0xFFFFFFFF),) * 3 + (folder,)))
+        print("  Azahar and Luma skip its exheader patch, and the level 255 code then breaks).")
+    else:
+        print("  Remove the update: this folder has no patch set for the %s update." % ver)
 
 
 def u32(b, o): return struct.unpack_from("<I", b, o)[0]
@@ -68,7 +90,7 @@ def bps_apply(patch, source):
     return bytes(out)
 
 
-def ips_apply(patch, source):
+def ips_apply(patch, source, grow=False):
     if patch[:5] != b"PATCH":
         raise PatchError("not an IPS patch")
     out = bytearray(source); i = 5
@@ -78,16 +100,18 @@ def ips_apply(patch, source):
             rl = int.from_bytes(patch[i:i + 2], "big"); data = bytes([patch[i + 2]]) * rl; i += 3
         else:
             data = patch[i:i + sz]; i += sz
+        if off + len(data) > len(out) and grow:
+            out.extend(bytes(off + len(data) - len(out)))
         if off + len(data) > len(out):
             raise PatchError("IPS record writes past the end of the file")
         out[off:off + len(data)] = data
     return bytes(out)
 
 
-def apply_patch(path, source):
+def apply_patch(path, source, resize=False):
     data = open(path, "rb").read()
-    out = bps_apply(data, source) if path.endswith(".bps") else ips_apply(data, source)
-    if len(out) != len(source):
+    out = bps_apply(data, source) if path.endswith(".bps") else ips_apply(data, source, resize)
+    if len(out) != len(source) and not resize:
         raise PatchError("%s changes the file size; only same-size patches are supported" % path)
     return out
 
@@ -261,6 +285,76 @@ def fill(dst, length, byte):
         n = min(len(blk), length); dst.write(blk[:n]); length -= n
 
 
+def romfs_entries(rf):
+    f = rf.f
+    f.seek(rf.l3 + rf.dmo); dm = f.read(rf.dml)
+    f.seek(rf.l3 + rf.fmo); fm = f.read(rf.fml)
+    out = []
+
+    def walk(doff):
+        fo = u32(dm, doff + 0xC)
+        while fo != 0xFFFFFFFF:
+            out.append((fo, u64(fm, fo + 8), u64(fm, fo + 0x10)))
+            fo = u32(fm, fo + 4)
+        co = u32(dm, doff + 8)
+        while co != 0xFFFFFFFF:
+            walk(co); co = u32(dm, co + 4)
+
+    walk(0)
+    return fm, out
+
+
+def hash_level(f, start, size, bs, dst_start):
+    n = (size + bs - 1) // bs
+    for k in range(n):
+        f.seek(start + k * bs); b = f.read(min(bs, size - k * bs))
+        d = hashlib.sha256(b + b"\0" * (bs - len(b))).digest()
+        f.seek(dst_start + k * 32); f.write(d)
+    return n * 32
+
+
+def build_romfs(rf, new_by_off, out):
+    src = rf.f
+    fm, ents = romfs_entries(rf)
+    fm = bytearray(fm)
+    src.seek(rf.base); iv = bytearray(src.read(0x60))
+    l3_hdr_len = rf.fdo
+    src.seek(rf.l3); meta = bytearray(src.read(l3_hdr_len))
+    layout = []; pos = 0
+    for fo, off, size in sorted(ents, key=lambda e: e[1]):
+        nsize = len(new_by_off[(rf.fdo + off, size)]) if (rf.fdo + off, size) in new_by_off else size
+        pos = align(pos, 16)
+        layout.append((fo, off, size, pos, nsize)); struct.pack_into("<QQ", fm, fo + 8, pos, nsize); pos += nsize
+    meta[rf.fmo:rf.fmo + rf.fml] = fm
+    l3_size = l3_hdr_len + pos
+    l2_size = (l3_size + rf.b3 - 1) // rf.b3 * 32
+    l1_size = (l2_size + rf.b2 - 1) // rf.b2 * 32
+    master = (l1_size + rf.b1 - 1) // rf.b1 * 32
+    l3 = align(0x60 + master, rf.b3)
+    l1 = l3 + align(l3_size, rf.b3)
+    l2 = l1 + align(l1_size, rf.b1)
+    total = l2 + l2_size
+    struct.pack_into("<I", iv, 8, master)
+    lo2 = align(l1_size, rf.b2); lo3 = align(lo2 + l2_size, rf.b3)
+    for k, (lo, sz) in enumerate(((0, l1_size), (lo2, l2_size), (lo3, l3_size))):
+        struct.pack_into("<QQ", iv, 0x0C + 0x18 * k, lo, sz)
+    out.truncate(total)
+    out.seek(l3); out.write(meta)
+    for fo, off, size, npos, nsize in layout:
+        out.seek(l3 + l3_hdr_len + npos)
+        key = (rf.fdo + off, size)
+        if key in new_by_off:
+            out.write(new_by_off[key])
+        else:
+            copy_range(src, out, rf.l3 + key[0], size)
+    hash_level(out, l3, l3_size, rf.b3, l2)
+    hash_level(out, l2, l2_size, rf.b2, l1)
+    hash_level(out, l1, l1_size, rf.b1, 0x60)
+    out.seek(0); out.write(iv)
+    out.flush()
+    return total, align(0x60 + master, MU) // MU
+
+
 def build_exefs(c, code):
     files = []
     for i, name, off, size in c.exefs_entries():
@@ -273,29 +367,34 @@ def build_exefs(c, code):
     return bytes(hdr + body)
 
 
-def write_ncch(c, src, dst, new_exefs, romfs_rel):
+def write_ncch(c, src, dst, new_exefs, romfs_rel, romfs=None):
+    rsrc, roff, rsize, rhash = romfs or (src, c.ncch + c.romfs_rel, c.romfs_size, None)
     h = bytearray(c.h); exh = bytearray(c.exh)
     exefs_rel = c.exefs_rel
     exh[0xD] &= 0xFE
     struct.pack_into("<I", h, 0x1A4, len(new_exefs) // MU)
     struct.pack_into("<I", h, 0x1B0, romfs_rel // MU)
-    struct.pack_into("<I", h, 0x104, (romfs_rel + c.romfs_size) // MU)
+    struct.pack_into("<I", h, 0x104, (romfs_rel + rsize) // MU)
+    struct.pack_into("<I", h, 0x1B4, rsize // MU)
+    if rhash is not None:
+        struct.pack_into("<I", h, 0x1B8, rhash)
     h[0x160:0x180] = hashlib.sha256(exh[:0x400]).digest()
     h[0x1C0:0x1E0] = hashlib.sha256(new_exefs[:u32(h, 0x1A8) * MU]).digest()
     dst.seek(c.ncch); dst.write(h); dst.write(exh)
     copy_range(src, dst, c.ncch + 0xA00, exefs_rel - 0xA00)
     dst.write(new_exefs)
     fill(dst, romfs_rel - exefs_rel - len(new_exefs), 0)
-    copy_range(src, dst, c.ncch + c.romfs_rel, c.romfs_size)
+    copy_range(rsrc, dst, roff, rsize)
 
 
-def plan_3ds(c, exefs_len):
+def plan_3ds(c, exefs_len, romfs_size=None):
+    romfs_size = c.romfs_size if romfs_size is None else romfs_size
     hdr = bytearray(c.ncsd)
     total = os.fstat(c.f.fileno()).st_size
     card = u32(hdr, 0x104) * MU
     parts = [(u32(hdr, 0x120 + 8 * i), u32(hdr, 0x124 + 8 * i)) for i in range(8)]
     romfs_rel = align(c.exefs_rel + exefs_len, 0x1000)
-    p0_new = align(romfs_rel + c.romfs_size, MU) // MU
+    p0_new = align(romfs_rel + romfs_size, MU) // MU
     delta = p0_new - parts[0][1]
     old_p0_end = parts[0][0] + parts[0][1]
     old_end = max(o + s for o, s in parts if s)
@@ -320,9 +419,9 @@ def plan_3ds(c, exefs_len):
     return dict(hdr=hdr, romfs_rel=romfs_rel, old_p0_end=old_p0_end, old_end=old_end, delta=delta, end=end, out_len=out_len, trimmed=total < card)
 
 
-def relayout_3ds(c, src, dst, new_exefs, plan):
+def relayout_3ds(c, src, dst, new_exefs, plan, romfs=None):
     copy_range(src, dst, 0, c.ncch, 0)
-    write_ncch(c, src, dst, new_exefs, plan["romfs_rel"])
+    write_ncch(c, src, dst, new_exefs, plan["romfs_rel"], romfs)
     dst.seek((plan["old_p0_end"] + plan["delta"]) * MU)
     copy_range(src, dst, plan["old_p0_end"] * MU, (plan["old_end"] - plan["old_p0_end"]) * MU)
     fill(dst, plan["out_len"] - plan["end"] * MU, 0xFF)
@@ -349,6 +448,32 @@ def tmd_fix(c, dst):
     dst.seek(c.tmd_off); dst.write(tmd)
 
 
+def write_mods(out, mods, code_patch, new_exh, edits, rf, table):
+    if os.path.exists(out) and os.listdir(out):
+        raise SystemExit("%s is not empty; give an empty or new folder. Nothing was written." % out)
+    by_off = {o: n for o, _x, n in edits}
+    names = {off: path for path, (off, _s) in table.items()}
+    os.makedirs(out, exist_ok=True)
+    if new_exh is not None:
+        with open(os.path.join(out, "exheader.bin"), "wb") as f:
+            f.write(new_exh)
+        print("[mods] exheader.bin")
+    if code_patch:
+        os.makedirs(os.path.join(out, "exefs"), exist_ok=True)
+        dst = os.path.join(out, "exefs", os.path.basename(code_patch))
+        with open(code_patch, "rb") as f, open(dst, "wb") as g:
+            g.write(f.read())
+        print("[mods] exefs/%s" % os.path.basename(code_patch))
+    for off, new in sorted(by_off.items()):
+        path = names[off]
+        dst = os.path.join(out, "romfs", *path.split("/"))
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        with open(dst, "wb") as f:
+            f.write(new)
+        print("[mods] romfs/%s" % path)
+    print("[done] %s: copy what is inside it to Azahar's load/mods/<title id>/ or to luma/titles/<title id>/ on a 3DS" % out)
+
+
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
     ap = argparse.ArgumentParser(description="Bake every Un-Nerf Compendium patch for this generation into a copy of a decrypted .3ds or .cia")
@@ -356,13 +481,23 @@ def main():
     ap.add_argument("--out", help="output file (default: next to the input, named '<input name> [Un-Nerf Complete]')")
     ap.add_argument("--mods", help="patch set directory (default: azahar-mods/<title id>/all next to this script)")
     ap.add_argument("--verify", action="store_true", help="check that every patch applies, write nothing")
+    ap.add_argument("--mods-out", help="write a ready mods folder (exheader.bin, exefs code patch, full patched RomFS files under romfs/) into this folder instead of a new game file; for Azahar load/mods/<title id>/ or Luma luma/titles/<title id>/")
     a = ap.parse_args()
     src = open(a.game, "rb")
     c = Container(src)
-    title = TITLES.get(c.tid)
+    base_tid = c.tid & ~0xE00000000
+    update = base_tid != c.tid
+    title = TITLES.get(base_tid)
     if title is None:
         raise SystemExit("title %016X is not one this tool knows" % c.tid)
-    mods = a.mods or os.path.join(here, "azahar-mods", "%016X" % c.tid, "all")
+    if update:
+        sets = sorted(d for d in os.listdir(os.path.join(here, "azahar-mods", "%016X" % base_tid)) if d.startswith("update-")) if os.path.isdir(os.path.join(here, "azahar-mods", "%016X" % base_tid)) else []
+        if not a.mods and not sets:
+            raise SystemExit("%s: this is an update, and there is no update patch set for it" % title)
+        mods = a.mods or os.path.join(here, "azahar-mods", "%016X" % base_tid, sets[-1])
+        title += " update"
+    else:
+        mods = a.mods or os.path.join(here, "azahar-mods", "%016X" % c.tid, "all")
     if not os.path.isdir(mods):
         raise SystemExit("no patch set for %s at %s; run the copy of this tool that sits in that game's folder" % (title, mods))
     code_patch, romfs_patches = load_patch_set(mods)
@@ -372,29 +507,65 @@ def main():
     raw_code = c.read_exefs(".code")
     code = blz_decompress(raw_code) if c.compressed else raw_code
     new_code = code
+    exh_path = os.path.join(mods, "exheader.bin")
+    new_exh = open(exh_path, "rb").read() if os.path.isfile(exh_path) else None
+    if new_exh is None and os.path.isfile(exh_path + ".bps"):
+        exh_path += ".bps"
+        try:
+            new_exh = bps_apply(open(exh_path, "rb").read(), bytes(c.exh))
+        except PatchError as e:
+            raise SystemExit("[abort] exheader: %s. Nothing was written." % e)
+    if new_exh is not None:
+        if len(new_exh) != 0x800:
+            raise SystemExit("exheader.bin is %d bytes, expected 2048. Nothing was written." % len(new_exh))
+        if new_exh[:0x10] != bytes(c.exh[:0x10]):
+            raise SystemExit("exheader.bin is not this title's exheader. Nothing was written.")
+        print("[exheader] %s: %08X -> %08X" % (os.path.relpath(exh_path, mods), crc(bytes(c.exh)), crc(new_exh)))
     try:
         if code_patch:
-            new_code = apply_patch(code_patch, code)
+            new_code = apply_patch(code_patch, code, new_exh is not None)
             print("[code] %s: .code %08X -> %08X" % (os.path.relpath(code_patch, mods), crc(code), crc(new_code)))
         rf = RomFS(src, c.ncch + c.romfs_rel)
         table = rf.files()
         edits = []
+        skipped = []
         for path in sorted(romfs_patches):
             if path not in table:
+                if update:
+                    skipped.append(path)
+                    continue
                 raise SystemExit("RomFS has no %s" % path)
             off, size = table[path]
             src.seek(rf.l3 + off); old = src.read(size)
-            new = apply_patch(romfs_patches[path], old)
+            new = apply_patch(romfs_patches[path], old, True)
             print("[romfs] %s: %s %08X -> %08X" % (os.path.relpath(romfs_patches[path], mods), path, crc(old), crc(new)))
             edits.append((off, old, new))
-        if not rf.refresh([(o, o + len(n)) for o, _x, n in edits], False):
+        if not rf.refresh([(o, o + len(x)) for o, x, _n in edits], False):
             raise SystemExit("the RomFS hash tree of the input does not verify; refusing to patch a damaged dump")
     except PatchError as e:
         raise SystemExit("[abort] %s. Nothing was written." % e)
+    if skipped:
+        print("[romfs] %d patched files are not in the update; the game reads them from the base game, so patch the base game with this tool too" % len(skipped))
+    if update and not a.mods_out:
+        a.mods_out = os.path.join(os.path.dirname(os.path.abspath(a.game)), "%s [Un-Nerf mods %016X]" % (os.path.splitext(os.path.basename(a.game))[0], base_tid))
+    if a.mods_out:
+        if a.verify:
+            print("[verify] every patch applies; nothing written"); return
+        write_mods(a.mods_out, mods, code_patch, new_exh, edits, rf, table)
+        return
     plan = None
-    if c.compressed:
+    grow = any(len(n) != len(x) for _o, x, n in edits)
+    relayout = c.compressed or len(new_code) != len(code) or (new_exh is not None and new_exh != bytes(c.exh))
+    if new_exh is not None:
+        c.exh = bytearray(new_exh)
+    if grow:
         if c.kind != "3ds":
-            raise SystemExit("a .cia whose .code is compressed is not supported (its content would have to grow); use the .3ds dump. Nothing was written.")
+            raise SystemExit("a RomFS file grows; a .cia cannot be relaid out by this tool, use the .3ds dump. Nothing was written.")
+        new_exefs = build_exefs(c, new_code)
+        print("[plan] RomFS rebuilt: %d file(s) change size" % sum(1 for _o, x, n in edits if len(n) != len(x)))
+    elif relayout:
+        if c.kind != "3ds":
+            raise SystemExit("a .cia whose .code is compressed or whose .code or exheader changes is not supported; use the .3ds dump. Nothing was written.")
         new_exefs = build_exefs(c, new_code)
         plan = plan_3ds(c, len(new_exefs))
         print("[plan] .code stored uncompressed: RomFS and later partitions move by 0x%X bytes%s"
@@ -408,8 +579,15 @@ def main():
     tmp = out + ".part"
     try:
         with open(tmp, "w+b") as dst:
-            print("[copy] %s -> %s%s" % (os.path.basename(a.game), out, " (rebuilt with the .code stored uncompressed)" if plan else ""))
-            if plan:
+            print("[copy] %s -> %s%s" % (os.path.basename(a.game), out, " (RomFS rebuilt)" if grow else " (rebuilt with the .code stored uncompressed)" if plan else ""))
+            if grow:
+                with open(out + ".romfs", "w+b") as rtmp:
+                    rsize, rhash = build_romfs(rf, {(o, len(x)): n for o, x, n in edits}, rtmp)
+                    plan = plan_3ds(c, len(new_exefs), align(rsize, MU))
+                    ncch_out, romfs_rel = relayout_3ds(c, src, dst, new_exefs, plan, (rtmp, 0, rsize, rhash))
+                os.remove(out + ".romfs")
+                edits = []
+            elif plan:
                 ncch_out, romfs_rel = relayout_3ds(c, src, dst, new_exefs, plan)
             else:
                 copy_range(src, dst, 0, os.fstat(src.fileno()).st_size, 0)
@@ -444,6 +622,7 @@ def main():
             os.remove(tmp)
         raise
     print("[done] %s" % out)
+    update_warning(c.tid)
 
 
 if __name__ == "__main__":
