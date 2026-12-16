@@ -1,4 +1,8 @@
 # HeartGold / SoulSilver Un-Nerf (the one UNC default)
+
+## 2026-12-16: TMs never run out (NOT RUN in an emulator)
+
+A last in-place step (`../block-sources/nds-gen4-5/builders/infinite-tms/g4_infinite_tms.py <hgss_unnerf.py> <in.nds> <out.nds>`, with a python that has ndspy) unpacks the ARM9, turns the "not an HM move" branch before the bag removal in the party menu's teach routine into an always-taken branch (one site), and packs it again with the HeartGold/SoulSilver builder's own checks. RAM addresses do not move. TMs can still be tossed and sold. Not run in an emulator and not played.
 **UNTESTED ON HARDWARE (2026-12-08).** One patch per game, built in one pass from the clean USA dump. Everything that
 used to be an add-on, mix or draft (post-game, PC events, LEVEL255, EVTOTAL, FACILITY255, FACILITYHACKMONS, REMATCH,
 LIVE, gym teams) is now inside the default. The older add-ons and drafts are in `history/` and are not offered.
@@ -18,9 +22,9 @@ LIVE, gym teams) is now inside the default. The older add-ons and drafts are in 
 | | file | size | SHA-1 | CRC32 |
 |---|---|---|---|---|
 | HeartGold input | `Pokemon - HeartGold Version (USA).nds` | 134217728 | `4fcded0e2713dc03929845de631d0932ea2b5a37` | `C180A0E9` |
-| HeartGold output | `Pokemon - HeartGold Version (USA) [Un-Nerf].nds` | 134217728 | `84a16537f2ddf23abf306c93443017e42dd51e38` | `F13BA595` |
+| HeartGold output | `Pokemon - HeartGold Version (USA) [Un-Nerf].nds` | 134217728 | `b2995a81c07cdea2bc825ad017881afc787954ce` | `98B08B85` |
 | SoulSilver input | `Pokemon - SoulSilver Version (USA).nds` | 134217728 | `f8dc38ea20c17541a43b58c5e6d18c1732c7e582` | `D8EA6090` |
-| SoulSilver output | `Pokemon - SoulSilver Version (USA) [Un-Nerf].nds` | 134217728 | `d89fc25198a3fa999b6d65aaae7beee5456a46c4` | `3750B524` |
+| SoulSilver output | `Pokemon - SoulSilver Version (USA) [Un-Nerf].nds` | 134217728 | `aed5e10ae31a4a2eebbca5d72e3dd0f1230ca046` | `963DBEA7` |
 
 Both the xdelta and the BPS were re-applied to the clean dumps and give these SHA-1s.
 

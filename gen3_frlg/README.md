@@ -1,5 +1,9 @@
 # Gen 3 - Pokemon FireRed / LeafGreen
 
+## 2026-12-16: TMs never run out (NOT RUN in an emulator)
+
+A last in-place step (`../block-sources/gba-gen3/builders/infinite-tms/g3_infinite_tms.py <in.gba> <out.gba> <sites>`) turns the "is this a TM" branch before every RemoveBagItem call of the teach code into an always-taken branch (Emerald, Ruby and Sapphire 1 site, FireRed and LeafGreen 3), and sets the importance byte of the 50 TM items to 1 as HMs have, so they cannot be tossed or given to hold. Selling is decided by the price in Gen 3, so a TM can still be sold. The tool finds the sites by pattern and refuses a ROM where the count differs. Nothing moves. Not run in an emulator and not played.
+
 ## 2026-12-08: one unified default patch (untested)
 
 The default patch is now the only patch for this game: `1_FireRed_UnNerf.ips` / `1_LeafGreen_UnNerf.ips` (IPS from the clean dump) and its `bps/` form. On top of

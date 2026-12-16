@@ -1,4 +1,8 @@
 # Gen 2 - Pokemon Gold / Silver: Pikachu Surf and Fly, New York moves
+
+## 2026-12-16: TMs never run out (emulator check below)
+
+Teaching a TM no longer uses it up (`engine/items/tmhm.asm`: the ConsumeTM call is gone), and the 50 TMs carry the can't-toss attribute HMs have, so Toss and the mart's Sell refuse them. Three code bytes and 50 attribute bytes change; no address moves. Checked 2026-12-16 in PyBoy on every ROM of this folder: TM01 taught twice, count still 1 (the earlier build ends at 0). Toss and Sell were not run.
 **UNTESTED BETA (build 4, 2026-11-23; no person has played a patched game yet).**
 
 ## 2026-12-08: one unified default patch (untested)
@@ -208,8 +212,8 @@ Gold and Silver have no Battle Tower, so there is no ban list to remove here.
 
 | Game | Clean input (No-Intro) | Input SHA-1 | Input CRC32 | Output SHA-1 | Output CRC32 |
 |---|---|---|---|---|---|
-| Gold | `Pokemon - Gold Version (USA, Europe) (SGB Enhanced) (GB Compatible).gbc` | `d8b8a3600a465308c9953dfa04f0081c05bdcb94` | `6bde3c3e` | `759c4620da95c3cec26a41c5c976cdb10adfcacb` | `44bb461e` |
-| Silver | `Pokemon - Silver Version (USA, Europe) (SGB Enhanced) (GB Compatible).gbc` | `49b163f7e57702bc939d642a18f591de55d92dae` | `8ad48636` | `768862306c909322904ee7c87dae37cca4995639` | `4628a023` |
+| Gold | `Pokemon - Gold Version (USA, Europe) (SGB Enhanced) (GB Compatible).gbc` | `d8b8a3600a465308c9953dfa04f0081c05bdcb94` | `6bde3c3e` | `81e0b602843b39b4be156b2f6b66e22390ee5afd` | `7b2c1f6b` |
+| Silver | `Pokemon - Silver Version (USA, Europe) (SGB Enhanced) (GB Compatible).gbc` | `49b163f7e57702bc939d642a18f591de55d92dae` | `8ad48636` | `b1cb03ad2a2be1e78e9b2e50763c4f702efb930a` | `fc76e6e5` |
 
 Check your dump's SHA-1 first; other regions and revisions are not supported. The IPS files do not check the input; the
 BPS files refuse a wrong input. Apply with Floating IPS, Lunar IPS, Rom Patcher JS or any IPS/BPS tool. The result must

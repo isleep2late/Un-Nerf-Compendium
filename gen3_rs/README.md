@@ -1,4 +1,8 @@
 # Gen 3 - Pokemon Ruby / Sapphire: Battle Tower unlock, Soul Dew, any ability
+
+## 2026-12-16: TMs never run out (NOT RUN in an emulator)
+
+A last in-place step (`../block-sources/gba-gen3/builders/infinite-tms/g3_infinite_tms.py <in.gba> <out.gba> <sites>`) turns the "is this a TM" branch before every RemoveBagItem call of the teach code into an always-taken branch (Emerald, Ruby and Sapphire 1 site, FireRed and LeafGreen 3), and sets the importance byte of the 50 TM items to 1 as HMs have, so they cannot be tossed or given to hold. Selling is decided by the price in Gen 3, so a TM can still be sold. The tool finds the sites by pattern and refuses a ROM where the count differs. Nothing moves. Not run in an emulator and not played.
 **UNTESTED BETA (built 2026-10-23 with no in-game test; the owner asked for an untested beta first).**
 
 ## 2026-12-08: one unified default patch (untested)
@@ -78,8 +82,8 @@ regeneration and legendaries on this build, the Ruby/Sapphire Hall of Fame ticke
 
 | Game | Clean input (No-Intro) | Input SHA-1 | Input CRC32 | Output SHA-1 | Output CRC32 |
 |---|---|---|---|---|---|
-| Ruby | `Pokemon - Ruby Version (USA).gba` (rev 0) | `f28b6ffc97847e94a6c21a63cacf633ee5c8df1e` | `f0815ee7` | `ef1c182238064f3cd821c6c8e9c78b531ed87f2d` | `41e5ae8a` |
-| Sapphire | `Pokemon - Sapphire Version (USA).gba` (rev 0) | `3ccbbd45f8553c36463f13b938e833f652b793e4` | `554dedc4` | `f1e59da9337024373352bf1cdcbd70c0941aa999` | `3f537ebf` |
+| Ruby | `Pokemon - Ruby Version (USA).gba` (rev 0) | `f28b6ffc97847e94a6c21a63cacf633ee5c8df1e` | `f0815ee7` | `51f67ebd4d06045e2e0e18adfe3b4acb56531353` | `22b2c673` |
+| Sapphire | `Pokemon - Sapphire Version (USA).gba` (rev 0) | `3ccbbd45f8553c36463f13b938e833f652b793e4` | `554dedc4` | `fdb554e64858a668c57d6868322acf9648ec2fa8` | `463690be` |
 
 Only rev 0 is supported. Rev 1 and rev 2 dumps (and European or Japanese ones) have different code addresses; check your
 dump's SHA-1 first. The IPS files do not check the input; the BPS files refuse a wrong input.

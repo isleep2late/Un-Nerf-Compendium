@@ -150,7 +150,12 @@ ItemUseBall:
 
 ; If the player is fighting an unidentified ghost, set the value that indicates
 ; the Pokémon can't be caught and skip the capture calculations.
-	callfar IsGhostBattle
+	call UncGhostHook
+	nop
+	nop
+	nop
+	nop
+	nop
 	ld b, $10 ; can't be caught value
 	jp z, .setAnimData
 
@@ -185,7 +190,9 @@ ItemUseBall:
 	ld a, [wEnemyMonSpecies2]
 	cp RESTLESS_SOUL
 	ld b, $10 ; can't be caught value
-	jp z, .setAnimData
+	nop
+	nop
+	nop
 
 ; Get the first random number. Let it be called Rand1.
 ; Rand1 must be within a certain range according the kind of ball being thrown.
@@ -583,15 +590,19 @@ ENDR
 	call ClearSprites
 
 .done
-	ld a, [wBattleType]
-	and a ; is this the old man battle?
-	ret nz ; if so, don't remove a ball from the bag
-
-; Remove a ball from the bag.
-	ld hl, wNumBagItems
-	inc a
-	ld [wItemQuantity], a
-	jp RemoveItemFromInventory
+	call UncDoneHook
+	ret
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
 
 .emptyString
 	db "@"
@@ -2567,7 +2578,9 @@ ItemUseTMHM:
 	ld a, [wCurItem]
 	call IsItemHM
 	ret c
-	jp RemoveUsedItem
+	ret
+	nop
+	nop
 
 BootedUpTMText:
 	text "<TM>を　きどうした！"
@@ -3001,7 +3014,9 @@ IsKeyItem_::
 	and a
 	ret nz
 .checkIfItemIsHM
-	ld a, [wCurItem]
+	ret
+	nop
+	nop
 	call IsItemHM
 	ret c
 	xor a

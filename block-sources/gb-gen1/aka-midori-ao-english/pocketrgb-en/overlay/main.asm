@@ -408,3 +408,13 @@ INCLUDE "engine/link/unnerf_self_trade.asm"
 IF DEF(UNC_PCEVENTS)
 INCLUDE "engine/events/unc_pc_events.asm"
 ENDC
+
+
+SECTION "Un-Nerf Marowak", ROMX[$8000 - 122], BANK[$3]
+
+INCLUDE "engine/items/unc_marowak.asm"
+
+
+SECTION "Un-Nerf Print Types", ROMX[$8000 - 29], BANK[$9]
+
+INCLUDE "engine/battle/unc_print_types.asm"

@@ -1,4 +1,4 @@
-Since 2026-12-08 (unified build) all three files and `../Platinum_UnNerf_Full.xdelta` give SHA-1 `2bfb49df828b9e6ab2d154a932a8c58ef3849672`, CRC32 `6FF8D0E1`, 134217728 bytes (`../README.md`). `Platinum_UnNerf_Full.bps` takes the `c5072bf5` dump, `Platinum_UnNerf_Full.rev0.bps` the No-Intro rev 0 dump; both xdeltas decode from either. The text below is the earlier history.
+Since 2026-12-08 (unified build) all three files and `../Platinum_UnNerf_Full.xdelta` give SHA-1 `aae801935a3968ba57a5e880657961bd9cc29c0e`, CRC32 `A2E14A04`, 134217728 bytes (`../README.md`). `Platinum_UnNerf_Full.bps` takes the `c5072bf5` dump, `Platinum_UnNerf_Full.rev0.bps` the No-Intro rev 0 dump; both xdeltas decode from either. The text below is the earlier history.
 
 # Platinum_UnNerf_Full as BPS and xdelta
 

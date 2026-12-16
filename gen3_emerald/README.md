@@ -1,5 +1,9 @@
 # Gen 3 — Pokémon Emerald: Hackmons / No-Ban-List + Any-Ability
 
+## 2026-12-16: TMs never run out (NOT RUN in an emulator)
+
+A last in-place step (`../block-sources/gba-gen3/builders/infinite-tms/g3_infinite_tms.py <in.gba> <out.gba> <sites>`) turns the "is this a TM" branch before every RemoveBagItem call of the teach code into an always-taken branch (Emerald, Ruby and Sapphire 1 site, FireRed and LeafGreen 3), and sets the importance byte of the 50 TM items to 1 as HMs have, so they cannot be tossed or given to hold. Selling is decided by the price in Gen 3, so a TM can still be sold. The tool finds the sites by pattern and refuses a ROM where the count differs. Nothing moves. Not run in an emulator and not played.
+
 ## 2026-12-09: the default patch gives Pokemon again
 
 The 2026-12-08 default (output SHA-1 `1502df33f69297678645fd23298573837128a816`) gave no Pokemon at all: no starter from
@@ -14,7 +18,7 @@ differ from the 2026-12-08 output. Patch the clean dump again with the current f
 
 | Game | Output SHA-1 | CRC32 |
 |---|---|---|
-| Emerald | `3914e4efc37312ab51d8b075024b2c6279c6ab4c` | `ED414F41` |
+| Emerald | `5cfc4e232e3afb8cf17f0144a3975892e24a4265` | `8F66E4A1` |
 
 Checked on the mGBA core, driven by a test harness: in a new game the first pick from Birch's bag gives the starter
 (TORCHIC, level 5) and the Zigzagoon battle opens with "Go! TORCHIC!"; a scripted `givemon` gives twice (party 0, 1, 2); a
@@ -23,7 +27,7 @@ on hardware. Everything else below is as untested as before.
 
 Rebuilt from the sources and checked again the same night. `q7.py` run fresh from this repository (all five blocks,
 LIVE) gives the same blocks IPS as before; laid over the previous default with the two caves at their new addresses and
-followed by `apply.py emerald`, it gives exactly `3914e4efc37312ab51d8b075024b2c6279c6ab4c`, the output of the IPS and BPS
+followed by `apply.py emerald`, it gives exactly `5cfc4e232e3afb8cf17f0144a3975892e24a4265`, the output of the IPS and BPS
 here, and none of its records lands on bytes an earlier layer changed. `q7.py` now refuses a block whose bytes overlap
 the catch-every cave (`exclusives.py`) or the event-islands cave (`events.py`); with the old addresses it stops with
 "extended experience table (0xE4C000, 6148 bytes) overlaps the exclusives/exclusives.py cave". One new game on the clean

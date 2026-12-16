@@ -137,8 +137,7 @@ StatusScreen:
 	ld de, wPokedexNum
 	lb bc, LEADING_ZEROES | 1, 3
 	call PrintNumber ; Pokémon no.
-	hlcoord 15, 10
-	predef PrintMonType
+	callfar PrintLoadedMonType
 	ld hl, NamePointers2
 	call .GetStringPointer
 	ld d, h

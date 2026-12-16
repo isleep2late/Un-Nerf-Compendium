@@ -1,4 +1,11 @@
 # Gen 1 - Pokemon Yellow: Pikachu Surf and Fly, the starter evolves and still follows, the truck, New York moves, battle Professor Oak, Route 1 side grass, post-game areas, regenerating items, Glitch City
+
+## 2026-12-16: catchable Ghost Marowak, TMs never run out (UNTESTED on hardware; emulator checks below)
+
+* **Marowak in Pokemon Tower.** The ghost Marowak on the sixth floor can be caught with any ball: no Poke Flute and no Silph Scope needed, the ball is no longer dodged. It is caught at its own level 30 with the usual catch odds. The caught Marowak's stored types are Ground / Ghost (the second type byte of the party or box record is set once, at capture, and nothing rewrites it; evolving, trading or re-typing it in a save editor works as for any stored type). Catching it clears the tower event the same way defeating it does. Defeating it or running away works as before. The status screen now prints the stored types of the Pokemon it shows, so the Marowak reads GROUND / GHOST there; in battle the game still uses the species types, as Gen 1 always does.
+* **TMs.** Teaching a TM no longer uses it up, and TMs are refused by Toss and by the mart's Sell like HMs ("too important").
+* Addresses the earlier build used do not move: every changed routine keeps its size, and the new code sits in two fixed-address sections (end of the item-effects bank and of the status-screen bank).
+* Checked 2026-12-16 in PyBoy, headless, on every ROM of this folder: catch without the Silph Scope, catch with it, party types, box round trip, the tower event, a TM taught twice with the count unchanged, Toss refused. Defeat and run paths checked on Red, Yellow, the English Green and Japanese Yellow rev 2. The mart Sell refusal was not run (it shares the Toss check). Not played on a console.
 **UNTESTED DRAFT, now the default Yellow patch (2026-12-07, owner approved).** Build 16. No person has played it yet; keep a backup of your save.
 
 
@@ -677,7 +684,7 @@ build 8 (none were found there). After the Hall of Fame that Glitch City has the
 
 | Game | Clean input (No-Intro) | Input SHA-1 | Input CRC32 | Output SHA-1 | Output CRC32 |
 |---|---|---|---|---|---|
-| Yellow | `Pokemon - Yellow Version - Special Pikachu Edition (USA, Europe) (CGB+SGB Enhanced).gb` | `cc7d03262ebfaf2f06772c1a480c7d9d5f4a38e1` | `7d527d62` | `fe9b799d6834a1d76fed4b7d28f9117c3329b865` | `b4e51176` |
+| Yellow | `Pokemon - Yellow Version - Special Pikachu Edition (USA, Europe) (CGB+SGB Enhanced).gb` | `cc7d03262ebfaf2f06772c1a480c7d9d5f4a38e1` | `7d527d62` | `1f214a5582cb3b23d842a2f3a99177dde7229e22` | `063a7dba` |
 
 Check your dump's SHA-1 first; other regions and revisions are not supported. The IPS files do not check the input; the
 BPS files refuse a wrong input. Apply with Floating IPS, Lunar IPS, Rom Patcher JS or any IPS/BPS tool. The result must

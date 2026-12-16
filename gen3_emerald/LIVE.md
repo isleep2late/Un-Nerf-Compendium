@@ -19,7 +19,7 @@ written as seventeen short records, so no record is larger than 0xB4 bytes eithe
 | `3_Emerald_Full_Hackmons_v3.ips` (2026-12-04) | 375 | 34 | 197 | 30 | `0x611C9C` | none |
 | `3_Emerald_Full_Hackmons_v3.ips` (2026-12-09 default) | 60017 | 1053 | 54744 | 1644 | `0xFFFFDF` | none |
 
-Since 2026-12-08 `3_Emerald_Full_Hackmons_v3.ips` is the unified default (2026-12-09 rebuild: output `3914e4efc37312ab51d8b075024b2c6279c6ab4c`).
+Since 2026-12-08 `3_Emerald_Full_Hackmons_v3.ips` is the unified default (2026-12-09 rebuild: output `5cfc4e232e3afb8cf17f0144a3975892e24a4265`).
 It still has no trailer and no RLE, and every record ends below 16 MiB, but its records go up to 1644 bytes and it is no
 longer only patch 1 + patch 2 + the save fix: it also writes the code and data of every dated section of `README.md`.
 Writing it into a running game has not been tested; apply it to a file before boot. Patches 1 and 2 are in

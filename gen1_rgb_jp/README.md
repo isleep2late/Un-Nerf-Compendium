@@ -1,4 +1,11 @@
 # Gen 1 - Pocket Monsters Aka / Midori / Ao (Japan): Pikachu Surf and Fly, the truck, New York moves
+
+## 2026-12-16: catchable Ghost Marowak, TMs never run out (UNTESTED on hardware; emulator checks below)
+
+* **Marowak in Pokemon Tower.** The ghost Marowak on the sixth floor can be caught with any ball: no Poke Flute and no Silph Scope needed, the ball is no longer dodged. It is caught at its own level 30 with the usual catch odds. The caught Marowak's stored types are Ground / Ghost (the second type byte of the party or box record is set once, at capture, and nothing rewrites it; evolving, trading or re-typing it in a save editor works as for any stored type). Catching it clears the tower event the same way defeating it does. Defeating it or running away works as before. The status screen now prints the stored types of the Pokemon it shows, so the Marowak reads GROUND / GHOST there; in battle the game still uses the species types, as Gen 1 always does.
+* **TMs.** Teaching a TM no longer uses it up, and TMs are refused by Toss and by the mart's Sell like HMs ("too important").
+* Addresses the earlier build used do not move: every changed routine keeps its size; in the source-built ROMs the new code sits in two fixed-address sections, and in the Japanese-text Aka, Midori and Ao it is a byte layer (`../block-sources/gb-gen1/builders/formA-marowak-tm/`) with its code in the free bank $25.
+* Checked 2026-12-16 in PyBoy, headless, on every ROM of this folder: catch without the Silph Scope, catch with it, party types, box round trip, the tower event, a TM taught twice with the count unchanged, Toss refused. Defeat and run paths checked on Red, Yellow, the English Green and Japanese Yellow rev 2. The mart Sell refusal was not run (it shares the Toss check). Not played on a console.
 **UNTESTED BETA (build 2, 2026-11-29; no person has played a patched game yet).**
 
 ## 2026-12-09 (round 2): Japanese Aka (Red), form A, now delivered (checked in an emulator)
@@ -7,7 +14,7 @@ New: `Aka_UnNerf.ips` and `bps/Aka_UnNerf.bps` (Japanese Aka dump -> the same de
 and `bps/Aka_UnNerf_English.bps` (Japanese Aka dump -> the English Red translation with Un-Nerf, form B).
 Input: Pocket Monsters - Aka (Japan) (SGB Enhanced).gb, SHA-1 `0623ad12f48c259447980d68bd85ddbf8204b2cd` (the
 dump the pokered-jp disassembly's roms.md5 names; Rev 1 is not supported). Output SHA-1
-`735d039294592e4ffd85cf42326e4d33cb738a27` (1 MB), English output `152df22faa7de4e7814547420ada51e9b251af99`.
+`25832d8a7ed54a9a99bc0a4f7d23411509a0405b` (1 MB), English output `595fc811d96ec3b29ab0f225fd8894c4535939eb`.
 
 The earlier text below said no Aka dump was on the build machine; one was (`unc-gbjp/work/oak/rgb-jp/e3aka/roms/`,
 used by the 2026-12-02 LEVEL255/REMATCH lane), so Aka now gets every form A block Midori and Ao have: build 13
@@ -86,11 +93,11 @@ English, the legality check of each gift in PKHeX.
 
 | Output | SHA-1 |
 |---|---|
-| Red, English (form B) | `152df22faa7de4e7814547420ada51e9b251af99` |
-| Green, English (form B) | `d555d8d1a3003c6dcc52fe718bf9d655aca4be25` |
-| Blue, English (form B) | `12ec44e28b6be3cd75ff5b530ea1aaed60ee45a1` |
-| Midori, Japanese (form A, with trading with yourself) | `43ca8fe846a1d8ac3391cd185cfdb059463676a3` |
-| Ao, Japanese (form A, with trading with yourself) | `e18d082a798fa4eef856c341a20603cf109cbe77` |
+| Red, English (form B) | `595fc811d96ec3b29ab0f225fd8894c4535939eb` |
+| Green, English (form B) | `a45e27388cca3c18054c7ce6b719a34cf2a1d9c3` |
+| Blue, English (form B) | `8cfe8ed20eb715ec10682fb1ccb4fb8133b45c89` |
+| Midori, Japanese (form A, with trading with yourself) | `29a8577104925069db6c474de39568b3f2063b79` |
+| Ao, Japanese (form A, with trading with yourself) | `9f1623102a5f18a0f9737ec7c760ea884c668858` |
 
 The SHA-1 of every patch file, with its clean input and its result, is in `SHA1SUMS.txt` in this folder. Output
 hashes in the older sections below are the builds of their dates.
@@ -300,11 +307,11 @@ whether the large Japanese-input ones belong in a public repository is for the o
 
 | Output | Size | SHA-1 | CRC32 |
 |---|---|---|---|
-| Midori + Un-Nerf (Japanese text) | 1,048,576 | `43ca8fe846a1d8ac3391cd185cfdb059463676a3` | `8b49ba93` |
-| Ao + Un-Nerf (Japanese text) | 1,048,576 | `e18d082a798fa4eef856c341a20603cf109cbe77` | `bdea9be8` |
-| Red translation + Un-Nerf | 1,048,576 | `152df22faa7de4e7814547420ada51e9b251af99` | `27b70490` |
-| Green translation + Un-Nerf | 1,048,576 | `d555d8d1a3003c6dcc52fe718bf9d655aca4be25` | `e94afb18` |
-| Blue translation + Un-Nerf | 1,048,576 | `12ec44e28b6be3cd75ff5b530ea1aaed60ee45a1` | `09a3b27e` |
+| Midori + Un-Nerf (Japanese text) | 1,048,576 | `29a8577104925069db6c474de39568b3f2063b79` | `ee41195e` |
+| Ao + Un-Nerf (Japanese text) | 1,048,576 | `9f1623102a5f18a0f9737ec7c760ea884c668858` | `316ac2d3` |
+| Red translation + Un-Nerf | 1,048,576 | `595fc811d96ec3b29ab0f225fd8894c4535939eb` | `87ddedeb` |
+| Green translation + Un-Nerf | 1,048,576 | `a45e27388cca3c18054c7ce6b719a34cf2a1d9c3` | `9ac15b94` |
+| Blue translation + Un-Nerf | 1,048,576 | `8cfe8ed20eb715ec10682fb1ccb4fb8133b45c89` | `4fa42aea` |
 
 The three translation CRC32s are the target CRC32s written in the translation's own BPS patches, so "the plain
 translated ROM" is exactly what those patches produce. Other revisions of the Japanese games are not supported.

@@ -1,4 +1,8 @@
 # Diamond / Pearl
+
+## 2026-12-16: TMs never run out (NOT RUN in an emulator)
+
+A last in-place step (`../block-sources/nds-gen4-5/builders/infinite-tms/g4_infinite_tms.py <hgss_unnerf.py> <in.nds> <out.nds>`, with a python that has ndspy) unpacks the ARM9, turns the "not an HM move" branch before the bag removal in the party menu's teach routine into an always-taken branch (one site), and packs it again with the HeartGold/SoulSilver builder's own checks. RAM addresses do not move. TMs can still be tossed and sold. Not run in an emulator and not played.
 **UNTESTED BETA (one default, built 2026-12-08; checked on the melonDS core only, see "One default"; not played through
 and not run on hardware).**
 
@@ -169,9 +173,9 @@ it gives the Un-Nerf build without the catch-every-Pokemon change (Diamond `597a
 | | file | size | SHA-1 | CRC32 |
 |---|---|---|---|---|
 | Diamond input | `Pokemon - Diamond Version (USA) (Rev 5).nds` | 67108864 | `a46233d8b79a69ea87aa295a0efad5237d02841e` | `84427823` |
-| Diamond output | `Pokemon - Diamond Version (USA) (Rev 5) [Un-Nerf UNTESTED].nds` | 67108864 | `9b557dc98075987fd17c090a7d9afb9726e243ff` | `E7B96D2F` |
+| Diamond output | `Pokemon - Diamond Version (USA) (Rev 5) [Un-Nerf UNTESTED].nds` | 67108864 | `eb9632cd158994cc03c610c9e3efdf3261aad09d` | `1BF3C2A1` |
 | Pearl input | `Pokemon - Pearl Version (USA) (Rev 5).nds` | 67108864 | `99083bf15ec7c6b81b4ba241ee10abd9e80999ac` | `E2D87EBF` |
-| Pearl output | `Pokemon - Pearl Version (USA) (Rev 5) [Un-Nerf UNTESTED].nds` | 67108864 | `8b78eb3f0f7db463cfb4d822329353cfacbf9652` | `685E144A` |
+| Pearl output | `Pokemon - Pearl Version (USA) (Rev 5) [Un-Nerf UNTESTED].nds` | 67108864 | `cf264cb8e05f5ba25fa5200a11b90e3f5a016f45` | `20336525` |
 
 The BPS files refuse any other source CRC32. Diamond and Pearl patches are not interchangeable, and earlier
 revisions of either game are not supported. The xdelta files are made with `xdelta3 -e -9 -S djw -B 67108864`.

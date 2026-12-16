@@ -23,9 +23,9 @@ tree pj $P/pokeyellow-jp f282e72ae26232790fdb780aa5a5db7ec8ebf572 $B/gb-gen1/pik
 lgt $WK/gen1/yellow-jp/mod/data/unc_livegen_yellow.lgt $OUT/pj/data/unc_livegen_yellow.lgt
 tree c $P/pokecrystal 9ce4c4e5068ffdf56e23ca3d8dc9178b2465d482 $B/gb-gen2/crystal/pokecrystal/overlay
 (cd $OUT/c && patch -p1 -s < $B/gb-gen2/crystal/pokecrystal/overlay-patches/mobile/mobile_46.asm.patch)
-lgt $WK/gsc/c7blocks/pokecrystal/data/unc/livegen_crystal.lgt $OUT/c/data/unc/livegen_crystal.lgt
+for g in crystal gold silver; do lgt $WK/gsc/c7blocks/pokecrystal/data/unc/livegen_$g.lgt $OUT/c/data/unc/livegen_$g.lgt; done
 tree g $P/pokegold 2bbfba60051acfbed96d68fb5e40173a06df67d8 $B/gb-gen2/gold-silver/pokegold/overlay
-for g in gold silver; do lgt $WK/gsc/c7blocks/pokegold/data/unc/livegen_$g.lgt $OUT/g/data/unc/livegen_$g.lgt; done
+for g in crystal gold silver; do lgt $WK/gsc/c7blocks/pokegold/data/unc/livegen_$g.lgt $OUT/g/data/unc/livegen_$g.lgt; done
 (cd $OUT/rb && make -j8 red blue)
 (cd $OUT/y && make -j8)
 (cd $OUT/en && PATH=$RGB061:$PATH make -j8)

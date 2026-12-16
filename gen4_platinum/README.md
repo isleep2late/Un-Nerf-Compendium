@@ -1,11 +1,15 @@
 # Platinum
 
+## 2026-12-16: TMs never run out (NOT RUN in an emulator)
+
+A last in-place step (`../block-sources/nds-gen4-5/builders/infinite-tms/g4_infinite_tms.py <hgss_unnerf.py> <in.nds> <out.nds>`, with a python that has ndspy) unpacks the ARM9, turns the "not an HM move" branch before the bag removal in the party menu's teach routine into an always-taken branch (one site), and packs it again with the HeartGold/SoulSilver builder's own checks. RAM addresses do not move. TMs can still be tossed and sold. Not run in an emulator and not played.
+
 One patch, one ROM (UNTESTED DRAFT, 2026-12-08: built from the builders in one pass, checked on an emulator core and in an ARM emulator; nobody has played it through. 2026-12-09: the Route 201 briefcase was played on the libmds DS core from a test save and gave the other two starters; everything else is still untested).
 
 * `Platinum_UnNerf_Full.xdelta` - the whole ROM as a delta from the US `Platinum.nds` dump SHA-1 `c5072bf51a5ecc51ade99d3506c023f5bac3eeb3`; it also decodes from the No-Intro rev 0 dump (`ce81046eda7d232513069519cb2085349896dec7`) to the same ROM. Rev 1 is not supported.
 * `bps/Platinum_UnNerf_Full.bps` (from `c5072bf5`), `bps/Platinum_UnNerf_Full.rev0.bps` (from the No-Intro rev 0 dump), `bps/Platinum_UnNerf_Full.nocomp.xdelta` (no secondary compression, decodes from either).
 
-Output: `Platinum_UnNerf_Full.nds`, 134217728 bytes, SHA-1 `2bfb49df828b9e6ab2d154a932a8c58ef3849672`, CRC32 `6FF8D0E1` (was `1086d5dc4cda7206557ce8abb97deb88fa8b07cf`).
+Output: `Platinum_UnNerf_Full.nds`, 134217728 bytes, SHA-1 `aae801935a3968ba57a5e880657961bd9cc29c0e`, CRC32 `A2E14A04` (was `1086d5dc4cda7206557ce8abb97deb88fa8b07cf`).
 
 ## What is in it (one line each in `STEPS` of `../block-sources/nds-gen4-5/builders/unified/pt.py`; delete a line to leave that feature out)
 

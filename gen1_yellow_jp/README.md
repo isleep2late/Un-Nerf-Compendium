@@ -1,4 +1,11 @@
 # Gen 1 - Pocket Monsters Pikachu (Japanese Yellow): Pikachu Surf and Fly, the starter evolves and still follows, the truck, New York moves
+
+## 2026-12-16: catchable Ghost Marowak, TMs never run out (UNTESTED on hardware; emulator checks below)
+
+* **Marowak in Pokemon Tower.** The ghost Marowak on the sixth floor can be caught with any ball: no Poke Flute and no Silph Scope needed, the ball is no longer dodged. It is caught at its own level 30 with the usual catch odds. The caught Marowak's stored types are Ground / Ghost (the second type byte of the party or box record is set once, at capture, and nothing rewrites it; evolving, trading or re-typing it in a save editor works as for any stored type). Catching it clears the tower event the same way defeating it does. Defeating it or running away works as before. The status screen now prints the stored types of the Pokemon it shows, so the Marowak reads GROUND / GHOST there; in battle the game still uses the species types, as Gen 1 always does.
+* **TMs.** Teaching a TM no longer uses it up, and TMs are refused by Toss and by the mart's Sell like HMs ("too important").
+* Addresses the earlier build used do not move: every changed routine keeps its size, and the new code sits in two fixed-address sections (end of the item-effects bank and of the status-screen bank).
+* Checked 2026-12-16 in PyBoy, headless, on every ROM of this folder: catch without the Silph Scope, catch with it, party types, box round trip, the tower event, a TM taught twice with the count unchanged, Toss refused. Defeat and run paths checked on Red, Yellow, the English Green and Japanese Yellow rev 2. The mart Sell refusal was not run (it shares the Toss check). Not played on a console.
 **UNTESTED DRAFT, now the default Pikachu patch (2026-12-07).** Build 13. No person has played it yet; keep a backup of your save.
 
 
@@ -108,10 +115,10 @@ Mt. Moon fossils and both Fighting Dojo balls can be taken.
 
 | Revision | Patch | Output SHA-1 | Output CRC32 |
 |---|---|---|---|
-| Rev 0 | `Pikachu_UnNerf.ips` | `ebade8d34dba88dd07fe1ea3963eb9e0ae8d39ff` | `E454888A` |
-| Rev 1 | `Pikachu11_UnNerf.ips` | `f6975b6d24f3d806e77bb01ea6e853b459b6be2c` | `E8992824` |
-| Rev 2 | `Pikachu12_UnNerf.ips` | `8b5f53d81365ccef57872f4325535c0c81b759bc` | `F31E3F9D` |
-| Rev 3 | `Pikachu13_UnNerf.ips` | `aa50b913a41d85a8cfa9521909ae98f7a01d05df` | `5AAC3B61` |
+| Rev 0 | `Pikachu_UnNerf.ips` | `cba63cb827622aff8c7601f5a6773425f9ac3c9f` | `F2DB854B` |
+| Rev 1 | `Pikachu11_UnNerf.ips` | `34ad103f78ba3abf4ca67618ce4bb1563efdadda` | `AD0A0830` |
+| Rev 2 | `Pikachu12_UnNerf.ips` | `282d18c22f0abef60229520caed4f3fbf8c38043` | `C5486BD9` |
+| Rev 3 | `Pikachu13_UnNerf.ips` | `4d85be337b4a868c3764f2cc8f410b46ff3763e1` | `B5F43357` |
 
 Checked: each patch applies to its clean input and gives the output above; the ROMs assemble and link. Not checked:
 playing them. The patches here are no longer the same files as `history/gen1_yellow_jp/postgame-untested/b13/`, which is unchanged; the
@@ -192,10 +199,10 @@ One patch per revision; a patch for one revision does not fit another.
 
 | Game | Input SHA-1 | Input CRC32 | Output SHA-1 | Output CRC32 |
 |---|---|---|---|---|
-| Rev 0 | `1fb6c264e950d97ce3fd99b347e485b2150df4ff` | `4ec85504` | `ebade8d34dba88dd07fe1ea3963eb9e0ae8d39ff` | `e454888a` |
-| Rev 1 | `28e4b8531ea4ea1de5a396fccb0cfba51b06b149` | `a2545d33` | `f6975b6d24f3d806e77bb01ea6e853b459b6be2c` | `e8992824` |
-| Rev 2 | `91864ecdf26d1c593bde4d9ed615520eb57d5e41` | `fd3da7ff` | `8b5f53d81365ccef57872f4325535c0c81b759bc` | `f31e3f9d` |
-| Rev 3 | `a40298a8123613ee60cd7aab204d788b8425976e` | `e9e6483a` | `aa50b913a41d85a8cfa9521909ae98f7a01d05df` | `5aac3b61` |
+| Rev 0 | `1fb6c264e950d97ce3fd99b347e485b2150df4ff` | `4ec85504` | `cba63cb827622aff8c7601f5a6773425f9ac3c9f` | `f2db854b` |
+| Rev 1 | `28e4b8531ea4ea1de5a396fccb0cfba51b06b149` | `a2545d33` | `34ad103f78ba3abf4ca67618ce4bb1563efdadda` | `ad0a0830` |
+| Rev 2 | `91864ecdf26d1c593bde4d9ed615520eb57d5e41` | `fd3da7ff` | `282d18c22f0abef60229520caed4f3fbf8c38043` | `c5486bd9` |
+| Rev 3 | `a40298a8123613ee60cd7aab204d788b8425976e` | `e9e6483a` | `4d85be337b4a868c3764f2cc8f410b46ff3763e1` | `b5f43357` |
 
 The inputs are the four revisions of ポケットモンスター ピカチュウ (Japan, Game Boy, SGB enhanced, 1,048,576 bytes),
 listed in the disassembly as "Pocket Monsters - Yellow (J) (V1.0)" to "(V1.3)". The header version byte at `0x14C` is

@@ -1,4 +1,8 @@
 # Gen 2 - Pokemon Crystal: Battle Tower rules removed and auto-level, Pikachu Surf and Fly, New York moves
+
+## 2026-12-16: TMs never run out (emulator check below)
+
+Teaching a TM no longer uses it up (`engine/items/tmhm.asm`: the ConsumeTM call is gone), and the 50 TMs carry the can't-toss attribute HMs have, so Toss and the mart's Sell refuse them. Three code bytes and 50 attribute bytes change; no address moves. Checked 2026-12-16 in PyBoy on every ROM of this folder: TM01 taught twice, count still 1 (the earlier build ends at 0). Toss and Sell were not run.
 **UNTESTED BETA (build 4, 2026-11-23; no person has played a patched game yet).**
 
 ## 2026-12-08: one unified default patch (untested)
@@ -175,8 +179,8 @@ identical to the clean game. An automated tester then played Gold and Crystal 1.
 
 | Game | Clean input (No-Intro) | Input SHA-1 | Input CRC32 | Output SHA-1 | Output CRC32 |
 |---|---|---|---|---|---|
-| Crystal 1.0 | `Pokemon - Crystal Version (USA, Europe).gbc` | `f4cd194bdee0d04ca4eac29e09b8e4e9d818c133` | `ee6f5188` | `9e11d3aed7713c19219b29d3e7f7b81d64bc2109` | `0283a517` |
-| Crystal 1.1 | `Pokemon - Crystal Version (USA, Europe) (Rev 1).gbc` | `f2f52230b536214ef7c9924f483392993e226cfb` | `3358e30a` | `da2ca1443cb962b5dbefcef51e823b6595807695` | `0ab6a265` |
+| Crystal 1.0 | `Pokemon - Crystal Version (USA, Europe).gbc` | `f4cd194bdee0d04ca4eac29e09b8e4e9d818c133` | `ee6f5188` | `85956bf83125056e98ae37d451b9eb44f50559ec` | `90708e7b` |
+| Crystal 1.1 | `Pokemon - Crystal Version (USA, Europe) (Rev 1).gbc` | `f2f52230b536214ef7c9924f483392993e226cfb` | `3358e30a` | `63b7a1f0ae3e5449d9b90ee59e63cc915327ed15` | `eeaaa6a5` |
 
 Check your dump's SHA-1 first; other regions and revisions are not supported. The IPS files do not check the input; the
 BPS files refuse a wrong input. Apply with Floating IPS, Lunar IPS, Rom Patcher JS or any IPS/BPS tool. The result must

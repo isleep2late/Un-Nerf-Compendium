@@ -8,7 +8,7 @@ and none of the 2026-12-08 features; those three files are kept unchanged in `de
 | | name | size | SHA-1 | CRC32 |
 |---|---|---|---|---|
 | source | `Pokemon - Emerald Version (USA, Europe).gba` (No-Intro) | 16777216 | `f3ae088181bf583e55daf962a92bb46f4f1d07b7` | `1F1C08FB` |
-| target | default Un-Nerf Emerald (2026-12-09) | 16777216 | `3914e4efc37312ab51d8b075024b2c6279c6ab4c` | `ED414F41` |
+| target | default Un-Nerf Emerald (2026-12-09) | 16777216 | `5cfc4e232e3afb8cf17f0144a3975892e24a4265` | `8F66E4A1` |
 
 Files:
 

@@ -49,11 +49,11 @@ IF DEF(_REV0) || DEF(_REV1) || DEF(_REV2)
 
 	SECTION "Garbage 3", ROMX, BANK[3]
 	IF DEF(_REV0)
-		INCBIN "garbage/rev_0/garbage_3.bin", UNNERF_BANK03_SIZE + UNNERF_R16_GROW_03
+		INCBIN "garbage/rev_0/garbage_3.bin", UNNERF_BANK03_SIZE + UNNERF_R16_GROW_03, 298 - UNC_MAROWAK_GROW_03
 	ELIF DEF(_REV1)
-		INCBIN "garbage/rev_1/garbage_3.bin", UNNERF_BANK03_SIZE + UNNERF_R16_GROW_03
+		INCBIN "garbage/rev_1/garbage_3.bin", UNNERF_BANK03_SIZE + UNNERF_R16_GROW_03, 307 - UNC_MAROWAK_GROW_03
 	ELIF DEF(_REV2)
-		INCBIN "garbage/rev_2/garbage_3.bin", UNNERF_BANK03_SIZE + UNNERF_R16_GROW_03
+		INCBIN "garbage/rev_2/garbage_3.bin", UNNERF_BANK03_SIZE + UNNERF_R16_GROW_03, 307 - UNC_MAROWAK_GROW_03
 	ENDC
 
 
@@ -113,11 +113,11 @@ IF DEF(_REV0) || DEF(_REV1) || DEF(_REV2)
 
 	SECTION "Garbage 9", ROMX, BANK[9]
 	IF DEF(_REV0)
-		INCBIN "garbage/rev_0/garbage_9.bin"
+		INCBIN "garbage/rev_0/garbage_9.bin", 0, 320 - UNC_MAROWAK_GROW_09
 	ELIF DEF(_REV1)
-		INCBIN "garbage/rev_1/garbage_9.bin"
+		INCBIN "garbage/rev_1/garbage_9.bin", 0, 320 - UNC_MAROWAK_GROW_09
 	ELIF DEF(_REV2)
-		INCBIN "garbage/rev_2/garbage_9.bin"
+		INCBIN "garbage/rev_2/garbage_9.bin", 0, 320 - UNC_MAROWAK_GROW_09
 	ENDC
 
 
