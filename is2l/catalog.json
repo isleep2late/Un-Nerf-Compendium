@@ -24209,6 +24209,762 @@
       "toggle": [
         "hacks/gen4_hgss/origin-heartgold-4.0.3-rc8/bps/OHG403-EN-rc8_UnNerf.bps"
       ]
+    },
+    {
+      "game": "Pokemon Emerald e-Reader UNC",
+      "platform": "gba",
+      "base": {
+        "name": "Pokemon - Emerald Version (USA, Europe) [e-Reader restoration].gba",
+        "sha1": "48f4b56ba04c477eb2d5754ab5feff5fd911e8e7",
+        "crc32": "B311914B",
+        "size": 16777216
+      },
+      "files": [
+        {
+          "path": "gen3_emerald_ereader/Emerald_eReader_UNC.ips",
+          "sha256": "331e10047adb43ec6b3b791b0a3fdd6a5a0c109aac7b1e9541169d9ae04a569e",
+          "size": 57322,
+          "result": {
+            "sha1": "a35a914a74e55a9eaf7097cbf65892248a51f776",
+            "crc32": "DDA8FB22",
+            "size": 16777216
+          },
+          "target": "rom",
+          "format": "ips",
+          "feature": "all",
+          "length_preserving": true,
+          "description": "Emerald e-Reader UNC (untested): the Emerald unified default ported onto the RestorationProject e-Reader restoration; applies to the e-Reader ROM, not the clean dump.",
+          "published_in": null
+        },
+        {
+          "path": "gen3_emerald_ereader/bps/Emerald_eReader_UNC.bps",
+          "sha256": "1b4ebd21911f36b8455581b25aca7fce6aff5efacf46ab365b24710280581ea0",
+          "size": 56733,
+          "result": {
+            "sha1": "a35a914a74e55a9eaf7097cbf65892248a51f776",
+            "crc32": "DDA8FB22",
+            "size": 16777216
+          },
+          "target": "rom",
+          "format": "bps",
+          "feature": "all",
+          "length_preserving": true,
+          "description": "Emerald e-Reader UNC (untested): the Emerald unified default ported onto the RestorationProject e-Reader restoration; applies to the e-Reader ROM, not the clean dump.",
+          "published_in": null
+        }
+      ],
+      "notes": [
+        "UNTESTED BETA 2026-12-17: input is clean Emerald (f3ae0881...) + the RestorationProject Pok\u00e9mon_Emerald_English_eReader_Patch.bps; boot, reusable TMs, LEVEL255, PC delivery, givemon and the Mystery Gift menu checked on an mGBA core, the rest untested."
+      ],
+      "offer": "switch",
+      "recommended": [
+        "gen3_emerald_ereader/bps/Emerald_eReader_UNC.bps"
+      ],
+      "toggle": [
+        "gen3_emerald_ereader/bps/Emerald_eReader_UNC.bps"
+      ],
+      "draft": true,
+      "readme": "gen3_emerald_ereader/README.md"
+    },
+    {
+      "game": "Pokemon FireRed e-Reader UNC",
+      "platform": "gba",
+      "base": {
+        "name": "Pokemon - FireRed Version (USA) [e-Reader restoration].gba",
+        "sha1": "01935b2ddf9e2eae7474e6a3b4b648c340f3e8de",
+        "crc32": "E6C0242C",
+        "size": 16777216
+      },
+      "files": [
+        {
+          "path": "gen3_frlg_ereader/FireRed_eReader_UnNerf.ips",
+          "sha256": "092ebfbebcb1e576b912fe2fe52083c97ef2bb1c229d165f32ebdfc699f2e18c",
+          "size": 57496,
+          "result": {
+            "sha1": "18d532964e67e1aad2f7522c17eebf933d930e15",
+            "crc32": "7BA44340",
+            "size": 16777216
+          },
+          "target": "rom",
+          "format": "ips",
+          "feature": "all",
+          "length_preserving": true,
+          "description": "FireRed e-Reader UNC (untested, rev 0): the FRLG unified default ported onto the RestorationProject e-Reader restoration; applies to the e-Reader ROM, not the clean dump.",
+          "published_in": null
+        },
+        {
+          "path": "gen3_frlg_ereader/bps/FireRed_eReader_UnNerf.bps",
+          "sha256": "85a4afa72b63aa7a1cc9b04d652e1cc9c4ff82a400c5071f96bc248b762fb25c",
+          "size": 54783,
+          "result": {
+            "sha1": "18d532964e67e1aad2f7522c17eebf933d930e15",
+            "crc32": "7BA44340",
+            "size": 16777216
+          },
+          "target": "rom",
+          "format": "bps",
+          "feature": "all",
+          "length_preserving": true,
+          "description": "FireRed e-Reader UNC (untested, rev 0): the FRLG unified default ported onto the RestorationProject e-Reader restoration; applies to the e-Reader ROM, not the clean dump.",
+          "published_in": null
+        }
+      ],
+      "notes": [
+        "UNTESTED BETA 2026-12-17: input is the clean rev 0 dump (41cb23d8...) + the RestorationProject e-Reader patch; boot, reusable TMs, LEVEL255, the Mystery Gift man and the Mystery Gift menu checked on an mGBA core, the rest untested."
+      ],
+      "offer": "switch",
+      "recommended": [
+        "gen3_frlg_ereader/bps/FireRed_eReader_UnNerf.bps"
+      ],
+      "toggle": [
+        "gen3_frlg_ereader/bps/FireRed_eReader_UnNerf.bps"
+      ],
+      "draft": true,
+      "readme": "gen3_frlg_ereader/README.md"
+    },
+    {
+      "game": "Pokemon LeafGreen e-Reader UNC",
+      "platform": "gba",
+      "base": {
+        "name": "Pokemon - LeafGreen Version (USA) [e-Reader restoration].gba",
+        "sha1": "9d32d34f5f24e993d67529c58245e971df59de16",
+        "crc32": "5A876102",
+        "size": 16777216
+      },
+      "files": [
+        {
+          "path": "gen3_frlg_ereader/LeafGreen_eReader_UnNerf.ips",
+          "sha256": "7675b4656c4d1dafebbfeecb59e8f2eaa72ee7aea32879e0f3328a85b5180383",
+          "size": 57500,
+          "result": {
+            "sha1": "060389cfc2bd5aca714d49a576013161541010c2",
+            "crc32": "C5EEB3B8",
+            "size": 16777216
+          },
+          "target": "rom",
+          "format": "ips",
+          "feature": "all",
+          "length_preserving": true,
+          "description": "LeafGreen e-Reader UNC (untested, rev 0): the FRLG unified default ported onto the RestorationProject e-Reader restoration; applies to the e-Reader ROM, not the clean dump.",
+          "published_in": null
+        },
+        {
+          "path": "gen3_frlg_ereader/bps/LeafGreen_eReader_UnNerf.bps",
+          "sha256": "c765f04c0a437507434a1ba921e4038b2c55c6b3042acb43886a0aae656c81b0",
+          "size": 54786,
+          "result": {
+            "sha1": "060389cfc2bd5aca714d49a576013161541010c2",
+            "crc32": "C5EEB3B8",
+            "size": 16777216
+          },
+          "target": "rom",
+          "format": "bps",
+          "feature": "all",
+          "length_preserving": true,
+          "description": "LeafGreen e-Reader UNC (untested, rev 0): the FRLG unified default ported onto the RestorationProject e-Reader restoration; applies to the e-Reader ROM, not the clean dump.",
+          "published_in": null
+        }
+      ],
+      "notes": [
+        "UNTESTED BETA 2026-12-17: input is the clean rev 0 dump (574fa542...) + the RestorationProject e-Reader patch; boot, reusable TMs, LEVEL255, the Mystery Gift man and the Mystery Gift menu checked on an mGBA core, the rest untested."
+      ],
+      "offer": "switch",
+      "recommended": [
+        "gen3_frlg_ereader/bps/LeafGreen_eReader_UnNerf.bps"
+      ],
+      "toggle": [
+        "gen3_frlg_ereader/bps/LeafGreen_eReader_UnNerf.bps"
+      ],
+      "draft": true,
+      "readme": "gen3_frlg_ereader/README.md"
+    },
+    {
+      "game": "Pokemon Colosseum rules removed (untested)",
+      "platform": "gc",
+      "base": {
+        "name": "main.dol of Pokemon Colosseum (USA)",
+        "sha1": "870e8b9693ca780782d80f22a6a4572d8ba9458f",
+        "crc32": "49057E1E",
+        "size": 3779808
+      },
+      "files": [
+        {
+          "path": "gc_colosseum_xd/Colosseum_USA_main.dol_UnNerf_rules.bps",
+          "sha256": "8fd08340d804d794a6395b958d4dba46a85ebecaf0028ca50bc1eb61a680a542",
+          "size": 104,
+          "result": {
+            "sha1": "b14d7b47cb3f1ea080f8d70e2370d93d0f5d76b3",
+            "crc32": "4ED9D7F1",
+            "size": 3779808
+          },
+          "target": "main.dol",
+          "format": "bps",
+          "feature": "all",
+          "length_preserving": true,
+          "description": "Pokemon Colosseum (USA) battle rules removed in main.dol (untested in game): level min/max, level sum, species and item clause.",
+          "published_in": null
+        }
+      ],
+      "notes": [
+        "UNTESTED BETA 2026-12-17: the BPS is for an extracted main.dol; gc_colosseum_xd/unc_gc_rules.py patches a whole disc image. Booted headless for 60 s only."
+      ],
+      "offer": "switch",
+      "recommended": [
+        "gc_colosseum_xd/Colosseum_USA_main.dol_UnNerf_rules.bps"
+      ],
+      "toggle": [
+        "gc_colosseum_xd/Colosseum_USA_main.dol_UnNerf_rules.bps"
+      ],
+      "draft": true,
+      "readme": "gc_colosseum_xd/README.md"
+    },
+    {
+      "game": "Pokemon XD: Gale of Darkness rules removed (untested)",
+      "platform": "gc",
+      "base": {
+        "name": "main.dol of Pokemon XD: Gale of Darkness (USA)",
+        "sha1": "ff9e752ead9914af0b363ae6c831a34ccce189d2",
+        "crc32": "E52A9B1D",
+        "size": 4333056
+      },
+      "files": [
+        {
+          "path": "gc_colosseum_xd/XD_USA_main.dol_UnNerf_rules.bps",
+          "sha256": "b4a9a67cffd96a1bea3c6fb80b919bdcc6368298d6a292e39b8ce4ea230a2fd9",
+          "size": 94,
+          "result": {
+            "sha1": "42d6691ea94b985f539bca7b02443606e133f996",
+            "crc32": "F9AB585E",
+            "size": 4333056
+          },
+          "target": "main.dol",
+          "format": "bps",
+          "feature": "all",
+          "length_preserving": true,
+          "description": "Pokemon XD: Gale of Darkness (USA) battle rules removed in main.dol (untested in game): level min/max, level sum, species and item clause, legendary ban and Soul Dew ban.",
+          "published_in": null
+        }
+      ],
+      "notes": [
+        "UNTESTED BETA 2026-12-17: the BPS is for an extracted main.dol; gc_colosseum_xd/unc_gc_rules.py patches a whole disc image. Booted headless for 60 s only."
+      ],
+      "offer": "switch",
+      "recommended": [
+        "gc_colosseum_xd/XD_USA_main.dol_UnNerf_rules.bps"
+      ],
+      "toggle": [
+        "gc_colosseum_xd/XD_USA_main.dol_UnNerf_rules.bps"
+      ],
+      "draft": true,
+      "readme": "gc_colosseum_xd/README.md"
+    },
+    {
+      "game": "Pokemon Stadium (USA) rules removed (untested)",
+      "platform": "n64",
+      "base": {
+        "name": "Pokemon Stadium (USA).z64",
+        "sha1": "ed7bef5a306f88c0a6e96b15e71fee2ef32058f3",
+        "crc32": "72F66F05",
+        "size": 33554432
+      },
+      "files": [
+        {
+          "path": "n64_stadium/Stadium_USA_Rev0_UnNerf.ips",
+          "sha256": "6af675967fa01331f8b4f9d0d001ef0e95bf5770eeb4a0a612d582fe6d78add6",
+          "size": 113,
+          "result": {
+            "sha1": "aa5fdbe548c218c6853d307a273c1fcb64dbcdfc",
+            "crc32": "B3553344",
+            "size": 33554432
+          },
+          "target": "rom",
+          "format": "ips",
+          "feature": "all",
+          "length_preserving": true,
+          "description": "Mewtwo and Mew allowed in every cup, species clause removed (untested, not booted)",
+          "published_in": null,
+          "exclusive_group": "stadium"
+        },
+        {
+          "path": "n64_stadium/bps/Stadium_USA_Rev0_UnNerf.bps",
+          "sha256": "040ac490c71048eaf12d8e55b27069a457f6e33f13e5f695d9020d95f3016c62",
+          "size": 96,
+          "result": {
+            "sha1": "aa5fdbe548c218c6853d307a273c1fcb64dbcdfc",
+            "crc32": "B3553344",
+            "size": 33554432
+          },
+          "target": "rom",
+          "format": "bps",
+          "feature": "all",
+          "length_preserving": true,
+          "description": "Mewtwo and Mew allowed in every cup, species clause removed (untested, not booted)",
+          "published_in": null,
+          "exclusive_group": "stadium"
+        },
+        {
+          "path": "n64_stadium/Stadium_USA_Rev0_UnNerf_Levels.ips",
+          "sha256": "aed49a27f20d3b25796d58ddc14d25841642c264a3e299b114dd3064387ef75f",
+          "size": 191,
+          "result": {
+            "sha1": "5c460573a87c111815357713779dca68c374831d",
+            "crc32": "8529096D",
+            "size": 33554432
+          },
+          "target": "rom",
+          "format": "ips",
+          "feature": "levels",
+          "length_preserving": true,
+          "description": "the main patch plus the cup level range and level-sum checks removed (untested, not booted); use instead of the main patch",
+          "published_in": null,
+          "exclusive_group": "stadium"
+        },
+        {
+          "path": "n64_stadium/bps/Stadium_USA_Rev0_UnNerf_Levels.bps",
+          "sha256": "46e01019d73438332e3b1fc3a82f913d82c8addd371da43d80934fd5592f3128",
+          "size": 150,
+          "result": {
+            "sha1": "5c460573a87c111815357713779dca68c374831d",
+            "crc32": "8529096D",
+            "size": 33554432
+          },
+          "target": "rom",
+          "format": "bps",
+          "feature": "levels",
+          "length_preserving": true,
+          "description": "the main patch plus the cup level range and level-sum checks removed (untested, not booted); use instead of the main patch",
+          "published_in": null,
+          "exclusive_group": "stadium"
+        }
+      ],
+      "notes": [
+        "UNTESTED BETA 2026-12-17: not booted. .z64 byte order."
+      ],
+      "offer": "switch",
+      "recommended": [
+        "n64_stadium/bps/Stadium_USA_Rev0_UnNerf.bps"
+      ],
+      "toggle": [
+        "n64_stadium/bps/Stadium_USA_Rev0_UnNerf.bps"
+      ],
+      "draft": true,
+      "readme": "n64_stadium/README.md"
+    },
+    {
+      "game": "Pokemon Stadium (USA) (Rev 1) rules removed (untested)",
+      "platform": "n64",
+      "base": {
+        "name": "Pokemon Stadium (USA) (Rev 1).z64",
+        "sha1": "488bb6d112427823d77fcecdd9297fd86875263d",
+        "crc32": "4B1BC2AC",
+        "size": 33554432
+      },
+      "files": [
+        {
+          "path": "n64_stadium/Stadium_USA_Rev1_UnNerf.ips",
+          "sha256": "104070eb348278c7e6039eee784b8ff72a6fe781c8f87e90b84eac13f69a6af0",
+          "size": 113,
+          "result": {
+            "sha1": "ca22d4c6dd8e4d5e83d0564aab010836689eb378",
+            "crc32": "A8729168",
+            "size": 33554432
+          },
+          "target": "rom",
+          "format": "ips",
+          "feature": "all",
+          "length_preserving": true,
+          "description": "Mewtwo and Mew allowed in every cup, species clause removed (untested, not booted)",
+          "published_in": null,
+          "exclusive_group": "stadium"
+        },
+        {
+          "path": "n64_stadium/bps/Stadium_USA_Rev1_UnNerf.bps",
+          "sha256": "7162b1bc0506e72b8f6d1e2546eabab63f194e7df0b8c0835009d61642b7e1e7",
+          "size": 96,
+          "result": {
+            "sha1": "ca22d4c6dd8e4d5e83d0564aab010836689eb378",
+            "crc32": "A8729168",
+            "size": 33554432
+          },
+          "target": "rom",
+          "format": "bps",
+          "feature": "all",
+          "length_preserving": true,
+          "description": "Mewtwo and Mew allowed in every cup, species clause removed (untested, not booted)",
+          "published_in": null,
+          "exclusive_group": "stadium"
+        },
+        {
+          "path": "n64_stadium/Stadium_USA_Rev1_UnNerf_Levels.ips",
+          "sha256": "c9e580d407ee428d61677dead5435190eb2264552befcda5937805d01c6af0d3",
+          "size": 191,
+          "result": {
+            "sha1": "461bef0de82414e17a20a0afd998dbe2c345c991",
+            "crc32": "058D0ACB",
+            "size": 33554432
+          },
+          "target": "rom",
+          "format": "ips",
+          "feature": "levels",
+          "length_preserving": true,
+          "description": "the main patch plus the cup level range and level-sum checks removed (untested, not booted); use instead of the main patch",
+          "published_in": null,
+          "exclusive_group": "stadium"
+        },
+        {
+          "path": "n64_stadium/bps/Stadium_USA_Rev1_UnNerf_Levels.bps",
+          "sha256": "128d3adbd2d743ee43854d89eb6d301fe203f0b14e1eadb191c44f757d7436a0",
+          "size": 150,
+          "result": {
+            "sha1": "461bef0de82414e17a20a0afd998dbe2c345c991",
+            "crc32": "058D0ACB",
+            "size": 33554432
+          },
+          "target": "rom",
+          "format": "bps",
+          "feature": "levels",
+          "length_preserving": true,
+          "description": "the main patch plus the cup level range and level-sum checks removed (untested, not booted); use instead of the main patch",
+          "published_in": null,
+          "exclusive_group": "stadium"
+        }
+      ],
+      "notes": [
+        "UNTESTED BETA 2026-12-17: not booted. .z64 byte order."
+      ],
+      "offer": "switch",
+      "recommended": [
+        "n64_stadium/bps/Stadium_USA_Rev1_UnNerf.bps"
+      ],
+      "toggle": [
+        "n64_stadium/bps/Stadium_USA_Rev1_UnNerf.bps"
+      ],
+      "draft": true,
+      "readme": "n64_stadium/README.md"
+    },
+    {
+      "game": "Pokemon Stadium (USA) (Rev 2) rules removed (untested)",
+      "platform": "n64",
+      "base": {
+        "name": "Pokemon Stadium (USA) (Rev 2).z64",
+        "sha1": "0d3b1d740c6ee6da6923550bf24ad827262fd8c0",
+        "crc32": "235B1842",
+        "size": 33554432
+      },
+      "files": [
+        {
+          "path": "n64_stadium/Stadium_USA_Rev2_UnNerf.ips",
+          "sha256": "44cf06871ece07fdaceac28018920b7429ca9bf8f1de321ed62cd052129719bd",
+          "size": 113,
+          "result": {
+            "sha1": "a7236e4f42b3ba908d52e592caf11c8672011fbc",
+            "crc32": "DF195F83",
+            "size": 33554432
+          },
+          "target": "rom",
+          "format": "ips",
+          "feature": "all",
+          "length_preserving": true,
+          "description": "Mewtwo and Mew allowed in every cup, species clause removed (untested, not booted)",
+          "published_in": null,
+          "exclusive_group": "stadium"
+        },
+        {
+          "path": "n64_stadium/bps/Stadium_USA_Rev2_UnNerf.bps",
+          "sha256": "8d65a811559ed49be360804e5955229743a541a30e752186a2bbb2a792a0ab59",
+          "size": 96,
+          "result": {
+            "sha1": "a7236e4f42b3ba908d52e592caf11c8672011fbc",
+            "crc32": "DF195F83",
+            "size": 33554432
+          },
+          "target": "rom",
+          "format": "bps",
+          "feature": "all",
+          "length_preserving": true,
+          "description": "Mewtwo and Mew allowed in every cup, species clause removed (untested, not booted)",
+          "published_in": null,
+          "exclusive_group": "stadium"
+        },
+        {
+          "path": "n64_stadium/Stadium_USA_Rev2_UnNerf_Levels.ips",
+          "sha256": "211465b0abd28b17bfb01dfe6818e63bf1e47d4ad853e6b5f76bc5e7974f310e",
+          "size": 191,
+          "result": {
+            "sha1": "578aad3dd65c8bf72b7b2f1dd7490a2e38f138d3",
+            "crc32": "83456BA4",
+            "size": 33554432
+          },
+          "target": "rom",
+          "format": "ips",
+          "feature": "levels",
+          "length_preserving": true,
+          "description": "the main patch plus the cup level range and level-sum checks removed (untested, not booted); use instead of the main patch",
+          "published_in": null,
+          "exclusive_group": "stadium"
+        },
+        {
+          "path": "n64_stadium/bps/Stadium_USA_Rev2_UnNerf_Levels.bps",
+          "sha256": "ce086498df85b30b40ac2b9e57c0cae29ee018484df2d826c8bba042b2d67f93",
+          "size": 150,
+          "result": {
+            "sha1": "578aad3dd65c8bf72b7b2f1dd7490a2e38f138d3",
+            "crc32": "83456BA4",
+            "size": 33554432
+          },
+          "target": "rom",
+          "format": "bps",
+          "feature": "levels",
+          "length_preserving": true,
+          "description": "the main patch plus the cup level range and level-sum checks removed (untested, not booted); use instead of the main patch",
+          "published_in": null,
+          "exclusive_group": "stadium"
+        }
+      ],
+      "notes": [
+        "UNTESTED BETA 2026-12-17: not booted. .z64 byte order. Rev 2: the header CRC2 keeps the retail header's offset from the standard CIC-6103 sum; real hardware may refuse it."
+      ],
+      "offer": "switch",
+      "recommended": [
+        "n64_stadium/bps/Stadium_USA_Rev2_UnNerf.bps"
+      ],
+      "toggle": [
+        "n64_stadium/bps/Stadium_USA_Rev2_UnNerf.bps"
+      ],
+      "draft": true,
+      "readme": "n64_stadium/README.md"
+    },
+    {
+      "game": "Pokemon Black Poke Transfer HM add-on (untested)",
+      "platform": "nds",
+      "base": {
+        "name": "Pokemon - Black Version (USA, Europe) (NDSi Enhanced) [Un-Nerf default].nds",
+        "sha1": "27270783dd8c7bb5044cd4674eb74334e9cf20bc",
+        "crc32": "D76D6E7B",
+        "size": 268435456
+      },
+      "files": [
+        {
+          "path": "gen5_poketransfer/Black_PokeTransferHM.xdelta",
+          "sha256": "84d19166442b04332209d5199f4f5b64f039a0acf7bf2b9d9285898879ee519a",
+          "size": 391705,
+          "result": {
+            "sha1": "7513e1069e5b3f096cdec97195aeb06bffc8c932",
+            "crc32": "1C237187",
+            "size": 268435456
+          },
+          "target": "rom",
+          "format": "xdelta3",
+          "feature": "poketransfer",
+          "length_preserving": true,
+          "description": "Poke Transfer HM refusal removed (untested add-on): applies to the Un-Nerf default output, after the main Gen 5 patch; needs FlashMe or an emulator for Download Play.",
+          "published_in": null,
+          "over": "unc-default"
+        },
+        {
+          "path": "gen5_poketransfer/bps/Black_PokeTransferHM.bps",
+          "sha256": "75ebe58c96ddd87a458b0f2754b3ad7e77cec54439711a3a0c4a4dbc8cdb7ef9",
+          "size": 554982,
+          "result": {
+            "sha1": "7513e1069e5b3f096cdec97195aeb06bffc8c932",
+            "crc32": "1C237187",
+            "size": 268435456
+          },
+          "target": "rom",
+          "format": "bps",
+          "feature": "poketransfer",
+          "length_preserving": true,
+          "description": "Poke Transfer HM refusal removed (untested add-on): applies to the Un-Nerf default output, after the main Gen 5 patch; needs FlashMe or an emulator for Download Play.",
+          "published_in": null,
+          "over": "unc-default"
+        }
+      ],
+      "notes": [
+        "UNTESTED BETA add-on 2026-12-17: input is the output of the current default Gen 5 patch (gen5_bw/ or gen5_bw2/), not the clean dump. Held items unchanged (never refused)."
+      ],
+      "offer": "switch",
+      "recommended": [
+        "gen5_poketransfer/bps/Black_PokeTransferHM.bps"
+      ],
+      "toggle": [
+        "gen5_poketransfer/bps/Black_PokeTransferHM.bps"
+      ],
+      "draft": true,
+      "readme": "gen5_poketransfer/README.md"
+    },
+    {
+      "game": "Pokemon White Poke Transfer HM add-on (untested)",
+      "platform": "nds",
+      "base": {
+        "name": "Pokemon - White Version (USA, Europe) (NDSi Enhanced) [Un-Nerf default].nds",
+        "sha1": "5aa46f83a437a1248a75eb3c903c9125eb447fd3",
+        "crc32": "63E8F0EE",
+        "size": 268435456
+      },
+      "files": [
+        {
+          "path": "gen5_poketransfer/White_PokeTransferHM.xdelta",
+          "sha256": "f2bfb250694a8ae166d9ab866349d6f5411073855b95f4042f78a47b88b39076",
+          "size": 391657,
+          "result": {
+            "sha1": "571110f2cc948e71f01a22a938e038ab7f693a4e",
+            "crc32": "A43BAFCB",
+            "size": 268435456
+          },
+          "target": "rom",
+          "format": "xdelta3",
+          "feature": "poketransfer",
+          "length_preserving": true,
+          "description": "Poke Transfer HM refusal removed (untested add-on): applies to the Un-Nerf default output, after the main Gen 5 patch; needs FlashMe or an emulator for Download Play.",
+          "published_in": null,
+          "over": "unc-default"
+        },
+        {
+          "path": "gen5_poketransfer/bps/White_PokeTransferHM.bps",
+          "sha256": "9bb9bfdd6f5277b0fd37f9fa12bd6ee70257c6322b95469f4799d84f2721a703",
+          "size": 554982,
+          "result": {
+            "sha1": "571110f2cc948e71f01a22a938e038ab7f693a4e",
+            "crc32": "A43BAFCB",
+            "size": 268435456
+          },
+          "target": "rom",
+          "format": "bps",
+          "feature": "poketransfer",
+          "length_preserving": true,
+          "description": "Poke Transfer HM refusal removed (untested add-on): applies to the Un-Nerf default output, after the main Gen 5 patch; needs FlashMe or an emulator for Download Play.",
+          "published_in": null,
+          "over": "unc-default"
+        }
+      ],
+      "notes": [
+        "UNTESTED BETA add-on 2026-12-17: input is the output of the current default Gen 5 patch (gen5_bw/ or gen5_bw2/), not the clean dump. Held items unchanged (never refused)."
+      ],
+      "offer": "switch",
+      "recommended": [
+        "gen5_poketransfer/bps/White_PokeTransferHM.bps"
+      ],
+      "toggle": [
+        "gen5_poketransfer/bps/White_PokeTransferHM.bps"
+      ],
+      "draft": true,
+      "readme": "gen5_poketransfer/README.md"
+    },
+    {
+      "game": "Pokemon Black 2 Poke Transfer HM add-on (untested)",
+      "platform": "nds",
+      "base": {
+        "name": "Pokemon - Black Version 2 (USA, Europe) (NDSi Enhanced) [Un-Nerf default].nds",
+        "sha1": "d51c45e43ac5fbb4e7bdaad8e872e05126175f83",
+        "crc32": "37053D15",
+        "size": 289750308
+      },
+      "files": [
+        {
+          "path": "gen5_poketransfer/Black2_PokeTransferHM.xdelta",
+          "sha256": "ed99d52f4ac0178a5f7d7b3c164133b08888a27bb943aa3027aef7b4be164cf6",
+          "size": 390504,
+          "result": {
+            "sha1": "0d1751773710c6261b351d60e08ae098703741c9",
+            "crc32": "09F02007",
+            "size": 289750308
+          },
+          "target": "rom",
+          "format": "xdelta3",
+          "feature": "poketransfer",
+          "length_preserving": true,
+          "description": "Poke Transfer HM refusal removed (untested add-on): applies to the Un-Nerf default output, after the main Gen 5 patch; needs FlashMe or an emulator for Download Play.",
+          "published_in": null,
+          "over": "unc-default"
+        },
+        {
+          "path": "gen5_poketransfer/bps/Black2_PokeTransferHM.bps",
+          "sha256": "62c4ea9ec6ef37ce89a16df942f7ceb82161c5bda620bd31ec84f86103a15cc4",
+          "size": 546212,
+          "result": {
+            "sha1": "0d1751773710c6261b351d60e08ae098703741c9",
+            "crc32": "09F02007",
+            "size": 289750308
+          },
+          "target": "rom",
+          "format": "bps",
+          "feature": "poketransfer",
+          "length_preserving": true,
+          "description": "Poke Transfer HM refusal removed (untested add-on): applies to the Un-Nerf default output, after the main Gen 5 patch; needs FlashMe or an emulator for Download Play.",
+          "published_in": null,
+          "over": "unc-default"
+        }
+      ],
+      "notes": [
+        "UNTESTED BETA add-on 2026-12-17: input is the output of the current default Gen 5 patch (gen5_bw/ or gen5_bw2/), not the clean dump. Held items unchanged (never refused)."
+      ],
+      "offer": "switch",
+      "recommended": [
+        "gen5_poketransfer/bps/Black2_PokeTransferHM.bps"
+      ],
+      "toggle": [
+        "gen5_poketransfer/bps/Black2_PokeTransferHM.bps"
+      ],
+      "draft": true,
+      "readme": "gen5_poketransfer/README.md"
+    },
+    {
+      "game": "Pokemon White 2 Poke Transfer HM add-on (untested)",
+      "platform": "nds",
+      "base": {
+        "name": "Pokemon - White Version 2 (USA, Europe) (NDSi Enhanced) [Un-Nerf default].nds",
+        "sha1": "1db6b909b9662a74a57afa09606738fcb8723e70",
+        "crc32": "8F200FFC",
+        "size": 289410852
+      },
+      "files": [
+        {
+          "path": "gen5_poketransfer/White2_PokeTransferHM.xdelta",
+          "sha256": "026c2fbc4f3e9ba7a135ad036d96081e40df0b3983c8442eea36472e28b216ab",
+          "size": 390448,
+          "result": {
+            "sha1": "33679d50e590d42845c6389ee6d67d9615b85aff",
+            "crc32": "B1D512EE",
+            "size": 289410852
+          },
+          "target": "rom",
+          "format": "xdelta3",
+          "feature": "poketransfer",
+          "length_preserving": true,
+          "description": "Poke Transfer HM refusal removed (untested add-on): applies to the Un-Nerf default output, after the main Gen 5 patch; needs FlashMe or an emulator for Download Play.",
+          "published_in": null,
+          "over": "unc-default"
+        },
+        {
+          "path": "gen5_poketransfer/bps/White2_PokeTransferHM.bps",
+          "sha256": "72bfeb309ffb2b722e64651d06fcc3a97c1edee99214630d00c9ae38b0b32409",
+          "size": 546212,
+          "result": {
+            "sha1": "33679d50e590d42845c6389ee6d67d9615b85aff",
+            "crc32": "B1D512EE",
+            "size": 289410852
+          },
+          "target": "rom",
+          "format": "bps",
+          "feature": "poketransfer",
+          "length_preserving": true,
+          "description": "Poke Transfer HM refusal removed (untested add-on): applies to the Un-Nerf default output, after the main Gen 5 patch; needs FlashMe or an emulator for Download Play.",
+          "published_in": null,
+          "over": "unc-default"
+        }
+      ],
+      "notes": [
+        "UNTESTED BETA add-on 2026-12-17: input is the output of the current default Gen 5 patch (gen5_bw/ or gen5_bw2/), not the clean dump. Held items unchanged (never refused)."
+      ],
+      "offer": "switch",
+      "recommended": [
+        "gen5_poketransfer/bps/White2_PokeTransferHM.bps"
+      ],
+      "toggle": [
+        "gen5_poketransfer/bps/White2_PokeTransferHM.bps"
+      ],
+      "draft": true,
+      "readme": "gen5_poketransfer/README.md"
     }
   ],
   "published_main": "645d64b73a0f",
@@ -24220,5 +24976,6 @@
   "takeall_gen7_choices_note": "2026-12-08 (take-all Gen 7 choices): Hala starters in Sun/Moon/US/UM (a/0/9/2 and the zone archive grow; complete_unnerf.py rebuilds the RomFS), published_in null, untested.",
   "takeall_gen6_selftrade_note": "2026-12-08 (take-all Gen 6 trade with yourself): untested; X/Y 1.0 and 1.5 and OR/AS catch-every entries gain all/romfs_ext/DllField.cro and story-text rows, their a/0/1/2 or a/0/1/3 rows re-hashed; published_in null.",
   "unify_g45_note": "2026-12-08 (unify Gen 4-5): every Gen 4-5 and Gen 4-5 hack entry replaced by one default row per game (79 old rows removed); old add-ons, post-game, caps and delivery files moved to each game folder's history/; published_in null, untested in play.",
-  "unc_20261216_note": "2026-12-16: the 61 default rows of Gen 1 to Gen 4 (Red, Blue, Yellow, the English Red/Green/Blue translations, Japanese Yellow r0-r3, Aka, Midori, Ao, Gold, Silver, Crystal 1.0 and 1.1, Ruby, Sapphire, Emerald, FireRed, LeafGreen, Diamond, Pearl, Platinum, HeartGold, SoulSilver) re-hashed to the files of 645d64b73a0f: TMs are not used up, and in Gen 1 the Pokemon Tower Marowak can be caught. Each patch was applied to its clean dump and gave the result listed."
+  "unc_20261216_note": "2026-12-16: the 61 default rows of Gen 1 to Gen 4 (Red, Blue, Yellow, the English Red/Green/Blue translations, Japanese Yellow r0-r3, Aka, Midori, Ao, Gold, Silver, Crystal 1.0 and 1.1, Ruby, Sapphire, Emerald, FireRed, LeafGreen, Diamond, Pearl, Platinum, HeartGold, SoulSilver) re-hashed to the files of 645d64b73a0f: TMs are not used up, and in Gen 1 the Pokemon Tower Marowak can be caught. Each patch was applied to its clean dump and gave the result listed.",
+  "newpatches_note": "2026-12-17: 12 untested entries (28 files): Emerald and FireRed/LeafGreen e-Reader UNC (over the RestorationProject e-Reader ROMs), Colosseum/XD main.dol rule removal (platform gc), Pokemon Stadium USA rev 0-2 cup bans (platform n64), and the Gen 5 Poke Transfer HM add-on over the Un-Nerf default outputs; published_in null."
 }

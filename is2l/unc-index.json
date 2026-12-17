@@ -5,8 +5,8 @@
  "data": {
   "catalog": {
    "path": "is2l/catalog.json",
-   "size": 1098456,
-   "sha256": "aa749f55cb51e3d128d8d53551c10bd60ee27b66248c52c0aca58403b5f8f8d5"
+   "size": 1128371,
+   "sha256": "ce361c6511ad6ed9534c0ba82e566ad22787e56238d8cf583366d888c2ba4144"
   },
   "addons": {
    "path": "is2l/addons.json",
@@ -30,7 +30,7 @@
   }
  },
  "counts": {
-  "patch_files": 2120,
+  "patch_files": 2148,
   "addon_games": 61
  }
 }
