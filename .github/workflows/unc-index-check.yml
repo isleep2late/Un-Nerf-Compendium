@@ -1,0 +1,22 @@
+name: UNC index check
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check is2l/unc-index.json
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            python3 .github/scripts/check_unc_index.py "origin/${{ github.base_ref }}"
+          else
+            python3 .github/scripts/check_unc_index.py "${{ github.event.before }}"
+          fi
