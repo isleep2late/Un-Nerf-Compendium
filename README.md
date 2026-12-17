@@ -1,6 +1,6 @@
 # The Un-Nerf Compendium
 
-**2026-12-16:** the default Gen 1 patches make the Pokemon Tower Marowak catchable (stored types Ground / Ghost), and the default Gen 1 to Gen 4 patches make TMs reusable (Gen 5 and later games already do); details at the top of each game's README. Gen 3 and Gen 4 were not run in an emulator.
+**2026-12-16:** the default Gen 1 patches make the Pokemon Tower Marowak catchable (stored types Ground / Ghost), and the default Gen 1 to Gen 4 patches make TMs reusable (Gen 5 and later games already do); details at the top of each game's README. In Gen 1 and Gen 2 a TM also cannot be tossed or sold; in Gen 3 it can still be sold, and in Gen 4 it can still be tossed or sold. Every one of these ROMs was checked on an emulator core (a TM taught twice, count unchanged); nobody has played them through.
 
 A one-stop collection of patches that restore Pokemon games to how a lot of us wish they still played:
 un-nerfed abilities and items, lifted Battle Frontier / Subway / Maison / Tree / Tower ban lists and

@@ -1,8 +1,8 @@
 # Platinum
 
-## 2026-12-16: TMs never run out (NOT RUN in an emulator)
+## 2026-12-16: TMs never run out (emulator check below)
 
-A last in-place step (`../block-sources/nds-gen4-5/builders/infinite-tms/g4_infinite_tms.py <hgss_unnerf.py> <in.nds> <out.nds>`, with a python that has ndspy) unpacks the ARM9, turns the "not an HM move" branch before the bag removal in the party menu's teach routine into an always-taken branch (one site), and packs it again with the HeartGold/SoulSilver builder's own checks. RAM addresses do not move. TMs can still be tossed and sold. Not run in an emulator and not played.
+A last in-place step (`../block-sources/nds-gen4-5/builders/infinite-tms/g4_infinite_tms.py <hgss_unnerf.py> <in.nds> <out.nds>`, with a python that has ndspy) unpacks the ARM9, turns the "not an HM move" branch before the bag removal in the party menu's teach routine into an always-taken branch (one site), and packs it again with the HeartGold/SoulSilver builder's own checks. RAM addresses do not move. TMs can still be tossed and sold. Checked 2026-12-16 on a melonDS core, on every ROM of this folder, each booted from a test save: one TM01 set to a count of 1 was taught through the game's menus to two party members, both learned Focus Punch and the count stayed 1; the earlier build ends at 0 after the first teach. Nobody has played it through.
 
 One patch, one ROM (UNTESTED DRAFT, 2026-12-08: built from the builders in one pass, checked on an emulator core and in an ARM emulator; nobody has played it through. 2026-12-09: the Route 201 briefcase was played on the libmds DS core from a test save and gave the other two starters; everything else is still untested).
 

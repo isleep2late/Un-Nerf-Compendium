@@ -1,8 +1,8 @@
 # Gen 3 - Pokemon FireRed / LeafGreen
 
-## 2026-12-16: TMs never run out (NOT RUN in an emulator)
+## 2026-12-16: TMs never run out (emulator check below)
 
-A last in-place step (`../block-sources/gba-gen3/builders/infinite-tms/g3_infinite_tms.py <in.gba> <out.gba> <sites>`) turns the "is this a TM" branch before every RemoveBagItem call of the teach code into an always-taken branch (Emerald, Ruby and Sapphire 1 site, FireRed and LeafGreen 3), and sets the importance byte of the 50 TM items to 1 as HMs have, so they cannot be tossed or given to hold. Selling is decided by the price in Gen 3, so a TM can still be sold. The tool finds the sites by pattern and refuses a ROM where the count differs. Nothing moves. Not run in an emulator and not played.
+A last in-place step (`../block-sources/gba-gen3/builders/infinite-tms/g3_infinite_tms.py <in.gba> <out.gba> <sites>`) turns the "is this a TM" branch before every RemoveBagItem call of the teach code into an always-taken branch (Emerald, Ruby and Sapphire 1 site, FireRed and LeafGreen 3), and sets the importance byte of the 50 TM items to 1 as HMs have, so they cannot be tossed or given to hold. Selling is decided by the price in Gen 3, so a TM can still be sold. The tool finds the sites by pattern and refuses a ROM where the count differs. Nothing moves. Checked 2026-12-16 on an mGBA core, on every ROM of this folder: one TM10 set to a count of 1 was taught through the game's menus to two party members, both learned Hidden Power and the count stayed 1; the earlier build ends at 0 after the first teach. Nobody has played it through.
 
 ## 2026-12-08: one unified default patch (untested)
 
