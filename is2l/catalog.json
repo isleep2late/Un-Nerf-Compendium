@@ -17,35 +17,35 @@
       "files": [
         {
           "path": "gen3_emerald/3_Emerald_Full_Hackmons_v3.ips",
-          "sha256": "c35744d1452b4e9993c8f4353803daa8bd412c03f3f6b3d5f3f469979b7e101b",
-          "size": 60017,
+          "sha256": "2e02ec1f43d68aeda79b231703d3cc34314c4621463796dd19e2c4eb2df00b65",
+          "size": 57125,
           "result": {
-            "sha1": "3914e4efc37312ab51d8b075024b2c6279c6ab4c",
-            "crc32": "ED414F41",
+            "sha1": "5cfc4e232e3afb8cf17f0144a3975892e24a4265",
+            "crc32": "8F66E4A1",
             "size": 16777216
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery) plus levels to 255 (LEVEL255), the 510 EV total lifted (EVTOTAL), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), battle facilities at level 255 with generated hackmons opponents (FACILITY255, FACILITYHACKMONS LIVE) and type-themed hackmons first-fight teams at level 255 for every Gym Leader, the Elite Four and the Champion (GYMTEAMS) (untested)",
-          "published_in": "53c19ad92781"
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery) plus levels to 255 (LEVEL255), the 510 EV total lifted (EVTOTAL), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), battle facilities at level 255 with generated hackmons opponents (FACILITY255, FACILITYHACKMONS LIVE) and type-themed hackmons first-fight teams at level 255 for every Gym Leader, the Elite Four and the Champion (GYMTEAMS) (untested) 2026-12-16: TMs are not used up.",
+          "published_in": "645d64b73a0f"
         },
         {
           "path": "gen3_emerald/bps/Emerald_UnNerf_Full.bps",
-          "sha256": "9adcd44bd79cfbbaa400f07fdbeb86f451e37e35ba349d2c3e15145182c00708",
-          "size": 57470,
+          "sha256": "1d9847d39bd2198608b90d9d50748e154e1bc0638cc3e0549b077eb9416d179b",
+          "size": 35150,
           "result": {
-            "sha1": "3914e4efc37312ab51d8b075024b2c6279c6ab4c",
-            "crc32": "ED414F41",
+            "sha1": "5cfc4e232e3afb8cf17f0144a3975892e24a4265",
+            "crc32": "8F66E4A1",
             "size": 16777216
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery) plus levels to 255 (LEVEL255), the 510 EV total lifted (EVTOTAL), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), battle facilities at level 255 with generated hackmons opponents (FACILITY255, FACILITYHACKMONS LIVE) and type-themed hackmons first-fight teams at level 255 for every Gym Leader, the Elite Four and the Champion (GYMTEAMS) (untested)",
-          "published_in": "53c19ad92781"
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery) plus levels to 255 (LEVEL255), the 510 EV total lifted (EVTOTAL), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), battle facilities at level 255 with generated hackmons opponents (FACILITY255, FACILITYHACKMONS LIVE) and type-themed hackmons first-fight teams at level 255 for every Gym Leader, the Elite Four and the Champion (GYMTEAMS) (untested) 2026-12-16: TMs are not used up.",
+          "published_in": "645d64b73a0f"
         }
       ],
       "notes": [
@@ -72,35 +72,35 @@
       "files": [
         {
           "path": "gen3_frlg/1_FireRed_UnNerf.ips",
-          "sha256": "b42d4a4b758872beb9e1a61af56f4900f643e023aea276889f85c36da310e7b0",
-          "size": 54442,
+          "sha256": "633551e38c66227a10d2cbaa7e910e6c5859cde9aff550c18fe094f12af02627",
+          "size": 54627,
           "result": {
-            "sha1": "b058c4adcffca09bd963c61a215aa05aebec405b",
-            "crc32": "591B3462",
+            "sha1": "84d9d6b2ebb85471941d0c5e199a120bc644f27e",
+            "crc32": "B2D5DC3E",
             "size": 16777216
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery) plus levels to 255 (LEVEL255), the 510 EV total lifted (EVTOTAL), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), battle facilities at level 255 with generated hackmons opponents (FACILITY255, FACILITYHACKMONS LIVE) and type-themed hackmons first-fight teams at level 255 for every Gym Leader, the Elite Four and the Champion (GYMTEAMS) (untested)",
-          "published_in": "53c19ad92781"
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery) plus levels to 255 (LEVEL255), the 510 EV total lifted (EVTOTAL), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), battle facilities at level 255 with generated hackmons opponents (FACILITY255, FACILITYHACKMONS LIVE) and type-themed hackmons first-fight teams at level 255 for every Gym Leader, the Elite Four and the Champion (GYMTEAMS) (untested) 2026-12-16: TMs are not used up.",
+          "published_in": "645d64b73a0f"
         },
         {
           "path": "gen3_frlg/bps/FireRed_UnNerf.bps",
-          "sha256": "5b248dbb72d3e88f53fc62cc3b15f5e3f8feb8094f0db671ae2e8ef9d71b7c0c",
-          "size": 54567,
+          "sha256": "9e4bdf0f0aee4909b44067cc651d08b6d5971a1778507c1ff24b2462e7908934",
+          "size": 31803,
           "result": {
-            "sha1": "b058c4adcffca09bd963c61a215aa05aebec405b",
-            "crc32": "591B3462",
+            "sha1": "84d9d6b2ebb85471941d0c5e199a120bc644f27e",
+            "crc32": "B2D5DC3E",
             "size": 16777216
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery) plus levels to 255 (LEVEL255), the 510 EV total lifted (EVTOTAL), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), battle facilities at level 255 with generated hackmons opponents (FACILITY255, FACILITYHACKMONS LIVE) and type-themed hackmons first-fight teams at level 255 for every Gym Leader, the Elite Four and the Champion (GYMTEAMS) (untested)",
-          "published_in": "53c19ad92781"
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery) plus levels to 255 (LEVEL255), the 510 EV total lifted (EVTOTAL), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), battle facilities at level 255 with generated hackmons opponents (FACILITY255, FACILITYHACKMONS LIVE) and type-themed hackmons first-fight teams at level 255 for every Gym Leader, the Elite Four and the Champion (GYMTEAMS) (untested) 2026-12-16: TMs are not used up.",
+          "published_in": "645d64b73a0f"
         }
       ],
       "notes": [
@@ -126,35 +126,35 @@
       "files": [
         {
           "path": "gen3_frlg/1_LeafGreen_UnNerf.ips",
-          "sha256": "04d81126b1e99c4782fcc69166062d5342e0571d2a9067bb9b349fbfe2477833",
-          "size": 54442,
+          "sha256": "30e18ee02dc5810fb8eaaa4e157ed0b4b8e42e15474700f935f1bb8239c3a78f",
+          "size": 54627,
           "result": {
-            "sha1": "6c8fc8e603926a521d04277e0056e729c82a4a66",
-            "crc32": "B5DEA9C5",
+            "sha1": "ed9afcfee71b859b753280235b3c8755da0eeb81",
+            "crc32": "283CC7E1",
             "size": 16777216
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery) plus levels to 255 (LEVEL255), the 510 EV total lifted (EVTOTAL), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), battle facilities at level 255 with generated hackmons opponents (FACILITY255, FACILITYHACKMONS LIVE) and type-themed hackmons first-fight teams at level 255 for every Gym Leader, the Elite Four and the Champion (GYMTEAMS) (untested)",
-          "published_in": "53c19ad92781"
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery) plus levels to 255 (LEVEL255), the 510 EV total lifted (EVTOTAL), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), battle facilities at level 255 with generated hackmons opponents (FACILITY255, FACILITYHACKMONS LIVE) and type-themed hackmons first-fight teams at level 255 for every Gym Leader, the Elite Four and the Champion (GYMTEAMS) (untested) 2026-12-16: TMs are not used up.",
+          "published_in": "645d64b73a0f"
         },
         {
           "path": "gen3_frlg/bps/LeafGreen_UnNerf.bps",
-          "sha256": "27f89c91bd3c4fa031e0c4bfc7f11efdfea0da3dfeb7762d4c93b3775eacb201",
-          "size": 54572,
+          "sha256": "555b392d7f2e7467e3bb7074b91b67b8d5c2476dfbdaf882af156ef17e570fca",
+          "size": 31824,
           "result": {
-            "sha1": "6c8fc8e603926a521d04277e0056e729c82a4a66",
-            "crc32": "B5DEA9C5",
+            "sha1": "ed9afcfee71b859b753280235b3c8755da0eeb81",
+            "crc32": "283CC7E1",
             "size": 16777216
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery) plus levels to 255 (LEVEL255), the 510 EV total lifted (EVTOTAL), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), battle facilities at level 255 with generated hackmons opponents (FACILITY255, FACILITYHACKMONS LIVE) and type-themed hackmons first-fight teams at level 255 for every Gym Leader, the Elite Four and the Champion (GYMTEAMS) (untested)",
-          "published_in": "53c19ad92781"
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery) plus levels to 255 (LEVEL255), the 510 EV total lifted (EVTOTAL), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), battle facilities at level 255 with generated hackmons opponents (FACILITY255, FACILITYHACKMONS LIVE) and type-themed hackmons first-fight teams at level 255 for every Gym Leader, the Elite Four and the Champion (GYMTEAMS) (untested) 2026-12-16: TMs are not used up.",
+          "published_in": "645d64b73a0f"
         }
       ],
       "notes": [
@@ -180,35 +180,35 @@
       "files": [
         {
           "path": "gen3_rs/Ruby_UnNerf.ips",
-          "sha256": "886965e997120dd54f46f92b8b9d7b774a258b3707d5d6383932f9579777493d",
-          "size": 56180,
+          "sha256": "6cb5758a6b5800c4e2c0213709d087cde43f280453c376cfe50dc871c50d7c23",
+          "size": 56334,
           "result": {
-            "sha1": "ef1c182238064f3cd821c6c8e9c78b531ed87f2d",
-            "crc32": "41E5AE8A",
+            "sha1": "51f67ebd4d06045e2e0e18adfe3b4acb56531353",
+            "crc32": "22B2C673",
             "size": 16777216
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery) plus levels to 255 (LEVEL255), the 510 EV total lifted (EVTOTAL), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), battle facilities at level 255 with generated hackmons opponents (FACILITY255, FACILITYHACKMONS LIVE) and type-themed hackmons first-fight teams at level 255 for every Gym Leader, the Elite Four and the Champion (GYMTEAMS) (untested)",
-          "published_in": "53c19ad92781"
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery) plus levels to 255 (LEVEL255), the 510 EV total lifted (EVTOTAL), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), battle facilities at level 255 with generated hackmons opponents (FACILITY255, FACILITYHACKMONS LIVE) and type-themed hackmons first-fight teams at level 255 for every Gym Leader, the Elite Four and the Champion (GYMTEAMS) (untested) 2026-12-16: TMs are not used up.",
+          "published_in": "645d64b73a0f"
         },
         {
           "path": "gen3_rs/bps/Ruby_UnNerf.bps",
-          "sha256": "53ae54e8aaf9c64221fb4fea2fcb091fe723247143d0e214b3f87809207b1384",
-          "size": 56841,
+          "sha256": "36aaa6f0a3e67f03a4525cc07f545ece0b482b1aa830a2ddf216199cb5d5efb9",
+          "size": 34675,
           "result": {
-            "sha1": "ef1c182238064f3cd821c6c8e9c78b531ed87f2d",
-            "crc32": "41E5AE8A",
+            "sha1": "51f67ebd4d06045e2e0e18adfe3b4acb56531353",
+            "crc32": "22B2C673",
             "size": 16777216
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery) plus levels to 255 (LEVEL255), the 510 EV total lifted (EVTOTAL), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), battle facilities at level 255 with generated hackmons opponents (FACILITY255, FACILITYHACKMONS LIVE) and type-themed hackmons first-fight teams at level 255 for every Gym Leader, the Elite Four and the Champion (GYMTEAMS) (untested)",
-          "published_in": "53c19ad92781"
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery) plus levels to 255 (LEVEL255), the 510 EV total lifted (EVTOTAL), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), battle facilities at level 255 with generated hackmons opponents (FACILITY255, FACILITYHACKMONS LIVE) and type-themed hackmons first-fight teams at level 255 for every Gym Leader, the Elite Four and the Champion (GYMTEAMS) (untested) 2026-12-16: TMs are not used up.",
+          "published_in": "645d64b73a0f"
         }
       ],
       "notes": [
@@ -235,35 +235,35 @@
       "files": [
         {
           "path": "gen3_rs/Sapphire_UnNerf.ips",
-          "sha256": "d6f99297de1b9e089bde4f6f2f3e332f28448c36caa1ff73c8405797848fc67a",
-          "size": 56181,
+          "sha256": "08489aaea823ef3427233d51579c3a8f0a97fb3590d1f17360fd6c39dffad5cb",
+          "size": 56334,
           "result": {
-            "sha1": "f1e59da9337024373352bf1cdcbd70c0941aa999",
-            "crc32": "3F537EBF",
+            "sha1": "fdb554e64858a668c57d6868322acf9648ec2fa8",
+            "crc32": "463690BE",
             "size": 16777216
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery) plus levels to 255 (LEVEL255), the 510 EV total lifted (EVTOTAL), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), battle facilities at level 255 with generated hackmons opponents (FACILITY255, FACILITYHACKMONS LIVE) and type-themed hackmons first-fight teams at level 255 for every Gym Leader, the Elite Four and the Champion (GYMTEAMS) (untested)",
-          "published_in": "53c19ad92781"
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery) plus levels to 255 (LEVEL255), the 510 EV total lifted (EVTOTAL), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), battle facilities at level 255 with generated hackmons opponents (FACILITY255, FACILITYHACKMONS LIVE) and type-themed hackmons first-fight teams at level 255 for every Gym Leader, the Elite Four and the Champion (GYMTEAMS) (untested) 2026-12-16: TMs are not used up.",
+          "published_in": "645d64b73a0f"
         },
         {
           "path": "gen3_rs/bps/Sapphire_UnNerf.bps",
-          "sha256": "f15cfcdd0188de62bcd077e97cce30197046280c848f53d71c92e70a191f0f14",
-          "size": 56861,
+          "sha256": "0ba84ad816f52d8c6aeba2a53cd128b2c1f2d4fe658886d92d8370da6c4b840a",
+          "size": 34706,
           "result": {
-            "sha1": "f1e59da9337024373352bf1cdcbd70c0941aa999",
-            "crc32": "3F537EBF",
+            "sha1": "fdb554e64858a668c57d6868322acf9648ec2fa8",
+            "crc32": "463690BE",
             "size": 16777216
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery) plus levels to 255 (LEVEL255), the 510 EV total lifted (EVTOTAL), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), battle facilities at level 255 with generated hackmons opponents (FACILITY255, FACILITYHACKMONS LIVE) and type-themed hackmons first-fight teams at level 255 for every Gym Leader, the Elite Four and the Champion (GYMTEAMS) (untested)",
-          "published_in": "53c19ad92781"
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery) plus levels to 255 (LEVEL255), the 510 EV total lifted (EVTOTAL), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), battle facilities at level 255 with generated hackmons opponents (FACILITY255, FACILITYHACKMONS LIVE) and type-themed hackmons first-fight teams at level 255 for every Gym Leader, the Elite Four and the Champion (GYMTEAMS) (untested) 2026-12-16: TMs are not used up.",
+          "published_in": "645d64b73a0f"
         }
       ],
       "notes": [
@@ -4502,35 +4502,35 @@
       "files": [
         {
           "path": "gen1_rb/Red_UnNerf.ips",
-          "sha256": "133506d8d41ecaae65c1151b36e0109c68c09a87291d0de7126707eacfcf087f",
-          "size": 59334,
+          "sha256": "a6bcc42b5cff9dedd32cf7c06d1bf74cbea807e5c003678368ba22eb19e0a4f7",
+          "size": 59596,
           "result": {
-            "sha1": "6c977005690b5d057115e7ce8bd426050a4b04ce",
-            "crc32": "1E74671E",
+            "sha1": "06bce9303e402376c504346211efe508c906a76f",
+            "crc32": "1F1566CC",
             "size": 1048576
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested)",
-          "published_in": null
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
+          "published_in": "645d64b73a0f"
         },
         {
           "path": "gen1_rb/bps/Red_UnNerf.bps",
-          "sha256": "e3459b4d333141d804c7209f66a2a15b1ecd9545759a44dbb55f426523cfee2c",
-          "size": 25079,
+          "sha256": "f27f87812dc3a1c403b6844fc8ec25c8faf23688e2cb0dfd8f107d00d0ed481d",
+          "size": 25297,
           "result": {
-            "sha1": "6c977005690b5d057115e7ce8bd426050a4b04ce",
-            "crc32": "1E74671E",
+            "sha1": "06bce9303e402376c504346211efe508c906a76f",
+            "crc32": "1F1566CC",
             "size": 1048576
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested)",
-          "published_in": null
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
+          "published_in": "645d64b73a0f"
         }
       ],
       "notes": [
@@ -4557,35 +4557,35 @@
       "files": [
         {
           "path": "gen1_rb/Blue_UnNerf.ips",
-          "sha256": "4bb9c13f4933f22cd9b9be2f72490833fdbe3bf959f8fa0234383240e6bf1689",
-          "size": 59329,
+          "sha256": "4a70e10cac3ba621adcb893153d41a90660fdd5333a19aba6a42c91cd93b03f7",
+          "size": 59591,
           "result": {
-            "sha1": "33fbfe5999622759e1f7d78c5ef6c990c063e7f0",
-            "crc32": "05C230D0",
+            "sha1": "dd59f0cc15969b0bb5009f7ce483ba2b799edd91",
+            "crc32": "594BD617",
             "size": 1048576
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested)",
-          "published_in": null
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
+          "published_in": "645d64b73a0f"
         },
         {
           "path": "gen1_rb/bps/Blue_UnNerf.bps",
-          "sha256": "bb8b66d42bf7f7143320c85d1330ad100c71ae01ad73c6e9d02ac35dea617cfd",
-          "size": 25054,
+          "sha256": "50bf24c3a6e78c148be3641097673de9961149cd6cd31ef0142368a8cde96dc7",
+          "size": 25272,
           "result": {
-            "sha1": "33fbfe5999622759e1f7d78c5ef6c990c063e7f0",
-            "crc32": "05C230D0",
+            "sha1": "dd59f0cc15969b0bb5009f7ce483ba2b799edd91",
+            "crc32": "594BD617",
             "size": 1048576
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested)",
-          "published_in": null
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
+          "published_in": "645d64b73a0f"
         }
       ],
       "notes": [
@@ -4612,35 +4612,35 @@
       "files": [
         {
           "path": "gen1_yellow/Yellow_UnNerf.ips",
-          "sha256": "df6895ab22d149c0c08af61baa4865e1d54d4535f8fe2e32e3cbf2268d02b430",
-          "size": 61461,
+          "sha256": "538b84d74801fafaa71d3e449587512b786ecdf439e9cb473a7bbd768b7906c2",
+          "size": 61722,
           "result": {
-            "sha1": "fe9b799d6834a1d76fed4b7d28f9117c3329b865",
-            "crc32": "B4E51176",
+            "sha1": "1f214a5582cb3b23d842a2f3a99177dde7229e22",
+            "crc32": "063A7DBA",
             "size": 1048576
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested)",
-          "published_in": null
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
+          "published_in": "645d64b73a0f"
         },
         {
           "path": "gen1_yellow/bps/Yellow_UnNerf.bps",
-          "sha256": "f9a6a6fff3efa62e4557b2e8c4b3a1bf8fb0ab0b913d4fbbe566a15460a3108d",
-          "size": 25607,
+          "sha256": "45069c29181d2b496a1f229f354f4046c16e2e02c4ef364e51e618523709c8fd",
+          "size": 25827,
           "result": {
-            "sha1": "fe9b799d6834a1d76fed4b7d28f9117c3329b865",
-            "crc32": "B4E51176",
+            "sha1": "1f214a5582cb3b23d842a2f3a99177dde7229e22",
+            "crc32": "063A7DBA",
             "size": 1048576
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested)",
-          "published_in": null
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
+          "published_in": "645d64b73a0f"
         }
       ],
       "notes": [
@@ -4667,35 +4667,35 @@
       "files": [
         {
           "path": "gen2_gs/Gold_UnNerf.ips",
-          "sha256": "89c8812124ac3b7b3dfd555ade0a40536570beef1ea1c3119cfe99fe96a2879f",
-          "size": 111265,
+          "sha256": "a774df552f5dc57a00e56f1b98f855f5bf20d9a67479092e614d8fb744c12d81",
+          "size": 109920,
           "result": {
-            "sha1": "759c4620da95c3cec26a41c5c976cdb10adfcacb",
-            "crc32": "44BB461E",
+            "sha1": "81e0b602843b39b4be156b2f6b66e22390ee5afd",
+            "crc32": "7B2C1F6B",
             "size": 2097152
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), type-themed hackmons first-fight teams for every Gym Leader, the Elite Four, the Champion and Red at level 255 (GYMTEAMS) (untested)",
-          "published_in": "53c19ad92781"
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), type-themed hackmons first-fight teams for every Gym Leader, the Elite Four, the Champion and Red at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up.",
+          "published_in": "645d64b73a0f"
         },
         {
           "path": "gen2_gs/bps/Gold_UnNerf.bps",
-          "sha256": "70166ffafcc9932ad41438d693e14950340ad98158d1cc131971afc095e8d11c",
-          "size": 112905,
+          "sha256": "28f1d2b470d426ea50ab2dc7d9b7379d69eaf86c3b6eae46101c7201d372e563",
+          "size": 30494,
           "result": {
-            "sha1": "759c4620da95c3cec26a41c5c976cdb10adfcacb",
-            "crc32": "44BB461E",
+            "sha1": "81e0b602843b39b4be156b2f6b66e22390ee5afd",
+            "crc32": "7B2C1F6B",
             "size": 2097152
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), type-themed hackmons first-fight teams for every Gym Leader, the Elite Four, the Champion and Red at level 255 (GYMTEAMS) (untested)",
-          "published_in": "53c19ad92781"
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), type-themed hackmons first-fight teams for every Gym Leader, the Elite Four, the Champion and Red at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up.",
+          "published_in": "645d64b73a0f"
         }
       ],
       "notes": [
@@ -4722,35 +4722,35 @@
       "files": [
         {
           "path": "gen2_gs/Silver_UnNerf.ips",
-          "sha256": "28593fc7de3b62dd955c87aaf3047e9ae47938678ad327fbc02af6da0298dcf0",
-          "size": 111067,
+          "sha256": "34244239d97692927c2398da6c810cae5d7307126fe8800145e9a76d74db45b7",
+          "size": 109733,
           "result": {
-            "sha1": "768862306c909322904ee7c87dae37cca4995639",
-            "crc32": "4628A023",
+            "sha1": "b1cb03ad2a2be1e78e9b2e50763c4f702efb930a",
+            "crc32": "FC76E6E5",
             "size": 2097152
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), type-themed hackmons first-fight teams for every Gym Leader, the Elite Four, the Champion and Red at level 255 (GYMTEAMS) (untested)",
-          "published_in": "53c19ad92781"
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), type-themed hackmons first-fight teams for every Gym Leader, the Elite Four, the Champion and Red at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up.",
+          "published_in": "645d64b73a0f"
         },
         {
           "path": "gen2_gs/bps/Silver_UnNerf.bps",
-          "sha256": "f1005cd7a5076c7fad88d3e2c68d16353585086f61ac738c989de34f8f18e852",
-          "size": 112809,
+          "sha256": "9b3328eaf554283db1c235c7a8cd5477fde750fd170f07817582359baf61f4dd",
+          "size": 30389,
           "result": {
-            "sha1": "768862306c909322904ee7c87dae37cca4995639",
-            "crc32": "4628A023",
+            "sha1": "b1cb03ad2a2be1e78e9b2e50763c4f702efb930a",
+            "crc32": "FC76E6E5",
             "size": 2097152
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), type-themed hackmons first-fight teams for every Gym Leader, the Elite Four, the Champion and Red at level 255 (GYMTEAMS) (untested)",
-          "published_in": "53c19ad92781"
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), type-themed hackmons first-fight teams for every Gym Leader, the Elite Four, the Champion and Red at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up.",
+          "published_in": "645d64b73a0f"
         }
       ],
       "notes": [
@@ -4777,35 +4777,35 @@
       "files": [
         {
           "path": "gen2_crystal/Crystal_UnNerf.ips",
-          "sha256": "a8f4ddc2bf3151abc869a2c09c7a61f86a902ae5fa594220370acd159208dced",
-          "size": 154826,
+          "sha256": "529a50d3a26b133ef5b197d64db2bf84c7d46dfcbd4a0480ce9cb1545a826b93",
+          "size": 152698,
           "result": {
-            "sha1": "9e11d3aed7713c19219b29d3e7f7b81d64bc2109",
-            "crc32": "0283A517",
+            "sha1": "85956bf83125056e98ae37d451b9eb44f50559ec",
+            "crc32": "90708E7B",
             "size": 2097152
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man, the GS Ball) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), type-themed hackmons first-fight teams for every Gym Leader, the Elite Four, the Champion and Red at level 255 (GYMTEAMS), and in the Battle Tower generated hackmons opponents (FACILITYHACKMONS, LIVE) at the room's level, with your party still set to the room's level (FACILITY255 in room mode) (untested)",
-          "published_in": "53c19ad92781"
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man, the GS Ball) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), type-themed hackmons first-fight teams for every Gym Leader, the Elite Four, the Champion and Red at level 255 (GYMTEAMS), and in the Battle Tower generated hackmons opponents (FACILITYHACKMONS, LIVE) at the room's level, with your party still set to the room's level (FACILITY255 in room mode) (untested) 2026-12-16: TMs are not used up.",
+          "published_in": "645d64b73a0f"
         },
         {
           "path": "gen2_crystal/bps/Crystal_UnNerf.bps",
-          "sha256": "5ed3ca242e16ace2f15a2dc726fd81015985fe36bf47b76751df8633266663b5",
-          "size": 157219,
+          "sha256": "db5326959767ce19cfdf859044c61e02963ff81fdc3788e59bb459eaae109e95",
+          "size": 38317,
           "result": {
-            "sha1": "9e11d3aed7713c19219b29d3e7f7b81d64bc2109",
-            "crc32": "0283A517",
+            "sha1": "85956bf83125056e98ae37d451b9eb44f50559ec",
+            "crc32": "90708E7B",
             "size": 2097152
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man, the GS Ball) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), type-themed hackmons first-fight teams for every Gym Leader, the Elite Four, the Champion and Red at level 255 (GYMTEAMS), and in the Battle Tower generated hackmons opponents (FACILITYHACKMONS, LIVE) at the room's level, with your party still set to the room's level (FACILITY255 in room mode) (untested)",
-          "published_in": "53c19ad92781"
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man, the GS Ball) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), type-themed hackmons first-fight teams for every Gym Leader, the Elite Four, the Champion and Red at level 255 (GYMTEAMS), and in the Battle Tower generated hackmons opponents (FACILITYHACKMONS, LIVE) at the room's level, with your party still set to the room's level (FACILITY255 in room mode) (untested) 2026-12-16: TMs are not used up.",
+          "published_in": "645d64b73a0f"
         }
       ],
       "notes": [
@@ -4832,35 +4832,35 @@
       "files": [
         {
           "path": "gen2_crystal/Crystal11_UnNerf.ips",
-          "sha256": "51ce68913e8ed8b4d948f912e19cfc25ad7fba19ffc6b5036e2476f732a2c5bf",
-          "size": 154827,
+          "sha256": "cd1983665bef2ec0dc11b7077618305280dd45f97816580b9a9028fb593ab6f8",
+          "size": 152698,
           "result": {
-            "sha1": "da2ca1443cb962b5dbefcef51e823b6595807695",
-            "crc32": "0AB6A265",
+            "sha1": "63b7a1f0ae3e5449d9b90ee59e63cc915327ed15",
+            "crc32": "EEAAA6A5",
             "size": 2097152
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man, the GS Ball) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), type-themed hackmons first-fight teams for every Gym Leader, the Elite Four, the Champion and Red at level 255 (GYMTEAMS), and in the Battle Tower generated hackmons opponents (FACILITYHACKMONS, LIVE) at the room's level, with your party still set to the room's level (FACILITY255 in room mode) (untested)",
-          "published_in": "53c19ad92781"
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man, the GS Ball) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), type-themed hackmons first-fight teams for every Gym Leader, the Elite Four, the Champion and Red at level 255 (GYMTEAMS), and in the Battle Tower generated hackmons opponents (FACILITYHACKMONS, LIVE) at the room's level, with your party still set to the room's level (FACILITY255 in room mode) (untested) 2026-12-16: TMs are not used up.",
+          "published_in": "645d64b73a0f"
         },
         {
           "path": "gen2_crystal/bps/Crystal11_UnNerf.bps",
-          "sha256": "9510f7871eaa4771c5fa280730f3e2194d890c7de2c32fbfda857256100c6bf5",
-          "size": 157220,
+          "sha256": "9d9c1b098192a6df8d11214544fda37362d86e3cd98773e0776d8751a6884a06",
+          "size": 38318,
           "result": {
-            "sha1": "da2ca1443cb962b5dbefcef51e823b6595807695",
-            "crc32": "0AB6A265",
+            "sha1": "63b7a1f0ae3e5449d9b90ee59e63cc915327ed15",
+            "crc32": "EEAAA6A5",
             "size": 2097152
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man, the GS Ball) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), type-themed hackmons first-fight teams for every Gym Leader, the Elite Four, the Champion and Red at level 255 (GYMTEAMS), and in the Battle Tower generated hackmons opponents (FACILITYHACKMONS, LIVE) at the room's level, with your party still set to the room's level (FACILITY255 in room mode) (untested)",
-          "published_in": "53c19ad92781"
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man, the GS Ball) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), type-themed hackmons first-fight teams for every Gym Leader, the Elite Four, the Champion and Red at level 255 (GYMTEAMS), and in the Battle Tower generated hackmons opponents (FACILITYHACKMONS, LIVE) at the room's level, with your party still set to the room's level (FACILITY255 in room mode) (untested) 2026-12-16: TMs are not used up.",
+          "published_in": "645d64b73a0f"
         }
       ],
       "notes": [
@@ -22683,35 +22683,35 @@
       "files": [
         {
           "path": "gen1_rgb_jp/Aka_UnNerf_English_from_translation.ips",
-          "sha256": "0b8380b9fefc1df34d6d11f19109a059489470206edcc1f2d0dfc04f27746844",
-          "size": 59777,
+          "sha256": "089a553f4f0c3cf7e26fb8692c27b9fcd2316845c230bacaf704df9b694c45b5",
+          "size": 60039,
           "result": {
-            "sha1": "152df22faa7de4e7814547420ada51e9b251af99",
-            "crc32": "27B70490",
+            "sha1": "595fc811d96ec3b29ab0f225fd8894c4535939eb",
+            "crc32": "87DDEDEB",
             "size": 1048576
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested)",
-          "published_in": null
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
+          "published_in": "645d64b73a0f"
         },
         {
           "path": "gen1_rgb_jp/bps/Aka_UnNerf_English_from_translation.bps",
-          "sha256": "6ff5cf712feab08cf07c51d5e34336ef75d0d8ead794f093ace05122bc7704c7",
-          "size": 25033,
+          "sha256": "eb6f6865436b998c7c791527412b0a9f9be65960391784f50ac3e4d101c73877",
+          "size": 25255,
           "result": {
-            "sha1": "152df22faa7de4e7814547420ada51e9b251af99",
-            "crc32": "27B70490",
+            "sha1": "595fc811d96ec3b29ab0f225fd8894c4535939eb",
+            "crc32": "87DDEDEB",
             "size": 1048576
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested)",
-          "published_in": null
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
+          "published_in": "645d64b73a0f"
         }
       ],
       "notes": [
@@ -22738,19 +22738,19 @@
       "files": [
         {
           "path": "gen1_rgb_jp/bps/Aka_UnNerf_English_from_USA_Red.bps",
-          "sha256": "71631b6214383e78326150601eae6d239fa05069df6eba448fbf0350bb95bce5",
-          "size": 173193,
+          "sha256": "65dab76b15e8369a055057c974c20744e7e01fb93ef96e7b5dae71c06371ece4",
+          "size": 173394,
           "result": {
-            "sha1": "152df22faa7de4e7814547420ada51e9b251af99",
-            "crc32": "27B70490",
+            "sha1": "595fc811d96ec3b29ab0f225fd8894c4535939eb",
+            "crc32": "87DDEDEB",
             "size": 1048576
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested)",
-          "published_in": null
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
+          "published_in": "645d64b73a0f"
         }
       ],
       "notes": [
@@ -22777,19 +22777,19 @@
       "files": [
         {
           "path": "gen1_rgb_jp/bps/Aka_UnNerf_English.bps",
-          "sha256": "9a6915c8ebb4fbbed48d0088099c4e46fc1043dd9c171d32389c09b847930d61",
-          "size": 264089,
+          "sha256": "d5549478fcae77b7b2ee73531158f9630b99fb14ec4c041631a3cd4a8fb71b92",
+          "size": 264246,
           "result": {
-            "sha1": "152df22faa7de4e7814547420ada51e9b251af99",
-            "crc32": "27B70490",
+            "sha1": "595fc811d96ec3b29ab0f225fd8894c4535939eb",
+            "crc32": "87DDEDEB",
             "size": 1048576
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested)",
-          "published_in": null
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
+          "published_in": "645d64b73a0f"
         }
       ],
       "notes": [
@@ -22816,35 +22816,35 @@
       "files": [
         {
           "path": "gen1_rgb_jp/Midori_UnNerf_English_from_translation.ips",
-          "sha256": "aa36bdb96d6b24f6194f4a97697cd7212916491bedd634ac3be60cd937c1a0d0",
-          "size": 70766,
+          "sha256": "ea6dbebda0298d56fed6bb6cbd2de22c106adf58cab1b2c7364d6aff20999b61",
+          "size": 70976,
           "result": {
-            "sha1": "d555d8d1a3003c6dcc52fe718bf9d655aca4be25",
-            "crc32": "E94AFB18",
+            "sha1": "a45e27388cca3c18054c7ce6b719a34cf2a1d9c3",
+            "crc32": "9AC15B94",
             "size": 1048576
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested)",
-          "published_in": null
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
+          "published_in": "645d64b73a0f"
         },
         {
           "path": "gen1_rgb_jp/bps/Midori_UnNerf_English_from_translation.bps",
-          "sha256": "67cfac50b282e7bdd479bf0ad00c46bd4b8237f17df5484863cc9526e6006e5e",
-          "size": 26966,
+          "sha256": "21a7ff875cc7fae2e11f12eb5f9f637da7bc7e2a08d784ce099b96fb54aa3b54",
+          "size": 27194,
           "result": {
-            "sha1": "d555d8d1a3003c6dcc52fe718bf9d655aca4be25",
-            "crc32": "E94AFB18",
+            "sha1": "a45e27388cca3c18054c7ce6b719a34cf2a1d9c3",
+            "crc32": "9AC15B94",
             "size": 1048576
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested)",
-          "published_in": null
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
+          "published_in": "645d64b73a0f"
         }
       ],
       "notes": [
@@ -22871,19 +22871,19 @@
       "files": [
         {
           "path": "gen1_rgb_jp/bps/Midori_UnNerf_English.bps",
-          "sha256": "eb5da5eba4396c4d97ebe35e5f58910b1470fa25a1be8d4e1668e5afe2f4f326",
-          "size": 264107,
+          "sha256": "85bf25cb0fb660b44a3bdd9869fb537238e1ec0051d8a2e5ef34f1ee1572dc96",
+          "size": 264264,
           "result": {
-            "sha1": "d555d8d1a3003c6dcc52fe718bf9d655aca4be25",
-            "crc32": "E94AFB18",
+            "sha1": "a45e27388cca3c18054c7ce6b719a34cf2a1d9c3",
+            "crc32": "9AC15B94",
             "size": 1048576
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested)",
-          "published_in": null
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
+          "published_in": "645d64b73a0f"
         }
       ],
       "notes": [
@@ -22910,19 +22910,19 @@
       "files": [
         {
           "path": "gen1_rgb_jp/bps/Midori_UnNerf_English_from_USA_Blue.bps",
-          "sha256": "609781df0b46fe66de0deadb6a3747ae00c6415b3d52106b78a4ac6475cf7cab",
-          "size": 177891,
+          "sha256": "e3a88816b4bd321984a53f96155cb708c6e3e37d69835c25b217cf1b28fecdff",
+          "size": 178092,
           "result": {
-            "sha1": "d555d8d1a3003c6dcc52fe718bf9d655aca4be25",
-            "crc32": "E94AFB18",
+            "sha1": "a45e27388cca3c18054c7ce6b719a34cf2a1d9c3",
+            "crc32": "9AC15B94",
             "size": 1048576
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested)",
-          "published_in": null
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
+          "published_in": "645d64b73a0f"
         }
       ],
       "notes": [
@@ -22949,35 +22949,35 @@
       "files": [
         {
           "path": "gen1_rgb_jp/Ao_UnNerf_English_from_translation.ips",
-          "sha256": "c9bbe2ee19abc5f5ee6d35958a4bf580d3b945029378d540b2bb023e257b9c17",
-          "size": 70731,
+          "sha256": "fe274ddc99eb1aff5c5df75fa90450fa59c1db7ed2b39cfb9e92e5698fc52eb4",
+          "size": 70941,
           "result": {
-            "sha1": "12ec44e28b6be3cd75ff5b530ea1aaed60ee45a1",
-            "crc32": "09A3B27E",
+            "sha1": "8cfe8ed20eb715ec10682fb1ccb4fb8133b45c89",
+            "crc32": "4FA42AEA",
             "size": 1048576
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested)",
-          "published_in": null
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
+          "published_in": "645d64b73a0f"
         },
         {
           "path": "gen1_rgb_jp/bps/Ao_UnNerf_English_from_translation.bps",
-          "sha256": "c710a060131e761bd4dfbf9e90e3e38a102e2f3b72d8fb459f3be9cfe770fc1a",
-          "size": 26984,
+          "sha256": "3f5824e16c42bb81782c9e06ad2f1c415ba7a0be7d7360bb70c28df6ffce44ec",
+          "size": 27204,
           "result": {
-            "sha1": "12ec44e28b6be3cd75ff5b530ea1aaed60ee45a1",
-            "crc32": "09A3B27E",
+            "sha1": "8cfe8ed20eb715ec10682fb1ccb4fb8133b45c89",
+            "crc32": "4FA42AEA",
             "size": 1048576
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested)",
-          "published_in": null
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
+          "published_in": "645d64b73a0f"
         }
       ],
       "notes": [
@@ -23004,19 +23004,19 @@
       "files": [
         {
           "path": "gen1_rgb_jp/bps/Ao_UnNerf_English.bps",
-          "sha256": "a7e544c5d230ad1c2e5bbf7dde4da03a588b9cab10c8cd08015600fd63f4a2a9",
-          "size": 250723,
+          "sha256": "38e9da2035ea42ecbd7b9888575f069f9e5e186b84680e9a64e5d6dea9e14284",
+          "size": 250889,
           "result": {
-            "sha1": "12ec44e28b6be3cd75ff5b530ea1aaed60ee45a1",
-            "crc32": "09A3B27E",
+            "sha1": "8cfe8ed20eb715ec10682fb1ccb4fb8133b45c89",
+            "crc32": "4FA42AEA",
             "size": 1048576
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested)",
-          "published_in": null
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
+          "published_in": "645d64b73a0f"
         }
       ],
       "notes": [
@@ -23043,19 +23043,19 @@
       "files": [
         {
           "path": "gen1_rgb_jp/bps/Ao_UnNerf_English_from_USA_Blue.bps",
-          "sha256": "9ddaa1b27725eaeb453a49dae611bd1cf3ecc76e2b9872103632b70d990e4a81",
-          "size": 99925,
+          "sha256": "158783218de4161e5a71adf309e635e618069e006d56de948ef58e92f870b608",
+          "size": 100123,
           "result": {
-            "sha1": "12ec44e28b6be3cd75ff5b530ea1aaed60ee45a1",
-            "crc32": "09A3B27E",
+            "sha1": "8cfe8ed20eb715ec10682fb1ccb4fb8133b45c89",
+            "crc32": "4FA42AEA",
             "size": 1048576
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested)",
-          "published_in": null
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
+          "published_in": "645d64b73a0f"
         }
       ],
       "notes": [
@@ -23082,35 +23082,35 @@
       "files": [
         {
           "path": "gen1_yellow_jp/Pikachu_UnNerf.ips",
-          "sha256": "56c9dbed7ae69e1a82e405ac8ed57a1eef74be41b8ff27a9d1d792308926d17d",
-          "size": 80775,
+          "sha256": "7e949d5c01298cfc41b3eb23831b32a48734dc3e6efeb0245c523b2e4a465f05",
+          "size": 81036,
           "result": {
-            "sha1": "ebade8d34dba88dd07fe1ea3963eb9e0ae8d39ff",
-            "crc32": "E454888A",
+            "sha1": "cba63cb827622aff8c7601f5a6773425f9ac3c9f",
+            "crc32": "F2DB854B",
             "size": 2097152
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested)",
-          "published_in": null
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
+          "published_in": "645d64b73a0f"
         },
         {
           "path": "gen1_yellow_jp/bps/Pikachu_UnNerf.bps",
-          "sha256": "40f310926e0c5f0a1ef782df0590e54ac95d0f3cf8b7a7067d89a140aff53653",
-          "size": 24057,
+          "sha256": "4b319be3c7002fcdb16501cb5330cc27fb9612bf2e0a4a15fef12492197be43d",
+          "size": 24281,
           "result": {
-            "sha1": "ebade8d34dba88dd07fe1ea3963eb9e0ae8d39ff",
-            "crc32": "E454888A",
+            "sha1": "cba63cb827622aff8c7601f5a6773425f9ac3c9f",
+            "crc32": "F2DB854B",
             "size": 2097152
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested)",
-          "published_in": null
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
+          "published_in": "645d64b73a0f"
         }
       ],
       "notes": [
@@ -23137,35 +23137,35 @@
       "files": [
         {
           "path": "gen1_yellow_jp/Pikachu11_UnNerf.ips",
-          "sha256": "73502c17ce4eb627f8e2ff164f7e2ee3c0bbc5c673f1df8b38ffa11ce184afa2",
-          "size": 80776,
+          "sha256": "f134b116c4cdc8cb4f0eb001c59e839b6bd01674e8e05de1ccf34e31f93a0484",
+          "size": 81037,
           "result": {
-            "sha1": "f6975b6d24f3d806e77bb01ea6e853b459b6be2c",
-            "crc32": "E8992824",
+            "sha1": "34ad103f78ba3abf4ca67618ce4bb1563efdadda",
+            "crc32": "AD0A0830",
             "size": 2097152
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested)",
-          "published_in": null
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
+          "published_in": "645d64b73a0f"
         },
         {
           "path": "gen1_yellow_jp/bps/Pikachu11_UnNerf.bps",
-          "sha256": "1315ed5822576f3c8f11d5b38fb00a7041817537ed703fd35c9542739ddac86a",
-          "size": 24055,
+          "sha256": "5fc8eba675550d992187858c0b2d9823fb631a348e8bcb28d2ed9614c3660cad",
+          "size": 24279,
           "result": {
-            "sha1": "f6975b6d24f3d806e77bb01ea6e853b459b6be2c",
-            "crc32": "E8992824",
+            "sha1": "34ad103f78ba3abf4ca67618ce4bb1563efdadda",
+            "crc32": "AD0A0830",
             "size": 2097152
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested)",
-          "published_in": null
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
+          "published_in": "645d64b73a0f"
         }
       ],
       "notes": [
@@ -23192,35 +23192,35 @@
       "files": [
         {
           "path": "gen1_yellow_jp/Pikachu12_UnNerf.ips",
-          "sha256": "ee9caa90b94d257ac868a3a4660b295aa3d1e2dfe99247247f342e13ff5a8d0a",
-          "size": 80776,
+          "sha256": "6da8411fa4abe6e224a0d4f6ccd21a6e327962a0a85e307ef0128878a06323eb",
+          "size": 81037,
           "result": {
-            "sha1": "8b5f53d81365ccef57872f4325535c0c81b759bc",
-            "crc32": "F31E3F9D",
+            "sha1": "282d18c22f0abef60229520caed4f3fbf8c38043",
+            "crc32": "C5486BD9",
             "size": 2097152
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested)",
-          "published_in": null
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
+          "published_in": "645d64b73a0f"
         },
         {
           "path": "gen1_yellow_jp/bps/Pikachu12_UnNerf.bps",
-          "sha256": "3223a05856d4edf18c5e97145804b153ebea6b9bf8e568098176230c3a5f27eb",
-          "size": 24056,
+          "sha256": "eb82e4b3c272fb9810fee86f9be98ca52efd399b825886bad0632388d06c5c53",
+          "size": 24280,
           "result": {
-            "sha1": "8b5f53d81365ccef57872f4325535c0c81b759bc",
-            "crc32": "F31E3F9D",
+            "sha1": "282d18c22f0abef60229520caed4f3fbf8c38043",
+            "crc32": "C5486BD9",
             "size": 2097152
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested)",
-          "published_in": null
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
+          "published_in": "645d64b73a0f"
         }
       ],
       "notes": [
@@ -23247,35 +23247,35 @@
       "files": [
         {
           "path": "gen1_yellow_jp/Pikachu13_UnNerf.ips",
-          "sha256": "e72976a6994352d0870321a7710268fabf402f0b2efc5bb51cae75cf0d054504",
-          "size": 78611,
+          "sha256": "148682bed8d25bcd1fead7e8a241fcec2dd188ed00733f9f61c097c6d65d59c4",
+          "size": 78872,
           "result": {
-            "sha1": "aa50b913a41d85a8cfa9521909ae98f7a01d05df",
-            "crc32": "5AAC3B61",
+            "sha1": "4d85be337b4a868c3764f2cc8f410b46ff3763e1",
+            "crc32": "B5F43357",
             "size": 1048576
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested)",
-          "published_in": null
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
+          "published_in": "645d64b73a0f"
         },
         {
           "path": "gen1_yellow_jp/bps/Pikachu13_UnNerf.bps",
-          "sha256": "255c1281ac8ed21dda36e064a52de047d5997d962f0300e67259c919c11e69fb",
-          "size": 23957,
+          "sha256": "1344dbcf35785efcefa3b411ba43de66abaa1b24b2b43224066ddcdc560a4428",
+          "size": 24177,
           "result": {
-            "sha1": "aa50b913a41d85a8cfa9521909ae98f7a01d05df",
-            "crc32": "5AAC3B61",
+            "sha1": "4d85be337b4a868c3764f2cc8f410b46ff3763e1",
+            "crc32": "B5F43357",
             "size": 1048576
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested)",
-          "published_in": null
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
+          "published_in": "645d64b73a0f"
         }
       ],
       "notes": [
@@ -23302,35 +23302,35 @@
       "files": [
         {
           "path": "gen1_rgb_jp/Midori_UnNerf.ips",
-          "sha256": "c58eed75be55bb18b3969a45a060f50b6160f06671235f71b704fb3afe7f30d1",
-          "size": 18086,
+          "sha256": "7f9a05c5f8019b07387596620997cd8b1e80cac5064506ac8d49fb38fa101f03",
+          "size": 18376,
           "result": {
-            "sha1": "43ca8fe846a1d8ac3391cd185cfdb059463676a3",
-            "crc32": "8B49BA93",
+            "sha1": "29a8577104925069db6c474de39568b3f2063b79",
+            "crc32": "EE41195E",
             "size": 1048576
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf default, Japanese text (form A byte patches over build 13 with catch every Pokemon), plus LEVEL255, REMATCH (ladder 100/100/150/200/250/255, then 255) and the type-themed Hackmons gym teams, ported by hand on 2026-12-08. Trading with yourself and the audit items are not in this form (untested)",
-          "published_in": null
+          "description": "Un-Nerf default, Japanese text (form A byte patches over build 13 with catch every Pokemon), plus LEVEL255, REMATCH (ladder 100/100/150/200/250/255, then 255) and the type-themed Hackmons gym teams, ported by hand on 2026-12-08. Trading with yourself and the audit items are not in this form (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
+          "published_in": "645d64b73a0f"
         },
         {
           "path": "gen1_rgb_jp/bps/Midori_UnNerf.bps",
-          "sha256": "4ce0d2f5c0fa4b5cd487454a103924fa40db4c85806aa8e92b58dce1e5ef84e6",
-          "size": 15161,
+          "sha256": "d3a620299eaa4e2d66a458c4434e5bfcaaa103cbb003696d1386976b340e3591",
+          "size": 15413,
           "result": {
-            "sha1": "43ca8fe846a1d8ac3391cd185cfdb059463676a3",
-            "crc32": "8B49BA93",
+            "sha1": "29a8577104925069db6c474de39568b3f2063b79",
+            "crc32": "EE41195E",
             "size": 1048576
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf default, Japanese text (form A byte patches over build 13 with catch every Pokemon), plus LEVEL255, REMATCH (ladder 100/100/150/200/250/255, then 255) and the type-themed Hackmons gym teams, ported by hand on 2026-12-08. Trading with yourself and the audit items are not in this form (untested)",
-          "published_in": null
+          "description": "Un-Nerf default, Japanese text (form A byte patches over build 13 with catch every Pokemon), plus LEVEL255, REMATCH (ladder 100/100/150/200/250/255, then 255) and the type-themed Hackmons gym teams, ported by hand on 2026-12-08. Trading with yourself and the audit items are not in this form (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
+          "published_in": "645d64b73a0f"
         }
       ],
       "notes": [
@@ -23357,35 +23357,35 @@
       "files": [
         {
           "path": "gen1_rgb_jp/Ao_UnNerf.ips",
-          "sha256": "10daba8b0801e5b7fad4c8efb3880c87cff050f4ed8c49f0e105d7cff81f24db",
-          "size": 18107,
+          "sha256": "9d6dd56a075e1c501840dac33fec14664d87bcf5b8a07163b57335c5dcbb6185",
+          "size": 18397,
           "result": {
-            "sha1": "e18d082a798fa4eef856c341a20603cf109cbe77",
-            "crc32": "BDEA9BE8",
+            "sha1": "9f1623102a5f18a0f9737ec7c760ea884c668858",
+            "crc32": "316AC2D3",
             "size": 1048576
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf default, Japanese text (form A byte patches over build 13 with catch every Pokemon), plus LEVEL255, REMATCH (ladder 100/100/150/200/250/255, then 255) and the type-themed Hackmons gym teams, ported by hand on 2026-12-08. Trading with yourself and the audit items are not in this form (untested)",
-          "published_in": null
+          "description": "Un-Nerf default, Japanese text (form A byte patches over build 13 with catch every Pokemon), plus LEVEL255, REMATCH (ladder 100/100/150/200/250/255, then 255) and the type-themed Hackmons gym teams, ported by hand on 2026-12-08. Trading with yourself and the audit items are not in this form (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
+          "published_in": "645d64b73a0f"
         },
         {
           "path": "gen1_rgb_jp/bps/Ao_UnNerf.bps",
-          "sha256": "f173c37b970cc9bbed4ba404038ca5a0a048309337408c9e68b4043e1182bef6",
-          "size": 15167,
+          "sha256": "9854b5ccd4228d03454985304ad0cb4659ac7e1ec9b1cfd8fc4a7be38953a7b6",
+          "size": 15420,
           "result": {
-            "sha1": "e18d082a798fa4eef856c341a20603cf109cbe77",
-            "crc32": "BDEA9BE8",
+            "sha1": "9f1623102a5f18a0f9737ec7c760ea884c668858",
+            "crc32": "316AC2D3",
             "size": 1048576
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf default, Japanese text (form A byte patches over build 13 with catch every Pokemon), plus LEVEL255, REMATCH (ladder 100/100/150/200/250/255, then 255) and the type-themed Hackmons gym teams, ported by hand on 2026-12-08. Trading with yourself and the audit items are not in this form (untested)",
-          "published_in": null
+          "description": "Un-Nerf default, Japanese text (form A byte patches over build 13 with catch every Pokemon), plus LEVEL255, REMATCH (ladder 100/100/150/200/250/255, then 255) and the type-themed Hackmons gym teams, ported by hand on 2026-12-08. Trading with yourself and the audit items are not in this form (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
+          "published_in": "645d64b73a0f"
         }
       ],
       "notes": [
@@ -23412,35 +23412,35 @@
       "files": [
         {
           "path": "gen1_rgb_jp/Aka_UnNerf.ips",
-          "sha256": "60c5751df0485a9c624bbe0a4957383591f1b6c98e3d48a5ead3d22ecfcbb5e0",
-          "size": 18105,
+          "sha256": "46c1c3c04cd36d943565c9a3463cbf5d4ba4ba58d43def589cc0e5cbc930c7eb",
+          "size": 18395,
           "result": {
-            "sha1": "735d039294592e4ffd85cf42326e4d33cb738a27",
-            "crc32": "1499A187",
+            "sha1": "25832d8a7ed54a9a99bc0a4f7d23411509a0405b",
+            "crc32": "C6543CEF",
             "size": 1048576
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf default, Japanese text (form A byte patches over build 13 with catch every Pokemon), plus trading with yourself, the event delivery man, LEVEL255, REMATCH (ladder 100/100/150/200/250/255, then 255) and the type-themed Hackmons gym teams, built on 2026-12-09 (untested)",
-          "published_in": null
+          "description": "Un-Nerf default, Japanese text (form A byte patches over build 13 with catch every Pokemon), plus trading with yourself, the event delivery man, LEVEL255, REMATCH (ladder 100/100/150/200/250/255, then 255) and the type-themed Hackmons gym teams, built on 2026-12-09 (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
+          "published_in": "645d64b73a0f"
         },
         {
           "path": "gen1_rgb_jp/bps/Aka_UnNerf.bps",
-          "sha256": "1fe7581b74be155c641b4d8d6303be6aa5fbbd5702a242d179a822833d96eb4f",
-          "size": 15190,
+          "sha256": "5196795b55b8e2d1954fef243de4ba832ecebec7f8e2e1fefe4751b0110a7bff",
+          "size": 15442,
           "result": {
-            "sha1": "735d039294592e4ffd85cf42326e4d33cb738a27",
-            "crc32": "1499A187",
+            "sha1": "25832d8a7ed54a9a99bc0a4f7d23411509a0405b",
+            "crc32": "C6543CEF",
             "size": 1048576
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf default, Japanese text (form A byte patches over build 13 with catch every Pokemon), plus trading with yourself, the event delivery man, LEVEL255, REMATCH (ladder 100/100/150/200/250/255, then 255) and the type-themed Hackmons gym teams, built on 2026-12-09 (untested)",
-          "published_in": null
+          "description": "Un-Nerf default, Japanese text (form A byte patches over build 13 with catch every Pokemon), plus trading with yourself, the event delivery man, LEVEL255, REMATCH (ladder 100/100/150/200/250/255, then 255) and the type-themed Hackmons gym teams, built on 2026-12-09 (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
+          "published_in": "645d64b73a0f"
         }
       ],
       "notes": [
@@ -23467,29 +23467,29 @@
       "files": [
         {
           "path": "gen4_dp/Diamond_UnNerf.xdelta",
-          "sha256": "9af103e8d390692bfebee727059834b1339c5762596524b9a04243bf67902c5e",
-          "size": 883496,
+          "sha256": "7b12828fcb42281d93dbe51a4717de015830e1b7b6a2a43a0d482cc15868f1b9",
+          "size": 883522,
           "target": "rom",
           "format": "xdelta3",
           "result": {
-            "sha1": "9b557dc98075987fd17c090a7d9afb9726e243ff",
-            "crc32": "E7B96D2F",
+            "sha1": "eb9632cd158994cc03c610c9e3efdf3261aad09d",
+            "crc32": "1BF3C2A1",
             "size": 67108864
           },
-          "published_in": null
+          "published_in": "645d64b73a0f"
         },
         {
           "path": "gen4_dp/bps/Diamond_UnNerf.bps",
-          "sha256": "8f3a84cd3897093c645a8982f6be303bdfa7cdc75cf78583cf36f3b9c6a26e2f",
-          "size": 1098302,
+          "sha256": "ebdc33898d86db20ebc74dfc53fd5a6be7afd395a0b9f94fd79ca54ed021aed0",
+          "size": 1098411,
           "target": "rom",
           "format": "bps",
           "result": {
-            "sha1": "9b557dc98075987fd17c090a7d9afb9726e243ff",
-            "crc32": "E7B96D2F",
+            "sha1": "eb9632cd158994cc03c610c9e3efdf3261aad09d",
+            "crc32": "1BF3C2A1",
             "size": 67108864
           },
-          "published_in": null
+          "published_in": "645d64b73a0f"
         }
       ],
       "notes": "One unified Un-Nerf default (2026-12-08, untested in play): Un-Nerf, take every choice, trade with yourself, catch every Pokemon, post-game rebuilt from source, PC event delivery, LEVEL255 and EVTOTAL (510 bypass), FACILITY255, FACILITYHACKMONS and REMATCH (LIVE, level ladder 100/100/150/200/250/255), and type-themed Hackmons gym teams for the first fight. Built by block-sources/nds-gen4-5/builders/unified/dp.py; every feature is a STEPS line. Older add-ons and drafts are in the game folder's history/.",
@@ -23513,29 +23513,29 @@
       "files": [
         {
           "path": "gen4_dp/Pearl_UnNerf.xdelta",
-          "sha256": "532f5f645e12c86c52f447c0c142ed1223dcf65dc94f8bd35525eefd81b4a354",
-          "size": 883693,
+          "sha256": "79efee621c3cb3187058a8ea65255284bc29e1e2c1e3439f6e3bf2b2f77764e2",
+          "size": 883702,
           "target": "rom",
           "format": "xdelta3",
           "result": {
-            "sha1": "8b78eb3f0f7db463cfb4d822329353cfacbf9652",
-            "crc32": "685E144A",
+            "sha1": "cf264cb8e05f5ba25fa5200a11b90e3f5a016f45",
+            "crc32": "20336525",
             "size": 67108864
           },
-          "published_in": null
+          "published_in": "645d64b73a0f"
         },
         {
           "path": "gen4_dp/bps/Pearl_UnNerf.bps",
-          "sha256": "346d39c340c9aeca5bb1146601535e647cc90b310d2dd5c7e8cf19939f06f283",
-          "size": 1098291,
+          "sha256": "b5b15d3550390302121d6243f216164f6632be79dea56cc8975c3c9c1d2538af",
+          "size": 1098442,
           "target": "rom",
           "format": "bps",
           "result": {
-            "sha1": "8b78eb3f0f7db463cfb4d822329353cfacbf9652",
-            "crc32": "685E144A",
+            "sha1": "cf264cb8e05f5ba25fa5200a11b90e3f5a016f45",
+            "crc32": "20336525",
             "size": 67108864
           },
-          "published_in": null
+          "published_in": "645d64b73a0f"
         }
       ],
       "notes": "One unified Un-Nerf default (2026-12-08, untested in play): Un-Nerf, take every choice, trade with yourself, catch every Pokemon, post-game rebuilt from source, PC event delivery, LEVEL255 and EVTOTAL (510 bypass), FACILITY255, FACILITYHACKMONS and REMATCH (LIVE, level ladder 100/100/150/200/250/255), and type-themed Hackmons gym teams for the first fight. Built by block-sources/nds-gen4-5/builders/unified/dp.py; every feature is a STEPS line. Older add-ons and drafts are in the game folder's history/.",
@@ -23559,42 +23559,42 @@
       "files": [
         {
           "path": "gen4_platinum/Platinum_UnNerf_Full.xdelta",
-          "sha256": "67dedb80a2f41054cfbf666ac923f329bd75893fae070dc1d608375845042a0f",
-          "size": 1308434,
+          "sha256": "ab2bec54671c3d7bd6e51ece1c74f1b104ac9f5a6fa5f0851d08fe3873381e28",
+          "size": 1323744,
           "target": "rom",
           "format": "xdelta3",
           "result": {
-            "sha1": "2bfb49df828b9e6ab2d154a932a8c58ef3849672",
-            "crc32": "6FF8D0E1",
+            "sha1": "aae801935a3968ba57a5e880657961bd9cc29c0e",
+            "crc32": "A2E14A04",
             "size": 134217728
           },
-          "published_in": "53c19ad92781"
+          "published_in": "645d64b73a0f"
         },
         {
           "path": "gen4_platinum/bps/Platinum_UnNerf_Full.nocomp.xdelta",
-          "sha256": "e1f09bb442e3c6902f7bb9dd91145f319a1944aa3f173c030929b5567100c46e",
-          "size": 1511579,
+          "sha256": "f46eb830a01c1b50a9bf039902ae7ff9963fd1495980bfdbc0c37c60dc9159e9",
+          "size": 1455587,
           "target": "rom",
           "format": "xdelta3-nocomp",
           "result": {
-            "sha1": "2bfb49df828b9e6ab2d154a932a8c58ef3849672",
-            "crc32": "6FF8D0E1",
+            "sha1": "aae801935a3968ba57a5e880657961bd9cc29c0e",
+            "crc32": "A2E14A04",
             "size": 134217728
           },
-          "published_in": "53c19ad92781"
+          "published_in": "645d64b73a0f"
         },
         {
           "path": "gen4_platinum/bps/Platinum_UnNerf_Full.bps",
-          "sha256": "736d4a71c07e9516f82c02a6496f0ce9a555cce7965641f83de4595c8e295351",
-          "size": 7233382,
+          "sha256": "61b1ae10f71ac557b8ae80e2448cc9ad1050e9aa23512e2b88d5e7bc3ab50b9f",
+          "size": 7235021,
           "target": "rom",
           "format": "bps",
           "result": {
-            "sha1": "2bfb49df828b9e6ab2d154a932a8c58ef3849672",
-            "crc32": "6FF8D0E1",
+            "sha1": "aae801935a3968ba57a5e880657961bd9cc29c0e",
+            "crc32": "A2E14A04",
             "size": 134217728
           },
-          "published_in": "53c19ad92781"
+          "published_in": "645d64b73a0f"
         }
       ],
       "notes": "One unified Un-Nerf default (2026-12-08, untested in play): Un-Nerf, take every choice, trade with yourself, catch every Pokemon, post-game rebuilt from source, PC event delivery, LEVEL255 and EVTOTAL (510 bypass), FACILITY255, FACILITYHACKMONS and REMATCH (LIVE, level ladder 100/100/150/200/250/255), and type-themed Hackmons gym teams for the first fight. Built by block-sources/nds-gen4-5/builders/unified/pt.py; every feature is a STEPS line. Older add-ons and drafts are in the game folder's history/. Keyed to the owner's dump c5072bf5; gen4_platinum/bps/Platinum_UnNerf_Full.rev0.bps gives the same ROM from No-Intro rev 0 (ce81046e). Rev 1 unsupported.",
@@ -23618,29 +23618,29 @@
       "files": [
         {
           "path": "gen4_hgss/HeartGold_UnNerf.xdelta",
-          "sha256": "603a8ee41f598314c1bb4f4cb2bbce21f2651cebf12363bcee5dc939672fba4b",
-          "size": 840779,
+          "sha256": "29b243f007988c2dcd9a72c19b68357ed3ed190b5fb0cc46c5a07d69b3b69983",
+          "size": 931037,
           "target": "rom",
           "format": "xdelta3",
           "result": {
-            "sha1": "84a16537f2ddf23abf306c93443017e42dd51e38",
-            "crc32": "F13BA595",
+            "sha1": "b2995a81c07cdea2bc825ad017881afc787954ce",
+            "crc32": "98B08B85",
             "size": 134217728
           },
-          "published_in": null
+          "published_in": "645d64b73a0f"
         },
         {
           "path": "gen4_hgss/HeartGold_UnNerf.bps",
-          "sha256": "f17cef94a7f30de3ab68323394823572f563cefdf06a9588f6297b7ed093f93a",
-          "size": 1219553,
+          "sha256": "4609f6e5a4634a88ec5b53d9d6049e93853c71f04e4ad0581b3b4a30b34833bb",
+          "size": 1366569,
           "target": "rom",
           "format": "bps",
           "result": {
-            "sha1": "84a16537f2ddf23abf306c93443017e42dd51e38",
-            "crc32": "F13BA595",
+            "sha1": "b2995a81c07cdea2bc825ad017881afc787954ce",
+            "crc32": "98B08B85",
             "size": 134217728
           },
-          "published_in": null
+          "published_in": "645d64b73a0f"
         }
       ],
       "notes": "One unified Un-Nerf default (2026-12-08, untested in play): Un-Nerf, take every choice, trade with yourself, catch every Pokemon, post-game rebuilt from source, PC event delivery, LEVEL255 and EVTOTAL (510 bypass), FACILITY255, FACILITYHACKMONS and REMATCH (LIVE, level ladder 100/100/150/200/250/255), and type-themed Hackmons gym teams for the first fight. Built by block-sources/nds-gen4-5/builders/unified/hgss.py; every feature is a STEPS line. Older add-ons and drafts are in the game folder's history/.",
@@ -23664,29 +23664,29 @@
       "files": [
         {
           "path": "gen4_hgss/SoulSilver_UnNerf.xdelta",
-          "sha256": "13c3508e08e3f838a6a5d8b0313f68568d77a0bb07576c324a0e2f64b51bd4ae",
-          "size": 874284,
+          "sha256": "d89ecb5b33236c87f84093a97aa752e80d206f0270f947f95a2fefeb3ccfe4a2",
+          "size": 912588,
           "target": "rom",
           "format": "xdelta3",
           "result": {
-            "sha1": "d89fc25198a3fa999b6d65aaae7beee5456a46c4",
-            "crc32": "3750B524",
+            "sha1": "aed5e10ae31a4a2eebbca5d72e3dd0f1230ca046",
+            "crc32": "963DBEA7",
             "size": 134217728
           },
-          "published_in": null
+          "published_in": "645d64b73a0f"
         },
         {
           "path": "gen4_hgss/SoulSilver_UnNerf.bps",
-          "sha256": "27f797eae9471683aeb2a18d7e7cbcfadf62d144dbaf7f6451adddacc4101c38",
-          "size": 1272771,
+          "sha256": "4170145a0ddba322612553f4267f7b87da638792a29df29a8fe5c6a90232cf30",
+          "size": 1372258,
           "target": "rom",
           "format": "bps",
           "result": {
-            "sha1": "d89fc25198a3fa999b6d65aaae7beee5456a46c4",
-            "crc32": "3750B524",
+            "sha1": "aed5e10ae31a4a2eebbca5d72e3dd0f1230ca046",
+            "crc32": "963DBEA7",
             "size": 134217728
           },
-          "published_in": null
+          "published_in": "645d64b73a0f"
         }
       ],
       "notes": "One unified Un-Nerf default (2026-12-08, untested in play): Un-Nerf, take every choice, trade with yourself, catch every Pokemon, post-game rebuilt from source, PC event delivery, LEVEL255 and EVTOTAL (510 bypass), FACILITY255, FACILITYHACKMONS and REMATCH (LIVE, level ladder 100/100/150/200/250/255), and type-themed Hackmons gym teams for the first fight. Built by block-sources/nds-gen4-5/builders/unified/hgss.py; every feature is a STEPS line. Older add-ons and drafts are in the game folder's history/.",
@@ -24211,7 +24211,7 @@
       ]
     }
   ],
-  "published_main": "24fb21daca24",
+  "published_main": "645d64b73a0f",
   "rows_note": "2026-10-24 (S8-27-c): the FireRed and LeafGreen rev 0 rows (3 files each) added from the hack-unnerf patch files; they are not on compendium main, so published_in is null and the app lists them as waiting for GIGA (no switch) until the compendium is published and mark-published.py runs again.",
   "draft_note": "2026-12-02 (v104 quant6 merge 6): 218 post-game and draft entries (868 files) from the unc-gbjp work folders, all published_in null; the newest build of each game comes first and every earlier build stays, so an image patched with it is still recognised; the level 255 and EV total builds (48 entries in folders named postgame-untested/caps, and 144 files with a caps feature inside the Gens 6-7 entries) come after every other draft and are never the recommended pick, so the pick for a clean game is unchanged; the Space World files live under gen2_spaceworld/postgame-untested. Left out: NovaSun q7 (azahar-mods/all/hack-NovaSun/0004000000164800): the hack ships the clean game's code (S v1.0), so it gets no entry of its own and the clean game's entries describe its files byte for byte: exefs/code.ips is a row of Pokemon Sun post-game v1.0 (untested); romfs_ext/a/0/9/2.bps is a row of Pokemon Sun post-game v1.0 (untested); UmbraMoon q7 (azahar-mods/all/hack-UmbraMoon/0004000000175E00): the hack ships the clean game's code (M v1.0), so it gets no entry of its own and the clean game's entries describe its files byte for byte: exefs/code.ips is a row of Pokemon Moon post-game v1.0 (untested); romfs_ext/a/0/9/2.bps is a row of Pokemon Moon post-game v1.0 (untested); SupernovaSun q7 (azahar-mods/all/hack-SupernovaSun/00040000001B5000): the hack ships the clean game's code (US v1.0), so it gets no entry of its own and the clean game's entries describe its files byte for byte: exefs/code.ips is a row of Pokemon Ultra Sun post-game v1.0 (untested); romfs_ext-for-v1.0/a/0/9/2.bps is a row of Pokemon Ultra Sun post-game v1.0 (untested); romfs_ext/a/0/9/2.bps is a row of Pokemon Ultra Sun post-game v1.2 (untested); PenumbraMoon q7 (azahar-mods/all/hack-PenumbraMoon/00040000001B5100): the hack ships the clean game's code (UM v1.0), so it gets no entry of its own and the clean game's entries describe its files byte for byte: exefs/code.ips is a row of Pokemon Ultra Moon post-game v1.0 (untested); romfs_ext-for-v1.0/a/0/9/2.bps is a row of Pokemon Ultra Moon post-game v1.0 (untested); romfs_ext/a/0/9/2.bps is a row of Pokemon Ultra Moon post-game v1.2 (untested)",
   "wave3_note": "2026-12-08 (UNC wave 3 item 11): 6 untested entries (34 files): the Un-Nerf ported to the Ultra Sun / Ultra Moon v1.2 update (Supernova Sun / Penumbra Moon), and the OR/AS set for Rising Ruby, Rutile Ruby, Sinking Sapphire and Star Sapphire; published_in null.",
@@ -24219,5 +24219,6 @@
   "takeall_gen6_note": "2026-12-08 (take-all Gen 6): untested catch-every entries for X/Y (1.0 and 1.5) and Omega Ruby/Alpha Sapphire, published_in null; the OR/AS Un-Nerf entries' all/exefs/code rows re-hashed (they now carry the catch-every hooks).",
   "takeall_gen7_choices_note": "2026-12-08 (take-all Gen 7 choices): Hala starters in Sun/Moon/US/UM (a/0/9/2 and the zone archive grow; complete_unnerf.py rebuilds the RomFS), published_in null, untested.",
   "takeall_gen6_selftrade_note": "2026-12-08 (take-all Gen 6 trade with yourself): untested; X/Y 1.0 and 1.5 and OR/AS catch-every entries gain all/romfs_ext/DllField.cro and story-text rows, their a/0/1/2 or a/0/1/3 rows re-hashed; published_in null.",
-  "unify_g45_note": "2026-12-08 (unify Gen 4-5): every Gen 4-5 and Gen 4-5 hack entry replaced by one default row per game (79 old rows removed); old add-ons, post-game, caps and delivery files moved to each game folder's history/; published_in null, untested in play."
+  "unify_g45_note": "2026-12-08 (unify Gen 4-5): every Gen 4-5 and Gen 4-5 hack entry replaced by one default row per game (79 old rows removed); old add-ons, post-game, caps and delivery files moved to each game folder's history/; published_in null, untested in play.",
+  "unc_20261216_note": "2026-12-16: the 61 default rows of Gen 1 to Gen 4 (Red, Blue, Yellow, the English Red/Green/Blue translations, Japanese Yellow r0-r3, Aka, Midori, Ao, Gold, Silver, Crystal 1.0 and 1.1, Ruby, Sapphire, Emerald, FireRed, LeafGreen, Diamond, Pearl, Platinum, HeartGold, SoulSilver) re-hashed to the files of 645d64b73a0f: TMs are not used up, and in Gen 1 the Pokemon Tower Marowak can be caught. Each patch was applied to its clean dump and gave the result listed."
 }
