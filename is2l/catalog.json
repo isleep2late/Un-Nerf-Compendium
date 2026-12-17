@@ -930,7 +930,7 @@
             "crc32": "482b7af2"
           },
           "description": "Exheader for the LIVE generator region (larger .bss) that this set's code patch needs (Azahar)",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/Battle.cro.ips",
@@ -1095,7 +1095,7 @@
           "format": "bps",
           "feature": "all",
           "description": "Global scripts: Hala's other two starters, both fossil sets, trade with yourself, and the REMATCH hooks at every trainer battle (after the Champion)",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5000/all/romfs_ext/a/0/3/0.bps",
@@ -1425,7 +1425,7 @@
           "format": "bps",
           "feature": "all",
           "description": "Zone archive: catch every Pokemon encounters, Hala, the post-game zone edit and the REMATCH hooks",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5000/all/exefs/code.ips",
@@ -1441,7 +1441,7 @@
           "feature": "all",
           "exclusive_group": null,
           "description": "The unified default: Un-Nerf, catch every Pokemon, Hala's other two starters, both fossil sets at the seller, trade with yourself, the post-game (variant all: legendaries and roamers come back after the Champion, Magearna and Partner Cap Pikachu QR gates open), LEVEL255 (levels to 255), EVTOTAL (no 510 EV total), FACILITY255 and FACILITYHACKMONS LIVE (Battle Tree opponents at 255 with generated hackmons sets), REMATCH LIVE (after the Champion, captains, kahunas, the Elite Four and the Champion rebattle; tier = min(won rematches, 5): levels 100, 100, 150, 200, 250, 255, then 255) and the MultiBot type-themed hackmons first-fight teams for captains, kahunas, the Elite Four and the Champion (level 255). One code patch: every code change of the set is in it, and the LIVE region makes it longer than the retail .code (needs this set's exheader)",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5000/all/luma/exheader.bin.bps",
@@ -1462,7 +1462,7 @@
             "crc32": "482b7af2"
           },
           "description": "The same exheader change in Luma's layout (data segment grown); for Luma layeredfs only",
-          "published_in": null
+          "published_in": "a1115687278d"
         }
       ],
       "notes": [
@@ -2203,7 +2203,7 @@
             "crc32": "858ea0ba"
           },
           "description": "Exheader for the LIVE generator region (larger .bss) that this set's code patch needs (Azahar)",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/Battle.cro.ips",
@@ -2368,7 +2368,7 @@
           "format": "bps",
           "feature": "all",
           "description": "Global scripts: Hala's other two starters, both fossil sets, trade with yourself, and the REMATCH hooks at every trainer battle (after the Champion)",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5100/all/romfs_ext/a/0/3/0.bps",
@@ -2698,7 +2698,7 @@
           "format": "bps",
           "feature": "all",
           "description": "Zone archive: catch every Pokemon encounters, Hala, the post-game zone edit and the REMATCH hooks",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5100/all/exefs/code.ips",
@@ -2714,7 +2714,7 @@
           "feature": "all",
           "exclusive_group": null,
           "description": "The unified default: Un-Nerf, catch every Pokemon, Hala's other two starters, both fossil sets at the seller, trade with yourself, the post-game (variant all: legendaries and roamers come back after the Champion, Magearna and Partner Cap Pikachu QR gates open), LEVEL255 (levels to 255), EVTOTAL (no 510 EV total), FACILITY255 and FACILITYHACKMONS LIVE (Battle Tree opponents at 255 with generated hackmons sets), REMATCH LIVE (after the Champion, captains, kahunas, the Elite Four and the Champion rebattle; tier = min(won rematches, 5): levels 100, 100, 150, 200, 250, 255, then 255) and the MultiBot type-themed hackmons first-fight teams for captains, kahunas, the Elite Four and the Champion (level 255). One code patch: every code change of the set is in it, and the LIVE region makes it longer than the retail .code (needs this set's exheader)",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5100/all/luma/exheader.bin.bps",
@@ -2735,7 +2735,7 @@
             "crc32": "858ea0ba"
           },
           "description": "The same exheader change in Luma's layout (data segment grown); for Luma layeredfs only",
-          "published_in": null
+          "published_in": "a1115687278d"
         }
       ],
       "notes": [
@@ -3115,7 +3115,7 @@
             "crc32": "6e728ec3"
           },
           "description": "Exheader for the LIVE generator region (larger .bss) that this set's code patch needs (Azahar)",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/DllBattle.cro.ips",
@@ -3145,7 +3145,7 @@
           "format": "ips",
           "feature": "all",
           "description": "Trade with yourself: field trade hooks",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/DllSparringMenu.cro.ips",
@@ -3551,7 +3551,7 @@
           "feature": "all",
           "exclusive_group": "Pokemon Omega Ruby v1.0 code: one exefs/code patch",
           "description": "The unified default: Un-Nerf, catch every Pokemon, every choice (X/Y: all Kalos and Kanto starters, both fossils, the three birds; OR/AS: all Hoenn starters, both desert fossils), Master Ball again, trade with yourself, the post-game (X/Y variant all, OR/AS variant all-optin with Cosplay Pikachu), LEVEL255 (levels to 255), EVTOTAL (no 510 EV total), FACILITY255 and FACILITYHACKMONS LIVE (Battle Maison opponents at 255 with generated hackmons sets), REMATCH LIVE (after the Champion, Gym Leaders, the Elite Four and the Champion rebattle; tier = min(won rematches, 5): levels 100, 100, 150, 200, 250, 255, then 255) and the MultiBot type-themed hackmons first-fight teams for Gym Leaders, the Elite Four and the Champion (level 255). One code patch: every code change of the set is in it, and the LIVE region makes it longer than the retail .code (needs this set's exheader)",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen6_oras/azahar-mods/000400000011C400/all/luma/exheader.bin.bps",
@@ -3572,7 +3572,7 @@
             "crc32": "6e728ec3"
           },
           "description": "The same exheader change in Luma's layout (data segment grown); for Luma layeredfs only",
-          "published_in": null
+          "published_in": "a1115687278d"
         }
       ],
       "notes": [
@@ -3948,7 +3948,7 @@
             "crc32": "869d9712"
           },
           "description": "Exheader for the LIVE generator region (larger .bss) that this set's code patch needs (Azahar)",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/DllBattle.cro.ips",
@@ -3978,7 +3978,7 @@
           "format": "ips",
           "feature": "all",
           "description": "Trade with yourself: field trade hooks",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/DllSparringMenu.cro.ips",
@@ -4384,7 +4384,7 @@
           "feature": "all",
           "exclusive_group": "Pokemon Alpha Sapphire v1.0 code: one exefs/code patch",
           "description": "The unified default: Un-Nerf, catch every Pokemon, every choice (X/Y: all Kalos and Kanto starters, both fossils, the three birds; OR/AS: all Hoenn starters, both desert fossils), Master Ball again, trade with yourself, the post-game (X/Y variant all, OR/AS variant all-optin with Cosplay Pikachu), LEVEL255 (levels to 255), EVTOTAL (no 510 EV total), FACILITY255 and FACILITYHACKMONS LIVE (Battle Maison opponents at 255 with generated hackmons sets), REMATCH LIVE (after the Champion, Gym Leaders, the Elite Four and the Champion rebattle; tier = min(won rematches, 5): levels 100, 100, 150, 200, 250, 255, then 255) and the MultiBot type-themed hackmons first-fight teams for Gym Leaders, the Elite Four and the Champion (level 255). One code patch: every code change of the set is in it, and the LIVE region makes it longer than the retail .code (needs this set's exheader)",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen6_oras/azahar-mods/000400000011C500/all/luma/exheader.bin.bps",
@@ -4405,7 +4405,7 @@
             "crc32": "869d9712"
           },
           "description": "The same exheader change in Luma's layout (data segment grown); for Luma layeredfs only",
-          "published_in": null
+          "published_in": "a1115687278d"
         }
       ],
       "notes": [
@@ -12877,7 +12877,7 @@
           "format": "bps",
           "feature": "choices",
           "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room); the Route 8 fossil seller lists both fossils of every pair in either version",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen7_sm/azahar-mods/0004000000164800/v1.0/features/choices.a-0-8-2.bps",
@@ -12913,7 +12913,7 @@
             "crc32": "ca88f0cc"
           },
           "description": "Exheader for the LIVE generator region (larger .bss) that this set's code patch needs (Azahar)",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/Battle.cro.ips",
@@ -13078,7 +13078,7 @@
           "format": "bps",
           "feature": "all",
           "description": "Global scripts: Hala's other two starters, both fossil sets, trade with yourself, and the REMATCH hooks at every trainer battle (after the Champion)",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen7_sm/azahar-mods/0004000000164800/v1.0/all/romfs_ext/a/0/3/0.bps",
@@ -13424,7 +13424,7 @@
           "feature": "all",
           "exclusive_group": "Pokemon Sun v1.0 code: one exefs/code patch",
           "description": "The unified default: Un-Nerf, catch every Pokemon, Hala's other two starters, both fossil sets at the seller, trade with yourself, the post-game (variant all: legendaries and roamers come back after the Champion, Magearna and Partner Cap Pikachu QR gates open), LEVEL255 (levels to 255), EVTOTAL (no 510 EV total), FACILITY255 and FACILITYHACKMONS LIVE (Battle Tree opponents at 255 with generated hackmons sets), REMATCH LIVE (after the Champion, captains, kahunas, the Elite Four and the Champion rebattle; tier = min(won rematches, 5): levels 100, 100, 150, 200, 250, 255, then 255) and the MultiBot type-themed hackmons first-fight teams for captains, kahunas, the Elite Four and the Champion (level 255). One code patch: every code change of the set is in it, and the LIVE region makes it longer than the retail .code (needs this set's exheader)",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen7_sm/azahar-mods/0004000000164800/v1.0/all/luma/exheader.bin.bps",
@@ -13445,7 +13445,7 @@
             "crc32": "ca88f0cc"
           },
           "description": "The same exheader change in Luma's layout (data segment grown); for Luma layeredfs only",
-          "published_in": null
+          "published_in": "a1115687278d"
         }
       ],
       "offer": "switch",
@@ -13770,7 +13770,7 @@
           "format": "bps",
           "feature": "choices",
           "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room); the Route 8 fossil seller lists both fossils of every pair in either version",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen7_sm/azahar-mods/0004000000164800/v1.2/features/choices.a-0-8-2.bps",
@@ -13804,7 +13804,7 @@
             "crc32": "02ae8e7b"
           },
           "description": "Exheader for the LIVE generator region (larger .bss) that this set's code patch needs (Azahar)",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/Battle.cro.ips",
@@ -13967,7 +13967,7 @@
           "format": "bps",
           "feature": "all",
           "description": "Global scripts: Hala's other two starters, both fossil sets, trade with yourself, and the REMATCH hooks at every trainer battle (after the Champion)",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen7_sm/azahar-mods/0004000000164800/v1.2/all/romfs_ext/a/0/3/0.bps",
@@ -14312,7 +14312,7 @@
           "feature": "all",
           "exclusive_group": "Pokemon Sun v1.2 code: one exefs/code patch",
           "description": "The unified default: Un-Nerf, catch every Pokemon, Hala's other two starters, both fossil sets at the seller, trade with yourself, the post-game (variant all: legendaries and roamers come back after the Champion, Magearna and Partner Cap Pikachu QR gates open), LEVEL255 (levels to 255), EVTOTAL (no 510 EV total), FACILITY255 and FACILITYHACKMONS LIVE (Battle Tree opponents at 255 with generated hackmons sets), REMATCH LIVE (after the Champion, captains, kahunas, the Elite Four and the Champion rebattle; tier = min(won rematches, 5): levels 100, 100, 150, 200, 250, 255, then 255) and the MultiBot type-themed hackmons first-fight teams for captains, kahunas, the Elite Four and the Champion (level 255). One code patch: every code change of the set is in it, and the LIVE region makes it longer than the retail .code (needs this set's exheader)",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen7_sm/azahar-mods/0004000000164800/v1.2/all/luma/exheader.bin.bps",
@@ -14331,7 +14331,7 @@
             "crc32": "02ae8e7b"
           },
           "description": "The same exheader change in Luma's layout (data segment grown); for Luma layeredfs only",
-          "published_in": null
+          "published_in": "a1115687278d"
         }
       ],
       "offer": "switch",
@@ -14657,7 +14657,7 @@
           "format": "bps",
           "feature": "choices",
           "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room); the Route 8 fossil seller lists both fossils of every pair in either version",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen7_sm/azahar-mods/0004000000175E00/v1.0/features/choices.a-0-8-3.bps",
@@ -14693,7 +14693,7 @@
             "crc32": "a714a966"
           },
           "description": "Exheader for the LIVE generator region (larger .bss) that this set's code patch needs (Azahar)",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/Battle.cro.ips",
@@ -14858,7 +14858,7 @@
           "format": "bps",
           "feature": "all",
           "description": "Global scripts: Hala's other two starters, both fossil sets, trade with yourself, and the REMATCH hooks at every trainer battle (after the Champion)",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/romfs_ext/a/0/3/0.bps",
@@ -15204,7 +15204,7 @@
           "feature": "all",
           "exclusive_group": "Pokemon Moon v1.0 code: one exefs/code patch",
           "description": "The unified default: Un-Nerf, catch every Pokemon, Hala's other two starters, both fossil sets at the seller, trade with yourself, the post-game (variant all: legendaries and roamers come back after the Champion, Magearna and Partner Cap Pikachu QR gates open), LEVEL255 (levels to 255), EVTOTAL (no 510 EV total), FACILITY255 and FACILITYHACKMONS LIVE (Battle Tree opponents at 255 with generated hackmons sets), REMATCH LIVE (after the Champion, captains, kahunas, the Elite Four and the Champion rebattle; tier = min(won rematches, 5): levels 100, 100, 150, 200, 250, 255, then 255) and the MultiBot type-themed hackmons first-fight teams for captains, kahunas, the Elite Four and the Champion (level 255). One code patch: every code change of the set is in it, and the LIVE region makes it longer than the retail .code (needs this set's exheader)",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen7_sm/azahar-mods/0004000000175E00/v1.0/all/luma/exheader.bin.bps",
@@ -15225,7 +15225,7 @@
             "crc32": "a714a966"
           },
           "description": "The same exheader change in Luma's layout (data segment grown); for Luma layeredfs only",
-          "published_in": null
+          "published_in": "a1115687278d"
         }
       ],
       "offer": "switch",
@@ -15550,7 +15550,7 @@
           "format": "bps",
           "feature": "choices",
           "description": "Take every choice: Hala offers the two starters you did not pick (talk to him again after you have your first; party must have room); the Route 8 fossil seller lists both fossils of every pair in either version",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen7_sm/azahar-mods/0004000000175E00/v1.2/features/choices.a-0-8-3.bps",
@@ -15584,7 +15584,7 @@
             "crc32": "0c5098ba"
           },
           "description": "Exheader for the LIVE generator region (larger .bss) that this set's code patch needs (Azahar)",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/Battle.cro.ips",
@@ -15747,7 +15747,7 @@
           "format": "bps",
           "feature": "all",
           "description": "Global scripts: Hala's other two starters, both fossil sets, trade with yourself, and the REMATCH hooks at every trainer battle (after the Champion)",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/romfs_ext/a/0/3/0.bps",
@@ -16092,7 +16092,7 @@
           "feature": "all",
           "exclusive_group": "Pokemon Moon v1.2 code: one exefs/code patch",
           "description": "The unified default: Un-Nerf, catch every Pokemon, Hala's other two starters, both fossil sets at the seller, trade with yourself, the post-game (variant all: legendaries and roamers come back after the Champion, Magearna and Partner Cap Pikachu QR gates open), LEVEL255 (levels to 255), EVTOTAL (no 510 EV total), FACILITY255 and FACILITYHACKMONS LIVE (Battle Tree opponents at 255 with generated hackmons sets), REMATCH LIVE (after the Champion, captains, kahunas, the Elite Four and the Champion rebattle; tier = min(won rematches, 5): levels 100, 100, 150, 200, 250, 255, then 255) and the MultiBot type-themed hackmons first-fight teams for captains, kahunas, the Elite Four and the Champion (level 255). One code patch: every code change of the set is in it, and the LIVE region makes it longer than the retail .code (needs this set's exheader)",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen7_sm/azahar-mods/0004000000175E00/v1.2/all/luma/exheader.bin.bps",
@@ -16111,7 +16111,7 @@
             "crc32": "0c5098ba"
           },
           "description": "The same exheader change in Luma's layout (data segment grown); for Luma layeredfs only",
-          "published_in": null
+          "published_in": "a1115687278d"
         }
       ],
       "offer": "switch",
@@ -16451,7 +16451,7 @@
             "crc32": "26827305"
           },
           "description": "Exheader for the LIVE generator region (larger .bss) that this set's code patch needs (Azahar)",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/Battle.cro.ips",
@@ -16599,7 +16599,7 @@
           "format": "bps",
           "feature": "all",
           "description": "Global scripts: Hala's other two starters, both fossil sets, trade with yourself, and the REMATCH hooks at every trainer battle (after the Champion)",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5000/update-1.2/romfs_ext/a/0/3/0.bps",
@@ -16927,7 +16927,7 @@
           "format": "bps",
           "feature": "all",
           "description": "Zone archive: catch every Pokemon encounters, Hala, the post-game zone edit and the REMATCH hooks",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5000/update-1.2/exefs/code.ips",
@@ -16942,7 +16942,7 @@
           "feature": "all",
           "exclusive_group": "Pokemon Ultra Sun v1.2 code: one exefs/code patch",
           "description": "The unified default: Un-Nerf, catch every Pokemon, Hala's other two starters, both fossil sets at the seller, trade with yourself, the post-game (variant all: legendaries and roamers come back after the Champion, Magearna and Partner Cap Pikachu QR gates open), LEVEL255 (levels to 255), EVTOTAL (no 510 EV total), FACILITY255 and FACILITYHACKMONS LIVE (Battle Tree opponents at 255 with generated hackmons sets), REMATCH LIVE (after the Champion, captains, kahunas, the Elite Four and the Champion rebattle; tier = min(won rematches, 5): levels 100, 100, 150, 200, 250, 255, then 255) and the MultiBot type-themed hackmons first-fight teams for captains, kahunas, the Elite Four and the Champion (level 255). One code patch: every code change of the set is in it, and the LIVE region makes it longer than the retail .code (needs this set's exheader)",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5000/update-1.2/luma/exheader.bin.bps",
@@ -16961,7 +16961,7 @@
             "crc32": "26827305"
           },
           "description": "The same exheader change in Luma's layout (data segment grown); for Luma layeredfs only",
-          "published_in": null
+          "published_in": "a1115687278d"
         }
       ],
       "offer": "switch",
@@ -17299,7 +17299,7 @@
             "crc32": "9f7716a1"
           },
           "description": "Exheader for the LIVE generator region (larger .bss) that this set's code patch needs (Azahar)",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/Battle.cro.ips",
@@ -17447,7 +17447,7 @@
           "format": "bps",
           "feature": "all",
           "description": "Global scripts: Hala's other two starters, both fossil sets, trade with yourself, and the REMATCH hooks at every trainer battle (after the Champion)",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5100/update-1.2/romfs_ext/a/0/3/0.bps",
@@ -17775,7 +17775,7 @@
           "format": "bps",
           "feature": "all",
           "description": "Zone archive: catch every Pokemon encounters, Hala, the post-game zone edit and the REMATCH hooks",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5100/update-1.2/exefs/code.ips",
@@ -17790,7 +17790,7 @@
           "feature": "all",
           "exclusive_group": "Pokemon Ultra Moon v1.2 code: one exefs/code patch",
           "description": "The unified default: Un-Nerf, catch every Pokemon, Hala's other two starters, both fossil sets at the seller, trade with yourself, the post-game (variant all: legendaries and roamers come back after the Champion, Magearna and Partner Cap Pikachu QR gates open), LEVEL255 (levels to 255), EVTOTAL (no 510 EV total), FACILITY255 and FACILITYHACKMONS LIVE (Battle Tree opponents at 255 with generated hackmons sets), REMATCH LIVE (after the Champion, captains, kahunas, the Elite Four and the Champion rebattle; tier = min(won rematches, 5): levels 100, 100, 150, 200, 250, 255, then 255) and the MultiBot type-themed hackmons first-fight teams for captains, kahunas, the Elite Four and the Champion (level 255). One code patch: every code change of the set is in it, and the LIVE region makes it longer than the retail .code (needs this set's exheader)",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen7_usum/azahar-mods/00040000001B5100/update-1.2/luma/exheader.bin.bps",
@@ -17809,7 +17809,7 @@
             "crc32": "9f7716a1"
           },
           "description": "The same exheader change in Luma's layout (data segment grown); for Luma layeredfs only",
-          "published_in": null
+          "published_in": "a1115687278d"
         }
       ],
       "offer": "switch",
@@ -18163,7 +18163,7 @@
             "crc32": "fe7993d2"
           },
           "description": "Exheader for the LIVE generator region (larger .bss) that this set's code patch needs (Azahar)",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/romfs_ext/DllBattle.cro.ips",
@@ -18599,7 +18599,7 @@
           "feature": "all",
           "exclusive_group": "Pokemon X v1.0 code: one exefs/code patch",
           "description": "The unified default: Un-Nerf, catch every Pokemon, every choice (X/Y: all Kalos and Kanto starters, both fossils, the three birds; OR/AS: all Hoenn starters, both desert fossils), Master Ball again, trade with yourself, the post-game (X/Y variant all, OR/AS variant all-optin with Cosplay Pikachu), LEVEL255 (levels to 255), EVTOTAL (no 510 EV total), FACILITY255 and FACILITYHACKMONS LIVE (Battle Maison opponents at 255 with generated hackmons sets), REMATCH LIVE (after the Champion, Gym Leaders, the Elite Four and the Champion rebattle; tier = min(won rematches, 5): levels 100, 100, 150, 200, 250, 255, then 255) and the MultiBot type-themed hackmons first-fight teams for Gym Leaders, the Elite Four and the Champion (level 255). One code patch: every code change of the set is in it, and the LIVE region makes it longer than the retail .code (needs this set's exheader)",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055D00/v1.0/all/luma/exheader.bin.bps",
@@ -18620,7 +18620,7 @@
             "crc32": "fe7993d2"
           },
           "description": "The same exheader change in Luma's layout (data segment grown); for Luma layeredfs only",
-          "published_in": null
+          "published_in": "a1115687278d"
         }
       ],
       "offer": "switch",
@@ -18960,7 +18960,7 @@
             "crc32": "517e6d71"
           },
           "description": "Exheader for the LIVE generator region (larger .bss) that this set's code patch needs (Azahar)",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/romfs_ext/DllBattle.cro.ips",
@@ -19380,7 +19380,7 @@
           "feature": "all",
           "exclusive_group": "Pokemon X v1.5 code: one exefs/code patch",
           "description": "The unified default: Un-Nerf, catch every Pokemon, every choice (X/Y: all Kalos and Kanto starters, both fossils, the three birds; OR/AS: all Hoenn starters, both desert fossils), Master Ball again, trade with yourself, the post-game (X/Y variant all, OR/AS variant all-optin with Cosplay Pikachu), LEVEL255 (levels to 255), EVTOTAL (no 510 EV total), FACILITY255 and FACILITYHACKMONS LIVE (Battle Maison opponents at 255 with generated hackmons sets), REMATCH LIVE (after the Champion, Gym Leaders, the Elite Four and the Champion rebattle; tier = min(won rematches, 5): levels 100, 100, 150, 200, 250, 255, then 255) and the MultiBot type-themed hackmons first-fight teams for Gym Leaders, the Elite Four and the Champion (level 255). One code patch: every code change of the set is in it, and the LIVE region makes it longer than the retail .code (needs this set's exheader)",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055D00/v1.5/all/luma/exheader.bin.bps",
@@ -19399,7 +19399,7 @@
             "crc32": "517e6d71"
           },
           "description": "The same exheader change in Luma's layout (data segment grown); for Luma layeredfs only",
-          "published_in": null
+          "published_in": "a1115687278d"
         }
       ],
       "offer": "switch",
@@ -19743,7 +19743,7 @@
             "crc32": "be5bd7b6"
           },
           "description": "Exheader for the LIVE generator region (larger .bss) that this set's code patch needs (Azahar)",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/romfs_ext/DllBattle.cro.ips",
@@ -20179,7 +20179,7 @@
           "feature": "all",
           "exclusive_group": "Pokemon Y v1.0 code: one exefs/code patch",
           "description": "The unified default: Un-Nerf, catch every Pokemon, every choice (X/Y: all Kalos and Kanto starters, both fossils, the three birds; OR/AS: all Hoenn starters, both desert fossils), Master Ball again, trade with yourself, the post-game (X/Y variant all, OR/AS variant all-optin with Cosplay Pikachu), LEVEL255 (levels to 255), EVTOTAL (no 510 EV total), FACILITY255 and FACILITYHACKMONS LIVE (Battle Maison opponents at 255 with generated hackmons sets), REMATCH LIVE (after the Champion, Gym Leaders, the Elite Four and the Champion rebattle; tier = min(won rematches, 5): levels 100, 100, 150, 200, 250, 255, then 255) and the MultiBot type-themed hackmons first-fight teams for Gym Leaders, the Elite Four and the Champion (level 255). One code patch: every code change of the set is in it, and the LIVE region makes it longer than the retail .code (needs this set's exheader)",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055E00/v1.0/all/luma/exheader.bin.bps",
@@ -20200,7 +20200,7 @@
             "crc32": "be5bd7b6"
           },
           "description": "The same exheader change in Luma's layout (data segment grown); for Luma layeredfs only",
-          "published_in": null
+          "published_in": "a1115687278d"
         }
       ],
       "offer": "switch",
@@ -20540,7 +20540,7 @@
             "crc32": "e543cb74"
           },
           "description": "Exheader for the LIVE generator region (larger .bss) that this set's code patch needs (Azahar)",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/romfs_ext/DllBattle.cro.ips",
@@ -20960,7 +20960,7 @@
           "feature": "all",
           "exclusive_group": "Pokemon Y v1.5 code: one exefs/code patch",
           "description": "The unified default: Un-Nerf, catch every Pokemon, every choice (X/Y: all Kalos and Kanto starters, both fossils, the three birds; OR/AS: all Hoenn starters, both desert fossils), Master Ball again, trade with yourself, the post-game (X/Y variant all, OR/AS variant all-optin with Cosplay Pikachu), LEVEL255 (levels to 255), EVTOTAL (no 510 EV total), FACILITY255 and FACILITYHACKMONS LIVE (Battle Maison opponents at 255 with generated hackmons sets), REMATCH LIVE (after the Champion, Gym Leaders, the Elite Four and the Champion rebattle; tier = min(won rematches, 5): levels 100, 100, 150, 200, 250, 255, then 255) and the MultiBot type-themed hackmons first-fight teams for Gym Leaders, the Elite Four and the Champion (level 255). One code patch: every code change of the set is in it, and the LIVE region makes it longer than the retail .code (needs this set's exheader)",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen6_xy/azahar-mods/0004000000055E00/v1.5/all/luma/exheader.bin.bps",
@@ -20979,7 +20979,7 @@
             "crc32": "e543cb74"
           },
           "description": "The same exheader change in Luma's layout (data segment grown); for Luma layeredfs only",
-          "published_in": null
+          "published_in": "a1115687278d"
         }
       ],
       "offer": "switch",
@@ -21323,7 +21323,7 @@
             "crc32": "6e728ec3"
           },
           "description": "Exheader for the LIVE generator region (larger .bss) that this set's code patch needs (Azahar)",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/DllBattle.cro.ips",
@@ -21353,7 +21353,7 @@
           "format": "ips",
           "feature": "all",
           "description": "Trade with yourself: field trade hooks",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen6_oras/azahar-mods/000400000011C400/all/romfs_ext/DllSparringMenu.cro.ips",
@@ -21759,7 +21759,7 @@
           "feature": "all",
           "exclusive_group": "Pokemon Omega Ruby v1.0 code: one exefs/code patch",
           "description": "The unified default: Un-Nerf, catch every Pokemon, every choice (X/Y: all Kalos and Kanto starters, both fossils, the three birds; OR/AS: all Hoenn starters, both desert fossils), Master Ball again, trade with yourself, the post-game (X/Y variant all, OR/AS variant all-optin with Cosplay Pikachu), LEVEL255 (levels to 255), EVTOTAL (no 510 EV total), FACILITY255 and FACILITYHACKMONS LIVE (Battle Maison opponents at 255 with generated hackmons sets), REMATCH LIVE (after the Champion, Gym Leaders, the Elite Four and the Champion rebattle; tier = min(won rematches, 5): levels 100, 100, 150, 200, 250, 255, then 255) and the MultiBot type-themed hackmons first-fight teams for Gym Leaders, the Elite Four and the Champion (level 255). One code patch: every code change of the set is in it, and the LIVE region makes it longer than the retail .code (needs this set's exheader)",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen6_oras/azahar-mods/000400000011C400/all/luma/exheader.bin.bps",
@@ -21780,7 +21780,7 @@
             "crc32": "6e728ec3"
           },
           "description": "The same exheader change in Luma's layout (data segment grown); for Luma layeredfs only",
-          "published_in": null
+          "published_in": "a1115687278d"
         }
       ],
       "offer": "switch",
@@ -22135,7 +22135,7 @@
             "crc32": "869d9712"
           },
           "description": "Exheader for the LIVE generator region (larger .bss) that this set's code patch needs (Azahar)",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/DllBattle.cro.ips",
@@ -22165,7 +22165,7 @@
           "format": "ips",
           "feature": "all",
           "description": "Trade with yourself: field trade hooks",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen6_oras/azahar-mods/000400000011C500/all/romfs_ext/DllSparringMenu.cro.ips",
@@ -22571,7 +22571,7 @@
           "feature": "all",
           "exclusive_group": "Pokemon Alpha Sapphire v1.0 code: one exefs/code patch",
           "description": "The unified default: Un-Nerf, catch every Pokemon, every choice (X/Y: all Kalos and Kanto starters, both fossils, the three birds; OR/AS: all Hoenn starters, both desert fossils), Master Ball again, trade with yourself, the post-game (X/Y variant all, OR/AS variant all-optin with Cosplay Pikachu), LEVEL255 (levels to 255), EVTOTAL (no 510 EV total), FACILITY255 and FACILITYHACKMONS LIVE (Battle Maison opponents at 255 with generated hackmons sets), REMATCH LIVE (after the Champion, Gym Leaders, the Elite Four and the Champion rebattle; tier = min(won rematches, 5): levels 100, 100, 150, 200, 250, 255, then 255) and the MultiBot type-themed hackmons first-fight teams for Gym Leaders, the Elite Four and the Champion (level 255). One code patch: every code change of the set is in it, and the LIVE region makes it longer than the retail .code (needs this set's exheader)",
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "gen6_oras/azahar-mods/000400000011C500/all/luma/exheader.bin.bps",
@@ -22592,7 +22592,7 @@
             "crc32": "869d9712"
           },
           "description": "The same exheader change in Luma's layout (data segment grown); for Luma layeredfs only",
-          "published_in": null
+          "published_in": "a1115687278d"
         }
       ],
       "offer": "switch",
@@ -23607,6 +23607,39 @@
       ]
     },
     {
+      "game": "Pokemon Platinum rev 0",
+      "platform": "nds",
+      "base": {
+        "name": "Pokemon - Platinum Version (USA).nds",
+        "sha1": "ce81046eda7d232513069519cb2085349896dec7",
+        "crc32": "9253921D",
+        "size": 134217728
+      },
+      "files": [
+        {
+          "path": "gen4_platinum/bps/Platinum_UnNerf_Full.rev0.bps",
+          "sha256": "ad7ca752f78e94e64eee461ccc9b4e0bb324fa4798c80a1b5033277a633796ba",
+          "size": 7235021,
+          "target": "rom",
+          "format": "bps",
+          "result": {
+            "sha1": "aae801935a3968ba57a5e880657961bd9cc29c0e",
+            "crc32": "A2E14A04",
+            "size": 134217728
+          },
+          "published_in": "645d64b73a0f"
+        }
+      ],
+      "notes": "The same unified Un-Nerf default as the Pokemon Platinum row, for the No-Intro rev 0 dump ce81046e (the Pokemon Platinum row is keyed to c5072bf5, which is this dump with header bytes 0x378-0x39F and 0xF80-0xFFF zeroed): gen4_platinum/bps/Platinum_UnNerf_Full.rev0.bps, rebuilt 2026-12-16 with the Pokemon Platinum row, gives the same ROM, SHA-1 aae80193. Rev 1 unsupported.",
+      "offer": "switch",
+      "recommended": [
+        "gen4_platinum/bps/Platinum_UnNerf_Full.rev0.bps"
+      ],
+      "toggle": [
+        "gen4_platinum/bps/Platinum_UnNerf_Full.rev0.bps"
+      ]
+    },
+    {
       "game": "Pokemon HeartGold",
       "platform": "nds",
       "base": {
@@ -23719,7 +23752,7 @@
             "crc32": "D76D6E7B",
             "size": 268435456
           },
-          "published_in": null
+          "published_in": "dfaf16e9c299"
         },
         {
           "path": "gen5_bw/bps/Black_UnNerf.nocomp.xdelta",
@@ -23732,7 +23765,7 @@
             "crc32": "D76D6E7B",
             "size": 268435456
           },
-          "published_in": null
+          "published_in": "dfaf16e9c299"
         },
         {
           "path": "gen5_bw/bps/Black_UnNerf.bps",
@@ -23745,7 +23778,7 @@
             "crc32": "D76D6E7B",
             "size": 268435456
           },
-          "published_in": null
+          "published_in": "dfaf16e9c299"
         }
       ],
       "notes": "One unified Un-Nerf default (2026-12-08, untested in play): Un-Nerf, take every choice, trade with yourself, catch every Pokemon, post-game rebuilt from source, PC event delivery, LEVEL255 and EVTOTAL (510 bypass), FACILITY255, FACILITYHACKMONS and REMATCH (LIVE, level ladder 100/100/150/200/250/255), and type-themed Hackmons gym teams for the first fight. Built by block-sources/nds-gen4-5/builders/unified/bw.py; every feature is a STEPS line. Older add-ons and drafts are in the game folder's history/. The DSi binaries are moved (TWLMOVE), so DSi mode is not supported.",
@@ -23778,7 +23811,7 @@
             "crc32": "63E8F0EE",
             "size": 268435456
           },
-          "published_in": null
+          "published_in": "dfaf16e9c299"
         },
         {
           "path": "gen5_bw/bps/White_UnNerf.nocomp.xdelta",
@@ -23791,7 +23824,7 @@
             "crc32": "63E8F0EE",
             "size": 268435456
           },
-          "published_in": null
+          "published_in": "dfaf16e9c299"
         },
         {
           "path": "gen5_bw/bps/White_UnNerf.bps",
@@ -23804,7 +23837,7 @@
             "crc32": "63E8F0EE",
             "size": 268435456
           },
-          "published_in": null
+          "published_in": "dfaf16e9c299"
         }
       ],
       "notes": "One unified Un-Nerf default (2026-12-08, untested in play): Un-Nerf, take every choice, trade with yourself, catch every Pokemon, post-game rebuilt from source, PC event delivery, LEVEL255 and EVTOTAL (510 bypass), FACILITY255, FACILITYHACKMONS and REMATCH (LIVE, level ladder 100/100/150/200/250/255), and type-themed Hackmons gym teams for the first fight. Built by block-sources/nds-gen4-5/builders/unified/bw.py; every feature is a STEPS line. Older add-ons and drafts are in the game folder's history/. The DSi binaries are moved (TWLMOVE), so DSi mode is not supported.",
@@ -23837,7 +23870,7 @@
             "crc32": "37053D15",
             "size": 289750308
           },
-          "published_in": null
+          "published_in": "dfaf16e9c299"
         },
         {
           "path": "gen5_bw2/bps/Black2_UnNerf_Pokestar.nocomp.xdelta",
@@ -23850,7 +23883,7 @@
             "crc32": "37053D15",
             "size": 289750308
           },
-          "published_in": null
+          "published_in": "dfaf16e9c299"
         },
         {
           "path": "gen5_bw2/bps/Black2_UnNerf_Pokestar.bps",
@@ -23863,7 +23896,7 @@
             "crc32": "37053D15",
             "size": 289750308
           },
-          "published_in": null
+          "published_in": "dfaf16e9c299"
         }
       ],
       "notes": "One unified Un-Nerf default (2026-12-08, untested in play): Un-Nerf, take every choice, trade with yourself, catch every Pokemon, post-game rebuilt from source, PC event delivery, LEVEL255 and EVTOTAL (510 bypass), FACILITY255, FACILITYHACKMONS and REMATCH (LIVE, level ladder 100/100/150/200/250/255), and type-themed Hackmons gym teams for the first fight. Built by block-sources/nds-gen4-5/builders/unified/bw2.py; every feature is a STEPS line. Older add-ons and drafts are in the game folder's history/. The Day Care experience clamp in ov036 stays retail.",
@@ -23896,7 +23929,7 @@
             "crc32": "8F200FFC",
             "size": 289410852
           },
-          "published_in": null
+          "published_in": "dfaf16e9c299"
         },
         {
           "path": "gen5_bw2/bps/White2_UnNerf_Pokestar.nocomp.xdelta",
@@ -23909,7 +23942,7 @@
             "crc32": "8F200FFC",
             "size": 289410852
           },
-          "published_in": null
+          "published_in": "dfaf16e9c299"
         },
         {
           "path": "gen5_bw2/bps/White2_UnNerf_Pokestar.bps",
@@ -23922,7 +23955,7 @@
             "crc32": "8F200FFC",
             "size": 289410852
           },
-          "published_in": null
+          "published_in": "dfaf16e9c299"
         }
       ],
       "notes": "One unified Un-Nerf default (2026-12-08, untested in play): Un-Nerf, take every choice, trade with yourself, catch every Pokemon, post-game rebuilt from source, PC event delivery, LEVEL255 and EVTOTAL (510 bypass), FACILITY255, FACILITYHACKMONS and REMATCH (LIVE, level ladder 100/100/150/200/250/255), and type-themed Hackmons gym teams for the first fight. Built by block-sources/nds-gen4-5/builders/unified/bw2.py; every feature is a STEPS line. Older add-ons and drafts are in the game folder's history/. The Day Care experience clamp in ov036 stays retail.",
@@ -23955,7 +23988,7 @@
             "crc32": "D615307B",
             "size": 134217728
           },
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "hacks/gen4_platinum/frp-2.0/bps/FRP_UnNerf.bps",
@@ -23968,7 +24001,7 @@
             "crc32": "D615307B",
             "size": 134217728
           },
-          "published_in": null
+          "published_in": "a1115687278d"
         }
       ],
       "notes": "One unified Un-Nerf default for the hack (2026-12-08, untested in play), patch from the plain hack ROM: Un-Nerf, PIECES, LEVEL255, EVTOTAL, FACILITY255, FACILITYHACKMONS and REMATCH (LIVE, ladder), gym teams. Built by block-sources/nds-gen4-5/builders/unified/hacks.py (frp).",
@@ -24001,7 +24034,7 @@
             "crc32": "14FE67B3",
             "size": 291270840
           },
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "hacks/gen5_bw2/blaze-black-2-redux-1.4.1/bps/BB2Redux1.4.1_UnNerf.bps",
@@ -24014,7 +24047,7 @@
             "crc32": "14FE67B3",
             "size": 291270840
           },
-          "published_in": null
+          "published_in": "a1115687278d"
         }
       ],
       "notes": "One unified Un-Nerf default for the hack (2026-12-08, untested in play), patch from the plain hack ROM: Un-Nerf, PIECES, LEVEL255, EVTOTAL, FACILITY255, FACILITYHACKMONS and REMATCH (LIVE, ladder), gym teams. Built by block-sources/nds-gen4-5/builders/unified/hacks.py (bb2r).",
@@ -24047,7 +24080,7 @@
             "crc32": "C78DE7B2",
             "size": 291270840
           },
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "hacks/gen5_bw2/blaze-black-2-redux-evless-1.4.1/bps/BB2ReduxEVless1.4.1_UnNerf.bps",
@@ -24060,7 +24093,7 @@
             "crc32": "C78DE7B2",
             "size": 291270840
           },
-          "published_in": null
+          "published_in": "a1115687278d"
         }
       ],
       "notes": "One unified Un-Nerf default for the hack (2026-12-08, untested in play), patch from the plain hack ROM: Un-Nerf, PIECES, LEVEL255, EVTOTAL, FACILITY255, FACILITYHACKMONS and REMATCH (LIVE, ladder), gym teams. Built by block-sources/nds-gen4-5/builders/unified/hacks.py (bb2r-evless).",
@@ -24093,7 +24126,7 @@
             "crc32": "FC633CE1",
             "size": 290930872
           },
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "hacks/gen5_bw2/volt-white-2-redux-1.4.1/bps/VW2Redux1.4.1_UnNerf.bps",
@@ -24106,7 +24139,7 @@
             "crc32": "FC633CE1",
             "size": 290930872
           },
-          "published_in": null
+          "published_in": "a1115687278d"
         }
       ],
       "notes": "One unified Un-Nerf default for the hack (2026-12-08, untested in play), patch from the plain hack ROM: Un-Nerf, PIECES, LEVEL255, EVTOTAL, FACILITY255, FACILITYHACKMONS and REMATCH (LIVE, ladder), gym teams. Built by block-sources/nds-gen4-5/builders/unified/hacks.py (vw2r).",
@@ -24139,7 +24172,7 @@
             "crc32": "4FB84F0C",
             "size": 290930872
           },
-          "published_in": null
+          "published_in": "a1115687278d"
         },
         {
           "path": "hacks/gen5_bw2/volt-white-2-redux-evless-1.4.1/bps/VW2ReduxEVless1.4.1_UnNerf.bps",
@@ -24152,7 +24185,7 @@
             "crc32": "4FB84F0C",
             "size": 290930872
           },
-          "published_in": null
+          "published_in": "a1115687278d"
         }
       ],
       "notes": "One unified Un-Nerf default for the hack (2026-12-08, untested in play), patch from the plain hack ROM: Un-Nerf, PIECES, LEVEL255, EVTOTAL, FACILITY255, FACILITYHACKMONS and REMATCH (LIVE, ladder), gym teams. Built by block-sources/nds-gen4-5/builders/unified/hacks.py (vw2r-evless).",
@@ -24211,7 +24244,7 @@
       ]
     }
   ],
-  "published_main": "645d64b73a0f",
+  "published_main": "92e46f324c2e",
   "rows_note": "2026-10-24 (S8-27-c): the FireRed and LeafGreen rev 0 rows (3 files each) added from the hack-unnerf patch files; they are not on compendium main, so published_in is null and the app lists them as waiting for GIGA (no switch) until the compendium is published and mark-published.py runs again.",
   "draft_note": "2026-12-02 (v104 quant6 merge 6): 218 post-game and draft entries (868 files) from the unc-gbjp work folders, all published_in null; the newest build of each game comes first and every earlier build stays, so an image patched with it is still recognised; the level 255 and EV total builds (48 entries in folders named postgame-untested/caps, and 144 files with a caps feature inside the Gens 6-7 entries) come after every other draft and are never the recommended pick, so the pick for a clean game is unchanged; the Space World files live under gen2_spaceworld/postgame-untested. Left out: NovaSun q7 (azahar-mods/all/hack-NovaSun/0004000000164800): the hack ships the clean game's code (S v1.0), so it gets no entry of its own and the clean game's entries describe its files byte for byte: exefs/code.ips is a row of Pokemon Sun post-game v1.0 (untested); romfs_ext/a/0/9/2.bps is a row of Pokemon Sun post-game v1.0 (untested); UmbraMoon q7 (azahar-mods/all/hack-UmbraMoon/0004000000175E00): the hack ships the clean game's code (M v1.0), so it gets no entry of its own and the clean game's entries describe its files byte for byte: exefs/code.ips is a row of Pokemon Moon post-game v1.0 (untested); romfs_ext/a/0/9/2.bps is a row of Pokemon Moon post-game v1.0 (untested); SupernovaSun q7 (azahar-mods/all/hack-SupernovaSun/00040000001B5000): the hack ships the clean game's code (US v1.0), so it gets no entry of its own and the clean game's entries describe its files byte for byte: exefs/code.ips is a row of Pokemon Ultra Sun post-game v1.0 (untested); romfs_ext-for-v1.0/a/0/9/2.bps is a row of Pokemon Ultra Sun post-game v1.0 (untested); romfs_ext/a/0/9/2.bps is a row of Pokemon Ultra Sun post-game v1.2 (untested); PenumbraMoon q7 (azahar-mods/all/hack-PenumbraMoon/00040000001B5100): the hack ships the clean game's code (UM v1.0), so it gets no entry of its own and the clean game's entries describe its files byte for byte: exefs/code.ips is a row of Pokemon Ultra Moon post-game v1.0 (untested); romfs_ext-for-v1.0/a/0/9/2.bps is a row of Pokemon Ultra Moon post-game v1.0 (untested); romfs_ext/a/0/9/2.bps is a row of Pokemon Ultra Moon post-game v1.2 (untested)",
   "wave3_note": "2026-12-08 (UNC wave 3 item 11): 6 untested entries (34 files): the Un-Nerf ported to the Ultra Sun / Ultra Moon v1.2 update (Supernova Sun / Penumbra Moon), and the OR/AS set for Rising Ruby, Rutile Ruby, Sinking Sapphire and Star Sapphire; published_in null.",
