@@ -74,6 +74,11 @@ Join our Discord: https://discord.gg/hackmons
 | **UNTESTED BETA** 7 (hack) | Umbra Moon Expanded 1.9 (Moon hack) | the Sun/Moon set; the two new descriptions go into the hack's own text | xdelta + Azahar load/mods (IPS + BPS) from the plain hack | `hacks/gen7_sm/umbra-moon-1.9/` |
 | **UNTESTED BETA** 7 (hack) | Supernova Sun Expanded 1.0.5 (Ultra Sun hack) | level 255 and no 510 EV total (added 2026-12-12) plus the Ultra Sun / Ultra Moon move and ability set; the two new descriptions merged into the hack's own text | Python (3ds) + Azahar load/mods from the plain hack; a 1.2 update set too (untested) | `hacks/gen7_usum/supernova-sun-1.0.5/` |
 | **UNTESTED BETA** 7 (hack) | Penumbra Moon Expanded 1.0.5 (Ultra Moon hack) | level 255 and no 510 EV total (added 2026-12-12) plus the Ultra Sun / Ultra Moon move and ability set; the two new descriptions merged into the hack's own text | Python (3ds) + Azahar load/mods from the plain hack; a 1.2 update set too (untested) | `hacks/gen7_usum/penumbra-moon-1.0.5/` |
+| **UNTESTED BETA** 3 | Emerald e-Reader (RestorationProject e-Reader restoration) | the Emerald unified default ported onto the e-Reader ROM, e-Reader / Mystery Gift menu kept; two steps: the RestorationProject patch on the clean dump, then ours (boot, reusable TMs, LEVEL255, PC delivery checked on an mGBA core) | IPS + BPS from the e-Reader ROM | `gen3_emerald_ereader/` |
+| **UNTESTED BETA** 3 | FireRed / LeafGreen e-Reader (rev 0, RestorationProject e-Reader restoration) | the FRLG unified default ported onto the e-Reader ROMs, e-Reader / Mystery Gift menu kept; two steps as for Emerald (boot, reusable TMs, LEVEL255, Mystery Gift man checked on an mGBA core) | IPS + BPS from the e-Reader ROM | `gen3_frlg_ereader/` |
+| **UNTESTED BETA** GameCube | Colosseum / XD: Gale of Darkness (USA) | battle rules: level min / max, level sum, species and item clause; XD legendary ban and Soul Dew ban (booted for 60 s only) | Python (disc image) + BPS (`main.dol`) | `gc_colosseum_xd/` |
+| **UNTESTED BETA** N64 | Pokemon Stadium (USA rev 0 / 1 / 2) | Mewtwo and Mew in every cup, species clause; optional Levels patch also removes the cup level range and level-sum checks (not booted; rev 2 header CRC caveat on hardware). Stadium 2 not covered | IPS + BPS + Python | `n64_stadium/` |
+| **UNTESTED BETA** 5 (add-on) | Black / White / Black 2 / White 2 | Poke Transfer takes Pokemon that know HMs; applies **after** the main Gen 5 patch; needs FlashMe or an emulator for Download Play | xdelta + BPS from the Un-Nerf output | `gen5_poketransfer/` |
 
 ### Untested beta folders
 
@@ -103,6 +108,8 @@ exact input dump it needs. Keep a backup of your save before you try one, and pl
 - `hacks/gen6_xy/`: `rav-yin-y/`, `xtreme-yang-x/`
 - `hacks/gen7_sm/`: `nova-sun-1.9/`, `umbra-moon-1.9/`
 - `hacks/gen7_usum/`: `supernova-sun-1.0.5/`, `penumbra-moon-1.0.5/`
+- `gen3_emerald_ereader/`, `gen3_frlg_ereader/` (e-Reader UNC), `gc_colosseum_xd/`, `n64_stadium/`, `gen5_poketransfer/`:
+  added 2026-12-17; each README says what was checked and what is untested
 
 The `hacks/` patches go from the **plain hack** (as its author ships it) to the Un-Nerf build of that hack; they do
 not apply to the vanilla game.
