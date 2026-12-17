@@ -42,5 +42,10 @@
       "path": "src/Services/Mods/UnNerfCatalogData.cs",
       "note": "result SHA-1 of gen4_platinum/bps/Platinum_UnNerf_Full.bps; gen4_platinum/bps/Platinum_UnNerf_Full.nocomp.xdelta on the clean base (UnNerfCatalog); owner-base results from logs/impl-S1-0/emerald-ips-results.log"
     }
-  ]
+  ],
+  "magic": {
+    "catalog": "CPUE",
+    "encounters": "catalog:CPUE",
+    "manip": "platinum"
+  }
 }

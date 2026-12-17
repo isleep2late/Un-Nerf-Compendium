@@ -1,0 +1,195 @@
+{
+  "schema": "pkhax-profile/1",
+  "platform": "gbc",
+  "base": "yellow-en",
+  "headerFamily": "gb:POKEMON YELLOW:80",
+  "engine": {
+    "family": "gb1-pret",
+    "version": "yellow",
+    "ramLayout": "base",
+    "romLayout": "base"
+  },
+  "ram": {
+    "wChannelSoundIDs": {
+      "fixed": "0xC026",
+      "size": 8,
+      "type": "bytes",
+      "evidence": "Inherited",
+      "note": "pret symbol (yellow base of sig/pret-wram-gen1.json); the fast-forward song key reads it"
+    },
+    "wAudioROMBank": {
+      "fixed": "0xC0EF",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited",
+      "note": "201 bytes after wChannelSoundIDs in the pret audio RAM; the bank half of the fast-forward song key"
+    },
+    "wIsInBattle": {
+      "fixed": "0xD056",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited"
+    },
+    "wCurOpponent": {
+      "fixed": "0xD058",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited"
+    },
+    "wBattleResult": {
+      "fixed": "0xCF0B",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited"
+    },
+    "wCapturedMonSpecies": {
+      "fixed": "0xD11B",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited"
+    },
+    "wEnemyMonDVs": {
+      "fixed": "0xCFF0",
+      "size": 2,
+      "type": "bytes",
+      "evidence": "Inherited"
+    },
+    "wPartyMon1DVs": {
+      "fixed": "0xD185",
+      "size": 2,
+      "type": "bytes",
+      "evidence": "Inherited"
+    },
+    "wPartyCount": {
+      "fixed": "0xD162",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited"
+    },
+    "wPokeBallAnimData": {
+      "fixed": "0xD11D",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited"
+    },
+    "wEnemyMonSpecies2": {
+      "fixed": "0xCFD7",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited"
+    },
+    "wBattleType": {
+      "fixed": "0xD059",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited"
+    },
+    "wEnemyMonSpecies": {
+      "fixed": "0xCFE4",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited"
+    },
+    "wEnemyMonLevel": {
+      "fixed": "0xCFF2",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited"
+    },
+    "wCurMap": {
+      "fixed": "0xD35D",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited"
+    },
+    "wWalkBikeSurfState": {
+      "fixed": "0xD6FF",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited"
+    },
+    "wNumSafariBalls": {
+      "fixed": "0xDA46",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited"
+    },
+    "wBoxCount": {
+      "fixed": "0xDA7F",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited"
+    }
+  },
+  "party": {
+    "codec": "pk1",
+    "count": "@ram:wPartyCount"
+  },
+  "id": "yellow-en+unc-yellow-delivery",
+  "displayName": "Pokemon Yellow (Delivery only)",
+  "kind": "unnerf",
+  "inherits": "yellow-en",
+  "parent": "yellow-en",
+  "match": [
+    {
+      "sha1": "84d95ecbd5f4eb8401e1200a690ae0e66b71f305",
+      "crc32": "421d267a",
+      "label": "plain"
+    }
+  ],
+  "save": {
+    "variant": "vanilla:SAV1"
+  },
+  "cheats": {
+    "sets": [
+      "curated:Yellow"
+    ]
+  },
+  "autoplay": {
+    "table": "Yellow",
+    "idle": true
+  },
+  "magic": {
+    "catalog": "Yellow",
+    "fields": {
+      "InBattleFlag": "@ram:wIsInBattle",
+      "Gen1CurOpponent": "@ram:wCurOpponent",
+      "BattleEndedFlag": "@ram:wBattleResult",
+      "Gen1CapturedSpecies": "@ram:wCapturedMonSpecies",
+      "EnemyDvs": "@ram:wEnemyMonDVs",
+      "PartyDvs": "@ram:wPartyMon1DVs",
+      "Gen1PartyCount": "@ram:wPartyCount",
+      "Gen1BallVerdict": "@ram:wPokeBallAnimData",
+      "Gen1EnemySpecies2": "@ram:wEnemyMonSpecies2",
+      "Gen1BattleType": "@ram:wBattleType",
+      "Gen1EnemySpecies": "@ram:wEnemyMonSpecies",
+      "Gen1EnemyLevel": "@ram:wEnemyMonLevel",
+      "Gen1CurMap": "@ram:wCurMap",
+      "Gen1WalkBikeSurfState": "@ram:wWalkBikeSurfState",
+      "Gen1SafariBalls": "@ram:wNumSafariBalls",
+      "Gen1BoxCount": "@ram:wBoxCount"
+    },
+    "inBattleCatch": {
+      "mode": "verdictByte",
+      "site": "@ram:wPokeBallAnimData"
+    },
+    "encounters": "catalog:Yellow",
+    "trainerFly": "catalog:Gen1MapScripts",
+    "manip": "yellow"
+  },
+  "unNerf": {
+    "alreadyApplied": true,
+    "set": "derived:unc-v105-round2/yellow-delivery"
+  },
+  "refusals": {
+    "UnNerfToggle": "This UNC build already carries its Un-Nerf and delivery changes, so Un-Nerf is not offered on top of it.",
+    "AutoGlitched": "Glitch Mode runs on the unpatched game; this copy has the Un-Nerf patch."
+  },
+  "sources": [
+    {
+      "kind": "measurement",
+      "path": "tools/ProfileGen/VanillaRows.cs",
+      "note": "SHA-1 and CRC-32 of the UNC v1.0.5 round 2 source build Pokemon Yellow [Delivery only] (results-logs/v105/unc-regen MANIFEST2.tsv); its .sym file keeps every WRAM label of the pret base at the same address, so RAM symbols and save format are those of the base game"
+    }
+  ]
+}
