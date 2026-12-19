@@ -1,0 +1,37 @@
+{
+  "schema": "pkhax-profile/1",
+  "platform": "nds",
+  "base": "pearl-usa-r5",
+  "headerFamily": "nds:APAE:5",
+  "engine": {
+    "family": "nds-gen4",
+    "version": "pearl-rev5",
+    "ramLayout": "base",
+    "romLayout": "base"
+  },
+  "party": {
+    "codec": "pk4"
+  },
+  "id": "pearl-usa-r5+unnerf-starters",
+  "displayName": "Pokemon Pearl (Un-Nerf + all starters, q4) - untested",
+  "kind": "unnerf",
+  "inherits": "pearl-usa-r5",
+  "parent": "pearl-usa-r5",
+  "match": [
+    {
+      "sha1": "b9d92fba15f7bdf3da42383aa3ed9c813a5bf71a",
+      "label": "pearl-unnerf-allstarters-q4",
+      "crc32": "03c307d0"
+    }
+  ],
+  "refusals": {
+    "UnNerfToggle": "Un-Nerf is already applied to this image, so it is not offered a second time."
+  },
+  "sources": [
+    {
+      "kind": "measurement",
+      "path": "tools/unnerf/catalog.json",
+      "note": "result SHA-1 and CRC-32 of the post-game draft patches measured from the unc-gbjp work folders by tools/unnerf/postgame-rows.py (SHA-1/SHA-256 of the files; no ROM content read); pret .sym files show no work-RAM symbol moved"
+    }
+  ]
+}

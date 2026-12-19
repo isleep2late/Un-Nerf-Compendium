@@ -1,0 +1,69 @@
+{
+  "schema": "pkhax-profile/1",
+  "platform": "nds",
+  "base": "black2-usa-europe",
+  "headerFamily": "nds:IREO:0",
+  "engine": {
+    "family": "nds-gen5",
+    "version": "black2-1.0",
+    "ramLayout": "base",
+    "romLayout": "base"
+  },
+  "party": {
+    "codec": "pk5"
+  },
+  "save": {
+    "variant": "vanilla:SAV5B2W2"
+  },
+  "magic": {
+    "catalog": "IREO",
+    "encounters": "catalog:IREO",
+    "manip": "black2"
+  },
+  "unNerf": {
+    "alreadyApplied": true,
+    "set": "compendium:black2"
+  },
+  "refusals": {
+    "UnNerfToggle": "Un-Nerf is already applied to this image, so it is not offered a second time."
+  },
+  "id": "black2-usa-europe+unnerf-postgame",
+  "displayName": "Pokemon Black 2 (Un-Nerf Pokestar + post-game) - post-game, untested",
+  "kind": "unnerf",
+  "inherits": "black2-usa-europe+unnerf-pokestar",
+  "parent": "black2-usa-europe+unnerf-pokestar",
+  "match": [
+    {
+      "sha1": "ca4bc8efa373167aa5f98d285dffadeeb81e2f18",
+      "label": "black2-unnerf-postgame",
+      "crc32": "dd0b8fdc"
+    },
+    {
+      "sha1": "d3ab3039b9622f5166d918124de052319da3dbd9",
+      "label": "black2-unnerf-postgame-q5",
+      "crc32": "37e208ec"
+    },
+    {
+      "sha1": "1949039badd174e4d8e63130e32a09ed029c5604",
+      "label": "black2-unnerf-postgame-caps",
+      "crc32": "dc2dfc69"
+    },
+    {
+      "sha1": "157d17340ebb194170e658e1e3cc3aa47ab6c8b5",
+      "label": "black2-unnerf-postgame-level255",
+      "crc32": "f79b922d"
+    },
+    {
+      "sha1": "a93130b96908ad0d4868b06ae9e06ba5c98ab2a2",
+      "label": "black2-unnerf-postgame-evtotal",
+      "crc32": "9a83ce07"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "measurement",
+      "path": "tools/unnerf/catalog.json",
+      "note": "result SHA-1 and CRC-32 of the post-game draft patches measured from the unc-gbjp work folders by tools/unnerf/postgame-rows.py (SHA-1/SHA-256 of the files; no ROM content read); pret .sym files show no work-RAM symbol moved"
+    }
+  ]
+}

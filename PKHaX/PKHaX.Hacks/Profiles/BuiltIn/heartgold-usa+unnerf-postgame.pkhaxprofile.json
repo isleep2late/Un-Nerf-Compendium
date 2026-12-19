@@ -1,0 +1,57 @@
+{
+  "schema": "pkhax-profile/1",
+  "platform": "nds",
+  "base": "heartgold-usa",
+  "headerFamily": "nds:IPKE:0",
+  "engine": {
+    "family": "nds-gen4",
+    "version": "heartgold-1.0",
+    "ramLayout": "base",
+    "romLayout": "base"
+  },
+  "party": {
+    "codec": "pk4"
+  },
+  "id": "heartgold-usa+unnerf-postgame",
+  "displayName": "Pokemon HeartGold (Un-Nerf post-game) - post-game, untested",
+  "kind": "unnerf",
+  "inherits": "heartgold-usa",
+  "parent": "heartgold-usa",
+  "match": [
+    {
+      "sha1": "e71251b68da853dda5d90d25ceb229881e6013a7",
+      "label": "heartgold-unnerf-postgame",
+      "crc32": "8c608da2"
+    },
+    {
+      "sha1": "082f809379e4284f5dc6dac10aa72d38e842309c",
+      "label": "heartgold-unnerf-postgame-q4",
+      "crc32": "998c759f"
+    },
+    {
+      "sha1": "3ee9c4d5e431bcdbb56f1a9b377c0616b4550254",
+      "label": "heartgold-unnerf-postgame-caps",
+      "crc32": "3a1ae36c"
+    },
+    {
+      "sha1": "977e2cf8e1cbda5230b55cce26278a42d128aaee",
+      "label": "heartgold-unnerf-postgame-level255",
+      "crc32": "0e9e2fb5"
+    },
+    {
+      "sha1": "ca6fc92273f78b443bda6cfc3d84c6a0a7f56eaa",
+      "label": "heartgold-unnerf-postgame-evtotal",
+      "crc32": "cc8c845a"
+    }
+  ],
+  "refusals": {
+    "UnNerfToggle": "Un-Nerf is already applied to this image, so it is not offered a second time."
+  },
+  "sources": [
+    {
+      "kind": "measurement",
+      "path": "tools/unnerf/catalog.json",
+      "note": "result SHA-1 and CRC-32 of the post-game draft patches measured from the unc-gbjp work folders by tools/unnerf/postgame-rows.py (SHA-1/SHA-256 of the files; no ROM content read); pret .sym files show no work-RAM symbol moved"
+    }
+  ]
+}

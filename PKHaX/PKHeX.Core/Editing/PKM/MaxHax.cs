@@ -7,7 +7,8 @@ namespace PKHeX.Core;
 /// <summary>
 /// Applies every maxed-out value a Pokemon can hold in one pass: 252 EVs and 31 IVs across the board,
 /// every ribbon and mark, both memory ribbon counters, the OT/HT memory blocks and affection, contest
-/// stats, Pokerus, and shininess.
+/// stats and Pokerus. <see cref="Apply"/> leaves shininess alone (on Gen 1/2 every DV is 15, so the result is
+/// not shiny); <see cref="ApplyShiny"/> also makes it shiny, which on Gen 1/2 means Atk DV 15 and Def/Spe/Spc DV 10.
 /// </summary>
 /// <remarks>
 /// This is deliberately ILLEGAL: 252 EVs in all six stats is 1512 total against a legal cap of 510, so a
@@ -20,11 +21,19 @@ public static class MaxHax
     /// <summary>Full EV value written to each stat (above the 510 legal total on purpose).</summary>
     public const int EV = 252;
 
+    public const int StatExperience = ushort.MaxValue;
+
     /// <summary>Contest stat and affection ceiling.</summary>
     public const byte Max = byte.MaxValue;
 
     [RequiresUnreferencedCode("Ribbon enumeration reflects over Ribbon* properties on the PKM type.")]
-    public static void Apply(PKM pk)
+    public static void Apply(PKM pk) => Apply(pk, false);
+
+    [RequiresUnreferencedCode("Ribbon enumeration reflects over Ribbon* properties on the PKM type.")]
+    public static void ApplyShiny(PKM pk) => Apply(pk, true);
+
+    [RequiresUnreferencedCode("Ribbon enumeration reflects over Ribbon* properties on the PKM type.")]
+    public static void Apply(PKM pk, bool shiny)
     {
         ArgumentNullException.ThrowIfNull(pk);
 
@@ -34,13 +43,29 @@ public static class MaxHax
         ApplyContest(pk);
         ApplyPokerus(pk);
 
-        pk.SetIsShiny(true);
+        if (shiny)
+            ApplyShinyState(pk);
+        pk.ResetPartyStats();
         pk.RefreshChecksum();
+    }
+
+    public const int ShinyDV = 10;
+
+    private static void ApplyShinyState(PKM pk)
+    {
+        if (pk is GBPKM gb)
+        {
+            gb.IV_ATK = gb.MaxIV;
+            gb.IV_DEF = gb.IV_SPE = gb.IV_SPC = ShinyDV;
+            return;
+        }
+        pk.SetIsShiny(true);
     }
 
     private static void ApplyStats(PKM pk)
     {
-        pk.EV_HP = pk.EV_ATK = pk.EV_DEF = pk.EV_SPA = pk.EV_SPD = pk.EV_SPE = EV;
+        var ev = GetEV(pk);
+        pk.EV_HP = pk.EV_ATK = pk.EV_DEF = pk.EV_SPA = pk.EV_SPD = pk.EV_SPE = ev;
 
         var iv = pk.MaxIV;
         pk.IV_HP = pk.IV_ATK = pk.IV_DEF = pk.IV_SPA = pk.IV_SPD = pk.IV_SPE = iv;
@@ -53,6 +78,8 @@ public static class MaxHax
 
         pk.ResetPartyStats();
     }
+
+    public static int GetEV(PKM pk) => pk is GBPKM ? StatExperience : EV;
 
     [RequiresUnreferencedCode("Reflects over Ribbon* properties on the PKM type.")]
     private static void ApplyRibbons(PKM pk)

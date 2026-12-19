@@ -5,6 +5,7 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text.Json.Nodes;
 using PKHaX.Hacks.Profiles;
+using PKHaX.Hacks.Readers;
 using Xunit;
 
 namespace PKHaX.Hacks.Tests;
@@ -362,5 +363,24 @@ public sealed class SaveProfileResolverTests : IDisposable
         Assert.NotEmpty(store.All);
         Assert.All(store.All, p => Assert.Equal("unnerf", p.Kind));
         Assert.All(store.All, p => Assert.StartsWith(ProfileStore.BuiltInSource + ":", store.SourceOf(p.Id)));
+    }
+
+    [Fact]
+    public void EveryBuiltInProfileHasUniqueImageKeysAndASaveTypeThatResolves()
+    {
+        var store = ProfileStore.Create(ProfileStore.BuiltIns());
+        Assert.Empty(store.Problems);
+        var keys = store.All.SelectMany(p => p.Match.Select(m => (p.Id, Key: m.Key.ToLowerInvariant()))).ToList();
+        var shared = keys.GroupBy(k => k.Key).Where(g => g.Count() > 1).Select(g => g.Key + ": " + string.Join(", ", g.Select(k => k.Id))).ToList();
+        Assert.Empty(shared);
+        Assert.All(store.All, p =>
+        {
+            var variant = p.SaveVariant;
+            if (variant is null || variant == HackSaveContext.VanillaContainer)
+                return;
+            Assert.StartsWith(HackSaveContext.VanillaContainer + ":", variant);
+            var type = typeof(PKHeX.Core.SaveFile).Assembly.GetType("PKHeX.Core." + variant[(HackSaveContext.VanillaContainer.Length + 1)..]);
+            Assert.True(type is not null && type.IsSubclassOf(typeof(PKHeX.Core.SaveFile)), p.Id + " names save type " + variant);
+        });
     }
 }

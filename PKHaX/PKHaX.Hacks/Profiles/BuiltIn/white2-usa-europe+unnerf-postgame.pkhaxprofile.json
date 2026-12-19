@@ -1,0 +1,69 @@
+{
+  "schema": "pkhax-profile/1",
+  "platform": "nds",
+  "base": "white2-usa-europe",
+  "headerFamily": "nds:IRDO:0",
+  "engine": {
+    "family": "nds-gen5",
+    "version": "white2-1.0",
+    "ramLayout": "base",
+    "romLayout": "base"
+  },
+  "party": {
+    "codec": "pk5"
+  },
+  "save": {
+    "variant": "vanilla:SAV5B2W2"
+  },
+  "magic": {
+    "catalog": "IRDO",
+    "encounters": "catalog:IRDO",
+    "manip": "white2"
+  },
+  "unNerf": {
+    "alreadyApplied": true,
+    "set": "compendium:white2"
+  },
+  "refusals": {
+    "UnNerfToggle": "Un-Nerf is already applied to this image, so it is not offered a second time."
+  },
+  "id": "white2-usa-europe+unnerf-postgame",
+  "displayName": "Pokemon White 2 (Un-Nerf Pokestar + post-game) - post-game, untested",
+  "kind": "unnerf",
+  "inherits": "white2-usa-europe+unnerf-pokestar",
+  "parent": "white2-usa-europe+unnerf-pokestar",
+  "match": [
+    {
+      "sha1": "f1a36b68d8351f2b834b202dd5d4f9dd5010e05b",
+      "label": "white2-unnerf-postgame",
+      "crc32": "08532a59"
+    },
+    {
+      "sha1": "390a2450346dcd0a720670a5e52e52a77ae7427a",
+      "label": "white2-unnerf-postgame-q5",
+      "crc32": "f711d9f5"
+    },
+    {
+      "sha1": "3ecd7d7f587b8e0b9f108f425e475802989e4ce1",
+      "label": "white2-unnerf-postgame-caps",
+      "crc32": "c3c6b28f"
+    },
+    {
+      "sha1": "aa97989638c7caaf086b1aa761537126f20bcc2a",
+      "label": "white2-unnerf-postgame-level255",
+      "crc32": "7ed23a16"
+    },
+    {
+      "sha1": "78e9fbf3c1f74430230f54fc60abe6d2140f5814",
+      "label": "white2-unnerf-postgame-evtotal",
+      "crc32": "0835e3ed"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "measurement",
+      "path": "tools/unnerf/catalog.json",
+      "note": "result SHA-1 and CRC-32 of the post-game draft patches measured from the unc-gbjp work folders by tools/unnerf/postgame-rows.py (SHA-1/SHA-256 of the files; no ROM content read); pret .sym files show no work-RAM symbol moved"
+    }
+  ]
+}

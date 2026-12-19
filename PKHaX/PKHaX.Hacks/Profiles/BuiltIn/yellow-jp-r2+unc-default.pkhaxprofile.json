@@ -1,0 +1,139 @@
+{
+  "schema": "pkhax-profile/1",
+  "platform": "gb",
+  "base": "yellow-jp-r2",
+  "headerFamily": "gb:POKEMON YELLOW:00",
+  "engine": {
+    "family": "gb1-pret",
+    "version": "yellow-jp-r2",
+    "ramLayout": "relocated",
+    "romLayout": "relocated",
+    "notes": "pret pokeyellow-jp; the work RAM and the 6-byte names differ from English Yellow, so only touch play and fullscreen use this profile (world block gen1-jp-y, keyed address table gen1-jp-y)"
+  },
+  "ram": {
+    "wChannelSoundIDs": {
+      "fixed": "0xC026",
+      "size": 8,
+      "type": "bytes",
+      "evidence": "Inherited",
+      "note": "pret pokeyellow-jp symbol (00:c026 wChannelSoundIDs in the clean build's pokeyellow12.sym, whose image has this profile's SHA-1); the fast-forward song key reads it"
+    },
+    "wAudioROMBank": {
+      "fixed": "0xC0EF",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited",
+      "note": "pret pokeyellow-jp symbol (00:c0ef wAudioROMBank in the clean build's pokeyellow12.sym), 201 bytes after wChannelSoundIDs in the pret audio RAM; the bank half of the fast-forward song key"
+    },
+    "wIsInBattle": {
+      "fixed": "0xD034",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Measured",
+      "note": "read on a scratch copy of the Pikachu r2 UNC builds 8b5f53d8 and 282d18c2 with PyBoy 2.7.0 (results-logs/v106/fw15q/jprig/runs, 2026-12-16): 0 before a seeded wild Pidgey L20, 1 in the battle, 0 after the catch"
+    },
+    "wEnemyMonDVs": {
+      "fixed": "0xCFD8",
+      "size": 2,
+      "type": "bytes",
+      "evidence": "Measured",
+      "note": "read on a scratch copy of the Pikachu r2 UNC builds 8b5f53d8 and 282d18c2 with PyBoy 2.7.0 (results-logs/v106/fw15q/jprig/runs, 2026-12-16): the two DV bytes give exactly the enemy's level 20 stats read beside them by the Gen 1 stat formula, and the game copied them into the caught Pokemon"
+    },
+    "wEnemyMonSpecies2": {
+      "fixed": "0xCFBF",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Measured",
+      "note": "read on a scratch copy of the Pikachu r2 UNC builds 8b5f53d8 and 282d18c2 with PyBoy 2.7.0 (results-logs/v106/fw15q/jprig/runs, 2026-12-16): 0x24 (Pidgey) in the battle, equal to the enemy's species byte"
+    },
+    "wBattleType": {
+      "fixed": "0xD037",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Measured",
+      "note": "read on a scratch copy of the Pikachu r2 UNC builds 8b5f53d8 and 282d18c2 with PyBoy 2.7.0 (results-logs/v106/fw15q/jprig/runs, 2026-12-16): 0 in a plain wild battle; its operand census matches Pokemon Red's wBattleType (cp 2 and and a sites)"
+    },
+    "wPartyCount": {
+      "fixed": "0xD123",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Measured",
+      "note": "read on a scratch copy of the Pikachu r2 UNC builds 8b5f53d8 and 282d18c2 with PyBoy 2.7.0 (results-logs/v106/fw15q/jprig/runs, 2026-12-16): 0 with an 0xFF list end in a fresh game, then 1 to 2 when the game itself added the caught Pidgey, list 15 24 FF"
+    },
+    "wPartyMon1DVs": {
+      "fixed": "0xD146",
+      "size": 2,
+      "type": "bytes",
+      "evidence": "Measured",
+      "note": "read on a scratch copy of the Pikachu r2 UNC builds 8b5f53d8 and 282d18c2 with PyBoy 2.7.0 (results-logs/v106/fw15q/jprig/runs, 2026-12-16): slot 2 written by the catch holds species 0x24, the enemy's DVs, level 20 and the stats the formula gives"
+    },
+    "wBoxCount": {
+      "fixed": "0xD9B2",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Measured",
+      "note": "read on a scratch copy of the Pikachu r2 UNC builds 8b5f53d8 and 282d18c2 with PyBoy 2.7.0 (results-logs/v106/fw15q/jprig/runs, 2026-12-16): 0 to 1 when a catch with six in the party went to the box"
+    }
+  },
+  "refusals": {
+    "CheatsTyped": "Japanese Yellow is untested in this build: no cheat list has been checked against Japanese Yellow.",
+    "UnNerfToggle": "This UNC unified build already carries its Un-Nerf, take-all and level 255 changes, so Un-Nerf is not offered on top of it.",
+    "AutoGlitched": "Glitch Mode runs on the unpatched game; this copy has the Un-Nerf patch.",
+    "AiPlayer": "Japanese Yellow is untested in this build: the AI player reads English text, so it is off on Japanese Yellow.",
+    "BattleIntel": "Japanese Yellow is untested in this build: battle reading uses English Yellow addresses, so it is off on Japanese Yellow.",
+    "DamagePrefill": "Japanese Yellow is untested in this build: battle reading uses English Yellow addresses, so it is off on Japanese Yellow.",
+    "LivePartyRead": "Japanese Yellow is untested in this build: the party reader uses English Yellow addresses, so it is off on Japanese Yellow.",
+    "LivePartyWrite": "Japanese Yellow is untested in this build: the party writer uses the English party layout, so it is off on Japanese Yellow.",
+    "GiftHunt": "Japanese Yellow is untested in this build: the gift hunt uses English Yellow addresses, so it is off on Japanese Yellow.",
+    "MaxMagic": "Japanese Yellow is untested in this build: Magic uses English Yellow addresses, so it is off on Japanese Yellow.",
+    "ShinyMagic": "Japanese Yellow is untested in this build: Magic uses English Yellow addresses, so it is off on Japanese Yellow."
+  },
+  "id": "yellow-jp-r2+unc-default",
+  "displayName": "Pocket Monsters Pikachu revision 2 (UNC unified 2026-12-08) - untested",
+  "kind": "unnerf",
+  "inherits": "yellow-jp-r2+unnerf",
+  "parent": "yellow-jp-r2+unnerf",
+  "match": [
+    {
+      "sha1": "58930ad3e11c3670aa3f6d79006f5a18f014be76",
+      "crc32": "b60c0d6d",
+      "label": "unc-default-20261208"
+    },
+    {
+      "sha1": "8b5f53d81365ccef57872f4325535c0c81b759bc",
+      "crc32": "f31e3f9d",
+      "label": "unc-default-20261209"
+    },
+    {
+      "sha1": "282d18c22f0abef60229520caed4f3fbf8c38043",
+      "crc32": "c5486bd9",
+      "label": "unc-default-20261216"
+    }
+  ],
+  "unNerf": {
+    "alreadyApplied": true,
+    "set": "derived:unc-20261208/pikachu-r2",
+    "takeAll": true,
+    "selfTrade": true,
+    "catchEvery": true
+  },
+  "magic": {
+    "catalog": "Yellow JP",
+    "fields": {
+      "InBattleFlag": "@ram:wIsInBattle",
+      "EnemyDvs": "@ram:wEnemyMonDVs",
+      "PartyDvs": "@ram:wPartyMon1DVs",
+      "Gen1PartyCount": "@ram:wPartyCount",
+      "Gen1EnemySpecies2": "@ram:wEnemyMonSpecies2",
+      "Gen1BattleType": "@ram:wBattleType",
+      "Gen1BoxCount": "@ram:wBoxCount"
+    }
+  },
+  "sources": [
+    {
+      "kind": "measurement",
+      "path": "tools/unnerf/unc-default-20261208.json",
+      "note": "result SHA-1 and CRC-32 of the UNC unified default Pocket Monsters Pikachu revision 2, hashed from unc-takeall-20261208/Unnerfed and equal to SHA1SUMS-unc-default.txt and is2l/catalog.json of compendium a572c3490 (hash only)"
+    }
+  ]
+}

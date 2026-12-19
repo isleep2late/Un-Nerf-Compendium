@@ -1,0 +1,62 @@
+{
+  "schema": "pkhax-profile/1",
+  "platform": "nds",
+  "base": "diamond-usa-r5",
+  "headerFamily": "nds:ADAE:5",
+  "engine": {
+    "family": "nds-gen4",
+    "version": "diamond-rev5",
+    "ramLayout": "base",
+    "romLayout": "base"
+  },
+  "party": {
+    "codec": "pk4"
+  },
+  "refusals": {
+    "UnNerfToggle": "This UNC unified build already carries its Un-Nerf, take-all and level 255 changes, so Un-Nerf is not offered on top of it."
+  },
+  "id": "diamond-usa-r5+unc-default",
+  "displayName": "Pokemon Diamond (UNC unified 2026-12-08) - untested",
+  "kind": "unnerf",
+  "inherits": "diamond-usa-r5+unnerf-postgame",
+  "parent": "diamond-usa-r5+unnerf-postgame",
+  "match": [
+    {
+      "sha1": "5359795cdb87f21555247dd43334308ffdb8e347",
+      "crc32": "32a2e12b",
+      "label": "unc-default-20261208"
+    },
+    {
+      "sha1": "9b557dc98075987fd17c090a7d9afb9726e243ff",
+      "crc32": "e7b96d2f",
+      "label": "unc-default-20261209"
+    },
+    {
+      "sha1": "eb9632cd158994cc03c610c9e3efdf3261aad09d",
+      "crc32": "1bf3c2a1",
+      "label": "unc-default-20261216"
+    }
+  ],
+  "save": {
+    "variant": "vanilla:SAV4DP"
+  },
+  "magic": {
+    "catalog": "ADAE",
+    "encounters": "catalog:ADAE",
+    "manip": "diamond"
+  },
+  "unNerf": {
+    "alreadyApplied": true,
+    "set": "derived:unc-20261208/diamond",
+    "takeAll": true,
+    "selfTrade": true,
+    "catchEvery": true
+  },
+  "sources": [
+    {
+      "kind": "measurement",
+      "path": "tools/unnerf/unc-default-20261208.json",
+      "note": "result SHA-1 and CRC-32 of the UNC unified default Pokemon Diamond, hashed from unc-takeall-20261208/Unnerfed and equal to SHA1SUMS-unc-default.txt and is2l/catalog.json of compendium a572c3490 (hash only)"
+    }
+  ]
+}

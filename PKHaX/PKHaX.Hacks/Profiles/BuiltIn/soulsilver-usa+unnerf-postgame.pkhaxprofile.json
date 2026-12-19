@@ -1,0 +1,57 @@
+{
+  "schema": "pkhax-profile/1",
+  "platform": "nds",
+  "base": "soulsilver-usa",
+  "headerFamily": "nds:IPGE:0",
+  "engine": {
+    "family": "nds-gen4",
+    "version": "soulsilver-1.0",
+    "ramLayout": "base",
+    "romLayout": "base"
+  },
+  "party": {
+    "codec": "pk4"
+  },
+  "id": "soulsilver-usa+unnerf-postgame",
+  "displayName": "Pokemon SoulSilver (Un-Nerf post-game) - post-game, untested",
+  "kind": "unnerf",
+  "inherits": "soulsilver-usa",
+  "parent": "soulsilver-usa",
+  "match": [
+    {
+      "sha1": "01682d8f87eda4050aa36f1bc60f5c689b299058",
+      "label": "soulsilver-unnerf-postgame",
+      "crc32": "63f3a7a1"
+    },
+    {
+      "sha1": "a758ca270114ca4340bcb0cea29b66bd10993a15",
+      "label": "soulsilver-unnerf-postgame-q4",
+      "crc32": "761f5f9c"
+    },
+    {
+      "sha1": "7f8bde89d998a3ee27b96c40e48ac868a8d1b59a",
+      "label": "soulsilver-unnerf-postgame-caps",
+      "crc32": "15933b4b"
+    },
+    {
+      "sha1": "64e1015f8d39007d29fde500736c8700c0960e33",
+      "label": "soulsilver-unnerf-postgame-level255",
+      "crc32": "6cfa1a65"
+    },
+    {
+      "sha1": "78df2533e2c4b7d05c34c0fdb42eba9eaf96ae9b",
+      "label": "soulsilver-unnerf-postgame-evtotal",
+      "crc32": "b13532c0"
+    }
+  ],
+  "refusals": {
+    "UnNerfToggle": "Un-Nerf is already applied to this image, so it is not offered a second time."
+  },
+  "sources": [
+    {
+      "kind": "measurement",
+      "path": "tools/unnerf/catalog.json",
+      "note": "result SHA-1 and CRC-32 of the post-game draft patches measured from the unc-gbjp work folders by tools/unnerf/postgame-rows.py (SHA-1/SHA-256 of the files; no ROM content read); pret .sym files show no work-RAM symbol moved"
+    }
+  ]
+}

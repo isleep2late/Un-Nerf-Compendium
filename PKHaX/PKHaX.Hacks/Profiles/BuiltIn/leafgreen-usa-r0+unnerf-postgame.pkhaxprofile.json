@@ -1,0 +1,115 @@
+{
+  "schema": "pkhax-profile/1",
+  "platform": "gba",
+  "base": "leafgreen-usa-r0",
+  "headerFamily": "gba:BPGE:0",
+  "engine": {
+    "family": "gba-vanilla",
+    "version": "leafgreen-1.0",
+    "ramLayout": "base",
+    "romLayout": "base"
+  },
+  "ram": {
+    "gMain.inBattle": {
+      "fixed": "0x03003529",
+      "size": 1,
+      "type": "bits:u8:1:1",
+      "evidence": "Inherited"
+    },
+    "gBattleOutcome": {
+      "fixed": "0x02023E8A",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited"
+    },
+    "gLastUsedItem": {
+      "fixed": "0x02023D68",
+      "size": 2,
+      "type": "u16",
+      "evidence": "Inherited"
+    },
+    "gEnemyParty": {
+      "fixed": "0x0202402C",
+      "size": 600,
+      "type": "struct:gen3.party6",
+      "evidence": "Inherited"
+    },
+    "gPlayerParty": {
+      "locator": {
+        "kind": "gen3.findParty",
+        "hint": "0x02024284"
+      },
+      "size": 600,
+      "type": "struct:gen3.party6",
+      "evidence": "Inherited"
+    },
+    "gPlayerPartyCount": {
+      "fixed": "0x02024029",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited"
+    },
+    "gRngValue": {
+      "locator": {
+        "kind": "gen3.rngStep",
+        "hint": "0x03005000"
+      },
+      "size": 4,
+      "type": "u32",
+      "evidence": "Inherited"
+    },
+    "gSaveBlock2Ptr": {
+      "fixed": "0x0300500C",
+      "size": 4,
+      "type": "ptr",
+      "evidence": "Inherited"
+    },
+    "gSaveBlock1Ptr": {
+      "fixed": "0x03005008",
+      "size": 4,
+      "type": "ptr",
+      "evidence": "Inherited"
+    },
+    "gBattleTypeFlags": {
+      "fixed": "0x02022B4C",
+      "size": 4,
+      "type": "u32",
+      "evidence": "Inherited"
+    }
+  },
+  "party": {
+    "codec": "pk3",
+    "base": "@ram:gPlayerParty",
+    "count": "@ram:gPlayerPartyCount",
+    "enemy": "@ram:gEnemyParty",
+    "recordSize": 100,
+    "capacity": 6
+  },
+  "id": "leafgreen-usa-r0+unnerf-postgame",
+  "displayName": "Pokemon LeafGreen (Un-Nerf post-game) - post-game, untested",
+  "kind": "unnerf",
+  "inherits": "leafgreen-usa-r0",
+  "parent": "leafgreen-usa-r0",
+  "match": [
+    {
+      "sha1": "d097c955e29bc1ddf0c3ece928e57e8b56bec851",
+      "label": "leafgreen-unnerf-postgame",
+      "crc32": "b7cdefed"
+    },
+    {
+      "sha1": "eb06ba7dd4251e6f498fcfd5ec20feb9e4d6bd8e",
+      "label": "leafgreen-unnerf-postgame-q4",
+      "crc32": "13d7aad3"
+    }
+  ],
+  "refusals": {
+    "UnNerfToggle": "Un-Nerf is already applied to this image, so it is not offered a second time."
+  },
+  "sources": [
+    {
+      "kind": "measurement",
+      "path": "tools/unnerf/catalog.json",
+      "note": "result SHA-1 and CRC-32 of the post-game draft patches measured from the unc-gbjp work folders by tools/unnerf/postgame-rows.py (SHA-1/SHA-256 of the files; no ROM content read); pret .sym files show no work-RAM symbol moved"
+    }
+  ]
+}

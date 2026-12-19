@@ -1,0 +1,62 @@
+{
+  "schema": "pkhax-profile/1",
+  "platform": "nds",
+  "base": "soulsilver-usa",
+  "headerFamily": "nds:IPGE:0",
+  "engine": {
+    "family": "nds-gen4",
+    "version": "soulsilver-1.0",
+    "ramLayout": "base",
+    "romLayout": "base"
+  },
+  "party": {
+    "codec": "pk4"
+  },
+  "refusals": {
+    "UnNerfToggle": "This UNC unified build already carries its Un-Nerf, take-all and level 255 changes, so Un-Nerf is not offered on top of it."
+  },
+  "id": "soulsilver-usa+unc-default",
+  "displayName": "Pokemon SoulSilver (UNC unified 2026-12-08) - untested",
+  "kind": "unnerf",
+  "inherits": "soulsilver-usa+unnerf-postgame",
+  "parent": "soulsilver-usa+unnerf-postgame",
+  "match": [
+    {
+      "sha1": "b302cf0f9254d89ae76753df71a0bf01635d9c76",
+      "crc32": "cd4c7b89",
+      "label": "unc-default-20261208"
+    },
+    {
+      "sha1": "d89fc25198a3fa999b6d65aaae7beee5456a46c4",
+      "crc32": "3750b524",
+      "label": "unc-default-20261209"
+    },
+    {
+      "sha1": "aed5e10ae31a4a2eebbca5d72e3dd0f1230ca046",
+      "crc32": "963dbea7",
+      "label": "unc-default-20261216"
+    }
+  ],
+  "save": {
+    "variant": "vanilla:SAV4HGSS"
+  },
+  "magic": {
+    "catalog": "IPGE",
+    "encounters": "catalog:IPGE",
+    "manip": "soulsilver"
+  },
+  "unNerf": {
+    "alreadyApplied": true,
+    "set": "derived:unc-20261208/soulsilver",
+    "takeAll": true,
+    "selfTrade": true,
+    "catchEvery": true
+  },
+  "sources": [
+    {
+      "kind": "measurement",
+      "path": "tools/unnerf/unc-default-20261208.json",
+      "note": "result SHA-1 and CRC-32 of the UNC unified default Pokemon SoulSilver, hashed from unc-takeall-20261208/Unnerfed and equal to SHA1SUMS-unc-default.txt and is2l/catalog.json of compendium a572c3490 (hash only)"
+    }
+  ]
+}

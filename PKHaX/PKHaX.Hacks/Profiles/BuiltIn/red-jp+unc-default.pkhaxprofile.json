@@ -1,0 +1,134 @@
+{
+  "schema": "pkhax-profile/1",
+  "platform": "gb",
+  "base": "red-jp",
+  "headerFamily": "gb:POKEMON RED:00",
+  "engine": {
+    "family": "gb1-pret",
+    "version": "red-jp",
+    "ramLayout": "relocated",
+    "romLayout": "relocated",
+    "notes": "Japanese Red/Green/Blue cartridge: identity, touch play and fullscreen only (world block gen1-jp, proof-only)"
+  },
+  "ram": {
+    "wChannelSoundIDs": {
+      "fixed": "0xC026",
+      "size": 8,
+      "type": "bytes",
+      "evidence": "Inherited",
+      "note": "Pokemon Red's audio engine found on the clean image (SHA-1 0623ad12); the fast-forward song key reads it: the three audio banks address wChannelSoundIDs as Red's do, 18 ld hl, 0xC026 sites, six each in banks 02, 08 and 1F (02:4004, 02:416B, 02:47AA, ...); 13 of Red's 18 sites are here with the same six bytes on each side and the same operand, none at another address"
+    },
+    "wAudioROMBank": {
+      "fixed": "0xC0EF",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited",
+      "note": "201 bytes after wChannelSoundIDs, as in Pokemon Red's audio RAM; the bank half of the fast-forward song key: 21 instructions load or store 0xC0EF (00:0A61, 00:0A98, 00:0AFC, ...), spread over banks 00, 01, 06, 10, 18 and 1C as Red's 21 wAudioROMBank sites are; 3 of Red's sites are here with the same six bytes on each side and the same operand, none at another address"
+    },
+    "wIsInBattle": {
+      "fixed": "0xD034",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Measured",
+      "note": "read on a scratch copy of the Aka UNC builds 735d0392 and 25832d8a with PyBoy 2.7.0 (results-logs/v106/fw15q/jprig/runs, 2026-12-16): 0 before a seeded wild Pidgey L20, 1 in the battle, 0 after the catch"
+    },
+    "wEnemyMonDVs": {
+      "fixed": "0xCFD8",
+      "size": 2,
+      "type": "bytes",
+      "evidence": "Measured",
+      "note": "read on a scratch copy of the Aka UNC builds 735d0392 and 25832d8a with PyBoy 2.7.0 (results-logs/v106/fw15q/jprig/runs, 2026-12-16): the two DV bytes give exactly the enemy's level 20 stats read beside them by the Gen 1 stat formula, and the game copied them into the caught Pokemon"
+    },
+    "wEnemyMonSpecies2": {
+      "fixed": "0xCFBF",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Measured",
+      "note": "read on a scratch copy of the Aka UNC builds 735d0392 and 25832d8a with PyBoy 2.7.0 (results-logs/v106/fw15q/jprig/runs, 2026-12-16): 0x24 (Pidgey) in the battle, equal to the enemy's species byte"
+    },
+    "wBattleType": {
+      "fixed": "0xD037",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Measured",
+      "note": "read on a scratch copy of the Aka UNC builds 735d0392 and 25832d8a with PyBoy 2.7.0 (results-logs/v106/fw15q/jprig/runs, 2026-12-16): 0 in a plain wild battle; its operand census matches Pokemon Red's wBattleType (cp 2 and and a sites)"
+    },
+    "wPartyCount": {
+      "fixed": "0xD123",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Measured",
+      "note": "read on a scratch copy of the Aka UNC builds 735d0392 and 25832d8a with PyBoy 2.7.0 (results-logs/v106/fw15q/jprig/runs, 2026-12-16): 0 with an 0xFF list end in a fresh game, then 1 to 2 when the game itself added the caught Pidgey, list 15 24 FF"
+    },
+    "wPartyMon1DVs": {
+      "fixed": "0xD146",
+      "size": 2,
+      "type": "bytes",
+      "evidence": "Measured",
+      "note": "read on a scratch copy of the Aka UNC builds 735d0392 and 25832d8a with PyBoy 2.7.0 (results-logs/v106/fw15q/jprig/runs, 2026-12-16): slot 2 written by the catch holds species 0x24, the enemy's DVs, level 20 and the stats the formula gives"
+    },
+    "wBoxCount": {
+      "fixed": "0xD9B2",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Measured",
+      "note": "read on a scratch copy of the Aka UNC builds 735d0392 and 25832d8a with PyBoy 2.7.0 (results-logs/v106/fw15q/jprig/runs, 2026-12-16): 0 to 1 when a catch with six in the party went to the box"
+    }
+  },
+  "refusals": {
+    "CheatsTyped": "Japanese Red is untested in this build: the Japanese engine keeps its own work RAM and 6-byte names, and this app reads the English layout, so this is off on Japanese Red.",
+    "UnNerfToggle": "This UNC unified build already carries its Un-Nerf, take-all and level 255 changes, so Un-Nerf is not offered on top of it.",
+    "AutoGlitched": "Glitch Mode runs on the unpatched game; this copy has the Un-Nerf patch.",
+    "AiPlayer": "Japanese Red is untested in this build: the Japanese engine keeps its own work RAM and 6-byte names, and this app reads the English layout, so this is off on Japanese Red.",
+    "BattleIntel": "Japanese Red is untested in this build: the Japanese engine keeps its own work RAM and 6-byte names, and this app reads the English layout, so this is off on Japanese Red.",
+    "DamagePrefill": "Japanese Red is untested in this build: the Japanese engine keeps its own work RAM and 6-byte names, and this app reads the English layout, so this is off on Japanese Red.",
+    "LivePartyRead": "Japanese Red is untested in this build: the Japanese engine keeps its own work RAM and 6-byte names, and this app reads the English layout, so this is off on Japanese Red.",
+    "LivePartyWrite": "Japanese Red is untested in this build: the Japanese engine keeps its own work RAM and 6-byte names, and this app reads the English layout, so this is off on Japanese Red.",
+    "GiftHunt": "Japanese Red is untested in this build: the Japanese engine keeps its own work RAM and 6-byte names, and this app reads the English layout, so this is off on Japanese Red.",
+    "MaxMagic": "Japanese Red is untested in this build: the Japanese engine keeps its own work RAM and 6-byte names, and this app reads the English layout, so this is off on Japanese Red.",
+    "ShinyMagic": "Japanese Red is untested in this build: the Japanese engine keeps its own work RAM and 6-byte names, and this app reads the English layout, so this is off on Japanese Red."
+  },
+  "id": "red-jp+unc-default",
+  "displayName": "Pocket Monsters Aka (Japanese Red) (UNC unified 2026-12-08) - untested",
+  "kind": "unnerf",
+  "inherits": "red-jp+unnerf",
+  "parent": "red-jp+unnerf",
+  "match": [
+    {
+      "sha1": "735d039294592e4ffd85cf42326e4d33cb738a27",
+      "crc32": "1499a187",
+      "label": "unc-default-20261208"
+    },
+    {
+      "sha1": "25832d8a7ed54a9a99bc0a4f7d23411509a0405b",
+      "crc32": "c6543cef",
+      "label": "unc-default-20261216"
+    }
+  ],
+  "unNerf": {
+    "alreadyApplied": true,
+    "set": "derived:unc-20261208/aka",
+    "takeAll": true,
+    "selfTrade": true,
+    "catchEvery": true
+  },
+  "magic": {
+    "catalog": "Red/Green/Blue JP",
+    "fields": {
+      "InBattleFlag": "@ram:wIsInBattle",
+      "EnemyDvs": "@ram:wEnemyMonDVs",
+      "PartyDvs": "@ram:wPartyMon1DVs",
+      "Gen1PartyCount": "@ram:wPartyCount",
+      "Gen1EnemySpecies2": "@ram:wEnemyMonSpecies2",
+      "Gen1BattleType": "@ram:wBattleType",
+      "Gen1BoxCount": "@ram:wBoxCount"
+    }
+  },
+  "sources": [
+    {
+      "kind": "measurement",
+      "path": "tools/unnerf/unc-default-20261208.json",
+      "note": "result SHA-1 and CRC-32 of the UNC default Pocket Monsters Aka (Japanese Red), Japanese text (form A with take-all, trading with yourself, the delivery man, LEVEL255, REMATCH and GYMTEAMS), made by applying gen1_rgb_jp/Aka_UnNerf.ips and bps/Aka_UnNerf.bps of the 2026-12-09 UNC round 2 (local/20261209-unc-all a3fa45ef3) to the clean dump 0623ad12; equal to its SHA1SUMS-unc-default.txt (hash only)"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "pkhax-profile/1",
+  "platform": "nds",
+  "base": "black-usa-europe",
+  "headerFamily": "nds:IRBO:0",
+  "engine": {
+    "family": "nds-gen5",
+    "version": "black-1.0",
+    "ramLayout": "base",
+    "romLayout": "base"
+  },
+  "party": {
+    "codec": "pk5"
+  },
+  "id": "black-usa-europe+unnerf-choices",
+  "displayName": "Pokemon Black (Un-Nerf + every choice, q5) - untested",
+  "kind": "unnerf",
+  "inherits": "black-usa-europe",
+  "parent": "black-usa-europe",
+  "match": [
+    {
+      "sha1": "447be8f906b689157e807fa76b44d64516f6a520",
+      "label": "black-unnerf-allchoices-q5",
+      "crc32": "1a0f1825"
+    }
+  ],
+  "refusals": {
+    "UnNerfToggle": "Un-Nerf is already applied to this image, so it is not offered a second time."
+  },
+  "sources": [
+    {
+      "kind": "measurement",
+      "path": "tools/unnerf/catalog.json",
+      "note": "result SHA-1 and CRC-32 of the post-game draft patches measured from the unc-gbjp work folders by tools/unnerf/postgame-rows.py (SHA-1/SHA-256 of the files; no ROM content read); pret .sym files show no work-RAM symbol moved"
+    }
+  ]
+}

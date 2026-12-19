@@ -1,0 +1,121 @@
+{
+  "schema": "pkhax-profile/1",
+  "platform": "gb",
+  "base": "yellow-jp-r0",
+  "headerFamily": "gb:POKEMON YELLOW:00",
+  "engine": {
+    "family": "gb1-pret",
+    "version": "yellow-jp-r0",
+    "ramLayout": "relocated",
+    "romLayout": "relocated",
+    "notes": "pret pokeyellow-jp; the work RAM and the 6-byte names differ from English Yellow, so only touch play and fullscreen use this profile (world block gen1-jp-y, keyed address table gen1-jp-y)"
+  },
+  "ram": {
+    "wChannelSoundIDs": {
+      "fixed": "0xC026",
+      "size": 8,
+      "type": "bytes",
+      "evidence": "Inherited",
+      "note": "pret pokeyellow-jp symbol (00:c026 wChannelSoundIDs in the clean build's pokeyellow.sym, whose image has this profile's SHA-1); the fast-forward song key reads it"
+    },
+    "wAudioROMBank": {
+      "fixed": "0xC0EF",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited",
+      "note": "pret pokeyellow-jp symbol (00:c0ef wAudioROMBank in the clean build's pokeyellow.sym), 201 bytes after wChannelSoundIDs in the pret audio RAM; the bank half of the fast-forward song key"
+    },
+    "wIsInBattle": {
+      "fixed": "0xD034",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited",
+      "note": "read on a scratch copy of Pikachu r0 1fb6c264 with PyBoy 2.7.0 (results-logs/v106/fw15q/jprig/runs, 2026-12-16): 0 before a seeded wild Pidgey L20, 1 in the battle, 0 after the catch"
+    },
+    "wEnemyMonDVs": {
+      "fixed": "0xCFD8",
+      "size": 2,
+      "type": "bytes",
+      "evidence": "Inherited",
+      "note": "read on a scratch copy of Pikachu r0 1fb6c264 with PyBoy 2.7.0 (results-logs/v106/fw15q/jprig/runs, 2026-12-16): the two DV bytes give exactly the enemy's level 20 stats read beside them by the Gen 1 stat formula, and the game copied them into the caught Pokemon"
+    },
+    "wEnemyMonSpecies2": {
+      "fixed": "0xCFBF",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited",
+      "note": "read on a scratch copy of Pikachu r0 1fb6c264 with PyBoy 2.7.0 (results-logs/v106/fw15q/jprig/runs, 2026-12-16): 0x24 (Pidgey) in the battle, equal to the enemy's species byte"
+    },
+    "wBattleType": {
+      "fixed": "0xD037",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited",
+      "note": "read on a scratch copy of Pikachu r0 1fb6c264 with PyBoy 2.7.0 (results-logs/v106/fw15q/jprig/runs, 2026-12-16): 0 in a plain wild battle; its operand census matches Pokemon Red's wBattleType (cp 2 and and a sites)"
+    },
+    "wPartyCount": {
+      "fixed": "0xD123",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited",
+      "note": "read on a scratch copy of Pikachu r0 1fb6c264 with PyBoy 2.7.0 (results-logs/v106/fw15q/jprig/runs, 2026-12-16): 0 with an 0xFF list end in a fresh game, then 1 to 2 when the game itself added the caught Pidgey, list 15 24 FF"
+    },
+    "wPartyMon1DVs": {
+      "fixed": "0xD146",
+      "size": 2,
+      "type": "bytes",
+      "evidence": "Inherited",
+      "note": "read on a scratch copy of Pikachu r0 1fb6c264 with PyBoy 2.7.0 (results-logs/v106/fw15q/jprig/runs, 2026-12-16): slot 2 written by the catch holds species 0x24, the enemy's DVs, level 20 and the stats the formula gives"
+    },
+    "wBoxCount": {
+      "fixed": "0xD9B2",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited",
+      "note": "read on a scratch copy of Pikachu r0 1fb6c264 with PyBoy 2.7.0 (results-logs/v106/fw15q/jprig/runs, 2026-12-16): 0 to 1 when a catch with six in the party went to the box"
+    }
+  },
+  "refusals": {
+    "CheatsTyped": "Japanese Yellow is untested in this build: no cheat list has been checked against Japanese Yellow.",
+    "UnNerfToggle": "Un-Nerf is already applied to this image, so it is not offered a second time."
+  },
+  "id": "yellow-jp-r0+unnerf",
+  "displayName": "Pocket Monsters Pikachu (Japanese Yellow, revision 0) (Un-Nerf post-game) - post-game, untested",
+  "kind": "unnerf",
+  "inherits": "yellow-jp-r0",
+  "parent": "yellow-jp-r0",
+  "match": [
+    {
+      "sha1": "2a527df5b6ceeb091b5671a4d669021e79558110",
+      "label": "pikachu-unnerf",
+      "crc32": "de1f5209"
+    },
+    {
+      "sha1": "cdc9559de94c764ea6af67b104ee6de0f7c7e13c",
+      "label": "pikachu-unnerf-level255",
+      "crc32": "83d384a3"
+    },
+    {
+      "sha1": "3ad3e7d7894815f7c22a88f6b198628118110bc6",
+      "label": "pikachu-unnerf-b13",
+      "crc32": "0872c80a"
+    },
+    {
+      "sha1": "4e83007a0aff09916d222aa25c372c694c85e0fd",
+      "label": "pikachu-unnerf-b12",
+      "crc32": "9809f6ce"
+    },
+    {
+      "sha1": "fa309af908bb7857769c44fc2745a1e72243c480",
+      "label": "pikachu-unnerf-b11",
+      "crc32": "b1158d6e"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "measurement",
+      "path": "tools/unnerf/catalog.json",
+      "note": "result SHA-1 and CRC-32 of the post-game draft patches measured from the unc-gbjp work folders by tools/unnerf/postgame-rows.py (SHA-1/SHA-256 of the files; no ROM content read); pret .sym files show no work-RAM symbol moved"
+    }
+  ]
+}

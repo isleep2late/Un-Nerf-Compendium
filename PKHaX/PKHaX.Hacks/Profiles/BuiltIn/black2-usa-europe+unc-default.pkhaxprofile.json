@@ -1,0 +1,62 @@
+{
+  "schema": "pkhax-profile/1",
+  "platform": "nds",
+  "base": "black2-usa-europe",
+  "headerFamily": "nds:IREO:0",
+  "engine": {
+    "family": "nds-gen5",
+    "version": "black2-1.0",
+    "ramLayout": "base",
+    "romLayout": "base"
+  },
+  "party": {
+    "codec": "pk5"
+  },
+  "save": {
+    "variant": "vanilla:SAV5B2W2"
+  },
+  "magic": {
+    "catalog": "IREO",
+    "encounters": "catalog:IREO",
+    "manip": "black2"
+  },
+  "unNerf": {
+    "alreadyApplied": true,
+    "set": "derived:unc-20261208/black2",
+    "takeAll": true,
+    "selfTrade": true,
+    "catchEvery": true
+  },
+  "refusals": {
+    "UnNerfToggle": "This UNC unified build already carries its Un-Nerf, take-all and level 255 changes, so Un-Nerf is not offered on top of it."
+  },
+  "id": "black2-usa-europe+unc-default",
+  "displayName": "Pokemon Black 2 (UNC unified 2026-12-08) - untested",
+  "kind": "unnerf",
+  "inherits": "black2-usa-europe+unnerf-postgame",
+  "parent": "black2-usa-europe+unnerf-postgame",
+  "match": [
+    {
+      "sha1": "6030e079ef530b2350cb3757c93603c454531efd",
+      "crc32": "6d05c331",
+      "label": "unc-default-20261208"
+    },
+    {
+      "sha1": "98603e108ef36ec5aefe3445294f7e95054c5cc7",
+      "crc32": "0be1754d",
+      "label": "unc-default-20261209"
+    },
+    {
+      "sha1": "d51c45e43ac5fbb4e7bdaad8e872e05126175f83",
+      "crc32": "37053d15",
+      "label": "unc-default-20261211"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "measurement",
+      "path": "tools/unnerf/unc-default-20261208.json",
+      "note": "result SHA-1 and CRC-32 of the UNC unified default Pokemon Black 2, hashed from unc-takeall-20261208/Unnerfed and equal to SHA1SUMS-unc-default.txt and is2l/catalog.json of compendium a572c3490 (hash only)"
+    }
+  ]
+}
