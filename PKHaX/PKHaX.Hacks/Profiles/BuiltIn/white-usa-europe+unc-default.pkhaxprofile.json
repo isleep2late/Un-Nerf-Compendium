@@ -1,0 +1,63 @@
+{
+  "schema": "pkhax-profile/1",
+  "platform": "nds",
+  "base": "white-usa-europe",
+  "headerFamily": "nds:IRAO:0",
+  "engine": {
+    "family": "nds-gen5",
+    "version": "white-1.0",
+    "ramLayout": "base",
+    "romLayout": "base"
+  },
+  "party": {
+    "codec": "pk5"
+  },
+  "refusals": {
+    "UnNerfToggle": "This UNC unified build already carries its Un-Nerf, take-all and level 255 changes, so Un-Nerf is not offered on top of it."
+  },
+  "id": "white-usa-europe+unc-default",
+  "displayName": "Pokemon White (UNC unified 2026-12-08) - untested",
+  "kind": "unnerf",
+  "inherits": "white-usa-europe+unnerf-postgame",
+  "parent": "white-usa-europe+unnerf-postgame",
+  "match": [
+    {
+      "sha1": "6bc60ff515a6fbbf6983bfb4fb32b6e8a653e9d5",
+      "crc32": "f49225b4",
+      "label": "unc-default-20261208"
+    },
+    {
+      "sha1": "1923cf8ea10a3747a73a22b4ab22e6416a24e11a",
+      "crc32": "c680ae03",
+      "label": "unc-default-20261209"
+    },
+    {
+      "sha1": "5aa46f83a437a1248a75eb3c903c9125eb447fd3",
+      "crc32": "63e8f0ee",
+      "label": "unc-default-20261211"
+    }
+  ],
+  "save": {
+    "variant": "vanilla:SAV5BW"
+  },
+  "magic": {
+    "catalog": "IRAO",
+    "encounters": "catalog:IRAO",
+    "manip": "white",
+    "roamers": "save:SAV5BW"
+  },
+  "unNerf": {
+    "alreadyApplied": true,
+    "set": "derived:unc-20261208/white",
+    "takeAll": true,
+    "selfTrade": true,
+    "catchEvery": true
+  },
+  "sources": [
+    {
+      "kind": "measurement",
+      "path": "tools/unnerf/unc-default-20261208.json",
+      "note": "result SHA-1 and CRC-32 of the UNC unified default Pokemon White, hashed from unc-takeall-20261208/Unnerfed and equal to SHA1SUMS-unc-default.txt and is2l/catalog.json of compendium a572c3490 (hash only)"
+    }
+  ]
+}

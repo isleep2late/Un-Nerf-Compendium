@@ -1,0 +1,57 @@
+{
+  "schema": "pkhax-profile/1",
+  "platform": "nds",
+  "base": "black-usa-europe",
+  "headerFamily": "nds:IRBO:0",
+  "engine": {
+    "family": "nds-gen5",
+    "version": "black-1.0",
+    "ramLayout": "base",
+    "romLayout": "base"
+  },
+  "party": {
+    "codec": "pk5"
+  },
+  "id": "black-usa-europe+unnerf-postgame",
+  "displayName": "Pokemon Black (Un-Nerf post-game) - post-game, untested",
+  "kind": "unnerf",
+  "inherits": "black-usa-europe",
+  "parent": "black-usa-europe",
+  "match": [
+    {
+      "sha1": "db84371eadd407db9e06375e1aea86a274e393df",
+      "label": "black-unnerf-postgame",
+      "crc32": "023bd0c5"
+    },
+    {
+      "sha1": "3c1c6220fe34a26ff2ebb63c135ff682be775361",
+      "label": "black-unnerf-postgame-q5",
+      "crc32": "c94cd0d0"
+    },
+    {
+      "sha1": "0002370026f836d901a9af3d8ced01bb69adcbac",
+      "label": "black-unnerf-postgame-caps",
+      "crc32": "47565dba"
+    },
+    {
+      "sha1": "5f54f76b59cfd203ee4cf8c1a8ad10df497d44a6",
+      "label": "black-unnerf-postgame-level255",
+      "crc32": "7116c7c9"
+    },
+    {
+      "sha1": "8cdb1ac0cf2f0d8ebd8cc7f77a9b2975b4bae37c",
+      "label": "black-unnerf-postgame-evtotal",
+      "crc32": "e48eda5d"
+    }
+  ],
+  "refusals": {
+    "UnNerfToggle": "Un-Nerf is already applied to this image, so it is not offered a second time."
+  },
+  "sources": [
+    {
+      "kind": "measurement",
+      "path": "tools/unnerf/catalog.json",
+      "note": "result SHA-1 and CRC-32 of the post-game draft patches measured from the unc-gbjp work folders by tools/unnerf/postgame-rows.py (SHA-1/SHA-256 of the files; no ROM content read); pret .sym files show no work-RAM symbol moved"
+    }
+  ]
+}

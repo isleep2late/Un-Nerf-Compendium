@@ -1,0 +1,52 @@
+{
+  "schema": "pkhax-profile/1",
+  "platform": "gb",
+  "base": "red-jp",
+  "headerFamily": "gb:POKEMON RED:00",
+  "engine": {
+    "family": "gb1-pret",
+    "version": "red-jp",
+    "ramLayout": "relocated",
+    "romLayout": "relocated",
+    "notes": "Japanese Red/Green/Blue cartridge: identity, touch play and fullscreen only (world block gen1-jp, proof-only)"
+  },
+  "ram": {
+    "wChannelSoundIDs": {
+      "fixed": "0xC026",
+      "size": 8,
+      "type": "bytes",
+      "evidence": "Inherited",
+      "note": "Pokemon Red's audio engine found on the clean image (SHA-1 0623ad12); the fast-forward song key reads it: the three audio banks address wChannelSoundIDs as Red's do, 18 ld hl, 0xC026 sites, six each in banks 02, 08 and 1F (02:4004, 02:416B, 02:47AA, ...); 13 of Red's 18 sites are here with the same six bytes on each side and the same operand, none at another address"
+    },
+    "wAudioROMBank": {
+      "fixed": "0xC0EF",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited",
+      "note": "201 bytes after wChannelSoundIDs, as in Pokemon Red's audio RAM; the bank half of the fast-forward song key: 21 instructions load or store 0xC0EF (00:0A61, 00:0A98, 00:0AFC, ...), spread over banks 00, 01, 06, 10, 18 and 1C as Red's 21 wAudioROMBank sites are; 3 of Red's sites are here with the same six bytes on each side and the same operand, none at another address"
+    }
+  },
+  "refusals": {
+    "CheatsTyped": "Japanese Red is untested in this build: the Japanese engine keeps its own work RAM and 6-byte names, and this app reads the English layout, so this is off on Japanese Red.",
+    "UnNerfToggle": "Un-Nerf is already applied to this image, so it is not offered a second time."
+  },
+  "id": "red-jp+unnerf",
+  "displayName": "Pocket Monsters Aka (Japanese Red) (Un-Nerf) - post-game, untested",
+  "kind": "unnerf",
+  "inherits": "red-jp",
+  "parent": "red-jp",
+  "match": [
+    {
+      "sha1": "ace7eb85129f63b1ca3657897c921e184cd97a9a",
+      "label": "aka-unnerf",
+      "crc32": "396400b8"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "measurement",
+      "path": "tools/unnerf/catalog.json",
+      "note": "result SHA-1 and CRC-32 of the post-game draft patches measured from the unc-gbjp work folders by tools/unnerf/postgame-rows.py (SHA-1/SHA-256 of the files; no ROM content read); pret .sym files show no work-RAM symbol moved"
+    }
+  ]
+}

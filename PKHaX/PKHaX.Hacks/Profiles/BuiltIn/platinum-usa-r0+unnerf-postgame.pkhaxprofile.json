@@ -1,0 +1,82 @@
+{
+  "schema": "pkhax-profile/1",
+  "platform": "nds",
+  "base": "platinum-usa-r0",
+  "headerFamily": "nds:CPUE:1",
+  "engine": {
+    "family": "nds-gen4",
+    "version": "platinum-1.0",
+    "ramLayout": "relocated",
+    "romLayout": "relocated",
+    "notes": "Built on a relinked Un-Nerf, so the static maps of the clean game do not apply; LiveTableProof decides at run time."
+  },
+  "party": {
+    "codec": "pk4"
+  },
+  "save": {
+    "variant": "vanilla:SAV4Pt"
+  },
+  "unNerf": {
+    "alreadyApplied": true,
+    "set": "compendium:platinum"
+  },
+  "refusals": {
+    "UnNerfToggle": "Un-Nerf is already applied to this image, so it is not offered a second time.",
+    "Companion": "This Un-Nerf build is relinked, so the companion's static map is off on it.",
+    "DsModeParty": "This Un-Nerf build is relinked, so the DS party map is off on it."
+  },
+  "magic": {
+    "catalog": "CPUE",
+    "encounters": "catalog:CPUE",
+    "manip": "platinum"
+  },
+  "id": "platinum-usa-r0+unnerf-postgame",
+  "displayName": "Pokemon Platinum (Un-Nerf Full + post-game) - post-game, untested",
+  "kind": "unnerf",
+  "inherits": "platinum-usa-r0+unnerf-full",
+  "parent": "platinum-usa-r0+unnerf-full",
+  "match": [
+    {
+      "sha1": "93082982743e73917aa9722a8cf276e9330f8e44",
+      "label": "platinum-unnerf-postgame",
+      "crc32": "2bf5a6d7"
+    },
+    {
+      "sha1": "2cad56c9e144cd3909506fb2416b81320a697cad",
+      "label": "platinum-unnerf-postgame-natdexgate",
+      "crc32": "eb846215"
+    },
+    {
+      "sha1": "092e2aff0d7ba034ec65e4f96061a1afb8e686d7",
+      "label": "platinum-unnerf-postgame-q4c",
+      "crc32": "0f2fcfa4"
+    },
+    {
+      "sha1": "f082a8f2b1cc2c86a7eaf652c0b8a5568c01f605",
+      "label": "platinum-unnerf-postgame-natdexgate-q4c",
+      "crc32": "666df990"
+    },
+    {
+      "sha1": "97e69b3fa29a2c63e1543be1a8b75a245024ccdd",
+      "label": "platinum-unnerf-postgame-caps",
+      "crc32": "869765f4"
+    },
+    {
+      "sha1": "dd0db60b1000e7d85ff2fc32a7afd624ca84ef71",
+      "label": "platinum-unnerf-postgame-level255",
+      "crc32": "1c451223"
+    },
+    {
+      "sha1": "34a0658ff51218684c555b08da8fb422dc258e84",
+      "label": "platinum-unnerf-postgame-evtotal",
+      "crc32": "95fdb873"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "measurement",
+      "path": "tools/unnerf/catalog.json",
+      "note": "result SHA-1 and CRC-32 of the post-game draft patches measured from the unc-gbjp work folders by tools/unnerf/postgame-rows.py (SHA-1/SHA-256 of the files; no ROM content read); pret .sym files show no work-RAM symbol moved"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "pkhax-profile/1",
+  "platform": "nds",
+  "base": "white-usa-europe",
+  "headerFamily": "nds:IRAO:0",
+  "engine": {
+    "family": "nds-gen5",
+    "version": "white-1.0",
+    "ramLayout": "base",
+    "romLayout": "base"
+  },
+  "party": {
+    "codec": "pk5"
+  },
+  "id": "white-usa-europe+unnerf-choices",
+  "displayName": "Pokemon White (Un-Nerf + every choice, q5) - untested",
+  "kind": "unnerf",
+  "inherits": "white-usa-europe",
+  "parent": "white-usa-europe",
+  "match": [
+    {
+      "sha1": "78d8e99b638d18407491b73c1c39794f6715f29e",
+      "label": "white-unnerf-allchoices-q5",
+      "crc32": "0f6656ef"
+    }
+  ],
+  "refusals": {
+    "UnNerfToggle": "Un-Nerf is already applied to this image, so it is not offered a second time."
+  },
+  "sources": [
+    {
+      "kind": "measurement",
+      "path": "tools/unnerf/catalog.json",
+      "note": "result SHA-1 and CRC-32 of the post-game draft patches measured from the unc-gbjp work folders by tools/unnerf/postgame-rows.py (SHA-1/SHA-256 of the files; no ROM content read); pret .sym files show no work-RAM symbol moved"
+    }
+  ]
+}

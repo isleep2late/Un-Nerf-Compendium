@@ -200,6 +200,7 @@ namespace PKHeX.WinForms.Controls
             BTN_Medals = new System.Windows.Forms.Button();
             BTN_History = new System.Windows.Forms.Button();
             BTN_MaxHax = new System.Windows.Forms.Button(); // PKHaX
+            BTN_MaxShiny = new System.Windows.Forms.Button();
             Contest = new ContestStat();
             Hidden_OTMisc = new System.Windows.Forms.TabPage();
             TLP_OTMisc = new System.Windows.Forms.TableLayoutPanel();
@@ -2461,6 +2462,7 @@ namespace PKHeX.WinForms.Controls
             FLP_PKMEditors.Controls.Add(BTN_Medals);
             FLP_PKMEditors.Controls.Add(BTN_History);
             FLP_PKMEditors.Controls.Add(BTN_MaxHax); // PKHaX
+            FLP_PKMEditors.Controls.Add(BTN_MaxShiny);
             FLP_PKMEditors.Location = new System.Drawing.Point(48, 0);
             FLP_PKMEditors.Margin = new System.Windows.Forms.Padding(0);
             FLP_PKMEditors.Name = "FLP_PKMEditors";
@@ -2493,9 +2495,21 @@ namespace PKHeX.WinForms.Controls
             BTN_MaxHax.Size = new System.Drawing.Size(66, 27);
             BTN_MaxHax.TabIndex = 31;
             BTN_MaxHax.Text = "Max Hax";
-            BTN_MaxHax.AccessibleDescription = "When pressed, maxes every ribbon, EV/IV, memory, contest stat, Pokerus and shininess.";
+            BTN_MaxHax.AccessibleDescription = "When pressed, maxes every ribbon, EV/IV, memory, contest stat and Pokerus, without making it shiny.";
             BTN_MaxHax.UseVisualStyleBackColor = true;
             BTN_MaxHax.Click += ClickMaxHax; // PKHaX
+            BTN_MaxShiny.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            BTN_MaxShiny.AutoSize = true;
+            BTN_MaxShiny.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            BTN_MaxShiny.Location = new System.Drawing.Point(4, 0);
+            BTN_MaxShiny.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            BTN_MaxShiny.Name = "BTN_MaxShiny";
+            BTN_MaxShiny.Size = new System.Drawing.Size(66, 27);
+            BTN_MaxShiny.TabIndex = 32;
+            BTN_MaxShiny.Text = "Max Shiny";
+            BTN_MaxShiny.AccessibleDescription = "When pressed, does everything Max Hax does and makes it shiny.";
+            BTN_MaxShiny.UseVisualStyleBackColor = true;
+            BTN_MaxShiny.Click += ClickMaxShiny;
             // 
             // BTN_Medals
             // 
@@ -3455,6 +3469,7 @@ namespace PKHeX.WinForms.Controls
         private System.Windows.Forms.Button BTN_Medals;
         private System.Windows.Forms.Button BTN_History;
     private System.Windows.Forms.Button BTN_MaxHax; // PKHaX
+    private System.Windows.Forms.Button BTN_MaxShiny;
         private System.Windows.Forms.TextBox TB_EC;
         private PKHeX.WinForms.Controls.RenderedString TB_HT;
         private System.Windows.Forms.Label Label_PrevOT;

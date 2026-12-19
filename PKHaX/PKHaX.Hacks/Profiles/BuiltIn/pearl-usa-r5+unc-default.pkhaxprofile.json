@@ -1,0 +1,62 @@
+{
+  "schema": "pkhax-profile/1",
+  "platform": "nds",
+  "base": "pearl-usa-r5",
+  "headerFamily": "nds:APAE:5",
+  "engine": {
+    "family": "nds-gen4",
+    "version": "pearl-rev5",
+    "ramLayout": "base",
+    "romLayout": "base"
+  },
+  "party": {
+    "codec": "pk4"
+  },
+  "refusals": {
+    "UnNerfToggle": "This UNC unified build already carries its Un-Nerf, take-all and level 255 changes, so Un-Nerf is not offered on top of it."
+  },
+  "id": "pearl-usa-r5+unc-default",
+  "displayName": "Pokemon Pearl (UNC unified 2026-12-08) - untested",
+  "kind": "unnerf",
+  "inherits": "pearl-usa-r5+unnerf-postgame",
+  "parent": "pearl-usa-r5+unnerf-postgame",
+  "match": [
+    {
+      "sha1": "92443397bf53b7b76849b920818a285444c7c86c",
+      "crc32": "23c724b0",
+      "label": "unc-default-20261208"
+    },
+    {
+      "sha1": "8b78eb3f0f7db463cfb4d822329353cfacbf9652",
+      "crc32": "685e144a",
+      "label": "unc-default-20261209"
+    },
+    {
+      "sha1": "cf264cb8e05f5ba25fa5200a11b90e3f5a016f45",
+      "crc32": "20336525",
+      "label": "unc-default-20261216"
+    }
+  ],
+  "save": {
+    "variant": "vanilla:SAV4DP"
+  },
+  "magic": {
+    "catalog": "APAE",
+    "encounters": "catalog:APAE",
+    "manip": "pearl"
+  },
+  "unNerf": {
+    "alreadyApplied": true,
+    "set": "derived:unc-20261208/pearl",
+    "takeAll": true,
+    "selfTrade": true,
+    "catchEvery": true
+  },
+  "sources": [
+    {
+      "kind": "measurement",
+      "path": "tools/unnerf/unc-default-20261208.json",
+      "note": "result SHA-1 and CRC-32 of the UNC unified default Pokemon Pearl, hashed from unc-takeall-20261208/Unnerfed and equal to SHA1SUMS-unc-default.txt and is2l/catalog.json of compendium a572c3490 (hash only)"
+    }
+  ]
+}

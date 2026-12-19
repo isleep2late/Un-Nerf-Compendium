@@ -1,0 +1,37 @@
+{
+  "schema": "pkhax-profile/1",
+  "platform": "nds",
+  "base": "diamond-usa-r5",
+  "headerFamily": "nds:ADAE:5",
+  "engine": {
+    "family": "nds-gen4",
+    "version": "diamond-rev5",
+    "ramLayout": "base",
+    "romLayout": "base"
+  },
+  "party": {
+    "codec": "pk4"
+  },
+  "id": "diamond-usa-r5+unnerf-starters",
+  "displayName": "Pokemon Diamond (Un-Nerf + all starters, q4) - untested",
+  "kind": "unnerf",
+  "inherits": "diamond-usa-r5",
+  "parent": "diamond-usa-r5",
+  "match": [
+    {
+      "sha1": "5677336e14e011b6c53d16a820a508c15b1d5c78",
+      "label": "diamond-unnerf-allstarters-q4",
+      "crc32": "57a22a53"
+    }
+  ],
+  "refusals": {
+    "UnNerfToggle": "Un-Nerf is already applied to this image, so it is not offered a second time."
+  },
+  "sources": [
+    {
+      "kind": "measurement",
+      "path": "tools/unnerf/catalog.json",
+      "note": "result SHA-1 and CRC-32 of the post-game draft patches measured from the unc-gbjp work folders by tools/unnerf/postgame-rows.py (SHA-1/SHA-256 of the files; no ROM content read); pret .sym files show no work-RAM symbol moved"
+    }
+  ]
+}

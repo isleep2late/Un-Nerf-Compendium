@@ -1970,13 +1970,34 @@ public sealed partial class PKMEditor : UserControl, IMainEditor
 
         var prompt = WinFormsUtil.Prompt(MessageBoxButtons.YesNo,
             "Give this Pokemon every ribbon and mark, 252 EVs and max IVs in every stat,",
-            "both memory ribbon counts, maxed memories/affection, 255 contest stats, Pokerus and shiny?"
+            "both memory ribbon counts, maxed memories/affection, 255 contest stats and Pokerus? Gen 1/2 DVs are all 15, so it will not be shiny."
             + Environment.NewLine + Environment.NewLine
             + "This is intentionally illegal and will fail legality checks.");
         if (prompt != DialogResult.Yes)
             return;
 
         MaxHax.Apply(Entity);
+        LoadFieldsFromPKM(Entity, focus: false);
+        UpdateLegality();
+    }
+
+    private void ClickMaxShiny(object sender, EventArgs e)
+    {
+        if (!HaX)
+        {
+            WinFormsUtil.Alert("Max Shiny is only available in HaX mode (run PKHaX.exe).");
+            return;
+        }
+
+        var prompt = WinFormsUtil.Prompt(MessageBoxButtons.YesNo,
+            "Give this Pokemon everything Max Hax gives and make it shiny?",
+            "On Gen 1/2 that means Attack DV 15 and Defense/Speed/Special DV 10."
+            + Environment.NewLine + Environment.NewLine
+            + "This is intentionally illegal and will fail legality checks.");
+        if (prompt != DialogResult.Yes)
+            return;
+
+        MaxHax.ApplyShiny(Entity);
         LoadFieldsFromPKM(Entity, focus: false);
         UpdateLegality();
     }

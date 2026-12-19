@@ -1,0 +1,116 @@
+{
+  "schema": "pkhax-profile/1",
+  "platform": "gb",
+  "base": "green-jp",
+  "headerFamily": "gb:POKEMON GREEN:00",
+  "engine": {
+    "family": "gb1-pret",
+    "version": "green-jp",
+    "ramLayout": "relocated",
+    "romLayout": "relocated",
+    "notes": "Japanese Red/Green/Blue cartridge: identity, touch play and fullscreen only (world block gen1-jp, proof-only)"
+  },
+  "ram": {
+    "wChannelSoundIDs": {
+      "fixed": "0xC026",
+      "size": 8,
+      "type": "bytes",
+      "evidence": "Inherited",
+      "note": "Pokemon Red's audio engine found on the clean image (SHA-1 82c0eef4); the fast-forward song key reads it: the three audio banks address wChannelSoundIDs as Red's do, 18 ld hl, 0xC026 sites, six each in banks 02, 08 and 1F (02:4004, 02:416B, 02:47AA, ...); 13 of Red's 18 sites are here with the same six bytes on each side and the same operand, none at another address"
+    },
+    "wAudioROMBank": {
+      "fixed": "0xC0EF",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited",
+      "note": "201 bytes after wChannelSoundIDs, as in Pokemon Red's audio RAM; the bank half of the fast-forward song key: 21 instructions load or store 0xC0EF (00:0A61, 00:0A98, 00:0AFC, ...), spread over banks 00, 01, 06, 10, 18 and 1C as Red's 21 wAudioROMBank sites are; 3 of Red's sites are here with the same six bytes on each side and the same operand, none at another address"
+    },
+    "wIsInBattle": {
+      "fixed": "0xD034",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited",
+      "note": "read on a scratch copy of Midori 82c0eef4 with PyBoy 2.7.0 (results-logs/v106/fw15q/jprig/runs, 2026-12-16): 0 before a seeded wild Pidgey L20, 1 in the battle, 0 after the catch"
+    },
+    "wEnemyMonDVs": {
+      "fixed": "0xCFD8",
+      "size": 2,
+      "type": "bytes",
+      "evidence": "Inherited",
+      "note": "read on a scratch copy of Midori 82c0eef4 with PyBoy 2.7.0 (results-logs/v106/fw15q/jprig/runs, 2026-12-16): the two DV bytes give exactly the enemy's level 20 stats read beside them by the Gen 1 stat formula, and the game copied them into the caught Pokemon"
+    },
+    "wEnemyMonSpecies2": {
+      "fixed": "0xCFBF",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited",
+      "note": "read on a scratch copy of Midori 82c0eef4 with PyBoy 2.7.0 (results-logs/v106/fw15q/jprig/runs, 2026-12-16): 0x24 (Pidgey) in the battle, equal to the enemy's species byte"
+    },
+    "wBattleType": {
+      "fixed": "0xD037",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited",
+      "note": "read on a scratch copy of Midori 82c0eef4 with PyBoy 2.7.0 (results-logs/v106/fw15q/jprig/runs, 2026-12-16): 0 in a plain wild battle; its operand census matches Pokemon Red's wBattleType (cp 2 and and a sites)"
+    },
+    "wPartyCount": {
+      "fixed": "0xD123",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited",
+      "note": "read on a scratch copy of Midori 82c0eef4 with PyBoy 2.7.0 (results-logs/v106/fw15q/jprig/runs, 2026-12-16): 0 with an 0xFF list end in a fresh game, then 1 to 2 when the game itself added the caught Pidgey, list 15 24 FF"
+    },
+    "wPartyMon1DVs": {
+      "fixed": "0xD146",
+      "size": 2,
+      "type": "bytes",
+      "evidence": "Inherited",
+      "note": "read on a scratch copy of Midori 82c0eef4 with PyBoy 2.7.0 (results-logs/v106/fw15q/jprig/runs, 2026-12-16): slot 2 written by the catch holds species 0x24, the enemy's DVs, level 20 and the stats the formula gives"
+    },
+    "wBoxCount": {
+      "fixed": "0xD9B2",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited",
+      "note": "read on a scratch copy of Midori 82c0eef4 with PyBoy 2.7.0 (results-logs/v106/fw15q/jprig/runs, 2026-12-16): 0 to 1 when a catch with six in the party went to the box"
+    }
+  },
+  "refusals": {
+    "CheatsTyped": "Japanese Green is untested in this build: the Japanese engine keeps its own work RAM and 6-byte names, and this app reads the English layout, so this is off on Japanese Green.",
+    "UnNerfToggle": "Un-Nerf is already applied to this image, so it is not offered a second time."
+  },
+  "id": "green-jp+unnerf",
+  "displayName": "Pocket Monsters Midori (Japanese Green) (Un-Nerf post-game) - post-game, untested",
+  "kind": "unnerf",
+  "inherits": "green-jp",
+  "parent": "green-jp",
+  "match": [
+    {
+      "sha1": "e20e20df49b6d4a0c131f41b3cd42a132ccac3e8",
+      "label": "midori-unnerf",
+      "crc32": "17131a0d"
+    },
+    {
+      "sha1": "37f6a68adce36ed762c7dbcbf1b33bc30dd2f047",
+      "label": "midori-unnerf-level255",
+      "crc32": "8cc87e9b"
+    },
+    {
+      "sha1": "3d9aaaea52d70fbfb06afbe15c583f7ad3ec4efa",
+      "label": "midori-unnerf-b13",
+      "crc32": "370a8b12"
+    },
+    {
+      "sha1": "6310ec28ce52d35dc48787737f7ad8833b9d4676",
+      "label": "midori-unnerf-b12",
+      "crc32": "88f9e929"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "measurement",
+      "path": "tools/unnerf/catalog.json",
+      "note": "result SHA-1 and CRC-32 of the post-game draft patches measured from the unc-gbjp work folders by tools/unnerf/postgame-rows.py (SHA-1/SHA-256 of the files; no ROM content read); pret .sym files show no work-RAM symbol moved"
+    }
+  ]
+}

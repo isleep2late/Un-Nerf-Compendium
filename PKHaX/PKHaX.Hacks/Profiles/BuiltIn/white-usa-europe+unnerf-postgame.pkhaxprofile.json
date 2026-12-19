@@ -1,0 +1,57 @@
+{
+  "schema": "pkhax-profile/1",
+  "platform": "nds",
+  "base": "white-usa-europe",
+  "headerFamily": "nds:IRAO:0",
+  "engine": {
+    "family": "nds-gen5",
+    "version": "white-1.0",
+    "ramLayout": "base",
+    "romLayout": "base"
+  },
+  "party": {
+    "codec": "pk5"
+  },
+  "id": "white-usa-europe+unnerf-postgame",
+  "displayName": "Pokemon White (Un-Nerf post-game) - post-game, untested",
+  "kind": "unnerf",
+  "inherits": "white-usa-europe",
+  "parent": "white-usa-europe",
+  "match": [
+    {
+      "sha1": "f753feb6365f7b7c523e1744969b25978d5c3a0d",
+      "label": "white-unnerf-postgame",
+      "crc32": "17529e0f"
+    },
+    {
+      "sha1": "41e2801cf96f362487256021207a8961972b537a",
+      "label": "white-unnerf-postgame-q5",
+      "crc32": "dc259e1a"
+    },
+    {
+      "sha1": "8c447a79189fc0192ad9a601e2c530105556fb4d",
+      "label": "white-unnerf-postgame-caps",
+      "crc32": "9b62f293"
+    },
+    {
+      "sha1": "638f961c8f020cb9823b5a7142915418f72984fe",
+      "label": "white-unnerf-postgame-level255",
+      "crc32": "98da137b"
+    },
+    {
+      "sha1": "521cabcdb2b8238235b7b62627432b4c7624db21",
+      "label": "white-unnerf-postgame-evtotal",
+      "crc32": "5149de02"
+    }
+  ],
+  "refusals": {
+    "UnNerfToggle": "Un-Nerf is already applied to this image, so it is not offered a second time."
+  },
+  "sources": [
+    {
+      "kind": "measurement",
+      "path": "tools/unnerf/catalog.json",
+      "note": "result SHA-1 and CRC-32 of the post-game draft patches measured from the unc-gbjp work folders by tools/unnerf/postgame-rows.py (SHA-1/SHA-256 of the files; no ROM content read); pret .sym files show no work-RAM symbol moved"
+    }
+  ]
+}

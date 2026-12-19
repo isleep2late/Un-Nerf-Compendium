@@ -667,13 +667,28 @@ public sealed partial class EntityEditorPage : ContentPage
 			{
 				if (!await DisplayAlertAsync("Max Hax",
 					"Give this Pokemon every ribbon and mark, 252 EVs and max IVs in every stat, both memory "
-					+ "ribbon counts, maxed memories/affection, 255 contest stats, Pokerus and shiny?\n\n"
+					+ "ribbon counts, maxed memories/affection, 255 contest stats and Pokerus? Gen 1/2 DVs are all 15, "
+					+ "so it will not be shiny.\n\n"
 					+ "This is intentionally illegal and will fail legality checks.", "Max it", "Cancel"))
 					return;
 				MaxHax.Apply(pk);
 				Rebuild();
 			};
 			root.Add(maxHax);
+
+			var maxShiny = Ui.Action("MAX SHINY", Ui.Accent);
+			maxShiny.Margin = new Thickness(0, 10, 0, 0);
+			maxShiny.Clicked += async (_, _) =>
+			{
+				if (!await DisplayAlertAsync("Max Shiny",
+					"Give this Pokemon everything Max Hax gives and make it shiny? On Gen 1/2 that means Attack DV 15 "
+					+ "and Defense/Speed/Special DV 10.\n\n"
+					+ "This is intentionally illegal and will fail legality checks.", "Max it", "Cancel"))
+					return;
+				MaxHax.ApplyShiny(pk);
+				Rebuild();
+			};
+			root.Add(maxShiny);
 		}
 
 		var apply = Ui.Action("Apply to save", Ui.Positive);

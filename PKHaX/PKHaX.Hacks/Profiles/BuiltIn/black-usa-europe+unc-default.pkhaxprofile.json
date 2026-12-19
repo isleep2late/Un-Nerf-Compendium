@@ -1,0 +1,63 @@
+{
+  "schema": "pkhax-profile/1",
+  "platform": "nds",
+  "base": "black-usa-europe",
+  "headerFamily": "nds:IRBO:0",
+  "engine": {
+    "family": "nds-gen5",
+    "version": "black-1.0",
+    "ramLayout": "base",
+    "romLayout": "base"
+  },
+  "party": {
+    "codec": "pk5"
+  },
+  "refusals": {
+    "UnNerfToggle": "This UNC unified build already carries its Un-Nerf, take-all and level 255 changes, so Un-Nerf is not offered on top of it."
+  },
+  "id": "black-usa-europe+unc-default",
+  "displayName": "Pokemon Black (UNC unified 2026-12-08) - untested",
+  "kind": "unnerf",
+  "inherits": "black-usa-europe+unnerf-postgame",
+  "parent": "black-usa-europe+unnerf-postgame",
+  "match": [
+    {
+      "sha1": "8db8313af156c1d97067a930c9abf88c9cedd99c",
+      "crc32": "1b96587a",
+      "label": "unc-default-20261208"
+    },
+    {
+      "sha1": "c2a2a0834997d469809c5ea0e7914cf69e994c8d",
+      "crc32": "ad6fb167",
+      "label": "unc-default-20261209"
+    },
+    {
+      "sha1": "27270783dd8c7bb5044cd4674eb74334e9cf20bc",
+      "crc32": "d76d6e7b",
+      "label": "unc-default-20261211"
+    }
+  ],
+  "save": {
+    "variant": "vanilla:SAV5BW"
+  },
+  "magic": {
+    "catalog": "IRBO",
+    "encounters": "catalog:IRBO",
+    "manip": "black",
+    "roamers": "save:SAV5BW"
+  },
+  "unNerf": {
+    "alreadyApplied": true,
+    "set": "derived:unc-20261208/black",
+    "takeAll": true,
+    "selfTrade": true,
+    "catchEvery": true
+  },
+  "sources": [
+    {
+      "kind": "measurement",
+      "path": "tools/unnerf/unc-default-20261208.json",
+      "note": "result SHA-1 and CRC-32 of the UNC unified default Pokemon Black, hashed from unc-takeall-20261208/Unnerfed and equal to SHA1SUMS-unc-default.txt and is2l/catalog.json of compendium a572c3490 (hash only)"
+    }
+  ]
+}

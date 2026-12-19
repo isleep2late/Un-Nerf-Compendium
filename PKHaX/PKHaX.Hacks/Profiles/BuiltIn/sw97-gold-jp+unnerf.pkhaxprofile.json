@@ -1,0 +1,259 @@
+{
+  "schema": "pkhax-profile/1",
+  "platform": "gb",
+  "base": "sw97-gold-jp",
+  "headerFamily": "gb:POKEMON2GOLD",
+  "engine": {
+    "family": "gb2-binary",
+    "version": "spaceworld-1997",
+    "ramLayout": "base",
+    "romLayout": "base",
+    "notes": "Space World '97 demo: its own WRAM layout, base stats and charmap; identity, Magic and touch pages come from src/Services/Magic/Generation/SpaceWorldAddresses.cs"
+  },
+  "ram": {
+    "wBattleMode": {
+      "fixed": "0xCE00",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited",
+      "note": "pret pokegold-spaceworld .sym, the same in all 8 Japanese builds and the 5 [Save] [Un-Nerf] outputs (results-logs/v104/draft/spaceworld-addresses.json)"
+    },
+    "wTempWildMonSpecies": {
+      "fixed": "0xCE01",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited",
+      "note": "pret pokegold-spaceworld .sym, the same in all 8 Japanese builds and the 5 [Save] [Un-Nerf] outputs (results-logs/v104/draft/spaceworld-addresses.json)"
+    },
+    "wBattleType": {
+      "fixed": "0xCE03",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited",
+      "note": "pret pokegold-spaceworld .sym, the same in all 8 Japanese builds and the 5 [Save] [Un-Nerf] outputs (results-logs/v104/draft/spaceworld-addresses.json)"
+    },
+    "wBattleEnded": {
+      "fixed": "0xCE06",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited",
+      "note": "pret pokegold-spaceworld .sym, the same in all 8 Japanese builds and the 5 [Save] [Un-Nerf] outputs (results-logs/v104/draft/spaceworld-addresses.json)"
+    },
+    "wWildMon": {
+      "fixed": "0xCE35",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited",
+      "note": "pret pokegold-spaceworld .sym, the same in all 8 Japanese builds and the 5 [Save] [Un-Nerf] outputs (results-logs/v104/draft/spaceworld-addresses.json)"
+    },
+    "wEnemyMonSpecies": {
+      "fixed": "0xCDD9",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited",
+      "note": "pret pokegold-spaceworld .sym, the same in all 8 Japanese builds and the 5 [Save] [Un-Nerf] outputs (results-logs/v104/draft/spaceworld-addresses.json)"
+    },
+    "wEnemyMonDVs": {
+      "fixed": "0xCDDF",
+      "size": 2,
+      "type": "bytes",
+      "evidence": "Inherited",
+      "note": "pret pokegold-spaceworld .sym, the same in all 8 Japanese builds and the 5 [Save] [Un-Nerf] outputs (results-logs/v104/draft/spaceworld-addresses.json)"
+    },
+    "wEnemyMonLevel": {
+      "fixed": "0xCDE6",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited",
+      "note": "pret pokegold-spaceworld .sym, the same in all 8 Japanese builds and the 5 [Save] [Un-Nerf] outputs (results-logs/v104/draft/spaceworld-addresses.json)"
+    },
+    "wPartyCount": {
+      "fixed": "0xD6AA",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited",
+      "note": "pret pokegold-spaceworld .sym, the same in all 8 Japanese builds and the 5 [Save] [Un-Nerf] outputs (results-logs/v104/draft/spaceworld-addresses.json)"
+    },
+    "wPartyMon1DVs": {
+      "fixed": "0xD6C7",
+      "size": 2,
+      "type": "bytes",
+      "evidence": "Inherited",
+      "note": "pret pokegold-spaceworld .sym, the same in all 8 Japanese builds and the 5 [Save] [Un-Nerf] outputs (results-logs/v104/draft/spaceworld-addresses.json)"
+    },
+    "wFXAnimID": {
+      "fixed": "0xCCC0",
+      "size": 2,
+      "type": "bytes",
+      "evidence": "Inherited",
+      "note": "pret pokegold-spaceworld .sym, the same in all 8 Japanese builds and the 5 [Save] [Un-Nerf] outputs (results-logs/v104/draft/spaceworld-addresses.json)"
+    },
+    "wThrownBallWobbleCount": {
+      "fixed": "0xCDC4",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited",
+      "note": "pret pokegold-spaceworld .sym, the same in all 8 Japanese builds and the 5 [Save] [Un-Nerf] outputs (results-logs/v104/draft/spaceworld-addresses.json)"
+    },
+    "wMapGroup": {
+      "fixed": "0xD656",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited",
+      "note": "pret pokegold-spaceworld .sym, the same in all 8 Japanese builds and the 5 [Save] [Un-Nerf] outputs (results-logs/v104/draft/spaceworld-addresses.json)"
+    },
+    "wMapNumber": {
+      "fixed": "0xD657",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited",
+      "note": "pret pokegold-spaceworld .sym, the same in all 8 Japanese builds and the 5 [Save] [Un-Nerf] outputs (results-logs/v104/draft/spaceworld-addresses.json)"
+    },
+    "wYCoord": {
+      "fixed": "0xD65A",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited",
+      "note": "pret pokegold-spaceworld .sym, the same in all 8 Japanese builds and the 5 [Save] [Un-Nerf] outputs (results-logs/v104/draft/spaceworld-addresses.json)"
+    },
+    "wXCoord": {
+      "fixed": "0xD65B",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited",
+      "note": "pret pokegold-spaceworld .sym, the same in all 8 Japanese builds and the 5 [Save] [Un-Nerf] outputs (results-logs/v104/draft/spaceworld-addresses.json)"
+    },
+    "wTimeOfDay": {
+      "fixed": "0xCE3D",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited",
+      "note": "pret pokegold-spaceworld .sym, the same in all 8 Japanese builds and the 5 [Save] [Un-Nerf] outputs (results-logs/v104/draft/spaceworld-addresses.json)"
+    },
+    "wPlayerID": {
+      "fixed": "0xCE73",
+      "size": 2,
+      "type": "bytes",
+      "evidence": "Inherited",
+      "note": "pret pokegold-spaceworld .sym, the same in all 8 Japanese builds and the 5 [Save] [Un-Nerf] outputs (results-logs/v104/draft/spaceworld-addresses.json)"
+    },
+    "wPlayerDirection": {
+      "fixed": "0xCEAE",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited",
+      "note": "pret pokegold-spaceworld .sym, the same in all 8 Japanese builds and the 5 [Save] [Un-Nerf] outputs (results-logs/v104/draft/spaceworld-addresses.json)"
+    },
+    "wPlayerState": {
+      "fixed": "0xD264",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited",
+      "note": "pret pokegold-spaceworld .sym, the same in all 8 Japanese builds and the 5 [Save] [Un-Nerf] outputs (results-logs/v104/draft/spaceworld-addresses.json)"
+    },
+    "wPlayerStepFlags": {
+      "fixed": "0xCB6E",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited",
+      "note": "pret pokegold-spaceworld .sym, the same in all 8 Japanese builds and the 5 [Save] [Un-Nerf] outputs (results-logs/v104/draft/spaceworld-addresses.json)"
+    },
+    "wMusicID": {
+      "fixed": "0xC19C",
+      "size": 2,
+      "type": "u16",
+      "evidence": "Inherited",
+      "note": "pret pokegold-spaceworld .sym (00:c19c wMusicID), the same in all 8 Japanese builds, the English translation's and every [Save] and [Un-Nerf] build's .sym; audio/engine.asm _PlayMusic writes it; the fast-forward song key reads it"
+    },
+    "wMusicBank": {
+      "fixed": "0xC19E",
+      "size": 1,
+      "type": "u8",
+      "evidence": "Inherited",
+      "note": "pret pokegold-spaceworld .sym (00:c19e wMusicBank), 2 bytes after wMusicID in the pret audio RAM, the same in all those builds; the bank half of the fast-forward song key"
+    }
+  },
+  "refusals": {
+    "ChatPlays": "This is off on Space World '97: chat play drives the auto-pilot, which has no Space World '97 tables.",
+    "TasReplay": "This is off on Space World '97: no movie of the demo has been recorded.",
+    "AutoAssist": "This is off on Space World '97: the auto-pilot has no Space World '97 tables (its maps, menus and story are the demo's own).",
+    "AutoFarm": "This is off on Space World '97: the auto-pilot has no Space World '97 tables (its maps, menus and story are the demo's own).",
+    "AutoGeneric": "This is off on Space World '97: the auto-pilot has no Space World '97 tables (its maps, menus and story are the demo's own).",
+    "AutoGlitched": "This is off on Space World '97: the glitch routes are written for the retail games, not the demo.",
+    "AutoHacked": "This is off on Space World '97: the auto-pilot has no Space World '97 tables (its maps, menus and story are the demo's own).",
+    "AutoPlot": "This is off on Space World '97: the demo has no story route the auto-pilot knows.",
+    "AiPlayer": "This is off on Space World '97: the AI player reads the retail Gold and Silver screens, not the demo's.",
+    "IdlePlayer": "This is off on Space World '97: idle play drives the auto-pilot, which has no Space World '97 tables.",
+    "CheatMode": "This is off on Space World '97: cheat mode rewrites battles with the retail base stats; the demo has its own.",
+    "CheatsCurated": "This is off on Space World '97: no curated cheat list exists for the demo.",
+    "CheatsDerived": "This is off on Space World '97: derived cheats are built from retail game tables, not the demo's.",
+    "DamagePrefill": "This is off on Space World '97: the damage calculator knows the retail base stats, not the demo's.",
+    "EncounterMagic": "This is off on Space World '97: there is no encounter catalog of the demo's wild tables yet, and the encounter text names species by the national Pokedex.",
+    "GiftHunt": "This is off on Space World '97: the gift hunts are written for retail gift scripts.",
+    "LivePartyWrite": "This is off on Space World '97: live party edits use the retail party layout checks; use the Space World save editor instead.",
+    "NatureMagic": "This is off on Space World '97: Game Boy games have no natures.",
+    "Roamers": "This is off on Space World '97: the demo has no roaming Pokemon.",
+    "TidManip": "This is off on Space World '97: the trainer ID tools are timed for the retail new-game sequence.",
+    "TrainerFly": "This is off on Space World '97: Trainer Fly is written for the retail map scripts.",
+    "UnNerfToggle": "Un-Nerf is already applied to this image, so it is not offered a second time."
+  },
+  "id": "sw97-gold-jp+unnerf",
+  "displayName": "Pokemon Gold - Space World 1997 demo (Japan) [Save] [Un-Nerf] - untested",
+  "kind": "unnerf",
+  "inherits": "sw97-gold-jp",
+  "parent": "sw97-gold-jp",
+  "match": [
+    {
+      "sha1": "cfe4935e6d99cb334ce1faddc578be8dd0108d8d",
+      "label": "debug"
+    },
+    {
+      "sha1": "d8d07adea5d2f9e1fa8c9352b667a0dd3f7fbc94",
+      "label": "plain"
+    }
+  ],
+  "magic": {
+    "catalog": "Gold/Silver",
+    "fields": {
+      "InBattleFlag": "@ram:wBattleMode",
+      "BattleEndedFlag": "@ram:wBattleEnded",
+      "Gen2WildMon": "@ram:wWildMon",
+      "EnemyDvs": "@ram:wEnemyMonDVs",
+      "PartyDvs": "@ram:wPartyMon1DVs",
+      "Gen2EnemySpecies": "@ram:wEnemyMonSpecies",
+      "Gen2BattleType": "@ram:wBattleType",
+      "Gen2BallAnimId": "@ram:wFXAnimID",
+      "Gen2BallWobble": "@ram:wThrownBallWobbleCount",
+      "Gen2PartyCount": "@ram:wPartyCount",
+      "Gen2MapGroup": "@ram:wMapGroup",
+      "Gen2MapNumber": "@ram:wMapNumber",
+      "Gen2TempWildMonSpecies": "@ram:wTempWildMonSpecies",
+      "Gen2PlayerStepFlags": "@ram:wPlayerStepFlags",
+      "Gen2PlayerState": "@ram:wPlayerState",
+      "Gen2EnemyLevel": "@ram:wEnemyMonLevel",
+      "Gen2TimeOfDay": "@ram:wTimeOfDay",
+      "Gen2PlayerId": "@ram:wPlayerID",
+      "Gen2PlayerDirection": "@ram:wPlayerDirection",
+      "Gen2XCoord": "@ram:wXCoord",
+      "Gen2YCoord": "@ram:wYCoord"
+    },
+    "inBattleCatch": {
+      "mode": "verdictByte",
+      "site": "@ram:wThrownBallWobbleCount",
+      "armWhile": [
+        "@ram:wFXAnimID"
+      ]
+    }
+  },
+  "unNerf": {
+    "alreadyApplied": true,
+    "set": "compendium:goldspaceworld1997frompokegoldspaceworld6a5df1b8"
+  },
+  "sources": [
+    {
+      "kind": "decomp",
+      "path": "tools/gen-spaceworld-profiles.py",
+      "note": "SHA-1s from pret pokegold-spaceworld roms.sha1 and unc-gbjp/work/spaceworld/postgame/out/patches.json; WRAM from the pret .sym files"
+    }
+  ]
+}

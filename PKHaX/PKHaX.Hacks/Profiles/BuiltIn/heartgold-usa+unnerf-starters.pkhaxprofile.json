@@ -1,0 +1,37 @@
+{
+  "schema": "pkhax-profile/1",
+  "platform": "nds",
+  "base": "heartgold-usa",
+  "headerFamily": "nds:IPKE:0",
+  "engine": {
+    "family": "nds-gen4",
+    "version": "heartgold-1.0",
+    "ramLayout": "base",
+    "romLayout": "base"
+  },
+  "party": {
+    "codec": "pk4"
+  },
+  "id": "heartgold-usa+unnerf-starters",
+  "displayName": "Pokemon HeartGold (Un-Nerf + all starters, q4) - untested",
+  "kind": "unnerf",
+  "inherits": "heartgold-usa",
+  "parent": "heartgold-usa",
+  "match": [
+    {
+      "sha1": "7846cb6962be7b157d39feb41be737fd0ae0e5b0",
+      "label": "heartgold-unnerf-allstarters-q4",
+      "crc32": "260eaf9e"
+    }
+  ],
+  "refusals": {
+    "UnNerfToggle": "Un-Nerf is already applied to this image, so it is not offered a second time."
+  },
+  "sources": [
+    {
+      "kind": "measurement",
+      "path": "tools/unnerf/catalog.json",
+      "note": "result SHA-1 and CRC-32 of the post-game draft patches measured from the unc-gbjp work folders by tools/unnerf/postgame-rows.py (SHA-1/SHA-256 of the files; no ROM content read); pret .sym files show no work-RAM symbol moved"
+    }
+  ]
+}

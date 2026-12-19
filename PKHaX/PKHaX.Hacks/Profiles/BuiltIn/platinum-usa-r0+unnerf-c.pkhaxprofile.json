@@ -1,0 +1,55 @@
+{
+  "schema": "pkhax-profile/1",
+  "platform": "nds",
+  "base": "platinum-usa-r0",
+  "headerFamily": "nds:CPUE:0",
+  "engine": {
+    "family": "nds-gen4",
+    "version": "platinum-1.0",
+    "ramLayout": "relocated",
+    "romLayout": "relocated",
+    "notes": "Built on a relinked Un-Nerf, so the static maps of the clean game do not apply; LiveTableProof decides at run time."
+  },
+  "party": {
+    "codec": "pk4"
+  },
+  "id": "platinum-usa-r0+unnerf-c",
+  "displayName": "Pokemon Platinum (Un-Nerf C build) - post-game, untested",
+  "kind": "unnerf",
+  "inherits": "platinum-usa-r0",
+  "parent": "platinum-usa-r0",
+  "match": [
+    {
+      "sha1": "7d05f8c966d4a762c6cc7c38fdc5ed006a38fe45",
+      "label": "platinum-unnerfc-allmodes",
+      "crc32": "70d4930c"
+    },
+    {
+      "sha1": "a113c7a592c0d9199191dfa898cbd6e4e2effcb8",
+      "label": "platinum-unnerfc-singles6",
+      "crc32": "902c81d8"
+    },
+    {
+      "sha1": "92d8214c3da8c1def098fa726c5cee9eaa05720f",
+      "label": "platinum-unnerfc-arceus",
+      "crc32": "9d486165"
+    }
+  ],
+  "refusals": {
+    "UnNerfToggle": "Un-Nerf is already applied to this image, so it is not offered a second time.",
+    "Companion": "This Un-Nerf build is relinked, so the companion's static map is off on it.",
+    "DsModeParty": "This Un-Nerf build is relinked, so the DS party map is off on it."
+  },
+  "magic": {
+    "catalog": "CPUE",
+    "encounters": "catalog:CPUE",
+    "manip": "platinum"
+  },
+  "sources": [
+    {
+      "kind": "measurement",
+      "path": "tools/unnerf/catalog.json",
+      "note": "result SHA-1 and CRC-32 of the post-game draft patches measured from the unc-gbjp work folders by tools/unnerf/postgame-rows.py (SHA-1/SHA-256 of the files; no ROM content read); pret .sym files show no work-RAM symbol moved"
+    }
+  ]
+}

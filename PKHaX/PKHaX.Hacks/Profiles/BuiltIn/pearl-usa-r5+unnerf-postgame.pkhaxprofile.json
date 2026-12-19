@@ -1,0 +1,57 @@
+{
+  "schema": "pkhax-profile/1",
+  "platform": "nds",
+  "base": "pearl-usa-r5",
+  "headerFamily": "nds:APAE:5",
+  "engine": {
+    "family": "nds-gen4",
+    "version": "pearl-rev5",
+    "ramLayout": "base",
+    "romLayout": "base"
+  },
+  "party": {
+    "codec": "pk4"
+  },
+  "id": "pearl-usa-r5+unnerf-postgame",
+  "displayName": "Pokemon Pearl (Un-Nerf post-game) - post-game, untested",
+  "kind": "unnerf",
+  "inherits": "pearl-usa-r5",
+  "parent": "pearl-usa-r5",
+  "match": [
+    {
+      "sha1": "c54f01f9f70e55dc62e2edbe9895d6cfcde6fa18",
+      "label": "pearl-unnerf-postgame",
+      "crc32": "c1942eb1"
+    },
+    {
+      "sha1": "e32a2f5aba474902fda0b3c70a7e5b51e075c005",
+      "label": "pearl-unnerf-postgame-q4",
+      "crc32": "160231a5"
+    },
+    {
+      "sha1": "33cf86bcd914324a35e6db2be5e5e2ddbda7abab",
+      "label": "pearl-unnerf-postgame-caps",
+      "crc32": "57596892"
+    },
+    {
+      "sha1": "25330d5fbd34d72743ae025d8ed16b38290a475f",
+      "label": "pearl-unnerf-postgame-level255",
+      "crc32": "c6430711"
+    },
+    {
+      "sha1": "172339c4a04e38de8589980eb93e85fd93950515",
+      "label": "pearl-unnerf-postgame-evtotal",
+      "crc32": "87185e26"
+    }
+  ],
+  "refusals": {
+    "UnNerfToggle": "Un-Nerf is already applied to this image, so it is not offered a second time."
+  },
+  "sources": [
+    {
+      "kind": "measurement",
+      "path": "tools/unnerf/catalog.json",
+      "note": "result SHA-1 and CRC-32 of the post-game draft patches measured from the unc-gbjp work folders by tools/unnerf/postgame-rows.py (SHA-1/SHA-256 of the files; no ROM content read); pret .sym files show no work-RAM symbol moved"
+    }
+  ]
+}

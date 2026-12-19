@@ -1,0 +1,57 @@
+{
+  "schema": "pkhax-profile/1",
+  "platform": "nds",
+  "base": "platinum-usa-r0",
+  "headerFamily": "nds:CPUE:1",
+  "engine": {
+    "family": "nds-gen4",
+    "version": "platinum-1.0",
+    "ramLayout": "relocated",
+    "romLayout": "relocated"
+  },
+  "party": {
+    "codec": "pk4"
+  },
+  "id": "platinum-usa-r0+unc-default",
+  "displayName": "Pokemon Platinum (UNC unified 2026-12-08) - untested",
+  "kind": "unnerf",
+  "inherits": "platinum-usa-r0",
+  "parent": "platinum-usa-r0",
+  "match": [
+    {
+      "sha1": "2bfb49df828b9e6ab2d154a932a8c58ef3849672",
+      "crc32": "6ff8d0e1",
+      "label": "unc-default-20261208"
+    },
+    {
+      "sha1": "aae801935a3968ba57a5e880657961bd9cc29c0e",
+      "crc32": "a2e14a04",
+      "label": "unc-default-20261216"
+    }
+  ],
+  "refusals": {
+    "UnNerfToggle": "This UNC unified build already carries its Un-Nerf, take-all and level 255 changes, so Un-Nerf is not offered on top of it."
+  },
+  "save": {
+    "variant": "vanilla:SAV4Pt"
+  },
+  "magic": {
+    "catalog": "CPUE",
+    "encounters": "catalog:CPUE",
+    "manip": "platinum"
+  },
+  "unNerf": {
+    "alreadyApplied": true,
+    "set": "derived:unc-20261208/platinum",
+    "takeAll": true,
+    "selfTrade": true,
+    "catchEvery": true
+  },
+  "sources": [
+    {
+      "kind": "measurement",
+      "path": "tools/unnerf/unc-default-20261208.json",
+      "note": "result SHA-1 and CRC-32 of the UNC unified default Pokemon Platinum, hashed from unc-takeall-20261208/Unnerfed and equal to SHA1SUMS-unc-default.txt and is2l/catalog.json of compendium a572c3490 (hash only)"
+    }
+  ]
+}
