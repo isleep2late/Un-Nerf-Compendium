@@ -8,6 +8,29 @@ the parts marked UNTESTED below, the unified default included, were not run).
 
 Title IDs: **Sword `0100ABF008968000`**, **Shield `01008DB008C2C000`**.
 
+## Game update 1.3.2 (UNTESTED in game)
+
+Everything below was made for game update 1.3.1. The same set now also exists for update **1.3.2**, in separate folders, so 1.3.1 keeps working as before. Use the folder that matches the update you have.
+
+| Game | 1.3.1 build id | 1.3.2 build id |
+|---|---|---|
+| Sword `0100ABF008968000` | `4628A512B1D93D37EB7984406770F38F9291C09C` | `A3B75BCD3311385AEED67FBEEB79CBB7BF02F471` |
+| Shield `01008DB008C2C000` | `DBDDD13845ACD2BD3FEA87F717ED7FA86C34178B` | `A16802625E7826BF83B6F9708E475B912A9AB7DF` |
+
+- `unified-1.3.2/<title id>/`: the whole unified default for 1.3.2. Same sections and same rules as `unified/` (below). It has its own `exefs/subsdk9`, rebuilt for 1.3.2; the 1.3.1 module does not work on 1.3.2. The `romfs/` files are the same as in `unified/`, because none of the patched 1.3.1 RomFS files changed in 1.3.2 (all 82 source files have the same SHA-1). The is2l app uses `switch-recipes/unify-20261218/is2l-<game>-1.3.2-unify-20261218.recipe.zip`.
+- `pcevents-1.3.2/<title id>/exefs/`: the PC deliveries for 1.3.2 (`pcevents.pchtxt` and its `subsdk9`).
+- `<title id>/<part>/exefs/<name>-1.3.2.pchtxt`: the single parts (FormePersist, NoTowerClause, DynamaxCandyAll, CatchEvery). Each file only patches the build id in its first line, so the 1.3.1 and 1.3.2 files can sit in the same folder. CatchEvery also has `<1.3.2 build id>.ips` for Atmosphere.
+- Not ported: the older add-on layers in `addons/sword-1-3-1` and `addons/shield-1-3-1`. The unified default already has those blocks.
+
+How it was ported: every code row was found again in the 1.3.2 `main` by its surrounding instructions. The original 1.3.1 bytes were checked at the new place before patching, and every branch and address in the patch bytes was pointed at its new target. In 1.3.2 the code section is 0xE0 bytes longer, so the free space at its end is smaller (208 bytes in Sword, 64 in Shield). The extra code had to go elsewhere. The LIVE core routine is in an unused 112-byte function (`0x97A440`, the same one Shield 1.3.1 used). The other extra code is in the free space at the end of the code section, or split over the small zero gaps between functions and joined by branches. In Shield, that means `Level255` has 31 pieces. No branch or address in the game points into any of these gaps. The RomFS sources were checked by hash.
+
+What was checked, on a PC only:
+- For every row, the original bytes were checked at the new place.
+- The rebuilt `subsdk9` comes from the same builder. That builder gives the shipped 1.3.1 modules byte for byte. Its LiveCore, PcEvents and hook rows are the same as the ported ones.
+- The 1.3.1 and 1.3.2 patched code were run side by side in Unicorn, with the same inputs, and gave the same results: the level 255 experience curve (2,424 cases), the FACILITY255 routine, `SetCassetteVersion` from CatchEvery (9,000 cases, with the same species flipped), and the LIVE core path with no module loaded, for every hook.
+
+It was not run in Eden or on a Switch. Shield 1.3.2 was ported the same way as Sword.
+
 ## Unified default: one patch set per game (`unified/`, UNTESTED in game)
 
 `unified/<title id>/` is the whole default in one LayeredFS set (game 1.3.1). Each feature is still its own part, so it can be switched off.
@@ -200,7 +223,7 @@ above (each is a `b` to that game's item-block-start / loop-tail respectively).
 - **`@flag offset_shift 0x100`** is the correct convention for Eden (module offsets from a text-base-0
   dump need +0x100). With `0x0` the patch lands 256 bytes early.
 
-Offsets are version-specific (v1.3.1 build ids above). A different update needs re-derived offsets.
+Offsets are version-specific (v1.3.1 build ids above). For 1.3.2, see "Game update 1.3.2" at the top.
 
 ## `swsh_dynamax_unlock.py` — let Zacian / Zamazenta / Eternatus Dynamax
 
