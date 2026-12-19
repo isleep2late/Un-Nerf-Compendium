@@ -30,6 +30,34 @@
    ]
   },
   {
+   "title_id": "0100ABF008968000",
+   "game": "Pokémon Sword",
+   "required_update": "v1.3.2",
+   "build_id": "A3B75BCD3311385AEED67FBEEB79CBB7BF02F471",
+   "files": [
+    {
+     "mod": "UNC",
+     "name": "is2l-unc.pchtxt",
+     "path": "gen8_swsh/unified-1.3.2/0100ABF008968000/exefs/is2l-unc.pchtxt",
+     "sha256": "bf06de53c4a394ec6fef28fd8907d9c4a622eedabb653f1dcce5d7508003ee97"
+    },
+    {
+     "mod": "UNC",
+     "name": "subsdk9",
+     "path": "gen8_swsh/unified-1.3.2/0100ABF008968000/exefs/subsdk9",
+     "sha256": "e4b5016e16db601f8cd6f84b7fcc2d4692231eb1e9637908ea388188bdd052d4"
+    }
+   ],
+   "romfs": [
+    {
+     "kind": "recipe",
+     "path": "switch-recipes/unify-20261218/is2l-sword-1.3.2-unify-20261218.recipe.zip",
+     "sha256": "73fed3d6f0ec02722b47f793f8104e34370923f3887f5838dcc78c07806aa59b",
+     "size": 311114
+    }
+   ]
+  },
+  {
    "title_id": "01008DB008C2C000",
    "game": "Pokémon Shield",
    "required_update": "v1.3.1",
@@ -52,6 +80,34 @@
     {
      "kind": "recipe",
      "path": "switch-recipes/unify-20261209/is2l-shield-1.3.1-unify-20261209.recipe.zip",
+     "sha256": "7b2a69abbcf6b823e509bbb682c065dba7683198c330e5226d4252a9073eef19",
+     "size": 311640
+    }
+   ]
+  },
+  {
+   "title_id": "01008DB008C2C000",
+   "game": "Pokémon Shield",
+   "required_update": "v1.3.2",
+   "build_id": "A16802625E7826BF83B6F9708E475B912A9AB7DF",
+   "files": [
+    {
+     "mod": "UNC",
+     "name": "is2l-unc.pchtxt",
+     "path": "gen8_swsh/unified-1.3.2/01008DB008C2C000/exefs/is2l-unc.pchtxt",
+     "sha256": "3ed84403d21ccce839df9282dd87919f0c14ad305685e1036a857d1288e0cfc0"
+    },
+    {
+     "mod": "UNC",
+     "name": "subsdk9",
+     "path": "gen8_swsh/unified-1.3.2/01008DB008C2C000/exefs/subsdk9",
+     "sha256": "a51cd698b394833e9abbb251b6f71840faf59c374f358a6be38624bad4905ded"
+    }
+   ],
+   "romfs": [
+    {
+     "kind": "recipe",
+     "path": "switch-recipes/unify-20261218/is2l-shield-1.3.2-unify-20261218.recipe.zip",
      "sha256": "7b2a69abbcf6b823e509bbb682c065dba7683198c330e5226d4252a9073eef19",
      "size": 311640
     }
