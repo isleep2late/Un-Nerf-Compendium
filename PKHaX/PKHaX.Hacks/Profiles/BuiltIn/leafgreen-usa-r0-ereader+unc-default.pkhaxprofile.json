@@ -1,0 +1,191 @@
+{
+  "schema": "pkhax-profile/1",
+  "platform": "gba",
+  "base": "leafgreen-usa-r0-ereader",
+  "headerFamily": "gba:BPGE:0",
+  "engine": {
+    "family": "gba-vanilla",
+    "version": "leafgreen-1.0-ereader",
+    "ramLayout": "relocated",
+    "romLayout": "relocated"
+  },
+  "ram": {
+    "gMain.inBattle": {
+      "fixed": "0x03003529",
+      "size": 1,
+      "type": "bits:u8:1:1",
+      "evidence": "SymDerived"
+    },
+    "gBattleOutcome": {
+      "fixed": "0x02023E8A",
+      "size": 1,
+      "type": "u8",
+      "evidence": "SymDerived"
+    },
+    "gLastUsedItem": {
+      "fixed": "0x02023D68",
+      "size": 2,
+      "type": "u16",
+      "evidence": "SymDerived"
+    },
+    "gEnemyParty": {
+      "fixed": "0x0202402C",
+      "size": 600,
+      "type": "struct:gen3.party6",
+      "evidence": "SymDerived"
+    },
+    "gPlayerParty": {
+      "locator": {
+        "kind": "gen3.findParty",
+        "hint": "0x02024284"
+      },
+      "size": 600,
+      "type": "struct:gen3.party6",
+      "evidence": "SymDerived"
+    },
+    "gPlayerPartyCount": {
+      "fixed": "0x02024029",
+      "size": 1,
+      "type": "u8",
+      "evidence": "SymDerived"
+    },
+    "gRngValue": {
+      "locator": {
+        "kind": "gen3.rngStep",
+        "hint": "0x03005000"
+      },
+      "size": 4,
+      "type": "u32",
+      "evidence": "SymDerived"
+    },
+    "gSaveBlock2Ptr": {
+      "fixed": "0x0300500C",
+      "size": 4,
+      "type": "ptr",
+      "evidence": "SymDerived"
+    },
+    "gSaveBlock1Ptr": {
+      "fixed": "0x03005008",
+      "size": 4,
+      "type": "ptr",
+      "evidence": "SymDerived"
+    },
+    "gBattleTypeFlags": {
+      "fixed": "0x02022B4C",
+      "size": 4,
+      "type": "u32",
+      "evidence": "SymDerived"
+    },
+    "sContextMenuItemsPtr": {
+      "fixed": "0x0203AD30",
+      "size": 4,
+      "type": "ptr",
+      "evidence": "SymDerived",
+      "note": "pret sContextMenuItemsPtr at 0x0203AD24 moved by the e-Reader map; pins the auto-mode binder, which finds it here only by a weak census"
+    },
+    "sContextMenuNumItems": {
+      "fixed": "0x0203AD34",
+      "size": 1,
+      "type": "u8",
+      "evidence": "SymDerived",
+      "note": "pret sContextMenuNumItems at 0x0203AD28 moved by the e-Reader map; pins the auto-mode binder, which finds it here only by a weak census"
+    },
+    "gBagPosition": {
+      "fixed": "0x0203AD08",
+      "size": 1,
+      "type": "u8",
+      "evidence": "SymDerived",
+      "note": "pret gBagPosition at 0x0203ACFC moved by the e-Reader map; pins the auto-mode binder, which finds it here only by a weak census"
+    }
+  },
+  "party": {
+    "codec": "pk3",
+    "base": "@ram:gPlayerParty",
+    "count": "@ram:gPlayerPartyCount",
+    "enemy": "@ram:gEnemyParty",
+    "recordSize": 100,
+    "capacity": 6
+  },
+  "rom": {
+    "HandleInputChooseAction": {
+      "fixed": "0x0802E4C9",
+      "evidence": "SymDerived",
+      "note": "pret HandleInputChooseAction at 0x0802E439 moved by the e-Reader map; pins the auto-mode binder, which finds it here only by a weak census"
+    },
+    "gSpecialVars": {
+      "fixed": "0x0815FD80",
+      "evidence": "SymDerived",
+      "note": "pret gSpecialVars at 0x0815FCE8 moved by the e-Reader map; pins the auto-mode binder, which finds it here only by a weak census"
+    }
+  },
+  "id": "leafgreen-usa-r0-ereader+unc-default",
+  "displayName": "Pokemon LeafGreen (e-Reader) UNC Un-Nerf take-all - untested",
+  "kind": "unnerf",
+  "inherits": "leafgreen-usa-r0-ereader",
+  "parent": "leafgreen-usa-r0",
+  "match": [
+    {
+      "sha1": "060389cfc2bd5aca714d49a576013161541010c2",
+      "crc32": "c5eeb3b8",
+      "size": 16777216,
+      "label": "unc-ereader-20261217"
+    }
+  ],
+  "refusals": {
+    "UnNerfToggle": "This UNC e-Reader build already carries its Un-Nerf, take-all and level 255 changes, so Un-Nerf is not offered on top of it."
+  },
+  "save": {
+    "variant": "vanilla:SAV3FRLG"
+  },
+  "unNerf": {
+    "alreadyApplied": true,
+    "set": "derived:unc-20261217/leafgreen-ereader",
+    "takeAll": true,
+    "selfTrade": true,
+    "catchEvery": true
+  },
+  "magic": {
+    "catalog": "BPGE",
+    "fields": {
+      "Gen3InBattleByte": "@ram:gMain.inBattle",
+      "Gen3BattleOutcome": "@ram:gBattleOutcome",
+      "Gen3LastUsedItem": "@ram:gLastUsedItem",
+      "Gen3EnemyParty": "@ram:gEnemyParty",
+      "Gen3PlayerParty": "@ram:gPlayerParty",
+      "Gen3PlayerPartyCount": "@ram:gPlayerPartyCount",
+      "Gen3RngValue": "@ram:gRngValue",
+      "Gen3SaveBlock2Ptr": "@ram:gSaveBlock2Ptr",
+      "Gen3SaveBlock1Ptr": "@ram:gSaveBlock1Ptr",
+      "Gen3BattleTypeFlags": "@ram:gBattleTypeFlags"
+    },
+    "roamerOffset": 12496,
+    "params": {
+      "Gen3InBattleMask": 2,
+      "Gen3WalkOriginOffset": 3,
+      "Gen3WildIvPlacements": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "Gen3GiftOriginOffset": 290
+    },
+    "encounters": "catalog:BPGE",
+    "manip": "leafgreen"
+  },
+  "sources": [
+    {
+      "kind": "measurement",
+      "path": "tools/games/ereader/ereader-maps.json",
+      "note": "SHA-1 of the RestorationProject e-Reader image (9d32d34f5f24e993d67529c58245e971df59de16) and of its UNC take-all build (060389cfc2bd5aca714d49a576013161541010c2), measured read-only; addresses are the retail leafgreen-usa-r0 rows moved by the measured e-Reader map (RAM shifted from 0x02029314, ROM relocated); hash only, no ROM bytes; the UNC layers sit in free ROM space and in place, so this build uses the e-Reader image's addresses"
+    }
+  ]
+}

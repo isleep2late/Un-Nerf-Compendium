@@ -1,0 +1,223 @@
+{
+  "schema": "pkhax-profile/1",
+  "platform": "gba",
+  "base": "firered-usa-r0-ereader",
+  "headerFamily": "gba:BPRE:0",
+  "engine": {
+    "family": "gba-vanilla",
+    "version": "firered-1.0-ereader",
+    "ramLayout": "relocated",
+    "romLayout": "relocated"
+  },
+  "ram": {
+    "gMain.inBattle": {
+      "fixed": "0x03003529",
+      "size": 1,
+      "type": "bits:u8:1:1",
+      "evidence": "SymDerived"
+    },
+    "gBattleOutcome": {
+      "fixed": "0x02023E8A",
+      "size": 1,
+      "type": "u8",
+      "evidence": "SymDerived"
+    },
+    "gLastUsedItem": {
+      "fixed": "0x02023D68",
+      "size": 2,
+      "type": "u16",
+      "evidence": "SymDerived"
+    },
+    "gEnemyParty": {
+      "fixed": "0x0202402C",
+      "size": 600,
+      "type": "struct:gen3.party6",
+      "evidence": "SymDerived"
+    },
+    "gPlayerParty": {
+      "locator": {
+        "kind": "gen3.findParty",
+        "hint": "0x02024284"
+      },
+      "size": 600,
+      "type": "struct:gen3.party6",
+      "evidence": "SymDerived"
+    },
+    "gPlayerPartyCount": {
+      "fixed": "0x02024029",
+      "size": 1,
+      "type": "u8",
+      "evidence": "SymDerived"
+    },
+    "gRngValue": {
+      "locator": {
+        "kind": "gen3.rngStep",
+        "hint": "0x03005000"
+      },
+      "size": 4,
+      "type": "u32",
+      "evidence": "SymDerived"
+    },
+    "gSaveBlock2Ptr": {
+      "fixed": "0x0300500C",
+      "size": 4,
+      "type": "ptr",
+      "evidence": "SymDerived"
+    },
+    "gSaveBlock1Ptr": {
+      "fixed": "0x03005008",
+      "size": 4,
+      "type": "ptr",
+      "evidence": "SymDerived"
+    },
+    "gBattleTypeFlags": {
+      "fixed": "0x02022B4C",
+      "size": 4,
+      "type": "u32",
+      "evidence": "SymDerived"
+    },
+    "gNumSafariBalls": {
+      "fixed": "0x020399A0",
+      "size": 1,
+      "type": "u8",
+      "evidence": "SymDerived"
+    },
+    "gBattlescriptCurrInstr": {
+      "fixed": "0x02023D74",
+      "size": 4,
+      "type": "ptr",
+      "evidence": "SymDerived"
+    },
+    "sContextMenuItemsPtr": {
+      "fixed": "0x0203AD30",
+      "size": 4,
+      "type": "ptr",
+      "evidence": "SymDerived",
+      "note": "pret sContextMenuItemsPtr at 0x0203AD24 moved by the e-Reader map; pins the auto-mode binder, which finds it here only by a weak census"
+    },
+    "sContextMenuNumItems": {
+      "fixed": "0x0203AD34",
+      "size": 1,
+      "type": "u8",
+      "evidence": "SymDerived",
+      "note": "pret sContextMenuNumItems at 0x0203AD28 moved by the e-Reader map; pins the auto-mode binder, which finds it here only by a weak census"
+    },
+    "gBagPosition": {
+      "fixed": "0x0203AD08",
+      "size": 1,
+      "type": "u8",
+      "evidence": "SymDerived",
+      "note": "pret gBagPosition at 0x0203ACFC moved by the e-Reader map; pins the auto-mode binder, which finds it here only by a weak census"
+    }
+  },
+  "rom": {
+    "catch.caughtScript": {
+      "range": [
+        "0x081DA0A6",
+        "0x081DA0F7"
+      ],
+      "evidence": "SymDerived",
+      "note": "MagicGame.Gen3BallCaughtScript as the catalog stores it (start, end); the retail address moved by the e-Reader ROM map (tools/games/ereader/ereader-maps.json)"
+    },
+    "catch.shookScript": {
+      "range": [
+        "0x081DA0F7",
+        "0x081DA125"
+      ],
+      "evidence": "SymDerived",
+      "note": "MagicGame.Gen3BallShookScript as the catalog stores it (start, end); the retail address moved by the e-Reader ROM map (tools/games/ereader/ereader-maps.json)"
+    },
+    "HandleInputChooseAction": {
+      "fixed": "0x0802E4C9",
+      "evidence": "SymDerived",
+      "note": "pret HandleInputChooseAction at 0x0802E439 moved by the e-Reader map; pins the auto-mode binder, which finds it here only by a weak census"
+    },
+    "gSpecialVars": {
+      "fixed": "0x0815FDA4",
+      "evidence": "SymDerived",
+      "note": "pret gSpecialVars at 0x0815FD0C moved by the e-Reader map; pins the auto-mode binder, which finds it here only by a weak census"
+    }
+  },
+  "party": {
+    "codec": "pk3",
+    "base": "@ram:gPlayerParty",
+    "count": "@ram:gPlayerPartyCount",
+    "enemy": "@ram:gEnemyParty",
+    "recordSize": 100,
+    "capacity": 6
+  },
+  "id": "firered-usa-r0-ereader+unc-default",
+  "displayName": "Pokemon FireRed (e-Reader) UNC Un-Nerf take-all - untested",
+  "kind": "unnerf",
+  "inherits": "firered-usa-r0-ereader",
+  "parent": "firered-usa-r0",
+  "match": [
+    {
+      "sha1": "18d532964e67e1aad2f7522c17eebf933d930e15",
+      "crc32": "7ba44340",
+      "size": 16777216,
+      "label": "unc-ereader-20261217"
+    }
+  ],
+  "refusals": {
+    "UnNerfToggle": "This UNC e-Reader build already carries its Un-Nerf, take-all and level 255 changes, so Un-Nerf is not offered on top of it."
+  },
+  "save": {
+    "variant": "vanilla:SAV3FRLG"
+  },
+  "unNerf": {
+    "alreadyApplied": true,
+    "set": "derived:unc-20261217/firered-ereader",
+    "takeAll": true,
+    "selfTrade": true,
+    "catchEvery": true
+  },
+  "magic": {
+    "catalog": "BPRE",
+    "fields": {
+      "Gen3InBattleByte": "@ram:gMain.inBattle",
+      "Gen3BattleOutcome": "@ram:gBattleOutcome",
+      "Gen3LastUsedItem": "@ram:gLastUsedItem",
+      "Gen3EnemyParty": "@ram:gEnemyParty",
+      "Gen3PlayerParty": "@ram:gPlayerParty",
+      "Gen3PlayerPartyCount": "@ram:gPlayerPartyCount",
+      "Gen3RngValue": "@ram:gRngValue",
+      "Gen3SaveBlock2Ptr": "@ram:gSaveBlock2Ptr",
+      "Gen3SaveBlock1Ptr": "@ram:gSaveBlock1Ptr",
+      "Gen3BattleTypeFlags": "@ram:gBattleTypeFlags",
+      "Gen3SafariBalls": "@ram:gNumSafariBalls",
+      "Gen3BattlescriptCurrInstr": "@ram:gBattlescriptCurrInstr",
+      "Gen3BallCaughtScript": "@rom:catch.caughtScript",
+      "Gen3BallShookScript": "@rom:catch.shookScript"
+    },
+    "roamerOffset": 12496,
+    "params": {
+      "Gen3InBattleMask": 2,
+      "Gen3WalkOriginOffset": 3,
+      "Gen3WildIvPlacements": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "Gen3GiftOriginOffset": 290
+    },
+    "encounters": "catalog:BPRE",
+    "manip": "firered"
+  },
+  "sources": [
+    {
+      "kind": "measurement",
+      "path": "tools/games/ereader/ereader-maps.json",
+      "note": "SHA-1 of the RestorationProject e-Reader image (01935b2ddf9e2eae7474e6a3b4b648c340f3e8de) and of its UNC take-all build (18d532964e67e1aad2f7522c17eebf933d930e15), measured read-only; addresses are the retail firered-usa-r0 rows moved by the measured e-Reader map (RAM shifted from 0x02029314, ROM relocated); hash only, no ROM bytes; the UNC layers sit in free ROM space and in place, so this build uses the e-Reader image's addresses"
+    }
+  ]
+}

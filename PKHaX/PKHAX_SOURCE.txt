@@ -1,12 +1,12 @@
 pkhax-source/1
-is2l-commit=831cb882ad26aedced97d7e07763a628549df8e0
+is2l-commit=a4ddca17ca52d22b0b7e2126acf2dd85c9af67ee
 state=clean
 pkhex-version=26.12.02
 map-sha256=53032eac448c179f5ebfd377bb4edfb0f07de1df686e527190a1744911920204
-files=3920
-tree=PKHaX/PKHaX.Hacks 9e087449a2ad08e8eab0d3f39b0b93bbb1d38260
-tree=PKHaX/PKHaX.Hacks.Tests eb7e040c9ade951886b9a5e58b9fd9230d95797a
-tree=PKHaX/PKHeX.Core 3a0f69930ed4407646b4c132082abc597c7c42ec
+files=3926
+tree=PKHaX/PKHaX.Hacks a1f073dce128156549399e86cc6b13654fa587b0
+tree=PKHaX/PKHaX.Hacks.Tests 3ace6dbb41bbe6360a3968955a18222f05d9abc5
+tree=PKHaX/PKHeX.Core a841d8d045d7750872bb42957aba56448424655d
 tree=PKHaX-Linux f638813c4367d341b771271033817eac6cb28c52
 absent=PKHaX-Mobile/Shared/Hacks
 4a4fd1a2fd48196083c15b0e548ac7ae6f0f82d274798b1f80cd8eeb4b37b0f1  100644  PKHaX-Linux/App.axaml
@@ -34,7 +34,9 @@ e4ceeab6de89e8940b83544c24fdee1925f06b73270245de65adcfedc2153892  100644  PKHaX-
 291052f80aeebbf9f1f388413af0ec43f2de422a901d8127e0f0760aa61c087f  100644  PKHaX/PKHaX.Hacks.Tests/CfruBoxTableTests.cs
 7f7dde89c41f742ca8f698d0565363226f8e1ed85c5bf5eff540820bf5af4fa2  100644  PKHaX/PKHaX.Hacks.Tests/CfruTableTests.cs
 d8c84c043bae2150089dfa7770d1619e0cc0f2d6efe72f0f5efbaaeeb349acf0  100644  PKHaX/PKHaX.Hacks.Tests/CtrHackDataTests.cs
+9221c13905671013456b0b2b28b8161943b3a009aeccdfac517f82b01607aa37  100644  PKHaX/PKHaX.Hacks.Tests/EReaderUncProfileTests.cs
 4efe73c271e8dae7ee7dcbe6c8c1f070adab85a51a6e6c01ead9d504de5e051e  100644  PKHaX/PKHaX.Hacks.Tests/Editing/HackEditingTests.cs
+f9e8a56bf7e63472b14a64e57eaae08fd97729793051cff1505762c01f91e5ca  100644  PKHaX/PKHaX.Hacks.Tests/Editing/MaxHaxTests.cs
 162a9c6d601aa5d236282e474afae8ad061c7c6d56da999e6015530440b4deb8  100644  PKHaX/PKHaX.Hacks.Tests/EnigmaBerryLocatorTests.cs
 5d40928bd88bc5f8aa29c11a88ffdf5abd842608be8978c5b9e8f91f5aa66480  100644  PKHaX/PKHaX.Hacks.Tests/ExpansionBoxTests.cs
 43c492e3fe464cc8f494f22fe5acdf55633832a396367ff3795098f19aba599a  100644  PKHaX/PKHaX.Hacks.Tests/FieldVoteTests.cs
@@ -79,6 +81,7 @@ f98a44884ebaa3a2b72c6020e2d032bb2bf4c0235800dbd2ab2db394c098a0a8  100644  PKHaX/
 afbb0fa5ad167f0d2cd8d8403eeaee90498ab20d2bc28df74b2920d3a2750c47  100644  PKHaX/PKHaX.Hacks.Tests/RhhHackDataTests.cs
 48a3040321bae86c82559d421f2ee45978f37c6f792e6356439b486fcc00fee1  100644  PKHaX/PKHaX.Hacks.Tests/SaveProfileResolverTests.cs
 54ab2fc1add8ca7949785e09ada164670f5e676f65de523542fb1017ef59432d  100644  PKHaX/PKHaX.Hacks.Tests/SaveShapeTests.cs
+5aecff2eaeabc3784d39993768b0512403a51082e18a899990fdef0449a7f114  100644  PKHaX/PKHaX.Hacks.Tests/Saves/BoundlessRomVersionTests.cs
 aa15b4729b3244576408e4e0e21f23b0a80ccff1bd3281f7a92d83b2d8fe3e3e  100644  PKHaX/PKHaX.Hacks.Tests/Saves/BoundlessSaveTests.cs
 732b394860ddc0696fc032c9e34e10bcc6f643e3e7769b2a9f9a5c110d891789  100644  PKHaX/PKHaX.Hacks.Tests/Saves/CfruBridgeTests.cs
 ecb4b8b5a6644fd0ed6fd9cbcc534a495bfacd5a6c54c147d699d36c571d8aad  100644  PKHaX/PKHaX.Hacks.Tests/Saves/CfruSaveTests.cs
@@ -187,9 +190,12 @@ e78a3e1de1352d682fe45a0e0cb4a33725150eeb40c1abb327d0a26436417801  100644  PKHaX/
 70cb660bd1218843c1cd9fcbf87d01e5625801f7bee14b89c7ecaaf8c52d0cbe  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/emerald-usa-europe+unnerf-anyability.pkhaxprofile.json
 a7b56a71806ace6bd2a718e02a6fc49c5fd67a90e14e0623bf3321dff279fc11  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/emerald-usa-europe+unnerf-frontier-souldew.pkhaxprofile.json
 700422ca4d80a5549bf6bc64e220d851270f1088db819706c2409f68bf105ed7  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/emerald-usa-europe+unnerf-full.pkhaxprofile.json
+897b3e77b9059c4a7718b3b4a692e298c708f90cbab261767f903c7b4e65a0da  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/emerald-usa-europe-ereader+unc-default.pkhaxprofile.json
+485ad397976d4f87ab1ceb906f2f1b2d2f206a2533076efc9eb5406eb58dc37d  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/firered-usa-r0-ereader+unc-default.pkhaxprofile.json
 3ffbeaf5d53ea555ede9a369327d8a743b13341e3e4818de4b2372001e85c4df  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/gold-en+unc-gold-delivery.pkhaxprofile.json
 dd32318a47ea6277c1221fc26c82d783e34856f2e2b4fa5afea87d59e39072ef  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/gold-en+unc-gold-unnerf-delivery.pkhaxprofile.json
 8c7747bfc385c33a778764e92c742894af597b83c325f42fee8e900898156055  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/gold-en+unnerf-gold.pkhaxprofile.json
+8f1897a5e5c3d01b6cc89f1b27d0bfc814414f3adfad4b070d28c3ac81496af8  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/leafgreen-usa-r0-ereader+unc-default.pkhaxprofile.json
 a154f8f8ffc5e7b0be89a74f69f6886fefdeb644697c20849ab82191eb276830  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/moon-usa+unnerf-postgame-caps-evtotal.pkhaxprofile.json
 fea66323a2e69f877a3c9acd0f09a971479a5195746e2d3f65af2d8ed498b900  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/moon-usa+unnerf-postgame-caps-level255.pkhaxprofile.json
 34344de3d609bbd1729150d064dbb1a99d11cc88116d768fb16be0219fd92cc6  100644  PKHaX/PKHaX.Hacks/Profiles/BuiltIn/moon-usa+unnerf-postgame-caps.pkhaxprofile.json
@@ -397,7 +403,7 @@ ac41f62c7596a791a8555f54e218a9d38b35427addc0e58f0988d530b5dd9377  100644  PKHaX/
 b46a9dd158767195c3c3f91d6b4942ffe22c0779085ea3c2c624ef474da84022  100644  PKHaX/PKHeX.Core/Editing/PKM/LegalMoveComboSource.cs
 c736bc30609acacb1cd481aa69e628a053f12ca001dda305bf4ead9ac91ab680  100644  PKHaX/PKHeX.Core/Editing/PKM/LegalMoveInfo.cs
 3f12de08779be81a08953c922436978eb18592a50827d93a47a02518185c0eb3  100644  PKHaX/PKHeX.Core/Editing/PKM/LegalMoveSource.cs
-754f209537dba430d37454079deaea08f3d85c7cf9c3ddd40c04f93dfa7c1237  100644  PKHaX/PKHeX.Core/Editing/PKM/MaxHax.cs
+0e6c7953483030685b873a50ad052658a55987c676ba6511945c05b551888f49  100644  PKHaX/PKHeX.Core/Editing/PKM/MaxHax.cs
 a14565842460dc9ad0c8fb223128426a17d7d881463369015777fb780b6a70df  100644  PKHaX/PKHeX.Core/Editing/PKM/QR/QRMessageUtil.cs
 0e23cedd7b8c62874ca8a37198a2f85d78e79384f5a73cc0aec59de14f7127f9  100644  PKHaX/PKHeX.Core/Editing/PKM/QR/QRPK7.cs
 1c62285b9981d46e906148413293d4447a0b007ed250a5724583c25f9a8bf8b2  100644  PKHaX/PKHeX.Core/Editing/PKM/QR/QRPKM.cs

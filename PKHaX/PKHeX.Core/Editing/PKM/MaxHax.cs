@@ -20,6 +20,8 @@ public static class MaxHax
     /// <summary>Full EV value written to each stat (above the 510 legal total on purpose).</summary>
     public const int EV = 252;
 
+    public const int StatExperience = ushort.MaxValue;
+
     /// <summary>Contest stat and affection ceiling.</summary>
     public const byte Max = byte.MaxValue;
 
@@ -40,7 +42,8 @@ public static class MaxHax
 
     private static void ApplyStats(PKM pk)
     {
-        pk.EV_HP = pk.EV_ATK = pk.EV_DEF = pk.EV_SPA = pk.EV_SPD = pk.EV_SPE = EV;
+        var ev = GetEV(pk);
+        pk.EV_HP = pk.EV_ATK = pk.EV_DEF = pk.EV_SPA = pk.EV_SPD = pk.EV_SPE = ev;
 
         var iv = pk.MaxIV;
         pk.IV_HP = pk.IV_ATK = pk.IV_DEF = pk.IV_SPA = pk.IV_SPD = pk.IV_SPE = iv;
@@ -53,6 +56,8 @@ public static class MaxHax
 
         pk.ResetPartyStats();
     }
+
+    public static int GetEV(PKM pk) => pk is GBPKM ? StatExperience : EV;
 
     [RequiresUnreferencedCode("Reflects over Ribbon* properties on the PKM type.")]
     private static void ApplyRibbons(PKM pk)
