@@ -16,6 +16,7 @@ public sealed class BoundlessRomVersionTests
         "ecb33cf8eeb72585a87d67ebda0244f7b143c901",
         "0060f9cebd6d69153461a2810c717bd230a4fc5e",
         "a3ee4b463b7aa1a150f84b8ae778257c1a08988b",
+        "f744633e838a9a36ccc6bfecb22f929007437b94",
     ];
 
     [Fact]
