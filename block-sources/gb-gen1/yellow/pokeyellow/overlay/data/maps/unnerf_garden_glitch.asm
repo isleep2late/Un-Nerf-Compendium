@@ -1,10 +1,43 @@
 UnNerfGardenGlitchMons:
+	db $c0, SLOWBRO
+	db $c3, BEEDRILL
+	db $c5, GOLDUCK
+	db $c6, SLOWPOKE
+	db $c7, CHARIZARD
+	db $c9, NIDORINO
 	db $cb, MAGNEMITE
+	db $cc, BLASTOISE
+	db $cd, BLASTOISE
+	db $ce, BLASTOISE
+	db $cf, BLASTOISE
+	db $d0, HAUNTER
+	db $d1, DODUO
+	db $d2, NIDORINO
+	db $d3, TAUROS
+	db $d4, SNORLAX
+	db $d5, BULBASAUR
+	db $d6, CHARMANDER
+	db $d7, PIDGEY
+	db $da, SPEAROW
+	db $df, POLIWRATH
+	db $e5, PERSIAN
 	db $e8, SEAKING
 	db $e9, NIDORINO
+	db $ea, SNORLAX
+	db $ec, PIDGEOTTO
 	db $ef, WIGGLYTUFF
 	db $f0, CHARIZARD
+	db $f1, NIDORINO
+	db $f2, PINSIR
+	db $f4, PIDGEOTTO
 	db $f5, SNORLAX
+	db $f7, BULBASAUR
+	db $f8, ARTICUNO
+	db $fa, MAGMAR
+	db $fb, PIDGEOT
+	db $fc, ODDISH
+	db $fd, SANDSHREW
+	db $fe, BUTTERFREE
 	db $1f, $1f
 .end
 DEF UNNERF_GARDEN_GLITCH_COUNT EQU (UnNerfGardenGlitchMons.end - UnNerfGardenGlitchMons) / 2

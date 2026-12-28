@@ -154,9 +154,6 @@ UnNerfGlitchExp::
 	ld a, d
 	dec a
 	jr nz, .notOne
-	ld a, [wCurSpecies]
-	cp UNNERF_FIRST_GLITCH
-	jr c, .native
 	xor a
 	ldh [hExperience], a
 	ldh [hExperience + 1], a

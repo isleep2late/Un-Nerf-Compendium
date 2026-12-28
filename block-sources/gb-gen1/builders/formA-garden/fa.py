@@ -49,7 +49,7 @@ def build(key):
         d+=['DEF %s EQU $%04x'%(n,U[n][1]),'DEF BANK_%s EQU $%02x'%(n,U[n][0])]
     d+=['DEF SITE_HOUSE EQU $%04x'%house,'DEF SITE_ROUTE25 EQU $%04x'%r25,'DEF SITE_OLDMAN EQU $%04x'%t7,'DEF OLDMAN_TEXT EQU $%04x'%omt,'DEF OLD_DISPATCH EQU $%04x'%ld(rom,0x2b),'DEF OLD_DISPATCH_BANK EQU $%02x'%rom[0x2e]]
     ovl='DEF wOverworldMap EQU $%04x'%A['wOverworldMap']; d+=[ovl,'DEF wTileMap EQU $c3a0','DEF SCREEN_WIDTH EQU 20','DEF SCREEN_HEIGHT EQU 18','DEF NUM_MOVES EQU 4','DEF NUM_STATS EQU 5','DEF OVERWORLD EQU 0','DEF ROUTE_25 EQU $24','DEF BILLS_HOUSE EQU $58','DEF BILLS_GARDEN EQU $e7','DEF BILLS_GARDEN_WIDTH EQU 10','DEF BILLS_GARDEN_HEIGHT EQU 9','DEF BILLS_HOUSE_WIDTH EQU 4','DEF SPRITE_FACING_UP EQU 4','DEF BIT_WARP_FROM_CUR_SCRIPT EQU 3','DEF EEVEE EQU $66','DEF FLAREON EQU $67','DEF JOLTEON EQU $68','DEF VAPOREON EQU $69','DEF UNNERF_GARDEN_FAR_TEXT EQU 0','DEF UNNERF_GARDEN_BATTLE_CHAIN EQU 1','DEF UNNERF_GARDEN_NATIVE_BATTLE EQUS "UnNerfBattleMovesFar"']
-    e=open('b3/en/%s.gbc'%ek,'rb').read(); ES=load('b3/en/%s.sym'%ek)
+    e=open('c/en/%s.gbc'%ek,'rb').read(); ES=load('c/en/%s.sym'%ek)
     o=off(*ES['UnNerfGardenNext']); assert e[o+3]==0x3E; d.append('DEF SFX_GET_ITEM_2 EQU $%02x'%e[o+4])
     o=off(*ES['UnNerfGardenHouse.off'])-15; k=e.index(bytes([0x3E]),o-8); 
     sw=int(subprocess.run("grep -c x /dev/null",shell=True,capture_output=True,text=True).stdout or 0)
@@ -71,7 +71,7 @@ def build(key):
         'DEF NUM_POKEMON EQU 151','DEF UNNERF_NAME_LENGTH EQU 5','DEF UNNERF_KANA EQU 1','DEF CalcExperience EQU $%04x'%xa,'DEF BANK_CalcExperience EQU $%02x'%xb,'DEF OLD_HEADER_FIX EQU '+JJ(hs+9),'DEF OLD_HEADER_FIX_BANK EQU $%02x'%rom[hs+7],'DEF wPokedexOwned EQU $%04x'%ow,'DEF wPokedexSeen EQU $%04x'%(ow+19)]
     ao_,mm=one(rb'\x21..\xcd(..)\x11'+mh.to_bytes(2,'little')+rb'\x01\x1c\x00',0,0x4000); N['AddNTimes']=int.from_bytes(mm[1],'little')
     d=list(dict.fromkeys(d)); seen=set(); d=[x for x in d if not (x.split()[1] in seen or seen.add(x.split()[1]))]
-    wd='b3/fa/wk-'+key; os.makedirs(wd,exist_ok=True)
+    wd='c/fa/wk-'+key; os.makedirs(wd,exist_ok=True)
     g=open('src/unnerf_garden.asm').read().replace('INCLUDE "data/maps/unnerf_garden_glitch.asm"','INCLUDE "glitch.inc"').replace('INCLUDE "data/maps/unnerf_glitch_learn.asm"','INCLUDE "learn.inc"').replace('INCLUDE "engine/overworld/unnerf_glitch_guards.asm"','INCLUDE "guards.asm"').replace('predef WriteMonMoves','ld a, $%02x\n\tcall Predef'%A['PREDEF_WRITE_MON_MOVES'])
     g=re.sub(r'BANK\((UnNerf\w+|UNNERF_GARDEN_NATIVE_BATTLE)\)',lambda z:'BANK_'+('UnNerfBattleMovesFar' if 'NATIVE' in z[1] else z[1]),g)
     q=open('src/unnerf_glitch_guards.asm').read()+open('tools/fa_guards.asm').read(); open(wd+'/guards.asm','w').write(q.replace('BANK(CalcExperience)','BANK_CalcExperience'))
@@ -111,11 +111,11 @@ def build(key):
     put(1,[0xcd]+list(rom[dm+1:dm+3])+[0xd5,0x5f,0x18,0x41],Zr(7)); put(0x49,[6,0x26,0x21]+w(Z['UnNerfClampDim'][1])+[0x18,3],Zr(7)); put(0x53,[0xcd,bs&255,bs>>8,0x18,3],Zr(5)); put(0x5b,[0x7b,0xd1,0xc9],Zr(5)); put(dm+1,[1,0])
     s=(sum(new)-new[0x14e]-new[0x14f])&0xffff; new[0x14e]=s>>8; new[0x14f]=s&255
     assert all(new[i]==rom[i] or i in al_ for i in range(len(rom)))
-    open('b3/fa/%s.gb'%key,'wb').write(new)
+    open('c/fa/%s.gb'%key,'wb').write(new)
     sy={**{k:(0 if v<0x8000 or v>=0x8000 else 0,v) for k,v in N.items() if k!='UnNerfMaxLevelExp'},**{k:v for k,v in L4.items() if v[1]>=0x8000},**{k:v for k,v in U.items()},**Z}
     sy['hTextID']=(0,0xff8c); sy['CalcLevelFromExperience']=(mb,0x4016)
     sy['wEnemyMonMoves']=(0,N['wEnemyMonMoves'])
     en=open('wk/en/%s.gbc'%ek,'rb').read(); v=find(en,S,bytes(rom),'LoadMonData').most_common(1); sy['LoadMonData']=(0,v[0][0])
-    open('b3/fa/%s.sym'%key,'w').write(''.join('%02x:%04x %s\n'%(v[0],v[1],k) for k,v in sorted(sy.items())))
+    open('c/fa/%s.sym'%key,'w').write(''.join('%02x:%04x %s\n'%(v[0],v[1],k) for k,v in sorted(sy.items())))
     print(key,hashlib.sha1(new).hexdigest(),'garden',len([1 for i in range(0x98000,0x9c000) if new[i]!=rom[i]]),'maxlevel %02x:%04x'%(mb,N['UnNerfMaxLevelExp']))
 for k in sys.argv[1:]: build(k)
