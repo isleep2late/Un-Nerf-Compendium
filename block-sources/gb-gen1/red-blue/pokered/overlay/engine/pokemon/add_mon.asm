@@ -214,7 +214,7 @@ _AddPartyMon::
 	inc de
 	ldh a, [hExperience + 2]
 	ld [de], a
-	callfar UnNerfPartyStatExp
+	callfar UnNerfGardenPartyStatExp
 	inc de
 	inc de
 	pop hl

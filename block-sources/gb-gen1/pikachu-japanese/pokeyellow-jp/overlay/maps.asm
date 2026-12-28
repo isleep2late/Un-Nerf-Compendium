@@ -1335,3 +1335,27 @@ CeruleanMelaniesHouse_Blocks: INCBIN "maps/_House1.blk"
 INCLUDE "data/maps/headers/CeruleanMelaniesHouse.asm"
 INCLUDE "scripts/CeruleanMelaniesHouse.asm"
 INCLUDE "data/maps/objects/CeruleanMelaniesHouse.asm"
+
+
+INCLUDE "engine/overworld/unnerf_garden_consts.asm"
+IF DEF(_REV3)
+DEF UNNERF_GARDEN_BANK EQU $3b
+ELSE
+DEF UNNERF_GARDEN_BANK EQU $40
+ENDC
+
+SECTION "Un-Nerf Garden House", ROMX[$7f81], BANK[$07]
+
+INCLUDE "engine/overworld/unnerf_garden_house.asm"
+
+SECTION "Un-Nerf Garden Route 25", ROMX[$7ff0], BANK[$14]
+
+INCLUDE "engine/overworld/unnerf_garden_route25.asm"
+
+SECTION "Un-Nerf Garden Viridian", ROMX[$7fd0], BANK[$06]
+
+INCLUDE "engine/overworld/unnerf_garden_viridian.asm"
+
+SECTION "Un-Nerf Garden Map", ROMX[$4500], BANK[UNNERF_GARDEN_BANK]
+
+INCLUDE "engine/overworld/unnerf_garden.asm"

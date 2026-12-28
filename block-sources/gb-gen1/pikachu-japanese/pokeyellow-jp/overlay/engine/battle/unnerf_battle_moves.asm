@@ -3,4 +3,4 @@ UnNerfBattleMoves:
 	ld a, [wIsInBattle]
 	cp 2
 	ret nc
-	farjp UnNerfBattleHook
+	farjp UnNerfGardenBattle

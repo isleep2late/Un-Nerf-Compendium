@@ -1,6 +1,6 @@
 UnNerfBattleMoves:
 	predef WriteMonMoves
-	callfar UnNerfSideBattle
+	callfar UnNerfGardenBattle
 	ret c
 	ld a, [wIsInBattle]
 	and 2

@@ -207,8 +207,8 @@ ENDR
 	inc de
 	ldh a, [hExperience + 2]
 	ld [de], a
-	ld b, BANK(UnNerfPartyStatExp)
-	ld hl, UnNerfPartyStatExp
+	ld b, BANK(UnNerfGardenPartyStatExp)
+	ld hl, UnNerfGardenPartyStatExp
 	call Bankswitch
 	inc de
 	inc de

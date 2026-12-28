@@ -81,11 +81,11 @@ ENDC
 
 SECTION "Garbage 6", ROMX
 IF DEF(_REV0)
-	INCBIN "garbage/rev_0/garbage_6.bin", UNNERF_BANK06_SIZE
+	INCBIN "garbage/rev_0/garbage_6.bin", UNNERF_BANK06_SIZE, 603 - UNNERF_BANK06_SIZE - $30
 ELIF DEF(_REV1)
-	INCBIN "garbage/rev_1/garbage_6.bin", UNNERF_BANK06_SIZE
+	INCBIN "garbage/rev_1/garbage_6.bin", UNNERF_BANK06_SIZE, 603 - UNNERF_BANK06_SIZE - $30
 ELIF DEF(_REV2)
-	INCBIN "garbage/rev_2/garbage_6.bin", UNNERF_BANK06_SIZE
+	INCBIN "garbage/rev_2/garbage_6.bin", UNNERF_BANK06_SIZE, 603 - UNNERF_BANK06_SIZE - $30
 ENDC
 
 
@@ -237,11 +237,11 @@ IF DEF(_REV0) || DEF(_REV1) || DEF(_REV2)
 
 	SECTION "Garbage 20", ROMX, BANK[20]
 	IF DEF(_REV0)
-		INCBIN "garbage/rev_0/garbage_20.bin"
+		INCBIN "garbage/rev_0/garbage_20.bin", 0, 521 - $10
 	ELIF DEF(_REV1)
-		INCBIN "garbage/rev_1/garbage_20.bin"
+		INCBIN "garbage/rev_1/garbage_20.bin", 0, 521 - $10
 	ELIF DEF(_REV2)
-		INCBIN "garbage/rev_2/garbage_20.bin"
+		INCBIN "garbage/rev_2/garbage_20.bin", 0, 521 - $10
 	ENDC
 
 

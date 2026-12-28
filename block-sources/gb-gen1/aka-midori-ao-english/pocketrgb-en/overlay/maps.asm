@@ -1253,3 +1253,22 @@ INCLUDE "scripts/OaksLabStartersUnNerf.asm"
 SECTION "Un-Nerf SS Anne Objects", ROMX, BANK[$18]
 
 INCLUDE "data/maps/objects/SSAnneUnNerf.asm"
+
+
+INCLUDE "engine/overworld/unnerf_garden_consts.asm"
+
+SECTION "Un-Nerf Garden House", ROMX, BANK[$07]
+
+INCLUDE "engine/overworld/unnerf_garden_house.asm"
+
+SECTION "Un-Nerf Garden Route 25", ROMX, BANK[$14]
+
+INCLUDE "engine/overworld/unnerf_garden_route25.asm"
+
+SECTION "Un-Nerf Garden Viridian", ROMX[$7fd0], BANK[$06]
+
+INCLUDE "engine/overworld/unnerf_garden_viridian.asm"
+
+SECTION "Un-Nerf Garden Map", ROMX, BANK[$30]
+
+INCLUDE "engine/overworld/unnerf_garden.asm"
