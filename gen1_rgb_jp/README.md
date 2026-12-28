@@ -22,8 +22,8 @@ that knows FLY (it may be fainted). Face a capsule, press A and answer YES. Once
 
 **Glitch Pokemon are guarded.** In earlier builds a glitch Pokemon from Route 14 could freeze the game, change bag items
 or turn into another Pokemon when caught, levelled or boxed. Now, in the garden and on Route 14: they do not evolve,
-they learn the moves of a real species, their picture cannot overrun memory, they never write a wrong Pokedex flag and
-open no Pokedex page, and unsafe characters in their name show as "?". Broken cry numbers play a normal cry instead;
+they learn the moves of a real species, their picture cannot overrun memory, they never write outside the Pokedex flags and
+open no Pokedex page (some carry a real Pokedex number, and catching one marks that number as caught), and unsafe characters in their name show as "?". Broken cry numbers play a normal cry instead;
 see the fixes below.
 
 **Fixed later the same day.** If you downloaded the Gen 1 patches on 2026-12-28 before this fix, download them again. Saves
@@ -47,7 +47,9 @@ Every real Pokemon keeps its own cry. Saves from the previous build load with th
 Continue (the save is not harmed and still works in this build). A MissingNo. caught on Route 14 in an older build can
 change its level at its first box trip.
 
-**Not checked:** a real Game Boy, link trading, the Day Care, evolution stones on glitch Pokemon. Do not trade glitch
+A second, independent check of the same ROMs passed too, with the Day Care and evolution stones on glitch Pokemon.
+
+**Not checked:** a real Game Boy, other emulators, link trades and link battles. Do not trade glitch
 Pokemon to another version or to Gold, Silver or Crystal. Keep a backup of your save.
 
 Source: the overlays under `block-sources/gb-gen1/` and, for the Japanese-text ROMs, `block-sources/gb-gen1/builders/formA-garden/`. Current hashes: `SHA1SUMS.txt` in this folder.
