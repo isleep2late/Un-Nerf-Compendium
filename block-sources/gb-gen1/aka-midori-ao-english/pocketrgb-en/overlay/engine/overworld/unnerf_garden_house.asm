@@ -32,5 +32,11 @@ UnNerfGardenBillTexts:
 	dw UnNerfGardenBillText
 
 UnNerfGardenBillText:
+IF UNNERF_GARDEN_FAR_TEXT
 	text_far _UnNerfGardenBillText
 	text_end
+ELSE
+	text_asm
+	callfar UnNerfGardenBillPrint
+	jp TextScriptEnd
+ENDC
