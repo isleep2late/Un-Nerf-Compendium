@@ -209,7 +209,7 @@ _AddPartyMon::
 	push de
 	ld a, [wCurEnemyLevel]
 	ld d, a
-	callfar CalcExperience
+	callfar UnNerfGlitchExp
 	pop de
 	inc de
 	ldh a, [hExperience] ; write experience

@@ -85,7 +85,7 @@ _AddPartyMon::
 	push de
 	predef IndexToPokedex
 	pop de
-	callfar UnNerfDexAddParty
+	callfar UnNerfDexAddPartyGuard
 REPT 27
 	nop
 ENDR
@@ -196,7 +196,7 @@ ENDR
 	push de
 	ld a, [wCurEnemyLevel]
 	ld d, a
-	callfar CalcExperience
+	callfar UnNerfGlitchExp
 	pop de
 	inc de
 	ldh a, [hExperience] ; write experience
@@ -316,7 +316,7 @@ _AddEnemyMonToPlayerParty::
 	ld a, [wCurPartySpecies]
 	ld [wPokedexNum], a
 	predef IndexToPokedex
-	callfar UnNerfDexAddEnemy
+	callfar UnNerfDexAddEnemyGuard
 REPT 13
 	nop
 ENDR

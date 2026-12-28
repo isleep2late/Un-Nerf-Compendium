@@ -7,3 +7,8 @@ DEF hTextID EQUS "hSpriteIndexOrTextID"
 DEF wCurPartySpecies EQUS "wcf91"
 DEF wCurEnemyLevel EQUS "wCurEnemyLVL"
 DEF wCurSpecies EQUS "wd0b5"
+DEF UNNERF_NAME_LENGTH EQU 10
+DEF UNNERF_KANA EQU 0
+DEF wPokedexNum EQUS "wd11e"
+DEF wNamedObjectIndex EQUS "wd11e"
+DEF wNameBuffer EQUS "wcd6d"

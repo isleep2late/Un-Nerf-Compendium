@@ -6351,7 +6351,7 @@ LoadEnemyMonData:
 	ld a, [wEnemyMonSpecies2]
 	ld [wPokedexNum], a
 	predef IndexToPokedex
-	callfar UnNerfDexSeen
+	callfar UnNerfDexSeenGuard
 	nop
 	nop
 	nop

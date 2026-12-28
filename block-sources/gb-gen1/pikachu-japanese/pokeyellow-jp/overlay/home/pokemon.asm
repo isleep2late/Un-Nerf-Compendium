@@ -103,30 +103,29 @@ LoadFlippedFrontSpriteByMonIndex::
 
 LoadFrontSpriteByMonIndex::
 	push hl
-	ld a, [wPokedexNum]
-	push af
-	ld a, [wCurPartySpecies]
-	ld [wPokedexNum], a
-	predef IndexToPokedex
 	ld hl, wPokedexNum
+	ld a, [wCurPartySpecies]
+	ld b, [hl]
+	push bc
+	push hl
+	ld [hl], a
+	predef IndexToPokedex
+	pop hl
 	ld a, [hl]
 	pop bc
 	ld [hl], b
-	and a
-	pop hl
-	jr z, .invalidDexNumber ; dex #0 invalid
-	cp NUM_POKEMON + 1
-	jr c, .validDexNumber   ; dex >#151 invalid
+	dec a
+	cp NUM_POKEMON
+	jr c, .validDexNumber
 .invalidDexNumber
-	; This is the so-called "Rhydon trap" or "Rhydon glitch"
-	; to fail-safe invalid dex numbers
-	; (see https://glitchcity.wiki/wiki/Rhydon_trap
-	; or https://bulbapedia.bulbagarden.net/wiki/Rhydon_glitch)
+	pop hl
+	ld a, [wNumHoFTeams]
+	and a
+	ret nz
 	ld a, RHYDON
 	ld [wCurPartySpecies], a
 	ret
 .validDexNumber
-	push hl
 	ld de, vFrontPic
 	call LoadMonFrontSprite
 	pop hl
@@ -447,7 +446,6 @@ GetMonHeader::
 	nop
 	nop
 	ld de, wMonHeader
-	ld bc, BASE_DATA_SIZE
 	call CopyData
 	jr .done
 .specialID
@@ -458,8 +456,10 @@ GetMonHeader::
 	inc hl
 	ld [hl], d
 .done
-	ld a, [wCurSpecies]
-	ld [wMonHIndex], a
+	ld b, BANK(UnNerfHeaderGuard)
+	ld hl, UnNerfHeaderGuard
+	call Bankswitch
+	nop
 	pop af
 	ld [wPokedexNum], a
 	pop hl

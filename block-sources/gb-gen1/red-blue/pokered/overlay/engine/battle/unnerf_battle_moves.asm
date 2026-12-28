@@ -12,8 +12,8 @@ UnNerfBattleMoves:
 
 UnNerfSeenFlag::
 	ld a, c
-	inc a
-	jr nz, .flag
+	cp NUM_POKEMON
+	jr c, .flag
 	ld a, [wNumHoFTeams]
 	and a
 	ret nz

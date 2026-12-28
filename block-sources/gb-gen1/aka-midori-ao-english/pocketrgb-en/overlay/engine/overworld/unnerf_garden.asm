@@ -472,7 +472,6 @@ UnNerfGardenPartyStatExp::
 	ld bc, NUM_MOVES
 	call CopyData
 	pop de
-	call UnNerfGardenFixExp
 	xor a
 	ld b, NUM_STATS * 2
 .loop
@@ -480,36 +479,6 @@ UnNerfGardenPartyStatExp::
 	ld [de], a
 	dec b
 	jr nz, .loop
-	ret
-
-UnNerfGardenFixExp:
-	push de
-	ld b, BANK(UnNerfMaxLevelExp)
-	ld hl, UnNerfMaxLevelExp
-	call Bankswitch
-	ld a, d
-	pop de
-	ld b, a
-	ld h, d
-	ld l, e
-	ld a, [wCurEnemyLevel]
-	cp 2
-	jr nc, .notOne
-	xor a
-	ld [hld], a
-	ld [hld], a
-	ld [hl], a
-	ret
-.notOne
-	cp b
-	ret z
-	ret c
-	ldh a, [hExperience + 2]
-	ld [hld], a
-	ldh a, [hExperience + 1]
-	ld [hld], a
-	ldh a, [hExperience]
-	ld [hl], a
 	ret
 
 UnNerfGardenWildTable::
@@ -520,6 +489,8 @@ UnNerfGardenWildTable::
 	db 30, 0
 	db UNNERF_GARDEN_GLITCH_COUNT
 INCLUDE "data/maps/unnerf_garden_glitch.asm"
+INCLUDE "data/maps/unnerf_glitch_learn.asm"
+INCLUDE "engine/overworld/unnerf_glitch_guards.asm"
 
 IF UNNERF_GARDEN_FAR_TEXT
 _UnNerfGardenBillText::
