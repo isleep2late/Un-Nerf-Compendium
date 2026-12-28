@@ -4502,35 +4502,35 @@
       "files": [
         {
           "path": "gen1_rb/Red_UnNerf.ips",
-          "sha256": "a6bcc42b5cff9dedd32cf7c06d1bf74cbea807e5c003678368ba22eb19e0a4f7",
-          "size": 59596,
+          "sha256": "ab2835d657875b3e4a45bb127f1fab3d334f8dff27bbbffcc04611ba96238f08",
+          "size": 61248,
           "result": {
-            "sha1": "06bce9303e402376c504346211efe508c906a76f",
-            "crc32": "1F1566CC",
+            "sha1": "2b9e58f14056f06dda8096261b65a1e28a420e30",
+            "crc32": "F0D62405",
             "size": 1048576
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
-          "published_in": "645d64b73a0f"
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost). 2026-12-28: after the Hall of Fame, Bill's garden behind his house (Eevee and its evolutions, glitch Pokemon, levels 1 to 255), glitch Pokemon made safe to catch in the garden and in Glitch City, and the right level after a box trip.",
+          "published_in": null
         },
         {
           "path": "gen1_rb/bps/Red_UnNerf.bps",
-          "sha256": "f27f87812dc3a1c403b6844fc8ec25c8faf23688e2cb0dfd8f107d00d0ed481d",
-          "size": 25297,
+          "sha256": "1e6810e1a55363163734a444fa3d7316b4f7b43c1c94d7f7fecf1a5a5d6552ef",
+          "size": 26815,
           "result": {
-            "sha1": "06bce9303e402376c504346211efe508c906a76f",
-            "crc32": "1F1566CC",
+            "sha1": "2b9e58f14056f06dda8096261b65a1e28a420e30",
+            "crc32": "F0D62405",
             "size": 1048576
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
-          "published_in": "645d64b73a0f"
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost). 2026-12-28: after the Hall of Fame, Bill's garden behind his house (Eevee and its evolutions, glitch Pokemon, levels 1 to 255), glitch Pokemon made safe to catch in the garden and in Glitch City, and the right level after a box trip.",
+          "published_in": null
         }
       ],
       "notes": [
@@ -4557,35 +4557,35 @@
       "files": [
         {
           "path": "gen1_rb/Blue_UnNerf.ips",
-          "sha256": "4a70e10cac3ba621adcb893153d41a90660fdd5333a19aba6a42c91cd93b03f7",
-          "size": 59591,
+          "sha256": "d8245c5830c1d863bd9014ccc3cf6d569ca7e1a4589f3cc62e88433cc449ca05",
+          "size": 61243,
           "result": {
-            "sha1": "dd59f0cc15969b0bb5009f7ce483ba2b799edd91",
-            "crc32": "594BD617",
+            "sha1": "3355d82e549e30004deadadc64d2133280affb1e",
+            "crc32": "34550D60",
             "size": 1048576
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
-          "published_in": "645d64b73a0f"
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost). 2026-12-28: after the Hall of Fame, Bill's garden behind his house (Eevee and its evolutions, glitch Pokemon, levels 1 to 255), glitch Pokemon made safe to catch in the garden and in Glitch City, and the right level after a box trip.",
+          "published_in": null
         },
         {
           "path": "gen1_rb/bps/Blue_UnNerf.bps",
-          "sha256": "50bf24c3a6e78c148be3641097673de9961149cd6cd31ef0142368a8cde96dc7",
-          "size": 25272,
+          "sha256": "34148e843434d33894f03335fb674e7644bb7c8c3391eb64d75342262f7d6ee7",
+          "size": 26791,
           "result": {
-            "sha1": "dd59f0cc15969b0bb5009f7ce483ba2b799edd91",
-            "crc32": "594BD617",
+            "sha1": "3355d82e549e30004deadadc64d2133280affb1e",
+            "crc32": "34550D60",
             "size": 1048576
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
-          "published_in": "645d64b73a0f"
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost). 2026-12-28: after the Hall of Fame, Bill's garden behind his house (Eevee and its evolutions, glitch Pokemon, levels 1 to 255), glitch Pokemon made safe to catch in the garden and in Glitch City, and the right level after a box trip.",
+          "published_in": null
         }
       ],
       "notes": [
@@ -4612,35 +4612,35 @@
       "files": [
         {
           "path": "gen1_yellow/Yellow_UnNerf.ips",
-          "sha256": "538b84d74801fafaa71d3e449587512b786ecdf439e9cb473a7bbd768b7906c2",
-          "size": 61722,
+          "sha256": "f8b68d3758fb121514900321736d730d00fbe6d194c1396c3ea162c8a17c6a0e",
+          "size": 63395,
           "result": {
-            "sha1": "1f214a5582cb3b23d842a2f3a99177dde7229e22",
-            "crc32": "063A7DBA",
+            "sha1": "70f3c57fb5dce989a2f41a268b3ab0c104c013c5",
+            "crc32": "661AED53",
             "size": 1048576
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
-          "published_in": "645d64b73a0f"
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost). 2026-12-28: after the Hall of Fame, Bill's garden behind his house (Eevee and its evolutions, glitch Pokemon, levels 1 to 255), glitch Pokemon made safe to catch in the garden and in Glitch City, and the right level after a box trip.",
+          "published_in": null
         },
         {
           "path": "gen1_yellow/bps/Yellow_UnNerf.bps",
-          "sha256": "45069c29181d2b496a1f229f354f4046c16e2e02c4ef364e51e618523709c8fd",
-          "size": 25827,
+          "sha256": "a992d3d2944d510f480d740fa58944f3537b1b02aecd750c1f34c19b063f4791",
+          "size": 27358,
           "result": {
-            "sha1": "1f214a5582cb3b23d842a2f3a99177dde7229e22",
-            "crc32": "063A7DBA",
+            "sha1": "70f3c57fb5dce989a2f41a268b3ab0c104c013c5",
+            "crc32": "661AED53",
             "size": 1048576
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
-          "published_in": "645d64b73a0f"
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost). 2026-12-28: after the Hall of Fame, Bill's garden behind his house (Eevee and its evolutions, glitch Pokemon, levels 1 to 255), glitch Pokemon made safe to catch in the garden and in Glitch City, and the right level after a box trip.",
+          "published_in": null
         }
       ],
       "notes": [
@@ -22683,35 +22683,35 @@
       "files": [
         {
           "path": "gen1_rgb_jp/Aka_UnNerf_English_from_translation.ips",
-          "sha256": "089a553f4f0c3cf7e26fb8692c27b9fcd2316845c230bacaf704df9b694c45b5",
-          "size": 60039,
+          "sha256": "c0fe7c1114a3a854f0dbb5c4f57cda5a0e7b549b2893d1ee33b659f95876cffb",
+          "size": 61684,
           "result": {
-            "sha1": "595fc811d96ec3b29ab0f225fd8894c4535939eb",
-            "crc32": "87DDEDEB",
+            "sha1": "979dee3554f9d7ca1a0433ab79a59e6c6b598fcf",
+            "crc32": "3F88E028",
             "size": 1048576
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
-          "published_in": "645d64b73a0f"
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost). 2026-12-28: after the Hall of Fame, Bill's garden behind his house (Eevee and its evolutions, glitch Pokemon, levels 1 to 255), glitch Pokemon made safe to catch in the garden and in Glitch City, and the right level after a box trip.",
+          "published_in": null
         },
         {
           "path": "gen1_rgb_jp/bps/Aka_UnNerf_English_from_translation.bps",
-          "sha256": "eb6f6865436b998c7c791527412b0a9f9be65960391784f50ac3e4d101c73877",
-          "size": 25255,
+          "sha256": "31e408c5d81c388f2bfb84f71db5ffe794d7316c815cd841971bc3a805f14db5",
+          "size": 26829,
           "result": {
-            "sha1": "595fc811d96ec3b29ab0f225fd8894c4535939eb",
-            "crc32": "87DDEDEB",
+            "sha1": "979dee3554f9d7ca1a0433ab79a59e6c6b598fcf",
+            "crc32": "3F88E028",
             "size": 1048576
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
-          "published_in": "645d64b73a0f"
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost). 2026-12-28: after the Hall of Fame, Bill's garden behind his house (Eevee and its evolutions, glitch Pokemon, levels 1 to 255), glitch Pokemon made safe to catch in the garden and in Glitch City, and the right level after a box trip.",
+          "published_in": null
         }
       ],
       "notes": [
@@ -22738,19 +22738,19 @@
       "files": [
         {
           "path": "gen1_rgb_jp/bps/Aka_UnNerf_English_from_USA_Red.bps",
-          "sha256": "65dab76b15e8369a055057c974c20744e7e01fb93ef96e7b5dae71c06371ece4",
-          "size": 173394,
+          "sha256": "4eeca27e98268f91d138bb6b974c53cd9d9cd3b86bb62a9ef65afe0566194ece",
+          "size": 174924,
           "result": {
-            "sha1": "595fc811d96ec3b29ab0f225fd8894c4535939eb",
-            "crc32": "87DDEDEB",
+            "sha1": "979dee3554f9d7ca1a0433ab79a59e6c6b598fcf",
+            "crc32": "3F88E028",
             "size": 1048576
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
-          "published_in": "645d64b73a0f"
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost). 2026-12-28: after the Hall of Fame, Bill's garden behind his house (Eevee and its evolutions, glitch Pokemon, levels 1 to 255), glitch Pokemon made safe to catch in the garden and in Glitch City, and the right level after a box trip.",
+          "published_in": null
         }
       ],
       "notes": [
@@ -22777,19 +22777,19 @@
       "files": [
         {
           "path": "gen1_rgb_jp/bps/Aka_UnNerf_English.bps",
-          "sha256": "d5549478fcae77b7b2ee73531158f9630b99fb14ec4c041631a3cd4a8fb71b92",
-          "size": 264246,
+          "sha256": "7e9af490d65a1b7d5d777197abb3ec866e8744c0dee6eb11b5ad0b57d94d7218",
+          "size": 265720,
           "result": {
-            "sha1": "595fc811d96ec3b29ab0f225fd8894c4535939eb",
-            "crc32": "87DDEDEB",
+            "sha1": "979dee3554f9d7ca1a0433ab79a59e6c6b598fcf",
+            "crc32": "3F88E028",
             "size": 1048576
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
-          "published_in": "645d64b73a0f"
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost). 2026-12-28: after the Hall of Fame, Bill's garden behind his house (Eevee and its evolutions, glitch Pokemon, levels 1 to 255), glitch Pokemon made safe to catch in the garden and in Glitch City, and the right level after a box trip.",
+          "published_in": null
         }
       ],
       "notes": [
@@ -22816,35 +22816,35 @@
       "files": [
         {
           "path": "gen1_rgb_jp/Midori_UnNerf_English_from_translation.ips",
-          "sha256": "ea6dbebda0298d56fed6bb6cbd2de22c106adf58cab1b2c7364d6aff20999b61",
-          "size": 70976,
+          "sha256": "19c204108cce276ef5e155e60cd5869f56a57bac9bf51e89e6a94fa6085dbb2c",
+          "size": 72603,
           "result": {
-            "sha1": "a45e27388cca3c18054c7ce6b719a34cf2a1d9c3",
-            "crc32": "9AC15B94",
+            "sha1": "1412cb76db2723758ef956926f788b03ac8c60da",
+            "crc32": "B95C9125",
             "size": 1048576
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
-          "published_in": "645d64b73a0f"
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost). 2026-12-28: after the Hall of Fame, Bill's garden behind his house (Eevee and its evolutions, glitch Pokemon, levels 1 to 255), glitch Pokemon made safe to catch in the garden and in Glitch City, and the right level after a box trip.",
+          "published_in": null
         },
         {
           "path": "gen1_rgb_jp/bps/Midori_UnNerf_English_from_translation.bps",
-          "sha256": "21a7ff875cc7fae2e11f12eb5f9f637da7bc7e2a08d784ce099b96fb54aa3b54",
-          "size": 27194,
+          "sha256": "a3910f92c53f1c9389870e9d6fe17a1c91411e705eaf5e7b61e4e37cbad6d6cf",
+          "size": 28769,
           "result": {
-            "sha1": "a45e27388cca3c18054c7ce6b719a34cf2a1d9c3",
-            "crc32": "9AC15B94",
+            "sha1": "1412cb76db2723758ef956926f788b03ac8c60da",
+            "crc32": "B95C9125",
             "size": 1048576
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
-          "published_in": "645d64b73a0f"
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost). 2026-12-28: after the Hall of Fame, Bill's garden behind his house (Eevee and its evolutions, glitch Pokemon, levels 1 to 255), glitch Pokemon made safe to catch in the garden and in Glitch City, and the right level after a box trip.",
+          "published_in": null
         }
       ],
       "notes": [
@@ -22871,19 +22871,19 @@
       "files": [
         {
           "path": "gen1_rgb_jp/bps/Midori_UnNerf_English.bps",
-          "sha256": "85bf25cb0fb660b44a3bdd9869fb537238e1ec0051d8a2e5ef34f1ee1572dc96",
-          "size": 264264,
+          "sha256": "f9066a67fa0777d9875857a9518bf756d926d47d492f9b8762ae1539b719a95e",
+          "size": 265738,
           "result": {
-            "sha1": "a45e27388cca3c18054c7ce6b719a34cf2a1d9c3",
-            "crc32": "9AC15B94",
+            "sha1": "1412cb76db2723758ef956926f788b03ac8c60da",
+            "crc32": "B95C9125",
             "size": 1048576
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
-          "published_in": "645d64b73a0f"
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost). 2026-12-28: after the Hall of Fame, Bill's garden behind his house (Eevee and its evolutions, glitch Pokemon, levels 1 to 255), glitch Pokemon made safe to catch in the garden and in Glitch City, and the right level after a box trip.",
+          "published_in": null
         }
       ],
       "notes": [
@@ -22910,19 +22910,19 @@
       "files": [
         {
           "path": "gen1_rgb_jp/bps/Midori_UnNerf_English_from_USA_Blue.bps",
-          "sha256": "e3a88816b4bd321984a53f96155cb708c6e3e37d69835c25b217cf1b28fecdff",
-          "size": 178092,
+          "sha256": "bc3a47de0ff39eada06db83a53fd2079e68e105e7cba4cc50ca1575e4567f9e2",
+          "size": 179622,
           "result": {
-            "sha1": "a45e27388cca3c18054c7ce6b719a34cf2a1d9c3",
-            "crc32": "9AC15B94",
+            "sha1": "1412cb76db2723758ef956926f788b03ac8c60da",
+            "crc32": "B95C9125",
             "size": 1048576
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
-          "published_in": "645d64b73a0f"
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost). 2026-12-28: after the Hall of Fame, Bill's garden behind his house (Eevee and its evolutions, glitch Pokemon, levels 1 to 255), glitch Pokemon made safe to catch in the garden and in Glitch City, and the right level after a box trip.",
+          "published_in": null
         }
       ],
       "notes": [
@@ -22949,35 +22949,35 @@
       "files": [
         {
           "path": "gen1_rgb_jp/Ao_UnNerf_English_from_translation.ips",
-          "sha256": "fe274ddc99eb1aff5c5df75fa90450fa59c1db7ed2b39cfb9e92e5698fc52eb4",
-          "size": 70941,
+          "sha256": "83376b36d180222c2d07662e57601ad53dcbb9e2018d4314e2e262725d201c4f",
+          "size": 72566,
           "result": {
-            "sha1": "8cfe8ed20eb715ec10682fb1ccb4fb8133b45c89",
-            "crc32": "4FA42AEA",
+            "sha1": "fa859db1dc5baaf0f7872625022ba4168964fe80",
+            "crc32": "3281EDD5",
             "size": 1048576
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
-          "published_in": "645d64b73a0f"
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost). 2026-12-28: after the Hall of Fame, Bill's garden behind his house (Eevee and its evolutions, glitch Pokemon, levels 1 to 255), glitch Pokemon made safe to catch in the garden and in Glitch City, and the right level after a box trip.",
+          "published_in": null
         },
         {
           "path": "gen1_rgb_jp/bps/Ao_UnNerf_English_from_translation.bps",
-          "sha256": "3f5824e16c42bb81782c9e06ad2f1c415ba7a0be7d7360bb70c28df6ffce44ec",
-          "size": 27204,
+          "sha256": "a39d76fdf0c8ef8533144ade1a683d4b4d5edd34608a36cf722909e0e9939322",
+          "size": 28786,
           "result": {
-            "sha1": "8cfe8ed20eb715ec10682fb1ccb4fb8133b45c89",
-            "crc32": "4FA42AEA",
+            "sha1": "fa859db1dc5baaf0f7872625022ba4168964fe80",
+            "crc32": "3281EDD5",
             "size": 1048576
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
-          "published_in": "645d64b73a0f"
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost). 2026-12-28: after the Hall of Fame, Bill's garden behind his house (Eevee and its evolutions, glitch Pokemon, levels 1 to 255), glitch Pokemon made safe to catch in the garden and in Glitch City, and the right level after a box trip.",
+          "published_in": null
         }
       ],
       "notes": [
@@ -23004,19 +23004,19 @@
       "files": [
         {
           "path": "gen1_rgb_jp/bps/Ao_UnNerf_English.bps",
-          "sha256": "38e9da2035ea42ecbd7b9888575f069f9e5e186b84680e9a64e5d6dea9e14284",
-          "size": 250889,
+          "sha256": "9719b18c5783e3529e6caf2f668f582a433733bab5bc94012a973c4da721b3dc",
+          "size": 252370,
           "result": {
-            "sha1": "8cfe8ed20eb715ec10682fb1ccb4fb8133b45c89",
-            "crc32": "4FA42AEA",
+            "sha1": "fa859db1dc5baaf0f7872625022ba4168964fe80",
+            "crc32": "3281EDD5",
             "size": 1048576
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
-          "published_in": "645d64b73a0f"
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost). 2026-12-28: after the Hall of Fame, Bill's garden behind his house (Eevee and its evolutions, glitch Pokemon, levels 1 to 255), glitch Pokemon made safe to catch in the garden and in Glitch City, and the right level after a box trip.",
+          "published_in": null
         }
       ],
       "notes": [
@@ -23043,19 +23043,19 @@
       "files": [
         {
           "path": "gen1_rgb_jp/bps/Ao_UnNerf_English_from_USA_Blue.bps",
-          "sha256": "158783218de4161e5a71adf309e635e618069e006d56de948ef58e92f870b608",
-          "size": 100123,
+          "sha256": "fb1d31b49c6ae24016e8e679d662a2fb637b24ae447e8680069366971fdb30dd",
+          "size": 101660,
           "result": {
-            "sha1": "8cfe8ed20eb715ec10682fb1ccb4fb8133b45c89",
-            "crc32": "4FA42AEA",
+            "sha1": "fa859db1dc5baaf0f7872625022ba4168964fe80",
+            "crc32": "3281EDD5",
             "size": 1048576
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
-          "published_in": "645d64b73a0f"
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost). 2026-12-28: after the Hall of Fame, Bill's garden behind his house (Eevee and its evolutions, glitch Pokemon, levels 1 to 255), glitch Pokemon made safe to catch in the garden and in Glitch City, and the right level after a box trip.",
+          "published_in": null
         }
       ],
       "notes": [
@@ -23082,35 +23082,35 @@
       "files": [
         {
           "path": "gen1_yellow_jp/Pikachu_UnNerf.ips",
-          "sha256": "7e949d5c01298cfc41b3eb23831b32a48734dc3e6efeb0245c523b2e4a465f05",
-          "size": 81036,
+          "sha256": "56a75e72ec7ac66a5456ffb1b424e91eb10f44bf80810da8a17b92583b9793d6",
+          "size": 82880,
           "result": {
-            "sha1": "cba63cb827622aff8c7601f5a6773425f9ac3c9f",
-            "crc32": "F2DB854B",
+            "sha1": "609bbff1aaa42d7cf2f60b421960e5a692d2ba67",
+            "crc32": "EF759440",
             "size": 2097152
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
-          "published_in": "645d64b73a0f"
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost). 2026-12-28: after the Hall of Fame, Bill's garden behind his house (Eevee and its evolutions, glitch Pokemon, levels 1 to 255), glitch Pokemon made safe to catch in the garden and in Glitch City, and the right level after a box trip.",
+          "published_in": null
         },
         {
           "path": "gen1_yellow_jp/bps/Pikachu_UnNerf.bps",
-          "sha256": "4b319be3c7002fcdb16501cb5330cc27fb9612bf2e0a4a15fef12492197be43d",
-          "size": 24281,
+          "sha256": "94f751a871612a2b8bc328f85f19acf082e17ce66e411d1e279d169926266bd2",
+          "size": 25937,
           "result": {
-            "sha1": "cba63cb827622aff8c7601f5a6773425f9ac3c9f",
-            "crc32": "F2DB854B",
+            "sha1": "609bbff1aaa42d7cf2f60b421960e5a692d2ba67",
+            "crc32": "EF759440",
             "size": 2097152
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
-          "published_in": "645d64b73a0f"
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost). 2026-12-28: after the Hall of Fame, Bill's garden behind his house (Eevee and its evolutions, glitch Pokemon, levels 1 to 255), glitch Pokemon made safe to catch in the garden and in Glitch City, and the right level after a box trip.",
+          "published_in": null
         }
       ],
       "notes": [
@@ -23137,35 +23137,35 @@
       "files": [
         {
           "path": "gen1_yellow_jp/Pikachu11_UnNerf.ips",
-          "sha256": "f134b116c4cdc8cb4f0eb001c59e839b6bd01674e8e05de1ccf34e31f93a0484",
-          "size": 81037,
+          "sha256": "8489e1720a411ed154c8d7401fdbc048e0abbb18caa8b921cf462c3a7d0ac5bc",
+          "size": 82881,
           "result": {
-            "sha1": "34ad103f78ba3abf4ca67618ce4bb1563efdadda",
-            "crc32": "AD0A0830",
+            "sha1": "7bab239b03c0109ae7b396604be49447e2cbfaae",
+            "crc32": "5C0DE6DB",
             "size": 2097152
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
-          "published_in": "645d64b73a0f"
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost). 2026-12-28: after the Hall of Fame, Bill's garden behind his house (Eevee and its evolutions, glitch Pokemon, levels 1 to 255), glitch Pokemon made safe to catch in the garden and in Glitch City, and the right level after a box trip.",
+          "published_in": null
         },
         {
           "path": "gen1_yellow_jp/bps/Pikachu11_UnNerf.bps",
-          "sha256": "5fc8eba675550d992187858c0b2d9823fb631a348e8bcb28d2ed9614c3660cad",
-          "size": 24279,
+          "sha256": "7cdb2f030b3504dd6f2bbe282eb2f438a81db482fcd50a8e1ff77b0df1af4e19",
+          "size": 25937,
           "result": {
-            "sha1": "34ad103f78ba3abf4ca67618ce4bb1563efdadda",
-            "crc32": "AD0A0830",
+            "sha1": "7bab239b03c0109ae7b396604be49447e2cbfaae",
+            "crc32": "5C0DE6DB",
             "size": 2097152
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
-          "published_in": "645d64b73a0f"
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost). 2026-12-28: after the Hall of Fame, Bill's garden behind his house (Eevee and its evolutions, glitch Pokemon, levels 1 to 255), glitch Pokemon made safe to catch in the garden and in Glitch City, and the right level after a box trip.",
+          "published_in": null
         }
       ],
       "notes": [
@@ -23192,35 +23192,35 @@
       "files": [
         {
           "path": "gen1_yellow_jp/Pikachu12_UnNerf.ips",
-          "sha256": "6da8411fa4abe6e224a0d4f6ccd21a6e327962a0a85e307ef0128878a06323eb",
-          "size": 81037,
+          "sha256": "fdf0332062e092c45182c03f254e61ab27bd0fa9976b6f7308624fa8a3799a74",
+          "size": 82881,
           "result": {
-            "sha1": "282d18c22f0abef60229520caed4f3fbf8c38043",
-            "crc32": "C5486BD9",
+            "sha1": "5f646e2bb845753e64fa8b104eacbba9a0283d6d",
+            "crc32": "ADFD5F51",
             "size": 2097152
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
-          "published_in": "645d64b73a0f"
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost). 2026-12-28: after the Hall of Fame, Bill's garden behind his house (Eevee and its evolutions, glitch Pokemon, levels 1 to 255), glitch Pokemon made safe to catch in the garden and in Glitch City, and the right level after a box trip.",
+          "published_in": null
         },
         {
           "path": "gen1_yellow_jp/bps/Pikachu12_UnNerf.bps",
-          "sha256": "eb82e4b3c272fb9810fee86f9be98ca52efd399b825886bad0632388d06c5c53",
-          "size": 24280,
+          "sha256": "9f122035dc987568737d2527cd2b0c46b9fcf777a9fbbd9881abb30e83b24525",
+          "size": 25938,
           "result": {
-            "sha1": "282d18c22f0abef60229520caed4f3fbf8c38043",
-            "crc32": "C5486BD9",
+            "sha1": "5f646e2bb845753e64fa8b104eacbba9a0283d6d",
+            "crc32": "ADFD5F51",
             "size": 2097152
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
-          "published_in": "645d64b73a0f"
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost). 2026-12-28: after the Hall of Fame, Bill's garden behind his house (Eevee and its evolutions, glitch Pokemon, levels 1 to 255), glitch Pokemon made safe to catch in the garden and in Glitch City, and the right level after a box trip.",
+          "published_in": null
         }
       ],
       "notes": [
@@ -23247,35 +23247,35 @@
       "files": [
         {
           "path": "gen1_yellow_jp/Pikachu13_UnNerf.ips",
-          "sha256": "148682bed8d25bcd1fead7e8a241fcec2dd188ed00733f9f61c097c6d65d59c4",
-          "size": 78872,
+          "sha256": "dc4d7f383a37a255d153f8761022d22202cb3c1de3323f7ec0b2aa8269200c4e",
+          "size": 80708,
           "result": {
-            "sha1": "4d85be337b4a868c3764f2cc8f410b46ff3763e1",
-            "crc32": "B5F43357",
+            "sha1": "82cb0c66bf3f8aad864ad0db77acd47c5f9cf468",
+            "crc32": "FA26EB97",
             "size": 1048576
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
-          "published_in": "645d64b73a0f"
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost). 2026-12-28: after the Hall of Fame, Bill's garden behind his house (Eevee and its evolutions, glitch Pokemon, levels 1 to 255), glitch Pokemon made safe to catch in the garden and in Glitch City, and the right level after a box trip.",
+          "published_in": null
         },
         {
           "path": "gen1_yellow_jp/bps/Pikachu13_UnNerf.bps",
-          "sha256": "1344dbcf35785efcefa3b411ba43de66abaa1b24b2b43224066ddcdc560a4428",
-          "size": 24177,
+          "sha256": "85ad3bf48a6f31e30fbeb00beea63723bc53910b13225905cb96574b28850af7",
+          "size": 25822,
           "result": {
-            "sha1": "4d85be337b4a868c3764f2cc8f410b46ff3763e1",
-            "crc32": "B5F43357",
+            "sha1": "82cb0c66bf3f8aad864ad0db77acd47c5f9cf468",
+            "crc32": "FA26EB97",
             "size": 1048576
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
-          "published_in": "645d64b73a0f"
+          "description": "Un-Nerf unified default (2026-12-08): everything of the take-all default (take every choice, trade with yourself, catch every Pokemon, the post-game, the event delivery man) plus levels to 255 (LEVEL255), post-Champion rematches with generated teams whose level climbs 100, 100, 150, 200, 250, 255 with each won rematch (REMATCH, LIVE), and type-themed hackmons first-fight teams for every Gym Leader, the Elite Four and the Champion at level 255 (GYMTEAMS) (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost). 2026-12-28: after the Hall of Fame, Bill's garden behind his house (Eevee and its evolutions, glitch Pokemon, levels 1 to 255), glitch Pokemon made safe to catch in the garden and in Glitch City, and the right level after a box trip.",
+          "published_in": null
         }
       ],
       "notes": [
@@ -23302,35 +23302,35 @@
       "files": [
         {
           "path": "gen1_rgb_jp/Midori_UnNerf.ips",
-          "sha256": "7f9a05c5f8019b07387596620997cd8b1e80cac5064506ac8d49fb38fa101f03",
-          "size": 18376,
+          "sha256": "1709713ffda8e8a6151e3e9872130a7b3ea5631dfd0410995106bdcb92d5ab48",
+          "size": 20123,
           "result": {
-            "sha1": "29a8577104925069db6c474de39568b3f2063b79",
-            "crc32": "EE41195E",
+            "sha1": "c6cb196d7ad947a27648168add2e5676768fb53a",
+            "crc32": "6FBDA5C9",
             "size": 1048576
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf default, Japanese text (form A byte patches over build 13 with catch every Pokemon), plus LEVEL255, REMATCH (ladder 100/100/150/200/250/255, then 255) and the type-themed Hackmons gym teams, ported by hand on 2026-12-08. Trading with yourself and the audit items are not in this form (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
-          "published_in": "645d64b73a0f"
+          "description": "Un-Nerf default, Japanese text (form A byte patches over build 13 with catch every Pokemon), plus LEVEL255, REMATCH (ladder 100/100/150/200/250/255, then 255) and the type-themed Hackmons gym teams, ported by hand on 2026-12-08. Trading with yourself and the audit items are not in this form (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost). 2026-12-28: after the Hall of Fame, Bill's garden behind his house (Eevee and its evolutions, glitch Pokemon, levels 1 to 255), glitch Pokemon made safe to catch in the garden and in Glitch City, and the right level after a box trip.",
+          "published_in": null
         },
         {
           "path": "gen1_rgb_jp/bps/Midori_UnNerf.bps",
-          "sha256": "d3a620299eaa4e2d66a458c4434e5bfcaaa103cbb003696d1386976b340e3591",
-          "size": 15413,
+          "sha256": "cee3d8b732217ce80a748ea6b54b36869884d91a0176b9320a8409ca19e29f7d",
+          "size": 17060,
           "result": {
-            "sha1": "29a8577104925069db6c474de39568b3f2063b79",
-            "crc32": "EE41195E",
+            "sha1": "c6cb196d7ad947a27648168add2e5676768fb53a",
+            "crc32": "6FBDA5C9",
             "size": 1048576
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf default, Japanese text (form A byte patches over build 13 with catch every Pokemon), plus LEVEL255, REMATCH (ladder 100/100/150/200/250/255, then 255) and the type-themed Hackmons gym teams, ported by hand on 2026-12-08. Trading with yourself and the audit items are not in this form (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
-          "published_in": "645d64b73a0f"
+          "description": "Un-Nerf default, Japanese text (form A byte patches over build 13 with catch every Pokemon), plus LEVEL255, REMATCH (ladder 100/100/150/200/250/255, then 255) and the type-themed Hackmons gym teams, ported by hand on 2026-12-08. Trading with yourself and the audit items are not in this form (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost). 2026-12-28: after the Hall of Fame, Bill's garden behind his house (Eevee and its evolutions, glitch Pokemon, levels 1 to 255), glitch Pokemon made safe to catch in the garden and in Glitch City, and the right level after a box trip.",
+          "published_in": null
         }
       ],
       "notes": [
@@ -23357,35 +23357,35 @@
       "files": [
         {
           "path": "gen1_rgb_jp/Ao_UnNerf.ips",
-          "sha256": "9d6dd56a075e1c501840dac33fec14664d87bcf5b8a07163b57335c5dcbb6185",
-          "size": 18397,
+          "sha256": "04437206ad07dacf3fb6d80dc8ccb19106301bd832b8932b2c8dc21599900dad",
+          "size": 20144,
           "result": {
-            "sha1": "9f1623102a5f18a0f9737ec7c760ea884c668858",
-            "crc32": "316AC2D3",
+            "sha1": "89e4ce35dd3eb7b3d011c040b2ab5d6097a0bea4",
+            "crc32": "42EBDAA7",
             "size": 1048576
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf default, Japanese text (form A byte patches over build 13 with catch every Pokemon), plus LEVEL255, REMATCH (ladder 100/100/150/200/250/255, then 255) and the type-themed Hackmons gym teams, ported by hand on 2026-12-08. Trading with yourself and the audit items are not in this form (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
-          "published_in": "645d64b73a0f"
+          "description": "Un-Nerf default, Japanese text (form A byte patches over build 13 with catch every Pokemon), plus LEVEL255, REMATCH (ladder 100/100/150/200/250/255, then 255) and the type-themed Hackmons gym teams, ported by hand on 2026-12-08. Trading with yourself and the audit items are not in this form (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost). 2026-12-28: after the Hall of Fame, Bill's garden behind his house (Eevee and its evolutions, glitch Pokemon, levels 1 to 255), glitch Pokemon made safe to catch in the garden and in Glitch City, and the right level after a box trip.",
+          "published_in": null
         },
         {
           "path": "gen1_rgb_jp/bps/Ao_UnNerf.bps",
-          "sha256": "9854b5ccd4228d03454985304ad0cb4659ac7e1ec9b1cfd8fc4a7be38953a7b6",
-          "size": 15420,
+          "sha256": "034b356529dfad38506aa5ebef73ac905096ba4598083af387d601d0bd413345",
+          "size": 17066,
           "result": {
-            "sha1": "9f1623102a5f18a0f9737ec7c760ea884c668858",
-            "crc32": "316AC2D3",
+            "sha1": "89e4ce35dd3eb7b3d011c040b2ab5d6097a0bea4",
+            "crc32": "42EBDAA7",
             "size": 1048576
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf default, Japanese text (form A byte patches over build 13 with catch every Pokemon), plus LEVEL255, REMATCH (ladder 100/100/150/200/250/255, then 255) and the type-themed Hackmons gym teams, ported by hand on 2026-12-08. Trading with yourself and the audit items are not in this form (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
-          "published_in": "645d64b73a0f"
+          "description": "Un-Nerf default, Japanese text (form A byte patches over build 13 with catch every Pokemon), plus LEVEL255, REMATCH (ladder 100/100/150/200/250/255, then 255) and the type-themed Hackmons gym teams, ported by hand on 2026-12-08. Trading with yourself and the audit items are not in this form (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost). 2026-12-28: after the Hall of Fame, Bill's garden behind his house (Eevee and its evolutions, glitch Pokemon, levels 1 to 255), glitch Pokemon made safe to catch in the garden and in Glitch City, and the right level after a box trip.",
+          "published_in": null
         }
       ],
       "notes": [
@@ -23412,35 +23412,35 @@
       "files": [
         {
           "path": "gen1_rgb_jp/Aka_UnNerf.ips",
-          "sha256": "46c1c3c04cd36d943565c9a3463cbf5d4ba4ba58d43def589cc0e5cbc930c7eb",
-          "size": 18395,
+          "sha256": "55330f2ea237820dc8113329b2e70031f14e827122e90c6d2c6609634e2fd2ee",
+          "size": 20142,
           "result": {
-            "sha1": "25832d8a7ed54a9a99bc0a4f7d23411509a0405b",
-            "crc32": "C6543CEF",
+            "sha1": "6c1fa7c91de7554c15a1f435bab11165f1b85225",
+            "crc32": "0E6943CF",
             "size": 1048576
           },
           "target": "rom",
           "format": "ips",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf default, Japanese text (form A byte patches over build 13 with catch every Pokemon), plus trading with yourself, the event delivery man, LEVEL255, REMATCH (ladder 100/100/150/200/250/255, then 255) and the type-themed Hackmons gym teams, built on 2026-12-09 (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
-          "published_in": "645d64b73a0f"
+          "description": "Un-Nerf default, Japanese text (form A byte patches over build 13 with catch every Pokemon), plus trading with yourself, the event delivery man, LEVEL255, REMATCH (ladder 100/100/150/200/250/255, then 255) and the type-themed Hackmons gym teams, built on 2026-12-09 (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost). 2026-12-28: after the Hall of Fame, Bill's garden behind his house (Eevee and its evolutions, glitch Pokemon, levels 1 to 255), glitch Pokemon made safe to catch in the garden and in Glitch City, and the right level after a box trip.",
+          "published_in": null
         },
         {
           "path": "gen1_rgb_jp/bps/Aka_UnNerf.bps",
-          "sha256": "5196795b55b8e2d1954fef243de4ba832ecebec7f8e2e1fefe4751b0110a7bff",
-          "size": 15442,
+          "sha256": "1c28eced2a98ceb3ce2e5429b7bdb19e973326f8101a63bec9acdf91d7f5187c",
+          "size": 17089,
           "result": {
-            "sha1": "25832d8a7ed54a9a99bc0a4f7d23411509a0405b",
-            "crc32": "C6543CEF",
+            "sha1": "6c1fa7c91de7554c15a1f435bab11165f1b85225",
+            "crc32": "0E6943CF",
             "size": 1048576
           },
           "target": "rom",
           "format": "bps",
           "feature": "all",
           "length_preserving": true,
-          "description": "Un-Nerf default, Japanese text (form A byte patches over build 13 with catch every Pokemon), plus trading with yourself, the event delivery man, LEVEL255, REMATCH (ladder 100/100/150/200/250/255, then 255) and the type-themed Hackmons gym teams, built on 2026-12-09 (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost).",
-          "published_in": "645d64b73a0f"
+          "description": "Un-Nerf default, Japanese text (form A byte patches over build 13 with catch every Pokemon), plus trading with yourself, the event delivery man, LEVEL255, REMATCH (ladder 100/100/150/200/250/255, then 255) and the type-themed Hackmons gym teams, built on 2026-12-09 (untested) 2026-12-16: TMs are not used up, and the Pokemon Tower Marowak can be caught (level 30, Ground/Ghost). 2026-12-28: after the Hall of Fame, Bill's garden behind his house (Eevee and its evolutions, glitch Pokemon, levels 1 to 255), glitch Pokemon made safe to catch in the garden and in Glitch City, and the right level after a box trip.",
+          "published_in": null
         }
       ],
       "notes": [
@@ -25010,5 +25010,6 @@
   "takeall_gen6_selftrade_note": "2026-12-08 (take-all Gen 6 trade with yourself): untested; X/Y 1.0 and 1.5 and OR/AS catch-every entries gain all/romfs_ext/DllField.cro and story-text rows, their a/0/1/2 or a/0/1/3 rows re-hashed; published_in null.",
   "unify_g45_note": "2026-12-08 (unify Gen 4-5): every Gen 4-5 and Gen 4-5 hack entry replaced by one default row per game (79 old rows removed); old add-ons, post-game, caps and delivery files moved to each game folder's history/; published_in null, untested in play.",
   "unc_20261216_note": "2026-12-16: the 61 default rows of Gen 1 to Gen 4 (Red, Blue, Yellow, the English Red/Green/Blue translations, Japanese Yellow r0-r3, Aka, Midori, Ao, Gold, Silver, Crystal 1.0 and 1.1, Ruby, Sapphire, Emerald, FireRed, LeafGreen, Diamond, Pearl, Platinum, HeartGold, SoulSilver) re-hashed to the files of 645d64b73a0f: TMs are not used up, and in Gen 1 the Pokemon Tower Marowak can be caught. Each patch was applied to its clean dump and gave the result listed.",
-  "newpatches_note": "2026-12-17: 12 untested entries (28 files): Emerald and FireRed/LeafGreen e-Reader UNC (over the RestorationProject e-Reader ROMs), Colosseum/XD main.dol rule removal (platform gc), Pokemon Stadium USA rev 0-2 cup bans (platform n64), and the Gen 5 Poke Transfer HM add-on over the Un-Nerf default outputs; published_in null."
+  "newpatches_note": "2026-12-17: 12 untested entries (28 files): Emerald and FireRed/LeafGreen e-Reader UNC (over the RestorationProject e-Reader ROMs), Colosseum/XD main.dol rule removal (platform gc), Pokemon Stadium USA rev 0-2 cup bans (platform n64), and the Gen 5 Poke Transfer HM add-on over the Un-Nerf default outputs; published_in null.",
+  "unc_20261228_note": "2026-12-28: the 32 default Gen 1 files re-hashed (Bill's garden, glitch Pokemon guards, box experience). Each patch was applied to its clean dump and gave the result listed; published_in is null until merged."
 }
