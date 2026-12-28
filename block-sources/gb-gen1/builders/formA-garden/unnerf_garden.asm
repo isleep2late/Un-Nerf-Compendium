@@ -316,23 +316,24 @@ UnNerfGardenWildHook::
 	jp Bankswitch
 .garden
 	call UnNerfGardenRandom
-	cp 250
+	cp 200
 	jr nc, .garden
-.mod
-	sub 10
-	jr nc, .mod
-	add 10
-	ld b, EEVEE
-	jr z, .gotSpecies
-	ld b, JOLTEON
-	cp 3
-	jr c, .gotSpecies
-	ld b, VAPOREON
-	cp 5
-	jr c, .gotSpecies
-	ld b, FLAREON
-	cp 7
-	jr c, .gotSpecies
+	cp 100
+	jr c, .roll
+	sub 100
+.roll
+	ld hl, UnNerfGardenWildTable
+.pick
+	sub [hl]
+	inc hl
+	jr c, .picked
+	inc hl
+	jr .pick
+.picked
+	ld b, [hl]
+	ld a, b
+	and a
+	jr nz, .gotSpecies
 .glitch
 	call UnNerfGardenRandom
 	cp 256 / UNNERF_GARDEN_GLITCH_COUNT * UNNERF_GARDEN_GLITCH_COUNT - 1
@@ -511,6 +512,13 @@ UnNerfGardenFixExp:
 	ld [hl], a
 	ret
 
+UnNerfGardenWildTable::
+	db 10, EEVEE
+	db 20, JOLTEON
+	db 20, VAPOREON
+	db 20, FLAREON
+	db 30, 0
+	db UNNERF_GARDEN_GLITCH_COUNT
 INCLUDE "data/maps/unnerf_garden_glitch.asm"
 
 IF UNNERF_GARDEN_FAR_TEXT

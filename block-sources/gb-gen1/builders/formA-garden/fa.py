@@ -49,13 +49,13 @@ def build(key):
         d+=['DEF %s EQU $%04x'%(n,U[n][1]),'DEF BANK_%s EQU $%02x'%(n,U[n][0])]
     d+=['DEF SITE_HOUSE EQU $%04x'%house,'DEF SITE_ROUTE25 EQU $%04x'%r25,'DEF SITE_OLDMAN EQU $%04x'%t7,'DEF OLDMAN_TEXT EQU $%04x'%omt,'DEF OLD_DISPATCH EQU $%04x'%ld(rom,0x2b),'DEF OLD_DISPATCH_BANK EQU $%02x'%rom[0x2e]]
     ovl='DEF wOverworldMap EQU $%04x'%A['wOverworldMap']; d+=[ovl,'DEF wTileMap EQU $c3a0','DEF SCREEN_WIDTH EQU 20','DEF SCREEN_HEIGHT EQU 18','DEF NUM_MOVES EQU 4','DEF NUM_STATS EQU 5','DEF OVERWORLD EQU 0','DEF ROUTE_25 EQU $24','DEF BILLS_HOUSE EQU $58','DEF BILLS_GARDEN EQU $e7','DEF BILLS_GARDEN_WIDTH EQU 10','DEF BILLS_GARDEN_HEIGHT EQU 9','DEF BILLS_HOUSE_WIDTH EQU 4','DEF SPRITE_FACING_UP EQU 4','DEF BIT_WARP_FROM_CUR_SCRIPT EQU 3','DEF EEVEE EQU $66','DEF FLAREON EQU $67','DEF JOLTEON EQU $68','DEF VAPOREON EQU $69','DEF UNNERF_GARDEN_FAR_TEXT EQU 0','DEF UNNERF_GARDEN_BATTLE_CHAIN EQU 1','DEF UNNERF_GARDEN_NATIVE_BATTLE EQUS "UnNerfBattleMovesFar"']
-    e=open('b/en/%s.gbc'%ek,'rb').read(); ES=load('b/en/%s.sym'%ek)
+    e=open('b2/en/%s.gbc'%ek,'rb').read(); ES=load('b2/en/%s.sym'%ek)
     o=off(*ES['UnNerfGardenNext']); assert e[o+3]==0x3E; d.append('DEF SFX_GET_ITEM_2 EQU $%02x'%e[o+4])
     o=off(*ES['UnNerfGardenHouse.off'])-15; k=e.index(bytes([0x3E]),o-8); 
     sw=int(subprocess.run("grep -c x /dev/null",shell=True,capture_output=True,text=True).stdout or 0)
     x=[z for z in re.finditer(rb'\x3e(.)\xcd'+ES['PlaySoundWaitForCurrent'][1].to_bytes(2,'little')+rb'\xcd'+ES['WaitForSoundToFinish'][1].to_bytes(2,'little'),e[off(*ES['UnNerfGardenHouse.circle']):off(*ES['UnNerfGardenHouse.off'])],re.S)]; assert len(x)==1
     d.append('DEF SFX_SWITCH EQU $%02x'%x[0][1][0])
-    wd='b/fa/wk-'+key; os.makedirs(wd,exist_ok=True)
+    wd='b2/fa/wk-'+key; os.makedirs(wd,exist_ok=True)
     g=open('src/unnerf_garden.asm').read().replace('INCLUDE "data/maps/unnerf_garden_glitch.asm"','INCLUDE "glitch.inc"').replace('predef WriteMonMoves','ld a, $%02x\n\tcall Predef'%A['PREDEF_WRITE_MON_MOVES'])
     g=re.sub(r'BANK\((UnNerf\w+|UNNERF_GARDEN_NATIVE_BATTLE)\)',lambda z:'BANK_'+('UnNerfBattleMovesFar' if 'NATIVE' in z[1] else z[1]),g)
     open(wd+'/garden.asm','w').write(g); open(wd+'/glitch.inc','w').write(open('src/glitch_%s.asm'%key).read()); open(wd+'/defs.inc','w').write('\n'.join(d)+'\n')
@@ -79,11 +79,11 @@ def build(key):
     put(pt+2*0xe7,w(Z['BillsGarden_h'][1])); put(bk+0xe7,[0x26]); put(song+2*0xe7,rom[song+2*0x24:song+2*0x24+2]); put(tm,[0xe8],[0xe7])
     s=(sum(new)-new[0x14e]-new[0x14f])&0xffff; new[0x14e]=s>>8; new[0x14f]=s&255
     assert all(new[i]==rom[i] or i in al_ for i in range(len(rom)))
-    open('b/fa/%s.gb'%key,'wb').write(new)
+    open('b2/fa/%s.gb'%key,'wb').write(new)
     sy={**{k:(0 if v<0x8000 or v>=0x8000 else 0,v) for k,v in N.items() if k!='UnNerfMaxLevelExp'},**{k:v for k,v in L4.items() if v[1]>=0x8000},**{k:v for k,v in U.items()},**Z}
     sy['hTextID']=(0,0xff8c); sy['CalcLevelFromExperience']=(mb,0x4016)
     sy['wEnemyMonMoves']=(0,N['wEnemyMonMoves'])
     en=open('wk/en/%s.gbc'%ek,'rb').read(); v=find(en,S,bytes(rom),'LoadMonData').most_common(1); sy['LoadMonData']=(0,v[0][0])
-    open('b/fa/%s.sym'%key,'w').write(''.join('%02x:%04x %s\n'%(v[0],v[1],k) for k,v in sorted(sy.items())))
+    open('b2/fa/%s.sym'%key,'w').write(''.join('%02x:%04x %s\n'%(v[0],v[1],k) for k,v in sorted(sy.items())))
     print(key,hashlib.sha1(new).hexdigest(),'garden',len([1 for i in range(0x98000,0x9c000) if new[i]!=rom[i]]),'maxlevel %02x:%04x'%(mb,N['UnNerfMaxLevelExp']))
 for k in sys.argv[1:]: build(k)
