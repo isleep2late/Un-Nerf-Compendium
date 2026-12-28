@@ -26,7 +26,7 @@ TryDoWildEncounter:
 ; determine if wild pokemon can appear in the half-block we're standing in
 ; is the bottom left tile (8,9) of the half-block we're standing in a grass/water tile?
 ; note that by using the bottom left tile, this prevents the "left-shore" tiles from generating grass encounters
-	callfar UnNerfEncounterRate
+	callfar UnNerfGardenRate
 	ld a, l
 	jr c, .CanEncounter
 	jr .unNerfNotGrassOrWater
@@ -80,7 +80,7 @@ TryDoWildEncounter:
 	ld a, [hl]
 	ld [wCurPartySpecies], a
 	ld [wEnemyMonSpecies2], a
-	callfar UnNerfWildHook
+	callfar UnNerfGardenWildHook
 	jr c, .CantEncounter2
 	jr .willEncounter
 	nop

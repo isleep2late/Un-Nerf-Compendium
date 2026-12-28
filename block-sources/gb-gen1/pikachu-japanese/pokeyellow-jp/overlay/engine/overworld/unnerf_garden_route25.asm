@@ -1,0 +1,3 @@
+UnNerfGardenRoute25Stub:
+	callfar UnNerfGardenRoute25
+	jp EnableAutoTextBoxDrawing

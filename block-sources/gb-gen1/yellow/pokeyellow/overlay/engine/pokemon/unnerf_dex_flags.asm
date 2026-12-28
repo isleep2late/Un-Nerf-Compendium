@@ -1,35 +1,21 @@
 UnNerfDexFlagAction::
-	ld a, c
-	inc a
-	jp nz, FlagAction
 	ld a, [wNumHoFTeams]
 	and a
 	jp z, FlagAction
+	ld a, c
+	cp NUM_POKEMON
 	ld a, b
+	jr nc, .skip
 	cp FLAG_TEST
-	ret nz
+	jp nz, FlagAction
+	ld a, [wCurPartySpecies]
+	cp $bf
+	jp c, FlagAction
+.owned
 	ld c, 1
 	ret
-
-UnNerfClampDim::
-	ld a, e
-	call .nibble
-	swap a
-	call .nibble
-	swap a
-	ld e, a
-	ret
-.nibble
-	ld d, a
-	and $0f
-	jr nz, .notZero
-	inc a
-.notZero
-	cp 8
-	jr c, .fits
-	ld a, 7
-.fits
-	xor d
-	and $0f
-	xor d
-	ret
+.skip
+	cp FLAG_TEST
+	ret nz
+	jr .owned
+	ds 15, 0

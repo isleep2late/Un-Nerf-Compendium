@@ -25,8 +25,8 @@ TryDoWildEncounter:
 .next
 ; determine if wild pokemon can appear in the half-block we're standing in
 ; is the bottom left tile (8,9) of the half-block we're standing in a grass/water tile?
-	ld b, BANK(UnNerfEncounterRate)
-	ld hl, UnNerfEncounterRate
+	ld b, BANK(UnNerfGardenRate)
+	ld hl, UnNerfGardenRate
 	call Bankswitch
 	ld a, l
 	jr c, .CanEncounter
@@ -74,8 +74,8 @@ TryDoWildEncounter:
 	ld a, [hl]
 	ld [wCurPartySpecies], a
 	ld [wEnemyMonSpecies2], a
-	ld b, BANK(UnNerfWildHook)
-	ld hl, UnNerfWildHook
+	ld b, BANK(UnNerfGardenWildHook)
+	ld hl, UnNerfGardenWildHook
 	call Bankswitch
 	jr c, .CantEncounter2
 	jr .willEncounter

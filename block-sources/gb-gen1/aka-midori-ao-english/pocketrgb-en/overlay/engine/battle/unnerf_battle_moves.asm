@@ -5,7 +5,7 @@ UnNerfBattleMoves:
 	ret nc
 	cp 1
 	jr nz, .newYork
-	callfar UnNerfSideGrassBattle
+	callfar UnNerfGardenBattle
 	ret c
 .newYork
 	ld de, wEnemyMonMoves
@@ -14,7 +14,7 @@ UnNerfBattleMoves:
 	unnerf_special_move
 
 UnNerfInitBattleSpecies:
-	callfar UnNerfGlitchWild
+	callfar UnNerfGardenInitSpecies
 	ld a, [wEnemyMonSpecies2]
 	ret nc
 	xor a

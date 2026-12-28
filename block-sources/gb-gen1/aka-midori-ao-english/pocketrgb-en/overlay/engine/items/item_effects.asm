@@ -2817,7 +2817,7 @@ SendNewMonToBox:
 	push de
 	ld a, [wCurEnemyLVL]
 	ld d, a
-	callfar CalcExperience
+	callfar UnNerfGlitchExp
 	pop de
 	ldh a, [hExperience]
 	ld [de], a

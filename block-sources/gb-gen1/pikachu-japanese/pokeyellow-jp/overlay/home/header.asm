@@ -3,6 +3,12 @@
 SECTION "rst0", ROM0[$0000]
 	rst $38
 
+UnNerfSpriteDimA::
+	call ReadNextInputByte
+	push de
+	ld e, a
+	jr UnNerfSpriteDimA2
+
 	ds $08 - @, 0 ; unused
 
 SECTION "rst8", ROM0[$0008]
@@ -108,10 +114,19 @@ SECTION "vblank", ROM0[$0040]
 SECTION "lcd", ROM0[$0048]
 	jp LCDC
 
+UnNerfSpriteDimA4:
+	ld a, e
+	pop de
+	ret
+
 	ds $50 - @, 0 ; unused
 
 SECTION "timer", ROM0[$0050]
 	jp Timer
+
+UnNerfSpriteDimA3:
+	call Bankswitch
+	jr UnNerfSpriteDimA4
 
 	ds $58 - @, 0 ; unused
 
@@ -122,6 +137,11 @@ SECTION "serial", ROM0[$0058]
 
 SECTION "joypad", ROM0[$0060]
 	reti
+
+UnNerfSpriteDimA2:
+	ld b, BANK(UnNerfSpriteDimPJ)
+	ld hl, UnNerfSpriteDimPJ
+	jr UnNerfSpriteDimA3
 
 	ds $68 - @, 0 ; unused
 

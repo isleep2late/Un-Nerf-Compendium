@@ -1,5 +1,41 @@
 # Gen 1 - Pocket Monsters Aka / Midori / Ao (Japan): Pikachu Surf and Fly, the truck, New York moves
 
+## 2026-12-28: Bill's garden, and glitch Pokemon that are safe to catch (UNTESTED on hardware; emulator checks below)
+
+Everything here starts after your first Hall of Fame. Before it the game plays as it did.
+
+**Bill's garden.** A grass garden behind BILL's house on Route 25. To unlock it, in this order:
+
+1. Surf 10 laps round one of the two ponds in front of BILL's house, all in the same direction.
+2. Talk to the old man in Viridian City.
+3. In BILL's house, walk 3 laps round BILL without leaving the ring of squares next to him.
+
+Then walk up into either capsule from below and you come out behind the house. Walk down into the back of the house to
+go back in. The garden stays unlocked in your save, and you can save in it.
+
+Wild Pokemon there: EEVEE 10%, VAPOREON 20%, JOLTEON 20%, FLAREON 20%, glitch Pokemon 30% (each glitch equally often),
+at any level from 1 to 255.
+
+**Glitch City (Route 14).** Still reached through the same capsules: you need to have helped BILL, and a party Pokemon
+that knows FLY (it may be fainted). Face a capsule, press A and answer YES. Once the garden is unlocked, stand
+**beside** the capsule for this, because walking up from below now takes you to the garden. Leave with FLY or TELEPORT.
+
+**Glitch Pokemon are guarded.** In earlier builds a glitch Pokemon from Route 14 could freeze the game, change bag items
+or turn into another Pokemon when caught, levelled or boxed. Now, in the garden and on Route 14: they do not evolve,
+they learn the moves of a real species, their picture cannot overrun memory, they never write a wrong Pokedex flag and
+open no Pokedex page, and unsafe characters in their name show as "?".
+
+**Levels after a box trip.** After the Hall of Fame, a Pokemon caught into the box at a level from 1 to 255 keeps its level when taken out.
+Medium-slow species settle at 245 and slow ones at 237, the most their experience can hold.
+
+**Checked 2026-12-28** in PyBoy on all 13 Gen 1 result ROMs: the unlock steps, both capsules, the way back, saving in
+the garden, the wild odds, and 1,608 crash-test runs over the glitch Pokemon (catch, box, save, level up, battle): no
+freeze and no save damage. A second test program ran 519 times on Red, Blue, Yellow and the English Red/Green/Blue
+translations with the same result. **Not checked:** a real Game Boy, link trading, saves from older builds. Do not trade
+glitch Pokemon to another version or to Gold, Silver or Crystal. Keep a backup of your save.
+
+Source: the overlays under `block-sources/gb-gen1/` and, for the Japanese-text ROMs, `block-sources/gb-gen1/builders/formA-garden/`. Current hashes: `SHA1SUMS.txt` in this folder.
+
 ## 2026-12-16: catchable Ghost Marowak, TMs never run out (UNTESTED on hardware; emulator checks below)
 
 * **Marowak in Pokemon Tower.** The ghost Marowak on the sixth floor can be caught with any ball: no Poke Flute and no Silph Scope needed, the ball is no longer dodged. It is caught at its own level 30 with the usual catch odds. The caught Marowak's stored types are Ground / Ghost (the second type byte of the party or box record is set once, at capture, and nothing rewrites it; evolving, trading or re-typing it in a save editor works as for any stored type). Catching it clears the tower event the same way defeating it does. Defeating it or running away works as before. The status screen now prints the stored types of the Pokemon it shows, so the Marowak reads GROUND / GHOST there; in battle the game still uses the species types, as Gen 1 always does.

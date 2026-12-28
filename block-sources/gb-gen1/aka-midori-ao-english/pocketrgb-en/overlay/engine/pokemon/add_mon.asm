@@ -203,7 +203,7 @@ _AddPartyMon::
 	push de
 	ld a, [wCurEnemyLVL]
 	ld d, a
-	callfar CalcExperience
+	callfar UnNerfGlitchExp
 	pop de
 	inc de
 	ldh a, [hExperience] ; write experience
@@ -214,7 +214,7 @@ _AddPartyMon::
 	inc de
 	ldh a, [hExperience + 2]
 	ld [de], a
-	callfar UnNerfPartyStatExp
+	callfar UnNerfGardenPartyStatExp
 	inc de
 	inc de
 	pop hl
