@@ -34,6 +34,9 @@ UnNerfFlagFar::
 	ld a, d
 	cp 2
 	ret nz
+	ld a, [wIsInBattle]
+	and a
+	ret z
 	ld a, [wCurPartySpecies]
 	cp UNNERF_FIRST_GLITCH
 	ret c

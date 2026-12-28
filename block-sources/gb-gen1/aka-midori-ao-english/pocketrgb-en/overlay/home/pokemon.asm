@@ -149,10 +149,9 @@ PlayCry::
 
 GetCryData::
 ; Load cry data for monster a.
-	dec a
 	ld c, a
 	ld b, 0
-	ld hl, CryData
+	ld hl, CryData - 3
 	add hl, bc
 	add hl, bc
 	add hl, bc
@@ -171,11 +170,10 @@ GetCryData::
 	; and start from index CRY_SFX_START,
 	; so add 3 times the cry id.
 	ld a, b
-	ld c, CRY_SFX_START
-	rlca ; * 2
-	add b
-	add c
-	ret
+	cp UNNERF_NUM_CRIES
+	sbc a
+	and b
+	jp UnNerfCrySound
 
 DisplayPartyMenu::
 	ldh a, [hTilesetType]

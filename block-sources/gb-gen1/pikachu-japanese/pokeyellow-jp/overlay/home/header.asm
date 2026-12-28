@@ -1,3 +1,5 @@
+DEF UNNERF_NUM_CRIES EQU $26
+
 ; rst vectors (unused)
 
 SECTION "rst0", ROM0[$0000]
@@ -101,13 +103,22 @@ ELSE
 	rst $38
 ENDC
 
-	ds $40 - @, 0 ; unused
+	ds $3b - @, 0
+UnNerfCrySound::
+	ld b, a
+	add a
+	add b
+	jr UnNerfCrySound2
+	ds $40 - @, 0
 
 
 ; Game Boy hardware interrupts
 
 SECTION "vblank", ROM0[$0040]
 	jp VBlank
+UnNerfCrySound2:
+	add CRY_SFX_START
+	ret
 
 	ds $48 - @, 0 ; unused
 
