@@ -4502,11 +4502,11 @@
       "files": [
         {
           "path": "gen1_rb/Red_UnNerf.ips",
-          "sha256": "ab2835d657875b3e4a45bb127f1fab3d334f8dff27bbbffcc04611ba96238f08",
-          "size": 61248,
+          "sha256": "4ff451561743eff5acdf5800e91733a3bbe7e30a5f94c0c371e735e80248a135",
+          "size": 61304,
           "result": {
-            "sha1": "2b9e58f14056f06dda8096261b65a1e28a420e30",
-            "crc32": "F0D62405",
+            "sha1": "990e6ad0bbe90ccdce47176af9e8a053c136546f",
+            "crc32": "3D8EE6B2",
             "size": 1048576
           },
           "target": "rom",
@@ -4518,11 +4518,11 @@
         },
         {
           "path": "gen1_rb/bps/Red_UnNerf.bps",
-          "sha256": "1e6810e1a55363163734a444fa3d7316b4f7b43c1c94d7f7fecf1a5a5d6552ef",
-          "size": 26815,
+          "sha256": "9158dfff290511dfb3c1861f0dafc1cbd9a10d1a3f8eba1b4eee7032b5ccc408",
+          "size": 26847,
           "result": {
-            "sha1": "2b9e58f14056f06dda8096261b65a1e28a420e30",
-            "crc32": "F0D62405",
+            "sha1": "990e6ad0bbe90ccdce47176af9e8a053c136546f",
+            "crc32": "3D8EE6B2",
             "size": 1048576
           },
           "target": "rom",
@@ -4557,11 +4557,11 @@
       "files": [
         {
           "path": "gen1_rb/Blue_UnNerf.ips",
-          "sha256": "d8245c5830c1d863bd9014ccc3cf6d569ca7e1a4589f3cc62e88433cc449ca05",
-          "size": 61243,
+          "sha256": "57a4294dc7ef4f22d8e4b5b2c039de7519f7768a1b0b3378247523dd95d778d6",
+          "size": 61299,
           "result": {
-            "sha1": "3355d82e549e30004deadadc64d2133280affb1e",
-            "crc32": "34550D60",
+            "sha1": "4d4f8597205c86d48baae52018c5ea41c0b79892",
+            "crc32": "5C738146",
             "size": 1048576
           },
           "target": "rom",
@@ -4573,11 +4573,11 @@
         },
         {
           "path": "gen1_rb/bps/Blue_UnNerf.bps",
-          "sha256": "34148e843434d33894f03335fb674e7644bb7c8c3391eb64d75342262f7d6ee7",
-          "size": 26791,
+          "sha256": "38d89ce8d077ff2c552c1e7c3baeba1855e5396f95a2c844ad4d27ff691c9d7a",
+          "size": 26823,
           "result": {
-            "sha1": "3355d82e549e30004deadadc64d2133280affb1e",
-            "crc32": "34550D60",
+            "sha1": "4d4f8597205c86d48baae52018c5ea41c0b79892",
+            "crc32": "5C738146",
             "size": 1048576
           },
           "target": "rom",
@@ -4612,11 +4612,11 @@
       "files": [
         {
           "path": "gen1_yellow/Yellow_UnNerf.ips",
-          "sha256": "f8b68d3758fb121514900321736d730d00fbe6d194c1396c3ea162c8a17c6a0e",
-          "size": 63395,
+          "sha256": "f837c35f7598ecaead1112a70fbc7b075303e45760a2a93465ade2bf1628c92b",
+          "size": 63451,
           "result": {
-            "sha1": "70f3c57fb5dce989a2f41a268b3ab0c104c013c5",
-            "crc32": "661AED53",
+            "sha1": "dc2846f97f0158896047a4d03f878598aef6b2b3",
+            "crc32": "AD61EDA5",
             "size": 1048576
           },
           "target": "rom",
@@ -4628,11 +4628,11 @@
         },
         {
           "path": "gen1_yellow/bps/Yellow_UnNerf.bps",
-          "sha256": "a992d3d2944d510f480d740fa58944f3537b1b02aecd750c1f34c19b063f4791",
-          "size": 27358,
+          "sha256": "14ad870ce53e7b1c73dd497c04498fd8bb4294f7163a9f64082542e03e2d90f5",
+          "size": 27390,
           "result": {
-            "sha1": "70f3c57fb5dce989a2f41a268b3ab0c104c013c5",
-            "crc32": "661AED53",
+            "sha1": "dc2846f97f0158896047a4d03f878598aef6b2b3",
+            "crc32": "AD61EDA5",
             "size": 1048576
           },
           "target": "rom",
@@ -22683,11 +22683,11 @@
       "files": [
         {
           "path": "gen1_rgb_jp/Aka_UnNerf_English_from_translation.ips",
-          "sha256": "c0fe7c1114a3a854f0dbb5c4f57cda5a0e7b549b2893d1ee33b659f95876cffb",
-          "size": 61684,
+          "sha256": "bb3abd5dd75ce773ed0bcbd14f21c884fde1980e5aa28d6af01ed1b82d40e062",
+          "size": 61746,
           "result": {
-            "sha1": "979dee3554f9d7ca1a0433ab79a59e6c6b598fcf",
-            "crc32": "3F88E028",
+            "sha1": "60e700447ce43abd854904af4d94554d7450dd83",
+            "crc32": "371991E5",
             "size": 1048576
           },
           "target": "rom",
@@ -22699,11 +22699,11 @@
         },
         {
           "path": "gen1_rgb_jp/bps/Aka_UnNerf_English_from_translation.bps",
-          "sha256": "31e408c5d81c388f2bfb84f71db5ffe794d7316c815cd841971bc3a805f14db5",
-          "size": 26829,
+          "sha256": "557c339afbccd687852c49d64690d0882219c11ab17d7cade680d319b79a34e7",
+          "size": 26868,
           "result": {
-            "sha1": "979dee3554f9d7ca1a0433ab79a59e6c6b598fcf",
-            "crc32": "3F88E028",
+            "sha1": "60e700447ce43abd854904af4d94554d7450dd83",
+            "crc32": "371991E5",
             "size": 1048576
           },
           "target": "rom",
@@ -22738,11 +22738,11 @@
       "files": [
         {
           "path": "gen1_rgb_jp/bps/Aka_UnNerf_English_from_USA_Red.bps",
-          "sha256": "4eeca27e98268f91d138bb6b974c53cd9d9cd3b86bb62a9ef65afe0566194ece",
-          "size": 174924,
+          "sha256": "9b908525c3100f6081f535b7f5ffece4e1d34175d44fa6dce79300361ec88a34",
+          "size": 174962,
           "result": {
-            "sha1": "979dee3554f9d7ca1a0433ab79a59e6c6b598fcf",
-            "crc32": "3F88E028",
+            "sha1": "60e700447ce43abd854904af4d94554d7450dd83",
+            "crc32": "371991E5",
             "size": 1048576
           },
           "target": "rom",
@@ -22777,11 +22777,11 @@
       "files": [
         {
           "path": "gen1_rgb_jp/bps/Aka_UnNerf_English.bps",
-          "sha256": "7e9af490d65a1b7d5d777197abb3ec866e8744c0dee6eb11b5ad0b57d94d7218",
-          "size": 265720,
+          "sha256": "aa19984a1f5651a2bacd1eb056177e04974d4010c9d99d8779a8fafeb6750ec6",
+          "size": 265744,
           "result": {
-            "sha1": "979dee3554f9d7ca1a0433ab79a59e6c6b598fcf",
-            "crc32": "3F88E028",
+            "sha1": "60e700447ce43abd854904af4d94554d7450dd83",
+            "crc32": "371991E5",
             "size": 1048576
           },
           "target": "rom",
@@ -22816,11 +22816,11 @@
       "files": [
         {
           "path": "gen1_rgb_jp/Midori_UnNerf_English_from_translation.ips",
-          "sha256": "19c204108cce276ef5e155e60cd5869f56a57bac9bf51e89e6a94fa6085dbb2c",
-          "size": 72603,
+          "sha256": "20093062b002bc5fb29ac153bf99e1eaa2ca38f797d45c11bf4c3c96df6dc59a",
+          "size": 72665,
           "result": {
-            "sha1": "1412cb76db2723758ef956926f788b03ac8c60da",
-            "crc32": "B95C9125",
+            "sha1": "b2e48b2ae5d444c8164310cb9c535a3e21c29d97",
+            "crc32": "7639D54B",
             "size": 1048576
           },
           "target": "rom",
@@ -22832,11 +22832,11 @@
         },
         {
           "path": "gen1_rgb_jp/bps/Midori_UnNerf_English_from_translation.bps",
-          "sha256": "a3910f92c53f1c9389870e9d6fe17a1c91411e705eaf5e7b61e4e37cbad6d6cf",
-          "size": 28769,
+          "sha256": "9f6d6feba1aa71fdaac3aca8501926e2f1b60091d1a17d451926fa8fe6420747",
+          "size": 28808,
           "result": {
-            "sha1": "1412cb76db2723758ef956926f788b03ac8c60da",
-            "crc32": "B95C9125",
+            "sha1": "b2e48b2ae5d444c8164310cb9c535a3e21c29d97",
+            "crc32": "7639D54B",
             "size": 1048576
           },
           "target": "rom",
@@ -22871,11 +22871,11 @@
       "files": [
         {
           "path": "gen1_rgb_jp/bps/Midori_UnNerf_English.bps",
-          "sha256": "f9066a67fa0777d9875857a9518bf756d926d47d492f9b8762ae1539b719a95e",
-          "size": 265738,
+          "sha256": "5f776f1b8703beac4bc65f5ea3265141d538f1926838cfebf7cd4b7f317d0b97",
+          "size": 265762,
           "result": {
-            "sha1": "1412cb76db2723758ef956926f788b03ac8c60da",
-            "crc32": "B95C9125",
+            "sha1": "b2e48b2ae5d444c8164310cb9c535a3e21c29d97",
+            "crc32": "7639D54B",
             "size": 1048576
           },
           "target": "rom",
@@ -22910,11 +22910,11 @@
       "files": [
         {
           "path": "gen1_rgb_jp/bps/Midori_UnNerf_English_from_USA_Blue.bps",
-          "sha256": "bc3a47de0ff39eada06db83a53fd2079e68e105e7cba4cc50ca1575e4567f9e2",
-          "size": 179622,
+          "sha256": "aece14e0acb6bf232115828a9301840bc78563359c9092df6c6ebfce31205f79",
+          "size": 179660,
           "result": {
-            "sha1": "1412cb76db2723758ef956926f788b03ac8c60da",
-            "crc32": "B95C9125",
+            "sha1": "b2e48b2ae5d444c8164310cb9c535a3e21c29d97",
+            "crc32": "7639D54B",
             "size": 1048576
           },
           "target": "rom",
@@ -22949,11 +22949,11 @@
       "files": [
         {
           "path": "gen1_rgb_jp/Ao_UnNerf_English_from_translation.ips",
-          "sha256": "83376b36d180222c2d07662e57601ad53dcbb9e2018d4314e2e262725d201c4f",
-          "size": 72566,
+          "sha256": "debbf8c166d32d4e542a20448e38fd7ab095e3a809362a2a1faa72c4baaa8966",
+          "size": 72628,
           "result": {
-            "sha1": "fa859db1dc5baaf0f7872625022ba4168964fe80",
-            "crc32": "3281EDD5",
+            "sha1": "b7e2ba7a06741da29c0dc856649500f004213146",
+            "crc32": "D018E673",
             "size": 1048576
           },
           "target": "rom",
@@ -22965,11 +22965,11 @@
         },
         {
           "path": "gen1_rgb_jp/bps/Ao_UnNerf_English_from_translation.bps",
-          "sha256": "a39d76fdf0c8ef8533144ade1a683d4b4d5edd34608a36cf722909e0e9939322",
-          "size": 28786,
+          "sha256": "3e68801b382d0d1fd1fdcfb201fb9919675b4cf643712ecd966f22cbae2860c0",
+          "size": 28825,
           "result": {
-            "sha1": "fa859db1dc5baaf0f7872625022ba4168964fe80",
-            "crc32": "3281EDD5",
+            "sha1": "b7e2ba7a06741da29c0dc856649500f004213146",
+            "crc32": "D018E673",
             "size": 1048576
           },
           "target": "rom",
@@ -23004,11 +23004,11 @@
       "files": [
         {
           "path": "gen1_rgb_jp/bps/Ao_UnNerf_English.bps",
-          "sha256": "9719b18c5783e3529e6caf2f668f582a433733bab5bc94012a973c4da721b3dc",
-          "size": 252370,
+          "sha256": "97ac9b50df7aac04b02fa1b4a3b136798af34eafc463983ffe2e72189a2384ed",
+          "size": 252400,
           "result": {
-            "sha1": "fa859db1dc5baaf0f7872625022ba4168964fe80",
-            "crc32": "3281EDD5",
+            "sha1": "b7e2ba7a06741da29c0dc856649500f004213146",
+            "crc32": "D018E673",
             "size": 1048576
           },
           "target": "rom",
@@ -23043,11 +23043,11 @@
       "files": [
         {
           "path": "gen1_rgb_jp/bps/Ao_UnNerf_English_from_USA_Blue.bps",
-          "sha256": "fb1d31b49c6ae24016e8e679d662a2fb637b24ae447e8680069366971fdb30dd",
-          "size": 101660,
+          "sha256": "c9a4169c8e44da3bc37b6d554027055ce79456506fa6033e1c43929ff11e2e7b",
+          "size": 101697,
           "result": {
-            "sha1": "fa859db1dc5baaf0f7872625022ba4168964fe80",
-            "crc32": "3281EDD5",
+            "sha1": "b7e2ba7a06741da29c0dc856649500f004213146",
+            "crc32": "D018E673",
             "size": 1048576
           },
           "target": "rom",
@@ -23082,11 +23082,11 @@
       "files": [
         {
           "path": "gen1_yellow_jp/Pikachu_UnNerf.ips",
-          "sha256": "56a75e72ec7ac66a5456ffb1b424e91eb10f44bf80810da8a17b92583b9793d6",
-          "size": 82880,
+          "sha256": "c08dcef0631f3bb52f8fe39eb9606d02c2151ae9bda45f5523563042377e2fb0",
+          "size": 82935,
           "result": {
-            "sha1": "609bbff1aaa42d7cf2f60b421960e5a692d2ba67",
-            "crc32": "EF759440",
+            "sha1": "a992f1f710a1160a1bcd15e1d707c6fbd592a383",
+            "crc32": "FEF0FB2A",
             "size": 2097152
           },
           "target": "rom",
@@ -23098,11 +23098,11 @@
         },
         {
           "path": "gen1_yellow_jp/bps/Pikachu_UnNerf.bps",
-          "sha256": "94f751a871612a2b8bc328f85f19acf082e17ce66e411d1e279d169926266bd2",
-          "size": 25937,
+          "sha256": "8969bf37bb67d08a1eedb09dd4cce71f65f354a4cca974020c9833c4c74ca66d",
+          "size": 25969,
           "result": {
-            "sha1": "609bbff1aaa42d7cf2f60b421960e5a692d2ba67",
-            "crc32": "EF759440",
+            "sha1": "a992f1f710a1160a1bcd15e1d707c6fbd592a383",
+            "crc32": "FEF0FB2A",
             "size": 2097152
           },
           "target": "rom",
@@ -23137,11 +23137,11 @@
       "files": [
         {
           "path": "gen1_yellow_jp/Pikachu11_UnNerf.ips",
-          "sha256": "8489e1720a411ed154c8d7401fdbc048e0abbb18caa8b921cf462c3a7d0ac5bc",
-          "size": 82881,
+          "sha256": "06667e25423b6f35f33d646525cfdb83b7b736035341ea36170736ce48c88e8b",
+          "size": 82936,
           "result": {
-            "sha1": "7bab239b03c0109ae7b396604be49447e2cbfaae",
-            "crc32": "5C0DE6DB",
+            "sha1": "225d8f1d46ca419a5c406356b951638b5f6e2b4f",
+            "crc32": "7598C72C",
             "size": 2097152
           },
           "target": "rom",
@@ -23153,11 +23153,11 @@
         },
         {
           "path": "gen1_yellow_jp/bps/Pikachu11_UnNerf.bps",
-          "sha256": "7cdb2f030b3504dd6f2bbe282eb2f438a81db482fcd50a8e1ff77b0df1af4e19",
-          "size": 25937,
+          "sha256": "e161f62e2a78c5aee0fa05aa0cbf26001828ce681a6d9c7647bab728d94655cf",
+          "size": 25969,
           "result": {
-            "sha1": "7bab239b03c0109ae7b396604be49447e2cbfaae",
-            "crc32": "5C0DE6DB",
+            "sha1": "225d8f1d46ca419a5c406356b951638b5f6e2b4f",
+            "crc32": "7598C72C",
             "size": 2097152
           },
           "target": "rom",
@@ -23192,11 +23192,11 @@
       "files": [
         {
           "path": "gen1_yellow_jp/Pikachu12_UnNerf.ips",
-          "sha256": "fdf0332062e092c45182c03f254e61ab27bd0fa9976b6f7308624fa8a3799a74",
-          "size": 82881,
+          "sha256": "4243d22136b5f1c6b64d9e9c5d3375e6ba4264db1e1f5cf47a00b0980522e73b",
+          "size": 82936,
           "result": {
-            "sha1": "5f646e2bb845753e64fa8b104eacbba9a0283d6d",
-            "crc32": "ADFD5F51",
+            "sha1": "611f60034e29a83de6f9844a57cb46830c70b14d",
+            "crc32": "84687EA6",
             "size": 2097152
           },
           "target": "rom",
@@ -23208,11 +23208,11 @@
         },
         {
           "path": "gen1_yellow_jp/bps/Pikachu12_UnNerf.bps",
-          "sha256": "9f122035dc987568737d2527cd2b0c46b9fcf777a9fbbd9881abb30e83b24525",
-          "size": 25938,
+          "sha256": "34bbf45a5e87b1dee7ffc316b13126080cabb02f60f967853b3dfada7f02c579",
+          "size": 25970,
           "result": {
-            "sha1": "5f646e2bb845753e64fa8b104eacbba9a0283d6d",
-            "crc32": "ADFD5F51",
+            "sha1": "611f60034e29a83de6f9844a57cb46830c70b14d",
+            "crc32": "84687EA6",
             "size": 2097152
           },
           "target": "rom",
@@ -23247,11 +23247,11 @@
       "files": [
         {
           "path": "gen1_yellow_jp/Pikachu13_UnNerf.ips",
-          "sha256": "dc4d7f383a37a255d153f8761022d22202cb3c1de3323f7ec0b2aa8269200c4e",
-          "size": 80708,
+          "sha256": "bc266deb7e7742ced9c915eaa7b3f3ae4a4ad52c727fb675e317d4802b7665a8",
+          "size": 80763,
           "result": {
-            "sha1": "82cb0c66bf3f8aad864ad0db77acd47c5f9cf468",
-            "crc32": "FA26EB97",
+            "sha1": "6f9aa5ac9d5a26de25626ecc9c51d8ca6ffac42c",
+            "crc32": "4747BE68",
             "size": 1048576
           },
           "target": "rom",
@@ -23263,11 +23263,11 @@
         },
         {
           "path": "gen1_yellow_jp/bps/Pikachu13_UnNerf.bps",
-          "sha256": "85ad3bf48a6f31e30fbeb00beea63723bc53910b13225905cb96574b28850af7",
-          "size": 25822,
+          "sha256": "0c48d86d0a52c48b434f79c30d9a02fab2a75e162537cff5e51190decb04e6d5",
+          "size": 25854,
           "result": {
-            "sha1": "82cb0c66bf3f8aad864ad0db77acd47c5f9cf468",
-            "crc32": "FA26EB97",
+            "sha1": "6f9aa5ac9d5a26de25626ecc9c51d8ca6ffac42c",
+            "crc32": "4747BE68",
             "size": 1048576
           },
           "target": "rom",
@@ -23302,11 +23302,11 @@
       "files": [
         {
           "path": "gen1_rgb_jp/Midori_UnNerf.ips",
-          "sha256": "1709713ffda8e8a6151e3e9872130a7b3ea5631dfd0410995106bdcb92d5ab48",
-          "size": 20123,
+          "sha256": "c3bac6be49bfc8138b830f4cad8d74a31a5e9212278e54937ba8de85c7ca0540",
+          "size": 20182,
           "result": {
-            "sha1": "c6cb196d7ad947a27648168add2e5676768fb53a",
-            "crc32": "6FBDA5C9",
+            "sha1": "643bd44af16d56410a66ccd044bcfaea9aae63e7",
+            "crc32": "2C0906C5",
             "size": 1048576
           },
           "target": "rom",
@@ -23318,11 +23318,11 @@
         },
         {
           "path": "gen1_rgb_jp/bps/Midori_UnNerf.bps",
-          "sha256": "cee3d8b732217ce80a748ea6b54b36869884d91a0176b9320a8409ca19e29f7d",
-          "size": 17060,
+          "sha256": "f1b71d8fde201f486b7a7f52d20458c55b8067d39000050f410360f9b0870869",
+          "size": 17099,
           "result": {
-            "sha1": "c6cb196d7ad947a27648168add2e5676768fb53a",
-            "crc32": "6FBDA5C9",
+            "sha1": "643bd44af16d56410a66ccd044bcfaea9aae63e7",
+            "crc32": "2C0906C5",
             "size": 1048576
           },
           "target": "rom",
@@ -23357,11 +23357,11 @@
       "files": [
         {
           "path": "gen1_rgb_jp/Ao_UnNerf.ips",
-          "sha256": "04437206ad07dacf3fb6d80dc8ccb19106301bd832b8932b2c8dc21599900dad",
-          "size": 20144,
+          "sha256": "cbed9674d51e33efbc2ff57bde561bd82288a0f20592d5d0ef41e3de764aa4d9",
+          "size": 20203,
           "result": {
-            "sha1": "89e4ce35dd3eb7b3d011c040b2ab5d6097a0bea4",
-            "crc32": "42EBDAA7",
+            "sha1": "626a933f8125920c400efaeceef13fdf4226f222",
+            "crc32": "A300FB0F",
             "size": 1048576
           },
           "target": "rom",
@@ -23373,11 +23373,11 @@
         },
         {
           "path": "gen1_rgb_jp/bps/Ao_UnNerf.bps",
-          "sha256": "034b356529dfad38506aa5ebef73ac905096ba4598083af387d601d0bd413345",
-          "size": 17066,
+          "sha256": "98ce17e48dada7028656dc7e178bdf8c688b122d873de87cac89cd6afb6a2f2b",
+          "size": 17104,
           "result": {
-            "sha1": "89e4ce35dd3eb7b3d011c040b2ab5d6097a0bea4",
-            "crc32": "42EBDAA7",
+            "sha1": "626a933f8125920c400efaeceef13fdf4226f222",
+            "crc32": "A300FB0F",
             "size": 1048576
           },
           "target": "rom",
@@ -23412,11 +23412,11 @@
       "files": [
         {
           "path": "gen1_rgb_jp/Aka_UnNerf.ips",
-          "sha256": "55330f2ea237820dc8113329b2e70031f14e827122e90c6d2c6609634e2fd2ee",
-          "size": 20142,
+          "sha256": "71edee375aba5dff11c89abaeeae341fa3b60c998833783614dc8e445032dc84",
+          "size": 20201,
           "result": {
-            "sha1": "6c1fa7c91de7554c15a1f435bab11165f1b85225",
-            "crc32": "0E6943CF",
+            "sha1": "7ed96cf87ec53e4c0e6647a31604e9cb716c2583",
+            "crc32": "B35C2757",
             "size": 1048576
           },
           "target": "rom",
@@ -23428,11 +23428,11 @@
         },
         {
           "path": "gen1_rgb_jp/bps/Aka_UnNerf.bps",
-          "sha256": "1c28eced2a98ceb3ce2e5429b7bdb19e973326f8101a63bec9acdf91d7f5187c",
-          "size": 17089,
+          "sha256": "e28f70ae178af569e584d5cf1b2d2e220fac5d552bac4aade588efb798653e36",
+          "size": 17128,
           "result": {
-            "sha1": "6c1fa7c91de7554c15a1f435bab11165f1b85225",
-            "crc32": "0E6943CF",
+            "sha1": "7ed96cf87ec53e4c0e6647a31604e9cb716c2583",
+            "crc32": "B35C2757",
             "size": 1048576
           },
           "target": "rom",
@@ -25011,5 +25011,5 @@
   "unify_g45_note": "2026-12-08 (unify Gen 4-5): every Gen 4-5 and Gen 4-5 hack entry replaced by one default row per game (79 old rows removed); old add-ons, post-game, caps and delivery files moved to each game folder's history/; published_in null, untested in play.",
   "unc_20261216_note": "2026-12-16: the 61 default rows of Gen 1 to Gen 4 (Red, Blue, Yellow, the English Red/Green/Blue translations, Japanese Yellow r0-r3, Aka, Midori, Ao, Gold, Silver, Crystal 1.0 and 1.1, Ruby, Sapphire, Emerald, FireRed, LeafGreen, Diamond, Pearl, Platinum, HeartGold, SoulSilver) re-hashed to the files of 645d64b73a0f: TMs are not used up, and in Gen 1 the Pokemon Tower Marowak can be caught. Each patch was applied to its clean dump and gave the result listed.",
   "newpatches_note": "2026-12-17: 12 untested entries (28 files): Emerald and FireRed/LeafGreen e-Reader UNC (over the RestorationProject e-Reader ROMs), Colosseum/XD main.dol rule removal (platform gc), Pokemon Stadium USA rev 0-2 cup bans (platform n64), and the Gen 5 Poke Transfer HM add-on over the Un-Nerf default outputs; published_in null.",
-  "unc_20261228_note": "2026-12-28: the 32 default Gen 1 files re-hashed (Bill's garden, glitch Pokemon guards, box experience). Each patch was applied to its clean dump and gave the result listed; published_in is null until merged."
+  "unc_20261228_note": "2026-12-28: the 32 default Gen 1 rows re-hashed (Bill's garden, glitch Pokemon guards, box experience). Each patch was applied to its clean dump and gave the result listed; published_in is null until merged."
 }

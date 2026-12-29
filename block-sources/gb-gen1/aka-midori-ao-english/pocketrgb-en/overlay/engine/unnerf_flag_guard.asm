@@ -17,6 +17,9 @@ UnNerfFlagGuard:
 	ld a, b
 	cp 2
 	jr nz, .native
+	ld a, [wIsInBattle]
+	and a
+	jr z, .native
 	ld a, [wcf91]
 	cp $bf
 	jr c, .native

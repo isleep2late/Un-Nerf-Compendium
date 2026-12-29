@@ -22,17 +22,35 @@ that knows FLY (it may be fainted). Face a capsule, press A and answer YES. Once
 
 **Glitch Pokemon are guarded.** In earlier builds a glitch Pokemon from Route 14 could freeze the game, change bag items
 or turn into another Pokemon when caught, levelled or boxed. Now, in the garden and on Route 14: they do not evolve,
-they learn the moves of a real species, their picture cannot overrun memory, they never write a wrong Pokedex flag and
-open no Pokedex page, and unsafe characters in their name show as "?".
+they learn the moves of a real species, their picture cannot overrun memory, they never write outside the Pokedex flags and
+open no Pokedex page (some carry a real Pokedex number, and catching one marks that number as caught), and unsafe characters in their name show as "?". Broken cry numbers play a normal cry instead;
+see the fixes below.
+
+**Fixed later the same day.** If you downloaded the Gen 1 patches on 2026-12-28 before this fix, download them again. Saves
+carry over. In that first version:
+
+- Japanese Pikachu (Rev 0 to 3) and Japanese-text Ao: some glitch cries locked the buttons for up to 11 minutes. The game
+  had not frozen, and it went on by itself afterwards.
+- Aka, Midori and Ao, in English and in Japanese text: after choosing a TM or HM in the bag, the Pokedex showed every
+  Pokemon on screen as caught. Only the display was wrong.
 
 **Levels after a box trip.** After the Hall of Fame, a Pokemon caught into the box at a level from 1 to 255 keeps its level when taken out.
 Medium-slow species settle at 245 and slow ones at 237, the most their experience can hold.
 
 **Checked 2026-12-28** in PyBoy on all 13 Gen 1 result ROMs: the unlock steps, both capsules, the way back, saving in
-the garden, the wild odds, and 1,608 crash-test runs over the glitch Pokemon (catch, box, save, level up, battle): no
-freeze and no save damage. A second test program ran 519 times on Red, Blue, Yellow and the English Red/Green/Blue
-translations with the same result. **Not checked:** a real Game Boy, link trading, saves from older builds. Do not trade
-glitch Pokemon to another version or to Gold, Silver or Crystal. Keep a backup of your save.
+the garden, the wild odds, the way to Glitch City, and 1,608 runs over every glitch Pokemon at levels 1, 50, 100 and 255
+(catch, box, status, level up, save, reload, Hall of Fame): no freeze and no save damage. One of those runs stopped only
+because the test Pokemon's Speed had been lowered too far to run away. The longest wait for a glitch cry was 2 seconds.
+Every real Pokemon keeps its own cry. Saves from the previous build load with the same party, boxes and progress.
+
+**Before you go back to an older build,** leave the garden and save: a save made inside the garden crashes the older ROM on
+Continue (the save is not harmed and still works in this build). A MissingNo. caught on Route 14 in an older build can
+change its level at its first box trip.
+
+A second, independent check of the same ROMs passed too, with the Day Care and evolution stones on glitch Pokemon.
+
+**Not checked:** a real Game Boy, other emulators, link trades and link battles. Do not trade glitch
+Pokemon to another version or to Gold, Silver or Crystal. Keep a backup of your save.
 
 Source: the overlays under `block-sources/gb-gen1/` and, for the Japanese-text ROMs, `block-sources/gb-gen1/builders/formA-garden/`. Current hashes: `SHA1SUMS.txt` in this folder.
 
